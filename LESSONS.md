@@ -1242,8 +1242,9 @@ needs the user to enable it on GitHub.
   fatal. But a smoke run on a planted or control state would have tested the same code paths
   blind. And the rule was never tried on the controls, though KU was cheap on them: A0, with no
   transient, separates KU's minimum from er_mid's (er_mid 48, KU 128), and B_O and B_K join them (258).
-  That is the coincidence V-a tests, failing in both directions with no transient, which was
-  visible before any with-transient arm was read. Rule: **a producer's smoke run reads a control
+  That is the coincidence V-a tests, failing in both directions with no transient. B_O and B_K
+  also pass V-b at B_P's window (`/challenge-pr` on #391, finding 1). Both were visible before
+  any with-transient arm was read. Rule: **a producer's smoke run reads a control
   or a plant, never a state the rule will read. A coincidence rule is tried on the controls before
   it freezes.**
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9; `/challenge-pr` on #390, findings 1, 2):

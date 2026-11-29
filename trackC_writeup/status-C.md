@@ -70,7 +70,7 @@
   - C8 opened 2026-11-27 (the user's: "U0 ... candidate (i) first"; writing only, nothing computed): a scan and a proposed design for what triggers the transient. (i)'s rule is fixed in full: loss-rise and grad-spike events in a 16-update lead window on five arms with a transient, against each arm's own background, with a gate on the controls' real logs; "marked", "silent" or "mixed". (ii) sharpness against Adam's 38/η, (iv) causal arms and (iii)+(v) are fixed in shape. Budget 4 units + close-out, GPU ≈ 15–21.5 h; decisions Blocked 182, all (a) — `trackC_writeup/status-C.md` "C8 unit 0"
   - C8 U1 (2026-11-27, CPU, logs only): (i) refused at its gate. G-plant's grad spike is found at 0.125–0.75 against 0.9 where the grad norm falls (B_K after the restart, A0 early). The G-null passes, and no with-transient window was opened. F′'s rule-T onset is F's at all three τ. Blocked 183 (a), the user's — `trackC_writeup/status-C.md` "C8 unit 1"
   - C8 U2 (2026-11-27, GPU; registered as P-SCH9 before any λ): **P-SCH9 does not hold** ("crosses, not at the onset" at every τ). The gates pass and the premise holds. λ_P is highest at each re-run's start (F2 156× at step 20, BP2 523× at 257, both before the window), so at any bar a first crossing dates the restart, not the onset. BK2's 7.6× at 256 is 1.36× A0's own threshold there (rate 1.79e-4), so its premise contradicted the bar's theory. An instrument bias at small v is untested. Next: Blocked 184 (decided (a), U3) — `trackC_writeup/status-C.md` "C8 unit 2"
-  - C8 U4 (2026-11-29, CPU, tier 1): **(v) broken** at every gated τ. KL to the corpus unigram is lowest at the collapse and rises through the window, with KL to the bigram falling, on F¹ and B_P only. F½'s minimum lags the collapse by 16 updates, and F⅒'s window is ≈ 660 updates after its unigram stage, where neither KL moves. The controls separate the two events (A0) or join them (B_O, B_K) with no transient. (iii) beside — `trackC_writeup/status-C.md` "C8 unit 4"
+  - C8 U4 (2026-11-29, CPU, tier 1): **(v) broken** at every gated τ. KL to the corpus unigram is lowest at the collapse and rises through the window, with KL to the bigram falling, on F¹ and B_P only. F½'s minimum lags the collapse by 16 updates, and F⅒'s window is ≈ 660 updates after its unigram stage, where neither KL moves. The controls separate the two events (A0) or join them (B_O, B_K) with no transient, and pass V-b too, so the held cells are not support. Post hoc (Parked): the collapse's depth splits transient arms from controls on all 7. (iii) beside — `trackC_writeup/status-C.md` "C8 unit 4"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -89,7 +89,7 @@
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-29 · body `05c7832ea8`
+- **Reviewed:** 2026-11-29 · body `af941a7dc0`
 <!-- /phase-card -->
 
 ## Units
@@ -162,7 +162,7 @@
 | C8 0. the scan and design (the user's, 2026-11-27) | **done 2026-11-27: writing only, nothing computed; proposed, D1–D5 Blocked 182; (i)'s rule fixed in full, (ii)–(v) in shape; budget 4 units + close-out** | `lit-C8.md`, `design-C8.md`, `tools/math_checks/c8_thresholds.py`; "C8 unit 0" below |
 | C8 1. candidate (i), the log rule (CPU) | **done 2026-11-27: refused at its gate** (G-plant's grad-spike power, 0.125–0.75 against 0.9, where the grad norm falls); no with-transient window opened; Blocked 182 all (a); Blocked 183 | `c8_rules.py`, `c8_read.py`; `data/trackC/c8/2026-11-27-u1/`; "C8 unit 1" below |
 | C8 2. candidate (ii), sharpness (GPU) | **done 2026-11-27: P-SCH9 does not hold** (λ_P highest at each re-run's start, so a first crossing dates the restart at any bar); gates pass; Blocked 183 (a); Blocked 184 | `c8_train.py`, `c8_sharp.py`, `c8_sharp_rules.py`; `data/trackC/c8/2026-11-27-u2/`; "C8 unit 2" below |
-| C8 4. candidates (v) and (iii) (CPU; run beside U3) | **done 2026-11-29: (v) broken (tier 1)**: held on F¹ and B_P, broken on F½ (KL to unigram lowest 4 states after the collapse) and F⅒ (its window ≈ 660 updates after the unigram stage, KU and KB both flat); (iii) beside | `c8_stats.py`, `c8_stats_rules.py`; `data/trackC/c8/2026-11-29-u4/`; "C8 unit 4" below |
+| C8 4. candidates (v) and (iii) (CPU; run beside U3) | **done 2026-11-29: (v) broken (tier 1)**: held on F¹ and B_P (V-b passes on the controls too, so not support), broken on F½ (KL to unigram lowest 4 states after the collapse) and F⅒ (its window ≈ 660 updates after the unigram stage, KU and KB both flat); (iii) beside | `c8_stats.py`, `c8_stats_rules.py`; `data/trackC/c8/2026-11-29-u4/`; "C8 unit 4" below |
 
 ## C8 unit 4, candidates (v) and (iii): the unigram stage, (v) broken (2026-11-29)
 
@@ -192,9 +192,17 @@ At 1e-4 and 3e-4 the windows move by a state or two (F¹ (32, 52], F½ (44, 64] 
 **Reading (lean, tier 1): (v) broken at every gated τ.** It holds on the two full-rate arms and
 fails on both slower ones. F½ fails V-a alone: its KL to unigram bottoms 16 updates after
 er_mid's collapse (KU 0.31 at 20; er_mid 1.7 at 4 and 8). F⅒ fails both. Its unigram stage is at
-72, ≈ 660 updates before its window, and inside the window neither KL moves (KU +0.04, KB +0.04).
-F⅒'s transient is not the move away from the unigram stage on this instrument. That holds at any
-NEAR, so the label does not rest on V-a's one-state tolerance.
+72, ≈ 660 updates before its window, and its window lies after both KLs' minima (KB is U-shaped
+on every arm). Inside the window both rise a little (KU +0.04, KB +0.04). F⅒'s transient is not
+the move away from the unigram stage on this instrument. That holds at any NEAR, so the label
+does not rest on V-a's one-state tolerance.
+
+**The two "held" cells are not support** (`/challenge-pr` on #391, finding 1). V-b also passes on
+the controls at B_P's window (264, 280]: B_O's KU 1.59 → 1.76, KB 1.45 → 1.40; B_K's KU 1.58 →
+2.04, KB 1.57 → 1.46. So "KU rising, KB falling" is what every arm does after its unigram
+minimum, with or without a transient. And B_P's V-a ranges over 4 states (257–264), not the
+docstring's "first 32 updates" (finding 4; the rule file is not edited, since its hash is the
+freeze). On 4 states two minima often fall within one state of each other by chance.
 
 **The controls, beside (no reading):** the coincidence is neither necessary nor sufficient for a
 transient. B_O and B_K, which have none, put KU's minimum and er_mid's at the same state (258).
@@ -204,15 +212,22 @@ A0, which has none, separates them (er_mid 48, KU 128), as F½ and F⅒ do.
 |---|---|---|---|---|---|---|---|
 | value (state) | 0.17 (8) | 0.31 (20) | 0.61 (72) | 0.68 (128) | 0.13 (264) | 1.06 (258) | 1.41 (258) |
 
-The depth orders with the arm's rate on F¹ < F½ < F⅒ ≈ A0, and B_P's restart goes far deeper than
-B_O's or B_K's. That ordering was not in the rule, so it is a lean at most (Parked below).
+Post hoc, and not a reading: every transient arm's minimum (0.13–0.61) is below every
+control's (0.68–1.41), and er_mid's minimum before the window splits the same way (transients
+1.1–3.5, controls 5.2–10.4) (finding 2, Parked below). On the three runs from the init, KU's
+minimum falls at about the same rate × updates (≈ 0.007–0.010), while er_mid's collapse does
+not scale with the rate. So V-a was close to bound to fail on the slower arms (finding 5, also
+after the fact).
 
 **(iii), beside, no label.** er_mid through each window rises: F¹ 3.4 → 5.7, F½ 7.7 → 10.1,
 B_P 1.1 → 2.9; F⅒ sits at 31.5 from 720 to 784. Every block's relative update between saved
 states falls smoothly through F¹'s and F½'s windows. In B_P's window L0 and the embedding move
-most (L0 0.052 → 0.086, L5 0.043 → 0.045 per saved interval, the interval growing from 4 to 8
-updates at 280). The intervals differ between states, so the rows are not per update and are
-compared only within an arm (`updates_<arm>.json`). Not done, carried to the close-out: the
+most (L0 0.052 → 0.086, L5 0.043 → 0.045 per saved interval). Most of that rise is the interval
+doubling from 4 to 8 updates at 280. The rows are per saved interval, not per update, so they
+are compared only within an arm (`updates_<arm>.json`). The loss on in-context repeated tokens
+against the rest (finding 3; measured, and missing from the first push): the gap is flat through
+every window (F¹ 3.20 → 3.21, F½ 3.24 → 3.33, F⅒ 3.04 → 3.03, B_P 2.92 → 3.01; B_O and B_K at
+B_P's window 3.27 → 3.26 and 3.32 → 3.22). So on this measure no in-context copying starts there. Not done, carried to the close-out: the
 attention-vs-MLP split of the energy fall, and the previous-token heads' date.
 
 **What it does not establish.** The tables are one corpus table from iterations 0–63, not "the
@@ -226,13 +241,15 @@ here says what F⅒'s transient is.
 `tables`, `measure --arm A --device cuda|cpu`, `updates --arm A` as `design-C8.md` "U4 as
 frozen" (≈ 1.5 h CPU, minutes on the GPU). The batch: `Mets_hdd_storage/c8/u4_batch.sh`.
 
-**Parked:** the unigram stage's depth against the rate (the table above). Why: on F¹ < F½ < F⅒ ≈
-A0 it orders with the rate, and B_P's restart dips far deeper than B_O's or B_K's. If the depth
-tracked the transient's presence, (v)'s mechanism could survive in a weaker form ("a deep unigram
-stage precedes a transient"). Cost: none to compute (it is on disk); a rule for it would be new
-after these values, so tier 1 at most, and F⅒ (shallow, with a transient) already argues
-against it. It could change: whether the close-out lists (v) as broken outright or broken in its
-timing form only.
+**Parked:** the collapse's depth against whether a transient follows (the table above; finding 2).
+Why: on these 7 arms the depth separates them. KU's minimum is 0.13–0.61 on the transient arms
+against 0.68–1.41 on the controls, and er_mid's is 1.1–3.5 against 5.2–10.4. That is post hoc,
+read on the arms that suggested it, and A0's 0.68 sits next to F⅒'s 0.61. If it held, (v) would
+survive in a depth form, not a timing form ("a deep enough collapse precedes a transient").
+Cost: a rule registered first, then `measure` on arms this rule never read (F′, F¹′, A0′, BKO,
+U3's F_w, B_K↑ and B_O to 1000), ≈ 10 GPU-minutes. It could change: whether the close-out lists
+(v) as broken outright or broken in its timing form only. It is a discovery, and nothing here
+follows it.
 
 ## C8 unit 2, candidate (ii): sharpness, P-SCH9 does not hold (2026-11-27; written 2026-11-29)
 
