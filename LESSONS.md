@@ -554,6 +554,19 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; `design-C8.md` "U2 as frozen"): three parts of the
+  design's sharpness instrument did not hold when tried before any λ, and none would have refused.
+  (1) The design's power iteration, shifted to find the top *algebraic* eigenvalue, came back 4 %
+  low after 40 steps on a planted quadratic with a dominant negative eigenvalue (gap ratio 0.93).
+  It reported a well-formed number, so Lanczos replaced it. (2) The first HVP gate ran on Pythia's
+  released step143000 with random directions and failed (fd 0.39, sym 0.17). It was not the code:
+  an fp64 finite difference agreed with the HVP to 1.6e-5. fp32 itself is off by 7e-3 there, along
+  the top direction. The gate was moved to step128/256/512, the arms' regime, and fp32's claim was
+  narrowed to them. (3) The design's 2048-token double backward ran out of memory once the desktop
+  had taken its ~2 GB of the 10, so CTX became 1024. Rule:
+  **an instrument's gate runs on states of the regime it will read, with directions that load the
+  quantity measured; and an eigen-solver's gate includes the spectrum shape that defeats it
+  (dominant negative, small gap).**
 - 2026-10-14, Track A A1a re-gate, a progress log that hid the failure: each sweep line printed
   only the *min* T_proj/T, and every one read 0.913 or more, so the log read as a pass. The bar
   is two-sided, and the 7 gated cells outside it are all overshoots (to 1.344, step 143000,
@@ -1223,6 +1236,16 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9; `/challenge-pr` on #390, findings 1, 2):
+  R_ii's bar was θ · 38/η at the re-runs' flat 1e-3, and its premise was that BK2 stays below it.
+  BK2 starts from A0's step 256, where A0's rate is 1.79e-4 and its own threshold 5.6× the bar.
+  Edge-of-stability, the bar's own theory, puts that state near its threshold, so over the bar.
+  The schedule showed this with no λ (measured: 7.6×). The rule was also "first crossing". After
+  a fresh Adam, λ_P is highest at the start (F2 156× at step 20, BP2 523× at 257), so no bar could
+  have read "at the onset". The entry could not have held. The first push of the write-up then
+  called it "the instrument's scale", which the same numbers contradict. Rule: **a premise about a
+  control under a bar from theory is checked against the control's own schedule. A first-crossing
+  rule is tried, before the freeze, on the shape that defeats it: a peak at the start.**
 - 2026-11-27, C8 U1 (`status-C.md` "C8 unit 1"): (i)'s rule was fixed in full at U0 with its
   block counts checked (`c8_thresholds.py` (2)), but only on the read arms' spans. The gate's
   stand-in B_K has a 128-update log, too short for B_P's 24-update window at 3e-4. And the grad

@@ -14,7 +14,7 @@ gate → what that gate is worth. It is the file to read when the question is
 
 ## Where the evidence stands
 
-- **48** registered predictions across **8** phases and **5** claims.
+- **49** registered predictions across **8** phases and **5** claims.
 - **11** can carry an e-value right now (`e-value`, active, relevance ≥ r0).
 - **19** are dormant — pre-registered, falsifier intact, instrument archived.
 - **1** withdrawn by the user, kept and uncounted: `CLAIM-C`.
@@ -28,7 +28,7 @@ gate → what that gate is worth. It is the file to read when the question is
 | `6` | 12 | 4 | 2 | 0 | `H-OPERATOR` |
 | `7` | 9 | 4 | 4 | 0 | `H-BRIDGE` |
 | `A` | 1 | 1 | 1 | 1 | `H-RESIST` |
-| `C` | 8 | 0 | 0 | 0 | `H-RESIST` |
+| `C` | 9 | 0 | 0 | 0 | `H-RESIST` |
 | `1c` | 4 | 1 | 1 | 0 | `H-RESIST` |
 | `2d` | 2 | 2 | 2 | 0 | `H-OPERATOR` |
 | `5b` | 9 | 2 | 0 | 0 | `H-BRIDGE` |
@@ -104,6 +104,7 @@ null that was tried and found invalid, kept visible rather than dropped.
 | C4′ (c) | `P-SCH6` | `H-RESIST` | measurement | active | — | — | — | Calibration (not a p-value): (a) C4' U2's gate, passed 2026-11-17 (seeds 1-9 'another path' 9 of 9; the released run against fp16-rounded A0 'one pat… |
 | C4′ (d)+(f) | `P-SCH7` | `H-RESIST` | measurement | active | — | — | — | Calibration, not a p-value: F and F′ read a transient at every gated arm, A0 and A0′ none (G-T); F stretched by 1/r onto grid D reads 'dose' at ⅒ (G-… |
 | C4′ (d)+(f) | `P-SCH8` | `H-RESIST` | measurement | active | — | — | — | Calibration, not a p-value: the bar rule returns 768, 320, 768, 320 on A0, F, A0′, F′ (G-I); F's series stretched by 2 reads 'dose', unstretched 'ste… |
+| C8 | `P-SCH9` | `H-RESIST` | measurement | active | — | — | — | Calibration, not a p-value: G-quad (three planted quadratics of known spectrum through the same Lanczos and preconditioning code, ≤ 2 % relative) and… |
 
 ### Phase 1c — `p1c_frames/`
 
@@ -163,7 +164,7 @@ behaviour of the construction (`claims/calibration/`).
 | `H-BUDGET` | **none** | 0 | 0 | 1 | not adjudicated |
 | `H-EMERGE` | `1` | 1 | 1 | 1 | not adjudicated |
 | `H-OPERATOR` | `6`, `2d` | 14 | 4 | 1 | not adjudicated |
-| `H-RESIST` | `1`, `A`, `C`, `1c` | 14 | 2 | 1587 | reject_null (notes: `claims/FALSIFICATION.md`) |
+| `H-RESIST` | `1`, `A`, `C`, `1c` | 15 | 2 | 1587 | reject_null (notes: `claims/FALSIFICATION.md`) |
 | `H-TRANSFER` | `1` | 1 | 0 | 1 | not adjudicated |
 
 ## Gaps
