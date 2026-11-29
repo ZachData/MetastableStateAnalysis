@@ -1236,15 +1236,16 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
-- 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9): R_ii's bar was absolute, θ · 38/η from
-  full-batch theory. The design named the risk that the fresh-Adam re-runs' first states might sit
-  over it, and kept "that reading if it comes". It did not try the bar on the control. BK2's start
-  (A0's step-256 weights with A0's rebuilt moments, `c4pdf_bk`) was on disk before the freeze:
-  one λ_P there (≈ 1 min) reads 7.6× the threshold. Then no outcome but "crosses" was possible on
-  BK2, so the entry could not have held. It was falsified by the instrument's scale, not tested.
-  Rule: **an absolute bar from theory is tried on a control state that is already on disk before
-  the design freezes. If the control already clears it, the bar is relative or the entry is not
-  drafted.**
+- 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9; `/challenge-pr` on #390, findings 1, 2):
+  R_ii's bar was θ · 38/η at the re-runs' flat 1e-3, and its premise was that BK2 stays below it.
+  BK2 starts from A0's step 256, where A0's rate is 1.79e-4 and its own threshold 5.6× the bar.
+  Edge-of-stability, the bar's own theory, puts that state near its threshold, so over the bar.
+  The schedule showed this with no λ (measured: 7.6×). The rule was also "first crossing". After
+  a fresh Adam, λ_P is highest at the start (F2 156× at step 20, BP2 523× at 257), so no bar could
+  have read "at the onset". The entry could not have held. The first push of the write-up then
+  called it "the instrument's scale", which the same numbers contradict. Rule: **a premise about a
+  control under a bar from theory is checked against the control's own schedule. A first-crossing
+  rule is tried, before the freeze, on the shape that defeats it: a peak at the start.**
 - 2026-11-27, C8 U1 (`status-C.md` "C8 unit 1"): (i)'s rule was fixed in full at U0 with its
   block counts checked (`c8_thresholds.py` (2)), but only on the read arms' spans. The gate's
   stand-in B_K has a 128-update log, too short for B_P's 24-update window at 3e-4. And the grad

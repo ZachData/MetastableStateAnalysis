@@ -69,7 +69,7 @@
   - C9 closed 2026-11-26 at its exit and budget (5 units + close-out with U4, Blocked 181 (i)–(iii) (a), the user's; writing only): `paper/` now carries M on every model (table 2's last column; §4 scoped to the Pythia-shaped runs at the break), 160m's ten seeds (256 on 10 of 10; centred 1000 on 6, 512–1000 on 4 with a note at the bar), and §5 "On other models" (the order unread off 410m; one pair read on A0); `PROJECT.md` §3.89 — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
   - C8 opened 2026-11-27 (the user's: "U0 ... candidate (i) first"; writing only, nothing computed): a scan and a proposed design for what triggers the transient. (i)'s rule is fixed in full: loss-rise and grad-spike events in a 16-update lead window on five arms with a transient, against each arm's own background, with a gate on the controls' real logs; "marked", "silent" or "mixed". (ii) sharpness against Adam's 38/η, (iv) causal arms and (iii)+(v) are fixed in shape. Budget 4 units + close-out, GPU ≈ 15–21.5 h; decisions Blocked 182, all (a) — `trackC_writeup/status-C.md` "C8 unit 0"
   - C8 U1 (2026-11-27, CPU, logs only): (i) refused at its gate. G-plant's grad spike is found at 0.125–0.75 against 0.9 where the grad norm falls (B_K after the restart, A0 early). The G-null passes, and no with-transient window was opened. F′'s rule-T onset is F's at all three τ. Blocked 183 (a), the user's — `trackC_writeup/status-C.md` "C8 unit 1"
-  - C8 U2 (2026-11-27, GPU; registered as P-SCH9 before any λ): **P-SCH9 does not hold** ("crosses, not at the onset" at every τ). The gates pass and the premise holds, but every one of the 59 preconditioned states sits above 38/η (≥ 1.18×), BK2's no-transient start included (7.6×), so the rule read the instrument's scale, not the onset. Next: Blocked 184 — `trackC_writeup/status-C.md` "C8 unit 2"
+  - C8 U2 (2026-11-27, GPU; registered as P-SCH9 before any λ): **P-SCH9 does not hold** ("crosses, not at the onset" at every τ). The gates pass and the premise holds. λ_P is highest at each re-run's start (F2 156× at step 20, BP2 523× at 257, both before the window), so at any bar a first crossing dates the restart, not the onset. BK2's 7.6× at 256 is 1.36× A0's own threshold there (rate 1.79e-4), so its premise contradicted the bar's theory. An instrument bias at small v is untested. Next: Blocked 184 — `trackC_writeup/status-C.md` "C8 unit 2"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -88,7 +88,7 @@
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-29 · body `56bff0bb8e`
+- **Reviewed:** 2026-11-29 · body `b9ebd7f46b`
 <!-- /phase-card -->
 
 ## Units
@@ -160,7 +160,7 @@
 | C9 close-out, with U4 (Blocked 181 (i) (a), (ii) (a), (iii) (a), the user's) | **done 2026-11-26: closed at its exit and budget (5 units + close-out); `paper/` edited (table 2's 160m row and M column, §4, §5 "On other models", §7, the scope lines), 27 new slots, `paper_check` 0; `PROJECT.md` §3.89** | `numbers.py` (`c9u1`, `c9u2b`, `c9u3` records); "C9 on one page" below |
 | C8 0. the scan and design (the user's, 2026-11-27) | **done 2026-11-27: writing only, nothing computed; proposed, D1–D5 Blocked 182; (i)'s rule fixed in full, (ii)–(v) in shape; budget 4 units + close-out** | `lit-C8.md`, `design-C8.md`, `tools/math_checks/c8_thresholds.py`; "C8 unit 0" below |
 | C8 1. candidate (i), the log rule (CPU) | **done 2026-11-27: refused at its gate** (G-plant's grad-spike power, 0.125–0.75 against 0.9, where the grad norm falls); no with-transient window opened; Blocked 182 all (a); Blocked 183 | `c8_rules.py`, `c8_read.py`; `data/trackC/c8/2026-11-27-u1/`; "C8 unit 1" below |
-| C8 2. candidate (ii), sharpness (GPU) | **done 2026-11-27: P-SCH9 does not hold** (every state over 38/η, BK2's start included; the rule cannot date); gates pass; Blocked 183 (a); Blocked 184 | `c8_train.py`, `c8_sharp.py`, `c8_sharp_rules.py`; `data/trackC/c8/2026-11-27-u2/`; "C8 unit 2" below |
+| C8 2. candidate (ii), sharpness (GPU) | **done 2026-11-27: P-SCH9 does not hold** (λ_P highest at each re-run's start, so a first crossing dates the restart at any bar); gates pass; Blocked 183 (a); Blocked 184 | `c8_train.py`, `c8_sharp.py`, `c8_sharp_rules.py`; `data/trackC/c8/2026-11-27-u2/`; "C8 unit 2" below |
 
 ## C8 unit 2, candidate (ii): sharpness, P-SCH9 does not hold (2026-11-27; written 2026-11-29)
 
@@ -189,40 +189,58 @@ the read step was re-run from them first (identical `reading.json`, paths aside)
 **Reading: P-SCH9 does not hold; its falsifier is met at every gated arm.** No refusal applies:
 the premise holds, H-rerun passes, and no state is unconverged.
 
-**Why, from the records: every one of the 59 states sits above both bars.** λ_P / (38/η) is
-≥ 1.18 everywhere, so on each re-run the first crossing is its first saved state (F2 4, BP2 257,
-BK2 256), and the rule cannot date a window. This is the risk the design named before output
-("F2 and BP2 … may already sit over θ·38/η"), and it reaches further than named: BK2's state at 256
-is A0's own weights with A0's rebuilt moments, at 7.6× the threshold.
+**Why, from the records: λ_P is highest at each re-run's start, before any window.** Every one
+of the 59 states is over both bars (λ_P / (38/η) ≥ 1.18), so each re-run's first crossing is its
+first saved state (F2 4, BP2 257, BK2 256). But no bar would have read "at" either
+(`/challenge-pr` on #390, finding 1). F2's λ_P peaks at 156× at step 20, before its window, where it
+is at most 6.8×. BP2's largest value is its first state, 523× at 257. So at any bar the first
+crossing falls at or just after the optimiser's start: on these arms a first-crossing rule dates
+the restart, not the onset. That is a timing result, and it is the same restart that defeated
+(i) in U1. The one way out is an instrument bias heaviest at the earliest states, where v is
+smallest (below). The design named a weaker form of this risk before output ("F2 and BP2 … may
+already sit over θ·38/η").
+
+**BK2's premise contradicted the bar's own theory** (finding 2). BK2 starts from A0's step 256,
+where A0's rate is 1e-3 · 256/1430 = 1.79e-4. A0's own threshold there is 38/1.79e-4, 5.6× the
+bar's 38/1e-3, so its 7.6× is 1.36× its own threshold, near A0's edge, as edge-of-stability
+predicts. A jump to 1e-3 from a state tuned to a 5.6× higher threshold crosses at the jump. That
+was visible from the schedule, without any λ. What the theory does not account for is the level
+after the jump settles: 2–3× at flat 1e-3 by 128 updates (F2 2.2–2.7 at 112–128, BP2 1.7 and BK2
+2.5 at 384).
 
 | λ_P / (38/η), beside (no reading) | first state | peak | in the window | last |
 |---|---|---|---|---|
 | F2 | 4.3 (step 4) | 156 (step 20) | 3.5–6.8 (32–48) | 2.7 (128) |
-| BP2 | 523 (257) | 523 (257) | 18–50 (268–280), after 1.18 at 264 | 1.7 (384) |
+| BP2 | 523 (257) | 523 (257) | 18–50 (268–280), 8.3 at 288 (3e-4's window), after 1.18 at 264 | 1.7 (384) |
 | BK2 (no transient) | 7.6 (256) | 18.6 (257) | — | 2.5 (384) |
 
 **Raw λ_max(H), beside (no reading):** A0 22 → 45 over 0–128; F¹ 10–18 at 24–60; F½ 10–15 at
 36–72; F⅒ 181–197 at 688–848; B_P 29 → 9, B_K 79 → 10, B_O 77 → 50–64 over 260–320.
 
-**What it does not establish.** That sharpness is unrelated to the onset: the bar sat below every
-state, so R_ii read the instrument's scale, not the onset's timing. Why every state is above the
-full-batch threshold is not shown. Candidates, none tested: the 32 × 1024-token minibatch Hessian
-errs high against the full loss's; weight decay and the 1.0 clip are outside the threshold
-(the clip is inactive in every window, `clip_share_in_window` 0.0); Adam at these rates may
-simply run above it. The v = 0 mask (embedding rows no batch has held: 813 rows at F2's step 4,
-4534 at BP2's 257) is as designed. BK2's start state 256 is counted by the read, though
-`label_at_tau`'s docstring says start states are excluded. Without it BK2 still crosses at 257
-(18.6×), so the label is unchanged.
+**What it does not establish.** That the early peaks are curvature and not the instrument. The
+mask drops only coordinates where v is exactly 0 (embedding rows no batch has held: 813 rows at
+F2's step 4, 4534 at BP2's 257). A row with a tiny non-zero v inflates P⁻¹H there, and that bias
+is heaviest at the first states. Nothing on disk tells it from real curvature (finding 3). Nor is
+the settled 2–3× level explained. Candidates, none tested: the 32 × 1024-token minibatch Hessian
+errs high against the full loss's; weight decay and the 1.0 clip are outside the threshold (the
+clip is inactive in every window, `clip_share_in_window` 0.0); Adam at these rates may simply
+run above it. BK2's start state 256 is counted by the read. That matches the frozen rule's text
+("stays below … through 384") and P-SCH9's statement. Only `label_at_tau`'s docstring ("start
+states excluded") is loose, and it is not edited, since the registry names the rule's hash
+(finding 4). Without 256, BK2 still crosses at 257 (18.6×).
 
 **Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8_sharp read --out <dir>` (seconds,
 from `reference.json`, `lam.jsonl`, `gate.json`); `gate`, `records`, `reference`, `measure` as
 `design-C8.md` "U2 as frozen" (≈ 1.5 h of λ, ≈ 3 h of re-runs).
 
-**Parked:** the scale of λ_P (why every state, BK2's included, is over 38/η). Why: it decides
-whether any absolute-threshold reading is possible on these arms. Cost: λ at a larger or
-full-loss batch on ≈ 6 saved states (BK2 256, F2 4 and 48, BP2 264 and 280, A0 128), ≈ 1 GPU-hour.
-It could change: whether (ii) is re-asked at the close-out with a relative bar (λ_P against
-its own trailing level), which would be a new rule and a new entry.
+**Parked:** where λ_P's top eigenvector lives, and the settled level. Why: if the early peaks
+(156×, 523×) sit on embedding rows of near-zero v, they are the instrument's, and the
+first-crossing reading above has a hole. Cost: ≈ 1 GPU-hour on ≈ 6 saved states (F2 4, 20 and 48,
+BP2 257 and 280, BK2 384). Record the top Ritz vector's mass by parameter group (embedding rows
+by their v), then λ_P with rows of v below a floor masked, and at a larger batch. Size it
+against the 2–3× settled level, not BK2's 7.6× (finding 2 explains that). It could change:
+whether (ii) is re-asked at the close-out, with a relative bar or a v floor. That would be a new
+rule after these λ, so tier 1 at most.
 
 **Next:** Blocked 184, yours.
 
