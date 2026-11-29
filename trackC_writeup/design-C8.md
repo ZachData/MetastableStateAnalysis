@@ -268,6 +268,43 @@ the onset" from its first state and cannot date the window. That reading is kept
 - Per-group warmup and frozen MLPs (the row's other (iv) arms) are not taken. They are carried
   at close.
 
+### U3 as frozen (2026-11-29, before any U3 update; Blocked 184 (a), the user's)
+
+Code `c8_causal.py`, rule and constants `c8_causal_rules.py` (its docstring is the full rule), tests
+`tests/test_trackC_c8_causal.py`; pushed before any arm trained. Outputs: weights to
+`Mets_hdd_storage/c8/u3/`, records and readings to `data/trackC/c8/2026-11-29-u3/`.
+
+| choice | placed as | why |
+|---|---|---|
+| warm-up rows | 64 × 1024 rows from iteration 4001's first row (4 097 024); `rows.json` checks them against C4's rows, `HELD_OUT` and C4′ (c)'s permutation (passes; max token 50276) | the design's "rows no arm trains on" |
+| F_w's warm-up | weights bit-equal to the init after it, Adam's step at 64 (refused otherwise) | an update at rate 0 must move only the moments |
+| **B_K↑'s tolerance (deviation)** | drift at 272 within 0.05 × (B_P − B_K) there (0.0027) of B_P's 0.1699 | the design's "within B_P vs B_P²" is 1.3e-8, which no factor can be placed to |
+| B_K↑'s shape | c · 1e-3 on updates 257–272, then 1e-3 to 384; c by secant on the drift at 272 only, from B_K's c = 1 and the guess d_BP/d_BK, ≤ 6 trials; the accepted trial is B_K↑ | a constant factor is the design's "short overshoot" |
+| H-w's s | s = 4 read; 16, 48 beside; s = 1 beside against C4's F | F², F¹, F¹′ did not save s = 1. The replicate spread at 4 is 2.8e-8, so H-w only shows the warm-up changed the first steps; the size is beside |
+| (viii) | B_O's `resume.pt` at 512 (weights checked bit-equal to its 512 file, optimiser at step 256), A0's rate, grid D in (512, 1000]; written to `Mets_hdd_storage` (HDD_1TB has 37 GB free) | rule T reads B_O's own 256–512 files with the new ones |
+| unseen spans | rule T's 16-update span: an onset after 112 on F_w to 128, or after 368 on B_K↑, cannot be seen | stated before output |
+
+**The order is enforced in code:** `read` refuses until H-w and H-up are on file and the user has
+registered or declined the entry below (`c8_entries.json` "iv", committed). Arms train before that,
+as U2's did. No record or rule T is read before it.
+
+### U3's draft entry (D4 (a); yours to register or decline before rule T is read)
+
+- **Statement:** On pythia-70m, B_K↑ (A0's step-256 weights with A0's rebuilt Adam moments, c · 1e-3
+  over updates 257–272 with c placed so its relative drift from A0's 256 at 272 is within 0.0027 of
+  B_P's, then 1e-3 flat; states 256 + C4′'s offsets to 384, C4's data order) has a transient by rule
+  T (`c4pdf_rules.transient`) at every centred τ arm C4's gate passed on F (9.61e-5, 1e-4, 3e-4).
+  That is, on a trained state, large early steps with kept moments are enough (R_iv "holds").
+- **H0:** at some gated τ B_K↑ has no transient by 384.
+- **Falsifier:** R_iv "does not hold". H-up failing (c not placed in 6 trials, or the drift not
+  within tolerance) scores nothing.
+- **Lean and its source:** from U3b's beside row only (B_K, with no transient, moves 3× less than
+  B_P at update 1 and catches up by 320). So the lean is weak: a transient might need fresh moments
+  as such, which reads "does not hold".
+- **Not in the entry (tier 1, beside):** F_w (its H-w is weak at this noise, and the joint cell
+  needs it), the joint label, and (viii) (A0's own run on the same rate, seen to 4000 with no
+  transient, already informs it).
+
 ## U4, candidates (iii) and (v): what it does (CPU, GPU minutes)
 
 - **(iii)**, with instruments in hand, all beside: (e)'s attention-vs-MLP split of the energy
