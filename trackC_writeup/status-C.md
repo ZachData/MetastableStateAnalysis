@@ -90,10 +90,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)); (i) where "early" ends (273–288), after (j), and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), close-out next; (i) where "early" ends (273–288), after (j), and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `8a3bb82661`
+- **Reviewed:** 2026-11-30 · body `1b7f26ed02`
 <!-- /phase-card -->
 
 ## Units
@@ -177,6 +177,89 @@
 | C8′ (h) 1. BKM and BKD (GPU, tier 1) | **done 2026-11-30: R_size "timing"** (BKM, BKL's step at 257–272, has a transient at every gated τ, onset 280); **R_rep "replicates"** (BKD's runs are B_K↑'s); **R_dense "not below θ"** (KU_min 0.763 at 263, 0.33 under the saved grid's 1.095) | `c8ph.py`; `data/trackC/c8p/2026-11-30-h/`; "C8′ (h) unit 1" below |
 | C8′ (h) close-out (writing only; the third of the user's "next 3 items") | **done 2026-11-30: closed at its exit and budget (1 unit + close-out); two findings; of 2 Parked items 1 carried to ROADMAP §8 C8′ (j), 1 dropped (it moves no decision; its caveat goes on C8′'s harness list); `PROJECT.md` §3.92; `/challenge-pr` on #399, findings 1–4 taken** | "C8′ (h) on one page" below |
 | C8′ (j) 0. the scan addendum, design, rules and code (Blocked 189 (a), the user's) | **done 2026-11-30: nothing computed before the push (`05743a7`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8pj.md`, `c8pj_rules.py`, `c8pj.py`; "C8′ (j) unit 0" below |
+| C8′ (j) 1. BKX (GPU, tier 1) | **done 2026-11-30: R_j "timing on the finer grid only"** (BKX, BKL's step on the ratio scale at 257–272: no run on B_K↑'s grid, 304 at 3 of 7; on the finer grid 280–296, span exactly `SPAN_MIN`, margin 1 prompt, every gated τ). On the offset-matched grid BKX reads as BKL did, so (h)'s "timing" rests on BKM's one prompt; the finer grid has no matched BKL window, and the design's "timing holds there" is withdrawn (`/challenge-pr` on #401, accept with changes, findings 1–5 taken) | `c8pj.py`; `data/trackC/c8p/2026-11-30-j/`; "C8′ (j) unit 1" below |
+
+## C8′ (j) unit 1, BKX (2026-11-30)
+
+GPU, tier 1 (D2). Ran `Mets_hdd_storage/c8p/j_batch.sh` (place, train, hcheck, records; 58 min, exit 0;
+`runner`, no edits), then `c8pj read`, under `c8pj.py` `b69e5e87f5a0`, `c8pj_rules.py` `e3a8165a0e76`,
+`c8ph.py` `a1729bc018b1`, `c8ph_rules.py` `ee0938889457`, `c8p.py` `7b3610c11985`, `c8_causal.py`
+`dacfd8af6604`, `c4_train.py` `1c1e1d2df083`, `c4pdf_rules.py` `284f0d10f5ba`. Output
+`data/trackC/c8p/2026-11-30-j/` (`place.json` `419b12bbd646`, `hcheck.json` `d5eba17496f6`,
+`reading.json` `99bc3fa46537`; 147 records, 21 states × 7 prompts, sha256 `4cae20299df4` in
+`reading.json`; input (h)'s `place.json` `374a83773b71`). Checkpoints
+`Mets_hdd_storage/c8p/j/BKX_c1.3962/` (21 saves, the finer grid).
+
+**Placement and the check.**
+
+| quantity | value | against |
+|---|---|---|
+| c_X (accepted on trial 1, the first guess) | 1.3962 | BKM 1.4227, B_K↑ 1.5054 |
+| BKX's drift at 272 from A0's 256 | 0.158201 | `TARGET_X` 0.158081 ± 0.000200: **H-size_X passes** |
+| BKX's step over BKL's, ratio scale | 1.0008 | 1 |
+| the same, additive scale (D1 (b)) | 0.984 | 1 |
+| the same, absolute | 0.982 | 1 |
+| BKX's step over BKM's, absolute | 0.983 | 1 |
+
+**Rule T.** The most prompts (of 7) on one transition outside {T1, T2} at each state (beside; a
+majority is 4). τ 9.61e-5 and 1e-4 give identical counts; 3e-4 in brackets where it differs. States
+not on B_K↑'s grid in italics.
+
+| state | 256–258 | 260–272 | 280 | 288 | *289* | *290* | *292* | *296* | *300* | 304 | *312* | 320 | 336 | 352 | *368* | 384 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BKX | 1 | 0 | 5 | 5 | 4 | 4 | 5 (4) | 4 | 3 | 3 | 4 (3) | 4 (3) | 3 | 4 (3) | 4 (3) | 2 |
+| BKM ((h), its grid) | | | 5 | 5 | | | | | | 4 | | | | | | |
+
+| grid | majority states (τ ≤ 1e-4) | at 3e-4 | first run spanning ≥ `SPAN_MIN` 16 |
+|---|---|---|---|
+| B_K↑'s (14 states) | 280–288, 320, 352 | 280–288 | **none** (280–288 spans 8) |
+| finer (21 states) | 280–296, 312–320, 352–368 | 280–296 | **280–296**, span 16, every gated τ |
+
+Per τ the comparison is "F only" at all three, so **R_scale: "none at the matched size"**, **R_grid:
+"on the finer grid only"**, and **R_j: "timing on the finer grid only: B_K↑'s grid misses the run at
+the matched size."**
+
+- **What the label rests on.** On B_K↑'s grid BKX reads as BKL did: 304 has 3 of 7, one prompt fewer
+  than BKM's 4, so the majority stops at 288. On the finer grid 289, 290, 292 and 296 each hold a
+  majority, and the run 280–296 spans exactly `SPAN_MIN`. Its margin is 1 prompt (beside): one
+  prompt fewer at 289, 290 or 296 ends that run short. Then at τ ≤ 1e-4 the first qualifying run is
+  352–368, 80–96 updates after the overshoot, and "F only" still reads (`compare` checks presence,
+  not onset); at 3e-4 nothing qualifies, so R_j one prompt away is "mixed", not "none" (corrected
+  after `/challenge-pr` on #401, finding 1). On B_K↑'s grid one prompt more at 304 would give
+  280–304. BKX holds a majority at 11 of 14 states from 280 to 368: more a level near the threshold
+  than one bounded transient, which rule T does not tell apart.
+- **The finer grid is not matched to BKL.** B_K↑'s grid (256 + offsets) and BKL's (288 + offsets)
+  are matched by offset from each branch, so B_K↑'s grid is the like-for-like comparison. The finer
+  grid adds BKX states 17–24 updates after its overshoot ends (289–296); BKL's same window (321–328)
+  is unsaved. The design's gloss on this row ("timing holds there") is withdrawn (`design-C8pj.md`,
+  #401 finding 3).
+- **Against (h).** On the matched grid rule T reads BKX exactly as it read BKL: none. BKX's step is
+  0.982 of BKL's (absolute) and BKM's 0.999; BKM reads "timing" by one prompt at 304, BKX "none". So
+  at BKL's size the early/late difference rule T sees rests on BKM's one prompt, and what is left
+  beyond it is in counts no rule reads (BKX at 4–5 of 7 at its majority states, BKL at ≤ 3 of 7 on
+  its own saves, (h)). (h)'s "timing" is weakened to that, not refuted (#401, finding 4).
+
+**Caveats.**
+- One run. BKD bounded the re-run spread at 272 in (h) (1.64e-4); BKX has no replicate.
+- Neither arm is saved at every update over its transient's window, so "on the finer grid only" is
+  relative to this grid, not a dense one.
+- τ 9.61e-5 and 1e-4 give identical BKX counts, as they did for BKM: two distinct readings, not three.
+- R_j says nothing about BKM's own run on the finer grid (D1 (d), offered, not run).
+
+**Parked for the close-out.** (1) D1 (d), a BKM re-run on the finer grid (≈ +0.6 GPU-h; yours). Why:
+the only test of the grid on the arm (h) read. Decision it could change: whether (h)'s "timing" is a
+run on two grids or one. (2) A BKL re-run saved 17–24 updates after its overshoot (321–328), which
+would give the finer-grid comparison a matched late arm (≈ 0.6 GPU-h). Decision: whether "timing on
+the finer grid" survives a matched grid. (3) Rule T's span threshold decides both (h) and (j) by one
+prompt. A read that does not cut at `SPAN_MIN` (the per-state counts, or the summed size, already in
+the records) would compare BKX, BKM and BKL without the cliff. Cost: no GPU, post hoc, tier 1.
+Decision: how C8′'s "early" finding is worded. A new arm, (1) or (2), should wait on (3), since
+rule T would read it at the same one-prompt cliff (#401, finding 4).
+
+**Re-run** (environment `/run/media/system/WDS_500/miniforge3/envs/mets/bin/python`, cuda, bf16
+autocast, float32 master weights; `METS_DATA` set): `python -m trackC_writeup.c8pj` `place`,
+`train`, `hcheck`, `records`, then `read`, each with `--out $METS_DATA/trackC/c8p/2026-11-30-j`
+(module docstring; the untracked `Mets_hdd_storage/c8p/j_batch.sh` runs the first four).
 
 ## C8′ (j) unit 0, the scan addendum, design and code (2026-11-30)
 

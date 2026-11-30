@@ -3165,6 +3165,15 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   the other. Both were caught before any output. Rule: **a rule that reads the same arm on two grids
   compares the runs, not their presence, and its tests plant each way the denser grid can change
   the answer**.
+- 2026-11-30, C8′ (j) U1 (#401, `/challenge-pr` findings 1–3). The fix above compared runs only
+  when B_K↑'s grid had one; on the "F only" branch `compare` still read presence, so a finer-grid
+  run 80–96 updates after the overshoot would also have read "timing". The design's gloss on that
+  branch ("timing holds there") also missed that B_K↑'s grid, not the finer one, is the grid matched
+  by offset to BKL's, so "F only" could never mean timing. The write-up's "one prompt fewer leaves
+  no run" was checked against the first run, not against the later run that would take its place.
+  Found after output; the label stands and the gloss is withdrawn. Rule: **a fix for one branch of
+  a comparison is applied to every branch, and a design states which grid is the matched one
+  before saying what a grid-only reading means**.
 
 ## 12. Deleted, then needed
 

@@ -698,3 +698,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-11-30 | C8′ (h) close-out (writing only; /challenge-pr on #399 answered, findings 1-4 taken; the session ran U0 and U1 too, rows above) · subagents: general-purpose opus-5-5 5.3M, runner haiku-5-5 2.1M · runner batches, main calls: 8 (haiku-5-5) | 145 | 227k | 21.0M | 92k | #399 |
   Over 2× the median (21.0M against 8.1M): the same session as #397 and #398, running all three of the user's "next 3 items"; this row is cumulative.
 | 2026-11-30 | C8′ (j) U0 (design, rules, code; /challenge-pr on #400 answered, findings 1-4 taken) · subagents: general-purpose opus-5-5 1.6M | 74 | 224k | 10.9M | 52k | #400 |
+| 2026-11-30 | C8′ (j) U1 (BKX run and read; /challenge-pr on #401 answered, findings 1-5 taken; the session ran U0 too, row above, so this row is cumulative) · subagents: general-purpose opus-5-5 2.8M, runner haiku-5-5 915k · runner batches, main calls: 4 (haiku-5-5) | 120 | 233k | 17.3M | 83k | #401 |
+  Over 2× the median (17.3M against 8.1M): cumulative over U0 and U1 in one session on the user's "keep going"; U1's own share is ≈ 6.4M.
