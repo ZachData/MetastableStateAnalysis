@@ -1245,7 +1245,9 @@ needs the user to enable it on GitHub.
   output, since both were caught at the freeze, but both were visible at U0 with one `ls` and one
   difference. Rule: **a tolerance named as a replicate spread is computed at the design, before
   it freezes, and a check's step is confirmed saved on every arm it compares.** A spread that is
-  bit-near says the check has no power, not that it is strict.
+  bit-near says the check has no power, not that it is strict. H-up's "apart from B_K at 257 /
+  260" had the same flaw (spreads 7e-10, 1.5e-9; `/challenge-pr` on #392, finding 3). Only its
+  reach at 272 constrained anything.
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9; `/challenge-pr` on #390, findings 1, 2):
   R_ii's bar was θ · 38/η at the re-runs' flat 1e-3, and its premise was that BK2 stays below it.
   BK2 starts from A0's step 256, where A0's rate is 1.79e-4 and its own threshold 5.6× the bar.

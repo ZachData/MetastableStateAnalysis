@@ -70,7 +70,7 @@
   - C8 opened 2026-11-27 (the user's: "U0 ... candidate (i) first"; writing only, nothing computed): a scan and a proposed design for what triggers the transient. (i)'s rule is fixed in full: loss-rise and grad-spike events in a 16-update lead window on five arms with a transient, against each arm's own background, with a gate on the controls' real logs; "marked", "silent" or "mixed". (ii) sharpness against Adam's 38/η, (iv) causal arms and (iii)+(v) are fixed in shape. Budget 4 units + close-out, GPU ≈ 15–21.5 h; decisions Blocked 182, all (a) — `trackC_writeup/status-C.md` "C8 unit 0"
   - C8 U1 (2026-11-27, CPU, logs only): (i) refused at its gate. G-plant's grad spike is found at 0.125–0.75 against 0.9 where the grad norm falls (B_K after the restart, A0 early). The G-null passes, and no with-transient window was opened. F′'s rule-T onset is F's at all three τ. Blocked 183 (a), the user's — `trackC_writeup/status-C.md` "C8 unit 1"
   - C8 U2 (2026-11-27, GPU; registered as P-SCH9 before any λ): **P-SCH9 does not hold** ("crosses, not at the onset" at every τ). The gates pass and the premise holds. λ_P is highest at each re-run's start (F2 156× at step 20, BP2 523× at 257, both before the window), so at any bar a first crossing dates the restart, not the onset. BK2's 7.6× at 256 is 1.36× A0's own threshold there (rate 1.79e-4), so its premise contradicted the bar's theory. An instrument bias at small v is untested. Next: Blocked 184 (decided (a), U3) — `trackC_writeup/status-C.md` "C8 unit 2"
-  - C8 U3 (2026-11-29, GPU; registered as P-SCH10 before any record was read): **P-SCH10 holds.** B_K↑, A0's step 256 with kept moments and its first 16 updates scaled ×1.51 so that its drift matches B_P's, has a transient at every gated τ (onset 280, B_P's). F_w, the init with Adam's moments warmed at rate 0, has one too (onset 40). So the joint reads "large early steps at either state": fresh moments as such are not needed. (viii) B_O has none to 1000. H-w passes, weakly (the replicate spread is 2.8e-8), and H-up passes. Next: Blocked 185 — `trackC_writeup/status-C.md` "C8 unit 3"
+  - C8 U3 (2026-11-29, GPU; registered as P-SCH10 before any record was read): **P-SCH10 holds.** B_K↑, A0's step 256 with kept moments and its first 16 updates scaled ×1.51 so that its drift matches B_P's, has a transient at every gated τ (onset 280, B_P's). F_w, the init with Adam's moments warmed at rate 0, has one too (onset 40). So the joint reads "large early steps at either state", the frozen label: fresh moments as such are not needed. "Early" is untested, since no arm overshoots late, and F_w's first step is smaller than F's. (viii) B_O has none to 1000. H-w passes, weakly (the replicate spread is 2.8e-8), and H-up passes. Next: Blocked 185 — `trackC_writeup/status-C.md` "C8 unit 3"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -89,7 +89,7 @@
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-29 · body `7d4ca76eb8`
+- **Reviewed:** 2026-11-29 · body `9c38a019d6`
 <!-- /phase-card -->
 
 ## Units
@@ -202,6 +202,18 @@ still has a transient, onset 40 (F¹'s 48, 52, 52). So fresh moments as such are
 either state. **(viii) (tier 1): B_O has no transient to 1000** at any τ. **D5 does not run**: its
 condition was F_w with no transient by 128.
 
+**What the label covers** (`/challenge-pr` on #392, findings 1, 2). "Large early steps at either
+state" is the frozen joint table's text, and it says more than the arms tested. B_K↑ differs from
+B_K only by a 1.51× rate on 257–272. No arm puts that overshoot later, or keeps it flat, so "early"
+is not tested apart from "a higher rate with kept moments". The one timing hint is B_K, which
+reaches B_P's drift by 320 with no transient. At the init F_w's first step is ≈ 20 % smaller than
+C4's F's (0.0269 vs 0.0335), yet its onset is earlier (40 vs 48), and it drifts 5–13 % more only
+from s = 4 on. So F_w shows that fresh moments are not needed at the init either. It does not show
+that large steps are needed there. The F² replicates are bit-near, so the 8-update shift is the
+warm-up's effect on this seed, not noise. What was varied, plainly: **kept moments with a
+B_P-sized overshoot over 16 updates give a transient on the trained state, and warmed moments at
+the init still give one.**
+
 **What it does not establish.** One run per arm. H-w is weak. At the replicate spread (2.8e-8) any
 change passes, so it shows only that the warm-up changed the first steps (by 5–13 %), not that the
 moments are "settled". F_w's run reaches its last saved state (128), so its end is not seen; F's and
@@ -210,14 +222,22 @@ Warm moments may move the transient earlier, but one run cannot show it. B_K↑'
 factor over 257–272. It matches the drift at 272 by construction, so "large early steps" means
 "a drift of B_P's size by 272", not any one step size. Whether a smaller overshoot is also enough is
 untested. Rule T cannot see an onset after 112 on F_w or after 368 on B_K↑ (stated before output).
-(viii)'s one-state runs at 592 and 640 are below rule T's 16-update span.
+(viii)'s one-state runs at 592 and 640 are below rule T's 16-update span. H-up's "apart from
+B_K at 257 / 260" has no power either: the spreads are 7e-10 and 1.5e-9, so any c ≠ 1 passes
+(finding 3). Only its reach at 272 constrains c. `read` does not check that the B_K↑ records
+come from the accepted factor's directory (finding 4). Every record's `source` names
+`BKup_c1.5054` today (checked by the reviewer), but the guard is not added, since the code's hash
+is in P-SCH10's entry.
 
 **Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8_causal read --out <dir>` (seconds,
 from `hcheck.json`, `place.json` and the records); `rows`, `train`, `place`, `hcheck`, `records`
 as `design-C8.md` "U3 as frozen"; the batch `Mets_hdd_storage/c8/u3_batch.sh` (≈ 6.5 h GPU).
 
-**Parked:** none new. The eigenvector-location check (U2) goes to the close-out, as Blocked 184 (a)
-said.
+**Parked:** a late-overshoot control (finding 1). Why: it separates "early" from "a higher rate
+with kept moments". It is the same 1.51× factor on B_K over, say, 289–304 (or c flat from 257),
+read by rule T. Cost: ≈ 1 GPU-hour (B_K↑'s 52 minutes plus records). It could change: whether the
+close-out words (iv)'s finding as "early" or as "a large enough rate". The eigenvector-location
+check (U2) also goes to the close-out, as Blocked 184 (a) said.
 
 ## C8 unit 2, candidate (ii): sharpness, P-SCH9 does not hold (2026-11-27; written 2026-11-29)
 
