@@ -3135,6 +3135,13 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   first BKL run were spent, and the run was stopped unread. The registered hashes were kept by
   wrapping `c8p` (`c8p_fine.py`), not editing it. Rules: **a control that moves an event in time
   moves its save grid with it**, and **a path compared for identity is normalised on both sides**.
+- 2026-11-30, C8′ U1 (#395, `/challenge-pr` finding 1). The write-up said "neither the overshoot's
+  size nor the total drift decides it; its position does". But the late arm's increment (0.155)
+  lay between the two read right after the branch (0.116, none; 0.170, one), so size was not
+  separated. The "too small" cut placed for that purpose sat on the manipulation check's own bar,
+  so it could not fire. Rule: **a control that changes one factor names the other factor it
+  moved too, and a cut meant to guard against it is placed apart from the manipulation check's
+  bar**.
 
 ## 12. Deleted, then needed
 

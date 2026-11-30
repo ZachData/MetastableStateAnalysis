@@ -89,10 +89,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); the rest unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ unit 0"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `891af70664`
+- **Reviewed:** 2026-11-30 · body `9e1589a5ab`
 <!-- /phase-card -->
 
 ## Units
@@ -171,6 +171,64 @@
 | C8′ 0. (a)+(b): the scan, design, rules and code (Blocked 186 (a), the user's) | **done 2026-11-30: nothing computed before the push (`814d2cc`); budget 2 units + close-out; D1–D3 taken by Claude on the user's delegation; U2's entry registered by the user as P-SCH11 (`8f30c15`) before any KU of its arms** | `lit-C8p.md`, `design-C8p.md`, `c8p_rules.py`, `c8p.py`; "C8′ unit 0" below |
 | C8′ 1. (a), the late-overshoot control (GPU) | **done 2026-11-30: R_late "early" (tier 1)**: BKL, B_K↑'s overshoot moved to 289–304, has no transient at any gated τ, at 77–92 % of B_K↑'s increment; H-late passes; late vs a little smaller not separated (`/challenge-pr` on #395) | `c8p_fine.py`; `data/trackC/c8p/2026-11-30-u1f/`; "C8′ unit 1" below |
 | C8′ 2. (b), the collapse's depth (GPU; P-SCH11) | **done 2026-11-30: P-SCH11 does not hold**: B_K↑ has a transient with KU_min 1.095 > θ 0.648; the six other arms sort as U4's | `c8p.py`; `data/trackC/c8p/2026-11-30-u2/`; "C8′ unit 2" below |
+| C8′ (a)+(b) close-out (writing only; next item in STATE, on the user's "move into the next problem automatically") | **done 2026-11-30: closed at its exit and budget (2 units + close-out); two findings; of 8 Parked items 4 carried to ROADMAP §8 C8′ (h), (i) and its harness list, 2 dropped, 2 done; `PROJECT.md` §3.91** | "C8′ (a)+(b) on one page" below |
+
+## C8′ (a)+(b) on one page (closed 2026-11-30)
+
+**Closed at its exit and its budget** (2 units + close-out): U0 the design (#394), U1 (a) and U2
+(b) (#395), and this close-out. Both reads ran by their frozen rules: R_late at tier 1 (D2 (a)) and
+R_depth as P-SCH11 (registered by the user before any KU). 70m only, one run per arm, on C4's
+harness and order. Taken by Claude as the next item in STATE, on the user's instruction to move
+on automatically.
+
+**What it established** (numbers in the unit sections):
+
+| # | finding | label |
+|---|---|---|
+| 1 | B_K↑'s 1.51× overshoot with kept moments gives a transient at 257–272, and none at 289–304, where it moves the weights 77–92 % as far | R_late "early" (tier 1); late vs "a little smaller" not separated |
+| 2 | **P-SCH11 falsified.** B_K↑'s transient comes with KU_min 1.095, above θ 0.648 (B_P's dip is 0.13), on its saved states. The six other arms (F′, F¹′, F_w, A0′, BKO, B_O) sort as U4's split predicted | R_depth "does not hold" |
+
+**For the row's question.** On A0's trained state, C8 found that the first updates' drift decides
+the transient. C8′ adds two things. The same overshoot 32 updates later gives none, which leans to
+"first". The transient there does not need B_P's deep unigram collapse. So the unigram stage is
+neither its clock (C8's (v)) nor a needed depth on a trained state. Apart from B_K↑, every arm
+with a transient dips deeper than every arm without one (13 of U4's and U2's 14 arms). That is a
+post hoc lean, and B_K↑ is the one kept-moments overshoot among them.
+
+**Not established.** Whether an overshoot of BKL's size right after the branch gives a transient
+(the one arm that would separate "late" from "a little smaller"). Where between 273 and 288 "early"
+ends. Whether B_K↑'s KU dips deeper between saved states. What makes the branch's first updates
+special (the moments adapting to the new rate, or the state's distance from A0's). Any of it on
+another init, seed or size.
+
+**Parked and carried, each carried or dropped:**
+1. `lit-C8p.md` Parked (2511.16893's method). **Dropped:** it bore on whether U2's rule had a
+   precedent, and U2 is falsified.
+2. `/challenge-pr` on #394, findings 1, 2 (the resolved root, the moved grid): **done** in
+   `c8p_fine.py` before output.
+3. CodeRabbit on #394's four `c8p.py` holes (a partial prompt set reused without a source check;
+   paths not normalised; `read_depth` not checking the depth files' code and tables; A0′'s records
+   not fingerprinted): **done by hand** for these readings (checked before the read, digest in
+   "C8′ unit 2"). **Carried** to ROADMAP §8 C8′'s harness list, to be fixed before the next harness
+   built on `c8p` freezes.
+4. `/challenge-pr` on #395, finding 1: the size-matched early arm (c ≈ 1.37 over 257–272, to
+   match BKL's increment 0.155; ≈ 1 GPU-h). **Carried to C8′ (h)**, first in its order.
+5. `/challenge-pr` on #395, finding 3: B_K↑ re-saved at every update over 257–272, to see its KU
+   between saves (≈ 20 GPU-min, tier 1). **Carried to C8′ (h)**, beside item 4 (one run gives both
+   if the arm saves every update).
+6. `/challenge-pr` on #395, finding 2 (SMALL redundant with H-late): **disclosed**, nothing to
+   carry. A future cut should be placed apart from its manipulation check.
+7. A branch-relative θ (Q3 on #395). **Dropped:** a rule built after its falsifier was seen would
+   be fit to it.
+8. Where between 273 and 288 "early" ends (a second late position). **Carried to C8′ (i)**,
+   after (h), since (h) decides whether "late" is the right reading at all.
+
+**Units at close:** 2 + close-out, the budget. Decisions: Blocked 186 (a), the user's. D1–D3
+were Claude's on the user's delegation. D4 was the user's ("Register as P-SCH11"), and so was the
+note fix ("Fix the note only"). GPU ≈ 2 h: the stopped first BKL run 40 min, the fine run 57 min,
+the depth measure 12 min.
+
+**Re-run:** `c8p_fine read-late` (U1), `c8p read-depth` (U2); each unit's section names its batch.
 
 ## C8′ unit 2, (b): the collapse's depth, P-SCH11 does not hold (2026-11-30)
 
