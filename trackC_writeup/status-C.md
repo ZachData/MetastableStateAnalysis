@@ -73,6 +73,7 @@
   - C8 U4 (2026-11-29, CPU, tier 1): **(v) broken** at every gated τ. KL to the corpus unigram is lowest at the collapse and rises through the window, with KL to the bigram falling, on F¹ and B_P only. F½'s minimum lags the collapse by 16 updates, and F⅒'s window is ≈ 660 updates after its unigram stage, where neither KL moves. The controls separate the two events (A0) or join them (B_O, B_K) with no transient, and pass V-b too, so the held cells are not support. Post hoc (Parked): the collapse's depth splits transient arms from controls on all 7. (iii) beside — `trackC_writeup/status-C.md` "C8 unit 4"
   - C8 U3 (2026-11-29, GPU; registered as P-SCH10 before any record was read): **P-SCH10 holds.** B_K↑, A0's step 256 with kept moments and its first 16 updates scaled ×1.51 so that its drift matches B_P's, has a transient at every gated τ (onset 280, B_P's). F_w, the init with Adam's moments warmed at rate 0, has one too (onset 40). So the joint reads "large early steps at either state", the frozen label: fresh moments as such are not needed. "Early" is untested, since no arm overshoots late, and F_w's first step is smaller than F's. (viii) B_O has none to 1000. H-w passes, weakly (the replicate spread is 2.8e-8), and H-up passes. Next: Blocked 185 — `trackC_writeup/status-C.md` "C8 unit 3"
   - C8 closed 2026-11-30 at its exit and budget (4 units + close-out; writing only): on a trained state the first 16 updates' drift decides the transient (P-SCH10: kept moments with B_P's drift have it, B_K at 68 % of it has none), so the fresh restart is not needed; from the init every constant-rate arm has one (F, F_w, F½, F⅒) and only the warmup arm none, so there the split is constant rate against a ramp, not step size; neither a sharpness crossing (P-SCH9 falsified) nor the unigram stage's timing ((v) broken) dates the onset; (i) refused at its gate — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
+  - C8′ (h) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): an overshoot of BKL's size right after the branch gives a transient (R_size "timing", by one prompt at one state), so the null 32 updates later is from position, not size; B_K↑ replicates exactly; its KU between saves dips to 0.763, not below θ, and swings by ≈ 1 from update to update — `trackC_writeup/status-C.md` "C8′ (h) on one page (closed 2026-11-30)"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -89,10 +90,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), U1 read: "timing" (BKL's step right after the branch gives a transient; tier 1), B_K↑ replicates, and its KU between saves dips to 0.763, not below θ; (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (i) where "early" ends (273–288), (j) "timing"'s one-prompt margin, (k) the update-to-update KU swing on another trained-state arm, and (c)–(g), unscheduled (Blocked 189) — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `22a4b82a8f`
+- **Reviewed:** 2026-11-30 · body `4744560c83`
 <!-- /phase-card -->
 
 ## Units
@@ -174,6 +175,51 @@
 | C8′ (a)+(b) close-out (writing only; next item in STATE, on the user's "move into the next problem automatically") | **done 2026-11-30: closed at its exit and budget (2 units + close-out); two findings; of 8 Parked items 4 carried to ROADMAP §8 C8′ (h), (i) and its harness list, 2 dropped, 2 done; `PROJECT.md` §3.91** | "C8′ (a)+(b) on one page" below |
 | C8′ (h) 0. the scan addendum, design, rules and code (Blocked 188 (a), Claude's on the user's "do the next 3 items") | **done 2026-11-30: nothing computed before the push (`e97b718`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8ph.md`, `c8ph_rules.py`, `c8ph.py`; "C8′ (h) unit 0" below |
 | C8′ (h) 1. BKM and BKD (GPU, tier 1) | **done 2026-11-30: R_size "timing"** (BKM, BKL's step at 257–272, has a transient at every gated τ, onset 280); **R_rep "replicates"** (BKD's runs are B_K↑'s); **R_dense "not below θ"** (KU_min 0.763 at 263, 0.33 under the saved grid's 1.095) | `c8ph.py`; `data/trackC/c8p/2026-11-30-h/`; "C8′ (h) unit 1" below |
+| C8′ (h) close-out (writing only; the third of the user's "next 3 items") | **done 2026-11-30: closed at its exit and budget (1 unit + close-out); two findings; of 2 Parked items both carried to ROADMAP §8 C8′ (j), (k); `PROJECT.md` §3.92** | "C8′ (h) on one page" below |
+
+## C8′ (h) on one page (closed 2026-11-30)
+
+**Closed at its exit and its budget** (1 unit + close-out): U0 the design (#397), U1 the run and
+the reading (#398), and this close-out. Every reading ran by its frozen rule (`c8ph_rules.py`
+`ee0938889457`, pushed before output), at tier 1 (D2 (a)). 70m only, on C4's harness and order,
+from A0's trained step 256 with its moments kept. Opened by Blocked 188 (a), Claude's on the user's
+"do the next 3 items".
+
+**What it established** (numbers in "C8′ (h) unit 1"):
+
+| # | finding | label |
+|---|---|---|
+| 1 | An overshoot whose 16-update step equals BKL's (0.9988 ×), placed right after the branch (257–272), gives a transient at every gated τ, onset 280. So BKL's null at 289–304 comes from its position, not from its step being smaller. The margin is one prompt at one state (4 of 7 at 304). The transient is ≈ 40 % smaller than B_K↑'s | R_size "timing" (tier 1), qualified by its margin |
+| 2 | B_K↑ re-run replicates exactly (the same runs and sizes; 1.64e-4 apart at 272). Its KU between saves dips to 0.763 at 263, 0.33 under the saved grid's minimum and 0.115 over θ. KU swings by ≈ 1 from one update to the next over 258–264 (low at the odd updates), on BKM too | R_rep "replicates"; R_dense "not below θ" |
+
+**For the row's question.** C8 found that on A0's trained state the first updates' drift decides
+the transient. C8′ (a) found that the same overshoot 32 updates later gives none, but could not
+rule size out. (h) rules it out on the absolute step: with the step held equal, the position
+decides. So "early" now stands as a timing result at tier 1 on one set of runs, by a margin of one
+prompt. What makes the first updates after the branch special is not read. On D1 (b)'s scale, the
+extra over B_K's own step, BKM's is 4.7 % larger than BKL's. So a size threshold inside that gap
+is not excluded.
+
+**Not established.** Where between 273 and 288 "early" ends ((i)). Whether "timing" survives
+another save grid or a D1 (b)-matched arm ((j)). Whether the update-to-update KU swing is general
+on the trained state, which bears on how P-SCH11's sparse-grid minima (B_O, BKO) were read ((k)).
+Why the first updates matter (the moments adapting to the new rate, or the distance from A0's
+state). Any of it on another init, seed or size.
+
+**Parked, each carried or dropped:**
+1. #398 finding 1: a BKM on BKL's finer save grid, or matched on D1 (b)'s scale (c ≈ 1.40), to test
+   the one-prompt margin and the 4.7 % gap (≈ 1 GPU-h). **Carried to ROADMAP §8 C8′ (j).**
+2. #398 finding 2: the odd/even KU swing on another trained-state arm saved at every update (B_O or
+   BKO over 257–272, ≈ 20 GPU-min, tier 1). **Carried to ROADMAP §8 C8′ (k).**
+3. `lit-C8p.md` addendum: no Parked item (no lean). The items carried into (h) (CodeRabbit on #394's
+   holes, #392 and #393's) are closed in `c8ph.py`. The `c2_seeds` refusals were not triggered, and
+   stay in their fifth home (ROADMAP §8 C8′'s harness list).
+
+**Disk.** `Mets_hdd_storage/c8p/h/` holds BKM and BKD (7.1 GB each, kept: (j) and (k) can branch
+from them). Placement accepted its first trial, so no rejected trial was written. The stopped
+pre-review BKD (`h/stopped_BKD_c1.5054_pre397review/`, 5.0 GB, unread) was to be deleted here (the
+design). It is **left in place**: deleting it is the user's call, since it cannot be undone. Nothing
+reads it.
 
 ## C8′ (h) unit 1, BKM and BKD (2026-11-30)
 

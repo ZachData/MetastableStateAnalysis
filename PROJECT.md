@@ -3165,6 +3165,27 @@ existed, and its prediction failed.
 
 ---
 
+## 3.92 Track C's C8′ (h) closed: on a trained state an overshoot right after the branch gives a transient where the same-size step 32 updates later gives none, so position, not size, decides, by a one-prompt margin (2026-11-30)
+
+**`trackC_writeup/status-C.md` "C8′ (h) on one page (closed 2026-11-30)"** holds the numbers. 70m,
+C4's harness and order, one run per arm, tier 1. This settles §3.91's open "late or a little
+smaller" on the absolute step.
+
+- **Position decides on the absolute step.** On A0's trained state with its moments kept, an
+  overshoot sized so that its 16 updates move the weights exactly as far as the late arm's did
+  gives a transient when placed right after the branch. The late arm had none. So §3.90's "first"
+  now stands as a timing result. The margin is one prompt at one state, and on another scale (the
+  extra over the base recipe's own step) the early arm is 4.7 % larger, so a size threshold inside
+  that gap is not excluded.
+- **The earlier overshoot arm replicates exactly** on a re-run (the same transient). Its distance
+  from the unigram distribution, measured at every update, dips deeper between the saved states
+  than on them, but not to the falsified P-SCH11 threshold. It swings by about 1 from one update to
+  the next, so minima read on a sparse grid on the trained state depend partly on which updates
+  were saved.
+- Nothing here reaches `pythia-410m`. What could confirm or break the leans is ROADMAP §8 C8′ (i)–(k).
+
+---
+
 ## 3.91 Track C's C8′ (a)+(b) closed: on a trained state the unigram dip's depth does not sort the arms (P-SCH11 falsified), and an overshoot 32 updates after the branch gives no transient, not told apart from a smaller one (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8′ (a)+(b) on one page (closed 2026-11-30)"** holds the numbers.
