@@ -3165,6 +3165,29 @@ existed, and its prediction failed.
 
 ---
 
+## 3.90 Track C's C8 closed: large early updates suffice for the transient on the init and on a trained state, and neither a sharpness crossing nor the unigram stage dates it (2026-11-30)
+
+**`trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"** holds the numbers. 70m,
+C4's harness and order, one run per arm. P-SCH9 and P-SCH10 were registered before their
+outputs; the rest is tier 1.
+
+- **Large early updates suffice (P-SCH10 held).** A0's trained state at 256, its Adam moments
+  kept, with its first 16 updates at 1.51× the peak so that it drifts as far as a fresh Adam
+  does, has the transient at the fresh restart's onset (280). From the init, Adam's moments
+  warmed before the first update do not remove it (onset 40). Every arm without one had small
+  early updates.
+- **Not shown necessary.** Flat at a tenth of the peak from the init, the transient comes at
+  752–784, long after the early updates. Whether the large updates must be *early* is untested
+  (ROADMAP §8 C8′ (a)).
+- **Sharpness does not date it (P-SCH9 falsified).** Adam's preconditioned sharpness is highest
+  at each restart, before any onset, so a first crossing of 38/η dates the restart at any bar.
+- **The unigram stage does not date it** ((v) broken): its minimum KL to the corpus unigram lags
+  the collapse at half the peak, and comes ≈ 660 updates before the transient at a tenth.
+- (i), loss and grad-norm spikes in a lead window, refused at its gate: the rule cannot see a grad
+  spike where the grad norm falls. Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.89 Track C's C9 closed: the mean's term carries the count's drops on every model, the timeline's order is unread off 410m at Pythia's resolution, and 160m's ten seeds break at 256 (2026-11-26)
 
 **`trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"** holds the numbers; `paper/`
