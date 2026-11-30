@@ -89,10 +89,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`; (b) registered as P-SCH11), the rest unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ unit 0"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); the rest unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ unit 0"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `cd2e02de02`
+- **Reviewed:** 2026-11-30 · body `58d7a50832`
 <!-- /phase-card -->
 
 ## Units
@@ -170,6 +170,43 @@
 | C8 close-out (Blocked 185 (ii) (a), Claude on the user's "do the next 5 items in state") | **done 2026-11-30: writing only; closed at its exit and budget (4 units + close-out); seven findings, P-SCH9 falsified, P-SCH10 held; of 16 Parked items 11 carried to ROADMAP §8 C8′, 3 done, 1 dropped, 1 given a home; `PROJECT.md` §3.90; `/challenge-pr` on #393, findings 1–4 taken** | "C8 on one page" below |
 | C8′ 0. (a)+(b): the scan, design, rules and code (Blocked 186 (a), the user's) | **done 2026-11-30: nothing computed before the push (`814d2cc`); budget 2 units + close-out; D1–D3 taken by Claude on the user's delegation; U2's entry registered by the user as P-SCH11 (`8f30c15`) before any KU of its arms** | `lit-C8p.md`, `design-C8p.md`, `c8p_rules.py`, `c8p.py`; "C8′ unit 0" below |
 | C8′ 1. (a), the late-overshoot control (GPU) | **done 2026-11-30: R_late "early" (tier 1)**: BKL, B_K↑'s overshoot moved to 289–304, has no transient at any gated τ, though it moves 92 % as far; H-late passes | `c8p_fine.py`; `data/trackC/c8p/2026-11-30-u1f/`; "C8′ unit 1" below |
+| C8′ 2. (b), the collapse's depth (GPU; P-SCH11) | **done 2026-11-30: P-SCH11 does not hold**: B_K↑ has a transient with KU_min 1.095 > θ 0.648; the six other arms sort as U4's | `c8p.py`; `data/trackC/c8p/2026-11-30-u2/`; "C8′ unit 2" below |
+
+## C8′ unit 2, (b): the collapse's depth, P-SCH11 does not hold (2026-11-30)
+
+GPU. **Registered as P-SCH11** by the user ("Register as P-SCH11", `8f30c15`; note corrected
+before any KU by the user's "Fix the note only", `1b22aae`). `measure` refused until then. Code
+`c8p.py` `7b3610c11985`, rule `c8p_rules.py` `14cc3e7168da`, `c8_stats.measure_state` unchanged on
+U4's `tables.npz` (`f6f4af8b09ed`). Output `data/trackC/c8p/2026-11-30-u2/` (main tree):
+`depth_<arm>.json` (all seven at the frozen code and tables, every state present, checked before
+the read), `reading_depth.json` `bf9aa1c0f21d`. A0′'s rule-T label came from its records,
+digest `2b982f4f243a` (`c8_read._records_sha` over `c4pc/2026-11-22-u3`, C4's grid). This digest
+is not in `reading_depth.json` (CodeRabbit on #394), so it is recorded here. GPU, 12 min.
+
+| arm | label (rule T, every gated τ) | KU_min (state) | side of θ 0.64844 | beside: er_mid min |
+|---|---|---|---|---|
+| F′ | transient | 0.173 (8) | yes | 1.21 |
+| F¹′ | transient | 0.172 (8) | yes | 1.22 |
+| F_w | transient | 0.201 (12) | yes | 1.27 |
+| **B_K↑** | **transient** | **1.095 (264)** | **no** | 4.52 |
+| A0′ | none | 0.700 (128) | yes | 5.25 |
+| BKO | none | 1.632 (258) | yes | 25.8 |
+| B_O to 1000 | none | 1.059 (258, the seen part) | yes | 8.22 |
+
+**Reading: P-SCH11 does not hold (R_depth "does not hold"); its H0 is met by B_K↑.** B_K↑ has a
+transient (onset 280), but its KL to unigram dips only to 1.09 at 264. B_P's dip in the same
+window is 0.13, and B_O's, with no transient, is 1.06. On A0's trained state, a deep unigram
+collapse is not needed for a transient. The six other arms sort as U4's did, A0′ (0.700) included,
+so on the init side the depth still splits the arms. That half is not registered, and it is
+post hoc, so it is a lean only.
+
+**What it does not establish.** One run per arm. Two of the six arms that sorted are replicates of
+U4's arms (F¹′ of F¹, A0′ of A0), and B_O's minimum was seen, so the init-side split rests on F′,
+F_w and the controls. Nothing here tests whether the dip plays any causal role on the init side.
+B_K↑'s dip at 264 comes before its onset, as the others' do. KU is a mean over predictions on 8 rows.
+
+**Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8p read-depth --out <dir>` (seconds);
+`measure --arm A` (minutes each); the batch `Mets_hdd_storage/c8p/u2_batch.sh`.
 
 ## C8′ unit 1, (a): the late-overshoot control, "early" (2026-11-30)
 
