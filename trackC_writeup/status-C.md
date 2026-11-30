@@ -89,10 +89,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update); (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `d96d9e9ef5`
+- **Reviewed:** 2026-11-30 · body `b2262c4a24`
 <!-- /phase-card -->
 
 ## Units
@@ -172,6 +172,32 @@
 | C8′ 1. (a), the late-overshoot control (GPU) | **done 2026-11-30: R_late "early" (tier 1)**: BKL, B_K↑'s overshoot moved to 289–304, has no transient at any gated τ, at 77–92 % of B_K↑'s increment; H-late passes; late vs a little smaller not separated (`/challenge-pr` on #395) | `c8p_fine.py`; `data/trackC/c8p/2026-11-30-u1f/`; "C8′ unit 1" below |
 | C8′ 2. (b), the collapse's depth (GPU; P-SCH11) | **done 2026-11-30: P-SCH11 does not hold**: B_K↑ has a transient with KU_min 1.095 > θ 0.648; the six other arms sort as U4's | `c8p.py`; `data/trackC/c8p/2026-11-30-u2/`; "C8′ unit 2" below |
 | C8′ (a)+(b) close-out (writing only; next item in STATE, on the user's "move into the next problem automatically") | **done 2026-11-30: closed at its exit and budget (2 units + close-out); two findings; of 8 Parked items 4 carried to ROADMAP §8 C8′ (h), (i) and its harness list, 2 dropped, 2 done; `PROJECT.md` §3.91** | "C8′ (a)+(b) on one page" below |
+| C8′ (h) 0. the scan addendum, design, rules and code (Blocked 188 (a), Claude's on the user's "do the next 3 items") | **done 2026-11-30: nothing computed before the push (`e97b718`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8ph.md`, `c8ph_rules.py`, `c8ph.py`; "C8′ (h) unit 0" below |
+
+## C8′ (h) unit 0, the scan addendum, design and code (2026-11-30)
+
+Writing and code only. Opened by Blocked 188 (a), taken by Claude on the user's "continue from state
+and do the next 3 items" (the recommended option; the user's to overrule). Scan: `lit-C8p.md`
+"Addendum: C8′ (h)" (three searches, snippets; nothing separates an overshoot's timing from its
+size; no lean). Design `design-C8ph.md`; rules `c8ph_rules.py` `ee0938889457`; code `c8ph.py`
+`a1729bc018b1`; tests `tests/test_trackC_c8ph.py` (10). First pushed in `e97b718`, revised in
+`086fe9c` after `/challenge-pr` on #397 (accept with changes, findings 1–5 taken), both before any
+(h) output.
+
+| arm | recipe | read |
+|---|---|---|
+| BKM | A0's 256, kept moments, c_M · 1e-3 on 257–272, then 1e-3 to 384. c_M is placed so the drift at 272 is within 0.00268 of 0.16109 = BKL's absolute 288 → 304 step over A0's ‖θ_256‖ (first guess 1.4227) | H-size (a guard), then rule T on B_K↑'s grid → R_size "timing" / "size" / "mixed" |
+| BKD | B_K↑'s (c = 1.5054), to 384, a save at every update 256–272 | rule T → R_rep (qualifies R_size); H-rep (≤ 0.00536 from B_K↑'s 272), then KU at every update → R_dense |
+
+**Revised on #397, before output.** Finding 1: the first push targeted U1's 0.15529. That is BKL's
+step over its own ‖θ_288‖, 3.7 % larger than A0's, so BKM's step would have been 3.6 % smaller than
+BKL's and the reading would have tilted toward "size". Finding 2: "size" does not make "early"
+unsupported. BKL's step was smaller because it came later. Finding 3: BKD runs on to 384 as B_K↑'s
+only replicate. Finding 4: KU files carry their producers' hashes. CodeRabbit on #394's four `c8p.py`
+holes are closed in `c8ph.py` (roots resolved, partial prompt sets source-checked, KU files checked
+for code, tables and source, every input fingerprinted). A first BKD run began right after the first
+push, under the pre-review code. It was stopped at ≈ 270 with nothing read, and moved to
+`h/stopped_BKD_c1.5054_pre397review/`. GPU ≈ 2.2 h, disk ≈ 13–27 GB to `Mets_hdd_storage/c8p/h/`.
 
 ## C8′ (a)+(b) on one page (closed 2026-11-30)
 
