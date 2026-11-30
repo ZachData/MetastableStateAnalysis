@@ -90,10 +90,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (i) where "early" ends (273–288), (j) "timing"'s one-prompt margin, and (c)–(g), unscheduled (Blocked 189) — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)); (i) where "early" ends (273–288), after (j), and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `9a005e1f7c`
+- **Reviewed:** 2026-11-30 · body `9798b6b42b`
 <!-- /phase-card -->
 
 ## Units
@@ -176,6 +176,27 @@
 | C8′ (h) 0. the scan addendum, design, rules and code (Blocked 188 (a), Claude's on the user's "do the next 3 items") | **done 2026-11-30: nothing computed before the push (`e97b718`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8ph.md`, `c8ph_rules.py`, `c8ph.py`; "C8′ (h) unit 0" below |
 | C8′ (h) 1. BKM and BKD (GPU, tier 1) | **done 2026-11-30: R_size "timing"** (BKM, BKL's step at 257–272, has a transient at every gated τ, onset 280); **R_rep "replicates"** (BKD's runs are B_K↑'s); **R_dense "not below θ"** (KU_min 0.763 at 263, 0.33 under the saved grid's 1.095) | `c8ph.py`; `data/trackC/c8p/2026-11-30-h/`; "C8′ (h) unit 1" below |
 | C8′ (h) close-out (writing only; the third of the user's "next 3 items") | **done 2026-11-30: closed at its exit and budget (1 unit + close-out); two findings; of 2 Parked items 1 carried to ROADMAP §8 C8′ (j), 1 dropped (it moves no decision; its caveat goes on C8′'s harness list); `PROJECT.md` §3.92; `/challenge-pr` on #399, findings 1–4 taken** | "C8′ (h) on one page" below |
+| C8′ (j) 0. the scan addendum, design, rules and code (Blocked 189 (a), the user's) | **done 2026-11-30: nothing computed before the push (`05743a7`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8pj.md`, `c8pj_rules.py`, `c8pj.py`; "C8′ (j) unit 0" below |
+
+## C8′ (j) unit 0, the scan addendum, design and code (2026-11-30)
+
+Writing and code only. Opened by Blocked 189 (a), the user's ("open C8′ (j)"). Scan: `lit-C8p.md`
+"Addendum: C8′ (j)" (two searches, snippets; nothing separates an overshoot's timing from its size;
+sparse saves are known to hide short transitions, informally; no lean). Design `design-C8pj.md`;
+rules `c8pj_rules.py` `61e05e9c6d8f`; code `c8pj.py` `7df0b4c9d2ea`; tests `tests/test_trackC_c8pj.py`
+(10, one a known answer on (h)'s records). `c8ph.py` is not edited (its hash is in (h)'s records).
+
+| arm | recipe | read |
+|---|---|---|
+| BKX | A0's 256, kept moments, c_X · 1e-3 on 257–272, then 1e-3 to 384. c_X is placed so the drift at 272 is within 0.00055 of 0.158882 = (B_K's 256 → 272 step 28.420 + BKL's absolute extra over B_K at 289–304, 10.532) over A0's ‖θ_256‖ (first guess 1.4038). Saves B_K↑'s grid ∪ BKL's | H-size_X (a guard); rule T on B_K↑'s grid → R_scale; on the finer grid → R_grid; R_j |
+
+The tolerance is a quarter of the gap between (h)'s target and this one, since (h)'s 0.00268 is wider
+than the gap (0.0022) and would have accepted BKM again. **Known answer:** the new margin code (beside,
+never read) returns 1 prompt, with 4 of 7 at 304, on BKM's records, as (h)'s close-out reported.
+GPU ≈ 1.2 h, ≈ 6–13 GB to `Mets_hdd_storage/c8p/j/`.
+
+**Re-run:** `python -m trackC_writeup.c8pj place --out <dir>`, then `train --out`, `hcheck`, `records`,
+`read` (module docstring).
 
 ## C8′ (h) on one page (closed 2026-11-30)
 
