@@ -74,7 +74,7 @@
   - C8 U3 (2026-11-29, GPU; registered as P-SCH10 before any record was read): **P-SCH10 holds.** B_K↑, A0's step 256 with kept moments and its first 16 updates scaled ×1.51 so that its drift matches B_P's, has a transient at every gated τ (onset 280, B_P's). F_w, the init with Adam's moments warmed at rate 0, has one too (onset 40). So the joint reads "large early steps at either state", the frozen label: fresh moments as such are not needed. "Early" is untested, since no arm overshoots late, and F_w's first step is smaller than F's. (viii) B_O has none to 1000. H-w passes, weakly (the replicate spread is 2.8e-8), and H-up passes. Next: Blocked 185 — `trackC_writeup/status-C.md` "C8 unit 3"
   - C8 closed 2026-11-30 at its exit and budget (4 units + close-out; writing only): on a trained state the first 16 updates' drift decides the transient (P-SCH10: kept moments with B_P's drift have it, B_K at 68 % of it has none), so the fresh restart is not needed; from the init every constant-rate arm has one (F, F_w, F½, F⅒) and only the warmup arm none, so there the split is constant rate against a ramp, not step size; neither a sharpness crossing (P-SCH9 falsified) nor the unigram stage's timing ((v) broken) dates the onset; (i) refused at its gate — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
   - C8′ (h) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): an overshoot of BKL's size right after the branch gives a transient (R_size "timing", by one prompt at one state), so the null 32 updates later is from position, not from that step being smaller, and position matters beyond the step's size; B_K↑ replicates exactly; its KU between saves dips to 0.763, not below θ, and swings by ≈ 1 from update to update — `trackC_writeup/status-C.md` "C8′ (h) on one page (closed 2026-11-30)" (weakened by (j): "Corrections received", 2026-11-30)
-  - C8′ (j) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): BKX, an overshoot at BKL's step (ratio scale; 0.982 × absolute) right after the branch, reads "none" on the grid matched by offset to BKL's, as BKL did, so (h)'s "timing" at BKL's size rests on BKM's one prompt; on the unmatched finer grid, a run at exactly the minimum span, by one prompt. Rule T's span cliff decided both (h) and (j); a read without it is ROADMAP §8 C8′ (k) — `trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"
+  - C8′ (j) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): BKX, an overshoot at BKL's step (ratio scale; 0.982 × absolute) right after the branch, reads "none" on the grid matched by offset to BKL's, as BKL did; with BKM (0.999 × absolute) reading "timing", rule T's label flips inside a 1.8 % step band around BKL's size, by one prompt, so whether an early arm at BKL's size has a transient depends on the scale; on the unmatched finer grid, a run at exactly the minimum span, by one prompt. Rule T's span cliff decided both (h) and (j); a read without it is ROADMAP §8 C8′ (k) — `trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -94,7 +94,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `7ca4e8fd9d`
+- **Reviewed:** 2026-11-30 · body `5a0748e6de`
 <!-- /phase-card -->
 
 ## Units
@@ -197,16 +197,20 @@ the next item (Blocked 190), not run here.
 | 1 | An overshoot at BKL's step on the ratio scale (0.982 × BKL's absolute step, 0.983 × BKM's), right after the branch, reads "none" on B_K↑'s grid, the grid matched by offset to BKL's, exactly as BKL did: 304 holds 3 of 7, so the majority run 280–288 spans 8, under `SPAN_MIN` 16 | R_scale "none at the matched size" |
 | 2 | On the finer grid (B_K↑'s ∪ BKL's) 289–296 hold majorities and the run 280–296 spans exactly 16, margin one prompt, at every gated τ. That grid has no matched BKL window (321–328 unsaved), so it reads the grid, not timing | R_grid "on the finer grid only"; R_j "timing on the finer grid only" |
 
-**For the row's question.** (h) read "timing" from BKM, an arm 1.8 % larger in absolute step than
-BKX, by one prompt at 304. BKX, at BKL's size, reads as BKL did. So on the matched grid rule T's
-early/late difference at BKL's size rests on BKM's one prompt, and (h)'s "position matters beyond
-the step's size" is weakened to that, not refuted ("Corrections received", this date). What
-remains beyond the one prompt is in counts rule T does not read: BKX holds a majority at 10 of
-the finer grid's 13 states from 280 to 368 (4 of 6 on B_K↑'s grid), BKL never more than 3 of 7
-at any state ("C8′ (h) unit 1"). Both (h) and (j)
-were decided at rule T's span cutoff by one prompt, and a 2 % change in step moved the label. So
-rule T, a presence rule with a 16-update cliff, cannot word "early" at this size; a graded read of
-the same records is the next item (C8′ (k)).
+**For the row's question.** "BKL's size" has two readings, and the arms sit on either side of
+it (corrected after `/challenge-pr` on #402, finding 1). In absolute step, (h)'s scale, BKX is
+0.982 × BKL's, BKM 0.999 ×; on the ratio scale, (j)'s, BKX is 1.001 ×, BKM ≈ 1.018 ×. Rule T reads
+BKX "none" and BKM "timing" on the matched grid. So on the absolute scale an early arm at BKL's
+size still reads "timing" (BKM), and one 1.8 % smaller reads "none"; on the ratio scale an early
+arm at BKL's size reads "none" (BKX), and one 1.8 % larger reads "timing". Neither scale is
+canonical. Either way rule T's early/late label flips inside a 1.8 % band around BKL's step, by
+one prompt, so (h)'s "position matters beyond the step's size" is weakened to that, not refuted
+("Corrections received", this date). The counts rule T does not read differ, but post hoc and
+unread by any rule: BKX holds a majority at 4 of B_K↑'s grid's 6 states from 280 to 352 at τ ≤ 1e-4
+(2 of 6 at 3e-4), and at 10 of the finer grid's 13 to 368 (6 of 13 at 3e-4); BKL never more than 3
+of 7 at any state ("C8′ (h) unit 1"). Both (h) and (j) were decided at rule T's span cutoff by one
+prompt. So rule T, a presence rule with a 16-update cliff, cannot word "early" at this size. A
+graded read of the same records, with a null and controls, is the next item (C8′ (k)).
 
 **Not established.** Whether early and late differ at BKL's size on any reading without the span
 cutoff (post hoc; the records exist). Whether BKM's "timing" survives the finer grid (D1 (d), not
@@ -214,18 +218,25 @@ run). Whether a late arm on the finer grid would also show a run. Where "early" 
 it on a second run, another init, seed or size.
 
 **Parked, each carried or dropped:**
-1. (U1 Parked 3) **A read without the span cutoff** on BKL, BKM, BKX (B_K↑ and B_K beside): a
-   graded statistic over the per-state counts or summed sizes already in the records, on the grid
-   the arms share by offset. No GPU, post hoc, tier 1, its rule fixed and pushed before it is
-   computed. **Carried to ROADMAP §8 C8′ (k), first.** Decision: how C8′'s "early" is worded at
-   BKL's size (`PROJECT.md` §3.92's headline).
+1. (U1 Parked 3) **A read without the span cutoff** on BKL, BKM, BKX (B_K↑ and B_K beside), on the
+   grid the arms share by offset. No GPU, tier 1, post hoc on counts this close-out has already
+   described, so its design fixes before anything is computed (#402, finding 2): the unit of
+   inference (a per-prompt statistic, e.g. majority-state count or summed size over the shared
+   states, each prompt one unit), a permutation null over prompts' arm labels, a planted null
+   (B_K↑ against its replicate BKD must read "not separated") and a positive control (B_K↑
+   against BKL must read "separated"), and the output that reads "not separated". If either
+   control fails, (k) is reported as descriptive and words nothing. **Carried to ROADMAP §8 C8′
+   (k), first.** Decision: how C8′'s "early" is worded near BKL's size (`PROJECT.md` §3.92's
+   headline).
 2. (U1 Parked 1 and 2) **A finer-grid pair**: BKM re-run on the finer grid (D1 (d), offered at U0,
    not taken) and BKL re-run saved at 321–328, so the finer grid has an early and a matched late
-   arm (≈ 1.2 GPU-h together). **Carried to ROADMAP §8 C8′ (l), only after (k)**, as one item: BKM
-   alone tests the grid on the early side only, and BKL alone leaves BKM's size unmatched on that
-   grid. Decision: whether a finer-grid reading of "early" holds against a matched late arm. It
-   waits on (k) because rule T would read it at the same one-prompt cliff (#401, finding 4); if
-   (k)'s statistic separates the arms on the shared grid, (l) can be dropped there.
+   arm (≈ 1.2 GPU-h together). **Carried to ROADMAP §8 C8′ (l)** as one item: BKM alone tests the
+   grid on the early side only, and BKL alone leaves BKM's size unmatched on that grid. It is read
+   by (k)'s statistic, not by rule T (#402, finding 3: read by rule T it would sit at the same
+   one-prompt cliff whatever (k) found). It runs only if (k) reads "not separated" on the 6 shared
+   states and its power check says more states could change that; if (k) separates the arms, (l)
+   is dropped at (k)'s close. Decision: whether "not separated" on the shared grid is a lack of
+   states or a lack of effect.
 3. (U0 scan addendum) no lean, so no Parked item.
 
 **Disk.** `Mets_hdd_storage/c8p/j/` holds BKX's 21 saves (6.3 GB, kept as the records' source; (k)
@@ -5181,7 +5192,7 @@ ROADMAP row carried it. Inputs read: the one-page closes of A3, A5, S1 and S2 an
 
 ## Corrections received
 
-- 2026-11-30 (C8′ (j) close-out): C8′ (h)'s finding 1 and `PROJECT.md` §3.92 ("position matters beyond the step's size", R_size "timing") are weakened, not refuted. BKX, an overshoot at BKL's step on the ratio scale (0.982 × BKL's absolute step, 0.983 × BKM's) right after the branch, reads "none" by rule T on B_K↑'s grid, matched by offset to BKL's, as BKL did. So at BKL's size the early/late difference rule T sees rests on BKM's one prompt at 304. Stales (h)'s card line and §3.92. Pointer: "C8′ (j) on one page", "C8′ (j) unit 1".
+- 2026-11-30 (C8′ (j) close-out; scale named after `/challenge-pr` on #402, finding 1): C8′ (h)'s finding 1 and `PROJECT.md` §3.92 ("position matters beyond the step's size", R_size "timing") are weakened, not refuted. BKX, an overshoot at BKL's step on the ratio scale (0.982 × BKL's absolute step, 0.983 × BKM's) right after the branch, reads "none" by rule T on B_K↑'s grid, matched by offset to BKL's, as BKL did. On (h)'s absolute scale BKM (0.999 ×) still reads "timing"; on the ratio scale BKX (1.001 ×) reads "none". So rule T's early/late label flips inside a 1.8 % step band around BKL's size, by one prompt at 304, and whether an early arm *at* BKL's size has a transient depends on the scale. Stales (h)'s card line and §3.92. Pointer: "C8′ (j) on one page", "C8′ (j) unit 1".
 - 2026-11-30 (C8′ (j) U0, `/challenge-pr` on #400, finding 4): C8′ (h)'s close-out kept BKM and BKD (`Mets_hdd_storage/c8p/h/`, 14 GB) because "(j) can branch from them". They hold weights only, with one optimizer state at 384, so nothing branches from them exactly; (j)'s BKX starts from A0's 256 and does not read them. Kept only as (h)'s records' sources; deleting them is the user's call. Pointer: `design-C8pj.md` "Exit condition and budget".
 - 2026-11-15 (training-symmetry §8.4; rewritten after `/challenge-pr` on #354, finding 1): `c6_schedule.lr`, and its restatements in `c4_train.lr_pythia`, `c6_warmup.py` and `tools/math_checks/c6_bands.py`, decay by a cosine *to* `min_lr` over T − W, which is today's NeoX; the released weights' zero-gradient embedding rows read the schedule these runs trained under as max(`min_lr`, peak/2 · (1 + cos(π(i − W)/T))) at λ = 0.0995–0.1001 on every checkpoint from 512 (`pythia-70m`, `pythia-410m`) and 0.0998–0.1007 on `pythia-70m-warmup01` (W 14 300). The two forms agree in the summed rate within 0.01 % to 8000 and 0.11 % to 20 000, and differ by 1.4 % at 64 000 and 6.2 % at 143 000. **What moves:** C6 U0's schedule check reads intervals to 143 000, and its H0 statistic goes from 0.156 to 0.197 against the threshold 0.223, so H0 is still confirmed, with a third of its margin (`python tools/ts_weights.py c6-h0`). **What does not:** C6's, C4's and C4′'s bands and labels, all read at steps ≤ 20 000, and C4's A0 arm to 4000 (the rate differs by under 0.01 % there). The code is left as frozen under its hashes. Pointer: `MATH_TRAINING_SYMMETRY.md` §8.4, `tools/ts_weights.py`.
 - 2026-11-14 (C4 close-out): C4 U3 reported its exit met without the induction witness that `design-C4.md` "Readings and outcomes" names beside R1–R3 (F never read; A0 only to 1000, from U1). Run at the close-out: induction's half-rise is 768 on A0 and 320 on F, so on F it does not share a step with the centred date (48) as it does on Pythia's schedule. No label changes — "C4 on one page (closed 2026-11-14)", item 9.
