@@ -92,7 +92,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update); (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `35fdd27808`
+- **Reviewed:** 2026-11-30 · body `b2262c4a24`
 <!-- /phase-card -->
 
 ## Units
@@ -179,19 +179,25 @@
 Writing and code only. Opened by Blocked 188 (a), taken by Claude on the user's "continue from state
 and do the next 3 items" (the recommended option; the user's to overrule). Scan: `lit-C8p.md`
 "Addendum: C8′ (h)" (three searches, snippets; nothing separates an overshoot's timing from its
-size; no lean). Design `design-C8ph.md`; rules `c8ph_rules.py` `20d6892017aa`; code `c8ph.py`
-`741f514a9625`; tests `tests/test_trackC_c8ph.py` (8). All pushed in `e97b718` before any (h) output.
+size; no lean). Design `design-C8ph.md`; rules `c8ph_rules.py` `ee0938889457`; code `c8ph.py`
+`a1729bc018b1`; tests `tests/test_trackC_c8ph.py` (10). First pushed in `e97b718`, revised in
+`086fe9c` after `/challenge-pr` on #397 (accept with changes, findings 1–5 taken), both before any
+(h) output.
 
 | arm | recipe | read |
 |---|---|---|
-| BKM | A0's 256, kept moments, c_M · 1e-3 on 257–272 (c_M placed: drift at 272 within 0.00268 of BKL's 0.15529; first guess 1.3684), then 1e-3 to 384 | H-size, then rule T on B_K↑'s grid → R_size "timing" / "size" / "mixed" |
-| BKD | B_K↑'s (c = 1.5054), to 272, a save at every update | H-rep (≤ 0.00536 from B_K↑'s 272), then KU at every update → R_dense |
+| BKM | A0's 256, kept moments, c_M · 1e-3 on 257–272, then 1e-3 to 384. c_M is placed so the drift at 272 is within 0.00268 of 0.16109 = BKL's absolute 288 → 304 step over A0's ‖θ_256‖ (first guess 1.4227) | H-size (a guard), then rule T on B_K↑'s grid → R_size "timing" / "size" / "mixed" |
+| BKD | B_K↑'s (c = 1.5054), to 384, a save at every update 256–272 | rule T → R_rep (qualifies R_size); H-rep (≤ 0.00536 from B_K↑'s 272), then KU at every update → R_dense |
 
-CodeRabbit on #394's four `c8p.py` holes are closed in `c8ph.py` (roots resolved, partial prompt
-sets source-checked, KU files checked for code, tables and source, every input fingerprinted).
-BKD's training (checkpoints only) began right after the push and before `/challenge-pr`. It reads
-nothing, and placement waits for the review. GPU ≈ 1.3 h, disk ≈ 11–17 GB to
-`Mets_hdd_storage/c8p/h/`.
+**Revised on #397, before output.** Finding 1: the first push targeted U1's 0.15529. That is BKL's
+step over its own ‖θ_288‖, 3.7 % larger than A0's, so BKM's step would have been 3.6 % smaller than
+BKL's and the reading would have tilted toward "size". Finding 2: "size" does not make "early"
+unsupported. BKL's step was smaller because it came later. Finding 3: BKD runs on to 384 as B_K↑'s
+only replicate. Finding 4: KU files carry their producers' hashes. CodeRabbit on #394's four `c8p.py`
+holes are closed in `c8ph.py` (roots resolved, partial prompt sets source-checked, KU files checked
+for code, tables and source, every input fingerprinted). A first BKD run began right after the first
+push, under the pre-review code. It was stopped at ≈ 270 with nothing read, and moved to
+`h/stopped_BKD_c1.5054_pre397review/`. GPU ≈ 2.2 h, disk ≈ 13–27 GB to `Mets_hdd_storage/c8p/h/`.
 
 ## C8′ (a)+(b) on one page (closed 2026-11-30)
 

@@ -3142,6 +3142,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   so it could not fire. Rule: **a control that changes one factor names the other factor it
   moved too, and a cut meant to guard against it is placed apart from the manipulation check's
   bar**.
+- 2026-11-30, C8′ (h) U0 (#397, `/challenge-pr` finding 1). The size-matched arm was to match BKL's
+  "increment 0.155", which is BKL's step over its *own* ‖θ_288‖. Placement measures over A0's
+  ‖θ_256‖, which is 3.7 % smaller, so the matched step would have been 3.6 % short of BKL's and the
+  reading would have tilted toward "size". U1's beside ratio 0.916 (BKL's step over B_K↑'s) mixed the
+  same two bases; in absolute terms it is 0.950. The review caught it before any trial. A first BKD
+  run had already started (checkpoints only, nothing read) and was stopped to take finding 3.
+  Rule: **a relative quantity carried from one arm to another names its base, and a match is made
+  on one base**.
 
 ## 12. Deleted, then needed
 
