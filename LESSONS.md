@@ -3112,6 +3112,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   statistic (`m_fall_at_drops`, 1.0 on every model); M is §4's stronger "more than half the drop".
   The reader had paraphrased the sentence from memory. Rule: **a result said to break a paper
   sentence quotes the sentence from `paper/` and names the record field that tests it.**
+- 2026-11-30, C8 U3 (#392, CodeRabbit). CodeRabbit found three holes in the harness: `r_iv`
+  returns "holds" on an empty gate, the records cache skips files without checking the trial,
+  and an orphaned checkpoint blocks a resume. It found them only after the read. By then the
+  code's hashes were in P-SCH10, so they could be disclosed but not fixed. The reading fell into
+  none of them. CodeRabbit first saw the code at the PR, which opened after the read: the freeze
+  commit (`6e28cb1`) had no PR. Rule: **a harness whose hash will be registered gets a review
+  (a draft PR with `@coderabbitai review`, or `/code-review`) at its freeze commit, before the
+  registration.**
 
 ## 12. Deleted, then needed
 
