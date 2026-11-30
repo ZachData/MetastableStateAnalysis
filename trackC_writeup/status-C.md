@@ -92,7 +92,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); the rest unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ unit 0"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `58d7a50832`
+- **Reviewed:** 2026-11-30 · body `891af70664`
 <!-- /phase-card -->
 
 ## Units
@@ -169,7 +169,7 @@
 | C8 4. candidates (v) and (iii) (CPU; run beside U3) | **done 2026-11-29: (v) broken (tier 1)**: held on F¹ and B_P (V-b passes on the controls too, so not support), broken on F½ (KL to unigram lowest 4 states after the collapse) and F⅒ (its window ≈ 660 updates after the unigram stage, KU and KB both flat); (iii) beside | `c8_stats.py`, `c8_stats_rules.py`; `data/trackC/c8/2026-11-29-u4/`; "C8 unit 4" below |
 | C8 close-out (Blocked 185 (ii) (a), Claude on the user's "do the next 5 items in state") | **done 2026-11-30: writing only; closed at its exit and budget (4 units + close-out); seven findings, P-SCH9 falsified, P-SCH10 held; of 16 Parked items 11 carried to ROADMAP §8 C8′, 3 done, 1 dropped, 1 given a home; `PROJECT.md` §3.90; `/challenge-pr` on #393, findings 1–4 taken** | "C8 on one page" below |
 | C8′ 0. (a)+(b): the scan, design, rules and code (Blocked 186 (a), the user's) | **done 2026-11-30: nothing computed before the push (`814d2cc`); budget 2 units + close-out; D1–D3 taken by Claude on the user's delegation; U2's entry registered by the user as P-SCH11 (`8f30c15`) before any KU of its arms** | `lit-C8p.md`, `design-C8p.md`, `c8p_rules.py`, `c8p.py`; "C8′ unit 0" below |
-| C8′ 1. (a), the late-overshoot control (GPU) | **done 2026-11-30: R_late "early" (tier 1)**: BKL, B_K↑'s overshoot moved to 289–304, has no transient at any gated τ, though it moves 92 % as far; H-late passes | `c8p_fine.py`; `data/trackC/c8p/2026-11-30-u1f/`; "C8′ unit 1" below |
+| C8′ 1. (a), the late-overshoot control (GPU) | **done 2026-11-30: R_late "early" (tier 1)**: BKL, B_K↑'s overshoot moved to 289–304, has no transient at any gated τ, at 77–92 % of B_K↑'s increment; H-late passes; late vs a little smaller not separated (`/challenge-pr` on #395) | `c8p_fine.py`; `data/trackC/c8p/2026-11-30-u1f/`; "C8′ unit 1" below |
 | C8′ 2. (b), the collapse's depth (GPU; P-SCH11) | **done 2026-11-30: P-SCH11 does not hold**: B_K↑ has a transient with KU_min 1.095 > θ 0.648; the six other arms sort as U4's | `c8p.py`; `data/trackC/c8p/2026-11-30-u2/`; "C8′ unit 2" below |
 
 ## C8′ unit 2, (b): the collapse's depth, P-SCH11 does not hold (2026-11-30)
@@ -196,7 +196,10 @@ is not in `reading_depth.json` (CodeRabbit on #394), so it is recorded here. GPU
 **Reading: P-SCH11 does not hold (R_depth "does not hold"); its H0 is met by B_K↑.** B_K↑ has a
 transient (onset 280), but its KL to unigram dips only to 1.09 at 264. B_P's dip in the same
 window is 0.13, and B_O's, with no transient, is 1.06. On A0's trained state, a deep unigram
-collapse is not needed for a transient. The six other arms sort as U4's did, A0′ (0.700) included,
+collapse is not seen on B_K↑'s saved states before its transient (revised after `/challenge-pr` on
+#395, finding 3). Its KU is 2.156, 1.095 and 1.361 at 260, 264 and 268, with no state between, so a
+deeper minimum between saves is not ruled out. B_P's grid is the same, and there the dip shows at
+260–268. P-SCH11 is scored as registered. The six other arms sort as U4's did, A0′ (0.700) included,
 so on the init side the depth still splits the arms. That half is not registered, and it is
 post hoc, so it is a lean only.
 
@@ -220,7 +223,7 @@ records. The logged rate is 1.5054e-3 on 289–304 only. The stopped first run (
 | check | value |
 |---|---|
 | H-late | **pass**: BKL's 288 → 304 drift 0.1553 against B_K's 0.1139 (gap 0.0414), BKL vs B_K at 288 0.00093 |
-| beside: the overshoot's size | BKL's 16-update increment is 0.916 of B_K↑'s first-16 (0.1695), above SMALL 0.684 |
+| beside: the overshoot's size | BKL's 16-update increment 0.1553 is 0.916 of B_K↑'s first-16 (0.1695), above SMALL 0.684; as the extra over B_K in the same span, 0.0414 against B_K↑'s 0.0536 (0.77) |
 | beside: total drift from A0's 256 | BKL 0.326 at 304, B_K 0.288 at 304, B_P 0.170 at 272 |
 
 | τ | BKL by rule T (256–384, fine grid) |
@@ -232,9 +235,16 @@ records. The logged rate is 1.5054e-3 on 289–304 only. The stopped first run (
 **Reading (tier 1): R_late "early: the same overshoot 32 updates later gives none"**, and
 `R_late_final` is the same, since the increment is above SMALL. On A0's trained state with its
 moments kept, the 1.51× overshoot that gives a transient over 257–272 (B_K↑, onset 280) gives none
-over 289–304. There it moves the weights 92 % as far, and BKL's total drift from 256 is twice B_P's
-at its onset. So neither the overshoot's size nor the total drift decides the transient. Its
-position after the branch does: the lean from C8's close is now a tier-1 reading.
+over 289–304. **Revised after `/challenge-pr` on #395, findings 1–2:** the first push said "neither
+the overshoot's size nor the total drift decides it; its position does", and that was wrong about
+size. Right after the branch only two increments have been read: B_K's 0.1159 (none) and B_K↑'s
+0.1695 (a transient). BKL's 0.1553 lies between them, so a 0.155 increment right after the branch
+is untested, and "late" is not separated from "a little smaller". What U1 shows: **the overshoot
+that gives a transient at 257–272 gives none at 289–304, at 77–92 % of its size.** The total drift
+was already ruled out by B_K in C8. SMALL cannot fire whenever H-late passes, since its bar (0.1159,
+B_K's own increment) is H-late's (0.1148) to within the noise. It added no protection. Both rules
+are frozen, so this is disclosed, not changed. The size-matched early arm (c ≈ 1.37 over 257–272,
+≈ 1 GPU-h) would separate the two. It is Parked to C8′'s close-out, since the budget is spent.
 
 **What it does not establish.** One late position, 32 updates after the branch: "early" means "not
 by 289", not a deadline. Whether 273–288 would still give one is open. One run per arm. Through 288
