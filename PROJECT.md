@@ -3165,20 +3165,22 @@ existed, and its prediction failed.
 
 ---
 
-## 3.90 Track C's C8 closed: large early updates suffice for the transient on the init and on a trained state, and neither a sharpness crossing nor the unigram stage dates it (2026-11-30)
+## 3.90 Track C's C8 closed: on a trained state the first updates' drift decides the transient, from the init every constant rate makes one, and neither a sharpness crossing nor the unigram stage dates it (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"** holds the numbers. 70m,
 C4's harness and order, one run per arm. P-SCH9 and P-SCH10 were registered before their
 outputs; the rest is tier 1.
 
-- **Large early updates suffice (P-SCH10 held).** A0's trained state at 256, its Adam moments
-  kept, with its first 16 updates at 1.51× the peak so that it drifts as far as a fresh Adam
-  does, has the transient at the fresh restart's onset (280). From the init, Adam's moments
-  warmed before the first update do not remove it (onset 40). Every arm without one had small
-  early updates.
-- **Not shown necessary.** Flat at a tenth of the peak from the init, the transient comes at
-  752–784, long after the early updates. Whether the large updates must be *early* is untested
-  (ROADMAP §8 C8′ (a)).
+- **On a trained state, the first 16 updates' drift decides it (P-SCH10 held).** A0's state at
+  256, its Adam moments kept, with its first 16 updates at 1.51× the peak so that it drifts as
+  far as a fresh Adam does, has the transient at the fresh restart's onset (280). Without the
+  overshoot it drifts 68 % as far and has none. So the restart is not needed. How large a drift
+  is enough is not placed.
+- **From the init, every constant rate makes one**: the peak with fresh or warmed moments, half
+  the peak, and a tenth (at 752–784, long after its first updates). Only the warmup arm has
+  none, so there the split is a constant rate against a ramp, not the step size.
+- **A lean that the drift must be early**, untested: the trained state reaches the same total
+  drift by 320 and the warmup arm the peak at 1430, both with none (ROADMAP §8 C8′ (a)).
 - **Sharpness does not date it (P-SCH9 falsified).** Adam's preconditioned sharpness is highest
   at each restart, before any onset, so a first crossing of 38/η dates the restart at any bar.
 - **The unigram stage does not date it** ((v) broken): its minimum KL to the corpus unigram lags

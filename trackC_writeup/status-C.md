@@ -72,7 +72,7 @@
   - C8 U2 (2026-11-27, GPU; registered as P-SCH9 before any λ): **P-SCH9 does not hold** ("crosses, not at the onset" at every τ). The gates pass and the premise holds. λ_P is highest at each re-run's start (F2 156× at step 20, BP2 523× at 257, both before the window), so at any bar a first crossing dates the restart, not the onset. BK2's 7.6× at 256 is 1.36× A0's own threshold there (rate 1.79e-4), so its premise contradicted the bar's theory. An instrument bias at small v is untested. Next: Blocked 184 (decided (a), U3) — `trackC_writeup/status-C.md` "C8 unit 2"
   - C8 U4 (2026-11-29, CPU, tier 1): **(v) broken** at every gated τ. KL to the corpus unigram is lowest at the collapse and rises through the window, with KL to the bigram falling, on F¹ and B_P only. F½'s minimum lags the collapse by 16 updates, and F⅒'s window is ≈ 660 updates after its unigram stage, where neither KL moves. The controls separate the two events (A0) or join them (B_O, B_K) with no transient, and pass V-b too, so the held cells are not support. Post hoc (Parked): the collapse's depth splits transient arms from controls on all 7. (iii) beside — `trackC_writeup/status-C.md` "C8 unit 4"
   - C8 U3 (2026-11-29, GPU; registered as P-SCH10 before any record was read): **P-SCH10 holds.** B_K↑, A0's step 256 with kept moments and its first 16 updates scaled ×1.51 so that its drift matches B_P's, has a transient at every gated τ (onset 280, B_P's). F_w, the init with Adam's moments warmed at rate 0, has one too (onset 40). So the joint reads "large early steps at either state", the frozen label: fresh moments as such are not needed. "Early" is untested, since no arm overshoots late, and F_w's first step is smaller than F's. (viii) B_O has none to 1000. H-w passes, weakly (the replicate spread is 2.8e-8), and H-up passes. Next: Blocked 185 — `trackC_writeup/status-C.md` "C8 unit 3"
-  - C8 closed 2026-11-30 at its exit and budget (4 units + close-out; writing only): every arm with a transient had large updates in its first ~16 steps, and every arm without one had small ones, so large early updates suffice on the init and on a trained state; they are not shown necessary (F⅒'s comes at 752–784 at a tenth of the peak); neither a sharpness crossing (P-SCH9 falsified) nor the unigram stage's timing ((v) broken) dates the onset; (i) refused at its gate — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
+  - C8 closed 2026-11-30 at its exit and budget (4 units + close-out; writing only): on a trained state the first 16 updates' drift decides the transient (P-SCH10: kept moments with B_P's drift have it, B_K at 68 % of it has none), so the fresh restart is not needed; from the init every constant-rate arm has one (F, F_w, F½, F⅒) and only the warmup arm none, so there the split is constant rate against a ramp, not step size; neither a sharpness crossing (P-SCH9 falsified) nor the unigram stage's timing ((v) broken) dates the onset; (i) refused at its gate — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -89,10 +89,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether large early updates are needed, or only "early" (the late-overshoot control first); what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `21f03f252a`
+- **Reviewed:** 2026-11-30 · body `9c25c05d63`
 <!-- /phase-card -->
 
 ## Units
@@ -167,7 +167,7 @@
 | C8 2. candidate (ii), sharpness (GPU) | **done 2026-11-27: P-SCH9 does not hold** (λ_P highest at each re-run's start, so a first crossing dates the restart at any bar); gates pass; Blocked 183 (a); Blocked 184 | `c8_train.py`, `c8_sharp.py`, `c8_sharp_rules.py`; `data/trackC/c8/2026-11-27-u2/`; "C8 unit 2" below |
 | C8 3. candidate (iv), the causal arms, with (viii) (GPU) | **done 2026-11-29: P-SCH10 holds** (B_K↑, kept moments with its first 16 steps ×1.51, has a transient at every gated τ, onset 280); F_w (warm moments at the init) has one too, onset 40, so the joint reads "large early steps at either state"; (viii) B_O none to 1000; H-w, H-up pass; D5 does not run | `c8_causal.py`, `c8_causal_rules.py`; `data/trackC/c8/2026-11-29-u3/`; "C8 unit 3" below |
 | C8 4. candidates (v) and (iii) (CPU; run beside U3) | **done 2026-11-29: (v) broken (tier 1)**: held on F¹ and B_P (V-b passes on the controls too, so not support), broken on F½ (KL to unigram lowest 4 states after the collapse) and F⅒ (its window ≈ 660 updates after the unigram stage, KU and KB both flat); (iii) beside | `c8_stats.py`, `c8_stats_rules.py`; `data/trackC/c8/2026-11-29-u4/`; "C8 unit 4" below |
-| C8 close-out (Blocked 185 (ii) (a), Claude on the user's "do the next 5 items in state") | **done 2026-11-30: writing only; closed at its exit and budget (4 units + close-out); seven findings, P-SCH9 falsified, P-SCH10 held; every Parked item carried to ROADMAP §8 C8′ or dropped; `PROJECT.md` §3.90** | "C8 on one page" below |
+| C8 close-out (Blocked 185 (ii) (a), Claude on the user's "do the next 5 items in state") | **done 2026-11-30: writing only; closed at its exit and budget (4 units + close-out); seven findings, P-SCH9 falsified, P-SCH10 held; of 16 Parked items 11 carried to ROADMAP §8 C8′, 3 done, 1 dropped, 1 given a home; `PROJECT.md` §3.90; `/challenge-pr` on #393, findings 1–4 taken** | "C8 on one page" below |
 
 ## C8 on one page (closed 2026-11-30)
 
@@ -191,25 +191,33 @@ recommendation), yours to overrule.
 | 6 | The unigram stage is not the transient's start in time: KL to unigram bottoms 16 updates after the collapse on F½, and F⅒'s window is ≈ 660 updates after its unigram stage. The two held cells are not support, since the controls pass V-b too. | (v) broken (tier 1) |
 | 7 | Inside every window the loss gap on in-context repeated tokens is flat, and the embedding and L0 move most in B_P's window. | (iii) beside, no label |
 
-**For the row's question (what triggers the transient).** Every arm with a transient read here
-had large updates in its first ~16 steps: a fresh Adam at the peak (F, B_P), kept moments with a
-1.51× overshoot (B_K↑), warmed moments at the peak from the init (F_w). Every arm without one
-had small early updates: kept moments at the peak (B_K, none to 384; it catches up by 320), a
-low-rate restart (B_O, none to 1000), the gradual warmup (A0, none to 4000). So large early
-updates are **sufficient on both states tested**. Only on the trained state was the step size
-manipulated (B_K↑ against B_K); at the init the arms at the peak all have one.
-They are **not shown necessary**: F⅒, flat at a tenth of the peak from the init, has a transient
-at (752, 784], long after its early updates. Neither sharpness crossing a bar (2) nor the unigram
-stage's timing (6) dates the onset. Whether the steps must be *early*, or only large enough with
-the moments the state has, is the late-overshoot control (Parked 5).
+**For the row's question (what triggers the transient)** (revised after `/challenge-pr` on
+#393, findings 1–3; the first push said "large early updates suffice on both states", and
+"every arm with a transient had large early updates", which F⅒ contradicts). The two states
+answer differently:
+- **On A0's trained state at 256, the drift of the first 16 updates decides it** (P-SCH10,
+  registered). With the moments kept, B_K↑ drifts as far as B_P by 272 and has the transient.
+  B_K drifts 68 % as far (0.1159 against 0.1699) and has none to 384. So the fresh restart is
+  not needed, only a B_P-sized early drift. How large is enough is not placed: one factor was
+  tried.
+- **From the init, every constant-rate arm has one:** the peak with fresh or warmed moments (F,
+  F_w), half the peak (F½) and a tenth (F⅒, at (752, 784], long after its early updates). Only
+  the warmup arm A0 has none (to 4000). So on the init the split is a constant rate from step 0
+  against a ramp, not the step size. F_w shows only that fresh moments are not needed.
+- **A lean that "early" matters is in hand, not tested:** B_K reaches B_P's total drift by 320
+  and A0 the peak rate at 1430, and neither has a transient. The late-overshoot control (Parked 5)
+  would test it.
+
+Neither sharpness crossing a bar (2) nor the unigram stage's timing (6) dates the onset.
 
 **For `paper/` §7** (the user's rewrite; not edited here). §7's reading of the flat arm treats its
 counts as dating a transient. P-SCH10 adds that a trained state's transient follows a large
 first drift with the moments kept, so "the restart" is not needed. A sentence on it is yours to
 place, if any.
 
-**Not established.** That large early steps are necessary (F⅒). That "early" matters (no arm
-overshoots late). What F⅒'s transient is. Whether U2's early sharpness peaks are curvature or
+**Not established.** That step size matters from the init (every constant-rate arm there has
+a transient, F⅒'s included). That "early" matters on the trained state (a lean; no arm
+overshoots late). How large a drift is enough. What F⅒'s transient is. Whether U2's early sharpness peaks are curvature or
 the instrument's (a near-zero-v bias is untested). What the transient does to the model, beyond
 (iii)'s flat copying gap. Any of it on another init, seed or size.
 
@@ -228,8 +236,8 @@ the instrument's (a near-zero-v bias is untested). What the transient does to th
 7. U4's carried rows of (iii): the attention-vs-MLP split of the energy fall and the previous-token
    heads' date on F¹ and B_P. **Carried to C8′.**
 8. (v)'s per-neuron variance split in blocks 3–5 (outside U4's budget). **Carried to C8′.**
-9. (vii) F⅒ continued 1000 → 2000 (≈ 7.7 h; D2 (a) left it carried). It is now the arm
-   finding 3's sufficiency does not cover. **Carried to C8′.**
+9. (vii) F⅒ continued 1000 → 2000 (≈ 7.7 h; D2 (a) left it carried). F⅒ is the init arm
+   whose transient comes with small steps, long after its start. **Carried to C8′.**
 10. (iv)'s arms not run (per-group warmup; blocks 3–5's MLPs frozen over 0–128). **Carried to C8′.**
 11. (vi) the LLC: **dropped for C8** by D3 (a). §7b T3 and T4 hold it.
 12. The reader hashes its inputs (`/challenge-pr` on #378, finding 3): **done**. Every C8 reader
