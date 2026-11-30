@@ -47,6 +47,17 @@ def test_hup():
     assert not r.hup({**a, 272: 0.160}, bp, bk, bk2)["pass"]      # 0.0099 > 0.0027
 
 
+def test_hup_against_bk_with_a_spread():
+    # CodeRabbit on #392: B_K and BK2 apart at both early steps, so "apart from B_K" must exceed that
+    bp = {257: 0.0331, 260: 0.0822, 272: 0.1699}
+    bk = {257: 0.0110, 260: 0.0393, 272: 0.1159}
+    bk2 = {257: 0.0130, 260: 0.0423, 272: 0.1159}                 # spreads 0.0020, 0.0030
+    inside = {257: 0.0125, 260: 0.0415, 272: 0.1699}              # reach met, within the spread at both
+    assert r.hup(inside, bp, bk, bk2)["reach_ok"] and not r.hup(inside, bp, bk, bk2)["pass"]
+    one_out = {**inside, 260: 0.0430}                             # past the spread at 260 only
+    assert r.hup(one_out, bp, bk, bk2)["pass"]
+
+
 @pytest.mark.parametrize("fw,up,want", [
     (False, True, "large early steps, not fresh moments as such"),
     (True, True, "large early steps at either state"),
@@ -66,3 +77,9 @@ def test_r_iv_and_d5():
     assert not r.d5_runs(False, {"a": False})
     assert r.viii_label({"present": False}) == "none to 1000"
     assert r.viii_label({"present": True, "onset": 640}) == "transient, onset 640"
+
+
+@pytest.mark.xfail(strict=True, reason="CodeRabbit on #392: the frozen r_iv (hash in P-SCH10) does not refuse "
+                   "an empty gate; U3's reading had three gated arms, so it is disclosed, not edited")
+def test_r_iv_refuses_an_empty_gate():
+    assert r.r_iv({}, True) == "refused"
