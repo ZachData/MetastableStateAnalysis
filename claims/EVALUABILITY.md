@@ -52,7 +52,7 @@ data.
 |---|---|---|
 | `e-value` | 16 | yes |
 | `needs-null` | 21 | not yet |
-| `measurement` | 12 | never |
+| `measurement` | 13 | never |
 
 ## By phase
 
@@ -135,6 +135,7 @@ in the chunk that constructs the null.
 | `P-SCH7` | H-RESIST | **measurement** | 0.6 | Calibration, not a p-value: F and F′ read a transient at every gated arm, A0 and A0′ none (G-T); F stretched by 1/r onto grid D reads 'dose' at ⅒ (G-d1). The u1b record: data/trackC/c4pdf/2026-11-23-u1b/gate.json, sha256 078bf931574480306fbd011b9d67dc583393accb9379932cad0ec099ea51de70. |
 | `P-SCH8` | H-RESIST | **measurement** | 0.6 | Calibration, not a p-value: the bar rule returns 768, 320, 768, 320 on A0, F, A0′, F′ (G-I); F's series stretched by 2 reads 'dose', unstretched 'step' (G-d2). The u1b record: data/trackC/c4pdf/2026-11-23-u1b/gate.json, sha256 078bf931574480306fbd011b9d67dc583393accb9379932cad0ec099ea51de70. |
 | `P-SCH9` | H-RESIST | **measurement** | 0.6 | Calibration, not a p-value: G-quad (three planted quadratics of known spectrum through the same Lanczos and preconditioning code, ≤ 2 % relative) and G-hvp (on Pythia's released step128/256/512, not C8 arms: fp32 Rayleigh quotient against fp64's ≤ 1e-3, fp64 H·v against an fp64 central difference ≤ 1e-3, symmetry ≤ 1e-3). The record: data/trackC/c8/2026-11-27-u2/gate.json, sha256 89769d38262969faf14b637c2b07c6e91c99063d6670f8ce7464ba6b885d8310. |
+| `P-SCH10` | H-RESIST | **measurement** | 0.6 | Calibration, not a p-value: H-up (B_K↑'s drift at 272 within the tolerance of B_P's; apart from B_K at 257 or 260 by more than B_K and its re-run BK2) and rule T's own gate (C4 U2's gate.json, the τ arms that passed on F). The record: data/trackC/c8/2026-11-29-u3/hcheck.json. |
 
 ## The order to build a null in
 

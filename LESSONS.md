@@ -1247,6 +1247,18 @@ needs the user to enable it on GitHub.
   any with-transient arm was read. Rule: **a producer's smoke run reads a control
   or a plant, never a state the rule will read. A coincidence rule is tried on the controls before
   it freezes.**
+- 2026-11-29, C8 U3 (`status-C.md` "C8 unit 3"; `design-C8.md` "U3 as frozen"): two of U0's
+  constants were never checked against the numbers on disk. B_K↑'s tolerance, "within the spread
+  between B_P and B_P²", is 1.3e-8, because the replicates are bit-near. No factor placed by
+  secant can meet it, and the user replaced it with 0.05 × (B_P − B_K) before placement. H-w was
+  set at s = 1, a step that F², F¹ and F¹′ never saved, so it is read at s = 4. There the
+  replicate spread (2.8e-8) makes the check pass for any change at all. Neither was a failure of
+  output, since both were caught at the freeze, but both were visible at U0 with one `ls` and one
+  difference. Rule: **a tolerance named as a replicate spread is computed at the design, before
+  it freezes, and a check's step is confirmed saved on every arm it compares.** A spread that is
+  bit-near says the check has no power, not that it is strict. H-up's "apart from B_K at 257 /
+  260" had the same flaw (spreads 7e-10, 1.5e-9; `/challenge-pr` on #392, finding 3). Only its
+  reach at 272 constrained anything.
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9; `/challenge-pr` on #390, findings 1, 2):
   R_ii's bar was θ · 38/η at the re-runs' flat 1e-3, and its premise was that BK2 stays below it.
   BK2 starts from A0's step 256, where A0's rate is 1.79e-4 and its own threshold 5.6× the bar.
