@@ -23,3 +23,14 @@ Before `design-C8ph.md` froze. Three web searches (standard), snippets only.
 | step size against the onset of an induction-like stage | **2511.16893** (the onset in updates tracks tokens per update, not step size, from 50M to 7B) | onset in updates is the clock there; does not bear on an overshoot's size |
 
 **Parked:** none new. (h) has no lean from the scan.
+
+## Addendum: C8′ (j), "timing"'s margin (2026-11-30)
+
+Before `design-C8pj.md` froze. Two web searches (standard), snippets only.
+
+| question | found | bears on |
+|---|---|---|
+| an LR overshoot's timing against its size, Adam, re-warming | nothing new past (h)'s addendum: **2308.04014** (re-warming from the maximum rate gives an initial spike), **2606.00888** (cold optimizer state makes early updates over-large), **2503.02844** (re-warming from the minimum destabilises) | the documented axis is size; timing is not separated anywhere |
+| does a sparse save grid miss or join short transitions? | an informal one-experiment write-up (towardsdatascience, "every 5 steps for 10000 iterations": coarse intervals hide early transitions); **2601.07524** (a stage detector's result moves with its threshold) | the finer grid is the right check; nothing gives a lean on 289–300 |
+
+**Parked:** none. (j) has no lean from the scan.
