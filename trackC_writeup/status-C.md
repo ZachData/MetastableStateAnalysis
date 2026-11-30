@@ -89,10 +89,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`; (b) registered as P-SCH11), the rest unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ unit 0"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `9c25c05d63`
+- **Reviewed:** 2026-11-30 · body `cd2e02de02`
 <!-- /phase-card -->
 
 ## Units
@@ -168,6 +168,26 @@
 | C8 3. candidate (iv), the causal arms, with (viii) (GPU) | **done 2026-11-29: P-SCH10 holds** (B_K↑, kept moments with its first 16 steps ×1.51, has a transient at every gated τ, onset 280); F_w (warm moments at the init) has one too, onset 40, so the joint reads "large early steps at either state"; (viii) B_O none to 1000; H-w, H-up pass; D5 does not run | `c8_causal.py`, `c8_causal_rules.py`; `data/trackC/c8/2026-11-29-u3/`; "C8 unit 3" below |
 | C8 4. candidates (v) and (iii) (CPU; run beside U3) | **done 2026-11-29: (v) broken (tier 1)**: held on F¹ and B_P (V-b passes on the controls too, so not support), broken on F½ (KL to unigram lowest 4 states after the collapse) and F⅒ (its window ≈ 660 updates after the unigram stage, KU and KB both flat); (iii) beside | `c8_stats.py`, `c8_stats_rules.py`; `data/trackC/c8/2026-11-29-u4/`; "C8 unit 4" below |
 | C8 close-out (Blocked 185 (ii) (a), Claude on the user's "do the next 5 items in state") | **done 2026-11-30: writing only; closed at its exit and budget (4 units + close-out); seven findings, P-SCH9 falsified, P-SCH10 held; of 16 Parked items 11 carried to ROADMAP §8 C8′, 3 done, 1 dropped, 1 given a home; `PROJECT.md` §3.90; `/challenge-pr` on #393, findings 1–4 taken** | "C8 on one page" below |
+| C8′ 0. (a)+(b): the scan, design, rules and code (Blocked 186 (a), the user's) | **done 2026-11-30: nothing computed before the push (`814d2cc`); budget 2 units + close-out; D1–D3 taken by Claude on the user's delegation; U2's entry registered by the user as P-SCH11 (`8f30c15`) before any KU of its arms** | `lit-C8p.md`, `design-C8p.md`, `c8p_rules.py`, `c8p.py`; "C8′ unit 0" below |
+
+## C8′ unit 0, the scan, design and code (2026-11-30)
+
+Opened by Blocked 186 (a), the user's. Writing and code only. Scan `lit-C8p.md`: two standard web
+searches, and nothing tests either question directly (2506.04805's preconditioner-lag account of
+Adam's spikes is consistent with the lean "early"; 2511.16893, predicting induction heads, is Parked
+unread). Design `design-C8p.md`, rules `c8p_rules.py` `14cc3e7168da`, code `c8p.py` `7b3610c11985`,
+tests `tests/test_trackC_c8p.py` (8), pushed in `814d2cc` before any output.
+
+| unit | what | rule | tier |
+|---|---|---|---|
+| U1 (a) | BKL: B_K's recipe with B_K↑'s c = 1.5054 over 289–304, to 384 | H-late, then R_late by rule T at the three gated τ | 1 (D2 (a)) |
+| U2 (b) | KU on F′, A0′, F¹′, F_w, BKO, B_K↑, B_O to 1000 (never measured by `c8_stats`) | R_depth at θ = 0.64844 (U4's gap midpoint) | **P-SCH11**, the user's |
+
+D1 (a) (the same c, one late position), D2 (a) (U1 tier 1) and D3 (a) (θ the midpoint) were taken
+by Claude on the user's "Blocked 186 → (a) … solve the next 4 problems", and are yours to
+overrule. D4 was the user's: "Register as P-SCH11" (`8f30c15`; `c8p_entries.json` "depth").
+`c8p.py` closes the seven harness holes found on #392 and #393 in new code, and leaves the frozen
+U3 files unchanged. The `c2_seeds` refusals and C9's note are not triggered.
 
 ## C8 on one page (closed 2026-11-30)
 
@@ -330,7 +350,12 @@ is in P-SCH10's entry. CodeRabbit on #392 found three more holes, none of which 
 into (re-checked 2026-11-30): `r_iv` returns "holds" on an empty gate (the reading has three
 gated τ; pinned as a strict `xfail` test), the records cache skips existing files without checking
 the trial (all 98 B_K↑ records name `BKup_c1.5054`), and `train` cannot resume past an orphaned
-step checkpoint (every arm ran to its end). Neither frozen file is edited.
+step checkpoint (every arm ran to its end). Neither frozen file is edited. CodeRabbit on #393
+found two more (checked 2026-11-30): `hcheck` merges its entries into `hcheck.json` without naming
+the root they came from (this one was written once, by one call with `--fw --factor 1.5054` from
+the default root), and `registration` does not require the registry itself to be committed
+(P-SCH10's entry is in `1b834c9`, 12:58 CST, before the read at 18:20). Each hole is closed in
+`c8p.py` (C8′), not here.
 
 **Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8_causal read --out <dir>` (seconds,
 from `hcheck.json`, `place.json` and the records); `rows`, `train`, `place`, `hcheck`, `records`

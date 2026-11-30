@@ -3,6 +3,8 @@ import pytest
 
 from trackC_writeup import c8p_rules as r
 
+pytestmark = pytest.mark.deps  # the rules import trackA_force.a1a for REPO; c8p imports numpy
+
 
 def test_late_rate_is_the_overshoot_only_on_289_304():
     assert r.late_rate_factor(257) == 1.0
