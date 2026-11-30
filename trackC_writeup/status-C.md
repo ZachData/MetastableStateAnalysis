@@ -169,6 +169,44 @@
 | C8 4. candidates (v) and (iii) (CPU; run beside U3) | **done 2026-11-29: (v) broken (tier 1)**: held on F¹ and B_P (V-b passes on the controls too, so not support), broken on F½ (KL to unigram lowest 4 states after the collapse) and F⅒ (its window ≈ 660 updates after the unigram stage, KU and KB both flat); (iii) beside | `c8_stats.py`, `c8_stats_rules.py`; `data/trackC/c8/2026-11-29-u4/`; "C8 unit 4" below |
 | C8 close-out (Blocked 185 (ii) (a), Claude on the user's "do the next 5 items in state") | **done 2026-11-30: writing only; closed at its exit and budget (4 units + close-out); seven findings, P-SCH9 falsified, P-SCH10 held; of 16 Parked items 11 carried to ROADMAP §8 C8′, 3 done, 1 dropped, 1 given a home; `PROJECT.md` §3.90; `/challenge-pr` on #393, findings 1–4 taken** | "C8 on one page" below |
 | C8′ 0. (a)+(b): the scan, design, rules and code (Blocked 186 (a), the user's) | **done 2026-11-30: nothing computed before the push (`814d2cc`); budget 2 units + close-out; D1–D3 taken by Claude on the user's delegation; U2's entry registered by the user as P-SCH11 (`8f30c15`) before any KU of its arms** | `lit-C8p.md`, `design-C8p.md`, `c8p_rules.py`, `c8p.py`; "C8′ unit 0" below |
+| C8′ 1. (a), the late-overshoot control (GPU) | **done 2026-11-30: R_late "early" (tier 1)**: BKL, B_K↑'s overshoot moved to 289–304, has no transient at any gated τ, though it moves 92 % as far; H-late passes | `c8p_fine.py`; `data/trackC/c8p/2026-11-30-u1f/`; "C8′ unit 1" below |
+
+## C8′ unit 1, (a): the late-overshoot control, "early" (2026-11-30)
+
+GPU, tier 1 (D2 (a)). Code `c8p.py` `7b3610c11985` and `c8p_rules.py` `14cc3e7168da` (`814d2cc`),
+wrapped by `c8p_fine.py` `361c0360a257` (`7d520d7`, after `/challenge-pr` on #394, before any
+record; `design-C8p.md` "U1 as frozen"). Output `data/trackC/c8p/2026-11-30-u1f/` (main tree):
+`hcheck.json` `85ea6259ae19`, `reading_late.json` `697ab4ed571c`, records `6dc7bcd3f5fa` (21 states ×
+7 prompts). Weights `Mets_hdd_storage/c8p/u1f/BKL/`. Conda py3.10, RTX 3080, 57 min training, 35 s
+records. The logged rate is 1.5054e-3 on 289–304 only. The stopped first run (`c8p/u1/`) is not read.
+
+| check | value |
+|---|---|
+| H-late | **pass**: BKL's 288 → 304 drift 0.1553 against B_K's 0.1139 (gap 0.0414), BKL vs B_K at 288 0.00093 |
+| beside: the overshoot's size | BKL's 16-update increment is 0.916 of B_K↑'s first-16 (0.1695), above SMALL 0.684 |
+| beside: total drift from A0's 256 | BKL 0.326 at 304, B_K 0.288 at 304, B_P 0.170 at 272 |
+
+| τ | BKL by rule T (256–384, fine grid) |
+|---|---|
+| 9.61e-5 | none |
+| 1e-4 | none |
+| 3e-4 | none |
+
+**Reading (tier 1): R_late "early: the same overshoot 32 updates later gives none"**, and
+`R_late_final` is the same, since the increment is above SMALL. On A0's trained state with its
+moments kept, the 1.51× overshoot that gives a transient over 257–272 (B_K↑, onset 280) gives none
+over 289–304. There it moves the weights 92 % as far, and BKL's total drift from 256 is twice B_P's
+at its onset. So neither the overshoot's size nor the total drift decides the transient. Its
+position after the branch does: the lean from C8's close is now a tier-1 reading.
+
+**What it does not establish.** One late position, 32 updates after the branch: "early" means "not
+by 289", not a deadline. Whether 273–288 would still give one is open. One run per arm. Through 288
+BKL is B_K's recipe, so it is B_K's state, not a fresh one, that meets the overshoot. What makes
+the branch's first updates special (Adam's moments adapting to the new rate, or the state's
+distance from A0's) is not separated. An onset after 368 cannot be seen.
+
+**Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8p_fine read-late --out <dir>`
+(seconds); the batch `Mets_hdd_storage/c8p/u1f_batch.sh` (≈ 1 h GPU).
 
 ## C8′ unit 0, the scan, design and code (2026-11-30)
 
