@@ -16,9 +16,9 @@ def test_rate_is_c_only_on_257_272():
 
 def test_grids():
     assert r.T_STATES == (256, 257, 258, 260, 264, 268, 272, 280, 288, 304, 320, 336, 352, 384)
-    assert r.saves("BKD") == tuple(range(256, 273))
+    assert r.saves("BKD") == r.saves("BKM")
     assert set(r.saves("BKM")) == set(r.T_STATES) | set(range(256, 273))
-    assert r.until("BKM") == 384 and r.until("BKD") == 272
+    assert r.until("BKM") == 384 and r.until("BKD") == 384
     with pytest.raises(r.C8phRuleRefused):
         r.saves("BKL")
 
@@ -27,29 +27,34 @@ def test_tolerances_are_fractions_of_the_overshoots_extra():
     assert r.TOL == pytest.approx(0.05 * (0.16954301132694385 - 0.11592275275358574))
     assert r.REP_TOL == pytest.approx(2 * r.TOL)
     # the accepted band lies strictly between B_K's and B_K↑'s increments
-    assert r.INC_K < r.INC_L - r.TOL and r.INC_L + r.TOL < r.INC_UP
+    assert r.INC_K < r.TARGET - r.TOL and r.TARGET + r.TOL < r.INC_UP
+
+
+def test_target_is_bkls_absolute_step_on_a0s_scale():
+    assert r.TARGET == pytest.approx(r.INC_L * r.NORM_L_288 / r.NORM_A0_256, rel=1e-12)
+    assert 0.1610 < r.TARGET < 0.1612
 
 
 def test_first_guess_is_the_bracketing_secant():
     c = r.first_guess()
-    assert c == pytest.approx(1 + (r.INC_L - r.INC_K) * 0.4658 / (0.16569265676448566 - r.INC_K))
-    assert 1.36 < c < 1.38
+    assert c == pytest.approx(1 + (r.TARGET - r.INC_K) * 0.4658 / (0.16569265676448566 - r.INC_K))
+    assert 1.41 < c < 1.43
 
 
 def test_next_c_uses_the_other_side_then_the_last_two():
-    over = r.next_c([(1.3684, r.INC_L + 0.005)])        # overshot: secant against U3's c = 1.0
-    assert 1.0 < over < 1.3684
-    under = r.next_c([(1.3684, r.INC_L - 0.005)])       # undershot: against U3's c = 1.4658
-    assert 1.3684 < under < 1.4658
+    over = r.next_c([(1.4229, r.TARGET + 0.003)])       # overshot: secant against U3's c = 1.0
+    assert 1.0 < over < 1.4229
+    under = r.next_c([(1.4229, r.TARGET - 0.003)])      # undershot: against U3's c = 1.4658
+    assert 1.4229 < under < 1.4658
     two = r.next_c([(1.3, 0.150), (1.4, 0.160)])
-    assert two == pytest.approx(1.3 + (r.INC_L - 0.150) / 0.1)
+    assert two == pytest.approx(1.3 + (r.TARGET - 0.150) / 0.1)
     assert r.next_c([]) == r.first_guess()
     assert r.next_c([(1.0, 0.0), (9.0, 1.0)]) <= r.C_BOUNDS[1]
 
 
 def test_h_size_and_h_rep():
-    assert r.h_size(r.INC_L + 0.002, r.INC_K)["pass"]
-    assert not r.h_size(r.INC_L + 0.003, r.INC_K)["pass"]
+    assert r.h_size(r.TARGET + 0.002, r.INC_K)["pass"]
+    assert not r.h_size(r.TARGET + 0.003, r.INC_K)["pass"]
     assert r.h_rep(0.001)["pass"] and not r.h_rep(0.006)["pass"]
 
 
@@ -76,3 +81,15 @@ def test_r_dense():
     assert r.r_dense(ku, False)["R_dense"] == "refused"
     del ku[265]
     assert r.r_dense(ku, True)["R_dense"] == "refused"
+
+
+def test_r_rep_and_qualify():
+    assert r.r_rep({"a": True, "b": True}).startswith("replicates")
+    assert r.r_rep({"a": False, "b": False}).startswith("does not")
+    assert r.r_rep({"a": True, "b": False}).startswith("partly")
+    with pytest.raises(r.C8phRuleRefused):
+        r.r_rep({})
+    t = "timing: an overshoot of BKL's size right after the branch gives one"
+    assert r.qualify(t, r.r_rep({"a": True})) == t
+    assert "not read" in r.qualify(t, r.r_rep({"a": False}))
+    assert r.qualify("refused", r.r_rep({"a": False})) == "refused"

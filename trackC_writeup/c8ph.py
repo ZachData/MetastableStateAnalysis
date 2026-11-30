@@ -17,11 +17,11 @@ The holes carried to C8′'s harness list are closed here:
 - c_M is checked against ``place.json`` and C_UP against U3's ``place.json`` before training.
 
 1. ``place`` — c_M by trials of 16 updates (``train --arm BKM --factor c --until 272``).
-2. ``train --arm BKM`` (c_M from ``place.json``, to 384) and ``train --arm BKD`` (C_UP, to 272).
-3. ``hcheck`` — H-size, H-rep (drifts only).
-4. ``records`` — C4's records on BKM's rule-T states.
+2. ``train --arm BKM`` (c_M from ``place.json``) and ``train --arm BKD`` (C_UP), each to 384.
+3. ``hcheck`` — H-size, H-rep (drifts only; TARGET's inputs recomputed from the checkpoints).
+4. ``records --arm A`` — C4's records on rule T's states (B_K↑'s grid), BKM and BKD.
 5. ``measure --arm A`` — KU (KB beside) per saved state of BKD (and of BKM, beside).
-6. ``read`` — R_size and R_dense (tier 1).
+6. ``read`` — R_size, R_rep, R_size_final and R_dense (tier 1).
 
     python -m trackC_writeup.c8ph place --out <dir>
     METS_DATA=<main>/data python -m trackC_writeup.c8ph read --out <dir>
@@ -84,6 +84,24 @@ def check_inputs() -> None:
     if pl["accepted"] != rh.C_UP or pl["bk"] != rh.INC_K or h["inc_L"] != rh.INC_L \
             or [tuple(t) for t in pl["trials"]] != list(rh.U3_TRIALS):
         raise C8phRefused("the rules' constants differ from U1's hcheck.json or U3's place.json")
+
+
+BKL_CKPT = Path("/run/media/system/WDS_500/Mets_hdd_storage/c8p/u1f/BKL/ckpt")
+
+
+def _norm(sd) -> float:
+    return float(np.sqrt(sum(float(np.sum(v.astype(np.float64) ** 2)) for v in sd.values())))
+
+
+def check_target() -> dict:
+    """TARGET's three numbers, recomputed from A0's 256 and BKL's 288, 304 (finding 1 on #397)."""
+    a0, l288, l304 = (pt._sd(p) for p in (cc8._a0_256(), BKL_CKPT / "step288", BKL_CKPT / "step304"))
+    got = {"NORM_A0_256": _norm(a0), "NORM_L_288": _norm(l288),
+           "STEP_L": _norm({k: l304[k].astype(np.float64) - l288[k].astype(np.float64) for k in l288})}
+    bad = {k: v for k, v in got.items() if abs(v - getattr(rh, k)) > 1e-9 * getattr(rh, k)}
+    if bad:
+        raise C8phRefused(f"TARGET's inputs differ from the checkpoints: {bad}")
+    return got
 
 
 def arm_dir(root: Path, arm: str, c: float) -> Path:
@@ -201,17 +219,18 @@ def train(a) -> int:
 
 def place(a) -> int:
     check_inputs()
+    tgt = check_target()
     root, out = Path(a.root).resolve(), Path(a.out).resolve()
     a0 = cc8._a0_256()
     p = out / "place.json"
-    rec = json.loads(p.read_text()) if p.exists() else {"code": codes(), "target": rh.INC_L, "tol": rh.TOL,
-                                                        "trials": [], "accepted": None}
+    rec = json.loads(p.read_text()) if p.exists() else {"code": codes(), "target": rh.TARGET, "tol": rh.TOL,
+                                                        "target_inputs": tgt, "trials": [], "accepted": None}
     if rec["code"] != codes():
         raise C8phRefused(f"{p}: written by code {rec['code']}")
     while rec["accepted"] is None:
         n = len(rec["trials"])
         if n >= rh.MAX_TRIALS:
-            rec["refused"] = f"no c within {rh.TOL:.4g} of {rh.INC_L:.6f} in {n} trials"
+            rec["refused"] = f"no c within {rh.TOL:.4g} of {rh.TARGET:.6f} in {n} trials"
             ct._jdump(p, rec)
             raise C8phRefused(rec["refused"])
         c = round(rh.next_c([tuple(t) for t in rec["trials"]]), 4)
@@ -222,7 +241,7 @@ def place(a) -> int:
         subprocess.run(cmd, check=True)
         dc = cc8.drift(ckpt(root, "BKM", c, rh.UP_AT), a0)
         rec["trials"].append([c, dc])
-        print(json.dumps({"trial": n + 1, "c": c, "drift_272": round(dc, 6), "target": round(rh.INC_L, 6),
+        print(json.dumps({"trial": n + 1, "c": c, "drift_272": round(dc, 6), "target": round(rh.TARGET, 6),
                           "tol": round(rh.TOL, 6)}), flush=True)
         if rh.accepted(dc):
             rec["accepted"] = c
@@ -236,6 +255,7 @@ def place(a) -> int:
 
 def hcheck(a) -> int:
     check_inputs()
+    check_target()
     root, out = Path(a.root).resolve(), Path(a.out).resolve()
     c = accepted_c(out)
     a0 = cc8._a0_256()
@@ -259,13 +279,14 @@ def records(a) -> int:
     from transformers import AutoTokenizer
     root, out = Path(a.root).resolve(), Path(a.out).resolve()
     rdir = out / "records_root"
-    c = accepted_c(out)
+    arm = a.arm
+    c = factor_of(arm, out, None)
     torch, device = cr.c._torch_setup()
     tok = AutoTokenizer.from_pretrained(cr.TOKENIZER[0], revision=cr.TOKENIZER[1])
     first = True
     for s in rh.T_STATES:
-        d = ckpt(root, "BKM", c, s)
-        have = [f for f in (cr.rec_path(rdir, "BKM", s, p) for p in V1) if f.exists()]
+        d = ckpt(root, arm, c, s)
+        have = [f for f in (cr.rec_path(rdir, arm, s, p) for p in V1) if f.exists()]
         bad = [str(f) for f in have if not c8p._source_ok(f, d)]
         if bad:
             raise C8phRefused(f"cached records from another source: {bad[:2]}")
@@ -274,14 +295,14 @@ def records(a) -> int:
         if not d.exists():
             raise C8phRefused(f"{d}: missing")
         model = cr.load_local(d, device)
-        cr._records_of(model, tok, device, rdir, "BKM", s, str(d))
+        cr._records_of(model, tok, device, rdir, arm, s, str(d))
         if first:
-            r = json.loads(cr.rec_path(rdir, "BKM", s, V1[0]).read_text())
-            print(f"first record populated: BKM step {s}, n {r['n']}", flush=True)
+            r = json.loads(cr.rec_path(rdir, arm, s, V1[0]).read_text())
+            print(f"first record populated: {arm} step {s}, n {r['n']}", flush=True)
             first = False
         del model
         torch.cuda.empty_cache()
-    print(json.dumps({"arm": "BKM", "records": len(rh.T_STATES)}), flush=True)
+    print(json.dumps({"arm": arm, "records": len(rh.T_STATES)}), flush=True)
     return 0
 
 
@@ -304,9 +325,9 @@ def measure(a) -> int:
     if miss:
         raise C8phRefused(f"{a.arm}: checkpoints missing at {miss[:5]}")
     f = out / f"ku_{a.arm}.json"
-    res = json.loads(f.read_text()) if f.exists() else {"code": code_sha(), "rules": rh.code_sha(), "arm": a.arm,
+    res = json.loads(f.read_text()) if f.exists() else {"code": ku_codes(), "rules": rh.code_sha(), "arm": a.arm,
                                                          "c": c, "tables_sha256": T["sha256"], "per_step": {}}
-    if res["code"] != code_sha() or res["tables_sha256"] != T["sha256"] or res["c"] != c:
+    if res["code"] != ku_codes() or res["tables_sha256"] != T["sha256"] or res["c"] != c:
         raise C8phRefused(f"{f}: written by code {res['code']} on tables {res['tables_sha256'][:12]}, c {res['c']}")
     first = not res["per_step"]
     for s in states:
@@ -331,10 +352,17 @@ def measure(a) -> int:
     return 0
 
 
+def ku_codes() -> dict:
+    """KU's producers: this file, and `c8_stats` / `c8_stats_rules`, which compute it (finding 4 on #397)."""
+    from trackC_writeup import c8_stats as cs8
+    from trackC_writeup import c8_stats_rules as sr
+    return {"c8ph": code_sha(), "c8_stats": cs8.code_sha(), "c8_stats_rules": sr.code_sha()}
+
+
 def load_ku(out: Path, arm: str, root: Path, c: float, tables_sha: str) -> dict:
     f = out / f"ku_{arm}.json"
     d = json.loads(f.read_text())
-    if d["code"] != code_sha() or d["tables_sha256"] != tables_sha or d["c"] != c:
+    if d["code"] != ku_codes() or d["tables_sha256"] != tables_sha or d["c"] != c:
         raise C8phRefused(f"{f}: written by code {d['code']} on tables {d['tables_sha256'][:12]}, c {d['c']}")
     bad = [s for s, v in d["per_step"].items() if v["source"] != str(ckpt(root, arm, c, int(s)))]
     if bad:
@@ -356,15 +384,18 @@ def read(a) -> int:
         raise C8phRefused("hcheck.json measured another BKM")
     rdir = out / "records_root"
     st = list(rh.T_STATES)
-    bad = [(s, p) for s in st for p in V1 if not c8p._source_ok(cr.rec_path(rdir, "BKM", s, p), ckpt(root, "BKM", c, s))]
-    if bad:
-        raise C8phRefused(f"records not from {arm_dir(root, 'BKM', c)}: {bad[:3]}")
     arms_tau = pr.gated_arms()
-    recs = pr.load_recs(rdir, "BKM", st)
-    mats = pr.mats_of(recs, st, arms_tau)
-    tr = {k: rl.transient(mats[k], st) for k in arms_tau}
+    tr_of = {}
+    for arm, ca in (("BKM", c), ("BKD", rh.C_UP)):
+        bad = [(s, p) for s in st for p in V1 if not c8p._source_ok(cr.rec_path(rdir, arm, s, p), ckpt(root, arm, ca, s))]
+        if bad:
+            raise C8phRefused(f"records not from {arm_dir(root, arm, ca)}: {bad[:3]}")
+        mats = pr.mats_of(pr.load_recs(rdir, arm, st), st, arms_tau)
+        tr_of[arm] = {k: rl.transient(mats[k], st) for k in arms_tau}
+    tr = tr_of["BKM"]
     r_size = rh.r_size({k: tr[k]["present"] for k in arms_tau}, {k: tr[k].get("onset") for k in arms_tau},
                        hc["H-size"]["pass"])
+    r_rep = rh.r_rep({k: tr_of["BKD"][k]["present"] for k in arms_tau})
     T_sha = cs8.load_tables(U4_OUT)["sha256"]
     kd = load_ku(out, "BKD", root, rh.C_UP, T_sha)
     up_saved = [s for s in cc8.save_steps("BKup", rh.UP_AT)]
@@ -375,15 +406,16 @@ def read(a) -> int:
     res = {"rules": {"c8ph_rules": rh.code_sha(), "c4pdf_rules": rl.code_sha()}, "code": codes(), "tier": 1,
            "gated": list(arms_tau), "c_M": c, "H-size": hc["H-size"]["pass"], "H-rep": hc["H-rep"]["pass"],
            "inputs": {"hcheck_sha256": _sha(out / "hcheck.json"), "place_sha256": _sha(out / "place.json"),
-                      "BKM_records": {"dir": str(rdir / "BKM"), "states": [st[0], st[-1], len(st)],
-                                      "sha256": c8r._records_sha(rdir, "BKM", st)},
+                      **{f"{arm}_records": {"dir": str(rdir / arm), "states": [st[0], st[-1], len(st)],
+                                            "sha256": c8r._records_sha(rdir, arm, st)} for arm in ("BKM", "BKD")},
                       "ku_BKD_sha256": kd["sha256"], "ku_BKM_sha256": km["sha256"],
                       "u2_bkup_sha256": _sha(U2_BKUP), "tables_sha256": T_sha},
-           "per_tau": tr, "R_size": r_size, "dense": dense,
+           "per_tau": tr, "per_tau_BKD": tr_of["BKD"], "R_size": r_size, "R_rep": r_rep,
+           "R_size_final": rh.qualify(r_size, r_rep), "dense": dense,
            "beside_BKM_KU": {"min": min(v for s, v in km["ku"].items() if s > rh.BRANCH_FROM),
                              "at": min((s for s in km["ku"] if s > rh.BRANCH_FROM), key=lambda s: km["ku"][s])}}
     ct._jdump(out / "reading.json", res)
-    print(json.dumps({"R_size": r_size, "R_dense": dense["R_dense"],
+    print(json.dumps({"R_size": r_size, "R_rep": r_rep, "R_size_final": res["R_size_final"], "R_dense": dense["R_dense"],
                       **{k: (v["present"], v.get("onset")) for k, v in tr.items()}}))
     return 0
 
@@ -409,7 +441,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         q = sub.add_parser(name)
         q.add_argument("--out", required=True)
         q.add_argument("--root", default=str(ROOT))
-        if name == "measure":
+        if name in ("measure", "records"):
             q.add_argument("--arm", required=True, choices=ARMS)
     a = p.parse_args(argv)
     return {"train": train, "place": place, "hcheck": hcheck, "records": records, "measure": measure,
