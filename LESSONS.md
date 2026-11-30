@@ -3127,6 +3127,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   commit (`6e28cb1`) had no PR. Rule: **a harness whose hash will be registered gets a review
   (a draft PR with `@coderabbitai review`, or `/code-review`) at its freeze commit, before the
   registration.**
+- 2026-11-30, C8′ U0 (#394, `/challenge-pr` findings 1, 2). That rule was followed this time: the
+  PR opened at the freeze, and the review ran while BKL trained. It found two defects before any
+  output. `hcheck` stored the resolved arm directory and `records` the symlinked one, so
+  `read-late` would have refused every record. And BKL's grid saw the moved overshoot only at
+  +0, +16, +32, so a transient as short as B_K↑'s could have been missed. The 57 minutes of the
+  first BKL run were spent, and the run was stopped unread. The registered hashes were kept by
+  wrapping `c8p` (`c8p_fine.py`), not editing it. Rules: **a control that moves an event in time
+  moves its save grid with it**, and **a path compared for identity is normalised on both sides**.
 
 ## 12. Deleted, then needed
 
