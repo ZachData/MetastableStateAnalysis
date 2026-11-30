@@ -71,6 +71,16 @@ at 289–304 gives none. Two things qualify it:
 | none | none on either grid | "not timing at the matched size on either grid: a threshold below BKM's step, run spread, or BKM's own one-prompt pass, not told apart" | (h)'s "timing" is qualified: a step ≈ 1.8 % smaller than BKM's loses it; one run cannot say why |
 | other | | "mixed: no label" | unchanged, with that disclosed |
 
+**Withdrawn 2026-11-30, after U1 (`/challenge-pr` on #401, finding 3): the "on the finer grid only"
+row's right-hand column.** B_K↑'s grid (256 + offsets) and BKL's (288 + offsets) are already matched
+by offset from each arm's branch, so B_K↑'s grid is the one on which BKX and BKL are compared like for
+like. The finer grid adds states for BKX that BKL's own saves have no counterpart to (BKL's 321–328 are
+unsaved), so "BKX has one where BKL had none" compares unmatched grids, and the row cannot mean
+"timing holds there". The label (left columns) is frozen and stands as the reading. What it says is in
+`status-C.md` "C8′ (j) unit 1". `compare`'s "F only" also checks presence, not onset (#401, finding 2):
+a finer-grid run far after the overshoot would read the same. In U1 the onset is 280, as on BKM, so
+this did not decide the label.
+
 - **Beside, never read**: per τ and per grid, the most prompts in the majority at each state, and the
   margin (the fewest prompts whose loss at one state ends the first qualifying run short; a lower bound
   when a prompt violates several transitions). On BKM's own records it gives (h)'s "1 prompt, 4 of 7 at
