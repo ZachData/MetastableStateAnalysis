@@ -3165,7 +3165,31 @@ existed, and its prediction failed.
 
 ---
 
+## 3.93 Track C's C8′ (j) closed: at the late arm's size an overshoot right after the branch reads no transient on the matched grid, so §3.92's "timing" rests on one prompt (2026-11-30)
+
+**`trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"** holds the numbers. 70m,
+C4's harness and order, one run, tier 1. This weakens §3.92, and does not refute it.
+
+- **At the late arm's size, early and late read alike by rule T.** An overshoot matched to the
+  late arm's step (on the ratio scale; 0.982 of it in absolute step, 1.8 % under §3.92's early
+  arm), placed right after the branch, reads "none" on the save grid matched by offset to the late
+  arm's, as the late arm did. §3.92's early arm read "timing" by one prompt at one state. So the
+  early/late difference the rule sees at this size rests on that one prompt. Counts the rule does
+  not read still differ: the new arm holds a majority of prompts at 10 of 13 states from 280 to
+  368, the late arm never more than 3 of 7 at any state.
+- **On a finer save grid the new arm has a run at exactly the minimum span**, by one prompt. That
+  grid has no matched late window, so it reads the grid, not timing.
+- **What this says about the instrument.** Rule T, a presence rule with a 16-update span cutoff,
+  decided both units by one prompt, and a 2 % change in step moved its label. It was built to date
+  transients far from that edge. Comparing near-equal overshoots needs a graded statistic. That
+  read, post hoc on the records in hand, is ROADMAP §8 C8′ (k); more arms (C8′ (l)) wait on it.
+- Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.92 Track C's C8′ (h) closed: on a trained state an overshoot right after the branch gives a transient where the same-size step 32 updates later gives none, so position matters beyond the step's size, by a one-prompt margin (2026-11-30)
+
+*Weakened by §3.93 (C8′ (j)): at the late arm's size an early overshoot 1.8 % smaller reads "none" on the matched grid, so the timing result below rests on its one prompt.*
 
 **`trackC_writeup/status-C.md` "C8′ (h) on one page (closed 2026-11-30)"** holds the numbers. 70m,
 C4's harness and order, one run per arm, tier 1. This settles §3.91's open "late or a little
