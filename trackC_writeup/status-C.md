@@ -89,10 +89,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update); (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), U1 read: "timing" (BKL's step right after the branch gives a transient; tier 1), B_K↑ replicates, and its KU between saves dips to 0.763, not below θ; (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `b2262c4a24`
+- **Reviewed:** 2026-11-30 · body `d213145da0`
 <!-- /phase-card -->
 
 ## Units
@@ -173,6 +173,59 @@
 | C8′ 2. (b), the collapse's depth (GPU; P-SCH11) | **done 2026-11-30: P-SCH11 does not hold**: B_K↑ has a transient with KU_min 1.095 > θ 0.648; the six other arms sort as U4's | `c8p.py`; `data/trackC/c8p/2026-11-30-u2/`; "C8′ unit 2" below |
 | C8′ (a)+(b) close-out (writing only; next item in STATE, on the user's "move into the next problem automatically") | **done 2026-11-30: closed at its exit and budget (2 units + close-out); two findings; of 8 Parked items 4 carried to ROADMAP §8 C8′ (h), (i) and its harness list, 2 dropped, 2 done; `PROJECT.md` §3.91** | "C8′ (a)+(b) on one page" below |
 | C8′ (h) 0. the scan addendum, design, rules and code (Blocked 188 (a), Claude's on the user's "do the next 3 items") | **done 2026-11-30: nothing computed before the push (`e97b718`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8ph.md`, `c8ph_rules.py`, `c8ph.py`; "C8′ (h) unit 0" below |
+| C8′ (h) 1. BKM and BKD (GPU, tier 1) | **done 2026-11-30: R_size "timing"** (BKM, BKL's step at 257–272, has a transient at every gated τ, onset 280); **R_rep "replicates"** (BKD's runs are B_K↑'s); **R_dense "not below θ"** (KU_min 0.763 at 263, 0.33 under the saved grid's 1.095) | `c8ph.py`; `data/trackC/c8p/2026-11-30-h/`; "C8′ (h) unit 1" below |
+
+## C8′ (h) unit 1, BKM and BKD (2026-11-30)
+
+GPU, tier 1 (D2 (a)). Ran `Mets_hdd_storage/c8p/h_batch.sh` (place, BKM, BKD, hcheck, records,
+KU; 1 h 58 min, exit 0) under `c8ph.py` `a1729bc018b1`, `c8ph_rules.py` `ee0938889457`, `c8p.py`
+`7b3610c11985`, `c8_causal.py` `dacfd8af6604`, `c4_train.py` `1c1e1d2df083`, `c4pdf_rules.py`
+`284f0d10f5ba`. Output `data/trackC/c8p/2026-11-30-h/` (`place.json` `374a83773b71`, `hcheck.json`
+`c7673fe2cf48`, `ku_BKM.json` `daa1e491e947`, `ku_BKD.json` `45b55666eec4`, `reading.json`
+`57e2fbe027f4`; records 14 states each, sha256 in `reading.json`; unigram tables `f6f4af8b09ed`).
+Checkpoints `Mets_hdd_storage/c8p/h/{BKM_c1.4227,BKD_c1.5054}/` (24 saves each).
+
+**Placement and the checks.**
+
+| quantity | value | against |
+|---|---|---|
+| c_M (accepted on trial 1, the first guess) | 1.4227 | B_K↑'s 1.5054 |
+| BKM's drift at 272 from A0's 256 | 0.16090 | `TARGET` 0.16109 ± 0.00268: **H-size passes** |
+| BKM's step over BKL's (absolute) | 0.9988 | 1 |
+| BKM's step as a share of B_K↑'s | 0.949 | BKL's 0.950 |
+| extra over B_K in the span (relative) | BKM 0.0450 | BKL 0.0414, B_K↑ 0.0536 |
+| BKD at 272 against B_K↑'s saved 272 | 1.64e-4 | tol 0.00536: **H-rep passes** (BKL against B_K at 288: 9.3e-4) |
+
+**Rule T** (B_K↑'s grid, 256 + offsets ≤ 128; runs as (start, end]):
+
+| τ | BKM | BKD | B_K↑ (C8 U3) |
+|---|---|---|---|
+| 9.61e-5 | onset 280, (280, 304], one state at 336 | onset 280, (280, 320], one state at 352 | onset 280, (280, 320] |
+| 1e-4 | onset 280, (280, 304], one state at 336 | onset 280, (280, 320], one state at 352 | onset 280, (280, 320] |
+| 3e-4 | onset 280, (280, 304] | onset 280, (280, 304], one state at 352 | onset 280, (280, 304] |
+
+- **R_size: "timing: an overshoot of BKL's size right after the branch gives one."**
+  **R_rep: "replicates"**, so R_size_final is R_size with no caveat. With an equal absolute step,
+  the overshoot gives a transient at 257–272 and none at 289–304 (C8′ U1). On this one set of runs,
+  BKL's null is from its position, not from its step being smaller. BKM's runs end at 304 at every τ,
+  shorter than B_K↑'s at the two low τ.
+- **R_dense: "not below θ at any update 257–272."** BKD's least KU is 0.763 at 263, θ 0.648.
+  P-SCH11's falsifier does not rest on the save grid at θ, and P-SCH11 stays scored as it is. But the
+  grid missed the dip's depth: 0.763 is 0.33 under the least saved value (1.095 at 264). Where
+  they share a state, BKD's KU agrees with U2's B_K↑ to ≤ 6e-4. Beside: BKM's least KU is 1.035, also at 263.
+
+**Caveats.**
+- One run per arm. BKD bounds the re-run spread at 272 (1.64e-4) and repeats B_K↑'s runs, but it is
+  one replicate.
+- The matched quantity is the absolute 16-update step (D1 (a)). On D1 (b)'s scale, the extra over
+  B_K in the same span, BKM's is 0.0450 against BKL's 0.0414. In absolute distance that is 11.03
+  against 10.53, 4.7 % more. So in that sense BKM is a little the larger. The two totals are equal
+  (39.45 against 39.49), and B_K's own step is 1.9 % smaller at 257–272 (28.42) than at 289–304
+  (28.96). A "size" reading on D1 (b)'s scale would need the threshold to fall in that 4.7 % gap.
+- R_dense is BKD's KU, not B_K↑'s. They agree at the saved states, but nothing is measured between them.
+
+**Re-run:** `bash Mets_hdd_storage/c8p/h_batch.sh`, then `python -m trackC_writeup.c8ph read --out
+$METS_DATA/trackC/c8p/2026-11-30-h`.
 
 ## C8′ (h) unit 0, the scan addendum, design and code (2026-11-30)
 
