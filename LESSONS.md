@@ -2472,6 +2472,13 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   missed a kill without an exit file (the way segments 2 and 3 ended). Seen on reading it back,
   replaced by `while kill -0 <the trainer's python PID>` before it mattered. The rule above was
   in place and not followed; **a watcher waits on the trainer's PID**, not on a pattern.
+- 2026-11-30 (C8′ U0): both rules above were in place and missed again. The design named a new
+  guard `trackC_writeup/c8p_entries.json` without whitelisting it, so the registration commit's
+  `git add` was refused (whitelisted then, before any KU was computed). And the lint ran after
+  the freeze push (`814d2cc`), so two threshold-provenance warnings on `c8p_rules.py` can no longer
+  be fixed without moving the hash now in P-SCH11's entry. No output was affected. Rule, again:
+  **before the freeze commit, run `check.sh lint` and `git status --short --ignored` on every new
+  path the design names.**
 
 **The rule now.** Target `main`; one coherent piece of work per PR; verify
 with `git merge-base --is-ancestor`; worktree per task; fetch + recheck HEAD

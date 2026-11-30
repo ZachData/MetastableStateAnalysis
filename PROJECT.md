@@ -3171,20 +3171,21 @@ existed, and its prediction failed.
 C4's harness and order, one run per arm. P-SCH9 and P-SCH10 were registered before their
 outputs; the rest is tier 1.
 
-- **On a trained state, the first 16 updates' drift decides it (P-SCH10 held).** A0's state at
-  256, its Adam moments kept, with its first 16 updates at 1.51× the peak so that it drifts as
-  far as a fresh Adam does, has the transient at the fresh restart's onset (280). Without the
-  overshoot it drifts 68 % as far and has none. So the restart is not needed. How large a drift
-  is enough is not placed.
+- **On a trained state, the first updates' drift decides it (P-SCH10 held).** A0's state at
+  256, its Adam moments kept, with a short rate overshoot at the start sized so that it drifts as
+  far as a fresh Adam does, has the transient at the fresh restart's onset. Without the overshoot
+  it drifts less and has none. So the restart is not needed. How large a drift is enough is not
+  placed.
 - **From the init, every constant rate makes one**: the peak with fresh or warmed moments, half
-  the peak, and a tenth (at 752–784, long after its first updates). Only the warmup arm has
-  none, so there the split is a constant rate against a ramp, not the step size.
-- **A lean that the drift must be early**, untested: the trained state reaches the same total
-  drift by 320 and the warmup arm the peak at 1430, both with none (ROADMAP §8 C8′ (a)).
+  the peak, and a tenth (long after its first updates). Only the warmup arm has none, so there
+  the split is a constant rate against a ramp, not the step size.
+- **A lean that the drift must be early**, untested: the trained state later reaches the same
+  total drift, and the warmup arm the peak, both with none (ROADMAP §8 C8′ (a)).
 - **Sharpness does not date it (P-SCH9 falsified).** Adam's preconditioned sharpness is highest
-  at each restart, before any onset, so a first crossing of 38/η dates the restart at any bar.
+  at each restart, before any onset, so a first crossing of the stability bar dates the restart
+  at any bar.
 - **The unigram stage does not date it** ((v) broken): its minimum KL to the corpus unigram lags
-  the collapse at half the peak, and comes ≈ 660 updates before the transient at a tenth.
+  the collapse at half the peak, and comes long before the transient at a tenth.
 - (i), loss and grad-norm spikes in a lead window, refused at its gate: the rule cannot see a grad
   spike where the grad norm falls. Nothing here reaches `pythia-410m`.
 
