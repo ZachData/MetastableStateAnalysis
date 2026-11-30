@@ -3150,6 +3150,13 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   run had already started (checkpoints only, nothing read) and was stopped to take finding 3.
   Rule: **a relative quantity carried from one arm to another names its base, and a match is made
   on one base**.
+- 2026-11-30, C8′ (h) U1 (#398, `/challenge-pr` findings 1 and 4). The write-up gave R_size's
+  label with no margin, but it held by one prompt at one state (4 of 7 at 304). Its B_K↑
+  comparison column was copied from status-C's prose, not from `reading_fw128.json`, and so
+  dropped B_K↑'s one-state run at 352, which made BKD look different from B_K↑ when the two are equal.
+  A draft caveat also had the sign of B_K's step difference backwards. It was caught on
+  recomputing, before the commit. Rule: **a label read by a count states how many votes it
+  cleared by, and a comparison column is filled from the comparison's record, not its summary**.
 
 ## 12. Deleted, then needed
 
