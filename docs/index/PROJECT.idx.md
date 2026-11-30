@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 20 | 351 | 3.91 Track C's C8′ (a)+(b) closed: on a trained state the same overshoot comes too late 32 updates after the branch, and a transient there … |
+| 3168 | 20 | 375 | 3.91 Track C's C8′ (a)+(b) closed: on a trained state the unigram dip's depth does not sort the arms (P-SCH11 falsified), and an overshoot … |
 | 3188 | 26 | 455 | 3.90 Track C's C8 closed: on a trained state the first updates' drift decides the transient, from the init every constant rate makes one, a… |
 | 3214 | 25 | 466 | 3.89 Track C's C9 closed: the mean's term carries the count's drops on every model, the timeline's order is unread off 410m at Pythia's res… |
 | 3239 | 24 | 457 | 3.88 Track C's C4′ (d)+(f) closed: the flat arm's transient appears from init at a half and a tenth of the peak on no single clock, and on … |

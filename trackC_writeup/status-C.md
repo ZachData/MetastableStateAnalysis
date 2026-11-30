@@ -92,7 +92,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `9e1589a5ab`
+- **Reviewed:** 2026-11-30 · body `d96d9e9ef5`
 <!-- /phase-card -->
 
 ## Units
@@ -186,13 +186,15 @@ on automatically.
 | # | finding | label |
 |---|---|---|
 | 1 | B_K↑'s 1.51× overshoot with kept moments gives a transient at 257–272, and none at 289–304, where it moves the weights 77–92 % as far | R_late "early" (tier 1); late vs "a little smaller" not separated |
-| 2 | **P-SCH11 falsified.** B_K↑'s transient comes with KU_min 1.095, above θ 0.648 (B_P's dip is 0.13), on its saved states. The six other arms (F′, F¹′, F_w, A0′, BKO, B_O) sort as U4's split predicted | R_depth "does not hold" |
+| 2 | **P-SCH11 falsified.** B_K↑'s transient comes with KU_min 1.095, above θ 0.648, on its saved states. On the trained state the depth does not sort the arms: B_K↑ (transient) 1.095, B_O (none) 1.06, B_P (transient) 0.13. The six other arms (F′, F¹′, F_w, A0′, BKO, B_O) sort as U4's split predicted | R_depth "does not hold" |
 
 **For the row's question.** On A0's trained state, C8 found that the first updates' drift decides
-the transient. C8′ adds two things. The same overshoot 32 updates later gives none, which leans to
-"first". The transient there does not need B_P's deep unigram collapse. So the unigram stage is
+the transient. C8′ adds two things. The same overshoot 32 updates later gives none, but it is
+also a little smaller, so "first" is neither supported nor undone (`/challenge-pr` on #396,
+finding 2). And the depth of the unigram dip does not sort the trained-state arms. So the unigram stage is
 neither its clock (C8's (v)) nor a needed depth on a trained state. Apart from B_K↑, every arm
-with a transient dips deeper than every arm without one (13 of U4's and U2's 14 arms). That is a
+with a transient dips deeper than every arm without one. That is 12 of 13 distinct readings: B_O's
+minimum is one reading counted by U4 and U2, and F¹′ and A0′ replicate U4's F¹ and A0. It is a
 post hoc lean, and B_K↑ is the one kept-moments overshoot among them.
 
 **Not established.** Whether an overshoot of BKL's size right after the branch gives a transient
@@ -213,9 +215,10 @@ another init, seed or size.
    built on `c8p` freezes.
 4. `/challenge-pr` on #395, finding 1: the size-matched early arm (c ≈ 1.37 over 257–272, to
    match BKL's increment 0.155; ≈ 1 GPU-h). **Carried to C8′ (h)**, first in its order.
-5. `/challenge-pr` on #395, finding 3: B_K↑ re-saved at every update over 257–272, to see its KU
-   between saves (≈ 20 GPU-min, tier 1). **Carried to C8′ (h)**, beside item 4 (one run gives both
-   if the arm saves every update).
+5. `/challenge-pr` on #395, finding 3: B_K↑ itself (c = 1.5054) re-run with a save at every update
+   over 257–272, to see its KU between saves (≈ 20 GPU-min, tier 1). **Carried to C8′ (h) as its own
+   arm** (revised after `/challenge-pr` on #396, finding 1: the first push folded it into (h)'s
+   c ≈ 1.37 arm, which cannot show B_K↑'s own minimum).
 6. `/challenge-pr` on #395, finding 2 (SMALL redundant with H-late): **disclosed**, nothing to
    carry. A future cut should be placed apart from its manipulation check.
 7. A branch-relative θ (Q3 on #395). **Dropped:** a rule built after its falsifier was seen would

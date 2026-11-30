@@ -3165,21 +3165,21 @@ existed, and its prediction failed.
 
 ---
 
-## 3.91 Track C's C8′ (a)+(b) closed: on a trained state the same overshoot comes too late 32 updates after the branch, and a transient there needs no deep unigram collapse (P-SCH11 falsified) (2026-11-30)
+## 3.91 Track C's C8′ (a)+(b) closed: on a trained state the unigram dip's depth does not sort the arms (P-SCH11 falsified), and an overshoot 32 updates after the branch gives no transient, not told apart from a smaller one (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8′ (a)+(b) on one page (closed 2026-11-30)"** holds the numbers.
 70m, C4's harness and order, one run per arm. P-SCH11 was registered before its output; (a) is
 tier 1. This refines §3.90.
 
-- **The overshoot's place after the branch matters, as far as one late position shows.** On A0's
+- **An overshoot 32 updates after the branch gives none; late is not told apart from smaller.** On A0's
   trained state with its moments kept, the rate overshoot that gives a transient right after the
   branch gives none when moved 32 updates later, where it moves the weights a little less. "Late"
   is not separated from "a little smaller": no overshoot of that smaller size was run right after
-  the branch. §3.90's "the first updates' drift" is supported as "first", and its size threshold
-  is still unplaced.
-- **A deep unigram collapse is not needed for a transient on the trained state (P-SCH11
-  falsified).** The kept-moments overshoot arm has its transient while its KL to the unigram
-  table stays far above the fresh restart's dip, on its saved states. On the init side, the six
+  the branch, and the check meant to rule size out could not fire. So §3.90's "first" is neither
+  supported nor undone, and its size threshold is still unplaced.
+- **On the trained state the unigram dip's depth does not sort the arms (P-SCH11 falsified).**
+  The kept-moments overshoot arm, with a transient, dips no deeper than the low-rate restart
+  without one, and far less than the fresh restart, on their saved states. On the init side, the six
   other arms sort as the post hoc depth split predicted. That half is a lean only.
 - Nothing here reaches `pythia-410m`. What could confirm or break the leans is ROADMAP §8 C8′.
 
