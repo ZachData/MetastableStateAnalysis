@@ -69,3 +69,41 @@ def test_registration_needs_a_committed_entry(tmp_path):
     assert c8p.registration(e, reg, check_git=False) == "registered as P-X"
     e.write_text('{"depth": "P-Y"}')
     assert c8p.registration(e, reg, check_git=False) == "pending"
+
+
+def test_source_ok_and_orphans(tmp_path):
+    import io
+    import json
+    from trackC_writeup import c8p
+    f = tmp_path / "rec.json"
+    f.write_text(json.dumps({"source": "/a/BKL/ckpt/step288"}))
+    assert c8p._source_ok(f, tmp_path.__class__("/a/BKL/ckpt/step288"))
+    assert not c8p._source_ok(f, tmp_path.__class__("/b/BKL/ckpt/step288"))
+    d = tmp_path / "BKL"
+    for s in (288, 304, 320):
+        (d / "ckpt" / f"step{s}").mkdir(parents=True)
+    log = io.StringIO()
+    assert c8p._drop_orphans(d, 300, (288, 304, 320), log) == [304, 320]
+    assert (d / "ckpt" / "step288").exists() and not (d / "ckpt" / "step304").exists()
+    assert "orphans_removed" in log.getvalue()
+
+
+def test_fine_grid_and_small():
+    from trackC_writeup import c8p_fine as f
+    st = f.fine_states()
+    for s in (256, 257, 272, 288, 289, 290, 292, 296, 300, 304, 312, 320, 336, 352, 384):
+        assert s in st
+    assert st[-1] == 384 and st == sorted(set(st))
+    assert abs(f.SMALL - 0.6837) < 1e-3
+    assert f.final_label("early: x", 0.5) == "early or too small: not told apart"
+    assert f.final_label("early: x", 0.9) == "early: x"
+    assert f.final_label("not early: x", 0.5) == "not early: x"
+    assert f.ROOT == f.ROOT.resolve()
+
+
+def test_fine_patch_routes_c8p():
+    from trackC_writeup import c8p, c8p_fine as f
+    f._patch()
+    assert c8p.late_states() == f.fine_states()
+    assert c8p.ROOT == f.ROOT
+    assert "c8p_fine" in c8p.codes()
