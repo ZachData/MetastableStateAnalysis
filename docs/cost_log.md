@@ -697,3 +697,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
   Just over 2× the median total context (16.4M against 8.1M): one session ran (h)'s U0 and U1, each with a `/challenge-pr` round, on the user's "do the next 3 items"; the #397 row above is this same session at an earlier Stop.
 | 2026-11-30 | C8′ (h) close-out (writing only; /challenge-pr on #399 answered, findings 1-4 taken; the session ran U0 and U1 too, rows above) · subagents: general-purpose opus-5-5 5.3M, runner haiku-5-5 2.1M · runner batches, main calls: 8 (haiku-5-5) | 145 | 227k | 21.0M | 92k | #399 |
   Over 2× the median (21.0M against 8.1M): the same session as #397 and #398, running all three of the user's "next 3 items"; this row is cumulative.
+| 2026-11-30 | C8′ (j) U0 (design, rules, code; /challenge-pr on #400 answered, findings 1-4 taken) · subagents: general-purpose opus-5-5 1.6M | 74 | 224k | 10.9M | 52k | #400 |
