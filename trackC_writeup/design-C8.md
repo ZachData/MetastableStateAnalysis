@@ -284,6 +284,32 @@ the onset" from its first state and cannot date the window. That reading is kept
   job count, so it is not gated on §7c N2, but it is outside U4's budget. It is carried at
   close.
 
+### U4 as frozen (2026-11-29, before any (v) output; tier 1)
+
+Rule and constants `c8_stats_rules.py` (its docstring is the full rule), producer `c8_stats.py`,
+tests `tests/test_trackC_c8_stats.py`; outputs to `data/trackC/c8/2026-11-29-u4/`. Started while
+U3's batch held the GPU (8.1 of 10 GB), so `measure` runs on the CPU, float32 eager as on the GPU.
+
+| choice | placed as | why |
+|---|---|---|
+| arms | transient: F¹ (grid D ≤ 128), F½, F⅒ (grid D ≤ 1000), B_P (256 + offsets); controls beside: A0 (C4's grid ≤ 1000), B_O, B_K | U1's windows exist for F¹, F½, F⅒, B_P |
+| eval | C4's held-out rows, the first 8 (16 384 predictions) | the bigram sum's cost; no arm trains on them |
+| KL direction | KL(table ‖ p_θ), mean over predictions; KB over predictions whose input has a bigram row | no smoothing needed |
+| **tables (deviation)** | one corpus table, from C4's iterations 0–63, not one per state "from the rows the arm has seen" | every arm on C4's order has read them by its 64th update; the arms stay comparable |
+| the collapse t_c | er_mid's first minimum over the states before the window (on a branch, after 256) | er_mid is C4's collapse instrument (`c4_beside`) |
+| V-a | KU's argmin over the same states within 1 saved state of t_c | "KL to unigram at its minimum at the collapse" |
+| V-b | KU(hi) > KU(lo′) and KB(hi) < KB(lo′), lo′ the last saved state ≤ lo | "KU rising, KB falling, inside the window" |
+| label | "held" only if every transient arm reads held at every gated τ; else "broken" | the design's "held or broken" |
+
+**Seen before the freeze was pushed (the rule file was written first and is unchanged):** a smoke
+run on a 256-row table gave F¹'s KU 3.31 → 1.08 and er_mid 41.99 → 1.22 at states 0 → 4. Both
+states are in V-a's range on F¹.
+
+**(iii), beside, no label:** er_mid through each window (from `measure`); each block's relative
+update between saved states (`updates`). Not done here, carried to the close-out with the reason:
+the attention-vs-MLP split of the energy fall (`c4peg_read`'s forward is tied to C4′'s four arms)
+and the previous-token heads' date (needs a heads producer on F¹, B_P).
+
 ## Exit condition and budget
 
 **C8 closes when** (i), (ii) and (iv) are each read by their frozen rules, or refused with the

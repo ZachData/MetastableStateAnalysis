@@ -1236,6 +1236,17 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-11-29, C8 U4 (`status-C.md` "C8 unit 4"; `design-C8.md` "U4 as frozen"): the producer's
+  smoke run read real arm states (F¹ 0 and 4, both in V-a's range) before the freeze was pushed.
+  The rule file had been written first and was not changed, so the exposure is disclosed, not
+  fatal. But a smoke run on a planted or control state would have tested the same code paths
+  blind. And the rule was never tried on the controls, though KU was cheap on them: A0, with no
+  transient, separates KU's minimum from er_mid's (er_mid 48, KU 128), and B_O and B_K join them (258).
+  That is the coincidence V-a tests, failing in both directions with no transient. B_O and B_K
+  also pass V-b at B_P's window (`/challenge-pr` on #391, finding 1). Both were visible before
+  any with-transient arm was read. Rule: **a producer's smoke run reads a control
+  or a plant, never a state the rule will read. A coincidence rule is tried on the controls before
+  it freezes.**
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; P-SCH9; `/challenge-pr` on #390, findings 1, 2):
   R_ii's bar was θ · 38/η at the re-runs' flat 1e-3, and its premise was that BK2 stays below it.
   BK2 starts from A0's step 256, where A0's rate is 1.79e-4 and its own threshold 5.6× the bar.
