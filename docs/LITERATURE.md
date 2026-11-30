@@ -123,6 +123,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | Prompt library | `docs/lit-L.md` | Scan 2026-11-07, literature and sources |
 | Track N | `docs/lit-N.md` | Scan 2026-11-08, before N1's design |
 | Track C, C8 | `trackC_writeup/lit-C8.md` | Scan 2026-11-27, every row [S]: 2312.16903, 2309.14322, 2504.02507, 2502.02732, 2508.12837, 2506.13688, 1908.03265, 1910.04209 (§1, loss and grad-norm spikes); 2207.14484 (§2, adaptive EoS); 2402.11004 (§3); 2509.23024, 2602.15997 (§4). Findings and verdicts live there |
+| Track C, C8′ | `trackC_writeup/lit-C8p.md` | Scan 2026-11-30, before C8′ (a)+(b)'s design froze, snippets only: 2506.04805, 2606.00888, 2304.09871 (the overshoot's timing); 2509.26643, 2510.24963, 2511.16893 (the unigram stage's depth) |
 
 Each file has the same shape: what the phase rests on → finding-by-finding verdicts →
 what survives → directions to grow → a verification queue → the search log.
