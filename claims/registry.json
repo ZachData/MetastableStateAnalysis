@@ -1277,6 +1277,31 @@
       "notes": "70m only; one run of B_K↑, a new trajectory. The tolerance replaces the design's 'within the spread between B_P and B_P²', which is 1.3e-8 (the user accepted 0.05 × the gap, 2026-11-29). Lean weak, from C4′ (d)+(f) U3b's beside drift row only (B_K moves 3× less than B_P at update 1, no transient). Rule T's 16-update span: an onset after 368 cannot be seen. Registered after the code and rule were pushed (6e28cb1) and while the arms trained, before any record, loss or onset of B_K↑ was read. F_w, the joint label and (viii) B_O to 1000 are tier 1, beside.",
       "superseded_by": null,
       "status": "active"
+    },
+    {
+      "id": "P-SCH11",
+      "claim": "H-RESIST",
+      "statement": "On pythia-70m, for the seven arms F′, A0′, F¹′, F_w, BKO, B_K↑ and B_O to 1000 (c8p_rules.DEPTH_ARMS, states c8p.depth_states; branches over states > 256), each arm with a transient by rule T (c4pdf_rules.transient) at every centred τ arm C4's gate passed on F (9.61e-5, 1e-4, 3e-4) has KU_min < 0.64844, and each arm with none at every gated τ has KU_min ≥ 0.64844, where KU is the mean KL from the model's next-token distribution to C4's unigram table (C8 U4's tables.npz) over C4's first 8 held-out rows (c8_stats.measure_state) and 0.64844 is the midpoint of C8 U4's gap (F⅒ 0.6122, A0 0.6846). That is, a deep enough unigram collapse goes with a transient (c8p_rules R_depth 'holds').",
+      "h0": "Some labelled arm is on the wrong side of 0.64844.",
+      "h1": "The statement.",
+      "falsifier": "R_depth reads 'does not hold'. 'refused' (fewer than 5 labelled arms, an arm mixed across τ is left out; or a state not populated) scores nothing.",
+      "instrument": "trackC_writeup/c8p.py 7b3610c11985 (measure, read-depth; calling c8_stats.py 657ca7fc9dc4 measure_state and load_tables unchanged), the rule trackC_writeup/c8p_rules.py 14cc3e7168da; labels from the readings on file (C8 U1 reference.json, C4′ (d)+(f) U3b reading_k.json and rep2/reference.json, C8 U3 reading_fw128.json) and, for A0′, rule T on its records cut at 1000",
+      "phase": "C",
+      "experiment": "C8′",
+      "gate": "",
+      "cost": "F",
+      "evaluable": "measurement",
+      "null_construction": "Calibration, not a p-value: the threshold is fixed from C8 U4's seven arms (data/trackC/c8/2026-11-29-u4/stats_<arm>.json, hashes in c8p_rules.U4_STATS) before any KU of these seven arms is computed; rule T's own gate (C4 U2's gate.json).",
+      "calibration_record": null,
+      "real_run_record": null,
+      "relevance": 0.4,
+      "source": "trackC_writeup/design-C8p.md \"U2's draft entry\" (registered by the user's choice 2026-11-30 'Register as P-SCH11'); status-C.md 'C8′ unit 0'",
+      "registered_commit": null,
+      "registered_date": null,
+      "registered_provenance": "gated",
+      "notes": "70m only; one run per arm. Post hoc in origin: the threshold and the direction come from U4's seven arms (finding 2 on #391); the seven arms here were never measured by c8_stats. Their transient labels are already on file (seen); their KU is unseen. A0′ replicates A0 (0.6846), 0.036 above the threshold. F′ and A0′ trained on order π, while the table is from C4's order. Registered after the code and rule were pushed (814d2cc) and before measure ran (it refuses until this entry is committed). er_mid and KB are beside.",
+      "superseded_by": null,
+      "status": "active"
     }
   ]
 }
