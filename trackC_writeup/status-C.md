@@ -92,7 +92,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), U1 read: "timing" (BKL's step right after the branch gives a transient; tier 1), B_K↑ replicates, and its KU between saves dips to 0.763, not below θ; (i) a second late position, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `d213145da0`
+- **Reviewed:** 2026-11-30 · body `22a4b82a8f`
 <!-- /phase-card -->
 
 ## Units
@@ -200,19 +200,38 @@ Checkpoints `Mets_hdd_storage/c8p/h/{BKM_c1.4227,BKD_c1.5054}/` (24 saves each).
 
 | τ | BKM | BKD | B_K↑ (C8 U3) |
 |---|---|---|---|
-| 9.61e-5 | onset 280, (280, 304], one state at 336 | onset 280, (280, 320], one state at 352 | onset 280, (280, 320] |
-| 1e-4 | onset 280, (280, 304], one state at 336 | onset 280, (280, 320], one state at 352 | onset 280, (280, 320] |
-| 3e-4 | onset 280, (280, 304] | onset 280, (280, 304], one state at 352 | onset 280, (280, 304] |
+| 9.61e-5 | onset 280, (280, 304], one state at 336 | onset 280, (280, 320], one state at 352 | onset 280, (280, 320], one state at 352 |
+| 1e-4 | onset 280, (280, 304], one state at 336 | onset 280, (280, 320], one state at 352 | onset 280, (280, 320], one state at 352 |
+| 3e-4 | onset 280, (280, 304] | onset 280, (280, 304], one state at 352 | onset 280, (280, 304], one state at 352 |
+| size (the 3 τ) | 19, 19, 16 | 32, 32, 23 | 32, 32, 23 |
+
+BKD's runs and sizes equal B_K↑'s exactly. (The 352 states were left out of this column in the
+first push; fixed after `/challenge-pr` on #398, finding 4.)
 
 - **R_size: "timing: an overshoot of BKL's size right after the branch gives one."**
   **R_rep: "replicates"**, so R_size_final is R_size with no caveat. With an equal absolute step,
   the overshoot gives a transient at 257–272 and none at 289–304 (C8′ U1). On this one set of runs,
   BKL's null is from its position, not from its step being smaller. BKM's runs end at 304 at every τ,
-  shorter than B_K↑'s at the two low τ.
+  shorter than B_K↑'s at the two low τ, and its transient is ≈ 40 % smaller (19, 19, 16 against
+  32, 32, 23).
+- **The label's margin** (after `/challenge-pr` on #398, finding 1, recomputed there from the
+  records with this unit's code). BKM's span is 280, 288, 304, with 5, 5 and 4 of 7 prompts in the
+  majority. At 304, 4 of 7 is the least majority there is. With one prompt fewer there, the span is
+  8 updates, under `SPAN_MIN` 16, and R_size would read "size" at every τ. So "timing" stands as
+  the frozen rule read it, with a margin of one prompt at one state. The contrast is not the
+  marginal part: BKL never has more than 3 of 7 at any state. BKD repeats B_K↑ exactly, so GPU
+  noise does not look like the weak point. A plain BKM replicate would probably return 4 of 7 again.
 - **R_dense: "not below θ at any update 257–272."** BKD's least KU is 0.763 at 263, θ 0.648.
-  P-SCH11's falsifier does not rest on the save grid at θ, and P-SCH11 stays scored as it is. But the
-  grid missed the dip's depth: 0.763 is 0.33 under the least saved value (1.095 at 264). Where
-  they share a state, BKD's KU agrees with U2's B_K↑ to ≤ 6e-4. Beside: BKM's least KU is 1.035, also at 263.
+  At θ, P-SCH11's falsifier on B_K↑ does not rest on the save grid over 257–272, and P-SCH11 stays
+  scored as it is. But the grid missed the dip's depth: 0.763 is 0.33 under the least saved value
+  (1.095 at 264). Where they share a state, BKD's KU agrees with U2's B_K↑ to ≤ 6e-4. Beside: BKM's
+  least KU is 1.035, also at 263.
+- **KU oscillates update to update** (after #398, finding 2). Over 258–264 BKD reads 1.79, 0.99,
+  2.16, 1.02, 1.28, 0.76, 1.10, low at the odd updates, and BKM moves the same way (1.74, 1.05, 1.91,
+  1.04, 1.48, 1.04, 1.41). B_K↑'s saved states past 258 are all even, and 260 fell on a high. So any
+  KU minimum read on a sparse grid on the trained state depends partly on which updates were saved.
+  That includes the B_O and BKO minima P-SCH11 was scored on, which no dense run here covers.
+  R_dense clears θ by 0.115.
 
 **Caveats.**
 - One run per arm. BKD bounds the re-run spread at 272 (1.64e-4) and repeats B_K↑'s runs, but it is
@@ -223,6 +242,11 @@ Checkpoints `Mets_hdd_storage/c8p/h/{BKM_c1.4227,BKD_c1.5054}/` (24 saves each).
   (39.45 against 39.49), and B_K's own step is 1.9 % smaller at 257–272 (28.42) than at 289–304
   (28.96). A "size" reading on D1 (b)'s scale would need the threshold to fall in that 4.7 % gap.
 - R_dense is BKD's KU, not B_K↑'s. They agree at the saved states, but nothing is measured between them.
+
+**Parked for the close-out** (from #398): (1) a BKM on BKL's finer save grid, or one matched on D1
+(b)'s scale (c ≈ 1.40), rather than a plain replicate. Either would test the one-prompt margin and
+the 4.7 % gap. (2) Whether the odd/even KU oscillation is seen on another trained-state arm saved at
+every update (B_O or BKO), which bears on how P-SCH11's minima were read.
 
 **Re-run:** `bash Mets_hdd_storage/c8p/h_batch.sh`, then `python -m trackC_writeup.c8ph read --out
 $METS_DATA/trackC/c8p/2026-11-30-h`.
