@@ -3165,6 +3165,26 @@ existed, and its prediction failed.
 
 ---
 
+## 3.91 Track C's C8′ (a)+(b) closed: on a trained state the unigram dip's depth does not sort the arms (P-SCH11 falsified), and an overshoot 32 updates after the branch gives no transient, not told apart from a smaller one (2026-11-30)
+
+**`trackC_writeup/status-C.md` "C8′ (a)+(b) on one page (closed 2026-11-30)"** holds the numbers.
+70m, C4's harness and order, one run per arm. P-SCH11 was registered before its output; (a) is
+tier 1. This refines §3.90.
+
+- **An overshoot 32 updates after the branch gives none; late is not told apart from smaller.** On A0's
+  trained state with its moments kept, the rate overshoot that gives a transient right after the
+  branch gives none when moved 32 updates later, where it moves the weights a little less. "Late"
+  is not separated from "a little smaller": no overshoot of that smaller size was run right after
+  the branch, and the check meant to rule size out could not fire. So §3.90's "first" is neither
+  supported nor undone, and its size threshold is still unplaced.
+- **On the trained state the unigram dip's depth does not sort the arms (P-SCH11 falsified).**
+  The kept-moments overshoot arm, with a transient, dips no deeper than the low-rate restart
+  without one, and far less than the fresh restart, on their saved states. On the init side, the six
+  other arms sort as the post hoc depth split predicted. That half is a lean only.
+- Nothing here reaches `pythia-410m`. What could confirm or break the leans is ROADMAP §8 C8′.
+
+---
+
 ## 3.90 Track C's C8 closed: on a trained state the first updates' drift decides the transient, from the init every constant rate makes one, and neither a sharpness crossing nor the unigram stage dates it (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)"** holds the numbers. 70m,
