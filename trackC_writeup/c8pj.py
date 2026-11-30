@@ -1,7 +1,7 @@
 """
-trackC_writeup/c8pj.py — C8′ (j) (ROADMAP §8 C8′ (j)): BKX, an early overshoot whose extra over B_K
-equals BKL's, saved on the finer grid (`design-C8pj.md`; the rules and constants are `c8pj_rules`,
-pushed before any output).
+trackC_writeup/c8pj.py — C8′ (j) (ROADMAP §8 C8′ (j)): BKX, an early overshoot matched to BKL's step on
+the ratio scale (no larger than BKL's on any of three scales), saved on the finer grid
+(`design-C8pj.md`; the rules and constants are `c8pj_rules`, pushed before any output).
 
 C4's recipe and U3's state loader are called unchanged, as in `c8ph` (`c4_train.make_opt`,
 `step_once`, `save_ckpt`, `batch_of`; `c8_causal._init_state("BKup", ...)`, `drift`;
@@ -306,14 +306,15 @@ def read(a) -> int:
         per[grid] = {k: {**rl.transient(mats[k], st), "beside": rj.run_counts(mats[k], st)} for k in arms_tau}
     scale = rj.r_scale({k: per["T"][k]["present"] for k in arms_tau},
                        {k: per["T"][k].get("onset") for k in arms_tau}, hc["H-size_X"]["pass"])
-    grid = rj.r_grid({k: per["F"][k]["present"] for k in arms_tau}, {k: per["F"][k].get("onset") for k in arms_tau})
+    cmp = {k: rj.compare(per["T"][k], per["F"][k]) for k in arms_tau}
+    grid = rj.r_grid(cmp, {k: per["F"][k].get("onset") for k in arms_tau})
     res = {"rules": {"c8pj_rules": rj.code_sha(), "c4pdf_rules": rl.code_sha()}, "code": codes(), "tier": 1,
            "gated": list(arms_tau), "c_X": c, "H-size_X": hc["H-size_X"],
            "inputs": {"hcheck_sha256": _sha(out / "hcheck.json"), "place_sha256": _sha(out / "place.json"),
                       "h_place_sha256": _sha(H_PLACE),
                       "records": {"dir": str(rdir / ARM), "states": [fs[0], fs[-1], len(fs)],
                                   "sha256": c8r._records_sha(rdir, ARM, fs)}},
-           "per_tau_T": per["T"], "per_tau_F": per["F"], "R_scale": scale, "R_grid": grid,
+           "per_tau_T": per["T"], "per_tau_F": per["F"], "per_tau_compare": cmp, "R_scale": scale, "R_grid": grid,
            "R_j": rj.r_j(scale, grid)}
     ct._jdump(out / "reading.json", res)
     print(json.dumps({"R_scale": scale, "R_grid": grid, "R_j": res["R_j"],

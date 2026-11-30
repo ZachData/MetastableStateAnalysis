@@ -3157,6 +3157,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   A draft caveat also had the sign of B_K's step difference backwards. It was caught on
   recomputing, before the commit. Rule: **a label read by a count states how many votes it
   cleared by, and a comparison column is filled from the comparison's record, not its summary**.
+- 2026-11-30, C8′ (j) U0 (#400, `/challenge-pr` findings 1 and 3). The finer grid's reading was
+  justified by "added states can only split a run". They can also lengthen a run past `SPAN_MIN`
+  or hold a later one, and the rule read only whether *a* transient was present, so a run 290–312
+  would have confirmed a run 280–304 that broke at 289. The planted test checked only the split the
+  author had in mind. The matched scale was also one of two defensible ones, and the band excluded
+  the other. Both were caught before any output. Rule: **a rule that reads the same arm on two grids
+  compares the runs, not their presence, and its tests plant each way the denser grid can change
+  the answer**.
 
 ## 12. Deleted, then needed
 

@@ -93,7 +93,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)); (i) where "early" ends (273–288), after (j), and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `9798b6b42b`
+- **Reviewed:** 2026-11-30 · body `8a3bb82661`
 <!-- /phase-card -->
 
 ## Units
@@ -183,17 +183,28 @@
 Writing and code only. Opened by Blocked 189 (a), the user's ("open C8′ (j)"). Scan: `lit-C8p.md`
 "Addendum: C8′ (j)" (two searches, snippets; nothing separates an overshoot's timing from its size;
 sparse saves are known to hide short transitions, informally; no lean). Design `design-C8pj.md`;
-rules `c8pj_rules.py` `61e05e9c6d8f`; code `c8pj.py` `7df0b4c9d2ea`; tests `tests/test_trackC_c8pj.py`
-(10, one a known answer on (h)'s records). `c8ph.py` is not edited (its hash is in (h)'s records).
+rules `c8pj_rules.py` `e3a8165a0e76`; code `c8pj.py` `b69e5e87f5a0`; tests `tests/test_trackC_c8pj.py`
+(13, one a known answer on (h)'s records). `c8ph.py` is not edited (its hash is in (h)'s records).
+First pushed in `05743a7`, revised after `/challenge-pr` on #400 (accept with changes, findings 1–4
+taken), both before any (j) output.
 
 | arm | recipe | read |
 |---|---|---|
-| BKX | A0's 256, kept moments, c_X · 1e-3 on 257–272, then 1e-3 to 384. c_X is placed so the drift at 272 is within 0.00055 of 0.158882 = (B_K's 256 → 272 step 28.420 + BKL's absolute extra over B_K at 289–304, 10.532) over A0's ‖θ_256‖ (first guess 1.4038). Saves B_K↑'s grid ∪ BKL's | H-size_X (a guard); rule T on B_K↑'s grid → R_scale; on the finer grid → R_grid; R_j |
+| BKX | A0's 256, kept moments, c_X · 1e-3 on 257–272, then 1e-3 to 384. c_X is placed so the drift at 272 is within 0.00020 of 0.158081 = B_K's 256 → 272 step (28.420) × BKL's step over B_K's at 289–304 (1.3637), over A0's ‖θ_256‖ (first guess 1.3962). Saves B_K↑'s grid ∪ BKL's | H-size_X (a guard); rule T on B_K↑'s grid → R_scale; per τ the two grids' first runs compared → R_grid; R_j |
 
-The tolerance is a quarter of the gap between (h)'s target and this one, since (h)'s 0.00268 is wider
-than the gap (0.0022) and would have accepted BKM again. **Known answer:** the new margin code (beside,
-never read) returns 1 prompt, with 4 of 7 at 304, on BKM's records, as (h)'s close-out reported.
-GPU ≈ 1.2 h, ≈ 6–13 GB to `Mets_hdd_storage/c8p/j/`.
+**Revised on #400.** Finding 1: the first push's R_grid read only whether the finer grid had a
+transient, and said added states "can only split a run". They can also lengthen one past `SPAN_MIN`
+or hold a later one, so a run 290–312 would have read "timing holds" for a run 280–304 broken at 289.
+Now each τ compares onsets and ends (cases A and B are tests). Finding 2: the "none" branch, which the
+lean rates plausible, now reads the finer grid and names BKM's own one-prompt pass. Finding 3: the
+first push matched the additive scale (0.158882), where any accepted BKX was larger than BKL on the
+ratio scale. The smaller (ratio) target is taken, so BKX is no larger than BKL on any of the three
+scales. Finding 4: (h)'s saves cannot be branched from ("Corrections received"). Question 2: a BKM
+re-run 256 → 320 on the finer grid (≈ +0.6 GPU-h) is offered to the user as D1 (d), not taken.
+Question 4: τ 9.61e-5 and 1e-4 give identical BKM matrices, so (h)'s "every gated τ" is two distinct
+readings there (disclosed in the design). **Known answer:** the new margin code (beside, never read)
+returns 1 prompt, with 4 of 7 at 304, on BKM's records, as (h)'s close-out reported. GPU ≈ 1.2–1.4 h,
+≈ 6–16 GB to `Mets_hdd_storage/c8p/j/`.
 
 **Re-run:** `python -m trackC_writeup.c8pj place --out <dir>`, then `train --out`, `hcheck`, `records`,
 `read` (module docstring).
@@ -244,7 +255,7 @@ state). Any of it on another init, seed or size.
    stay in their fifth home (ROADMAP §8 C8′'s harness list).
 
 **Disk.** `Mets_hdd_storage/c8p/h/` holds BKM and BKD (7.1 GB each, kept: (j) can branch
-from them). Placement accepted its first trial, so no rejected trial was written. The stopped
+from them; corrected 2026-11-30, see "Corrections received": weights only, nothing branches from them). Placement accepted its first trial, so no rejected trial was written. The stopped
 pre-review BKD (`h/stopped_BKD_c1.5054_pre397review/`, 5.0 GB, unread) was to be deleted here (the
 design). It is **left in place**: deleting it is the user's call, since it cannot be undone. Nothing
 reads it.
@@ -5033,6 +5044,7 @@ ROADMAP row carried it. Inputs read: the one-page closes of A3, A5, S1 and S2 an
 
 ## Corrections received
 
+- 2026-11-30 (C8′ (j) U0, `/challenge-pr` on #400, finding 4): C8′ (h)'s close-out kept BKM and BKD (`Mets_hdd_storage/c8p/h/`, 14 GB) because "(j) can branch from them". They hold weights only, with one optimizer state at 384, so nothing branches from them exactly; (j)'s BKX starts from A0's 256 and does not read them. Kept only as (h)'s records' sources; deleting them is the user's call. Pointer: `design-C8pj.md` "Exit condition and budget".
 - 2026-11-15 (training-symmetry §8.4; rewritten after `/challenge-pr` on #354, finding 1): `c6_schedule.lr`, and its restatements in `c4_train.lr_pythia`, `c6_warmup.py` and `tools/math_checks/c6_bands.py`, decay by a cosine *to* `min_lr` over T − W, which is today's NeoX; the released weights' zero-gradient embedding rows read the schedule these runs trained under as max(`min_lr`, peak/2 · (1 + cos(π(i − W)/T))) at λ = 0.0995–0.1001 on every checkpoint from 512 (`pythia-70m`, `pythia-410m`) and 0.0998–0.1007 on `pythia-70m-warmup01` (W 14 300). The two forms agree in the summed rate within 0.01 % to 8000 and 0.11 % to 20 000, and differ by 1.4 % at 64 000 and 6.2 % at 143 000. **What moves:** C6 U0's schedule check reads intervals to 143 000, and its H0 statistic goes from 0.156 to 0.197 against the threshold 0.223, so H0 is still confirmed, with a third of its margin (`python tools/ts_weights.py c6-h0`). **What does not:** C6's, C4's and C4′'s bands and labels, all read at steps ≤ 20 000, and C4's A0 arm to 4000 (the rate differs by under 0.01 % there). The code is left as frozen under its hashes. Pointer: `MATH_TRAINING_SYMMETRY.md` §8.4, `tools/ts_weights.py`.
 - 2026-11-14 (C4 close-out): C4 U3 reported its exit met without the induction witness that `design-C4.md` "Readings and outcomes" names beside R1–R3 (F never read; A0 only to 1000, from U1). Run at the close-out: induction's half-rise is 768 on A0 and 320 on F, so on F it does not share a step with the centred date (48) as it does on Pythia's schedule. No label changes — "C4 on one page (closed 2026-11-14)", item 9.
 - 2026-11-09 (C4 U1): C2's "null-matched" centred arms, 70m's 9.61e-05 (unit 3b's preflight) and 3c's GPT-2 arm, were derived at a null uncentred rate of exactly 0 (each preflight's `uncentred_at_1e-3.null_rate`), so each is the null's largest centred drop, not a τ matched to a non-zero rate. On 70m it counts as 1e-4 does (H6: equal at every step to 1000 on A0 and on the released run), so C6 U1b's and C4's "every gated arm" is in effect three arms. No label changes; the refusal is Parked (0) — "C4 unit 1"

@@ -1,59 +1,70 @@
 """
 trackC_writeup/c8pj_rules.py — C8′ (j) (ROADMAP §8 C8′ (j); STATE Blocked 189 (a), the user's): the rules
-and their constants, pure (no torch), pushed before any (j) output (`design-C8pj.md`).
+and their constants, pure (no torch), pushed before any (j) output (`design-C8pj.md`). Revised after
+`/challenge-pr` on #400 (findings 1–4), before any output.
 
 **The question.** C8′ (h) read "timing" (R_size): BKM, an overshoot over 257–272 whose 16-update step
 equals BKL's in absolute distance, gives a transient at every gated τ, where BKL's at 289–304 gives
 none. It holds by one prompt at one state (4 of 7 at 304), on B_K↑'s grid, which saves nothing
-between 288 and 304. And on D1 (b)'s scale, the extra over B_K's own step in the same span, BKM's is
-4.7 % larger than BKL's. (j) runs one arm that tests both.
+between 288 and 304. And BKM's step is larger than BKL's on two other scales: by 4.7 % in its extra
+over B_K's own step in the same span, and by more on the ratio to it. (j) runs one arm that tests both.
 
 | arm | start | moments | rate | saves | read by |
 |---|---|---|---|---|---|
 | BKX | A0's step-256 weights | A0's rebuilt moments at 256 (as B_K, B_K↑, BKL, BKM) | c_X · 1e-3 on 257–272, then 1e-3 to 384 | ``F_STATES`` | rule T on ``T_STATES`` (B_K↑'s grid) → R_scale; on ``F_STATES`` → R_grid |
 
 **Placement of c_X** (before any record): trials of 16 updates; the only number read is the trial's
-drift at 272 from A0's 256 file. Target ``TARGET_X``: B_K's own 256 → 272 step plus BKL's absolute
-extra over B_K at 289–304, over A0's ‖θ_256‖ (0.158882). So BKX's extra over B_K in its span equals
-BKL's in its span, in parameter distance. ``TOL_X`` = ``TOL_X_FRAC`` × (``rh.TARGET`` − ``TARGET_X``):
-the accepted band excludes (h)'s target and BKM's realised drift by construction, so BKX's step is
-strictly smaller than BKM's. First guess: the secant through the two known trials that bracket the
-target (U3's c = 1.0, B_K's recipe, and (h)'s accepted c = 1.4227); then the secant against the
-nearer known trial on the other side; then the last two own trials. At most ``MAX_TRIALS``.
+drift at 272 from A0's 256 file. Target ``TARGET_X`` is the smaller of two ways of matching BKL
+(#400, finding 3): ``TARGET_ADD`` (B_K's own 256 → 272 step plus BKL's absolute extra over B_K at
+289–304; 0.158882) and ``TARGET_RATIO`` (B_K's own 256 → 272 step times BKL's step over B_K's at
+289–304; 0.158081). Both are over A0's ‖θ_256‖. The ratio target is the smaller, and the band
+``TARGET_X`` ± ``TOL_X`` (``TOL_X`` = ``TOL_X_FRAC`` × (``TARGET_ADD`` − ``TARGET_RATIO``)) lies
+wholly below ``TARGET_ADD``. So BKX's step is within 0.13 % of BKL's on the ratio scale and smaller
+than BKL's on the additive and absolute scales. First guess: the secant through the two known trials
+that bracket the target (U3's c = 1.0, B_K's recipe, and (h)'s accepted c = 1.4227); then the secant
+against the nearer known trial on the other side; then the last two own trials. At most ``MAX_TRIALS``.
 
 **H-size_X** (a guard, before rule T is read): BKX's drift at 272, re-measured from the saved file, is
-within ``TOL_X`` of ``TARGET_X``. Beside (never read): its absolute step over BKL's, its extra over
-B_K against BKL's and BKM's.
+within ``TOL_X`` of ``TARGET_X``. Beside (never read): its step against BKL's on all three scales, and
+against BKM's.
 
-**R_scale** (rule T on ``T_STATES``, B_K↑'s grid, as BKM was read; at each gated τ, then over them):
+**Per τ, the two grids compared** (``compare``; #400, finding 1). Rule T on ``T_STATES`` gives T's
+first qualifying run; on ``F_STATES`` (B_K↑'s grid ∪ BKL's, 288 + C4′'s offsets ≤ 96: adds 289, 290,
+292, 296, 300, 312, 368) it gives F's. The added states can split a run, lengthen one past
+``SPAN_MIN``, or hold a new one, so presence alone does not say the runs are the same.
 
-| BKX by rule T | reads |
-|---|---|
-| a transient at every gated τ | "timing on D1 (b)'s scale" |
-| none at every gated τ | "none on D1 (b)'s scale" |
-| otherwise | "mixed: no label" |
+| T | F | per-τ |
+|---|---|---|
+| a run | first run with T's onset and T's end | "same" |
+| a run | first run with T's onset, an earlier end | "shortened" |
+| a run | none, or a first run with another onset | "split" |
+| none | a run | "F only" |
+| none | none | "neither" |
 
-"refused" if H-size_X fails; an onset at the branch state (256) refuses; an empty gate raises.
+**R_scale** (rule T on ``T_STATES``, as BKM was read; over the gated τ): every τ → "timing at the
+matched size"; none → "none at the matched size"; otherwise "mixed: no label". "refused" if H-size_X
+fails; an onset at the branch state (256) on either grid refuses; an empty gate raises.
 
-**R_grid** (rule T on ``F_STATES``: B_K↑'s grid ∪ BKL's, 288 + C4′'s offsets ≤ 96, so 289, 290, 292,
-296, 300, 312 and 368 are added): "a transient on the finer grid" (every gated τ), "none on the finer
-grid" (no τ), "mixed". The added states can only split a run, never join two, since rule T's runs are
-of consecutive states. So "none" where R_scale read "timing" means the run on B_K↑'s grid joined
-states with a gap between them.
+**R_grid** (over the gated τ): all "same" → "the same run on the finer grid"; all "same" or
+"shortened", one or more shortened → "the same onset on the finer grid, a gap inside the run"; all
+"split" → "split on the finer grid"; all "F only" → "on the finer grid only"; all "neither" → "none
+on either grid"; otherwise "mixed".
 
-**R_j** (over both; tier 1):
+**R_j** (tier 1; #400, finding 2: the "none" branch reads the finer grid too):
 
 | R_scale | R_grid | R_j |
 |---|---|---|
-| timing | a transient | "timing holds: at D1 (b)'s scale and on the finer grid" |
-| timing | none or mixed | "timing on B_K↑'s grid only: the run is not continuous on the finer grid" |
-| none | (any) | "not timing at D1 (b)'s scale: a threshold in the 4.7 % gap, or run noise, not told apart" |
-| mixed | (any) | "mixed: no label" |
-| refused | (any) | "refused" |
+| timing | the same run | "timing holds: at the matched size and on the finer grid" |
+| timing | the same onset, a gap | "timing holds at the matched size; on the finer grid from the same onset, with a gap inside the run" |
+| timing | split | "timing on B_K↑'s grid only: the run is not continuous on the finer grid" |
+| none | on the finer grid only | "timing on the finer grid only: B_K↑'s grid misses the run at the matched size" |
+| none | none on either grid | "not timing at the matched size on either grid: a threshold below BKM's step, run spread, or BKM's own one-prompt pass, not told apart" |
+| any other | | "mixed: no label" |
+| refused | | "refused" |
 
 **Beside, never read:** at each gated τ and on each grid, the most prompts in the majority (outside
-{T1, T2}) at each state of the onset's run, and ``margin``, the fewest prompts whose loss at one state
-would end the run before ``SPAN_MIN``.
+{T1, T2}) at each state, and ``margin``, the fewest prompts whose loss at one state would end the first
+qualifying run short (a lower bound when a prompt violates several transitions).
 """
 from __future__ import annotations
 
@@ -75,14 +86,17 @@ C_M = 1.4227                             # (h)'s accepted factor, BKM (data/trac
 INC_M = 0.1608954776053349               # BKM's drift at 272 (the same file's one trial)
 H_PLACE = "374a83773b71"                 # that file's sha256, first 12 (checked in c8pj)
 
-#: D1 (b)'s scale, recomputed from the checkpoints in c8pj (``check_target``) before any trial
+#: B_K's two steps, recomputed from the checkpoints in c8pj (``check_target``) before any trial
 STEP_K_EARLY = 28.419816187872666        # ‖θ_K,272 − θ_K,256‖ (B_K starts at A0's 256)
 STEP_K_LATE = 28.9599673636395           # ‖θ_K,304 − θ_K,288‖
 EXTRA_L_ABS = rh.STEP_L - STEP_K_LATE    # 10.532: BKL's absolute extra over B_K at 289–304
-TARGET_X = (STEP_K_EARLY + EXTRA_L_ABS) / rh.NORM_A0_256     # 0.158882
+RATIO_L = rh.STEP_L / STEP_K_LATE        # 1.3637: BKL's step over B_K's at 289–304
+TARGET_ADD = (STEP_K_EARLY + EXTRA_L_ABS) / rh.NORM_A0_256   # 0.158882
+TARGET_RATIO = STEP_K_EARLY * RATIO_L / rh.NORM_A0_256       # 0.158081
+TARGET_X = min(TARGET_ADD, TARGET_RATIO)                     # the ratio's (#400, finding 3)
 TOL_X_FRAC = 0.25
-TOL_X = TOL_X_FRAC * (rh.TARGET - TARGET_X)                  # 0.000551
-MAX_TRIALS = 4
+TOL_X = TOL_X_FRAC * abs(TARGET_ADD - TARGET_RATIO)          # 0.000200
+MAX_TRIALS = 5
 C_BOUNDS = (1.0, C_M)
 KNOWN_TRIALS: Tuple[Tuple[float, float], ...] = tuple(sorted(rh.U3_TRIALS + ((C_M, INC_M),)))
 
@@ -143,45 +157,65 @@ def accepted(d: float, target: float = TARGET_X) -> bool:
 def h_size(inc_x: float) -> dict:
     step_x = inc_x * rh.NORM_A0_256
     return {"inc_X": inc_x, "target": TARGET_X, "tol": TOL_X, "pass": bool(accepted(inc_x)),
-            "beside": {"extra_over_BK_abs": step_x - STEP_K_EARLY, "BKL_extra_over_BK_abs": EXTRA_L_ABS,
-                       "BKM_extra_over_BK_abs": INC_M * rh.NORM_A0_256 - STEP_K_EARLY,
-                       "step_over_BKL_step": step_x / rh.STEP_L, "step_over_BKM_step": inc_x / INC_M}}
+            "beside": {"over_BKL_ratio_scale": (step_x / STEP_K_EARLY) / RATIO_L,
+                       "over_BKL_additive_scale": (step_x - STEP_K_EARLY) / EXTRA_L_ABS,
+                       "over_BKL_absolute": step_x / rh.STEP_L, "over_BKM_absolute": inc_x / INC_M,
+                       "target_add": TARGET_ADD, "target_ratio": TARGET_RATIO}}
 
 
-def _over(present: Dict[str, bool]) -> str:
-    if not present:
+def compare(t: dict, f: dict) -> str:
+    """One τ: T's and F's first qualifying runs (``rl.transient`` outputs), by the table above."""
+    if not t["present"]:
+        return "F only" if f["present"] else "neither"
+    if not f["present"] or f["onset"] != t["onset"]:
+        return "split"
+    return "same" if f["end"] == t["end"] else "shortened"
+
+
+def _gate(per: Dict[str, object]) -> None:
+    if not per:
         raise C8pjRuleRefused("no arm is gated: rule T has no τ to read")
-    if all(present.values()):
-        return "every"
-    return "none" if not any(present.values()) else "some"
 
 
 def r_scale(present: Dict[str, bool], onsets: Dict[str, Optional[int]], h_pass: bool) -> str:
-    o = _over(present)
+    _gate(present)
     if not h_pass:
         return "refused: H-size_X failed"
     if any(x is not None and x <= BRANCH_FROM for x in onsets.values()):
         return "refused: an onset at the branch state"
-    return {"every": "timing on D1 (b)'s scale", "none": "none on D1 (b)'s scale", "some": "mixed: no label"}[o]
+    if all(present.values()):
+        return "timing at the matched size"
+    return "none at the matched size" if not any(present.values()) else "mixed: no label"
 
 
-def r_grid(present: Dict[str, bool], onsets: Dict[str, Optional[int]]) -> str:
-    o = _over(present)
-    if any(x is not None and x <= BRANCH_FROM for x in onsets.values()):
+def r_grid(cmp: Dict[str, str], f_onsets: Dict[str, Optional[int]]) -> str:
+    _gate(cmp)
+    if any(x is not None and x <= BRANCH_FROM for x in f_onsets.values()):
         return "refused: an onset at the branch state"
-    return {"every": "a transient on the finer grid", "none": "none on the finer grid", "some": "mixed"}[o]
+    v = set(cmp.values())
+    if v == {"same"}:
+        return "the same run on the finer grid"
+    if v == {"same", "shortened"} or v == {"shortened"}:
+        return "the same onset on the finer grid, a gap inside the run"
+    one = {"split": "split on the finer grid", "F only": "on the finer grid only", "neither": "none on either grid"}
+    return one[v.pop()] if len(v) == 1 and next(iter(v)) in one else "mixed"
 
 
 def r_j(scale: str, grid: str) -> str:
-    if scale.startswith("refused"):
+    if scale.startswith("refused") or grid.startswith("refused"):
         return "refused"
-    if scale.startswith("mixed"):
-        return "mixed: no label"
-    if scale.startswith("none"):
-        return "not timing at D1 (b)'s scale: a threshold in the 4.7 % gap, or run noise, not told apart"
-    if grid.startswith("a transient"):
-        return "timing holds: at D1 (b)'s scale and on the finer grid"
-    return "timing on B_K↑'s grid only: the run is not continuous on the finer grid"
+    table = {("timing", "the same run"): "timing holds: at the matched size and on the finer grid",
+             ("timing", "the same onset"): "timing holds at the matched size; on the finer grid from the same "
+                                           "onset, with a gap inside the run",
+             ("timing", "split"): "timing on B_K↑'s grid only: the run is not continuous on the finer grid",
+             ("none", "on the finer grid only"): "timing on the finer grid only: B_K↑'s grid misses the run at "
+                                                 "the matched size",
+             ("none", "none on either"): "not timing at the matched size on either grid: a threshold below "
+                                         "BKM's step, run spread, or BKM's own one-prompt pass, not told apart"}
+    for (s, g), lab in table.items():
+        if scale.startswith(s) and grid.startswith(g):
+            return lab
+    return "mixed: no label"
 
 
 def run_counts(mat: np.ndarray, states: Sequence[int]) -> dict:
