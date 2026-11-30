@@ -1299,7 +1299,7 @@
       "registered_commit": null,
       "registered_date": null,
       "registered_provenance": "gated",
-      "notes": "70m only; one run per arm. Post hoc in origin: the threshold and the direction come from U4's seven arms (finding 2 on #391); the seven arms here were never measured by c8_stats. Their transient labels are already on file (seen); their KU is unseen. A0′ replicates A0 (0.6846), 0.036 above the threshold. F′ and A0′ trained on order π, while the table is from C4's order. Registered after the code and rule were pushed (814d2cc) and before measure ran (it refuses until this entry is committed). er_mid and KB are beside.",
+      "notes": "70m only; one run per arm. Post hoc in origin: the threshold and the direction come from U4's seven arms (finding 2 on #391); six of the seven arms were never measured by c8_stats; B_O to 1000's states 257–512 are U4's B_O (KU minimum 1.06 at 258, seen), so only its 528–1000 are new and that arm's label is close to known; F¹′ and A0′ replicate U4's F¹ and A0 (note corrected 2026-11-30 before any KU, the user's choice 'Fix the note only', /challenge-pr on #394 finding 3). Their transient labels are already on file (seen); their KU is unseen. A0′ replicates A0 (0.6846), 0.036 above the threshold. F′ and A0′ trained on order π, while the table is from C4's order. Registered after the code and rule were pushed (814d2cc) and before measure ran (it refuses until this entry is committed). er_mid and KB are beside.",
       "superseded_by": null,
       "status": "active"
     }

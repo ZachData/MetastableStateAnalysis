@@ -34,6 +34,20 @@ C8 left one lean and one post hoc pattern, each with a cheap test:
   to confirm the lean than to surprise; it is still the only arm that separates the two readings.
 - **Not registered** (D2): one arm and a lean already in hand.
 
+### U1 as frozen (2026-11-30, after `/challenge-pr` on #394, before any BKL record)
+
+`c8p_fine.py` `361c0360a257` (`7d520d7`) wraps `c8p` unchanged (its hash is in P-SCH11):
+
+| change | why |
+|---|---|
+| BKL saves and rule T reads 256 + C4′'s offsets ≤ 128 **and** 288 + the same offsets ≤ 96 | finding 2: on 256 + offsets alone the overshoot is seen at +0, +16, +32, so a transient as short as B_K↑'s at 3e-4 (24 updates) would show only if it started at 312–320; now it is seen as B_K↑'s was, from +1 |
+| every command uses the resolved root | finding 1: `hcheck` stored the resolved arm directory and `records` the symlinked one, so `read-late` refused every record |
+| "early" with `inc_L / inc_up` < 0.6837 reads "early or too small: not told apart" | finding 5: 0.6837 is B_K's drift at 272 over B_K↑'s (U3 `place.json`), a share of the overshoot's drift that already gave none at the branch |
+
+The first BKL run (256 + offsets only, `Mets_hdd_storage/c8p/u1/`) was stopped at ≈ 340, before
+any `hcheck` or record. It is not read. The fine run writes to `c8p/u1f/` and
+`data/trackC/c8p/2026-11-30-u1f/`.
+
 ## U2, (b): the collapse's depth (GPU ≈ 10–20 min; registered or declined by you first)
 
 - **Arms** (none measured by `c8_stats`): F′ and A0′ (C4′ (c)'s replicate pair on order π, ≤ 1000),
