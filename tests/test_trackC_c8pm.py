@@ -38,7 +38,7 @@ def test_cells():
 def _cal_arms(seed=0, rep_noise=True):
     base = _ints(seed, 0, 4)
     shift = _ints(seed + 50, -1, 1) if rep_noise else np.zeros(N, int)
-    return dict(BKup=base + 5, BKR=base + 5 + shift, BKL=base)
+    return dict(BKup=base + 5, BKR=base + 5 + shift, BKD=base + 5, BKL=base)
 
 
 def test_calibration_passes_and_reads_only_control_arms():
@@ -66,9 +66,10 @@ def test_replicate_that_separates_raises_the_bar_not_the_label():
     """#405 finding 1: at large n the replicate pair can separate; the read is judged against it."""
     base = _ints(1, 0, 4)
     shift = _ints(9, 0, 1)                                 # 0/1 per item, mean ≈ 0.5
-    S = _S(BKup=base + 6, BKR=base + 6 - shift, BKL=base, BKM=base + shift, BKX=base + shift)
+    S = _S(BKup=base + 6, BKR=base + 6 - shift, BKD=base + 6, BKL=base, BKM=base + shift,
+           BKX=base + shift)
     out = r.read(S, TAUS)
-    rep = out["replicate"][TAUS[0]]
+    rep = out["replicate"]["BKup-BKR"][TAUS[0]]
     assert r.sign_flip_mc(np.asarray(S["BKup"][TAUS[0]]) - S["BKR"][TAUS[0]]) <= r.ALPHA  # it separates
     assert out["pass"] and rep["R"] > rep["mean"] > 0.3
     assert out["pairs"]["M"]["cell"] == r.A_WITHIN         # the same size as the re-run's own shift
@@ -105,7 +106,7 @@ def test_every_mx_cell_is_routed_for_the_one_scale_rows():
 def test_ts_uses_the_three_run_bar():
     base = _ints(2, 0, 3)
     shift = _ints(7, -1, 1)
-    S = _S(BKup=base + 6, BKR=base + 6 + shift, BKL=base, BKM=base + 4, BKX=base + 4)
+    S = _S(BKup=base + 6, BKR=base + 6 + shift, BKD=base + 6, BKL=base, BKM=base + 4, BKX=base + 4)
     out = r.read(S, TAUS)
     assert out["R_m"].endswith("on both scales, beyond re-run spread")
     for k in TAUS:
@@ -115,12 +116,59 @@ def test_ts_uses_the_three_run_bar():
     assert r.read(S, TAUS)["R_m"] == "mixed: no label"
 
 
-def test_bkr_sets_r_and_bkd_is_only_beside():
-    """D5 (b), the user's: R from the data-order replicate BKR; the same-order BKD is described only."""
-    assert r.REP_PAIR == ("BKup", "BKR") and r.states("BKR") == r.states("BKup")
+def test_r_is_the_larger_data_order_pair():
+    """Blocked 193 (a): R at each τ is the larger of B_K↑ − BKR and BKD − BKR; BKD is required."""
+    assert r.REP_PAIRS == (("BKup", "BKR"), ("BKD", "BKR")) and r.states("BKR") == r.states("BKup")
     arms = _cal_arms()
-    no_bkd = r.calibrate(_S(**arms), TAUS)
-    assert no_bkd["beside_same_order"] is None
-    with_bkd = r.calibrate(_S(**arms, BKD=arms["BKup"]), TAUS)          # an identical same-order re-run
-    assert with_bkd["pass"] and with_bkd["R"] == no_bkd["R"]              # it moves neither R nor a check
-    assert all(v["R"] == 0 for v in with_bkd["beside_same_order"].values())
+    with pytest.raises(r.C8pmRuleRefused):
+        r.calibrate(_S(**{a: v for a, v in arms.items() if a != "BKD"}), TAUS)
+    same = r.calibrate(_S(**arms), TAUS)                          # BKD = B_K↑: both pairs equal
+    assert same["pass"] and all(v["R"] == 0 for v in same["beside_same_order"].values())
+    wider = dict(arms, BKD=arms["BKup"] + _ints(11, -2, 2))       # BKD further from BKR
+    out = r.calibrate(_S(**wider), TAUS)
+    for k in TAUS:
+        a, b = (out["replicate"][p][k]["R"] for p in ("BKup-BKR", "BKD-BKR"))
+        assert out["R"][k] == max(a, b) and b > a
+
+
+def test_r_ts_is_not_worded_when_a_check_fails():
+    """CodeRabbit on #408: R = 0 (identical replicates) fails a check; TS would clear a zero bar."""
+    base = _ints(4, 0, 3)
+    S = _S(BKup=base + 6, BKR=base + 6, BKD=base + 6, BKL=base, BKM=base + 4, BKX=base + 4)
+    out = r.read(S, TAUS)
+    assert not out["pass"] and out["TS"]["cell"] == r.A_BEYOND
+    assert out["R_ts"].startswith("descriptive") and out["R_m"].startswith("descriptive")
+
+
+def _entry(tmp_path, **kw):
+    from trackC_writeup import c8pm
+    e = {"id": "P-TEST", "status": "active",
+         "instrument": f"c8pm.py {c8pm.code_sha()}, c8pm_rules.py {r.code_sha()}", **kw}
+    f = tmp_path / "registry.json"
+    f.write_text(__import__("json").dumps({"predictions": [e]}))
+    return f
+
+
+def test_test_split_opens_only_with_the_registered_code(tmp_path):
+    from trackC_writeup import c8pm
+    empty = tmp_path / "empty.json"
+    empty.write_text('{"predictions": []}')
+    with pytest.raises(c8pm.C8pmRefused, match="sealed"):
+        c8pm.registration(empty, check_git=False)
+    with pytest.raises(c8pm.C8pmRefused, match="not the code registered"):   # one hash only
+        c8pm.registration(_entry(tmp_path, instrument=f"c8pm.py {c8pm.code_sha()}"), check_git=False)
+    with pytest.raises(c8pm.C8pmRefused, match="not active"):
+        c8pm.registration(_entry(tmp_path, status="withdrawn"), check_git=False)
+    assert c8pm.registration(_entry(tmp_path), check_git=False)["id"] == "P-TEST"
+    assert not c8pm.committed(c8pm.REPO / "no_such_file.json")          # the git check's helper
+    with pytest.raises(c8pm.C8pmRefused, match="sealed"):              # the real registry, today
+        c8pm.registration()
+
+
+def test_a_selective_records_run_keeps_completed_arms():
+    from trackC_writeup import c8pm
+    new = {"split": "val", "k": 256, "library_hash": "h", "code": "c"}
+    full = c8pm.manifest(None, new, r.ARMS_CAL, r.ARMS_CAL)
+    assert c8pm.manifest(full, new, ["BKR"], r.ARMS_CAL)["arms"] == list(r.ARMS_CAL)
+    other = dict(new, code="d")
+    assert c8pm.manifest(full, other, ["BKR"], r.ARMS_CAL)["arms"] == ["BKR"]

@@ -17,12 +17,19 @@ the user's, 2026-11-30): the replicate is **BKR**, B_K↑'s recipe from A0's 256
 nondeterminism), not seed spread (the init and the rows before 256 are shared). BKD, B_K↑ re-run on
 the **same** order (`design-C8ph.md`), is read beside (``SAME_ORDER_PAIR``), described, not a check.
 
+**R's anchor** (STATE Blocked 193 (a), taken by Claude on the user's "continue here", 2026-12-01, the
+user's to overrule; `/challenge-pr` on #408, finding 1): BKD is B_K↑'s recipe on B_K↑'s order too, so
+BKD − BKR is an equally valid data-order pair. **R at each τ is the larger of the two pairs' R**
+(``REP_PAIRS``), and BKD is therefore a required arm in U1 and U2. Changed after U1's first
+calibration (`2026-11-30-m-u1`, R from B_K↑ − BKR only, which passed) and before any `test` record.
+
 **Unit: the library item** (`core.library`, first k in library order). **S(p)** is (k)'s statistic,
 unchanged. d(p) = S_A(p) − S_B(p).
 
 **Per pair and τ** (``pair_cell``): ``mean`` = mean d; ``ci`` = 95 % percentile bootstrap of the mean
 (``N_BOOT``, seed ``SEED_BOOT``); ``p`` = two-sided Monte Carlo sign-flip p of Σd, (1 + #{|Σ sᵢdᵢ| ≥
-|Σd|}) / (``N_FLIP`` + 1), seed ``SEED_FLIP``; ``R`` = max(|lo|, |hi|) of the replicate pair's ``ci``.
+|Σd|}) / (``N_FLIP`` + 1), seed ``SEED_FLIP``; ``R`` = max(|lo|, |hi|) of a replicate pair's ``ci``,
+the larger over ``REP_PAIRS``.
 
 | cell | when |
 |---|---|
@@ -41,7 +48,7 @@ never recorded on ``val``). It passes iff all of:
 2. **planted null** (#406, finding 2): ``N_PLANT`` seeded swaps of B_K↑ and BKL per item, each read by
    the same cell, with ``N_FLIP_PLANT`` sign draws. The share of swaps not "not separated" must be
    ≤ ``PLANT_MAX`` at every τ (its size on the real items);
-3. **R not degenerate**: R > 0 at every τ. If B_K↑ and BKR agree on every item, "beyond" would mean
+3. **R not degenerate**: R > 0 at every τ. If both pairs agree on every item, "beyond" would mean
    only "nonzero", so U1 then fails and says so (the "identical" case of (k)'s plumbing check).
 
 ``occupancy`` is reported. A failed U1 closes (m) at U1, the cause named; U2 is not run.
@@ -69,7 +76,8 @@ the bar √3·R (three runs' noise against the replicate's two; #406, finding 3)
 
 **R_ts** (#406, finding 3): "timing contrast above size contrast (32 updates vs ≈ 6 % step)" only if
 TS is "A above, beyond"; "size contrast above timing contrast (…)" only if "B above, beyond"; else
-"not separated beyond re-run spread". Beside R_m, descriptive of these two contrasts only.
+"not separated beyond re-run spread". Beside R_m, descriptive of these two contrasts only. If a
+check failed, R_ts is "descriptive: a check failed, nothing is worded", as R_m (CodeRabbit on #408).
 """
 from __future__ import annotations
 
@@ -82,8 +90,9 @@ from trackA_force.a1a import REPO
 from trackC_writeup import c8pk_rules as pk
 
 ARMS_CAL = ("BKup", "BKR", "BKD", "BKL")
-ARMS_READ = ("BKup", "BKR", "BKM", "BKX", "BKL")   # BKD may come too, beside (SAME_ORDER_PAIR)
-REP_PAIR = ("BKup", "BKR")              # D5 (b): the data-order replicate sets R
+ARMS_READ = ("BKup", "BKR", "BKD", "BKM", "BKX", "BKL")
+#: D5 (b) and Blocked 193 (a): the two data-order pairs; R is the larger of their R at each τ
+REP_PAIRS = (("BKup", "BKR"), ("BKD", "BKR"))
 SAME_ORDER_PAIR = ("BKup", "BKD")       # beside: the same-order re-run, described, not a check
 POS_PAIR = ("BKup", "BKL")
 READ_PAIRS = {"M": ("BKM", "BKL"), "X": ("BKX", "BKL"), "MX": ("BKM", "BKX"), "SZ": ("BKup", "BKM")}
@@ -197,7 +206,7 @@ def _pair_d(ds: Mapping[str, np.ndarray], Rs: Mapping[str, float]) -> dict:
     return {"per_tau": per, "cell": over_tau({k: v["cell"] for k, v in per.items()})}
 
 
-def _replicate(S, taus, pair=REP_PAIR) -> dict:
+def _replicate(S, taus, pair) -> dict:
     out = {}
     for k in taus:
         d = _d(S, *pair, k)
@@ -222,8 +231,11 @@ def planted_null(S, taus, Rs) -> dict:
 
 
 def _checks(S, taus) -> dict:
-    rep = _replicate(S, taus)
-    Rs = {k: rep[k]["R"] for k in taus}
+    missing = {a for p in REP_PAIRS for a in p} - set(S)
+    if missing:
+        raise C8pmRuleRefused(f"R needs both data-order pairs {REP_PAIRS}; missing {sorted(missing)}")
+    rep = {"-".join(p): _replicate(S, taus, p) for p in REP_PAIRS}
+    Rs = {k: max(v[k]["R"] for v in rep.values()) for k in taus}
     pos = _pair_d({k: _d(S, *POS_PAIR, k) for k in taus}, Rs)
     plant = planted_null(S, taus, Rs)
     degenerate = [k for k in taus if Rs[k] == 0]
@@ -288,4 +300,5 @@ def read(S, taus) -> dict:
             - np.asarray(S["BKup"][k], float) for k in taus}
     ts = _pair_d(ts_d, {k: TS_SCALE * Rs[k] for k in taus})
     rm = r_m(chk["pass"], pairs["M"]["cell"], pairs["X"]["cell"], pairs["MX"]["cell"])
-    return {**chk, "pairs": pairs, "TS": ts, "R_m": rm, "R_ts": r_ts(ts["cell"]), "occupancy": occupancy(S)}
+    rts = r_ts(ts["cell"]) if chk["pass"] else "descriptive: a check failed, nothing is worded"
+    return {**chk, "pairs": pairs, "TS": ts, "R_m": rm, "R_ts": rts, "occupancy": occupancy(S)}

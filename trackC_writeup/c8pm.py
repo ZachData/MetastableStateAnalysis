@@ -11,9 +11,18 @@ labels in `c8pm_rules.py`). Forward passes on the arms' kept post-overshoot chec
 forward pass and record (``states_text`` + ``c2_dose.record``), given the V1 prompts' texts, must
 reproduce (k)'s saved records for BKL at 312 and B_K↑ at 280, every e1c to ``KA_RTOL``.
 
-**The calibration reads only B_K↑, BKR, BKD and BKL** (R from B_K↑ − BKR; BKD beside) (``records`` refuses BKM or BKX on ``val``). The
-read (U2) is on the sealed ``test`` split: ``core.library.load`` refuses it, and only the user's
-registration opens it, so ``read`` refuses here.
+**The calibration reads only B_K↑, BKR, BKD and BKL** (R the larger of B_K↑ − BKR and BKD − BKR,
+Blocked 193 (a); ``records`` refuses BKM or BKX on ``val``).
+
+**The read (U2) is on the sealed ``test`` split**, in its own ``--out`` (``ka`` there first):
+
+    python prompt_library/build_l1.py --from-manifest test --allow-sealed       # after the entry only
+    python -m trackC_writeup.c8pm records --out … --split test --arms BKup BKR BKD BKM BKX BKL
+    python -m trackC_writeup.c8pm read --out …                                   # CPU
+
+Both refuse (``registration``) unless the committed ``claims/registry.json`` holds one active entry
+whose ``instrument`` names this file's and the rules' ``code_sha``, so the code that reads
+``test`` is the code registered; only after that do they pass ``allow_sealed=True``.
 """
 from __future__ import annotations
 
@@ -42,6 +51,42 @@ KA_CASES = (("BKL", 312), ("BKup", 280))
 
 class C8pmRefused(RuntimeError):
     pass
+
+
+REGISTRY = REPO / "claims/registry.json"
+
+
+def committed(path: Path, repo: Path = REPO) -> bool:
+    """``path`` is tracked by git and equal to HEAD's copy (as `c4pdf_train.committed`)."""
+    import subprocess
+    rel = str(path.resolve().relative_to(repo.resolve()))
+    tracked = subprocess.run(["git", "-C", str(repo), "ls-files", "--error-unmatch", rel],
+                             capture_output=True).returncode == 0
+    clean = subprocess.run(["git", "-C", str(repo), "diff", "--quiet", "HEAD", "--", rel],
+                           capture_output=True).returncode == 0
+    return tracked and clean
+
+
+def registration(registry: Path = REGISTRY, check_git: bool = True) -> dict:
+    """`test` opens only with exactly one active entry in the committed registry whose
+    ``instrument`` names this file's and the rules' ``code_sha`` (the user's registration, STATE
+    Blocked 193). Found by the hashes, not an id: the code holds no id before the entry exists
+    (`tools/check_registry.py` fails an id with no entry), and changed code finds no entry."""
+    shas = (code_sha(), rm.code_sha())
+    hits = [p for p in json.loads(registry.read_text()).get("predictions", [])
+            if all(s in str(p.get("instrument", "")) for s in shas)]
+    if not hits:
+        raise C8pmRefused(f"no entry in {registry} names c8pm.py {shas[0]} and c8pm_rules.py "
+                          f"{shas[1]}: `test` stays sealed, or the code is not the code registered")
+    if len(hits) > 1:
+        raise C8pmRefused(f"{len(hits)} entries name this code: {[p.get('id') for p in hits]}")
+    e = hits[0]
+    if e.get("status") != "active":
+        raise C8pmRefused(f"{e.get('id')} is {e.get('status')!r}, not active")
+    inst = str(e["instrument"])
+    if check_git and not committed(registry):
+        raise C8pmRefused(f"{registry}: the entry counts only when the registry is committed")
+    return {"id": e.get("id"), "instrument": inst}
 
 
 def code_sha() -> str:
@@ -114,11 +159,24 @@ def records(a) -> int:
     kaj = out / "ka.json"
     if not kaj.exists() or json.loads(kaj.read_text())["code"] != code_sha():
         raise C8pmRefused("no known answer under this code: run `ka` first")
-    if a.split != "val":
-        raise C8pmRefused("only `val` here; `test` opens with the user's registration (U2)")
-    if set(a.arms) - set(rm.ARMS_CAL):
-        raise C8pmRefused(f"the calibration reads only {rm.ARMS_CAL} on `val`")
-    items = library.load("val", rm.K_VAL, context="C8′ (m) calibration")
+    if a.split == "val":
+        allowed, k = rm.ARMS_CAL, rm.K_VAL
+        if set(a.arms) - set(allowed):
+            raise C8pmRefused(f"the calibration reads only {rm.ARMS_CAL} on `val`")
+        items = library.load("val", k, context="C8′ (m) calibration")
+    elif a.split == "test":
+        allowed, k = rm.ARMS_READ, rm.K_TEST
+        if set(a.arms) - set(allowed):
+            raise C8pmRefused(f"the read records only {rm.ARMS_READ} on `test`")
+        registration()
+        items = library.load("test", k, allow_sealed=True, context="C8′ (m) read (registered)")
+    else:
+        raise C8pmRefused(f"split {a.split!r}: only `val` (U1) or `test` (U2)")
+    mf = out / "inputs.json"
+    old = json.loads(mf.read_text()) if mf.exists() else None
+    new = {"split": a.split, "k": k, "library_hash": library.library_hash(a.split, k), "code": code_sha()}
+    if old is not None and old.get("split") != a.split:
+        raise C8pmRefused(f"{out} holds `{old.get('split')}` records; one split per --out")
     torch, device, tok, cr = _setup()
     first = True
     for arm in a.arms:
@@ -145,10 +203,18 @@ def records(a) -> int:
                     first = False
             del model
             torch.cuda.empty_cache()
-    (out / "inputs.json").write_text(json.dumps(
-        {"split": "val", "k": rm.K_VAL, "library_hash": library.library_hash("val", rm.K_VAL),
-         "arms": list(a.arms), "ckpt": {x: str(CKPT[x]) for x in a.arms}, "code": code_sha()}, indent=1))
+    mf.write_text(json.dumps(manifest(old, new, a.arms, allowed), indent=1))
     return 0
+
+
+def manifest(old: Optional[dict], new: dict, arms: Sequence[str], allowed: Sequence[str]) -> dict:
+    """CodeRabbit on #408: a selective ``records`` run keeps the arms an earlier run under the same
+    split, k, library prefix and code completed; under anything else they are dropped."""
+    keep = set(arms)
+    if old is not None and all(old.get(f) == new[f] for f in new):
+        keep |= set(old.get("arms", []))
+    out = [x for x in allowed if x in keep]
+    return {**new, "arms": out, "ckpt": {x: str(CKPT[x]) for x in out}}
 
 
 def _check_rec(rec: dict, arm: str, step: int, item_sha: Optional[str], f: Path) -> None:
@@ -183,8 +249,8 @@ def calibrate(a) -> int:
     from trackC_writeup import c4pdf_read as pr
     out = Path(a.out).resolve()
     inp = json.loads((out / "inputs.json").read_text())
-    if inp["code"] != code_sha() or set(inp["arms"]) != set(rm.ARMS_CAL):
-        raise C8pmRefused("records made under other code, or not the three control arms")
+    if inp.get("split") != "val" or inp["code"] != code_sha() or set(inp["arms"]) != set(rm.ARMS_CAL):
+        raise C8pmRefused(f"not `val` records of {rm.ARMS_CAL} made under this code")
     from core import library
     items = library.load("val", inp["k"], context="C8′ (m) calibration")
     if library.library_hash("val", inp["k"]) != inp["library_hash"]:
@@ -202,7 +268,27 @@ def calibrate(a) -> int:
 
 
 def read(a) -> int:
-    raise C8pmRefused("the read is on `test`, sealed until the user registers it (design-C8pm.md U2)")
+    """U2 on `test`: only under the committed registration naming this code (``registration``)."""
+    from core import library
+    from trackC_writeup import c4pdf_read as pr
+    reg = registration()
+    out = Path(a.out).resolve()
+    inp = json.loads((out / "inputs.json").read_text())
+    if inp.get("split") != "test" or inp["code"] != code_sha() or set(inp["arms"]) != set(rm.ARMS_READ):
+        raise C8pmRefused(f"not `test` records of {rm.ARMS_READ} made under this code")
+    items = library.load("test", inp["k"], allow_sealed=True, context="C8′ (m) read (registered)")
+    if library.library_hash("test", inp["k"]) != inp["library_hash"]:
+        raise C8pmRefused("the library's test prefix changed since the records were made")
+    keys, shas = [it.key for it in items], {it.key: it.sha256 for it in items}
+    taus = list(pr.gated_arms())
+    S = {arm: per_item_S(out, arm, keys, taus, shas) for arm in rm.ARMS_READ}
+    res = rm.read(S, taus)
+    body = {"design": "trackC_writeup/design-C8pm.md", "rules": rm.code_sha(), "code": code_sha(),
+            "registration": reg, "inputs": inp, "gated": taus, "S": S, **res}
+    (out / "reading.json").write_text(json.dumps(body, indent=1))
+    print(json.dumps({"pass": res["pass"], "checks": res["checks"], "R": res["R"], "R_m": res["R_m"],
+                      "R_ts": res["R_ts"]}))
+    return 0
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:

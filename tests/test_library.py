@@ -98,9 +98,10 @@ def test_the_sealed_split_refuses(tmp_path):
     assert library.load("test", 1, allow_sealed=True, data_dir=d, manifest_path=m)
 
 
-# Only the builder may pass allow_sealed=True (design-L.md "Fixed now", the sealed split).
-SEALED_SCOPE = ("tools", "trackA_force", "trackT_timaeus", "prompt_library")
-SEALED_ALLOWED = {"prompt_library/build_l1.py"}
+# Only the builder may pass allow_sealed=True (design-L.md "Fixed now", the sealed split), and
+# C8′ (m)'s U2, only behind its committed registry entry (`c8pm.registration`, STATE Blocked 193).
+SEALED_SCOPE = ("tools", "trackA_force", "trackT_timaeus", "prompt_library", "trackC_writeup")
+SEALED_ALLOWED = {"prompt_library/build_l1.py", "trackC_writeup/c8pm.py"}
 
 
 def test_only_the_builder_unseals():
