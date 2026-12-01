@@ -45,3 +45,15 @@ Before `design-C8pk.md` froze. Two web searches (standard), snippets only.
 | a threshold-free alternative to a minimum-duration cutoff | TFCE (Smith & Nichols 2009, via an ERP methods paper) integrates evidence over thresholds; Jean-Richard-dit-Bressel, Clifford & McNally 2020 (Front. Mol. Neurosci.) test whole peri-event windows by permutation and note the attainable significance is bounded by the number of permutations | D1 (d) rejected (6 states give no extent to integrate); the 7-prompt floor named |
 
 **Parked:** none. Nothing gives a lean beyond the counts already described.
+
+## Addendum: C8′ (m), (k)'s question on more prompts (2026-11-30)
+
+Before `design-C8pm.md` froze. Two web searches (standard), snippets only.
+
+| question | found | bears on |
+|---|---|---|
+| comparing two trained checkpoints over many prompts, with run-to-run variation as the baseline | arXiv 2610.23700 (equivalence testing and run-count design for stochastic ML): pair arms by seed, TOST for "no difference"; with two runs per arm the standard error can vanish; a comparison that reuses one checkpoint measures a narrower quantity than one re-running every stochastic stage. arXiv 2406.08307 (training variability by robust non-parametric testing); 2304.01910 (run-to-run variance on the test set vs on the distribution) | D2: R as a scale from one replicate, and the conditional null named as narrower; the equivalence cell |
+| Monte Carlo sign-flip at large n; bootstrap CI of a paired mean; equivalence margins | applied LLM-evaluation papers (evalci, arXiv 2607.04429; a paired-bootstrap protocol, 2511.19794): exact enumeration for n ≤ 12, Monte Carlo B draws beyond, floor 1/(B + 1); percentile bootstrap of the mean paired difference; TOST: the 90 % interval inside ± margin; margins set by convention (e.g. 0.2 SD), none principled | D3 (a); D2 (c) rejected for want of a principled margin |
+
+**Parked:** none. Nothing gives a lean; one replicate per arm stays the limit, as 2610.23700 says
+for two runs.
