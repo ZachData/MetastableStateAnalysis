@@ -3165,6 +3165,30 @@ existed, and its prediction failed.
 
 ---
 
+## 3.94 Track C's C8′ (k) closed: a graded read with a null over prompts does not separate an early overshoot at the late arm's size from the late one; seven prompts are the limit (2026-11-30)
+
+**`trackC_writeup/status-C.md` "C8′ (k) on one page (closed 2026-11-30)"** holds the numbers. 70m,
+C4's harness and order, one run per arm, tier 1. It neither confirms nor refutes §3.92's "timing"; it
+says the records in hand cannot word it.
+
+- **The read.** §3.93's records were read again without rule T's 16-update cliff. The statistic was
+  a per-prompt count of energy violations outside the first two transitions, summed over the six
+  states after each overshoot. The null was an exact paired sign-flip test over the 7 prompts. Both
+  were fixed before any output (`design-C8pk.md`).
+- **The controls pass.** B_K↑'s replicate is not separated from it, and B_K↑ (the full 1.5054
+  overshoot, early) is separated from the late arm. So the instrument can see an early/late
+  difference of that size.
+- **At the late arm's size it cannot.** Neither early arm (absolute or ratio scale) is separated
+  from the late arm. The pairs are unresolvable: 2–3 of 7 prompts tie, and the exact test needs 6
+  nonzero to reach 0.05. Every prompt that moves at τ ≤ 1e-4 moves the early arm's way (described,
+  not read). One prompt scores the same on every overshoot arm, so the read has 6 informative
+  prompts there.
+- **What would decide it** is more prompts, not more states. Every arm's checkpoints are kept, so
+  this takes forward passes on the prompt library, not training (ROADMAP §8 C8′ (m)).
+- Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.93 Track C's C8′ (j) closed: near the late arm's size, rule T's early/late label flips within a 1.8 % change in step, so §3.92's "timing" rests on one prompt and on which scale defines the size (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"** holds the numbers. 70m,
