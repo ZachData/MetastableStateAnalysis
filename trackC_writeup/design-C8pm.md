@@ -94,13 +94,17 @@ U2 registered or not run.
   mean; rejected: no basis for the fraction).
 - **D3 the test.** (a) Monte Carlo sign-flip + percentile bootstrap (**taken**). (b) A t-test on
   mean d (rejected: counts are discrete and often 0).
-- **D4 registration.** (a) U2 registered on `test` before any `test` record (**proposed; the user's**).
+- **D4 registration.** (a) U2 registered on `test` before any `test` record (**decided 2026-11-30, the
+  user's: registered after U1 passes, before any `test` record**).
   (b) U2 tier 1 on `val`'s next items (rejected: a fourth exploratory look at a question three
   have not decided).
 - **D5 the replicate** (#406, finding 1; **the user's**). (a) BKD as it is: re-run spread on one data
   order, labelled so (**default**). (b) Before U1, re-run B_K↑ from 256 on another data order (≈ 1
   GPU-h), and use that pair for R: data-order spread, nearer what "run-to-run" means. It needs a
-  data-order hook in the trainer, checked before any arm runs.
+  data-order hook in the trainer, checked before any arm runs. **Decided (b), 2026-11-30, the user's.**
+  U1 therefore starts by adding arm BKR (B_K↑'s recipe from A0's 256 on another data order, saved
+  at its six post-overshoot states) and switching `REP_PAIR` to (B_K↑, BKR). Both are pushed before
+  any record. BKD stays beside, as the same-order re-run.
 
 ## Worth challenging (for the PR)
 
