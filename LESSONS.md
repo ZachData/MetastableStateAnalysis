@@ -3191,6 +3191,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   (BKX − BKL has three), and "(l) moves it if camus or latex comes apart" (3e-4 needs camus and
   hdbscan both). The label was right; three sentences beside it were not. Rule: **a sentence about
   the read, counterfactual or not, is checked at every cell the rule reads, the binding one first**.
+- 2026-11-30, C8′ (k) (CodeRabbit on #404). The fix for #403's finding 1 split one R_k row on
+  BKM − BKX "A higher" or not. "Not" includes "B higher", where the new label ("BKX separated from
+  neither") is false. Not on U1's path; disclosed, not edited (hashed). The tests planted "A higher"
+  and "not separated" for the third pair, never "B higher". Rule: **a row split on a new pair is
+  tested on every label that pair can take**.
 
 ## 12. Deleted, then needed
 
