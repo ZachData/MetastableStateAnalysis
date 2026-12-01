@@ -38,7 +38,7 @@ def test_cells():
 def _cal_arms(seed=0, rep_noise=True):
     base = _ints(seed, 0, 4)
     shift = _ints(seed + 50, -1, 1) if rep_noise else np.zeros(N, int)
-    return dict(BKup=base + 5, BKD=base + 5 + shift, BKL=base)
+    return dict(BKup=base + 5, BKR=base + 5 + shift, BKL=base)
 
 
 def test_calibration_passes_and_reads_only_control_arms():
@@ -66,10 +66,10 @@ def test_replicate_that_separates_raises_the_bar_not_the_label():
     """#405 finding 1: at large n the replicate pair can separate; the read is judged against it."""
     base = _ints(1, 0, 4)
     shift = _ints(9, 0, 1)                                 # 0/1 per item, mean ≈ 0.5
-    S = _S(BKup=base + 6, BKD=base + 6 - shift, BKL=base, BKM=base + shift, BKX=base + shift)
+    S = _S(BKup=base + 6, BKR=base + 6 - shift, BKL=base, BKM=base + shift, BKX=base + shift)
     out = r.read(S, TAUS)
     rep = out["replicate"][TAUS[0]]
-    assert r.sign_flip_mc(np.asarray(S["BKup"][TAUS[0]]) - S["BKD"][TAUS[0]]) <= r.ALPHA  # it separates
+    assert r.sign_flip_mc(np.asarray(S["BKup"][TAUS[0]]) - S["BKR"][TAUS[0]]) <= r.ALPHA  # it separates
     assert out["pass"] and rep["R"] > rep["mean"] > 0.3
     assert out["pairs"]["M"]["cell"] == r.A_WITHIN         # the same size as the re-run's own shift
     assert out["R_m"] == "early above late only within re-run spread"
@@ -105,7 +105,7 @@ def test_every_mx_cell_is_routed_for_the_one_scale_rows():
 def test_ts_uses_the_three_run_bar():
     base = _ints(2, 0, 3)
     shift = _ints(7, -1, 1)
-    S = _S(BKup=base + 6, BKD=base + 6 + shift, BKL=base, BKM=base + 4, BKX=base + 4)
+    S = _S(BKup=base + 6, BKR=base + 6 + shift, BKL=base, BKM=base + 4, BKX=base + 4)
     out = r.read(S, TAUS)
     assert out["R_m"].endswith("on both scales, beyond re-run spread")
     for k in TAUS:
@@ -113,3 +113,14 @@ def test_ts_uses_the_three_run_bar():
     assert out["R_ts"] == "timing contrast above size contrast (32 updates vs ≈ 6 % step)"  # 4 vs 2
     S["BKX"]["0.0003"] = base                                             # one τ differs
     assert r.read(S, TAUS)["R_m"] == "mixed: no label"
+
+
+def test_bkr_sets_r_and_bkd_is_only_beside():
+    """D5 (b), the user's: R from the data-order replicate BKR; the same-order BKD is described only."""
+    assert r.REP_PAIR == ("BKup", "BKR") and r.states("BKR") == r.states("BKup")
+    arms = _cal_arms()
+    no_bkd = r.calibrate(_S(**arms), TAUS)
+    assert no_bkd["beside_same_order"] is None
+    with_bkd = r.calibrate(_S(**arms, BKD=arms["BKup"]), TAUS)          # an identical same-order re-run
+    assert with_bkd["pass"] and with_bkd["R"] == no_bkd["R"]              # it moves neither R nor a check
+    assert all(v["R"] == 0 for v in with_bkd["beside_same_order"].values())
