@@ -240,6 +240,15 @@ the user in STATE Blocked 193, not taken.
 **Next:** the user's registry entry (STATE Blocked 193, the draft re-hashed), then U2: build `test`
 (`build_l1.py --from-manifest test --allow-sealed`), `ka`, `records --split test`, `read`.
 
+**Parked** (discovery; CodeRabbit on #409): a divergence refusal saves `resume.pt` at the refused
+step, so re-running the same command finds `upto <= start` and exits 0, and `train && hcheck` would
+go on to the refused checkpoint. Why it matters: a diverged arm can pass as trained. It is in
+nine trainers (`c8pm_train`, `c8p`, `c8ph`, `c8pj`, `c8_train`, `c8_causal`, `c4pdf_bk`,
+`c4pdf_train`, `c4pc_train`); no recorded arm diverged (BKR: 256 → 352 in one segment). Cost: one
+shared helper (a `diverged.json` marker that resume refuses), ≈ ½ unit; editing a trainer moves
+the hash its arms record, so it goes into the next trainer written, not into finished ones.
+Decision it could change: none so far.
+
 ## C8′ (m) unit 1, BKR and the calibration on `val` (2026-11-30)
 
 **Input.** Library `val`, first 256 items (`library_hash` `318722c373cb…`); arms B_K↑, BKR, BKD, BKL
