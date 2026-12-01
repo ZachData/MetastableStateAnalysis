@@ -3165,7 +3165,36 @@ existed, and its prediction failed.
 
 ---
 
+## 3.93 Track C's C8′ (j) closed: near the late arm's size, rule T's early/late label flips within a 1.8 % change in step, so §3.92's "timing" rests on one prompt and on which scale defines the size (2026-11-30)
+
+**`trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"** holds the numbers. 70m,
+C4's harness and order, one run, tier 1. This weakens §3.92, and does not refute it.
+
+- **Near the late arm's size, the early arm's label depends on the scale.** An overshoot matched
+  to the late arm's step on the ratio scale (0.982 of it in absolute step, 1.8 % under §3.92's
+  early arm), placed right after the branch, reads "none" on the save grid matched by offset to
+  the late arm's, as the late arm did. §3.92's early arm, at 0.999 of the late arm's absolute
+  step, read "timing" by one prompt at one state. So on the absolute scale an early arm at the
+  late arm's size still reads "timing"; on the ratio scale it reads "none" (named after
+  `/challenge-pr` on #402, finding 1). Either way the label flips inside a 1.8 % band, by one
+  prompt. Counts the rule does not read differ, post hoc and unread by any rule: the new arm
+  holds a majority of prompts at 4 of the matched grid's 6 states from 280 (2 of 6 at the
+  coarsest τ), the late arm never more than 3 of 7 at any state.
+- **On a finer save grid the new arm has a run at exactly the minimum span**, by one prompt. That
+  grid has no matched late window, so it reads the grid, not timing.
+- **What this says about the instrument.** Rule T, a presence rule with a 16-update span cutoff,
+  decided both units by one prompt, and a 2 % change in step moved its label. It was built to date
+  transients far from that edge. Comparing near-equal overshoots needs a graded statistic with a
+  null over prompts, a replicate pair that must read alike and a pair that must read apart. That
+  read, post hoc on the records in hand, is ROADMAP §8 C8′ (k); more arms (C8′ (l)) run only if
+  it reads "not separated" for want of states.
+- Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.92 Track C's C8′ (h) closed: on a trained state an overshoot right after the branch gives a transient where the same-size step 32 updates later gives none, so position matters beyond the step's size, by a one-prompt margin (2026-11-30)
+
+*Weakened by §3.93 (C8′ (j)): an early overshoot 1.8 % smaller in absolute step (equal to the late arm's on the ratio scale) reads "none" on the matched grid, so the timing result below rests on its one prompt and on the absolute scale.*
 
 **`trackC_writeup/status-C.md` "C8′ (h) on one page (closed 2026-11-30)"** holds the numbers. 70m,
 C4's harness and order, one run per arm, tier 1. This settles §3.91's open "late or a little

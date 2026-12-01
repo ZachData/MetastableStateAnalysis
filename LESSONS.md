@@ -2248,6 +2248,17 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   why. Rule: **a shift plant is checked against what the reader normalises by; if the plant
   moves that reference, it tests the reference, not the reader. Dry-run every gate check on the
   development set before the code is pushed.**
+- **2026-11-30, C8′ (h) and (j): a presence rule with a cliff used to compare arms that sit at the
+  cliff.** Rule T reads "transient" when a majority run spans ≥ 16 updates. It was built to date
+  transients far from that edge (C4, C8), then reused in (a), (h) and (j) to compare overshoots of
+  nearly equal size. (h)'s "timing" held by one prompt at 304; (j)'s BKX, 1.8 % smaller in step
+  than (h)'s arm, read "none" by one prompt at the same state, and §3.92's headline was weakened
+  the same day. The per-state counts that differ between the arms (BKX a majority at 4 of the
+  matched grid's 6 states from 280, BKL never more than 3 of 7) were in the records all along, and
+  no rule read them; read now, they are post hoc. Rule: **before a
+  thresholded rule compares arms, check on the records already in hand how far the arms sit from
+  its threshold; if a one-vote change flips a label, the comparison needs a graded statistic, not
+  more arms at the same cliff**.
 
 ## 7. Literature found after the construction was built
 
