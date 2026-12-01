@@ -92,7 +92,7 @@ replicate-noise null would need a re-run with a different data order, which no a
 |---|---|---|---|
 | A higher | A higher | "early above late at BKL's size, on both scales" | stated at BKL's size on both scales, as a graded difference, not one prompt |
 | A higher | not separated, and BKM − BKX "A higher" | "early above late at BKL's absolute size only" | rule T's flip reproduced without the cliff: "early" holds at BKM's size, and BKM is separated from the 1.8 % smaller step |
-| A higher | not separated, BKM − BKX not "A higher" | "BKM above late; BKX separated from neither" | stated for BKM's size only; whether a 1.8 % smaller step loses it is not shown (the first push's row claimed it with no BKM − BKX pair: #403, finding 1) |
+| A higher | not separated, BKM − BKX not "A higher" | "BKM above late; BKX separated from neither" | stated for BKM's size only; whether a 1.8 % smaller step loses it is not shown (the first push's row claimed it with no BKM − BKX pair: #403, finding 1). **Hole** (CodeRabbit on #404, found after U1, not on its path): BKM − BKX "B higher" also lands here, where "separated from neither" is false; not edited (hashed), disclosed in `status-C.md` "C8′ (k) unit 1" |
 | not separated | not separated | "not separated at BKL's size, on 7 prompts" | not established at BKL's size on this read; not "no effect"; (l) by R_l |
 | B higher in either | | "late above early in at least one arm" | withdrawn at this size |
 | anything else | | "mixed: no label" | unchanged, disclosed |
