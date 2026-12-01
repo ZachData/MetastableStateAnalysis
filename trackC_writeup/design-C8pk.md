@@ -5,7 +5,9 @@ its two checks pushed before any computation"). ROADMAP §8 C8′ (k); carried b
 (`status-C.md` "C8′ (j) on one page", Parked 1; `/challenge-pr` on #402, findings 2 and 3). Scan:
 `lit-C8p.md` "Addendum: C8′ (k)". Rules, statistic, null, checks and labels: `c8pk_rules.py` (its
 docstring is the full rule). I/O and the known answers: `c8pk.py`. Tests: `tests/test_trackC_c8pk.py`
-(synthetic only). **All pushed before the statistic was computed on any record.**
+(synthetic only). **All pushed before the statistic was computed on any record.** First pushed in
+`440b936`; **revised after `/challenge-pr` on #403** (accept with changes, findings 1–4 taken, 5
+answered on the PR), still before any computation.
 
 ## What it is for
 
@@ -40,8 +42,10 @@ in its 80? It decides how `PROJECT.md` §3.92's "early" is worded near BKL's siz
   prompts, and its best case (all signs aligned) is p_min = 2 / 2ⁿ, n nonzero. p_min ≤ 0.05 iff n ≥ 6.
 - **Cell** (one pair, one τ): p ≤ α → "A higher" or "B higher" by the sign of Σd; else "not separated,
   resolvable" (p_min ≤ α: these |d| could have separated) or "not separated, unresolvable" (they
-  could not). **This is the power check** (#402, finding 3): it is exact, needs no simulation, and is
-  what decides (l).
+  could not). **This is an attainability check, not a power analysis** (#403, finding 3, correcting
+  the first push's "the power check"): "resolvable" says only that 6 or 7 prompts moved; separating
+  then needs all 6, or 6 of 7 with the dissenter small. So neither kind of "not separated" is read as a
+  lack of effect.
 - **Over the gated τ** (9.61e-5, 1e-4, 3e-4, from C4 U2's `gate.json`): one label at every τ → it; a
   mix of the two "not separated" kinds → "unresolvable" (the weaker); anything else → "mixed". τ 9.61e-5
   and 1e-4 gave identical counts on BKM and BKX before, so this may be two readings, not three.
@@ -50,11 +54,19 @@ in its 80? It decides how `PROJECT.md` §3.92's "early" is worded near BKL's siz
 
 | check | pair (A − B) | why it should read so | passes iff (over the gated τ) |
 |---|---|---|---|
-| **planted null** | B_K↑ − BKD | BKD repeats B_K↑'s recipe ((h): 1.64e-4 apart at 272; same rule-T runs) | "not separated", either kind |
+| **plumbing check** (the ROADMAP's "planted null") | B_K↑ − BKD | BKD repeats B_K↑'s recipe ((h): 1.64e-4 apart at 272; the same rule-T runs) | "not separated", either kind; marked "identical: plumbing only" if every d is 0 at every τ |
 | **positive control** | B_K↑ − BKL | B_K↑ has a transient at every τ (C8 U3, P-SCH10), BKL none (C8′ U1) | "A higher" |
 
 **Either fails → (k) is descriptive and words nothing** (R_k "descriptive: a control failed"), and (l)
 is dropped. The positive control is the effect size to quote the read pairs against.
+
+**What the first check can and cannot say** (#403, finding 2). (h) found BKD's rule-T runs equal to
+B_K↑'s, so its per-prompt d is likely all or mostly 0, and the check then passes through "unresolvable":
+it shows the arms are aligned by offset and the prompts matched, not that run-to-run noise is small
+against the read pairs. That is argued instead: the null here is over prompts (which prompt carries
+the difference), and (h) bounded re-run spread at 1.64e-4 of drift at 272, so the arms are near
+deterministic given the recipe, and the prompt is the only unit with spread to test. A real
+replicate-noise null would need a re-run with a different data order, which no arm has.
 
 ## The readings
 
@@ -62,6 +74,7 @@ is dropped. The positive control is the effect size to quote the read pairs agai
 |---|---|
 | BKM − BKL | read: early arm at BKL's absolute size |
 | BKX − BKL | read: early arm at BKL's ratio-scale size |
+| BKM − BKX | read: the two early arms, 1.8 % apart (#403, finding 1) |
 | B_K − BKL; B_K↑, BKM, BKX − B_K | beside, never read (B_K has no overshoot: the no-overshoot level) |
 
 **R_k** (tier 1), when both checks pass:
@@ -69,15 +82,19 @@ is dropped. The positive control is the effect size to quote the read pairs agai
 | BKM − BKL | BKX − BKL | R_k | §3.92's "early" becomes |
 |---|---|---|---|
 | A higher | A higher | "early above late at BKL's size, on both scales" | stated at BKL's size on both scales, as a graded difference, not one prompt |
-| A higher | not separated | "early above late at BKL's absolute size only" | rule T's flip reproduced without the cliff: "early" holds at BKM's size, not at a 1.8 % smaller step |
-| not separated | not separated | "not separated at BKL's size" | not established at BKL's size on any read; (l) by R_l |
+| A higher | not separated, and BKM − BKX "A higher" | "early above late at BKL's absolute size only" | rule T's flip reproduced without the cliff: "early" holds at BKM's size, and BKM is separated from the 1.8 % smaller step |
+| A higher | not separated, BKM − BKX not "A higher" | "BKM above late; BKX separated from neither" | stated for BKM's size only; whether a 1.8 % smaller step loses it is not shown (the first push's row claimed it with no BKM − BKX pair: #403, finding 1) |
+| not separated | not separated | "not separated at BKL's size, on 7 prompts" | not established at BKL's size on this read; not "no effect"; (l) by R_l |
 | B higher in either | | "late above early in at least one arm" | withdrawn at this size |
 | anything else | | "mixed: no label" | unchanged, disclosed |
 
-**R_l** (ROADMAP §8 C8′ (l)): R_k "not separated" with either read pair "unresolvable" → "(l)
-eligible" (more states could change it); "not separated" with both resolvable → "(l) dropped: not
-separated on resolvable states"; any other R_k → "(l) dropped". Eligible is not run: (l) costs ≈ 1.2
-GPU-h and stays the user's call.
+**R_l** (ROADMAP §8 C8′ (l); revised on #403, finding 3): R_k "not separated" → "(l) eligible", with
+the reason, "ties" (either read pair unresolvable) or "dissenting prompts" (both resolvable). The
+first push dropped (l) on "resolvable", which would have read too few prompts as no effect. Any other
+R_k → "(l) dropped". Eligible is not run: (l) costs ≈ 1.2 GPU-h and stays the user's call. (l) adds
+states, not prompts: it helps only if the tied or dissenting prompts violate somewhere on the finer
+states. More prompts would need new records on the kept checkpoints (a forward pass per arm and state);
+that is not in (k) or (l) and is Parked to the close-out.
 
 **Beside, never read:** S per prompt, arm and τ; the same pairs over every shared offset 1–96 (the
 overshoot window included, where the arms differ by construction); per prompt, how many of the six
@@ -100,6 +117,13 @@ Any miss refuses before S is computed.
 From counts already described: BKX holds a majority at 4 of the 6 states at τ ≤ 1e-4, BKL never more
 than 3 of 7 at any state. So "A higher" for both read pairs is the lean. The risk is the floor: with
 small integer counts, two zero-d prompts make a pair unresolvable. The lean is not a reading.
+
+**The positive control may fail** (#403, finding 4). It has to separate at every gated τ, so 6 of 7
+prompts (or all 6 nonzero) must point B_K↑'s way at each. Rule T saw B_K↑'s transient in 4–5 of 7
+prompts per state; S sums over six states, so a prompt outside the majority at some states can still
+score above BKL, but a prompt with no outside violation on either arm gives d = 0. The control failing
+is plausible, and then (k) is descriptive by the rule, with the reason named (a dissenting prompt or
+ties).
 
 ## Exit condition and budget
 
@@ -124,10 +148,9 @@ since it reads saved JSON records only (no forward pass). Tier 1, not registered
 
 ## Worth challenging (for the PR)
 
-1. **The planted null may be weak.** If BKD's records equal B_K↑'s at every state, d = 0 for every
-   prompt and the check passes by construction: it then checks the pipeline (arms aligned by offset,
-   the same prompts), not run-to-run noise. No other replicate pair exists on these offsets. Not
-   looked at before this push.
+1. **The first check is plumbing.** If BKD's records equal B_K↑'s, d = 0 for every prompt and it
+   passes by construction: it checks the arms' alignment, not run-to-run noise (renamed and argued
+   on #403, finding 2). No other replicate pair exists on these offsets.
 2. **Seven prompts.** p's floor is 1/64 two-sided; one prompt with the other sign or two with d = 0
    can decide a pair. "Unresolvable" names this, but it is still the binding limit, and more states
    ((l)) do not add prompts.

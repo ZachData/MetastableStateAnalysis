@@ -21,18 +21,23 @@ d are equally likely. The two-sided exact p is the share of patterns with |Σ s�
 with d = 0 adds nothing under any sign, so p is the same as on the nonzero prompts alone, and its floor
 ``p_min`` (all signs aligned) is 2 / 2ⁿ, n the nonzero prompts: ≤ ``ALPHA`` iff n ≥ 6.
 
+Revised after `/challenge-pr` on #403 (findings 1–4), before any output.
+
 **One cell** (one pair, one τ; ``cell``): p ≤ ``ALPHA`` and Σd > 0 → "A higher"; p ≤ ``ALPHA`` and Σd < 0
 → "B higher"; otherwise "not separated, resolvable" if ``p_min`` ≤ ``ALPHA``, else "not separated,
-unresolvable" (no sign pattern of these |d| could reach ``ALPHA``). Over the gated τ (``over_tau``):
+unresolvable" (no sign pattern of these |d| could reach ``ALPHA``). This is an attainability check,
+not a power analysis (#403, finding 3): "resolvable" says only that 6 or 7 prompts moved, not that an
+effect would have been seen. Over the gated τ (``over_tau``):
 one label at every τ → it; all "not separated" of either kind, mixed → "not separated, unresolvable"
 (the weaker); anything else → "mixed".
 
 | pair (A − B) | role | passes iff (over the gated τ) |
 |---|---|---|
-| B_K↑ − BKD | planted null (BKD replicates B_K↑) | "not separated" of either kind |
+| B_K↑ − BKD | plumbing check (BKD replicates B_K↑; #403, finding 2) | "not separated" of either kind; if every d is 0 at every τ it is marked "identical: plumbing only" |
 | B_K↑ − BKL | positive control (P-SCH10 / C8′ U1: transient vs none) | "A higher" |
 | BKM − BKL | read: early at BKL's absolute size | — |
 | BKX − BKL | read: early at BKL's ratio-scale size | — |
+| BKM − BKX | read: the two early arms against each other (#403, finding 1) | — |
 | B_K − BKL, B_K − each early arm | beside, never read | — |
 
 **R_k** (tier 1): either control fails → "descriptive: a control failed, nothing is worded". Else:
@@ -40,14 +45,16 @@ one label at every τ → it; all "not separated" of either kind, mixed → "not
 | BKM − BKL | BKX − BKL | R_k |
 |---|---|---|
 | A higher | A higher | "early above late at BKL's size, on both scales" |
-| A higher | not separated (either kind) | "early above late at BKL's absolute size only" |
-| not separated (either) | not separated (either) | "not separated at BKL's size" |
+| A higher | not separated (either kind), and BKM − BKX "A higher" | "early above late at BKL's absolute size only" |
+| A higher | not separated (either kind), BKM − BKX not "A higher" | "BKM above late; BKX separated from neither" |
+| not separated (either) | not separated (either) | "not separated at BKL's size, on 7 prompts" |
 | B higher in either | | "late above early in at least one arm" |
 | anything else | | "mixed: no label" |
 
-**R_l** (whether ROADMAP §8 C8′ (l) runs): R_k "not separated at BKL's size" with either read pair
-"unresolvable" → "(l) eligible: not separated, unresolvable on the shared states"; R_k "not separated"
-with both resolvable → "(l) dropped: not separated on resolvable states"; any other R_k → "(l) dropped".
+**R_l** (whether ROADMAP §8 C8′ (l) is eligible; #403, finding 3): R_k "not separated" → "(l)
+eligible", with the reason: "ties" if either read pair is unresolvable, else "dissenting prompts". More
+states can move either; neither is read as a lack of effect, and more prompts would need new records.
+Any other R_k → "(l) dropped".
 
 **Beside, never read:** S per prompt per arm per τ; the same statistic over every shared offset 1–96
 (``ALL_OFFSETS``); per prompt, the count of the six states with any outside violation.
@@ -69,7 +76,7 @@ BASE = {"BKup": 256, "BKD": 256, "BKM": 256, "BKX": 256, "BK": 256, "BKL": 288}
 ALPHA = 0.05
 NULL_PAIR = ("BKup", "BKD")
 POS_PAIR = ("BKup", "BKL")
-READ_PAIRS = (("BKM", "BKL"), ("BKX", "BKL"))
+READ_PAIRS = (("BKM", "BKL"), ("BKX", "BKL"), ("BKM", "BKX"))
 BESIDE_PAIRS = (("BK", "BKL"), ("BKup", "BK"), ("BKM", "BK"), ("BKX", "BK"))
 NOT_SEP = ("not separated, resolvable", "not separated, unresolvable")
 
@@ -135,12 +142,13 @@ def over_tau(labels: Mapping[str, str]) -> str:
     return NOT_SEP[1] if v <= set(NOT_SEP) else "mixed"
 
 
-def controls(null_lab: str, pos_lab: str) -> dict:
-    return {"planted_null": {"label": null_lab, "pass": null_lab in NOT_SEP},
+def controls(null_lab: str, pos_lab: str, null_identical: bool = False) -> dict:
+    return {"planted_null": {"label": null_lab, "pass": null_lab in NOT_SEP,
+                             "kind": "identical: plumbing only" if null_identical else "replicate differs"},
             "positive": {"label": pos_lab, "pass": pos_lab == "A higher"}}
 
 
-def r_k(ctl: dict, m_lab: str, x_lab: str) -> str:
+def r_k(ctl: dict, m_lab: str, x_lab: str, mx_lab: str) -> str:
     if not (ctl["planted_null"]["pass"] and ctl["positive"]["pass"]):
         return "descriptive: a control failed, nothing is worded"
     if "B higher" in (m_lab, x_lab):
@@ -148,18 +156,18 @@ def r_k(ctl: dict, m_lab: str, x_lab: str) -> str:
     if m_lab == "A higher" and x_lab == "A higher":
         return "early above late at BKL's size, on both scales"
     if m_lab == "A higher" and x_lab in NOT_SEP:
-        return "early above late at BKL's absolute size only"
+        return ("early above late at BKL's absolute size only" if mx_lab == "A higher"
+                else "BKM above late; BKX separated from neither")
     if m_lab in NOT_SEP and x_lab in NOT_SEP:
-        return "not separated at BKL's size"
+        return "not separated at BKL's size, on 7 prompts"
     return "mixed: no label"
 
 
 def r_l(rk: str, m_lab: str, x_lab: str) -> str:
-    if rk != "not separated at BKL's size":
+    if not rk.startswith("not separated"):
         return "(l) dropped"
-    if NOT_SEP[1] in (m_lab, x_lab):
-        return "(l) eligible: not separated, unresolvable on the shared states"
-    return "(l) dropped: not separated on resolvable states"
+    why = "ties" if NOT_SEP[1] in (m_lab, x_lab) else "dissenting prompts"
+    return f"(l) eligible: not separated ({why}); more states may move it, more prompts need new records"
 
 
 def read(S: Mapping[str, Mapping[str, np.ndarray]], taus: Sequence[str]) -> dict:
@@ -180,7 +188,9 @@ def read(S: Mapping[str, Mapping[str, np.ndarray]], taus: Sequence[str]) -> dict
     out = {"pairs": {f"{a}-{b}": pair(a, b) for a, b in (NULL_PAIR, POS_PAIR) + READ_PAIRS},
            "beside": {f"{a}-{b}": pair(a, b) for a, b in BESIDE_PAIRS if a in S and b in S}}
     lab = {k: v["label"] for k, v in out["pairs"].items()}
-    ctl = controls(lab["-".join(NULL_PAIR)], lab["-".join(POS_PAIR)])
-    m, x = (lab["-".join(p)] for p in READ_PAIRS)
-    rk = r_k(ctl, m, x)
+    nul = out["pairs"]["-".join(NULL_PAIR)]["per_tau"]
+    ctl = controls(lab["-".join(NULL_PAIR)], lab["-".join(POS_PAIR)],
+                   null_identical=all(v["n_nonzero"] == 0 for v in nul.values()))
+    m, x, mx = (lab["-".join(p)] for p in READ_PAIRS)
+    rk = r_k(ctl, m, x, mx)
     return {**out, "controls": ctl, "R_k": rk, "R_l": r_l(rk, m, x)}

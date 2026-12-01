@@ -57,26 +57,34 @@ BASE = dict(BKup=[5] * 7, BKD=[5] * 7, BKL=[1] * 7, BK=[1] * 7)
 def test_read_planted_null_passes_on_identical_replicate():
     out = r.read(_S(**BASE, BKM=[4] * 7, BKX=[4] * 7), TAUS)
     assert out["controls"]["planted_null"]["pass"] and out["controls"]["positive"]["pass"]
+    assert out["controls"]["planted_null"]["kind"] == "identical: plumbing only"     # #403, finding 2
     assert out["R_k"] == "early above late at BKL's size, on both scales" and out["R_l"] == "(l) dropped"
 
 
 def test_read_absolute_only_and_not_separated():
     out = r.read(_S(**BASE, BKM=[4] * 7, BKX=[2, 0, 1, 0, 2, 0, 1]), TAUS)   # d: 5 nonzero
     assert out["pairs"]["BKX-BKL"]["label"] == "not separated, unresolvable"
-    assert out["R_k"] == "early above late at BKL's absolute size only" and out["R_l"] == "(l) dropped"
-    out = r.read(_S(**BASE, BKM=[4] * 7, BKX=[1] * 7), TAUS)
+    assert out["pairs"]["BKM-BKX"]["label"] == "A higher"                         # d 2,4,3,4,2,4,3
     assert out["R_k"] == "early above late at BKL's absolute size only"
+    out = r.read(_S(**BASE, BKM=[4] * 7, BKX=[1] * 7), TAUS)
+    assert out["pairs"]["BKM-BKX"]["label"] == "A higher"
+    assert out["R_k"] == "early above late at BKL's absolute size only" and out["R_l"] == "(l) dropped"
+    # #403, finding 1: BKM above late, BKX not, but BKM and BKX not told apart → no "absolute only"
+    out = r.read(_S(**BASE, BKM=[2] * 7, BKX=[2, 1, 2, 1, 2, 1, 1]), TAUS)
+    assert out["pairs"]["BKX-BKL"]["label"] in r.NOT_SEP and out["pairs"]["BKM-BKX"]["label"] != "A higher"
+    assert out["R_k"] == "BKM above late; BKX separated from neither"
     out = r.read(_S(**BASE, BKM=[1, 1, 1, 1, 1, 2, 2], BKX=[1] * 7), TAUS)
-    assert out["R_k"] == "not separated at BKL's size"
-    assert out["R_l"] == "(l) eligible: not separated, unresolvable on the shared states"
+    assert out["R_k"] == "not separated at BKL's size, on 7 prompts"
+    assert out["R_l"].startswith("(l) eligible: not separated (ties)")
     out = r.read(_S(**BASE, BKM=[2, 0, 2, 0, 2, 0, 2], BKX=[0, 2, 0, 2, 0, 2, 2]), TAUS)
-    assert out["R_k"] == "not separated at BKL's size"
-    assert out["R_l"] == "(l) dropped: not separated on resolvable states"
+    assert out["R_k"] == "not separated at BKL's size, on 7 prompts"
+    assert out["R_l"].startswith("(l) eligible: not separated (dissenting prompts)")
 
 
 def test_failed_control_makes_it_descriptive():
     out = r.read(_S(**{**BASE, "BKD": [1] * 7}, BKM=[4] * 7, BKX=[4] * 7), TAUS)
     assert not out["controls"]["planted_null"]["pass"]
+    assert out["controls"]["planted_null"]["kind"] == "replicate differs"
     assert out["R_k"].startswith("descriptive") and out["R_l"] == "(l) dropped"
     out = r.read(_S(**{**BASE, "BKup": [1, 1, 1, 1, 1, 2, 2], "BKD": [1, 1, 1, 1, 1, 2, 2]},
                     BKM=[4] * 7, BKX=[4] * 7), TAUS)
