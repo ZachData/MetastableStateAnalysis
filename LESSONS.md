@@ -3185,6 +3185,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   Found after output; the label stands and the gloss is withdrawn. Rule: **a fix for one branch of
   a comparison is applied to every branch, and a design states which grid is the matched one
   before saying what a grid-only reading means**.
+- 2026-11-30, C8′ (k) U1 (#404, `/challenge-pr` findings 1–3). The rule reads every gated τ, but the
+  write-up's asides were checked at τ ≤ 1e-4 only: "the rejected one-sided null gives 1/32" (1/16 at
+  3e-4, so it would not have separated either), "the ties are the same two prompts in both pairs"
+  (BKX − BKL has three), and "(l) moves it if camus or latex comes apart" (3e-4 needs camus and
+  hdbscan both). The label was right; three sentences beside it were not. Rule: **a sentence about
+  the read, counterfactual or not, is checked at every cell the rule reads, the binding one first**.
 
 ## 12. Deleted, then needed
 
