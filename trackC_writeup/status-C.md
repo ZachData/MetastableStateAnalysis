@@ -94,7 +94,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; close-out next), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `3a44a90ced`
+- **Reviewed:** 2026-11-30 · body `c374d45a3a`
 <!-- /phase-card -->
 
 ## Units
@@ -223,28 +223,38 @@ pattern. Over offsets 1–96 (beside, unread) every label is the same.
 separated from the late one: on 7 prompts an early arm's extra violations over BKL's cannot be told
 from none, so §3.92's "early" is not established at BKL's size by a graded read either. It is not "no
 effect" (design D2): the floor decides it. Described, not read: at τ ≤ 1e-4 every prompt that moves in
-either read pair moves the early arm's way, and the ties are the same prompts in both. camus_letranger
-is 0 on BKM, BKX and BKL alike (only B_K↑ and BKD violate there), and latex_monograph is 10 on all
-three. At 3e-4, latex dissents by 1–2. The positive control's effect is Σd 25–26 on 6–7 prompts; the
-read pairs' 11–16 on 4–5. The replicate differs from B_K↑ by ≤ 1 violation per prompt.
+either read pair moves the early arm's way. The ties (corrected on #404, finding 2: the first push
+said the same two in both pairs): BKM − BKL ties camus_letranger and latex_monograph at τ ≤ 1e-4,
+camus and hdbscan_code at 3e-4 (latex dissents by 1); BKX − BKL ties camus, hdbscan and latex at
+τ ≤ 1e-4, camus and hdbscan at 3e-4 (latex dissents by 2). camus is 0 on BKM, BKX and BKL alike (only
+B_K↑ and BKD violate there). **latex_monograph is 10 on all five overshoot arms at τ ≤ 1e-4**, so there
+the instrument has 6 informative prompts, not 7. The positive control's effect is Σd 25–26 on 6–7
+prompts, the read pairs' 11–16 on 4–5. The control passed at exactly its attainable minimum at
+τ ≤ 1e-4 (1/32, latex tied), so one more tie would have failed it (#404, finding 3). The replicate
+differs from B_K↑ by ≤ 1 violation per prompt.
 
 **Not established.** That an early arm at BKL's size has more violations than BKL's (unresolvable,
 not refuted); whether BKM and BKX differ (3–4 prompts move, ±1); anything on the recipe beyond these
 runs (one run per arm; the null is conditional on the weights, design D2).
 
 **Beside.** B_K, read at 256 + offset, is below BKL, read at 288 + offset, on latex and paper_excerpt
-(Σd −8 on 2 prompts): different absolute steps, so not a no-overshoot level for BKL. Under the
-rejected one-sided null (D2 (b)), BKM − BKL at τ ≤ 1e-4 would give 1/32; D2 was fixed before output,
-so this is not a reading.
+(Σd −8 on 2 prompts): different absolute steps, so not a no-overshoot level for BKL. The rejected
+one-sided null (D2 (b)) would not have changed the reading (#404, finding 1; the first push quoted
+τ ≤ 1e-4 only): BKM − BKL gives 1/32 at τ ≤ 1e-4 but 1/16 at 3e-4, so "mixed"; BKX − BKL 1/16 and 1/8.
 
-**What (l) can and cannot move.** To be resolvable a pair needs 6 nonzero prompts: BKM − BKL has 5,
-BKX − BKL 4 at τ ≤ 1e-4. (l) adds BKM's finer grid and BKL's 321–328 (≈ 1.2 GPU-h), so it moves
-BKM − BKL only if camus_letranger or latex_monograph comes apart on the added states. BKX is not in
-(l), so BKX − BKL stays at 4. Parked to the close-out: whether (l) runs (yours), and more prompts.
+**What (l) can and cannot move** (revised on #404, finding 3: the first push read τ ≤ 1e-4 only, and
+3e-4 binds). BKX is not in (l), so BKX − BKL stays unresolvable. For BKM − BKL to separate at every
+gated τ, (l)'s added states must break camus (or latex) toward BKM at τ ≤ 1e-4 **and both camus and
+hdbscan_code** at 3e-4, prompts on which BKM has 0 on all six states. Even then R_k moves only to "BKM
+above late; BKX separated from neither", not "both scales". (l) also adds states, so S changes: it
+would need its own frozen statistic, not a re-run of this one. The binding limit is prompts: 7, of which
+latex is uninformative at τ ≤ 1e-4. Parked to the close-out: whether (l) runs (yours; this argues for
+dropping it), and more prompts (new records on the kept checkpoints).
 
 Re-run: `METS_DATA=/run/media/system/WDS_500/Mets/data python -m trackC_writeup.c8pk read --out
 "$METS_DATA/trackC/c8p/$(date +%F)-k"` from the worktree (the worktree has no `data/`, so `METS_DATA`
-must name the main tree's).
+must name the main tree's). Ran under conda env `mets`, Python 3.10 (`reading.json` does not record
+it; #404, finding 5). Integer counts and exact enumeration, so the interpreter should not move it.
 
 ## C8′ (k) unit 0, the scan addendum, design, statistic and its two checks (2026-11-30)
 
