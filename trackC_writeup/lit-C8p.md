@@ -34,3 +34,14 @@ Before `design-C8pj.md` froze. Two web searches (standard), snippets only.
 | does a sparse save grid miss or join short transitions? | an informal one-experiment write-up (towardsdatascience, "every 5 steps for 10000 iterations": coarse intervals hide early transitions); **2601.07524** (a stage detector's result moves with its threshold) | the finer grid is the right check; nothing gives a lean on 289–300 |
 
 **Parked:** none. (j) has no lean from the scan.
+
+## Addendum: C8′ (k), the read without the span cutoff (2026-11-30)
+
+Before `design-C8pk.md` froze. Two web searches (standard), snippets only.
+
+| question | found | bears on |
+|---|---|---|
+| a paired permutation test on 7 units: exact p, its floor, zero differences | package and tutorial pages only (DMAR `randomization_test_paired`, MetricGate "exact permutation paired"): enumerate all 2ⁿ sign patterns; zeros carry no direction and drop out (Pratt's alternative keeps them at rank 0 for rank statistics); the floor is 2/2ⁿ two-sided (derived, not quoted). Nothing peer-reviewed surfaced | the null (D2), and the "unresolvable" cell as the exact power check |
+| a threshold-free alternative to a minimum-duration cutoff | TFCE (Smith & Nichols 2009, via an ERP methods paper) integrates evidence over thresholds; Jean-Richard-dit-Bressel, Clifford & McNally 2020 (Front. Mol. Neurosci.) test whole peri-event windows by permutation and note the attainable significance is bounded by the number of permutations | D1 (d) rejected (6 states give no extent to integrate); the 7-prompt floor named |
+
+**Parked:** none. Nothing gives a lean beyond the counts already described.

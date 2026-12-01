@@ -91,10 +91,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 next), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `5a0748e6de`
+- **Reviewed:** 2026-11-30 · body `b7f2a10575`
 <!-- /phase-card -->
 
 ## Units
@@ -180,6 +180,30 @@
 | C8′ (j) 0. the scan addendum, design, rules and code (Blocked 189 (a), the user's) | **done 2026-11-30: nothing computed before the push (`05743a7`); budget 1 unit + close-out; tier 1; D1–D3 Claude's** | `lit-C8p.md` addendum, `design-C8pj.md`, `c8pj_rules.py`, `c8pj.py`; "C8′ (j) unit 0" below |
 | C8′ (j) 1. BKX (GPU, tier 1) | **done 2026-11-30: R_j "timing on the finer grid only"** (BKX, BKL's step on the ratio scale at 257–272: no run on B_K↑'s grid, 304 at 3 of 7; on the finer grid 280–296, span exactly `SPAN_MIN`, margin 1 prompt, every gated τ). On the offset-matched grid BKX reads as BKL did, so (h)'s "timing" rests on BKM's one prompt; the finer grid has no matched BKL window, and the design's "timing holds there" is withdrawn (`/challenge-pr` on #401, accept with changes, findings 1–5 taken) | `c8pj.py`; `data/trackC/c8p/2026-11-30-j/`; "C8′ (j) unit 1" below |
 | C8′ (j) close-out (writing only; the user's "decide the Parked items") | **done 2026-11-30: closed at its exit and budget (1 unit + close-out; not extended); two findings; (h)'s "timing" weakened ("Corrections received"); of 3 Parked items all carried, to ROADMAP §8 C8′ (k) (the read without the span cutoff, first) and (l) (the finer-grid pair, after (k)); `PROJECT.md` §3.93** | "C8′ (j) on one page" below |
+| C8′ (k) 0. the scan addendum, design, statistic, checks and code (Blocked 190 (a), the user's) | **done 2026-11-30: nothing computed before the push; budget 1 unit + close-out; tier 1; D1–D4 Claude's, yours to overrule** | `design-C8pk.md`, `c8pk_rules.py`, `c8pk.py`; "C8′ (k) unit 0" below |
+
+## C8′ (k) unit 0, the scan addendum, design, statistic and its two checks (2026-11-30)
+
+Writing and code only. Opened by Blocked 190 (a), the user's ("open C8′ (k) … U0 design with the
+statistic and its two checks pushed before any computation"). Scan: `lit-C8p.md` "Addendum: C8′ (k)"
+(two searches, snippets; the sign-flip null and its floor; TFCE as the threshold-free analogue,
+rejected for 6 states; no lean). Design `design-C8pk.md`; rules `c8pk_rules.py`; code `c8pk.py`;
+tests `tests/test_trackC_c8pk.py` (9, synthetic). **The statistic has not been computed on any record.**
+
+| item | fixed as |
+|---|---|
+| unit | the prompt (V1, 7), paired across arms |
+| statistic | S(p): transitions outside {T1, T2} violated at τ, summed over offsets 24, 32, 48, 64, 80, 96 after each arm's branch (early 280–352, BKL 312–384) |
+| null | paired sign-flip, exact over 128 patterns, two-sided, α 0.05; floor 2/2ⁿ (n nonzero d), so a pair with ≤ 5 nonzero prompts is "unresolvable" (the power check) |
+| planted null | B_K↑ − BKD must read "not separated" at every gated τ |
+| positive control | B_K↑ − BKL must read "A higher" at every gated τ |
+| read | BKM − BKL (absolute size), BKX − BKL (ratio-scale size) → R_k; R_l decides whether (l) is eligible |
+| before the statistic | every arm's records against the fingerprint of the reading that described them; known answers: per-prompt sums = rule T's matrices; BKX's per-state top = (j)'s reading |
+
+Either check failing makes (k) descriptive. Worth challenging (design): the planted null passes
+trivially if BKD's records equal B_K↑'s; seven prompts bound p at 1/64; summed size is not coherence.
+Re-run (U1): `python -m trackC_writeup.c8pk read --out $METS_DATA/trackC/c8p/<date>-k` (CPU, minutes:
+saved JSON records only).
 
 ## C8′ (j) on one page (closed 2026-11-30)
 
