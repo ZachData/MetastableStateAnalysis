@@ -2490,6 +2490,16 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   be fixed without moving the hash now in P-SCH11's entry. No output was affected. Rule, again:
   **before the freeze commit, run `check.sh lint` and `git status --short --ignored` on every new
   path the design names.**
+- 2026-11-30 (C8′ (m) U1 session): the 2026-11-09 instance again, by another route. #404 was rebased
+  onto `main` after #403 merged (`17898c0`/`2b0eb7f` became `69c8844`/`ba5c6fa`, identical trees),
+  while #405 still stacked on the old commits. After #404 merged, `main` was merged into #405's
+  branch (`6992c7d`, on GitHub), and the duplicate commits' conflicts were settled on `main`'s side:
+  `status-C.md` lost "C8′ (k) on one page" (82 lines), plus `LESSONS.md`, `docs/cost_log.md` and
+  STATE lines. Tier 0 caught it only because a phase-card pointer dangled. Restored as the
+  pre-merge tree (`696efd4`, `git diff 7711427` empty), the restore merged up the stack with no tree
+  change. Rule: **rebasing a PR that others stack on means re-merging each upper branch locally
+  the same session** (`scripts/merge_drops.py` after each), and STATE says "merge in order, no
+  Update branch" while a stack is open.
 
 **The rule now.** Target `main`; one coherent piece of work per PR; verify
 with `git merge-base --is-ancestor`; worktree per task; fetch + recheck HEAD

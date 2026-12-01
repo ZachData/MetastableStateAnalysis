@@ -708,3 +708,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #405's row is cumulative over U0, U1 and the close-out (over 2× the 8.1M median for that reason); the close-out's own share, with #404's review answered, is ≈ 5.0M.
 | 2026-11-30 | C8′ (m) U0 (scan, design, rules, code, tests; no record; cumulative over the #403–#405 session) · subagents: general-purpose opus-5-5 3.4M | 176 | 256k | 27.3M | 104k | #406 |
 - #406's row is cumulative over four units in one session on the user's "just keep working"; (m) U0's own share, with #405's review and CodeRabbit on #404 answered, is ≈ 9.6M. Context near 256k: the session should end after this unit.
+| 2026-11-30 | C8′ (m) U1 (BKR + calibration; #405 restore, #407 update) · subagents: runner haiku-5-5 953k · runner batches, main calls: 9 (haiku-5-5) | 63 | 212k | 7.9M | 61k | #408 |
