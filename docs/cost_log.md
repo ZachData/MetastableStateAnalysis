@@ -710,3 +710,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #406's row is cumulative over four units in one session on the user's "just keep working"; (m) U0's own share, with #405's review and CodeRabbit on #404 answered, is ≈ 9.6M. Context near 256k: the session should end after this unit.
 | 2026-11-30 | C8′ (m) U1 (BKR + calibration; #405 restore, #407 update) · subagents: general-purpose opus-5-5 1.6M, runner haiku-5-5 953k · runner batches, main calls: 9 (haiku-5-5) | 79 | 229k | 11.5M | 64k | #408 |
 - #408's row includes the start-of-session diagnosis of #404's flaky test and the repair of #405 and #407 (not U1's work); over the 8.1M median by ≈ 1.4×, not 2×.
+| 2026-12-01 | PR cleanup (merged branches deleted; CodeRabbit on #408 answered, 4 doc findings taken, 2 code deferred to Blocked 193's edit) | 27 | 98k | 2.2M | 22k | #408 |
