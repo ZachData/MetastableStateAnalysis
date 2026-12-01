@@ -16,10 +16,13 @@ is paired.
 outside {T1, T2} that prompt p violates at τ, summed (the "summed size"). Every arm is read at
 ``BASE[arm]`` + offset: 256 for the early arms, 288 for BKL. For a pair (A, B): ``d(p) = S_A(p) − S_B(p)``.
 
-**The null** (``sign_flip``): A and B exchangeable within each prompt, so the 2⁷ = 128 sign patterns of
-d are equally likely. The two-sided exact p is the share of patterns with |Σ sᵢdᵢ| ≥ |Σ dᵢ|. A prompt
+**The null** (``sign_flip``): the seven d(p) independent, each symmetric about 0, so the 2⁷ = 128 sign
+patterns of d are equally likely jointly (#403, CodeRabbit: within-prompt exchangeability alone is not
+enough). Each arm is one trained run, so this is conditional on the two arms' weights: the prompts are
+the random unit, and a shift shared by every prompt is a real difference between the two arms, not a
+null event. The two-sided exact p is the share of patterns with |Σ sᵢdᵢ| ≥ |Σ dᵢ|. A prompt
 with d = 0 adds nothing under any sign, so p is the same as on the nonzero prompts alone, and its floor
-``p_min`` (all signs aligned) is 2 / 2ⁿ, n the nonzero prompts: ≤ ``ALPHA`` iff n ≥ 6.
+``p_min`` (all signs aligned) is 2 / 2ⁿ for n ≥ 1 nonzero prompts (1 at n = 0): ≤ ``ALPHA`` iff n ≥ 6.
 
 Revised after `/challenge-pr` on #403 (findings 1–4), before any output.
 

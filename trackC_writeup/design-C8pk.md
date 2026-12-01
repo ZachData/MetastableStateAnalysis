@@ -35,11 +35,20 @@ in its 80? It decides how `PROJECT.md` §3.92's "early" is worded near BKL's siz
 
 ## The null and the cell (D2)
 
-- **Paired sign-flip, exact** (Fisher–Pitman on Σd): under "A and B exchangeable within each prompt"
-  the 2⁷ = 128 sign patterns are equally likely. Two-sided p = share of patterns with |Σ sᵢdᵢ| ≥ |Σd|.
-  **α = 0.05.**
+- **Paired sign-flip, exact** (Fisher–Pitman on Σd). Two-sided p = share of the 2⁷ = 128 sign
+  patterns with |Σ sᵢdᵢ| ≥ |Σd|. **α = 0.05.**
+- **The joint null it needs** (#403, CodeRabbit; the first push said only "A and B exchangeable within
+  each prompt", which is not enough): the seven d(p) are independent, each symmetric about 0, so the
+  128 patterns are equally likely *jointly*. **Why it can hold here, and what that costs:** each arm
+  is one trained run, so the test is conditional on the two arms' weights. The prompts are the random
+  unit; the question is "over prompts, does arm A leave more violations than arm B", not "does recipe A
+  leave more than recipe B". A shift shared by every prompt (a run-level effect) is, under this null, a
+  real difference between the two arms and is meant to be detected. Whether a difference belongs to the
+  recipe or to the run is the plumbing check's argument (below), not the test's. The 7 are V1's fixed
+  prompts, not a random sample, so "independent over prompts" is the idealisation the p rests on.
 - **The floor.** A prompt with d = 0 adds nothing under any sign, so p equals the test on the nonzero
-  prompts, and its best case (all signs aligned) is p_min = 2 / 2ⁿ, n nonzero. p_min ≤ 0.05 iff n ≥ 6.
+  prompts, and its best case (all signs aligned) is p_min = 2 / 2ⁿ for n ≥ 1 nonzero; at n = 0 every
+  pattern ties and p = p_min = 1. p_min ≤ 0.05 iff n ≥ 6.
 - **Cell** (one pair, one τ): p ≤ α → "A higher" or "B higher" by the sign of Σd; else "not separated,
   resolvable" (p_min ≤ α: these |d| could have separated) or "not separated, unresolvable" (they
   could not). **This is an attainability check, not a power analysis** (#403, finding 3, correcting
@@ -161,3 +170,6 @@ since it reads saved JSON records only (no forward pass). Tier 1, not registered
    intersections (conservative); "absolute only" is one separated of two (≈ 0.1 chance of one false
    separation under a joint null if the pairs were independent; they share BKL, so less clear).
 5. **Across τ, a single disagreement gives "mixed".** Strict by design, as rule T's "every gated τ".
+6. **The null is conditional on the arms' weights** (CodeRabbit on #403). One run per arm, so a
+   separation says these two trained arms differ over prompts; reading it as the recipe rests on (h)'s
+   1.64e-4 re-run spread, one replicate. A recipe-level test would need replicate runs per arm.

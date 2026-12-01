@@ -27,7 +27,8 @@ def test_sign_flip_floor_and_exact_p():
     assert sf["p"] == pytest.approx(2 / 128) and sf["p_min"] == pytest.approx(2 / 128)
     sf = r.sign_flip([1, 1, 1, 1, 1, 0, 0])          # zeros add nothing: 5 nonzero → 2/32
     assert sf["n_nonzero"] == 5 and sf["p"] == pytest.approx(2 / 32) == sf["p_min"]
-    assert r.sign_flip([0] * 7)["p"] == 1.0
+    z = r.sign_flip([0] * 7)                          # n = 0: every pattern ties (#403, CodeRabbit)
+    assert z["p"] == z["p_min"] == 1.0 and r.cell(z) == r.NOT_SEP[1]
     # one opposite sign at the smallest |d|: patterns at least as extreme are ±(all +), ±(only the 1 flipped)
     assert r.sign_flip([-1, 2, 3, 4, 5, 6, 7])["p"] == pytest.approx(4 / 128)
 

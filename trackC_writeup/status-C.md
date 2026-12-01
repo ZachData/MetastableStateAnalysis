@@ -94,7 +94,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 next), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `c873018ccb`
+- **Reviewed:** 2026-11-30 · body `f6ea596396`
 <!-- /phase-card -->
 
 ## Units
@@ -194,7 +194,7 @@ tests `tests/test_trackC_c8pk.py` (9, synthetic). **The statistic has not been c
 |---|---|
 | unit | the prompt (V1, 7), paired across arms |
 | statistic | S(p): transitions outside {T1, T2} violated at τ, summed over offsets 24, 32, 48, 64, 80, 96 after each arm's branch (early 280–352, BKL 312–384) |
-| null | paired sign-flip, exact over 128 patterns, two-sided, α 0.05; floor 2/2ⁿ (n nonzero d), so a pair with ≤ 5 nonzero prompts is "unresolvable" (an attainability check, not a power analysis) |
+| null | paired sign-flip, exact over 128 patterns, two-sided, α 0.05; floor 2/2ⁿ (n ≥ 1 nonzero d; 1 at n = 0), so a pair with ≤ 5 nonzero prompts is "unresolvable" (an attainability check, not a power analysis) |
 | plumbing check (the ROADMAP's planted null) | B_K↑ − BKD must read "not separated" at every gated τ; "identical: plumbing only" if every d is 0 |
 | positive control | B_K↑ − BKL must read "A higher" at every gated τ (may fail: it needs 6 of 7 prompts) |
 | read | BKM − BKL (absolute size), BKX − BKL (ratio-scale size), BKM − BKX → R_k; R_l: (l) eligible on any "not separated", with the reason (ties / dissenting prompts) |
@@ -207,7 +207,10 @@ check is named plumbing (BKD's runs equal B_K↑'s, so it likely passes at d = 0
 attainability and R_l no longer drops (l) on "resolvable"; the positive control's risk is stated.
 Parked to the close-out: more prompts (new records on the kept checkpoints), the only way past the
 7-prompt floor. Seven prompts bound p at 1/64; summed size is not coherence.
-Re-run (U1): `python -m trackC_writeup.c8pk read --out $METS_DATA/trackC/c8p/<date>-k` (CPU, minutes:
+CodeRabbit on #403 (all taken, before any computation): the joint null is now stated (d independent
+over prompts, each symmetric; conditional on the arms' weights, so a shift shared by every prompt is
+a real arm difference, and recipe-level reading rests on (h)'s one replicate); the floor is 1 at n = 0.
+Re-run (U1): `python -m trackC_writeup.c8pk read --out "$METS_DATA/trackC/c8p/$(date +%F)-k"` (CPU, minutes:
 saved JSON records only).
 
 ## C8′ (j) on one page (closed 2026-11-30)

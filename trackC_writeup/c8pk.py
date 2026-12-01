@@ -2,7 +2,7 @@
 trackC_writeup/c8pk.py — C8′ (k): the read without rule T's span cutoff (`design-C8pk.md`; rules and labels
 in `c8pk_rules.py`). No GPU: it reads C4's records already saved for B_K↑, BKD, BKM, BKX, BKL and B_K.
 
-``python -m trackC_writeup.c8pk read --out $METS_DATA/trackC/c8p/<date>-k``
+``python -m trackC_writeup.c8pk read --out "$METS_DATA/trackC/c8p/$(date +%F)-k"``
 
 Before the statistic, in order (each refuses on a miss):
 1. every arm's records are the ones an earlier reading fingerprinted (B_K has none on record: its
