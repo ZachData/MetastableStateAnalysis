@@ -39,7 +39,7 @@ inference stays out of reach, as in (k).
 
 | unit | split | arms | reads | blocked on |
 |---|---|---|---|---|
-| U1 calibration | `val`, first 256 items | B_K↑, BKD, BKL **only** | known answer; then three checks, all must pass: the positive control B_K↑ − BKL "A above, beyond re-run spread" at every gated τ; a **planted null** on the real items (200 seeded per-item swaps of B_K↑ and BKL, separated in ≤ 10 %; #406, finding 2); **R > 0** (an identical re-run makes "beyond" mean only "nonzero"); occupancy reported | nothing (GPU ≈ 0.3 s × 256 × 18 ≈ 25 min) |
+| U1 calibration | `val`, first 256 items | B_K↑, BKD, BKL **only**; BKR added in U1 by the user's D5 (b), as R's other run (`REP_PAIR`, `7ec3066`) | known answer; then three checks, all must pass: the positive control B_K↑ − BKL "A above, beyond re-run spread" at every gated τ; a **planted null** on the real items (200 seeded per-item swaps of B_K↑ and BKL, separated in ≤ 10 %; #406, finding 2); **R > 0** (an identical re-run makes "beyond" mean only "nonzero"); occupancy reported | nothing (GPU ≈ 0.3 s × 256 × 18 ≈ 25 min) |
 | U2 read | `test`, first 256 | all five | U1's checks again; M, X, MX → R_m; SZ, TS → R_ts | the user's registration of R_m on `test` (a registry entry, before any `test` record) |
 
 A failed U1 closes (m) at U1 with the cause named. Records are re-checked on resume and at

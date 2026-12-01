@@ -3206,6 +3206,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   neither") is false. Not on U1's path; disclosed, not edited (hashed). The tests planted "A higher"
   and "not separated" for the third pair, never "B higher". Rule: **a row split on a new pair is
   tested on every label that pair can take**.
+- 2026-12-01, C8′ (m) U1 (CodeRabbit on #408). Blocked 193's recommended option said the rule edit
+  costs "U1's `calibrate` re-run (CPU, seconds)". `c8pm.code_sha` hashes the rules file too, and
+  `calibrate` refuses records made under another `code_sha`, so the edit means re-making U1's
+  records (≈ 25 GPU-min). Neither the author nor `/challenge-pr` opened `code_sha`; two code
+  findings that would re-hash it made the next session read it. Rule: **an option that edits hashed
+  code prices it by reading what checks that hash, not by what the edit touches**.
 
 ## 12. Deleted, then needed
 
