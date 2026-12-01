@@ -106,6 +106,8 @@ N_PLANT, N_FLIP_PLANT, N_BOOT_PLANT, PLANT_MAX, SEED_PLANT = 200, 5_000, 1_000, 
 TS_SCALE = float(np.sqrt(3.0))
 K_VAL = 256          # calibration items (library `val`, first k)
 K_TEST = 256         # read items (library `test`, first k; the user's registration)
+#: the gated τ arms U1 read (C4 U2's gate.json); pinned here so a changed gate refuses (#409, 2)
+TAUS = ("9.61e-05", "0.0001", "0.0003")
 
 A_BEYOND, A_WITHIN = "A above, beyond re-run spread", "A above, within re-run spread"
 B_BEYOND, B_WITHIN = "B above, beyond re-run spread", "B above, within re-run spread"

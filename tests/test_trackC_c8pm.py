@@ -142,27 +142,56 @@ def test_r_ts_is_not_worded_when_a_check_fails():
 
 def _entry(tmp_path, **kw):
     from trackC_writeup import c8pm
+    deps = ", ".join(f"{f} {s}" for f, s in c8pm.deps().items())
     e = {"id": "P-TEST", "status": "active",
-         "instrument": f"c8pm.py {c8pm.code_sha()}, c8pm_rules.py {r.code_sha()}", **kw}
+         "instrument": f"c8pm code_sha {c8pm.code_sha()}, c8pm_rules.py {r.code_sha()}, {deps}", **kw}
     f = tmp_path / "registry.json"
     f.write_text(__import__("json").dumps({"predictions": [e]}))
     return f
 
 
+def _empty(tmp_path):
+    f = tmp_path / "empty.json"
+    f.write_text('{"predictions": []}')
+    return f
+
+
 def test_test_split_opens_only_with_the_registered_code(tmp_path):
     from trackC_writeup import c8pm
-    empty = tmp_path / "empty.json"
-    empty.write_text('{"predictions": []}')
     with pytest.raises(c8pm.C8pmRefused, match="sealed"):
-        c8pm.registration(empty, check_git=False)
-    with pytest.raises(c8pm.C8pmRefused, match="not the code registered"):   # one hash only
-        c8pm.registration(_entry(tmp_path, instrument=f"c8pm.py {c8pm.code_sha()}"), check_git=False)
+        c8pm.registration(_empty(tmp_path), check_git=False)
+    with pytest.raises(c8pm.C8pmRefused, match="not the code registered"):   # code_sha only
+        c8pm.registration(_entry(tmp_path, instrument=f"c8pm {c8pm.code_sha()}"), check_git=False)
+    dep = c8pm.DEPS[0]                                                        # one dependency moved
+    stale = _entry(tmp_path).read_text().replace(c8pm.file_sha(dep), "000000000000")
+    (tmp_path / "stale.json").write_text(stale)
+    with pytest.raises(c8pm.C8pmRefused, match=dep):
+        c8pm.registration(tmp_path / "stale.json", check_git=False)
     with pytest.raises(c8pm.C8pmRefused, match="not active"):
         c8pm.registration(_entry(tmp_path, status="withdrawn"), check_git=False)
     assert c8pm.registration(_entry(tmp_path), check_git=False)["id"] == "P-TEST"
     assert not c8pm.committed(c8pm.REPO / "no_such_file.json")          # the git check's helper
-    with pytest.raises(c8pm.C8pmRefused, match="sealed"):              # the real registry, today
-        c8pm.registration()
+
+
+def test_the_gate_runs_before_the_sealed_split_is_opened(tmp_path, monkeypatch):
+    """#409, finding 5: `records --split test` and `read` refuse at the registration, before any
+    `library.load` of `test`, with the real registry swapped for one without the entry."""
+    import json
+    from core import library
+    from trackC_writeup import c8pm
+    monkeypatch.setattr(c8pm, "REGISTRY", _empty(tmp_path))
+    opened = []
+    monkeypatch.setattr(library, "load", lambda *a, **k: opened.append((a, k)))
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "ka.json").write_text(json.dumps({"code": c8pm.code_sha()}))
+    (out / "inputs.json").write_text(json.dumps({"split": "test", "k": 256, "code": c8pm.code_sha(),
+                                                 "arms": list(r.ARMS_READ), "library_hash": "h"}))
+    for argv in (["records", "--out", str(out), "--split", "test", "--arms", "BKM"],
+                 ["read", "--out", str(out)]):
+        with pytest.raises(c8pm.C8pmRefused, match="sealed"):
+            c8pm.main(argv)
+    assert opened == []
 
 
 def test_a_selective_records_run_keeps_completed_arms():

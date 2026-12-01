@@ -54,6 +54,19 @@ class C8pmRefused(RuntimeError):
 
 
 REGISTRY = REPO / "claims/registry.json"
+#: the files the records and the statistic call into (`/challenge-pr` on #409, finding 2): the
+#: record (`c2_dose.record`), the violation count (`core.metrics`), (k)'s S and states
+#: (`c8pk_rules`, `c4pdf_rules`). Each one's hash must be in the entry; the τ's are `rm.TAUS`.
+DEPS = ("trackC_writeup/c2_dose.py", "core/metrics.py", "trackC_writeup/c8pk_rules.py",
+        "trackC_writeup/c4pdf_rules.py")
+
+
+def file_sha(rel: str) -> str:
+    return hashlib.sha256((REPO / rel).read_bytes()).hexdigest()[:12]
+
+
+def deps() -> dict:
+    return {f: file_sha(f) for f in DEPS}
 
 
 def committed(path: Path, repo: Path = REPO) -> bool:
@@ -67,23 +80,29 @@ def committed(path: Path, repo: Path = REPO) -> bool:
     return tracked and clean
 
 
-def registration(registry: Path = REGISTRY, check_git: bool = True) -> dict:
+def registration(registry: Optional[Path] = None, check_git: bool = True) -> dict:
     """`test` opens only with exactly one active entry in the committed registry whose
-    ``instrument`` names this file's and the rules' ``code_sha`` (the user's registration, STATE
-    Blocked 193). Found by the hashes, not an id: the code holds no id before the entry exists
-    (`tools/check_registry.py` fails an id with no entry), and changed code finds no entry."""
-    shas = (code_sha(), rm.code_sha())
+    ``instrument`` names ``code_sha`` (this file with the rules), the rules' own ``rm.code_sha``
+    and every ``DEPS`` hash (the user's registration, STATE Blocked 193). Found by ``code_sha``,
+    not an id: the code holds no id before the entry exists (`tools/check_registry.py` fails an
+    id with no entry), and changed code finds no entry."""
+    registry = registry or REGISTRY
     hits = [p for p in json.loads(registry.read_text()).get("predictions", [])
-            if all(s in str(p.get("instrument", "")) for s in shas)]
+            if code_sha() in str(p.get("instrument", ""))]
     if not hits:
-        raise C8pmRefused(f"no entry in {registry} names c8pm.py {shas[0]} and c8pm_rules.py "
-                          f"{shas[1]}: `test` stays sealed, or the code is not the code registered")
+        raise C8pmRefused(f"no entry in {registry} names c8pm code_sha {code_sha()}: `test` stays "
+                          "sealed, or the code is not the code registered")
     if len(hits) > 1:
         raise C8pmRefused(f"{len(hits)} entries name this code: {[p.get('id') for p in hits]}")
     e = hits[0]
+    inst = str(e["instrument"])
+    need = {"c8pm_rules.py": rm.code_sha(), **deps()}
+    missing = {f: s for f, s in need.items() if s not in inst}
+    if missing:
+        raise C8pmRefused(f"{e.get('id')}'s instrument does not name {missing}: the code is not "
+                          "the code registered")
     if e.get("status") != "active":
         raise C8pmRefused(f"{e.get('id')} is {e.get('status')!r}, not active")
-    inst = str(e["instrument"])
     if check_git and not committed(registry):
         raise C8pmRefused(f"{registry}: the entry counts only when the registry is committed")
     return {"id": e.get("id"), "instrument": inst}
@@ -257,9 +276,11 @@ def calibrate(a) -> int:
         raise C8pmRefused("the library's val prefix changed since the records were made")
     keys, shas = [it.key for it in items], {it.key: it.sha256 for it in items}
     taus = list(pr.gated_arms())
+    if tuple(taus) != rm.TAUS:
+        raise C8pmRefused(f"C4's gate now gives τ {taus}, not the rule's {rm.TAUS}")
     S = {arm: per_item_S(out, arm, keys, taus, shas) for arm in rm.ARMS_CAL}
     res = rm.calibrate(S, taus)
-    body = {"design": "trackC_writeup/design-C8pm.md", "rules": rm.code_sha(), "code": code_sha(),
+    body = {"design": "trackC_writeup/design-C8pm.md", "rules": rm.code_sha(), "code": code_sha(), "deps": deps(),
             "inputs": inp, "gated": taus, "S": S, **res}
     (out / "calibration.json").write_text(json.dumps(body, indent=1))
     print(json.dumps({"pass": res["pass"], "checks": res["checks"], "R": res["R"],
@@ -281,9 +302,11 @@ def read(a) -> int:
         raise C8pmRefused("the library's test prefix changed since the records were made")
     keys, shas = [it.key for it in items], {it.key: it.sha256 for it in items}
     taus = list(pr.gated_arms())
+    if tuple(taus) != rm.TAUS:
+        raise C8pmRefused(f"C4's gate now gives τ {taus}, not the rule's {rm.TAUS}")
     S = {arm: per_item_S(out, arm, keys, taus, shas) for arm in rm.ARMS_READ}
     res = rm.read(S, taus)
-    body = {"design": "trackC_writeup/design-C8pm.md", "rules": rm.code_sha(), "code": code_sha(),
+    body = {"design": "trackC_writeup/design-C8pm.md", "rules": rm.code_sha(), "code": code_sha(), "deps": deps(),
             "registration": reg, "inputs": inp, "gated": taus, "S": S, **res}
     (out / "reading.json").write_text(json.dumps(body, indent=1))
     print(json.dumps({"pass": res["pass"], "checks": res["checks"], "R": res["R"], "R_m": res["R_m"],
