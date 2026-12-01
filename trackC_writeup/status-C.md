@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record; U1 the calibration on `val` next, U2 on `test` only if the user registers it), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `8bf07d4b83`
+- **Reviewed:** 2026-11-30 · body `7e8de6efb7`
 <!-- /phase-card -->
 
 ## Units
@@ -218,7 +218,8 @@ BKL 0.5 (0.4). The library is populated where V1 was thin (camus-like zeros are 
 
 **What it says.**
 - The instrument works on library items: the control separates by ≈ 4 violations per item, far
-  beyond R, and the planted null holds its size.
+  beyond R. The planted null (0.04–0.07) checks the test's code, not the instrument: it flips item
+  signs at random, so ≈ α separate by construction on any data (`/challenge-pr` on #408, finding 4).
 - **The data order moves the count a lot.** BKR sits 1.6 violations per item above B_K↑, on three
   quarters of the items, one direction: a shift in the arm's level, not item noise. That is ≈ 3.5–5×
   the same-order re-run's spread, so D5 (b) mattered: BKD's R (0.34–0.54) would have let a read pair
@@ -228,6 +229,13 @@ BKL 0.5 (0.4). The library is populated where V1 was thin (camus-like zeros are 
 - **Not established.** R is **one** draw of the order effect (one permutation): another order could
   shift more or less, so R is a placed scale from one replicate, not a spread estimate. The init and
   every row before 256 are shared, so it is not seed spread either.
+- **Not established: which run anchors R** (`/challenge-pr` on #408, findings 1, 3). BKD is B_K↑'s
+  recipe on B_K↑'s order too, so BKD − BKR is an equally valid data-order pair, and its R is 2.32,
+  2.32, 2.09 (≈ 24 % above the recorded 1.88, 1.87, 1.82). The control still clears it (lower bounds
+  3.65, 3.64, 2.70), so U1 passes either way. R measures how far one run's level moves with the
+  order, while the read pairs share B_K↑'s order; the control itself spans 3.7–5.7 depending on which
+  same-recipe run anchors it, so "beyond ≈ half the control" depends on that choice. Whether U2 takes
+  R as the larger of the two pairs is put in Blocked 193 (recommended), not edited into the frozen rule.
 
 **Re-run** (conda env `mets`, Python 3.10; `bash <hdd>/c8p/m_u1.sh` runs all five):
 
