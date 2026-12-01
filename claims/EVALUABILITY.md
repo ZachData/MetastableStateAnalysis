@@ -52,7 +52,7 @@ data.
 |---|---|---|
 | `e-value` | 16 | yes |
 | `needs-null` | 21 | not yet |
-| `measurement` | 14 | never |
+| `measurement` | 15 | never |
 
 ## By phase
 
@@ -137,6 +137,7 @@ in the chunk that constructs the null.
 | `P-SCH9` | H-RESIST | **measurement** | 0.6 | Calibration, not a p-value: G-quad (three planted quadratics of known spectrum through the same Lanczos and preconditioning code, ≤ 2 % relative) and G-hvp (on Pythia's released step128/256/512, not C8 arms: fp32 Rayleigh quotient against fp64's ≤ 1e-3, fp64 H·v against an fp64 central difference ≤ 1e-3, symmetry ≤ 1e-3). The record: data/trackC/c8/2026-11-27-u2/gate.json, sha256 89769d38262969faf14b637c2b07c6e91c99063d6670f8ce7464ba6b885d8310. |
 | `P-SCH10` | H-RESIST | **measurement** | 0.6 | Calibration, not a p-value: H-up (B_K↑'s drift at 272 within the tolerance of B_P's; apart from B_K at 257 or 260 by more than B_K and its re-run BK2) and rule T's own gate (C4 U2's gate.json, the τ arms that passed on F). The record: data/trackC/c8/2026-11-29-u3/hcheck.json. |
 | `P-SCH11` | H-RESIST | **measurement** | 0.4 | Calibration, not a p-value: the threshold is fixed from C8 U4's seven arms (data/trackC/c8/2026-11-29-u4/stats_<arm>.json, hashes in c8p_rules.U4_STATS) before any KU of these seven arms is computed; rule T's own gate (C4 U2's gate.json). |
+| `P-SCH12` | H-RESIST | **measurement** | 0.4 | Not one p-value: R_m is a label over three pairs and three τ, each cell needing its own test against the bar R, so no single null exists for the label and it is classed as a measurement, not an e-value (as P-SCH10, P-SCH11). Per pair and τ: two-sided Monte Carlo sign-flip of Σd over items (1e5 draws, seed 0), α 0.05, and a 95 % percentile bootstrap of mean d (1e4, seed 1); 'beyond' iff the lower bound clears R, R = max(\|lo\|, \|hi\|) of a data-order replicate pair's interval (the larger of two pairs). Calibrated on library `val` (first 256) with the control arms only (data/trackC/c8p/2026-12-01-m-u1c/calibration.json sha256 e4211e9981d3…: R 2.32, 2.32, 2.09; positive control lower bounds 3.65, 3.64, 2.70; planted null 0.04–0.07), before any `test` record or text existed. |
 
 ## The order to build a null in
 

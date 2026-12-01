@@ -1302,6 +1302,31 @@
       "notes": "70m only; one run per arm. Post hoc in origin: the threshold and the direction come from U4's seven arms (finding 2 on #391); six of the seven arms were never measured by c8_stats; B_O to 1000's states 257–512 are U4's B_O (KU minimum 1.06 at 258, seen), so only its 528–1000 are new and that arm's label is close to known; F¹′ and A0′ replicate U4's F¹ and A0 (note corrected 2026-11-30 before any KU, the user's choice 'Fix the note only', /challenge-pr on #394 finding 3). Their transient labels are already on file (seen); their KU is unseen. A0′ replicates A0 (0.6846), 0.036 above the threshold. F′ and A0′ trained on order π, while the table is from C4's order. Registered after the code and rule were pushed (814d2cc) and before measure ran (it refuses until this entry is committed). er_mid and KB are beside. Falsified 2026-11-30: R_depth 'does not hold'. B_K↑ (a transient at every gated τ) has KU_min 1.0947 at 264, ≥ 0.64844; the other six arms are on their sides. data/trackC/c8p/2026-11-30-u2/reading_depth.json bf9aa1c0f21d; status-C.md 'C8′ unit 2'.",
       "superseded_by": null,
       "status": "active"
+    },
+    {
+      "id": "P-SCH12",
+      "claim": "H-RESIST",
+      "statement": "On library `test` (core.library, its first 256 items in library order), C8′ (m)'s R_m (c8pm_rules.r_m, read by c8pm.read on pythia-70m's kept post-overshoot checkpoints of B_K↑, BKR, BKD, BKM, BKX and BKL) reads 'early above late at BKL's size, on both scales, beyond re-run spread': BKM − BKL and BKX − BKL are each 'A above, beyond re-run spread' at every gated τ, with U1's three checks passing again on `test` first. That is, an overshoot right after the branch, at BKL's size on the absolute (BKM) and ratio (BKX) scales, leaves more energy violations per item than the same overshoot 32 updates later, by more than the data-order replicates' spread R.",
+      "h0": "Late at BKL's size is the same as early, within re-run spread (R_m 'early and late alike at BKL's size, within re-run spread' or 'early above late only within re-run spread').",
+      "h1": "The statement.",
+      "falsifier": "R_m reads 'late above early in at least one arm' or 'early and late alike at BKL's size, within re-run spread'. Holds only on 'early above late at BKL's size, on both scales, beyond re-run spread'. Every other R_m ('early above late only within re-run spread', a one-scale label, 'mixed: no label', or 'descriptive: a check failed') scores nothing: not decided.",
+      "instrument": "trackC_writeup/c8pm.py (records --split test, read) with its rule, c8pm.code_sha over c8pm.py + c8pm_rules.py 17a47dae5d3f; the rule trackC_writeup/c8pm_rules.py alone b4e5daa0a90c; calling trackC_writeup/c2_dose.py 4fe4da48bcfd, core/metrics.py efe4de85d5e3, trackC_writeup/c8pk_rules.py 9be00c71a095, trackC_writeup/c4pdf_rules.py e086bf4331d0; τ 9.61e-05, 1e-4, 3e-4 (c8pm_rules.TAUS); R at each τ the larger of the R of B_K↑ − BKR and BKD − BKR (c8pm_rules.REP_PAIRS); U1's three checks (positive control B_K↑ − BKL beyond R, planted null ≤ 0.10, R > 0) re-run on `test` first",
+      "phase": "C",
+      "experiment": "C8′",
+      "gate": "",
+      "cost": "F",
+      "evaluable": "measurement",
+      "null_construction": "Not one p-value: R_m is a label over three pairs and three τ, each cell needing its own test against the bar R, so no single null exists for the label and it is classed as a measurement, not an e-value (as P-SCH10, P-SCH11). Per pair and τ: two-sided Monte Carlo sign-flip of Σd over items (1e5 draws, seed 0), α 0.05, and a 95 % percentile bootstrap of mean d (1e4, seed 1); 'beyond' iff the lower bound clears R, R = max(|lo|, |hi|) of a data-order replicate pair's interval (the larger of two pairs). Calibrated on library `val` (first 256) with the control arms only (data/trackC/c8p/2026-12-01-m-u1c/calibration.json sha256 e4211e9981d3…: R 2.32, 2.32, 2.09; positive control lower bounds 3.65, 3.64, 2.70; planted null 0.04–0.07), before any `test` record or text existed.",
+      "calibration_record": null,
+      "real_run_record": null,
+      "relevance": 0.4,
+      "source": "STATE Blocked 193, the draft re-hashed after /challenge-pr on #409 (registered by the user's choice 2026-12-01 'Register as drafted'); trackC_writeup/design-C8pm.md; status-C.md 'C8′ (m) unit 1b'",
+      "registered_commit": null,
+      "registered_date": null,
+      "registered_provenance": "gated",
+      "notes": "70m only; one run per arm. Disclosed: the lean is informed by U1's control on `val` (B_K↑ far above BKL; BKM is B_K↑ at ≈ 6 % smaller step), not by any read arm, which was never recorded on `val`; (k) on 7 V1 prompts left early vs late at BKL's size unresolvable. The reviewer's projection from (k) (early excess 0.44–0.64 of the control, ≈ 0.65–0.8 needed under this R) makes 'not decided' the likely end. R is one draw of the data-order effect (one permutation, BKR), not seed spread; the larger pair was taken by Claude on the user's delegation (Blocked 193 (a)), the sum of B_K↑ − BKR's and B_K↑ − BKD's R (≈ 2.41, 2.41, 2.16) offered and not taken. BKD − B_K↑ (same order) is reported beside. Registered after the code, rule and calibration were pushed (eab54f9, c1d80e3) and before the `test` texts were built; c8pm.records --split test and c8pm.read refuse until this entry is committed with every hash above.",
+      "superseded_by": null,
+      "status": "active"
     }
   ]
 }
