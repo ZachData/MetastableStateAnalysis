@@ -702,3 +702,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
   Over 2× the median (17.3M against 8.1M): cumulative over U0 and U1 in one session on the user's "keep going"; U1's own share is ≈ 6.4M.
 | 2026-11-30 | C8′ (j) close-out (writing only; 3 Parked items carried to C8′ (k), (l); /challenge-pr on #402 answered, findings 1-3 taken) · subagents: general-purpose opus-5-5 1.7M | 47 | 168k | 5.4M | 45k | #402 |
 | 2026-11-30 | C8′ (k) U0 (design, rules, code, tests; nothing computed on records; /challenge-pr on #403 answered, findings 1-4 taken, 5 answered; CodeRabbit's 3 taken) · subagents: general-purpose opus-5-5 1.0M | 80 | 208k | 10.3M | 71k | #403 |
+| 2026-11-30 | C8′ (k) U1 (the read, CPU; cumulative over the #403 session, whose row is above) · subagents: general-purpose opus-5-5 1.0M | 100 | 208k | 12.7M | 80k | #404 |
+- #404's row is cumulative over U0 and U1 in one session (the user's "just keep working … let the PRs add up"); U1's own share is ≈ 2.4M.

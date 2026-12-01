@@ -91,10 +91,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 next), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; close-out next), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `f6ea596396`
+- **Reviewed:** 2026-11-30 · body `c374d45a3a`
 <!-- /phase-card -->
 
 ## Units
@@ -181,6 +181,80 @@
 | C8′ (j) 1. BKX (GPU, tier 1) | **done 2026-11-30: R_j "timing on the finer grid only"** (BKX, BKL's step on the ratio scale at 257–272: no run on B_K↑'s grid, 304 at 3 of 7; on the finer grid 280–296, span exactly `SPAN_MIN`, margin 1 prompt, every gated τ). On the offset-matched grid BKX reads as BKL did, so (h)'s "timing" rests on BKM's one prompt; the finer grid has no matched BKL window, and the design's "timing holds there" is withdrawn (`/challenge-pr` on #401, accept with changes, findings 1–5 taken) | `c8pj.py`; `data/trackC/c8p/2026-11-30-j/`; "C8′ (j) unit 1" below |
 | C8′ (j) close-out (writing only; the user's "decide the Parked items") | **done 2026-11-30: closed at its exit and budget (1 unit + close-out; not extended); two findings; (h)'s "timing" weakened ("Corrections received"); of 3 Parked items all carried, to ROADMAP §8 C8′ (k) (the read without the span cutoff, first) and (l) (the finer-grid pair, after (k)); `PROJECT.md` §3.93** | "C8′ (j) on one page" below |
 | C8′ (k) 0. the scan addendum, design, statistic, checks and code (Blocked 190 (a), the user's) | **done 2026-11-30: nothing computed before the push; budget 1 unit + close-out; tier 1; D1–D4 Claude's, yours to overrule** | `design-C8pk.md`, `c8pk_rules.py`, `c8pk.py`; "C8′ (k) unit 0" below |
+| C8′ (k) 1. the read (CPU, 0.4 s; on the user's "keep working, let the PRs add up") | **done 2026-11-30: both checks pass; R_k "not separated at BKL's size, on 7 prompts"; R_l "(l) eligible (ties)"; tier 1** | "C8′ (k) unit 1" below |
+
+## C8′ (k) unit 1, the read (2026-11-30)
+
+CPU, saved JSON records only. Rules `c8pk_rules.py` `9be00c71a095` and code `c8pk.py` `76fe71c31de9`, both
+pushed before this run (`f803b49`, #403). D1–D4 (Blocked 191) taken as designed by Claude on the
+user's "just keep working … let the PRs add up" (yours to overrule). Output
+`$METS_DATA/trackC/c8p/2026-11-30-k/reading.json` (sha256 `0d12af5b1164`); every arm's records match
+their earlier reading's fingerprint (B_K's taken fresh); **known answers 1 and 2 exact**.
+Prompts (V1, this order): camus_letranger, hdbscan_code, homer_iliad, latex_monograph, paper_excerpt,
+sullivan_ballou, wiki_paragraph.
+
+**S(p)** (transitions outside {T1, T2} violated, summed over the six post-overshoot offsets; τ 9.61e-5
+and 1e-4 give identical S on every arm):
+
+| arm | τ ≤ 1e-4 | τ 3e-4 |
+|---|---|---|
+| B_K↑ | 2, 4, 6, 10, 12, 5, 5 | 1, 3, 6, 10, 11, 4, 5 |
+| BKD | 2, 4, 6, 10, 13, 5, 5 | 1, 3, 6, 9, 10, 4, 5 |
+| BKM | 0, 1, 6, 10, 10, 4, 3 | 0, 0, 5, 8, 9, 3, 2 |
+| BKX | 0, 0, 6, 10, 9, 5, 2 | 0, 0, 6, 7, 8, 3, 2 |
+| BKL | 0, 0, 2, 10, 6, 0, 0 | 0, 0, 0, 9, 6, 0, 0 |
+| B_K (beside) | 0, 0, 2, 4, 4, 0, 0 | 0, 0, 0, 4, 3, 0, 0 |
+
+**Pairs** (Σd; nonzero prompts; exact two-sided p; label):
+
+| pair | τ ≤ 1e-4 | τ 3e-4 | over τ |
+|---|---|---|---|
+| plumbing B_K↑ − BKD | −1; 1; 1 | +2; 2; 0.5 | not separated, unresolvable: **passes** ("replicate differs": ≤ 1 per prompt on ≤ 2 prompts) |
+| positive B_K↑ − BKL | +26; 6, all +; 1/32 | +25; 7, all +; 1/64 | **A higher: passes** |
+| BKM − BKL | +16; 5, all +; 1/16 | +12; 5, one − (latex −1); 1/8 | not separated, unresolvable |
+| BKX − BKL | +14; 4, all +; 1/8 | +11; 5, one − (latex −2); 1/4 | not separated, unresolvable |
+| BKM − BKX | +2; 4 (3 +, 1 −); 0.625 | +1; 3; 1 | not separated, unresolvable |
+
+**R_k "not separated at BKL's size, on 7 prompts"** (tier 1). **R_l "(l) eligible: not separated
+(ties)"**: both read pairs are unresolvable, so neither could have separated on these |d| at any sign
+pattern. Over offsets 1–96 (beside, unread) every label is the same.
+
+**What it says.** The two checks pass, so the read is worded. At BKL's size neither early arm is
+separated from the late one: on 7 prompts an early arm's extra violations over BKL's cannot be told
+from none, so §3.92's "early" is not established at BKL's size by a graded read either. It is not "no
+effect" (design D2): the floor decides it. Described, not read: at τ ≤ 1e-4 every prompt that moves in
+either read pair moves the early arm's way. The ties (corrected on #404, finding 2: the first push
+said the same two in both pairs): BKM − BKL ties camus_letranger and latex_monograph at τ ≤ 1e-4,
+camus and hdbscan_code at 3e-4 (latex dissents by 1); BKX − BKL ties camus, hdbscan and latex at
+τ ≤ 1e-4, camus and hdbscan at 3e-4 (latex dissents by 2). camus is 0 on BKM, BKX and BKL alike (only
+B_K↑ and BKD violate there). **latex_monograph is 10 on all five overshoot arms at τ ≤ 1e-4**, so there
+the instrument has 6 informative prompts, not 7. The positive control's effect is Σd 25–26 on 6–7
+prompts, the read pairs' 11–16 on 4–5. The control passed at exactly its attainable minimum at
+τ ≤ 1e-4 (1/32, latex tied), so one more tie would have failed it (#404, finding 3). The replicate
+differs from B_K↑ by ≤ 1 violation per prompt.
+
+**Not established.** That an early arm at BKL's size has more violations than BKL's (unresolvable,
+not refuted); whether BKM and BKX differ (3–4 prompts move, ±1); anything on the recipe beyond these
+runs (one run per arm; the null is conditional on the weights, design D2).
+
+**Beside.** B_K, read at 256 + offset, is below BKL, read at 288 + offset, on latex and paper_excerpt
+(Σd −8 on 2 prompts): different absolute steps, so not a no-overshoot level for BKL. The rejected
+one-sided null (D2 (b)) would not have changed the reading (#404, finding 1; the first push quoted
+τ ≤ 1e-4 only): BKM − BKL gives 1/32 at τ ≤ 1e-4 but 1/16 at 3e-4, so "mixed"; BKX − BKL 1/16 and 1/8.
+
+**What (l) can and cannot move** (revised on #404, finding 3: the first push read τ ≤ 1e-4 only, and
+3e-4 binds). BKX is not in (l), so BKX − BKL stays unresolvable. For BKM − BKL to separate at every
+gated τ, (l)'s added states must break camus (or latex) toward BKM at τ ≤ 1e-4 **and both camus and
+hdbscan_code** at 3e-4, prompts on which BKM has 0 on all six states. Even then R_k moves only to "BKM
+above late; BKX separated from neither", not "both scales". (l) also adds states, so S changes: it
+would need its own frozen statistic, not a re-run of this one. The binding limit is prompts: 7, of which
+latex is uninformative at τ ≤ 1e-4. Parked to the close-out: whether (l) runs (yours; this argues for
+dropping it), and more prompts (new records on the kept checkpoints).
+
+Re-run: `METS_DATA=/run/media/system/WDS_500/Mets/data python -m trackC_writeup.c8pk read --out
+"$METS_DATA/trackC/c8p/$(date +%F)-k"` from the worktree (the worktree has no `data/`, so `METS_DATA`
+must name the main tree's). Ran under conda env `mets`, Python 3.10 (`reading.json` does not record
+it; #404, finding 5). Integer counts and exact enumeration, so the interpreter should not move it.
 
 ## C8′ (k) unit 0, the scan addendum, design, statistic and its two checks (2026-11-30)
 
