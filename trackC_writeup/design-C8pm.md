@@ -39,7 +39,7 @@ inference stays out of reach, as in (k).
 
 | unit | split | arms | reads | blocked on |
 |---|---|---|---|---|
-| U1 calibration | `val`, first 256 items | B_K↑, BKD, BKL **only** | known answer; then three checks, all must pass: the positive control B_K↑ − BKL "A above, beyond re-run spread" at every gated τ; a **planted null** on the real items (200 seeded per-item swaps of B_K↑ and BKL, separated in ≤ 10 %; #406, finding 2); **R > 0** (an identical re-run makes "beyond" mean only "nonzero"); occupancy reported | nothing (GPU ≈ 0.3 s × 256 × 18 ≈ 25 min) |
+| U1 calibration | `val`, first 256 items | B_K↑, BKD, BKL **only**; BKR added in U1 by the user's D5 (b), as R's other run (`REP_PAIR`, `7ec3066`) | known answer; then three checks, all must pass: the positive control B_K↑ − BKL "A above, beyond re-run spread" at every gated τ; a **planted null** on the real items (200 seeded per-item swaps of B_K↑ and BKL, separated in ≤ 10 %; #406, finding 2); **R > 0** (an identical re-run makes "beyond" mean only "nonzero"); occupancy reported | nothing (GPU ≈ 0.3 s × 256 × 18 ≈ 25 min) |
 | U2 read | `test`, first 256 | all five | U1's checks again; M, X, MX → R_m; SZ, TS → R_ts | the user's registration of R_m on `test` (a registry entry, before any `test` record) |
 
 A failed U1 closes (m) at U1 with the cause named. Records are re-checked on resume and at
@@ -105,6 +105,15 @@ U2 registered or not run.
   U1 therefore starts by adding arm BKR (B_K↑'s recipe from A0's 256 on another data order, saved
   at its six post-overshoot states) and switching `REP_PAIR` to (B_K↑, BKR). Both are pushed before
   any record. BKD stays beside, as the same-order re-run.
+  **Implemented (U1, 2026-11-30, before any BKR checkpoint):** `c8pm_train.py`. BKR reads B_K↑'s own
+  post-branch rows (iterations 256–383), permuted (seed 1), 1024 a block, to 352, the last read state;
+  saves 272 and the six read states. The hook lives in `c8pm_train.py`, not `c4_train` as written above:
+  editing `c4_train.py` moves its `code_sha`, which eight modules record or check on existing runs.
+  Its check (`check_hook`, written to `hook.json` before any update) on the real rows: a bijection of
+  the window, the identity order equals `c4_train.batch_of` at all 128 iterations, overlap with B_K↑'s
+  batch 8.1 rows mean (8 expected), 18 max. So R is re-run spread **across data order** (order and batch
+  composition of the same rows); the init and everything before 256 stay shared, so it is still not
+  seed spread. `REP_PAIR` = (B_K↑, BKR); `SAME_ORDER_PAIR` = (B_K↑, BKD) is reported beside, not a check.
 
 ## Worth challenging (for the PR)
 

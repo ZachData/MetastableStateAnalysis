@@ -10,10 +10,12 @@ its 80? (k) could not say on 7 prompts (`status-C.md` "C8′ (k) on one page").
 
 **Not (k)'s rule at a larger n** (`/challenge-pr` on #405, finding 1). (k)'s null is conditional on
 each arm's one run, so with hundreds of prompts any two runs can separate. A read pair is worded
-against the replicate pair's own difference, ``R``. **What R measures** (#406, finding 1): BKD is
-B_K↑ re-run from the same branch on the same data order (`design-C8ph.md`), so R is **re-run
-spread on one data order** (GPU nondeterminism and its growth), not data-order or seed spread. The
-labels say so. A replicate on another data order is design D5, the user's.
+against the replicate pair's own difference, ``R``. **What R measures** (#406, finding 1; D5 (b),
+the user's, 2026-11-30): the replicate is **BKR**, B_K↑'s recipe from A0's 256 on another data order
+(`c8pm_train.py`: B_K↑'s own post-branch rows, permuted with seed ``c8pm_train.SEED_ORDER``), so R is
+**re-run spread across data order** (the order and batch composition of the same rows, plus GPU
+nondeterminism), not seed spread (the init and the rows before 256 are shared). BKD, B_K↑ re-run on
+the **same** order (`design-C8ph.md`), is read beside (``SAME_ORDER_PAIR``), described, not a check.
 
 **Unit: the library item** (`core.library`, first k in library order). **S(p)** is (k)'s statistic,
 unchanged. d(p) = S_A(p) − S_B(p).
@@ -32,14 +34,14 @@ unchanged. d(p) = S_A(p) − S_B(p).
 
 Over the gated τ (``over_tau``): one cell at every τ → it; else "mixed" (strict, as (k)).
 
-**U1, the calibration on ``val``** (``calibrate``; B_K↑, BKD, BKL only, the read arms are never
-recorded on ``val``). It passes iff all of:
+**U1, the calibration on ``val``** (``calibrate``; B_K↑, BKR, BKD, BKL only, the read arms are
+never recorded on ``val``). It passes iff all of:
 
 1. **positive control**: B_K↑ − BKL "A above, beyond re-run spread" at every gated τ;
 2. **planted null** (#406, finding 2): ``N_PLANT`` seeded swaps of B_K↑ and BKL per item, each read by
    the same cell, with ``N_FLIP_PLANT`` sign draws. The share of swaps not "not separated" must be
    ≤ ``PLANT_MAX`` at every τ (its size on the real items);
-3. **R not degenerate**: R > 0 at every τ. If B_K↑ and BKD agree on every item, "beyond" would mean
+3. **R not degenerate**: R > 0 at every τ. If B_K↑ and BKR agree on every item, "beyond" would mean
    only "nonzero", so U1 then fails and says so (the "identical" case of (k)'s plumbing check).
 
 ``occupancy`` is reported. A failed U1 closes (m) at U1, the cause named; U2 is not run.
@@ -79,9 +81,10 @@ import numpy as np
 from trackA_force.a1a import REPO
 from trackC_writeup import c8pk_rules as pk
 
-ARMS_CAL = ("BKup", "BKD", "BKL")
-ARMS_READ = ("BKup", "BKD", "BKM", "BKX", "BKL")
-REP_PAIR = ("BKup", "BKD")
+ARMS_CAL = ("BKup", "BKR", "BKD", "BKL")
+ARMS_READ = ("BKup", "BKR", "BKM", "BKX", "BKL")   # BKD may come too, beside (SAME_ORDER_PAIR)
+REP_PAIR = ("BKup", "BKR")              # D5 (b): the data-order replicate sets R
+SAME_ORDER_PAIR = ("BKup", "BKD")       # beside: the same-order re-run, described, not a check
 POS_PAIR = ("BKup", "BKL")
 READ_PAIRS = {"M": ("BKM", "BKL"), "X": ("BKX", "BKL"), "MX": ("BKM", "BKX"), "SZ": ("BKup", "BKM")}
 ALPHA = 0.05
@@ -110,6 +113,9 @@ def code_sha() -> str:
 
 
 def states(arm: str):
+    """(k)'s six post-overshoot states; BKR branches at 256 as B_K↑ does."""
+    if arm == "BKR":
+        return pk.states("BKup")
     return pk.states(arm)
 
 
@@ -191,10 +197,10 @@ def _pair_d(ds: Mapping[str, np.ndarray], Rs: Mapping[str, float]) -> dict:
     return {"per_tau": per, "cell": over_tau({k: v["cell"] for k, v in per.items()})}
 
 
-def _replicate(S, taus) -> dict:
+def _replicate(S, taus, pair=REP_PAIR) -> dict:
     out = {}
     for k in taus:
-        d = _d(S, *REP_PAIR, k)
+        d = _d(S, *pair, k)
         ci = boot_ci(d)
         out[k] = {"mean": float(d.mean()), "ci": list(ci), "R": scale(ci), "n_nonzero": int((d != 0).sum())}
     return out
@@ -222,8 +228,9 @@ def _checks(S, taus) -> dict:
     plant = planted_null(S, taus, Rs)
     degenerate = [k for k in taus if Rs[k] == 0]
     ok = {"positive": pos["cell"] == A_BEYOND, "planted_null": plant["pass"], "R_nonzero": not degenerate}
+    beside = _replicate(S, taus, SAME_ORDER_PAIR) if all(a in S for a in SAME_ORDER_PAIR) else None
     return {"replicate": rep, "R": Rs, "positive": pos, "planted_null": plant, "R_degenerate_at": degenerate,
-            "checks": ok, "pass": all(ok.values())}
+            "checks": ok, "pass": all(ok.values()), "beside_same_order": beside}
 
 
 def calibrate(S, taus) -> dict:

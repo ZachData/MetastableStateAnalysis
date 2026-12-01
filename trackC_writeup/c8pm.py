@@ -4,14 +4,14 @@ labels in `c8pm_rules.py`). Forward passes on the arms' kept post-overshoot chec
 
     export METS_DATA=/run/media/system/WDS_500/Mets/data
     python -m trackC_writeup.c8pm ka --out "$METS_DATA/trackC/c8p/<date>-m"          # GPU, seconds
-    python -m trackC_writeup.c8pm records --out … --split val --arms BKup BKD BKL      # GPU
+    python -m trackC_writeup.c8pm records --out … --split val --arms BKup BKR BKD BKL  # GPU
     python -m trackC_writeup.c8pm calibrate --out …                                     # CPU
 
 **Known answer first** (``ka``; ``records`` refuses without its ``ka.json``): the library path's
 forward pass and record (``states_text`` + ``c2_dose.record``), given the V1 prompts' texts, must
 reproduce (k)'s saved records for BKL at 312 and B_K↑ at 280, every e1c to ``KA_RTOL``.
 
-**The calibration reads only B_K↑, BKD and BKL** (``records`` refuses BKM or BKX on ``val``). The
+**The calibration reads only B_K↑, BKR, BKD and BKL** (R from B_K↑ − BKR; BKD beside) (``records`` refuses BKM or BKX on ``val``). The
 read (U2) is on the sealed ``test`` split: ``core.library.load`` refuses it, and only the user's
 registration opens it, so ``read`` refuses here.
 """
@@ -32,7 +32,8 @@ from trackC_writeup import c8pm_rules as rm
 HDD = Path("/run/media/system/WDS_500/Mets_hdd_storage")
 #: arm → its training run's directory (checkpoints at ckpt/step<N>), the ones (k)'s records came from
 CKPT = {"BKup": HDD / "c8/u3/BKup_c1.5054", "BKD": HDD / "c8p/h/BKD_c1.5054",
-        "BKM": HDD / "c8p/h/BKM_c1.4227", "BKX": HDD / "c8p/j/BKX_c1.3962", "BKL": HDD / "c8p/u1f/BKL"}
+        "BKM": HDD / "c8p/h/BKM_c1.4227", "BKX": HDD / "c8p/j/BKX_c1.3962", "BKL": HDD / "c8p/u1f/BKL",
+        "BKR": HDD / "c8p/m/BKR"}                     # D5 (b): `c8pm_train.py`, another data order
 #: placed, not calibrated: fp32 on one GPU with TF32 off; (k)'s records were made the same way, so a
 #: path difference shows as ids or ≫ 1e-5, rounding as ≪ it
 KA_RTOL = 1e-5
