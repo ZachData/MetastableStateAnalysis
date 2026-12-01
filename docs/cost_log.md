@@ -704,5 +704,3 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-11-30 | C8′ (k) U0 (design, rules, code, tests; nothing computed on records; /challenge-pr on #403 answered, findings 1-4 taken, 5 answered; CodeRabbit's 3 taken) · subagents: general-purpose opus-5-5 1.0M | 80 | 208k | 10.3M | 71k | #403 |
 | 2026-11-30 | C8′ (k) U1 (the read, CPU; cumulative over the #403 session, whose row is above) · subagents: general-purpose opus-5-5 1.0M | 100 | 208k | 12.7M | 80k | #404 |
 - #404's row is cumulative over U0 and U1 in one session (the user's "just keep working … let the PRs add up"); U1's own share is ≈ 2.4M.
-| 2026-11-30 | C8′ (k) close-out (writing only; cumulative over the #403/#404 session; #404's /challenge-pr included) · subagents: general-purpose opus-5-5 1.8M | 132 | 208k | 17.7M | 89k | #405 |
-- #405's row is cumulative over U0, U1 and the close-out (over 2× the 8.1M median for that reason); the close-out's own share, with #404's review answered, is ≈ 5.0M.
