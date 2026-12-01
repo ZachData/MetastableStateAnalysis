@@ -95,7 +95,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record; U1 the calibration on `val` next, U2 on `test` only if the user registers it), and whether (l) runs, Blocked 192 (i)), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-11-30 · body `1313c629cc`
+- **Reviewed:** 2026-11-30 · body `a34b2a86a2`
 <!-- /phase-card -->
 
 ## Units
@@ -198,13 +198,16 @@ PRs add up", taking Blocked 192 (ii) (a), the recommendation (the user's to over
 | unit | the library item (`core.library`, first 256 in library order) |
 | statistic | (k)'s S(p), unchanged (six post-overshoot offsets, outside {T1, T2}, gated τ) |
 | test | Monte Carlo sign-flip, 10⁵ draws (seed 0), two-sided, α 0.05; 95 % percentile bootstrap of mean d (10⁴, seed 1) |
-| bar (#405, finding 1) | R = the largest |mean| the replicate pair B_K↑ − BKD's interval allows; "beyond replicate" iff the read pair's lower bound clears R; "not separated, within replicate" iff its interval is inside [−R, R] |
-| U1, `val` | B_K↑, BKD, BKL only (the code refuses BKM, BKX there); known answer first (V1 texts through the library path reproduce (k)'s records); R, occupancy, positive control "A above, beyond replicate" at every gated τ |
-| U2, `test` | sealed; opens only with the user's registration of R_m; control again; M, X, MX → R_m; SZ = B_K↑ − BKM and TS → R_ts (#405, finding 3) |
-| (k)'s hole | MX "B above" in the "BKM only" rows reads "mixed"; a test runs every MX cell through them (CodeRabbit on #404) |
+| bar (#405, finding 1) | R = the largest |mean| the replicate pair B_K↑ − BKD's interval allows; "beyond re-run spread" iff the read pair's lower bound clears R; "not separated, within re-run spread" iff its interval is inside [−R, R]. BKD is a same-order re-run, so R is re-run spread on one data order, not seed spread (#406, finding 1; D5 (b), another order, is the user's) |
+| U1, `val` | B_K↑, BKD, BKL only (the code refuses BKM, BKX there); known answer first (V1 texts through the library path reproduce (k)'s records); three checks: positive control "A above, beyond" at every gated τ, a planted null of 200 per-item swaps separated ≤ 10 %, R > 0 (#406, finding 2); occupancy |
+| U2, `test` | sealed; opens only with the user's registration of R_m; U1's checks again; M, X, MX → R_m; SZ = B_K↑ − BKM and TS (bar √3·R) → R_ts (#405, finding 3; #406, finding 3) |
+| (k)'s hole | MX "B above" in the one-arm rows reads "mixed"; BKX-only rows named symmetric to BKM's; a test runs every MX cell through both (CodeRabbit on #404; #406, finding 4) |
 
-GPU: U1 ≈ 256 × 18 records at ≈ 0.3 s (the (h) records' pace) ≈ 25 min. Weakest point: R is one
-replicate's difference, a scale, not a variance (Worth challenging 1).
+GPU: U1 ≈ 256 × 18 records at ≈ 0.3 s (the (h) records' pace) ≈ 25 min. Weakest point: R from one
+same-order re-run may rule out little (Worth challenging 1). **Revised after `/challenge-pr` on
+#406** (accept with changes, findings 1–5 taken, before any record): the labels renamed to "re-run
+spread"; U1 gains the planted null and the R > 0 check; TS's bar √3·R; the BKX-only rows; records
+re-checked on resume and at calibration; D5 added (the user's).
 
 ## C8′ (k) on one page (closed 2026-11-30)
 

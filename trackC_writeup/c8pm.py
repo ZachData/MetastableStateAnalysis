@@ -122,6 +122,10 @@ def records(a) -> int:
     first = True
     for arm in a.arms:
         for s in rm.states(arm):
+            for it in items:                     # a resumed run re-checks what it would skip (#406, 5)
+                f = rec_path(out, arm, s, it.key)
+                if f.exists():
+                    _check_rec(json.loads(f.read_text()), arm, s, it.sha256, f)
             todo = [it for it in items if not rec_path(out, arm, s, it.key).exists()]
             if not todo:
                 continue
@@ -146,14 +150,25 @@ def records(a) -> int:
     return 0
 
 
-def per_item_S(out: Path, arm: str, keys: Sequence[str], taus: Sequence[str]) -> dict:
+def _check_rec(rec: dict, arm: str, step: int, item_sha: Optional[str], f: Path) -> None:
+    if rec.get("code") != code_sha() or rec.get("arm") != arm or rec.get("step") != step \
+            or Path(rec.get("source", "")).resolve() != ckpt(arm, step).resolve() \
+            or (item_sha is not None and rec.get("item_sha") != item_sha):
+        raise C8pmRefused(f"{f}: made under other code, from another checkpoint or for another item")
+
+
+def per_item_S(out: Path, arm: str, keys: Sequence[str], taus: Sequence[str],
+               item_shas: Optional[dict] = None) -> dict:
     """S per τ over items, by (k)'s statistic (`c8pk.per_prompt`'s rule, one item at a time)."""
     from core.metrics import energy_violation_severity
     from trackC_writeup import c8pk_rules as pk
     st = rm.states(arm)
     S = {k: [] for k in taus}
+    shas = item_shas or {}
     for key in keys:
         recs = [json.loads(rec_path(out, arm, s, key).read_text()) for s in st]
+        for s, rec in zip(st, recs):
+            _check_rec(rec, arm, s, shas.get(key), rec_path(out, arm, s, key))
         for k in taus:
             vio = np.zeros((len(st), len(recs[0]["e1c"]) - 1), int)
             for i, r in enumerate(recs):
@@ -169,15 +184,19 @@ def calibrate(a) -> int:
     inp = json.loads((out / "inputs.json").read_text())
     if inp["code"] != code_sha() or set(inp["arms"]) != set(rm.ARMS_CAL):
         raise C8pmRefused("records made under other code, or not the three control arms")
-    keys = [f"val_{i:04d}" for i in range(inp["k"])]
+    from core import library
+    items = library.load("val", inp["k"], context="C8′ (m) calibration")
+    if library.library_hash("val", inp["k"]) != inp["library_hash"]:
+        raise C8pmRefused("the library's val prefix changed since the records were made")
+    keys, shas = [it.key for it in items], {it.key: it.sha256 for it in items}
     taus = list(pr.gated_arms())
-    S = {arm: per_item_S(out, arm, keys, taus) for arm in rm.ARMS_CAL}
+    S = {arm: per_item_S(out, arm, keys, taus, shas) for arm in rm.ARMS_CAL}
     res = rm.calibrate(S, taus)
     body = {"design": "trackC_writeup/design-C8pm.md", "rules": rm.code_sha(), "code": code_sha(),
             "inputs": inp, "gated": taus, "S": S, **res}
     (out / "calibration.json").write_text(json.dumps(body, indent=1))
-    print(json.dumps({"positive_pass": res["positive_pass"], "positive": res["positive"]["cell"],
-                      "R": {k: v["R"] for k, v in res["replicate"].items()}}))
+    print(json.dumps({"pass": res["pass"], "checks": res["checks"], "R": res["R"],
+                      "positive": res["positive"]["cell"]}))
     return 0
 
 

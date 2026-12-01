@@ -1,6 +1,7 @@
 # Track C — design: C8′ (m), (k)'s question on more prompts
 
-**Proposed 2026-11-30** (U0: writing and code only; nothing computed on any record, none made).
+**Proposed 2026-11-30** (U0: writing and code only; nothing computed on any record, none made;
+revised after `/challenge-pr` on #406, findings 1–5 taken, still before any record).
 Opened by Claude on the user's "just keep working … let the PRs add up", taking STATE Blocked 192
 (ii) (a), the recommendation, **the user's to overrule**. ROADMAP §8 C8′ (m), carried at (k)'s close
 (`status-C.md` "C8′ (k) on one page", Parked 1; `/challenge-pr` on #405, findings 1, 3, 4). Scan:
@@ -20,21 +21,29 @@ arm's six post-overshoot checkpoints are kept, so more prompts cost forward pass
 and its replicate BKD too, and a separated read pair would not show it exceeds run-to-run spread. So:
 
 - **R**, per τ: the largest |mean d| the replicate pair's 95 % bootstrap interval allows.
-- A read pair is "beyond replicate" only if its interval's lower end clears R; "within replicate"
-  if it separates but does not; "not separated, within replicate" if its interval sits inside
+- A read pair is "beyond re-run spread" only if its interval's lower end clears R; "within re-run
+  spread" if it separates but does not; "not separated, within re-run spread" if its interval sits inside
   [−R, R] (TOST-like); else "undecided".
 - The test scales: Monte Carlo sign-flip, 10⁵ draws, seeded, floor 1/(B + 1) (`c8pk_rules._p_of`'s
   2ⁿ enumeration would hang near n ≈ 30).
 
-R is one replicate's difference, which is the weakest part of the design. It is a scale, not a
-variance estimate: with one replicate pair, recipe-level inference stays out of reach, as in (k).
+**What R measures** (#406, finding 1; the first push called it "run-to-run spread"). BKD is B_K↑
+re-run from the same branch on the same data order (`design-C8ph.md`), so R is **re-run spread on one
+data order**: GPU nondeterminism and how it grows over 128 updates. It is not seed or data-order
+spread. On (k)'s 7 prompts it was ≤ 1 violation on ≤ 2 prompts against ≈ 2 per prompt in the read
+pairs, so "beyond re-run spread" may rule out little. The labels say "re-run spread". A replicate on
+another data order is D5, the user's. R is a scale, not a variance estimate, and recipe-level
+inference stays out of reach, as in (k).
 
 ## Units and order
 
 | unit | split | arms | reads | blocked on |
 |---|---|---|---|---|
-| U1 calibration | `val`, first 256 items | B_K↑, BKD, BKL **only** | known answer; R; positive control B_K↑ − BKL must be "A above, beyond replicate" at every gated τ; occupancy | nothing (GPU ≈ 0.3 s × 256 × 18 ≈ 25 min) |
-| U2 read | `test`, first 256 | all five | the control again; M, X, MX → R_m; SZ, TS → R_ts | the user's registration of R_m on `test` (a registry entry, before any `test` record) |
+| U1 calibration | `val`, first 256 items | B_K↑, BKD, BKL **only** | known answer; then three checks, all must pass: the positive control B_K↑ − BKL "A above, beyond re-run spread" at every gated τ; a **planted null** on the real items (200 seeded per-item swaps of B_K↑ and BKL, separated in ≤ 10 %; #406, finding 2); **R > 0** (an identical re-run makes "beyond" mean only "nonzero"); occupancy reported | nothing (GPU ≈ 0.3 s × 256 × 18 ≈ 25 min) |
+| U2 read | `test`, first 256 | all five | U1's checks again; M, X, MX → R_m; SZ, TS → R_ts | the user's registration of R_m on `test` (a registry entry, before any `test` record) |
+
+A failed U1 closes (m) at U1 with the cause named. Records are re-checked on resume and at
+calibration: code, arm, step, checkpoint and item hash (#406, finding 5).
 
 The read pairs are never computed on `val`: `c8pm.records` refuses BKM and BKX there. So U1 sees the
 instrument and the controls, not the answer, and U2 can be registered after it (CLAUDE.md "the
@@ -51,10 +60,16 @@ R_m and R_ts are in `c8pm_rules.py`'s docstring. Changes from (k):
 
 - (k)'s hole (CodeRabbit on #404) is closed: MX "B above" in the "BKM only" rows reads "mixed", and a
   test runs every MX cell through those rows.
-- New: "early and late alike at BKL's size, within run-to-run spread" (equivalence), and "early
-  above late only within run-to-run spread".
+- New: "early and late alike at BKL's size, within re-run spread" (equivalence), and "early above
+  late only within re-run spread".
+- Named rows for one scale beyond and the other within, and for BKX-only outcomes, symmetric to
+  BKM's (#406, finding 4). Every row is tested on every MX cell for both arms. The over-τ rule stays
+  strict: a pair's cell must agree at all three τ, or it reads "mixed".
 - **The size contrast** (#405, finding 3): SZ = B_K↑ − BKM (same timing, ≈ 6 % in step) and TS =
-  d_M − d_SZ per item, "timing above size" / "size above timing" / "not separated", beside R_m.
+  d_M − d_SZ = 2·S_BKM − S_BKL − S_BKup per item. TS's bar is √3·R, three runs' noise against the
+  replicate's two (#406, finding 3). R_ts words only "beyond" outcomes, as "timing contrast above
+  size contrast (32 updates vs ≈ 6 % step)" or the reverse. It compares these two contrasts only,
+  not timing and size in general.
 
 ## Lean
 
@@ -82,12 +97,16 @@ U2 registered or not run.
 - **D4 registration.** (a) U2 registered on `test` before any `test` record (**proposed; the user's**).
   (b) U2 tier 1 on `val`'s next items (rejected: a fourth exploratory look at a question three
   have not decided).
+- **D5 the replicate** (#406, finding 1; **the user's**). (a) BKD as it is: re-run spread on one data
+  order, labelled so (**default**). (b) Before U1, re-run B_K↑ from 256 on another data order (≈ 1
+  GPU-h), and use that pair for R: data-order spread, nearer what "run-to-run" means. It needs a
+  data-order hook in the trainer, checked before any arm runs.
 
 ## Worth challenging (for the PR)
 
-1. **R from one replicate.** One pair's interval sets the scale for every read pair. A replicate
-   that happens to agree closely makes R small and every read "beyond".
-2. **TS uses the same R** although it is a difference of two differences (its noise is larger).
+1. **R from one same-order re-run** (#406, finding 1). It measures GPU nondeterminism, so "beyond
+   re-run spread" may rule out little. D5 (b) is the fix, and it is the user's.
+2. **TS's √3·R** assumes the three runs' noise is independent and equal; it is a placed scale.
 3. **The gated τ** come from C4's gate on V1; whether that gate transfers to library items is not
    checked (the known answer checks the path, not the τ).
 4. **k = 256** is a guess; there is no power analysis, since the library's counts are unknown.
