@@ -711,3 +711,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-11-30 | C8′ (m) U1 (BKR + calibration; #405 restore, #407 update) · subagents: general-purpose opus-5-5 1.6M, runner haiku-5-5 953k · runner batches, main calls: 9 (haiku-5-5) | 79 | 229k | 11.5M | 64k | #408 |
 - #408's row includes the start-of-session diagnosis of #404's flaky test and the repair of #405 and #407 (not U1's work); over the 8.1M median by ≈ 1.4×, not 2×.
 | 2026-12-01 | PR cleanup (merged branches deleted; CodeRabbit on #408 answered, 4 doc findings taken, 2 code deferred to Blocked 193's edit) | 27 | 98k | 2.2M | 22k | #408 |
+| 2026-12-01 | C8′ (m) U1b (Blocked 193 (a) edit, U2's gate; U1 re-made twice; /challenge-pr on #409 answered; cumulative with the #408 PR cleanup row above) · subagents: general-purpose opus-5-5 1.3M, runner haiku-5-5 610k · runner batches, main calls: 10 (haiku-5-5), 8 (haiku-5-5) | 99 | 234k | 14.2M | 60k | #409 |
