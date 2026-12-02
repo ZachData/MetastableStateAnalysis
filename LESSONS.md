@@ -2259,6 +2259,17 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   thresholded rule compares arms, check on the records already in hand how far the arms sit from
   its threshold; if a one-vote change flips a label, the comparison needs a graded statistic, not
   more arms at the same cliff**.
+- 2026-12-01, C8′ (m), P-SCH12 (`/challenge-pr` on #410, finding 1). The drafted falsifier scored
+  R_m's "late above early" and "alike, within" rows. At n = 256 the sign-flip separates any two runs
+  (U1's same-recipe pairs: p ≈ 5e-5, "above, within"), so under no effect the first fired only
+  when the noise pointed late and the second never fired: a null effect was scored by the noise's
+  sign. Two reviews and the user's "as drafted" passed it; the third review ran the rule's own
+  test on the calibration's replicate pairs. Replaced before the merge by a bound against R (a
+  second review corrected this entry's first wording of the rule, which had it backwards; checking
+  that review's own "fires on every pair" on the record found the pair that sets R sits on the
+  bar). Rule: **before a falsifier is signed, score it on the calibration's replicate pairs, in
+  both signs: it must fire on each no-effect pair whichever way its noise points, and never on the
+  positive control; and say what it means in units of the control**.
 
 ## 7. Literature found after the construction was built
 
