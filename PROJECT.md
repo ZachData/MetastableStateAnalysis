@@ -3165,6 +3165,31 @@ existed, and its prediction failed.
 
 ---
 
+## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one, but by less than one re-shuffle of the data order moves the count; the registered prediction that it exceeds that spread is falsified (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)"** holds the numbers. 70m,
+C4's harness and order, one run per arm; the read is registered (`P-SCH12`), the calibration tier 1.
+
+- **The question.** §3.94 could not word early vs late at the late arm's size on 7 prompts. (m)
+  asked it on the prompt library's items, with a bar set before any record: a difference counts as
+  "beyond re-run spread" only if its 95 % interval clears R, the largest mean difference two
+  data-order replicates of the full overshoot (the same recipe on another order of the same rows)
+  allow (`design-C8pm.md`).
+- **The instrument.** Calibrated on `val` (256 items, control arms only): the full early overshoot
+  beats the late arm beyond R, a planted null separates in ≤ 7 % of swaps, R > 0. The user then
+  registered the read on the sealed `test` split before its texts were built.
+- **The read (`test`, 256 items).** The checks pass again (R ≈ 1.96 violations per item; control
+  ≈ 4.1). Both early arms at the late arm's size sit above it at every τ (p ≤ 1e-5, 0.8–1.3 per
+  item, 3–5× the same-order re-run's difference), but every upper bound is below R: `P-SCH12`
+  ("beyond re-run spread on both scales") is **falsified** by its own falsifier. That means
+  smaller than one data-order re-shuffle (0.26–0.34 of the full overshoot's effect), not "equal".
+- **What it leaves.** "Early beats late" holds on this order and is small next to what data order
+  alone does; R is one permutation, and seed spread is unmeasured. A second data-order replicate
+  would say whether R ≈ 2 is typical (ROADMAP §8 C8′ (n), unscheduled, tier 1 at most).
+- Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.94 Track C's C8′ (k) closed: a graded read with a null over prompts does not separate an early overshoot at the late arm's size from the late one; its excess is about half the full overshoot's, on the 4–5 of 7 prompts that move (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8′ (k) on one page (closed 2026-11-30)"** holds the numbers. 70m,
