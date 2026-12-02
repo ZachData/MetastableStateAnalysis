@@ -190,6 +190,24 @@
 | C8′ (m) 1b. Blocked 193 (a)'s pre-registration edit (Claude's on the user's "continue here", the user's to overrule; GPU 2 × 24 min, re-made after `/challenge-pr` on #409) | **done 2026-12-01: R the larger of B_K↑ − BKR and BKD − BKR (BKD − BKR sets it at every τ: 2.32, 2.32, 2.09); U1 passes again on identical records; U2's code written and hashed before the entry** | "C8′ (m) unit 1b" below |
 | C8′ (m) 2. the registered read on `test` (GPU 37 min; the user's "Run C8′ (m) U2") | **done 2026-12-02: P-SCH12 falsified (registered): early above late at BKL's size on both scales (p ≤ 1e-5) but by 0.8–1.3 per item, under R ≈ 1.96 (0.26–0.34 of the control's mean); R_m "early above late only within re-run spread"; checks pass on `test`** | "C8′ (m) unit 2" below |
 | C8′ (m) close-out (writing only; on the user's "continue on whatever comes next") | **done 2026-12-02: closed at its exit, one unit over budget (U1b, Blocked 193 (a)); two findings; of 3 Parked items, 1 already homed, 1 carried to C8′'s harness list, 1 carried to ROADMAP §8 C8′ (n); Blocked 194 the user's; `PROJECT.md` §3.95; `/challenge-pr` on #412, findings 1–6 taken** | "C8′ (m) on one page" below |
+| C8′ (n1) 0. design, rules, trainer and reader (Blocked 195 (b), the user's) | **done 2026-12-02: pushed (`9c696cd`) before any checkpoint or record; nothing computed** | "C8′ (n1) unit 0" below |
+| C8′ (n1) 1. BKM_R, BKX_R, BKL_R trained on BKR's order; records on `val`; the read | running 2026-12-02 (`Mets_hdd_storage/c8p/n1_u1.sh`) | — |
+
+## C8′ (n1) unit 0, the design and code (2026-12-02)
+
+Opened by Blocked 195 (b), the user's ("C8′ (n1), BKR order"). Design `design-C8pn.md`; rules
+`c8pn_rules.py` (`404e367227da` at push); trainer `c8pn_train.py` (`3dfd960a2f67`); reader `c8pn.py`
+(`c7603270119d`); tests `tests/test_trackC_c8pn.py` (17, synthetic). Nothing computed or recorded.
+
+| | |
+|---|---|
+| arms | BKM_R (1.4227 over 257–272, to 352), BKX_R (1.3962, to 352), BKL_R (1.5054 over 289–304, to 384), each from A0's 256 with B_K's moments, on BKR's permutation (seed 1) |
+| read | `val`'s first 256 items, (m)'s S, cells and R (larger data-order pair on `val`); M, X on B_K↑'s order (first time on `val`), M_R, X_R on BKR's |
+| reused | B_K↑, BKR, BKD, BKL's S from U1c `calibration.json` `e4211e9981d3`; `ka` re-makes BKL's records on 8 items (e1c ≤ 1e-5, ids exact) and `read` checks S equal |
+| label | R_n (`c8pn_rules.r_n`): both orders "early above late" / B_K↑'s only / one scale / the sign is the order's / `val` does not reproduce; beside: order-pooled contrast and order interaction |
+| lean | "early above late on both data orders" ≈ 60 %, "B_K↑'s order only" ≈ 25 % |
+| exit, budget | R_n read (or the checks fail: descriptive); 2 units + close-out |
+| harness | `core/train_guard` (refusal marker, `done.json`, `check_readable` in readers), the divergence window kept in `resume.pt` (#418 finding 3); C8′'s harness list's other holes: the trainer is a fork of `c8pm_train` (BKR's, whose holes were closed for (m)) |
 
 ## C8′ (m) on one page (closed 2026-12-02)
 
