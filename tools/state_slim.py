@@ -58,7 +58,7 @@ def split_blocked(lines: list[str]) -> tuple[list[str], list[str], list[str]]:
     return out[:start + 1] + body + [""] + out[end:], moved, kept
 
 
-def verify(old: list[str], new: list[str], log: str, old_log: str = "") -> list[str]:
+def verify(old: list[str], new: list[str], log: str, old_log: str) -> list[str]:
     """Each line of OLD not in NEW, minus the spans present in LOG, must survive chunk by chunk
     (split at " · " and "|") somewhere in NEW, since kept items may move between lines. Text
     added in NEW (pointers, closure markers) is allowed; text missing from both is reported, and
@@ -83,6 +83,15 @@ def verify(old: list[str], new: list[str], log: str, old_log: str = "") -> list[
     return bad
 
 
+def _head_log() -> str:
+    """The committed log, so the default check counts only text added since HEAD (#419 review)."""
+    import subprocess
+    r = subprocess.run(["git", "show", "HEAD:docs/state_log.md"], cwd=ROOT, capture_output=True, text=True)
+    if r.returncode != 0:
+        sys.exit("REFUSE: no committed docs/state_log.md to compare with; pass --old-log")
+    return r.stdout
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="state_slim")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -91,11 +100,12 @@ def main(argv=None) -> int:
     v = sub.add_parser("verify")
     v.add_argument("old")
     v.add_argument("new")
-    v.add_argument("--old-log", help="the log before the move; only text added since excuses a removal")
+    v.add_argument("--old-log", help="the log before the move (default: HEAD's docs/state_log.md); "
+                                     "only text added since excuses a removal")
     a = ap.parse_args(argv)
     if a.cmd == "verify":
         bad = verify(Path(a.old).read_text().split("\n"), Path(a.new).read_text().split("\n"),
-                     LOG.read_text(), Path(a.old_log).read_text() if a.old_log else "")
+                     LOG.read_text(), Path(a.old_log).read_text() if a.old_log else _head_log())
         print(f"{len(bad)} line(s) lost text" + "".join(f"\n  {x}" for x in bad))
         return 1 if bad else 0
     old = STATE.read_text().split("\n")
@@ -110,7 +120,12 @@ def main(argv=None) -> int:
     if SECTION not in log:
         sys.exit(f"REFUSE: {LOG} has no '{SECTION}' section")
     k = log.index("\n\n", log.index("in STATE.\n", log.index(SECTION)))
-    new_log = log[:k] + "".join("\n\n" + x for x in moved) + log[k:]
+    import subprocess
+    import time
+    sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True,
+                         text=True).stdout.strip() or "?"
+    batch = f"\n\n*Moved {time.strftime('%Y-%m-%d')}, verbatim from `STATE.md` at `{sha}`:*"
+    new_log = log[:k] + batch + "".join("\n\n" + x for x in moved) + log[k:]
     bad = verify(old, new, new_log, log)            # checked before anything is written
     if bad:
         sys.exit(f"REFUSE: the move would lose text from {len(bad)} line(s): {bad[:3]}")

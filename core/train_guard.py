@@ -55,9 +55,14 @@ class TrainRefused(RuntimeError):
 
 def _write(path: Path, body: dict) -> None:
     fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
-    with os.fdopen(fd, "w") as f:
-        f.write(json.dumps(body, indent=1))
-    os.replace(name, path)
+    os.chmod(name, 0o644)                           # mkstemp makes 0600; markers are shared reads
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(json.dumps(body, indent=1))
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
 
 
 def _read(path: Path) -> Optional[dict]:

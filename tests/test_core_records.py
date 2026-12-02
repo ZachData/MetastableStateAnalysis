@@ -86,3 +86,8 @@ def test_a_record_that_checks_nothing_is_refused(tmp_path):
 def test_large_integers_stay_distinct():
     """CodeRabbit on #416: float() merges 2**53 and 2**53 + 1, which read as constant."""
     assert populated({"S": [2**53, 2**53 + 1]}, ("S",))["S"]["n_unique"] == 2
+
+
+def test_records_are_world_readable(tmp_path):
+    p = write_record(tmp_path / "r.json", GOOD, require=("S",))
+    assert p.stat().st_mode & 0o777 == 0o644

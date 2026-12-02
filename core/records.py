@@ -55,7 +55,7 @@ def _plain(x: Any) -> Any:
 
 
 def _leaves(x: Any) -> Iterable[Any]:
-    """Numbers as floats, missing values as None; strings are skipped."""
+    """Numbers (ints kept exact, floats as is), missing values as None; strings are skipped."""
     x = _plain(x)
     if x is None:
         yield None
@@ -169,6 +169,7 @@ def write_record(path, obj: Mapping, *, require: Sequence[PathLike] = (),
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
     tmp = Path(name)                                # unique per call: concurrent writers do not share it
+    os.chmod(tmp, 0o644)                            # mkstemp makes 0600; records are shared reads
     try:
         with os.fdopen(fd, "w") as f:
             f.write(json.dumps({**obj, "_populated": counts}, indent=indent, allow_nan=False,
