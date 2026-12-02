@@ -2571,11 +2571,15 @@ per-read attribution in `tools/session_cost.py` are now `docs/ROADMAP.md` §5 ro
 "Last updated" line alone 58k characters, an append-only diary inside one line; 143 decided Blocked
 items kept with their full option text). The hook's output was cut to a preview, each session paid
 ≈ 55k tokens to start, and the preview warned that `./STATE.md` may lag. Six weeks as a ROADMAP row
-did not build the cap; each unit's Stop step 1 ("overwrite what changed") prepended instead. ✅ Fixed
-here: history moved verbatim to `docs/state_log.md` (checked: every removed span is in the log),
-STATE 44 kB, and `tools/lint_repo.py` rule 6 now caps bytes too (48 kB STATE, 10 kB CLAUDE.md), so
-`check.sh` fails the next prepend. Rule: a cap must bound the quantity it exists for (here tokens),
-not a proxy the writer can route around (lines).
+did not build the cap; each unit's Stop step 1 ("overwrite what changed") prepended instead.
+**Half fixed** here: history moved verbatim to `docs/state_log.md` (`tools/state_slim.py verify`
+checks every removed span is in the log), STATE 44 kB (≈ 11k tokens, a fifth of the cost), and
+`tools/lint_repo.py` rule 6 now caps bytes too, so `check.sh` fails the next prepend. ⚠️ **Not
+fixed: the preview cut.** The hook's output was cut at 31 kB (2026-10-01) and 46 kB (2026-10-18),
+so a cap above 31 kB still leaves the preview and the saved-file read (#413 review, finding 1); the
+real cut-off is unmeasured (a throwaway session-start hook, STATE Blocked 196, the user's). Rule:
+a cap must bound the quantity it exists for (here tokens and the cut), not a proxy the writer can
+route around (lines).
 
 ## 10. Tangents: interesting findings that hijack the plan
 

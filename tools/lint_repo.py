@@ -398,8 +398,10 @@ def rule_startup_doc_caps(lint: Linter) -> None:
         if size > max_bytes:
             lint.error(
                 "startup-doc-cap", path, 1,
-                f"{size} bytes, cap {max_bytes}: move history to docs/state_log.md (verbatim) "
-                f"or detail to the file it belongs in and point to it, rather than trimming facts",
+                f"{size} bytes, cap {max_bytes}: " + (
+                    "move history verbatim to docs/state_log.md (tools/state_slim.py), "
+                    if name == "STATE.md" else "") +
+                "move detail to the file it belongs in and point to it, rather than trimming facts",
             )
         lines = path.read_text(encoding="utf-8").splitlines()
         if len(lines) > max_lines:
