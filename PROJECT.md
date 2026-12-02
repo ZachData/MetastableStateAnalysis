@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one, but by less than one re-shuffle of the data order moves the count; the registered prediction that it exceeds that spread is falsified (2026-12-02)
+## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one in these runs, by about as much as one re-shuffle of the data order moves the count; the registered prediction that it exceeds the data-order bar is falsified (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)"** holds the numbers. 70m,
 C4's harness and order, one run per arm; the read is registered (`P-SCH12`), the calibration tier 1.
@@ -3179,13 +3179,16 @@ C4's harness and order, one run per arm; the read is registered (`P-SCH12`), the
   beats the late arm beyond R, a planted null separates in ≤ 7 % of swaps, R > 0. The user then
   registered the read on the sealed `test` split before its texts were built.
 - **The read (`test`, 256 items).** The checks pass again (R ≈ 1.96 violations per item; control
-  ≈ 4.1). Both early arms at the late arm's size sit above it at every τ (p ≤ 1e-5, 0.8–1.3 per
-  item, 3–5× the same-order re-run's difference), but every upper bound is below R: `P-SCH12`
-  ("beyond re-run spread on both scales") is **falsified** by its own falsifier. That means
-  smaller than one data-order re-shuffle (0.26–0.34 of the full overshoot's effect), not "equal".
-- **What it leaves.** "Early beats late" holds on this order and is small next to what data order
-  alone does; R is one permutation, and seed spread is unmeasured. A second data-order replicate
-  would say whether R ≈ 2 is typical (ROADMAP §8 C8′ (n), unscheduled, tier 1 at most).
+  ≈ 4.1). Both early arms at the late arm's size sit above it at every τ (0.8–1.3 per item, above on
+  96–133 items and below on 11–15), but every upper bound is below R: `P-SCH12` ("beyond re-run
+  spread on both scales") is **falsified** by its own falsifier. The excess is 0.26–0.34 of the
+  full overshoot's; one re-shuffle's mean shift is 1.3–1.7, so the excess is comparable to it at
+  most, not shown to exceed it, and not "equal" either.
+- **What it does not show.** That early beats late across runs. The item-level test is
+  conditional on each run (it also separates the full overshoot from its own same-order re-run),
+  so the only cross-run evidence is that the excess is 3–5× one same-order re-run's difference. All
+  read arms share one data order; seed spread is unmeasured. The direct check is the contrast
+  re-trained on another order (ROADMAP §8 C8′ (n), unscheduled, tier 1).
 - Nothing here reaches `pythia-410m`.
 
 ---
