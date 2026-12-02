@@ -2686,6 +2686,14 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-02 (C8′'s close-out, #429, `/challenge-pr` finding 1): on the user's "continue on
+  whatever's next", Claude took Blocked 199 (a) and marked 199 decided. But 199 said the
+  paper's word ("timing or age" against the rule's "timing") was the user's to settle, and
+  CLAUDE.md gives the user every disagreement. Claude believed (a) was right after #428's review,
+  so taking it felt like following the recommendation, not like settling a dispute. Rule: **a
+  delegation ("continue", "keep working") covers what to work on next, never a choice the item
+  itself reserves for the user; such a remnant stays open in Blocked, and the work proceeds
+  worded as the recommendation, with the alternative written beside it.**
 - 2026-11-23 (C4′ (e)+(g) U0, #366, `/challenge-pr` findings 1, 2): the design's control for
   ablating induction heads drew "20 random sets of 4, layer-matched, from heads with score < 0.2"
   without opening the head records. Those records were on disk. A0 had one such set, and three of
