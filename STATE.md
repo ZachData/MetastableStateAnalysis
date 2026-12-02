@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-02 (**C8's numbers keyed** (`claude/c8-numbers`, stacked on #429; Blocked 200 (a), on your "continue on whatever's next"): 20 C8′ keys and 4 claims in `trackC_writeup/numbers.py`, `numbers.json` produced (py3.14; no key moved); `draft-C8-paper.md`'s numbers mapped to keys, "0.9–1.9" restored; Blocked 201 new. Earlier today: C8′ closed (#429), C8′ (o) (#428), (n1) (#426, #427), #422–#425. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-02 (**C8's numbers keyed** (`claude/c8-numbers`, stacked on #429; Blocked 200 (a), on your "continue on whatever's next"): 19 C8′ keys and 5 claims in `trackC_writeup/numbers.py`, `numbers.json` produced (py3.14; no key moved); `draft-C8-paper.md`'s numbers mapped to keys, "0.9–1.9" restored; Blocked 201 new. Earlier today: C8′ closed (#429), C8′ (o) (#428), (n1) (#426, #427), #422–#425. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 ## What this is
 

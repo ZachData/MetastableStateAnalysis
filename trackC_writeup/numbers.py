@@ -951,11 +951,12 @@ KEYS: Dict[str, tuple] = {
     "c8pn.order2": ("c8pn", lambda r: _c8_span(r, ("M_R", "X_R"))),
     "c8pn.R": ("c8pn", lambda r: _span(r["R"][k] for k in r["gated"])),
     "c8pn.R_n": ("c8pn", lambda r: r["R_n"]),
+    "c8pn.cells": ("c8pn", lambda r: {p: r["pairs"][p]["cell"] for p in ("M", "X", "M_R", "X_R")}),
     "c8po.shared": ("c8po", lambda r: _c8_span(r, ("M", "X", "M_R", "X_R"))),
     "c8po.control": ("c8po", lambda r: _span(r["positive"]["per_tau"][k]["mean"] for k in r["gated"])),
     "c8po.R_o": ("c8po", lambda r: r["R_o"]),
     "c8po.rise": ("c8po", lambda r: {a: _c8_at(r, a, r["shared"][-1]) - _c8_at(r, a, r["shared"][0])
-                                     for a in ("BKup", "BKM", "BKX", "BKL")}),
+                                     for a in r["beside"]["per_state_mean"]}),
     "c8pob.w": ("c8pob", lambda r: {p: _span(v["mean_w"] for v in r["bound"][p].values()) for p in r["bound"]}),
     "c8pob.broken": ("c8pob", lambda r: sorted(p for p, v in r["bound"].items() if all(x["contradicts"] for x in v.values()))),
 }
@@ -1263,17 +1264,23 @@ CLAIMS: List[tuple] = [
      lambda k: k["c9u2b.n_read"] == 1 and k["c9u2b.a0_e1e3"]["verdict"] == "aligned"
      and k["c9u2b.a0_e1e3"]["replicates"] is True and k["c9u2b.a0_e1e3"]["E1"] < k["c9u2b.a0_e1e3"]["E3"]),
     # C8′ (`draft-C8-paper.md`; each worded claim of the paragraph's last sentences)
-    ("C8 draft: on test early above late on both scales, within R, below it (P-SCH12 failed); about a third of the control",
+    ("C8 draft: on test early above late on both scales, within R, below it (P-SCH12 failed); a quarter to a third of the control",
      lambda k: k["c8pm.cells"] == {"M": "A above, within re-run spread", "X": "A above, within re-run spread"}
      and k["c8pm.early_late"][1] < k["c8pm.R"][0] and 0.25 <= k["c8pm.frac_control"][0] <= k["c8pm.frac_control"][1] <= 0.35
      and k["c8pm.n"] == k["c8pn.n"] == 256 and k["c8pm.n_tau"] == 3),
+    # by each pair's own cell, not its mean against R (/challenge-pr on #430, finding 3)
     ("C8 draft: the other order gives the same sign, again within R",
-     lambda k: k["c8pn.R_n"] == "early above late on both data orders" and 0 < k["c8pn.order2"][0]
-     and k["c8pn.order2"][1] < k["c8pn.R"][0]),
-    ("C8 draft: at equally old steps the early arms are still above; counts rise again after every overshoot, more after larger",
+     lambda k: k["c8pn.R_n"] == "early above late on both data orders"
+     and set(k["c8pn.cells"].values()) == {"A above, within re-run spread"} and 0 < k["c8pn.order2"][0]),
+    ("C8 draft: at equally old steps the early arms are still above, and every arm's count rises again (320→352)",
      lambda k: k["c8po.R_o"] == "early above late at shared steps on both data orders" and k["c8po.shared"][0] > 0
-     and k["c8po.rise"]["BKup"] > k["c8po.rise"]["BKM"] > k["c8po.rise"]["BKL"] > 0
-     and k["c8po.rise"]["BKup"] > k["c8po.rise"]["BKX"] > k["c8po.rise"]["BKL"]),
+     and len(k["c8po.rise"]) == 9 and min(k["c8po.rise"].values()) > 0),
+    # size and timing apart (/challenge-pr on #430, finding 1: BKM, BKX and BKL are one size)
+    ("C8 draft: the rise is larger after the full overshoot than the smaller early ones (same timing), "
+     "and larger early than late at the same size",
+     lambda k: k["c8po.rise"]["BKup"] > max(k["c8po.rise"]["BKM"], k["c8po.rise"]["BKX"])
+     and min(k["c8po.rise"]["BKM"], k["c8po.rise"]["BKX"]) > k["c8po.rise"]["BKL"]
+     and min(k["c8po.rise"]["BKM_R"], k["c8po.rise"]["BKX_R"]) > k["c8po.rise"]["BKL_R"]),
     ("C8 one page: the bound is broken on B_K↑'s order's two pairs only",
      lambda k: k["c8pob.broken"] == ["M", "X"]),
 ]

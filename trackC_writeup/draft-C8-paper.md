@@ -30,13 +30,14 @@ one prompt on one scale and ``none'' on the other, inside a 1.8\,\% change in st
 held-out documents \citep{?library}, counting the centred cloud's drops (\S\ref{sec:4.1}, at its
 three gated tolerances) outside the first two transitions, over the six saved states after each
 overshoot, the early arms at the late one's size leave 0.8--1.3 more per document than the late
-arm, about a third of the full overshoot's excess. Rerunning the full overshoot on another order
+arm, a quarter to a third of the full overshoot's excess. Rerunning the full overshoot on another order
 of the same training rows shifts the count by 1.3--1.7 on average, and the registered bar, the
 far end of that spread's 95\,\% interval, was about 2; the prediction that early's excess clears
 it failed (registered). Retraining the three arms on that other order gives the same sign
 (0.9--1.9 per document on the second order, on 256 other held-out documents), again within that spread. At steps
 where the early and late arms are equally old the early ones are still above, but every arm's
-count rises again after its overshoot, and more after larger ones, so these reads do not
+count rises again after its overshoot, more after the full overshoot than the smaller early
+ones and more in the early arms than in the late one at the same size, so these reads do not
 separate when the movement came from how long ago it came. So a large early movement sets the
 transient off; whether the same movement later would not, at matched size, is not separated
 beyond the spread of one reordering, nor from the age at which it is read.
@@ -52,14 +53,16 @@ beyond the spread of one reordering, nor from the age at which it is read.
 | one prompt, 1.8 % band | §3.92, §3.93 | none yet: the band's derivation is not in a record field ((j)'s `H-size_X.beside` holds 0.982 and 0.983 of the absolute steps; BKM is ≈ 1.018 × on the ratio scale) |
 | 256 documents; three tolerances | §3.95 | `c8pm.n` 256, `c8pm.n_tau` 3 |
 | 0.8–1.3 | §3.95; "C8′ (m) unit 2" | `c8pm.early_late` [0.809, 1.320] |
-| about a third | §3.95 | `c8pm.frac_control` [0.256, 0.344] |
+| a quarter to a third | §3.95 | `c8pm.frac_control` [0.256, 0.344] |
 | 1.3–1.7 mean shift | §3.95 | `c8pm.shift` [1.328, 1.711] |
 | bar about 2; P-SCH12 failed | §3.95 | `c8pm.R` [1.957, 1.977]; claim "C8 draft: on test…" |
 | other order, same sign, 0.9–1.9, within the spread | §3.96; "C8′ (n1) unit 1" | `c8pn.order2` [0.855, 1.934] (M_R, X_R), `c8pn.R` [2.090, 2.316], `c8pn.R_n` |
-| equally old steps: early still above; counts rise again, more after larger overshoots | §3.97; "C8′ (o) on one page" | `c8po.shared` [0.098, 0.621], `c8po.R_o`, `c8po.rise` (B_K↑ 0.371, BKM 0.168, BKX 0.184, BKL 0.055, 320→352, τ 1e-4); the bound: `c8pob.w`, `c8pob.broken` ["M", "X"] |
+| equally old steps: early still above; counts rise again (every arm, τ 1e-4), more after the full overshoot than the smaller early ones, and more early than late at the same size | §3.97; "C8′ (o) on one page" | `c8po.shared` [0.098, 0.621], `c8po.R_o`, `c8po.rise` (all nine arms, 320→352, τ 1e-4: B_K↑ 0.371, BKM 0.168, BKX 0.184, BKL 0.055; on BKR's order BKM_R 0.094, BKX_R 0.027, BKL_R 0.012, thin); the bound: `c8pob.w`, `c8pob.broken` ["M", "X"] |
 
-The four C8 claims in `numbers.py`'s `CLAIMS` assert the sentences that read these keys (cells,
-"within R", the order of the rises, the bound's two broken pairs); `numbers produce` refuses if a
+The five C8 claims in `numbers.py`'s `CLAIMS` assert the sentences that read these keys (cells,
+"within R" by each pair's own cell, every arm rising, the rises' order by size at early timing
+and by timing at the same size, the bound's two broken pairs; revised after `/challenge-pr` on
+#430, findings 1, 3, 5); `numbers produce` refuses if a
 record changes them. When the paragraph goes into `paper/`, each keyed number gets a
 `paper_slots.json` entry (`{{c8pm.early_late|range}}` and so on) so that `paper_check` accounts
 for it; the "none yet" rows need keys or `literal` entries with a reason.

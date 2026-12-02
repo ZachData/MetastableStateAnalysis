@@ -2686,6 +2686,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-02 (C8's numbers, #430, `/challenge-pr` finding 1): #428 and #429 described the late
+  rise as "more after larger overshoots", from B_K↑ 0.37 > BKM, BKX ≈ 0.17 > BKL 0.06. But BKM,
+  BKX and BKL are the same size, so the second step is early against late, not size. Two reviews
+  read past it, and it surfaced only when a claim had to name which keys it compares. Rule:
+  **an ordering across arms names the one factor that varies between each adjacent pair; when the
+  wording is put into a claim, it is split by factor.**
 - 2026-12-02 (C8′'s close-out, #429, `/challenge-pr` finding 1): on the user's "continue on
   whatever's next", Claude took Blocked 199 (a) and marked 199 decided. But 199 said the
   paper's word ("timing or age" against the rule's "timing") was the user's to settle, and

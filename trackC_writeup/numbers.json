@@ -1,6 +1,6 @@
 {
  "producer": "python -m trackC_writeup.numbers produce",
- "code": "be2972a41fb9",
+ "code": "09d7d5abd511",
  "records": {
   "data:trackA/a5/2026-10-20-u1/seed0/gate.json": "bbc4b679ca2f094f5e288c049cc4513ba39a4c62c2219d8e1fd6dc473ffcb22f",
   "data:trackA/a5/2026-10-20-u2/score.json": "cc357dbed89d7e091add05d9a2a7f6e1f0c22b05c4f020de590069b5487b1008",
@@ -10636,6 +10636,15 @@
    "value": "early above late on both data orders",
    "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
   },
+  "c8pn.cells": {
+   "value": {
+    "M": "A above, within re-run spread",
+    "X": "A above, within re-run spread",
+    "M_R": "A above, within re-run spread",
+    "X_R": "A above, within re-run spread"
+   },
+   "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
+  },
   "c8po.shared": {
    "value": [
     0.09765625,
@@ -10657,9 +10666,14 @@
   "c8po.rise": {
    "value": {
     "BKup": 0.37109375,
+    "BKR": 0.22265625,
+    "BKD": 0.2265625,
+    "BKL": 0.0546875,
     "BKM": 0.16796875,
     "BKX": 0.18359375,
-    "BKL": 0.0546875
+    "BKM_R": 0.09375,
+    "BKX_R": 0.02734375,
+    "BKL_R": 0.01171875
    },
    "record": "data:trackC/c8p/2026-12-02-o/reading.json"
   },
