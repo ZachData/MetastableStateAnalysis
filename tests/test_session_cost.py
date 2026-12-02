@@ -227,21 +227,38 @@ def test_monitor_window_by_task_id_skips_the_expiry(tmp_path, capsys):
     assert r["batches"] == []                   # a Monitor is not a runner batch
 
 
-def test_carry_ranks_results_by_size_times_later_calls():
-    """ROADMAP §5 per-read attribution: an early 300-char result re-read by 2 later calls
-    outweighs a 500-char one re-read by 1."""
-    r = session_cost.analyse(_lines())
-    assert [(k, c, n, name) for k, c, n, name, _ in r["carry_top"]] == [
-        (600, 300, 2, "Read"), (500, 500, 1, "Read"), (100, 100, 1, "Bash")]
-    assert r["carry_total"] == 1200
-    assert r["carry_top"][0][4] == "/a.md" and r["carry_top"][2][4] == "ls"
-    assert "results by carry" in session_cost.report(r)
+
+def _growing():
+    """Context grows by exactly each call's cache_creation + input: 1000 fixed, then +3000
+    (a big early Bash result), +100 (a small Read), then a compaction drops it to 500."""
+    recs = [
+        _asst("c1", [{"type": "tool_use", "id": "b", "name": "Bash",
+                      "input": {"command": "cat big", "description": "Print the big file"}}],
+              0, 0, 1000, 5),
+        _result("b", "x" * 12000),
+        _asst("c2", [{"type": "tool_use", "id": "r", "name": "Read",
+                      "input": {"file_path": "/s.md"}}], 0, 1000, 3000, 5),
+        _result("r", "y" * 400),
+        _asst("c3", [{"type": "text", "text": "ok"}], 0, 4000, 100, 5),
+        _asst("c4", [{"type": "text", "text": "after"}], 0, 0, 500, 5),
+    ]
+    return [json.dumps(x) for x in recs]
 
 
-def test_carry_stops_at_a_compaction():
-    lines = _lines()
-    i = next(k for k, l in enumerate(lines) if '"t1"' in l and "tool_result" in l)
-    lines.insert(i + 1, json.dumps({"type": "user", "isCompactSummary": True,
-                                    "message": {"role": "user", "content": "summary"}}))
-    r = session_cost.analyse(lines)
-    assert dict((name + str(c), n) for _, c, n, name, _ in r["carry_top"])["Read300"] == 0
+def test_carry_in_tokens_sums_to_the_context_total_and_ranks_the_early_result():
+    """#415 review: carry is measured from per-call growth, not characters / 4."""
+    r = session_cost.analyse(_growing())
+    top = {lab: (k, g, n) for k, g, n, lab in r["carry_top"]}
+    assert top["Bash: Print the big file"] == (3000 * 2, 3000, 1)     # c2 and c3 re-read it
+    assert top["Read: /s.md"] == (100, 100, 0)
+    assert top["fixed context (system, tools, CLAUDE.md, memory, start hook)"][0] == 1000 * 3
+    assert top["context after a compaction or clear"] == (500, 500, 0)
+    assert sum(k for k, *_ in r["carry_top"]) == r["context_total"]   # 1000+4000+4100+500
+    assert r["carry_fixed"] == pytest.approx(3000 / 9600)
+    assert "segments by carry" in session_cost.report(r)
+
+
+def test_carry_run_ends_at_a_shrink():
+    r = session_cost.analyse(_growing())
+    k, g, n, _ = next(x for x in r["carry_top"] if x[3].startswith("Bash"))
+    assert n == 1          # c3 only; c4 comes after the context shrank
