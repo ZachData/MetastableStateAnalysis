@@ -2593,6 +2593,10 @@ so a cap above 31 kB still leaves the preview and the saved-file read (#413 revi
 real cut-off is unmeasured (a throwaway session-start hook, STATE Blocked 196, the user's). Rule:
 a cap must bound the quantity it exists for (here tokens and the cut), not a proxy the writer can
 route around (lines).
+2026-12-02 (`claude/cost-attrib`, the carry ranking's first use): the session's top result by
+carry was a probe of the Bash output limit that printed 29 kB of filler into context (re-read by
+63 later calls, ≈ 457k token-reads), ahead of every doc read. Rule: **probe a size limit with
+output you discard** (`| wc -c`, or a file), never by printing the payload.
 
 ## 10. Tangents: interesting findings that hijack the plan
 

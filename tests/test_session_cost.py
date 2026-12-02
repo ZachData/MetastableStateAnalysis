@@ -225,3 +225,23 @@ def test_monitor_window_by_task_id_skips_the_expiry(tmp_path, capsys):
         "b1: 3 main calls (Monitor)", "nope: no launch found"]
     r = session_cost.analyse(json.dumps(x) for x in recs)
     assert r["batches"] == []                   # a Monitor is not a runner batch
+
+
+def test_carry_ranks_results_by_size_times_later_calls():
+    """ROADMAP §5 per-read attribution: an early 300-char result re-read by 2 later calls
+    outweighs a 500-char one re-read by 1."""
+    r = session_cost.analyse(_lines())
+    assert [(k, c, n, name) for k, c, n, name, _ in r["carry_top"]] == [
+        (600, 300, 2, "Read"), (500, 500, 1, "Read"), (100, 100, 1, "Bash")]
+    assert r["carry_total"] == 1200
+    assert r["carry_top"][0][4] == "/a.md" and r["carry_top"][2][4] == "ls"
+    assert "results by carry" in session_cost.report(r)
+
+
+def test_carry_stops_at_a_compaction():
+    lines = _lines()
+    i = next(k for k, l in enumerate(lines) if '"t1"' in l and "tool_result" in l)
+    lines.insert(i + 1, json.dumps({"type": "user", "isCompactSummary": True,
+                                    "message": {"role": "user", "content": "summary"}}))
+    r = session_cost.analyse(lines)
+    assert dict((name + str(c), n) for _, c, n, name, _ in r["carry_top"])["Read300"] == 0

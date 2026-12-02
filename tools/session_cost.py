@@ -17,6 +17,12 @@ Stdlib only. The transcript is one JSON record per line. What is counted:
 - **Tool results**: characters of each `tool_result`, attributed to the tool
   named by the matching `tool_use` id. Characters, not tokens (~4 chars/token).
 - **Files read**: `file_path` of every `Read` call, with offset/limit if given.
+- **Carry** (per-read attribution, ROADMAP §5, `LESSONS.md` 9): each tool result's
+  characters times the main-session calls made after it, up to the next compaction
+  (a record with `isCompactSummary`), since every later call re-reads it. The top
+  results by carry name the reads that drive the per-call context: a 30 kB result
+  early in a 100-call session costs ~100x one read at the end. Characters, and
+  prompt caching discounts re-reads, so it ranks reads; it is not a bill.
 
 - **By model**: calls and context per `message.model`, so a Haiku call is not
   read as an Opus one.
@@ -43,7 +49,8 @@ Stdlib only. The transcript is one JSON record per line. What is counted:
   after the report is outside the window.
 
 What it does *not* see: tool-result size is in characters, not tokens; a
-subagent's own subagents, if any.
+subagent's own subagents, if any; for carry, text that is not a tool result
+(the start hook's output, system reminders, the user's messages).
 """
 import argparse
 import json
@@ -76,6 +83,9 @@ def analyse(lines):
     tool_names = {}       # tool_use id -> tool name
     reads = []            # (file_path, offset, limit)
     results = []          # (chars, tool name, tool_use id)
+    result_pos = []       # position of each result, aligned with `results`
+    labels = {}           # tool_use id -> what produced it (a path, a description)
+    compactions = []      # positions of compaction summaries
     first_pos = {}        # message.id -> position of its first record
     uses = {}             # tool_use id -> (launching message.id, kind, model)
     tasks = {}            # task id -> launch facts
@@ -90,6 +100,8 @@ def analyse(lines):
         except json.JSONDecodeError:
             bad_lines += 1
             continue
+        if rec.get("isCompactSummary") or rec.get("type") == "summary":
+            compactions.append(pos)
         if rec.get("type") == "attachment":      # a notification queued mid-turn
             _notifications((rec.get("attachment") or {}).get("prompt"), pos, notified)
         msg = rec.get("message")
@@ -107,6 +119,9 @@ def analyse(lines):
                 if isinstance(block, dict) and block.get("type") == "tool_use":
                     tool_names[block.get("id")] = block.get("name", "?")
                     inp = block.get("input") or {}
+                    labels[block.get("id")] = str(inp.get("file_path") or inp.get("description")
+                                                  or inp.get("command") or inp.get("skill")
+                                                  or inp.get("query") or "")[:70]
                     uses[block.get("id")] = (mid, inp.get("subagent_type") or block.get("name"),
                                              inp.get("model"))
                     if block.get("name") == "Read":
@@ -119,6 +134,7 @@ def analyse(lines):
                     tid = block.get("tool_use_id")
                     results.append((_result_chars(block.get("content")),
                                     tool_names.get(tid, "?"), tid))
+                    result_pos.append(pos)
                     tur = rec.get("toolUseResult")
                     tur = tur if isinstance(tur, dict) else {}
                     task = tur.get("agentId") or tur.get("taskId") or tur.get("backgroundTaskId")
@@ -143,6 +159,11 @@ def analyse(lines):
         per_tool[name][0] += 1
         per_tool[name][1] += chars
     starts = sorted(first_pos[m] for m in usage_by_id)
+    carry = []
+    for (chars, name, tid), rp in zip(results, result_pos):
+        stop = min([c for c in compactions if c > rp], default=None)
+        after = sum(1 for p in starts if p > rp and (stop is None or p < stop))
+        carry.append((chars * after, chars, after, name, labels.get(tid, "")))
     windows = {}
     for task, t in tasks.items():
         start = first_pos.get(t["mid"], 0)
@@ -162,6 +183,8 @@ def analyse(lines):
         "tool_result_chars": sum(r[0] for r in results),
         "per_tool": {k: {"calls": v[0], "chars": v[1]} for k, v in per_tool.items()},
         "largest_results": sorted(results, key=lambda r: -r[0])[:10],
+        "carry_total": sum(c[0] for c in carry),
+        "carry_top": sorted(carry, key=lambda c: -c[0])[:10],
         "reads": reads,
         "tasks": {k: {"kind": w["kind"], "main_calls": len(w["calls"]), "open": w["open"]}
                   for k, w in windows.items()},
@@ -265,6 +288,10 @@ def report(r, subs=()):
         out.append(f"  {name:<16} {v['calls']:>5} {v['chars']:>10,}")
     out += ["", "10 largest tool results (chars, tool, id)"]
     out += [f"  {c:>9,}  {n:<12} {t}" for c, n, t in r["largest_results"]]
+    out += ["", f"10 results by carry (chars x later calls; all results: "
+                f"{_k(r['carry_total'] // 4)} token-reads)"]
+    out += [f"  {_k(k // 4):>7}  {c:>8,} x {n:<4} {name:<10} {lab}"
+            for k, c, n, name, lab in r["carry_top"]]
     counts = Counter(p for p, _, _ in r["reads"])
     out += ["", f"files Read ({len(r['reads'])} calls)"]
     for path, n in counts.most_common():
