@@ -113,6 +113,7 @@ RECORDS = {
        for s in ("alias", "battlestar", "caprica", "darkmatter", "expanse")},
     # C8′ (§7's C8 paragraph, `draft-C8-paper.md`; C8′'s close, 2026-12-02, Blocked 200 (a)): (m) U2's
     # registered read on `test`, (n1)'s both-order read on `val`, (o)'s shared-step read and its bound
+    "c8pj": "data:trackC/c8p/2026-11-30-j/reading.json",
     "c8pm": "data:trackC/c8p/2026-12-02-m-u2/reading.json",
     "c8pn": "data:trackC/c8p/2026-12-02-n1/reading.json",
     "c8po": "data:trackC/c8p/2026-12-02-o/reading.json",
@@ -938,6 +939,8 @@ KEYS: Dict[str, tuple] = {
                                           "any_pass": any(v["pass"] for v in g["rows"].values())})
        for s in ("alias", "battlestar", "caprica", "darkmatter", "expanse")},
     # C8′ (`draft-C8-paper.md`): every span is over the gated τ (the three tolerances), per item
+    # (j): BKX, matched to BKL's step on the ratio scale, is this % below BKL's absolute step (§3.93's band)
+    "c8pj.band_pct": ("c8pj", lambda r: 100 * (1 - r["H-size_X"]["beside"]["over_BKL_absolute"])),
     "c8pm.n": ("c8pm", lambda r: _c8_n(r)),
     "c8pm.n_tau": ("c8pm", lambda r: len(r["gated"])),
     "c8pm.early_late": ("c8pm", lambda r: _c8_span(r, ("M", "X"))),
@@ -1391,6 +1394,7 @@ FORMATS: Dict[str, Callable] = {
     "or": lambda v: _and(sorted(set(v))).replace(" and ", " or "),
     "range": lambda v: f"{_num(v[0])}–{_num(v[1])}",
     "range0": lambda v: f"{_grouped(round(v[0]))}–{_grouped(round(v[1]))}",
+    "range1": lambda v: f"{v[0]:.1f}–{v[1]:.1f}",
     "range2": lambda v: f"{v[0]:.2f}–{v[1]:.2f}",
     "range3": lambda v: f"{v[0]:.3f}–{v[1]:.3f}",
     "date": lambda v: v[:10],

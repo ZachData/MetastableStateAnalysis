@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1), (n2) and (o) the age read unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `a111ec22c1`
+- **Reviewed:** 2026-12-02 · body `2757ae8964`
 <!-- /phase-card -->
 
 ## Units
@@ -196,6 +196,7 @@
 | C8′ (o) the read at shared steps 320–352, its close-out included (Blocked 197 (b), the user's; CPU 10 s) | **done 2026-12-02: rule pushed (`5669f2c`) before the read; checks pass; R_o "early above late at shared steps on both data orders" (0.20–0.62 per item, sign only; control 1.50), so "timing" by the rule, under A-fade; the per-state counts rise late in every arm, and after `/challenge-pr` on #428 a post hoc bound shows A-fade ∧ additive age contradicted on B_K↑'s order, so the recommended wording stays "timing or age"; Blocked 199, the user's; `PROJECT.md` §3.97** | "C8′ (o) on one page" below |
 | C8′'s close-out (writing only; on the user's "continue on whatever's next") | **done 2026-12-02: C8′ closed after seven sub-items; the C8 paper draft updated (worded as Blocked 199 (a); (a) against (b) stays the user's); every remaining candidate carried unscheduled, two added from Blocked 197 ((p) dose curve, (q) loss read); `PROJECT.md` §3.98; Blocked 200** | "C8′ on one page" below |
 | C8's numbers keyed (Blocked 200 (a), on the user's "continue on whatever's next"; tooling and writing, no forward pass) | **done 2026-12-02: 19 `c8pm.*`, `c8pn.*`, `c8po.*`, `c8pob.*` keys from four records, five claims in `numbers.py` (after `/challenge-pr` on #430); `numbers.json` produced under `.venv` py3.14 (no existing key moved; the registry's re-hash named); the draft's source table maps each number to its key, and the "0.9–1.9" convention restored; drafts of C4′ (e)'s sentence and a ROADMAP §1 row; table 2 needs no C8 row** | "C8's numbers keyed" below |
+| C8's paragraph ready for `paper_check` (Blocked 201 (a), on the user's "continue on whatever's next"; tooling) | **done 2026-12-02: `c8pj.band_pct` (1.79, the 1.8 % band, from (j)'s record) and a `range1` format; four `paper_slots.json` entries drafted in `draft-C8-paper.md`; on a scratch copy of `paper/` with the paragraph pasted, `paper_check` lists 7 unaccounted numbers without them and none with them** | "C8's numbers keyed" below |
 
 ## C8's numbers keyed (2026-12-02)
 
@@ -230,6 +231,15 @@ C4′ (e)'s sentence beside §4's headline and a ROADMAP §1 row (after #425). T
 needs no C8 row, because its rows are dated models. #429's guess about it is withdrawn.
 
 **Re-run:** `METS_DATA=<main>/data <main>/.venv/bin/python -m trackC_writeup.numbers produce`.
+
+**Then the paragraph's first part (Blocked 201 (a), 2026-12-02).** It prints few numbers. 16, 32
+and 256 are design constants that `paper/` already accounts for as tokens (`paper_check` matches
+tokens, not context). The 1.8 % band is now a key: `c8pj.band_pct` = 100 × (1 − BKX's absolute step
+over BKL's) = 1.79, from (j)'s `reading.json`. A format `range1` (one decimal) renders the three
+ranges as the draft writes them. Test: on a scratch copy of `paper/` with the paragraph pasted,
+`paper_check` lists 7 numbers without the four drafted `paper_slots.json` entries and none with
+them. The entries are in `draft-C8-paper.md`, for the user to add when pasting (`paper/` is the
+user's). `numbers.json`: 20 C8 keys, produced under py3.14, no existing key moved.
 
 ## C8′ on one page (closed 2026-12-02)
 

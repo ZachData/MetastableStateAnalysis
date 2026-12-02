@@ -735,3 +735,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #429's row is over 2× the 8.1M median because it is cumulative with #428's (one session, the user's "continue on whatever's next for minimum 3hrs"); its own share is about 22.4M − 13.5M ≈ 8.9M.
 | 2026-12-02 | C8's numbers keyed (tooling + writing; /challenge-pr on #430 answered; cumulative over this session, #428-#429 included) · subagents: general-purpose opus-5-5 3.1M | 152 | 330k | 33.0M | 75k | #430 |
 - #430's row is cumulative with #428's and #429's (one session on the user's "continue … for minimum 3hrs"); its own share is the difference from #429's row.
+| 2026-12-02 | C8's paragraph ready for paper_check (tooling; cumulative over this session, #428-#430 included) · subagents: general-purpose opus-5-5 3.1M | 164 | 343k | 37.0M | 77k | #431 |
+- #431's row is cumulative with #428–#430's (one session); its own share is the difference from #430's row.
