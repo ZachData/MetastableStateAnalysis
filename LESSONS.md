@@ -538,6 +538,14 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   once its Blocked line says "decided". Rule: **a decided item whose commit is the user's stays
   open in STATE until `git log` shows the commit, and the next item of the same kind names the
   backlog.**
+- 2026-12-02 (#420, `/challenge-pr`): Blocked 189's "Still yours: whether to delete" a 5.0 GB
+  directory, and `status-C.md`'s "left in place", stayed for two days after the user's "Delete it
+  (Recommended)" and the deletion (`7ed1468`, 2026-11-30); the commit updated neither. The audit
+  then found the directory gone and first wrote "presumably deleted by the user": an absence
+  recorded as a guess, when the commit log held the decision. Rule: **an action taken on a
+  Blocked item updates that item and the status line that names the thing acted on, in the
+  same commit; and a check that finds something gone searches `git log` for why before
+  writing a cause.**
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
