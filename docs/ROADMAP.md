@@ -602,6 +602,11 @@ proposed, not decided.
     "just keep working" (theirs to overrule):** C8′ (m) opened (`trackC_writeup/design-C8pm.md`).
     (i), (l), stays the user's. **Decided 2026-11-30, the user's:** (i) (l) dropped; (ii) (m) kept;
     (iii) R_m registered on `test` after U1 passes; (iv) R from a B_K↑ re-run on another data order.
+25. **After C8′ (m): what opens next?** (`STATE.md` Blocked 195, proposed 2026-12-02 at its
+    close-out.) P-SCH12 falsified: early above late at BKL's size in these runs, about one
+    data-order re-shuffle in size, not shown across runs (§3.95). The paper carries no C8 or C8′
+    finding, and its target is mid-December. Options and the recommendation (nothing new in C8′;
+    its findings to the paper): STATE Blocked 195.
 
 ## 11. What each phase gives the plan
 
