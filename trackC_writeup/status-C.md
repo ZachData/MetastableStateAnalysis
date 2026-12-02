@@ -83,7 +83,7 @@
 - **Depends on:** A@2db9b14ba1, S@a1fb89438b
 - **Feeds:** none
 - **Open threads:**
-  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under R ≈ 1.96, i.e. smaller than one data-order re-shuffle, not equal; close-out next — `trackC_writeup/status-C.md` "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
+  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order (ROADMAP §8 C8′ (n)) — `trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
   - Whether the dates are fixed in steps (or tokens) or wait for a cumulative LR dose (F1, standing by Blocked 101 (a) for 410m; narrowed by C6 for 70m's centred date only, where a fixed count of updates is excluded); 3b could not separate them on Pythia's grid; 3c, on GPT-2 small, reads step for E₁'s larger stage, a first stage in the dose's band, no centred date, and a frozen label that turns on the window and one re-init unit (description only); ROADMAP C4, the schedule intervention (with 3c's Parked 0), separates them on 70m only, 410m by inference (C4 trains `pythia-70m`; corrected 2026-11-08, `/challenge-pr` on #330, finding 3); V on 70m's long-warmup run is unread (its gate refused), a reopen candidate in ROADMAP C6 — `trackC_writeup/status-C.md` "C6 on one page (closed 2026-11-01)"
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
@@ -93,10 +93,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record; U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under R ≈ 1.96 (smaller than one data-order re-shuffle, not equal); close-out next), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record; U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order, unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `4ef49872d7`
+- **Reviewed:** 2026-12-02 · body `33c6a3c5dc`
 <!-- /phase-card -->
 
 ## Units
@@ -189,6 +189,62 @@
 | C8′ (m) 1. BKR (D5 (b), the user's) and the calibration on `val` (GPU 44 min + 25 min; on the user's "just keep working") | **done 2026-11-30: all three checks pass at every gated τ; R ≈ 1.8–1.9 violations per item (B_K↑ − BKR), about 0.45 of the positive control's mean; U2 needs the user's registration of R_m on `test` (Blocked 193)** | "C8′ (m) unit 1" below |
 | C8′ (m) 1b. Blocked 193 (a)'s pre-registration edit (Claude's on the user's "continue here", the user's to overrule; GPU 2 × 24 min, re-made after `/challenge-pr` on #409) | **done 2026-12-01: R the larger of B_K↑ − BKR and BKD − BKR (BKD − BKR sets it at every τ: 2.32, 2.32, 2.09); U1 passes again on identical records; U2's code written and hashed before the entry** | "C8′ (m) unit 1b" below |
 | C8′ (m) 2. the registered read on `test` (GPU 37 min; the user's "Run C8′ (m) U2") | **done 2026-12-02: P-SCH12 falsified (registered): early above late at BKL's size on both scales (p ≤ 1e-5) but by 0.8–1.3 per item, under R ≈ 1.96 (0.26–0.34 of the control's mean); R_m "early above late only within re-run spread"; checks pass on `test`** | "C8′ (m) unit 2" below |
+| C8′ (m) close-out (writing only; on the user's "continue on whatever comes next") | **done 2026-12-02: closed at its exit, one unit over budget (U1b, Blocked 193 (a)); two findings; of 3 Parked items, 1 already homed, 1 carried to C8′'s harness list, 1 carried to ROADMAP §8 C8′ (n); Blocked 194 the user's; `PROJECT.md` §3.95; `/challenge-pr` on #412, findings 1–6 taken** | "C8′ (m) on one page" below |
+
+## C8′ (m) on one page (closed 2026-12-02)
+
+**Closed at its exit condition, one unit over its budget** (2 units + close-out planned): U0 the
+design (#406), U1 BKR and the calibration (#408), U1b the pre-registration edit with U1
+re-made (#409; the extra unit, Blocked 193 (a), taken by Claude on the user's "continue here"), the
+user's registration of P-SCH12 (#410), U2 the registered read (#411), and this close-out (writing
+only). 70m only, on C4's harness and order, one run per arm; library `val` (U1) and `test` (U2),
+first 256 items each. Opened by Blocked 192 (ii) (a), Claude's on the user's "just keep working".
+
+**What it established** (numbers in "C8′ (m) unit 2", "unit 1b"):
+
+| # | finding | label |
+|---|---|---|
+| 1 | The instrument works on library items and transfers from `val` to `test`: B_K↑ − BKL is beyond R at every τ on both (control ≈ 4.1, 4.1, 3.1 per item; R 2.1–2.3 on `val`, 1.96–1.98 on `test`), a planted null separates in ≤ 7 % of swaps, R > 0 | U1 tier 1; U2 checks, registered |
+| 2 | On `test`, an early overshoot at BKL's size (BKM absolute, BKX ratio scale) leaves more violations than BKL's on every τ, 0.8–1.3 per item, 3–5× the one same-order re-run's difference, but every 95 % upper bound is below R | **P-SCH12 falsified** (registered); R_m "early above late only within re-run spread" |
+
+**For the row's question.** Is "early" (§3.91) still worded at BKL's size? **Leaning yes on this
+data order, not shown across runs.** Among these runs it is consistent: the early arms are above
+BKL on 96–133 of 256 items and below on 11–15, on every τ. But the item test is conditional on
+each arm's one run (design "Why not (k)'s rule"): it also calls B_K↑ "above" BKD, its own same-order
+re-run (0.37, CI [0.27, 0.47]), so p ≤ 1e-5 says nothing about runs (`/challenge-pr` on #412,
+finding 1). The only cross-run evidence is that the excess is 3–5× that one same-order
+difference, a single draw of the noise. Against data order: the excess is 0.26–0.34 of the full
+overshoot's, below R (the far end of the larger data-order pair's interval); at τ ≤ 1e-4 M's mean
+(1.32) about equals the smaller pair's mean shift (B_K↑ − BKR, 1.33–1.34), X's (0.81–1.12) is under
+it (#412, finding 2). So the registered claim that it exceeds the data-order bar is falsified, and
+"early above late" is at best comparable to one re-shuffle, not shown to exceed it; the verdict
+rests mostly on X (under B_K↑ − BKR's R alone, M would not be below at τ ≤ 1e-4). As the entry's
+notes say, the read arms share B_K↑'s order, so the bar is conservative against them by
+construction.
+
+**Not established.** Whether R ≈ 2 is typical of data order or this permutation's (BKR sits above
+both same-order runs, a one-sided shift); seed spread; whether early's excess exceeds either across
+recipes rather than these runs; any of it at another init, size or model. The size contrast (SZ)
+is not separate evidence (SZ + M is the control).
+
+**Parked, each carried or given a home:**
+1. (U1) **The flaky Phase 1 run lookup** (`test_sublayer_stream_not_returned_for_base_model`):
+   **already homed**, ROADMAP §5 "Flaky Phase 1 run lookup" (since #386); nothing added.
+2. (U1b) **A divergence refusal can pass as trained** (`resume.pt` at the refused step; nine
+   trainers): **carried to ROADMAP §8 C8′'s harness list** ("Before any C8′ harness freezes", in
+   the row's first cell), as a shared `diverged.json` marker in the next trainer written; no
+   recorded arm diverged.
+3. (U2) **Does "early above late" survive another data order?** **Carried to ROADMAP §8 C8′ (n)**,
+   unscheduled, tier 1 (P-SCH12 stays scored). Reshaped after `/challenge-pr` on #412, finding 5:
+   first (n1) the contrast itself on BKR's order (BKM, BKX, BKL re-trained from 256 on BKR's
+   permutation, ≈ 2 GPU-h), read on `val`'s first 256 (the read pairs were never computed on `val`,
+   so it is not a second look at `test`); a third permutation for R alone (n2, ≈ 1 GPU-h) only
+   after, since it asks the side question whether R ≈ 2 is typical.
+
+**Blocked, each decided or given a home:** 193 closed (registered, read). **194, P-SCH12's scoring
+sentence, is the user's** (a registry commit; STATE Blocked 194, drafted). **195, what opens next,
+is the user's** (ROADMAP §10 item 25; recommended: nothing new in C8′, C8's and C8′'s findings to the
+paper, which carries none of them; added after #412's review, the earlier C8′ close-outs' pattern).
 
 ## C8′ (m) unit 2, the registered read on `test` (2026-12-02)
 
@@ -228,10 +284,11 @@ Beside (all p ≤ 3e-4, so "above" in the cell's sense; d per item, violations):
 Occupancy (share of items with S > 0, at 1e-4): B_K↑ 0.82, BKR 0.82, BKD 0.80, BKM 0.57, BKX 0.51,
 BKL 0.18; both control arms 0: 0.17.
 
-**What it says.** (1) **Early is above late at BKL's size, on both scales, on this data order**:
-0.8–1.3 violations per item, p ≤ 1e-5 at every cell (the Monte Carlo floor), 108–147 of 256 items
-non-zero, ≈ 3–5× the same-order re-run's mean. (2) **But by less than one re-shuffle of the data
-order moves S**: M's excess is 0.32–0.34 of the control's mean, X's 0.26–0.27, under the note's
+**What it says.** (1) **Early is above late at BKL's size, on both scales, in these runs**:
+0.8–1.3 violations per item, p ≤ 1e-5 at every cell (the Monte Carlo floor; conditional on each
+run, so it also separates B_K↑ from BKD), above on 96–133 items and below on 11–15, ≈ 3–5× the one
+same-order re-run's mean (`/challenge-pr` on #412, findings 1, 3). (2) **But under the data-order
+bar R**, comparable at most to one re-shuffle's mean shift (1.3–1.7): M's excess is 0.32–0.34 of the control's mean, X's 0.26–0.27, under the note's
 "falsified below ≈ 0.51" band and under the projection from (k) (0.44–0.64). That is what
 "falsified" means here (the entry's notes): not that early equals late. (3) **The instrument
 transfers from `val` to `test`**: R 1.96–1.98 (`val` 2.09–2.32), control 4.13–4.15 and 3.16 (`val`
@@ -254,7 +311,7 @@ sentence is the user's (STATE Blocked 194), as P-SCH10's and P-SCH11's were (`10
 (it refuses a record that is not P-SCH12's: id, `test`, code hash, the three τ).
 
 **Next:** (m)'s close-out (writing only): it has met its exit condition (U1 read, U2's R_m and
-R_ts read) at its budget (2 units; U1b was a re-make inside U1's).
+R_ts read), one unit over its budget (U1b; "C8′ (m) on one page").
 
 ## C8′ (m) unit 1b, the pre-registration edit and U1 re-made (2026-12-01)
 

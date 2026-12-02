@@ -3165,6 +3165,34 @@ existed, and its prediction failed.
 
 ---
 
+## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one in these runs, by about as much as one re-shuffle of the data order moves the count; the registered prediction that it exceeds the data-order bar is falsified (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)"** holds the numbers. 70m,
+C4's harness and order, one run per arm; the read is registered (`P-SCH12`), the calibration tier 1.
+
+- **The question.** §3.94 could not word early vs late at the late arm's size on 7 prompts. (m)
+  asked it on the prompt library's items, with a bar set before any record: a difference counts as
+  "beyond re-run spread" only if its 95 % interval clears R, the largest mean difference two
+  data-order replicates of the full overshoot (the same recipe on another order of the same rows)
+  allow (`design-C8pm.md`).
+- **The instrument.** Calibrated on `val` (256 items, control arms only): the full early overshoot
+  beats the late arm beyond R, a planted null separates in ≤ 7 % of swaps, R > 0. The user then
+  registered the read on the sealed `test` split before its texts were built.
+- **The read (`test`, 256 items).** The checks pass again (R ≈ 1.96 violations per item; control
+  ≈ 4.1). Both early arms at the late arm's size sit above it at every τ (0.8–1.3 per item, above on
+  96–133 items and below on 11–15), but every upper bound is below R: `P-SCH12` ("beyond re-run
+  spread on both scales") is **falsified** by its own falsifier. The excess is 0.26–0.34 of the
+  full overshoot's; one re-shuffle's mean shift is 1.3–1.7, so the excess is comparable to it at
+  most, not shown to exceed it, and not "equal" either.
+- **What it does not show.** That early beats late across runs. The item-level test is
+  conditional on each run (it also separates the full overshoot from its own same-order re-run),
+  so the only cross-run evidence is that the excess is 3–5× one same-order re-run's difference. All
+  read arms share one data order; seed spread is unmeasured. The direct check is the contrast
+  re-trained on another order (ROADMAP §8 C8′ (n), unscheduled, tier 1).
+- Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.94 Track C's C8′ (k) closed: a graded read with a null over prompts does not separate an early overshoot at the late arm's size from the late one; its excess is about half the full overshoot's, on the 4–5 of 7 prompts that move (2026-11-30)
 
 **`trackC_writeup/status-C.md` "C8′ (k) on one page (closed 2026-11-30)"** holds the numbers. 70m,
