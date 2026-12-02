@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1), (n2) and (o) the age read unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `b5c88aeca2`
+- **Reviewed:** 2026-12-02 · body `a3b7b2e4cb`
 <!-- /phase-card -->
 
 ## Units
@@ -195,6 +195,41 @@
 | C8′ (n1) close-out (writing only; the user's "Run C8′ (n1)'s close-out") | **done 2026-12-02: closed at its exit and budget (2 units + close-out); two findings; of 5 Parked items, 1 carried to ROADMAP §8 C8′ (o) (the age read at shared steps), 1 to C8′'s harness list (CodeRabbit on #426), 1 already homed ((n2)), 2 dropped; Blocked 197 revised, the user's; `PROJECT.md` §3.96** | "C8′ (n1) on one page" below |
 | C8′ (o) the read at shared steps 320–352, its close-out included (Blocked 197 (b), the user's; CPU 10 s) | **done 2026-12-02: rule pushed (`5669f2c`) before the read; checks pass; R_o "early above late at shared steps on both data orders" (0.20–0.62 per item, sign only; control 1.50), so "timing" by the rule, under A-fade; the per-state counts rise late in every arm, and after `/challenge-pr` on #428 a post hoc bound shows A-fade ∧ additive age contradicted on B_K↑'s order, so the recommended wording stays "timing or age"; Blocked 199, the user's; `PROJECT.md` §3.97** | "C8′ (o) on one page" below |
 | C8′'s close-out (writing only; on the user's "continue on whatever's next") | **done 2026-12-02: C8′ closed after seven sub-items; the C8 paper draft updated (worded as Blocked 199 (a); (a) against (b) stays the user's); every remaining candidate carried unscheduled, two added from Blocked 197 ((p) dose curve, (q) loss read); `PROJECT.md` §3.98; Blocked 200** | "C8′ on one page" below |
+| C8's numbers keyed (Blocked 200 (a), on the user's "continue on whatever's next"; tooling and writing, no forward pass) | **done 2026-12-02: 20 `c8pm.*`, `c8pn.*`, `c8po.*`, `c8pob.*` keys from four records, four claims in `numbers.py`; `numbers.json` produced under `.venv` py3.14 (no existing key moved; the registry's re-hash named); the draft's source table maps each number to its key, and the "0.9–1.9" convention restored; drafts of C4′ (e)'s sentence and a ROADMAP §1 row; table 2 needs no C8 row** | "C8's numbers keyed" below |
+
+## C8's numbers keyed (2026-12-02)
+
+Blocked 200 (a), taken on the user's "continue on whatever's next" (what to work on; the paper's
+word stays Blocked 199). `trackC_writeup/numbers.py` gains four records ((m) U2's `reading.json`,
+(n1)'s, (o)'s and its `bound.json`), 20 keys and four claims. Every span is over the three gated τ.
+
+| key | value |
+|---|---|
+| `c8pm.early_late` (M, X on `test`) | 0.809–1.320 |
+| `c8pm.frac_control` | 0.256–0.344 |
+| `c8pm.shift` (the reorderings' mean shift) | 1.328–1.711 |
+| `c8pm.R` | 1.957–1.977 |
+| `c8pn.order1` (M, X on `val`) | 0.617–1.137 |
+| `c8pn.order2` (M_R, X_R on `val`) | 0.855–1.934 |
+| `c8pn.R` | 2.090–2.316 |
+| `c8po.shared` | 0.098–0.621 |
+| `c8po.control` | 0.902–1.508 |
+| `c8po.rise` (320→352, τ 1e-4) | B_K↑ 0.371, BKM 0.168, BKX 0.184, BKL 0.055 |
+| `c8pob.broken` | M, X |
+
+**Produced** with `<main>/.venv` (py3.14): under the conda py3.10 env `reg.falsifier_p` and three
+`ridge.*` keys moved by interpreter noise, so py3.14 is the one that reproduces the table. No
+existing key moved. One record was re-read: `claims/registry.json`, re-hashed because P-SCH entries
+were added since. `numbers check` and `paper_check` pass (0 unaccounted).
+
+**What this changed in the draft.** The source table maps each number to a key. The second order's
+range is "0.9–1.9" again: over the three τ it is 0.86–1.93, the same convention as (m)'s
+"0.8–1.3", and #429's "1.0–1.9" took τ 1e-4 only. Not keyed: the 1.8 % band (no record field
+holds it as written), and C8's from-init and design-constant numbers. Drafts for the user's cut:
+C4′ (e)'s sentence beside §4's headline and a ROADMAP §1 row (after #425). Table 2 (`tab:models`)
+needs no C8 row, because its rows are dated models. #429's guess about it is withdrawn.
+
+**Re-run:** `METS_DATA=<main>/data <main>/.venv/bin/python -m trackC_writeup.numbers produce`.
 
 ## C8′ on one page (closed 2026-12-02)
 
@@ -244,7 +279,7 @@ forked from these.
 
 **For the paper:** `trackC_writeup/draft-C8-paper.md`, updated at this close; the rewrite is the
 user's. **Not done from Blocked 199 (a)'s list** (`/challenge-pr` on #429, finding 2), each carried
-to Blocked 200 (a): `paper/`'s table 2 (the registered rows P-SCH10–12), a C8 row in ROADMAP §1
+to Blocked 200 (a): `paper/`'s table 2 (what it should gain is unspecified; #429's gloss "the registered rows P-SCH10–12" was a guess, withdrawn at Blocked 200 (a): `tab:models` lists dated models, and C8's arms are not dated), a C8 row in ROADMAP §1
 (held back while #425 edits §1), and C4′ (e)'s 70m finding beside the C8 paragraph (§3.87, §3.89).
 
 ## C8′ (o) on one page, the read at shared steps (closed 2026-12-02)

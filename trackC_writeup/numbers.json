@@ -1,12 +1,12 @@
 {
  "producer": "python -m trackC_writeup.numbers produce",
- "code": "cbe711348b3c",
+ "code": "be2972a41fb9",
  "records": {
   "data:trackA/a5/2026-10-20-u1/seed0/gate.json": "bbc4b679ca2f094f5e288c049cc4513ba39a4c62c2219d8e1fd6dc473ffcb22f",
   "data:trackA/a5/2026-10-20-u2/score.json": "cc357dbed89d7e091add05d9a2a7f6e1f0c22b05c4f020de590069b5487b1008",
   "data:trackA/a5/2026-10-20-u1/seed0/plan.json": "1df0690389258e2f8f31f8e9c2ecff106c41371527bb45261468a03e51f14da8",
   "repo:claims/audits/p_a5_real_run.json": "e812fccb0d859a71ce8260b83068f54264b4b273d5866e4763f2930cab28d40f",
-  "repo:claims/registry.json": "03e2b2dbe4a4f7e906ead9985cc54552662c9eb08e0d0963a788c6b2d43b9e51",
+  "repo:claims/registry.json": "283ebdb6820ff735e125b2611776c2c2af7037aff3e2a597650f1198641bb929",
   "data:trackA/a3/2026-10-20-A3u5/a3_rows.json": "25c0867c40b29ccc1647532dce27b550836d20857a4d109c0e7b93d305472302",
   "data:trackS/s2/2026-10-21-u2/readings.json": "c5ecf6863def480db4ff96bf8eea3275af3ad558f17d84402c9d3ae279232baa",
   "data:trackS/s2/2026-10-21-u2/gate_read.json": "4e03ca7c7a9262ae9b5055462be8ed2f15726b8522fd59cd695d48ffd4a2f7c6",
@@ -46,7 +46,11 @@
   "data:trackC/c9/2026-11-26-u2b/gate/battlestar.json": "61e8d7eb2a9aac115e78ad9f159eb7a6e5cea84cd3bf077375bac591ead7943e",
   "data:trackC/c9/2026-11-26-u2b/gate/caprica.json": "dede0a01d98857e83aab1c987f1b996e40cdb7e68047cbad9005bde0d0d73215",
   "data:trackC/c9/2026-11-26-u2b/gate/darkmatter.json": "53527817182ac0bd1a1821c31801e86fdb201a29266f200aa719988a8e6382e4",
-  "data:trackC/c9/2026-11-26-u2b/gate/expanse.json": "3a18ab55b54536268be8f6a04902caad69de2b49eba38b332ebbc9a19fa252d0"
+  "data:trackC/c9/2026-11-26-u2b/gate/expanse.json": "3a18ab55b54536268be8f6a04902caad69de2b49eba38b332ebbc9a19fa252d0",
+  "data:trackC/c8p/2026-12-02-m-u2/reading.json": "7e6507ed310c50361cb560a3e70594f79767eda5c0bc34a1fcdba3ac9240a2e4",
+  "data:trackC/c8p/2026-12-02-n1/reading.json": "39873f8ac5c45da94305e73d9b7c8a03d8db84fbbbdaace267205c5957323e9c",
+  "data:trackC/c8p/2026-12-02-o/reading.json": "d5ed71b4c5771d06b43a99d23ac060a078ba4acc6e92d0faf58129082ac29af9",
+  "data:trackC/c8p/2026-12-02-o/bound.json": "674f34b18880f9600379e88608ae0dd6c834a19d7e8091d95f6b56efa79e08c3"
  },
  "keys": {
   "cfg.train_iters": {
@@ -10559,6 +10563,133 @@
     "any_pass": false
    },
    "record": "data:trackC/c9/2026-11-26-u2b/gate/expanse.json"
+  },
+  "c8pm.n": {
+   "value": 256,
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pm.n_tau": {
+   "value": 3,
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pm.early_late": {
+   "value": [
+    0.80859375,
+    1.3203125
+   ],
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pm.frac_control": {
+   "value": [
+    0.25555555555555554,
+    0.34444444444444444
+   ],
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pm.shift": {
+   "value": [
+    1.328125,
+    1.7109375
+   ],
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pm.R": {
+   "value": [
+    1.95703125,
+    1.9765625
+   ],
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pm.cells": {
+   "value": {
+    "M": "A above, within re-run spread",
+    "X": "A above, within re-run spread"
+   },
+   "record": "data:trackC/c8p/2026-12-02-m-u2/reading.json"
+  },
+  "c8pn.n": {
+   "value": 256,
+   "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
+  },
+  "c8pn.order1": {
+   "value": [
+    0.6171875,
+    1.13671875
+   ],
+   "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
+  },
+  "c8pn.order2": {
+   "value": [
+    0.85546875,
+    1.93359375
+   ],
+   "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
+  },
+  "c8pn.R": {
+   "value": [
+    2.08994140625,
+    2.31640625
+   ],
+   "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
+  },
+  "c8pn.R_n": {
+   "value": "early above late on both data orders",
+   "record": "data:trackC/c8p/2026-12-02-n1/reading.json"
+  },
+  "c8po.shared": {
+   "value": [
+    0.09765625,
+    0.62109375
+   ],
+   "record": "data:trackC/c8p/2026-12-02-o/reading.json"
+  },
+  "c8po.control": {
+   "value": [
+    0.90234375,
+    1.5078125
+   ],
+   "record": "data:trackC/c8p/2026-12-02-o/reading.json"
+  },
+  "c8po.R_o": {
+   "value": "early above late at shared steps on both data orders",
+   "record": "data:trackC/c8p/2026-12-02-o/reading.json"
+  },
+  "c8po.rise": {
+   "value": {
+    "BKup": 0.37109375,
+    "BKM": 0.16796875,
+    "BKX": 0.18359375,
+    "BKL": 0.0546875
+   },
+   "record": "data:trackC/c8p/2026-12-02-o/reading.json"
+  },
+  "c8pob.w": {
+   "value": {
+    "M": [
+     0.0625,
+     0.07421875
+    ],
+    "X": [
+     0.0703125,
+     0.08984375
+    ],
+    "M_R": [
+     -0.0234375,
+     0.01171875
+    ],
+    "X_R": [
+     -0.0546875,
+     -0.0546875
+    ]
+   },
+   "record": "data:trackC/c8p/2026-12-02-o/bound.json"
+  },
+  "c8pob.broken": {
+   "value": [
+    "M",
+    "X"
+   ],
+   "record": "data:trackC/c8p/2026-12-02-o/bound.json"
   }
  }
 }

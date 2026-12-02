@@ -620,7 +620,8 @@ proposed, not decided.
     **C8′ closed 2026-12-02 on the user's "continue on whatever's next"** (§3.98; `status-C.md`
     "C8′ on one page"); the C8 paper draft worded as (a); **(a) against (b), the paper's word,
     stays the user's** (`/challenge-pr` on #429).
-26. **After C8′: what opens next?** (`STATE.md` Blocked 200, proposed 2026-12-02 at C8′'s close.)
+26. **After C8′: what opens next?** (`STATE.md` Blocked 200, proposed 2026-12-02 at C8′'s close.) **Taken (a) 2026-12-02 on the user's "continue on whatever's next": C8's numbers keyed** (`status-C.md` "C8's numbers keyed").
+27. **After C8's numbers: what next?** (`STATE.md` Blocked 201, proposed 2026-12-02.)
 
 ## 11. What each phase gives the plan
 
