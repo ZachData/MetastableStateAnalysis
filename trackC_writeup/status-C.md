@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1), (n2) and (o) the age read unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `97c69143bb`
+- **Reviewed:** 2026-12-02 · body `d8b1eb8422`
 <!-- /phase-card -->
 
 ## Units
@@ -208,16 +208,20 @@ found on #426 and (n1)'s close-out carried to C8′'s harness list. None bit.
 |---|---|
 | a resume whose `resume.pt` already holds the last step marked the run done without the divergence check (`c8pn_train.py`) | `first_bad(losses, s0)`, shared with the loop, runs before `mark_done` on that path; a diverged window marks the run refused |
 | cached records skipped `check_readable` in `records` and `read` (`c8pn.py`) | `readable(arm, s)` before any cached record of a new arm's step, and in `per_item_S` |
-| `code_sha` covered `c8pn.py` and its rules, not the producers (`c2_dose`, `c8pk_rules`, `c4pdf_read`, `core.metrics`) | each new record carries `deps` (those, `c4pdf_rules`, `c8pm.py`, `c8pm_rules.py`) and a cached one is read only under the same; (n1) U1's records, made before, are accepted only with their code `87209d5ba649` and while the four producers (n1)'s `reading.json` recorded are unchanged (`LEGACY`) |
+| `code_sha` covered `c8pn.py` and its rules, not the producers (`c2_dose`, `c8pk_rules`, `c4pdf_read`, `core.metrics`) | each new record carries `deps` (those, `c4pdf_rules`, `c8pm.py`, `c8pm_rules.py`) and a cached one is read only under the same; (n1) U1's records, made before, are accepted only with their code `87209d5ba649` and while all seven producers are as they were then (`LEGACY`: four from (n1)'s `reading.json`, three that git shows unchanged since before (n1)'s records; `/challenge-pr` on #432, finding 1) |
 
 Editing `c8pn.py` changes its `code_sha`, which would otherwise make every (n1) record unreadable,
 because records refuse other code. `LEGACY` is what keeps them readable, and only under their
 recorded producers. **Check:** `c8pn read` re-run on (n1)'s records in a scratch directory
 reproduces `reading.json` in every field but `code` and `deps`. The pinned `reading.json`
-(`39873f8ac5c4`, which (o) reads) is untouched. Tests: `tests/test_trackC_c8pn.py`, three new (21
-pass). `c8pn_train.py`'s `codes()` changed, so its finished runs' `resume.pt` would refuse a resume.
+(`39873f8ac5c4`, which (o) reads) is untouched. Tests: `tests/test_trackC_c8pn.py`, five new (23 pass), two of them on the call sites: the
+resume branch (`finish_if_done`) and both readers refusing before any record is opened. After
+`/challenge-pr` on #432 (finding 2), `c8po.counts` also calls `readable`. Re-run in scratch, both
+`c8pn read` and `c8po read` reproduce their pinned readings but for `code` and `deps`. `c8pn_train.py`'s `codes()` changed, so its finished runs' `resume.pt` would refuse a resume.
 Nothing resumes them: all three arms are done. **Still on C8′'s list:** #392's holes and the
-divergence hole in the other trainers.
+divergence hole in the other trainers. The next trainer forked from these should take the done-path
+check into `core/train_guard`, not copy it (finding 3): this one cannot run on the finished arms,
+whose `resume.pt` now refuses the changed code.
 
 ## C8's numbers keyed (2026-12-02)
 

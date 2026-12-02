@@ -66,7 +66,10 @@ def counts(root: Path, code: str, ck: Path, arm: str, items, taus) -> dict:
     """C[τ]: (items, 6) per-state outside counts, columns in ``ro.steps(arm)`` order."""
     from core.metrics import energy_violation_severity
     from trackC_writeup import c8pk_rules as pk
+    from trackC_writeup import c8pn as cn
     st = ro.steps(arm)
+    for s in st:
+        cn.readable(arm, s)          # a new arm's step needs a clean finish (/challenge-pr on #432, finding 2)
     C = {k: np.zeros((len(items), len(st)), int) for k in taus}
     for j, it in enumerate(items):
         for i, s in enumerate(st):

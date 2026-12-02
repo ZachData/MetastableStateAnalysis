@@ -45,11 +45,15 @@ CKPT = {**{a: cm.CKPT[a] for a in ("BKM", "BKX", "BKL")}, **{a: nt.ROOT / a for 
 KA_N = 8
 #: the producers a record depends on beyond this file and its rules (C8′'s harness list, #426)
 DEPS = cm.DEPS + ("trackC_writeup/c8pm.py", "trackC_writeup/c8pm_rules.py", "trackC_writeup/c4pdf_read.py")
-#: (n1) U1's records (2026-12-02), made before records carried ``deps``: their code, and the
-#: producers (n1)'s `reading.json` recorded (`39873f8ac5c4`)
+#: (n1) U1's records (2026-12-02), made before records carried ``deps``: their code, and every
+#: producer in ``DEPS`` as it was then. The first four are what (n1)'s `reading.json`
+#: (`39873f8ac5c4`) recorded; the last three it did not record, and git shows them unchanged from
+#: before (n1)'s records (`c949b09`) to this pin (last change `eab54f9`; /challenge-pr on #432, 1)
 LEGACY = {"code": "87209d5ba649",
           "deps": {"trackC_writeup/c2_dose.py": "4fe4da48bcfd", "core/metrics.py": "efe4de85d5e3",
-                   "trackC_writeup/c8pk_rules.py": "9be00c71a095", "trackC_writeup/c4pdf_rules.py": "e086bf4331d0"}}
+                   "trackC_writeup/c8pk_rules.py": "9be00c71a095", "trackC_writeup/c4pdf_rules.py": "e086bf4331d0",
+                   "trackC_writeup/c8pm.py": "2b23b7893425", "trackC_writeup/c8pm_rules.py": "b4e5daa0a90c",
+                   "trackC_writeup/c4pdf_read.py": "71a326256a75"}}
 
 
 class C8pnRefused(RuntimeError):
@@ -179,7 +183,7 @@ def records(a) -> int:
 
 def producers_ok(rec: dict) -> bool:
     """The record was made with today's producers: its own ``deps``, or, for (n1) U1's records,
-    the pinned legacy code with every producer (n1) recorded unchanged."""
+    the pinned legacy code with every producer unchanged since they were made."""
     if "deps" in rec:
         return rec.get("code") == code_sha() and rec["deps"] == deps()
     now = {f: cm.file_sha(f) for f in LEGACY["deps"]}

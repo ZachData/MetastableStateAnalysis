@@ -737,5 +737,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #430's row is cumulative with #428's and #429's (one session on the user's "continue … for minimum 3hrs"); its own share is the difference from #429's row.
 | 2026-12-02 | C8's paragraph ready for paper_check (tooling; /challenge-pr on #431 answered; cumulative over this session, #428-#430 included) · subagents: general-purpose opus-5-5 4.5M | 170 | 355k | 39.1M | 78k | #431 |
 - #431's row is cumulative with #428–#430's (one session); its own share is the difference from #430's row.
-| 2026-12-02 | c8pn's harness holes (code; cumulative over this session, #428-#431 included) · subagents: general-purpose opus-5-5 4.5M | 189 | 378k | 46.0M | 82k | #432 |
+| 2026-12-02 | c8pn's harness holes (code; /challenge-pr on #432 answered; cumulative over this session, #428-#431 included) · subagents: general-purpose opus-5-5 5.9M | 195 | 389k | 48.4M | 83k | #432 |
 - #432's row is cumulative with #428–#431's (one session); its own share is the difference from #431's row.

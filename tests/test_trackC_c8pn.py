@@ -129,3 +129,35 @@ def test_cached_records_still_need_a_clean_finish(tmp_path, monkeypatch):
     tg.mark_done(tmp_path / "BKM_R", 352)
     cn.readable("BKM_R", 352)
     cn.readable("BKM", 352)                                   # a reused arm has no done.json to check
+
+
+def test_finish_if_done_checks_divergence_before_done(tmp_path):
+    """The resume branch itself (/challenge-pr on #432, finding 4)."""
+    from core import train_guard as tg
+    from trackC_writeup import c4_train as ct
+    from trackC_writeup import c8pn_train as nt
+    factor, run = ct.DIVERGE
+    d = tmp_path / "arm"
+    d.mkdir()
+    assert nt.finish_if_done(d, "BKM_R", [1.0] * 10, 256, 300, 352) is False
+    with pytest.raises(tg.TrainRefused):
+        nt.finish_if_done(d, "BKM_R", [1.0] * 200 + [factor * 10] * run, 256, 352, 352)
+    assert tg.refusal(d)["first_bad"] == 457
+    ok = tmp_path / "ok"
+    ok.mkdir()
+    assert nt.finish_if_done(ok, "BKM_R", [1.0] * 96, 256, 352, 352) is True
+    tg.check_readable(ok, 352)
+
+
+def test_readers_call_readable_before_reading(tmp_path, monkeypatch):
+    """per_item_S (c8pn) and counts (c8po) refuse a new arm without a clean finish before opening
+    any record (/challenge-pr on #432, finding 4)."""
+    from core import train_guard as tg
+    from trackC_writeup import c8pn as cn
+    from trackC_writeup import c8po as co
+    monkeypatch.setitem(cn.CKPT, "BKL_R", tmp_path / "BKL_R")
+    (tmp_path / "BKL_R").mkdir()
+    with pytest.raises(tg.TrainRefused):
+        cn.per_item_S(tmp_path / "nowhere", "BKL_R", ["k"], ["0.0001"], {})
+    with pytest.raises(tg.TrainRefused):
+        co.counts(tmp_path / "nowhere", "code", tmp_path / "BKL_R", "BKL_R", [], ["0.0001"])
