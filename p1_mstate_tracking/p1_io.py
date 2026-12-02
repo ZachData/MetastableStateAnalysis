@@ -982,9 +982,15 @@ def load_fiedler_vecs(run_dir):
 #   4. None if nothing matches
 # ===========================================================================
 # Variant tags run_1.py appends between model and prompt: ALBERT snapshot
-# depth ("48iter") and sublayer streams ("attn"/"ffn"). Anything else in
-# that position is a different model, not a variant of this one.
-_VARIANT_TAG_RE = re.compile(r"^(?:\d+iter|attn|ffn)$")
+# depth ("48iter"). Anything else in that position is a different model, not
+# a variant of this one. Sublayer streams are NOT variant tags: run_1 writes
+# them as "{model}_attn_{prompt}" (the "@" of "{model}@attn" becomes "_",
+# run_1.py's sub_stem), and a lookup for "{model}@attn" matches them exactly
+# through its own stem. Counting "attn"/"ffn" here made a base-model lookup
+# see the stream dir as exact too, so the pick fell to mtime and
+# test_sublayer_stream_not_returned_for_base_model flaked when both dirs
+# shared an instant (CI on #386, 2026-11-26).
+_VARIANT_TAG_RE = re.compile(r"^\d+iter$")
 
 
 def _norm(s: str) -> str:
@@ -1029,7 +1035,8 @@ def _exact_run_match(dirname: str, stem: str, prompt_key: str) -> bool:
 
 
 def _newest(dirs):
-    return sorted(dirs, key=lambda p: p.stat().st_mtime)[-1]
+    """Newest by mtime; on a tie the last by name, so the pick never rests on listing order."""
+    return sorted(dirs, key=lambda p: (p.stat().st_mtime, p.name))[-1]
 
 
 def _resolve_inexact(candidates, stem, prompt_key, model_name):
@@ -1091,7 +1098,17 @@ def find_phase1_run_dir(
 
     exact = [d for d in subdirs if _exact_run_match(d.name, stem_under, prompt_key)]
     if exact:
-        return _newest(exact)
+        chosen = _newest(exact)
+        if len(exact) > 1:
+            # e.g. a bare ALBERT lookup with several "_{N}iter_" snapshots: the pick is by mtime,
+            # so say so rather than return one silently (#414 review, finding 3)
+            warnings.warn(
+                f"find_phase1_run_dir: {len(exact)} exact run directories for "
+                f"({model_name!r}, {prompt_key!r}); using the newest, {chosen.name!r}, "
+                f"from {sorted(d.name for d in exact)}. Name the variant to pick another.",
+                stacklevel=2,
+            )
+        return chosen
 
     for stem_form in (stem_hyphen, stem_under):
         loose = [d for d in subdirs
