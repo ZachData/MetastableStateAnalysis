@@ -2567,6 +2567,15 @@ persisted to a file and read again; the 2026-10-01 fix (a byte cap) was never bu
 log, context re-read is 1.54B tokens against 7.6M of tool output (200×; 127k per call on average
 from 2026-10-13, read from `docs/cost_log.md`). The byte cap and a
 per-read attribution in `tools/session_cost.py` are now `docs/ROADMAP.md` §5 rows.
+2026-12-02 (`claude/state-slim`): a third time, worse: `STATE.md` at 150 lines and **212 kB** (the
+"Last updated" line alone 58k characters, an append-only diary inside one line; 143 decided Blocked
+items kept with their full option text). The hook's output was cut to a preview, each session paid
+≈ 55k tokens to start, and the preview warned that `./STATE.md` may lag. Six weeks as a ROADMAP row
+did not build the cap; each unit's Stop step 1 ("overwrite what changed") prepended instead. ✅ Fixed
+here: history moved verbatim to `docs/state_log.md` (checked: every removed span is in the log),
+STATE 44 kB, and `tools/lint_repo.py` rule 6 now caps bytes too (48 kB STATE, 10 kB CLAUDE.md), so
+`check.sh` fails the next prepend. Rule: a cap must bound the quantity it exists for (here tokens),
+not a proxy the writer can route around (lines).
 
 ## 10. Tangents: interesting findings that hijack the plan
 
