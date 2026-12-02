@@ -8,8 +8,13 @@ runner writes through one writer that refuses that; checked 2026-12-02, none doe
     git ls-files '*.py' | grep -v '^tests/\\|^archive/\\|^tools/' | xargs grep -l 'json\\.dump'
     # 193 modules; and 1 module outside core/artifacts.py calls validate_artifact(
 
-Existing runners are not migrated: editing them moves the code hashes that registered instruments
-and records pin. **New runners write through `write_record`** (STATE "Map").
+That command counts any `json.dump` text, printing included. `tools/lint_repo.py` rule 11 counts
+file writes (`json.dump(`, `write_text(json.dumps(`, `.write(json.dumps(`) outside `scripts/` and
+`data/` too; its frozen list, `tools/json_writers_allowlist.cfg`, is the count that governs.
+Existing runners are not migrated where editing them moves the code hashes that registered
+instruments and records pin (most of the list, not all; its header). **New runners write through
+`write_record`** (STATE "Map"); a write that is not a record (a JSONL log, a marker) carries
+`# json-writer: <reason>` on its line.
 
     from core.records import write_record
     write_record(out / "reading.json", body,

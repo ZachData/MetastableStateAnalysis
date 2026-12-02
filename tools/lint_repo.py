@@ -648,21 +648,39 @@ def rule_lit_index_rows(lint: Linter) -> None:
 RULE_11_WHY = """\
 LESSONS.md lesson 2: a missing input makes code write a well-formed but empty,
 zero or NaN record that reads as a result. core/records.write_record refuses
-that (2026-12-02), but 193 modules already write JSON directly and their code
-hashes are pinned, so they are frozen in tools/json_writers_allowlist.cfg. A
-module not on that list that writes JSON (`json.dump(` or `write_text(json.dumps`)
-must import core.records, so every new runner's records are checked at write
-time (/challenge-pr on #416, finding 4). tests/, tools/, scripts/ and archive/
-are exempt. Never add a new module to the allowlist to silence this."""
+that (2026-12-02). Every direct JSON write (`json.dump(`, `write_text(json.dumps(`,
+`.write(json.dumps(`) in a module outside tests/, tools/, scripts/, archive/ and
+data/ (tooling, not runners; data/ is untracked output) is a finding unless
+(i) its line carries `# json-writer: <reason>` (a JSONL log, a marker, a config:
+something write_record's one-object, must-have-numbers form does not fit), or
+(ii) the module is in tools/json_writers_allowlist.cfg with at most the listed
+number of unmarked writes. The allowlist is the modules that wrote JSON when the
+rule landed; it may only shrink: a stale entry, a count above the module's
+writes, or more entries than _JSON_ALLOWLIST_MAX is a finding. Never add to it
+(/challenge-pr on #416 finding 4, on #421 findings 1-5)."""
 
 JSON_ALLOWLIST = "tools/json_writers_allowlist.cfg"
-_JSON_WRITE = re.compile(r"\bjson\.dump\(|write_text\(\s*json\.dumps\(")
+_JSON_ALLOWLIST_MAX = 167          # entries when frozen (2026-12-02); lower it as entries go, never raise
+_JSON_WRITE = re.compile(r"\bjson\.dump\(|write_text\(\s*json\.dumps\(|\.write\(\s*json\.dumps\(")
+_JSON_PRAGMA = re.compile(r"#\s*json-writer:(.*)$")
 _JSON_EXEMPT = frozenset({"tests", "tools", "scripts", "archive", "data"})
 
 
-def json_writer_modules(paths) -> list[str]:
-    """Repo-relative .py paths outside the exempt dirs that write JSON directly."""
+def json_writes(text: str) -> list[tuple[int, str | None]]:
+    """(line, pragma reason or None) for each direct JSON write; the line is where the call starts,
+    so a call split over lines is found and placed (/challenge-pr on #421, finding 2)."""
+    lines = text.splitlines()
     out = []
+    for m in _JSON_WRITE.finditer(text):
+        n = text.count("\n", 0, m.start()) + 1
+        pm = _JSON_PRAGMA.search(lines[n - 1]) if n <= len(lines) else None
+        out.append((n, pm.group(1).strip() if pm else None))
+    return out
+
+
+def json_writer_modules(paths) -> dict[str, int]:
+    """Repo-relative .py path -> number of unmarked direct JSON writes, outside the exempt dirs."""
+    out = {}
     for p in paths:
         rel = p.relative_to(ROOT).as_posix()
         if not rel.endswith(".py") or rel.split("/", 1)[0] in _JSON_EXEMPT or rel == "core/records.py":
@@ -671,29 +689,65 @@ def json_writer_modules(paths) -> list[str]:
             text = p.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
-        if _JSON_WRITE.search(text):
-            out.append(rel)
-    return sorted(out)
+        n = sum(1 for _, why in json_writes(text) if why is None)
+        if n:
+            out[rel] = n
+    return dict(sorted(out.items()))
+
+
+def read_json_allowlist() -> dict[str, int]:
+    allow_p = ROOT / JSON_ALLOWLIST
+    allow = {}
+    if allow_p.is_file():
+        for l in allow_p.read_text(encoding="utf-8").splitlines():
+            if l.strip() and not l.startswith("#"):
+                rel, _, n = l.strip().partition(" ")
+                allow[rel] = int(n) if n.strip() else 0
+    return allow
 
 
 def rule_json_writer(lint: Linter) -> None:
     tracked = _tracked()
     paths = tracked if tracked is not None else list(_walk(frozenset()))
+    allow = read_json_allowlist()
     allow_p = ROOT / JSON_ALLOWLIST
-    allow = set()
-    if allow_p.is_file():
-        allow = {l.strip() for l in allow_p.read_text(encoding="utf-8").splitlines()
-                 if l.strip() and not l.startswith("#")}
-    for rel in json_writer_modules(paths):
-        if rel in allow:
+    if len(allow) > _JSON_ALLOWLIST_MAX:
+        lint.error("json-writer", allow_p, 1,
+                   f"{len(allow)} entries, above the frozen {_JSON_ALLOWLIST_MAX}: the allowlist only shrinks")
+    counts = json_writer_modules(paths)
+    for p in paths:
+        rel = p.relative_to(ROOT).as_posix()
+        if not rel.endswith(".py") or rel.split("/", 1)[0] in _JSON_EXEMPT or rel == "core/records.py":
             continue
-        text = (ROOT / rel).read_text(encoding="utf-8")
-        if re.search(r"\bcore\.records\b|from core import records", text):
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
             continue
-        line = next(i for i, l in enumerate(text.splitlines(), 1) if _JSON_WRITE.search(l))
-        lint.error("json-writer", ROOT / rel, line,
-                   "writes JSON without core.records.write_record; new modules write records "
-                   "through it (LESSONS.md 2), and the allowlist is frozen")
+        writes = json_writes(text)
+        for line, why in writes:
+            if why is not None and not why:
+                lint.error("json-writer", p, line, "`# json-writer:` needs a reason after the colon")
+        bare = [line for line, why in writes if why is None]
+        if not bare:
+            continue
+        cap = allow.get(rel, 0)
+        if len(bare) <= cap:
+            continue
+        if rel not in allow:
+            for line in bare:
+                lint.error("json-writer", p, line,
+                           "direct JSON write: use core.records.write_record, or mark the line "
+                           "`# json-writer: <reason>` if it is not a record (LESSONS.md 2)")
+        else:
+            lint.error("json-writer", p, bare[cap],
+                       f"{len(bare)} unmarked JSON writes, the allowlist freezes {cap}: write the new one "
+                       "through core.records.write_record or mark it `# json-writer: <reason>`")
+    for rel, cap in allow.items():
+        have = counts.get(rel, 0)
+        if have < cap:
+            lint.error("json-writer", allow_p, 1,
+                       f"{rel}: {have} unmarked JSON writes, the entry says {cap}; "
+                       + ("remove the entry" if have == 0 else f"lower it to {have}") + " (the list only shrinks)")
 
 
 RULES = [
