@@ -546,6 +546,11 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   Blocked item updates that item and the status line that names the thing acted on, in the
   same commit; and a check that finds something gone searches `git log` for why before
   writing a cause.**
+- 2026-12-02 (CodeRabbit on #426): Blocked 197's recommended option (a) put "C4′ (e)" beside the
+  paper as new work (≲ 1 GPU-h), but (e) closed 2026-11-23 (ROADMAP §8 C4′'s closing line,
+  `PROJECT.md` §3.87). The option was written from the row's candidate list, not its status
+  line. Fixed at (n1)'s close-out. Rule: **an option that names a ROADMAP item quotes that row's
+  current status (open, closed, dropped) before pricing it.**
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -3305,6 +3310,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   so hashing the named file would not match. Each cost one more 24-min re-make. Rule: **a
   registered instrument names every file on the path from input to label, each hash labelled with
   what it covers, and no test reads the live registry**.
+- 2026-12-02, C8′ (n1) (#426). The reply to `/challenge-pr` said "I also replaced 'at least partly
+  that floor' with the multiplicative account" and "none is open from my side"; the sentence
+  stayed (the new paragraph was added below it), and CodeRabbit's ten findings on the same PR
+  had no reply. CodeRabbit flagged the sentence; the close-out fixed it and answered the ten.
+  Rule: **a reply that says "replaced X" greps the pushed tree for X first, and "none open"
+  counts every reviewer's threads, not only the one being answered.**
 
 ## 12. Deleted, then needed
 
