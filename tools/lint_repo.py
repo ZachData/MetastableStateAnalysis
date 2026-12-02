@@ -645,6 +645,57 @@ def rule_lit_index_rows(lint: Linter) -> None:
                    f"'{lit_ledger.INDEX_SECTION}' naming `{rel}`")
 
 
+RULE_11_WHY = """\
+LESSONS.md lesson 2: a missing input makes code write a well-formed but empty,
+zero or NaN record that reads as a result. core/records.write_record refuses
+that (2026-12-02), but 193 modules already write JSON directly and their code
+hashes are pinned, so they are frozen in tools/json_writers_allowlist.cfg. A
+module not on that list that writes JSON (`json.dump(` or `write_text(json.dumps`)
+must import core.records, so every new runner's records are checked at write
+time (/challenge-pr on #416, finding 4). tests/, tools/, scripts/ and archive/
+are exempt. Never add a new module to the allowlist to silence this."""
+
+JSON_ALLOWLIST = "tools/json_writers_allowlist.cfg"
+_JSON_WRITE = re.compile(r"\bjson\.dump\(|write_text\(\s*json\.dumps\(")
+_JSON_EXEMPT = frozenset({"tests", "tools", "scripts", "archive", "data"})
+
+
+def json_writer_modules(paths) -> list[str]:
+    """Repo-relative .py paths outside the exempt dirs that write JSON directly."""
+    out = []
+    for p in paths:
+        rel = p.relative_to(ROOT).as_posix()
+        if not rel.endswith(".py") or rel.split("/", 1)[0] in _JSON_EXEMPT or rel == "core/records.py":
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            continue
+        if _JSON_WRITE.search(text):
+            out.append(rel)
+    return sorted(out)
+
+
+def rule_json_writer(lint: Linter) -> None:
+    tracked = _tracked()
+    paths = tracked if tracked is not None else list(_walk(frozenset()))
+    allow_p = ROOT / JSON_ALLOWLIST
+    allow = set()
+    if allow_p.is_file():
+        allow = {l.strip() for l in allow_p.read_text(encoding="utf-8").splitlines()
+                 if l.strip() and not l.startswith("#")}
+    for rel in json_writer_modules(paths):
+        if rel in allow:
+            continue
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if re.search(r"\bcore\.records\b|from core import records", text):
+            continue
+        line = next(i for i, l in enumerate(text.splitlines(), 1) if _JSON_WRITE.search(l))
+        lint.error("json-writer", ROOT / rel, line,
+                   "writes JSON without core.records.write_record; new modules write records "
+                   "through it (LESSONS.md 2), and the allowlist is frozen")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -656,6 +707,7 @@ RULES = [
     ("phase-card",            rule_phase_cards,              RULE_8_WHY),
     ("pyproject-packages",    rule_pyproject_packages,       RULE_9_WHY),
     ("lit-index-row",         rule_lit_index_rows,           RULE_10_WHY),
+    ("json-writer",           rule_json_writer,              RULE_11_WHY),
 ]
 
 

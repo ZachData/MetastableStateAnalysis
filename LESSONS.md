@@ -885,7 +885,8 @@ shared writer refuses at write time: none (193 modules call `json.dump` directly
 code: `core/records.write_record` refuses a missing (`None`), empty, non-finite or constant
 required value, per child with `require_each`, and writes its counts as `_populated`.
 ⚠️ Existing runners are not migrated (their code hashes are pinned by registered instruments);
-the next runner written uses it.
+the next runner written uses it, ✅ enforced by `tools/lint_repo.py` rule 11 (`json-writer`; the
+158 direct writers frozen in `tools/json_writers_allowlist.cfg`).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
