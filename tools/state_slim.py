@@ -14,6 +14,7 @@ dry run's list before applying (#413, Worth challenging 2).
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import sys
 from pathlib import Path
@@ -57,13 +58,16 @@ def split_blocked(lines: list[str]) -> tuple[list[str], list[str], list[str]]:
     return out[:start + 1] + body + [""] + out[end:], moved, kept
 
 
-def verify(old: list[str], new: list[str], log: str) -> list[str]:
+def verify(old: list[str], new: list[str], log: str, old_log: str = "") -> list[str]:
     """Each line of OLD not in NEW, minus the spans present in LOG, must survive chunk by chunk
     (split at " · " and "|") somewhere in NEW, since kept items may move between lines. Text
     added in NEW (pointers, closure markers) is allowed; text missing from both is reported, and
     so is any line the unit overwrote on purpose (the caller reads the list)."""
     bad = []
-    pool = [x.strip() for x in re.split(r"\n\n+", log) if x.strip()]
+    before = {x.strip() for x in re.split(r"\n\n+", old_log) if x.strip()}
+    # only text the move added to the log excuses a removal (CodeRabbit on #416: older history
+    # that happens to hold the same text must not)
+    pool = [x.strip() for x in re.split(r"\n\n+", log) if x.strip() and x.strip() not in before]
     newset = set(new)
     whole = _norm(" ".join(new))
     for line in old:
@@ -87,10 +91,11 @@ def main(argv=None) -> int:
     v = sub.add_parser("verify")
     v.add_argument("old")
     v.add_argument("new")
+    v.add_argument("--old-log", help="the log before the move; only text added since excuses a removal")
     a = ap.parse_args(argv)
     if a.cmd == "verify":
         bad = verify(Path(a.old).read_text().split("\n"), Path(a.new).read_text().split("\n"),
-                     LOG.read_text())
+                     LOG.read_text(), Path(a.old_log).read_text() if a.old_log else "")
         print(f"{len(bad)} line(s) lost text" + "".join(f"\n  {x}" for x in bad))
         return 1 if bad else 0
     old = STATE.read_text().split("\n")
@@ -105,12 +110,14 @@ def main(argv=None) -> int:
     if SECTION not in log:
         sys.exit(f"REFUSE: {LOG} has no '{SECTION}' section")
     k = log.index("\n\n", log.index("in STATE.\n", log.index(SECTION)))
-    LOG.write_text(log[:k] + "".join("\n\n" + x for x in moved) + log[k:])
-    STATE.write_text("\n".join(new))
-    log = LOG.read_text()
-    missing = [x[:80] for x in moved if x not in log]
-    if missing:
-        sys.exit(f"REFUSE: {len(missing)} moved item(s) not found in the log: {missing}")
+    new_log = log[:k] + "".join("\n\n" + x for x in moved) + log[k:]
+    bad = verify(old, new, new_log, log)            # checked before anything is written
+    if bad:
+        sys.exit(f"REFUSE: the move would lose text from {len(bad)} line(s): {bad[:3]}")
+    for target, text in ((LOG, new_log), (STATE, "\n".join(new))):
+        tmp = target.with_name(target.name + ".slim.tmp")
+        tmp.write_text(text)
+        os.replace(tmp, target)
     print(f"moved; STATE.md now {STATE.stat().st_size} bytes")
     return 0
 

@@ -17,7 +17,7 @@ def test_a_populated_record_is_written_with_its_counts(tmp_path):
     body = json.loads(p.read_text())
     assert body["S"] == GOOD["S"]
     assert body["_populated"]["S"] == {"n": 7, "n_missing": 0, "n_finite": 7, "n_unique": 4}
-    assert not (tmp_path / "sub" / "r.json.tmp").exists()
+    assert [x.name for x in (tmp_path / "sub").iterdir()] == ["r.json"]   # no temp file left
 
 
 @pytest.mark.parametrize("bad, why", [
@@ -81,3 +81,8 @@ def test_a_record_that_checks_nothing_is_refused(tmp_path):
         write_record(tmp_path / "r.json", GOOD)
     with pytest.raises(RecordRefused, match="reserved"):
         write_record(tmp_path / "r.json", {**GOOD, "_populated": {}}, require=("S",))
+
+
+def test_large_integers_stay_distinct():
+    """CodeRabbit on #416: float() merges 2**53 and 2**53 + 1, which read as constant."""
+    assert populated({"S": [2**53, 2**53 + 1]}, ("S",))["S"]["n_unique"] == 2

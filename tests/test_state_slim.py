@@ -32,3 +32,11 @@ def test_verify_catches_a_dropped_span():
     log = "\n\n".join(moved)
     assert state_slim.verify(STATE, new, log) == []
     assert state_slim.verify(STATE, new, "\n\n".join(moved[:1])) != []
+
+
+def test_verify_does_not_excuse_text_that_was_already_in_the_log():
+    """CodeRabbit on #416: a dropped line whose text sits in older history must still be lost."""
+    old, new = ["a", "kept line", "dropped line"], ["a", "kept line"]
+    history = "older\n\ndropped line"
+    assert state_slim.verify(old, new, history) == []                 # excused by old history
+    assert state_slim.verify(old, new, history, old_log=history) != []  # not once history is known
