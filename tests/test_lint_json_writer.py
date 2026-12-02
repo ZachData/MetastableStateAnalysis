@@ -13,11 +13,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
 import lint_repo  # noqa: E402
 
 
-def _run(tmp_path, monkeypatch, files: dict, allow=(), cap=None):
+def _run(tmp_path, monkeypatch, files: dict, allow=(), cap=None, writes=None):
     monkeypatch.setattr(lint_repo, "ROOT", tmp_path)
     monkeypatch.setattr(lint_repo, "_tracked", lambda: None)
     if cap is not None:
         monkeypatch.setattr(lint_repo, "_JSON_ALLOWLIST_MAX", cap)
+    if writes is not None:
+        monkeypatch.setattr(lint_repo, "_JSON_ALLOWLIST_WRITES", writes)
     for rel, text in files.items():
         p = tmp_path / rel
         p.parent.mkdir(parents=True, exist_ok=True)
@@ -75,14 +77,24 @@ def test_an_allowlisted_module_cannot_gain_a_write(tmp_path, monkeypatch):
     assert _run(tmp_path, monkeypatch, {"a/old.py": two}, ("a/old.py 1",)) == [("a/old.py", 5)]
 
 
-@pytest.mark.parametrize("files, allow, cap", [
-    ({}, ("a/gone.py 1",), None),                          # stale: the module no longer writes
-    ({"a/old.py": WRITES}, ("a/old.py 2",), None),         # count above the module's writes
-    ({"a/old.py": WRITES}, ("a/old.py 1", "a/x.py 0"), 1),  # more entries than the frozen max
+TWO = WRITES + "    json.dump(x, open(p + '2', 'w'))\n"
+
+
+@pytest.mark.parametrize("files, allow, cap, writes", [
+    ({}, ("a/gone.py 1",), None, None),                            # stale: the module no longer writes
+    ({"a/old.py": WRITES}, ("a/old.py 2",), None, None),           # count above the module's writes
+    ({"a/old.py": WRITES}, ("a/old.py 1", "a/x.py 0"), 9, None),   # a zero entry is stale too
+    ({"a/old.py": WRITES}, ("a/old.py 1", "a/y.py 1"), 1, 9),      # more entries than the frozen max
+    ({"a/old.py": TWO}, ("a/old.py 2",), 9, 1),                    # a raised count (#422 finding 1)
 ])
-def test_the_allowlist_only_shrinks(tmp_path, monkeypatch, files, allow, cap):
-    found = _run(tmp_path, monkeypatch, files, allow, cap)
+def test_the_allowlist_only_shrinks(tmp_path, monkeypatch, files, allow, cap, writes):
+    found = _run(tmp_path, monkeypatch, files, allow, cap, writes)
     assert found and all(rel == AL for rel, _ in found)
+
+
+def test_a_malformed_entry_is_a_finding_not_a_crash(tmp_path, monkeypatch):
+    found = _run(tmp_path, monkeypatch, {"a/old.py": WRITES}, ("a/old.py one",))
+    assert (AL, 2) in found and ("a/old.py", 4) in found        # the entry is not honoured
 
 
 def test_the_real_tree_passes():
@@ -92,5 +104,7 @@ def test_the_real_tree_passes():
 
 
 def test_the_real_allowlist_is_at_its_frozen_max():
-    """Lowering the max when an entry goes is part of removing it."""
-    assert len(lint_repo.read_json_allowlist()) == lint_repo._JSON_ALLOWLIST_MAX
+    """Lowering both constants when an entry goes or a count drops is part of that change."""
+    allow = lint_repo.read_json_allowlist()
+    assert len(allow) == lint_repo._JSON_ALLOWLIST_MAX
+    assert sum(allow.values()) == lint_repo._JSON_ALLOWLIST_WRITES

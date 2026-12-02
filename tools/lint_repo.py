@@ -654,13 +654,16 @@ data/ (tooling, not runners; data/ is untracked output) is a finding unless
 (i) its line carries `# json-writer: <reason>` (a JSONL log, a marker, a config:
 something write_record's one-object, must-have-numbers form does not fit), or
 (ii) the module is in tools/json_writers_allowlist.cfg with at most the listed
-number of unmarked writes. The allowlist is the modules that wrote JSON when the
-rule landed; it may only shrink: a stale entry, a count above the module's
-writes, or more entries than _JSON_ALLOWLIST_MAX is a finding. Never add to it
+number of unmarked writes. The marker goes on the line where the call starts.
+The allowlist is the modules that wrote JSON when the rule landed; it may only
+shrink: a stale or zero entry, a count above the module's writes, more entries
+than _JSON_ALLOWLIST_MAX or more summed writes than _JSON_ALLOWLIST_WRITES is a
+finding (so a raised count fails too). Never add to it
 (/challenge-pr on #416 finding 4, on #421 findings 1-5)."""
 
 JSON_ALLOWLIST = "tools/json_writers_allowlist.cfg"
 _JSON_ALLOWLIST_MAX = 167          # entries when frozen (2026-12-02); lower it as entries go, never raise
+_JSON_ALLOWLIST_WRITES = 376       # their summed counts when frozen; lower it with them, never raise
 _JSON_WRITE = re.compile(r"\bjson\.dump\(|write_text\(\s*json\.dumps\(|\.write\(\s*json\.dumps\(")
 _JSON_PRAGMA = re.compile(r"#\s*json-writer:(.*)$")
 _JSON_EXEMPT = frozenset({"tests", "tools", "scripts", "archive", "data"})
@@ -695,25 +698,36 @@ def json_writer_modules(paths) -> dict[str, int]:
     return dict(sorted(out.items()))
 
 
-def read_json_allowlist() -> dict[str, int]:
+def read_json_allowlist(bad: list | None = None) -> dict[str, int]:
+    """path -> frozen count; a line without a whole-number count goes to `bad` as (line no, text)."""
     allow_p = ROOT / JSON_ALLOWLIST
     allow = {}
     if allow_p.is_file():
-        for l in allow_p.read_text(encoding="utf-8").splitlines():
+        for i, l in enumerate(allow_p.read_text(encoding="utf-8").splitlines(), 1):
             if l.strip() and not l.startswith("#"):
                 rel, _, n = l.strip().partition(" ")
-                allow[rel] = int(n) if n.strip() else 0
+                if n.strip().isdigit():
+                    allow[rel] = int(n)
+                elif bad is not None:
+                    bad.append((i, l))
     return allow
 
 
 def rule_json_writer(lint: Linter) -> None:
     tracked = _tracked()
     paths = tracked if tracked is not None else list(_walk(frozenset()))
-    allow = read_json_allowlist()
+    bad: list = []
+    allow = read_json_allowlist(bad)
     allow_p = ROOT / JSON_ALLOWLIST
+    for i, l in bad:
+        lint.error("json-writer", allow_p, i, f"`{l.strip()}`: an entry is `<path> <count>`")
     if len(allow) > _JSON_ALLOWLIST_MAX:
         lint.error("json-writer", allow_p, 1,
                    f"{len(allow)} entries, above the frozen {_JSON_ALLOWLIST_MAX}: the allowlist only shrinks")
+    if sum(allow.values()) > _JSON_ALLOWLIST_WRITES:
+        lint.error("json-writer", allow_p, 1,
+                   f"{sum(allow.values())} summed writes, above the frozen {_JSON_ALLOWLIST_WRITES}: "
+                   "a count was raised; the allowlist only shrinks")
     counts = json_writer_modules(paths)
     for p in paths:
         rel = p.relative_to(ROOT).as_posix()
@@ -740,11 +754,12 @@ def rule_json_writer(lint: Linter) -> None:
                            "`# json-writer: <reason>` if it is not a record (LESSONS.md 2)")
         else:
             lint.error("json-writer", p, bare[cap],
-                       f"{len(bare)} unmarked JSON writes, the allowlist freezes {cap}: write the new one "
-                       "through core.records.write_record or mark it `# json-writer: <reason>`")
+                       f"{len(bare)} unmarked JSON writes (lines {', '.join(map(str, bare))}), the allowlist "
+                       f"freezes {cap}: write the new one through core.records.write_record or mark it "
+                       "`# json-writer: <reason>` on the line its call starts")
     for rel, cap in allow.items():
         have = counts.get(rel, 0)
-        if have < cap:
+        if have < cap or cap == 0:
             lint.error("json-writer", allow_p, 1,
                        f"{rel}: {have} unmarked JSON writes, the entry says {cap}; "
                        + ("remove the entry" if have == 0 else f"lower it to {have}") + " (the list only shrinks)")
