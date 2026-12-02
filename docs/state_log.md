@@ -298,6 +298,8 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 ## Last updated, entries overwritten in STATE (newest first)
 
+**Last updated:** 2026-12-02 (**STATE slimmed, 212 → 44 kB** (`claude/state-slim`, stacked on #412): history moved verbatim to `docs/state_log.md`, 145 decided Blocked items with it (185, 187 closed: #407 on main); `tools/lint_repo.py` rule 6 caps bytes; the hook's preview cut is not fixed (Blocked 196, yours). **Overwrite this line; do not prepend** (`LESSONS.md` 9, 2026-12-02). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified) and close-out (#412). Older entries: `docs/state_log.md`.)
+
 **Last updated:** 2026-12-02 (**C8′ (m) closed** (`claude/c8pm-close`, stacked on #411; writing only): `status-C.md` "C8′ (m) on one page (closed 2026-12-02)", `PROJECT.md` §3.95, ROADMAP §8 C8′ (n) added and the harness list extended. Before it, **C8′ (m) U2 done: P-SCH12 falsified** (`claude/c8pm-u2`, PR below; GPU 37 min, `runner`, no edits; `test` rebuilt from the manifest, known answer exact, 9216 records, `reading.json` `7e6507ed310c`; scored by `c8pm_score.py`): M and X's 95 % upper bounds (1.64, 1.42 at most) sit below R (1.96–1.98) at every τ; R_m "early above late only within re-run spread"; R_ts "not separated"; U1's checks pass on `test`. `status-C.md` "C8′ (m) unit 2". Blocked 193 closed; **Blocked 194 opened (yours): P-SCH12's scoring sentence**. `/challenge-pr` on #411: accept with changes, findings 1–4 taken (ranges now include X; the scorer refuses non-P-SCH12 records).
 
 Before that, moved 2026-12-02:

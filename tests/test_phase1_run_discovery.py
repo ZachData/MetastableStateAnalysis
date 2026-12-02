@@ -64,3 +64,30 @@ def test_sublayer_stream_not_returned_for_base_model(tmp_path):
     _make(tmp_path, f"gpt2-large_attn_{PROMPT}")
     _make(tmp_path, f"gpt2-large_{PROMPT}")
     assert find_phase1_run_dir(tmp_path, "gpt2-large", PROMPT).name == f"gpt2-large_{PROMPT}"
+
+def test_sublayer_stream_not_exact_for_base_model_even_at_equal_mtime(tmp_path):
+    """The flake's cause (CI on #386): both dirs counted as exact and the pick fell to mtime.
+    Force the tie; the base dir must still win, whichever order they were made in."""
+    import os
+    for order in ((f"gpt2-large@attn_{PROMPT}", f"gpt2-large_{PROMPT}"),
+                  (f"gpt2-large_{PROMPT}", f"gpt2-large@attn_{PROMPT}")):
+        root = tmp_path / str(len(list(tmp_path.iterdir())))
+        dirs = [_make(root, n) for n in order]
+        for d in dirs:
+            os.utime(d, (1_000_000_000, 1_000_000_000))
+        assert find_phase1_run_dir(root, "gpt2-large", PROMPT).name == f"gpt2-large_{PROMPT}"
+
+
+def test_sublayer_lookup_still_finds_its_stream(tmp_path):
+    _make(tmp_path, f"gpt2-large_{PROMPT}")
+    _make(tmp_path, f"gpt2-large@attn_{PROMPT}")
+    _make(tmp_path, f"gpt2-large@ffn_{PROMPT}")
+    assert find_phase1_run_dir(tmp_path, "gpt2-large@attn", PROMPT).name == f"gpt2-large@attn_{PROMPT}"
+    assert find_phase1_run_dir(tmp_path, "gpt2-large@ffn", PROMPT).name == f"gpt2-large@ffn_{PROMPT}"
+
+
+def test_base_lookup_with_only_a_stream_on_disk_warns(tmp_path):
+    """Without a base dir, landing on the @attn stream must be audible, not an exact match."""
+    _make(tmp_path, f"gpt2-large@attn_{PROMPT}")
+    with pytest.warns(UserWarning, match="no exact run directory"):
+        find_phase1_run_dir(tmp_path, "gpt2-large", PROMPT)

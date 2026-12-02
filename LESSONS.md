@@ -1165,6 +1165,16 @@ not fixed).
   0.005 (2M draws), so the outcome depended on the seed (76 % of seeds pass), and the recorded "on
   the line" was one high draw. Moved to 1e5 draws, vectorised. Rule: **a test that compares
   Monte Carlo rates sizes its draws to the margin** (SE well under it), or it tests the seed.
+- 2026-12-02 (`claude/p1-lookup-fix`; parked since CI on #386, 2026-11-26):
+  `test_sublayer_stream_not_returned_for_base_model` passed only because the base dir was made
+  after the `@attn` dir, so its mtime was newer. The code counted `attn`/`ffn` as variant tags,
+  so both dirs were "exact" for a base lookup and `_newest` broke the tie on mtime; when both
+  landed in one instant, the pick fell to listing order. The test and the regex came in the same
+  commit (`b948245`) and contradicted each other; the test asserted the filesystem's clock, not
+  the rule. Fixed: `attn|ffn` dropped from `_VARIANT_TAG_RE`, `_newest` breaks ties by name, and
+  a test forces equal mtimes in both creation orders. No `@attn`/`@ffn` dir exists on any data
+  root, so no recorded lookup was affected. Rule: **a test of a tie-break pins the tie** (equal
+  mtimes, both orders); one that relies on creation order tests the clock.
 
 **The rule now.** A numerical threshold in a test gets its margin measured
 across kernels (`OPENBLAS_CORETYPE=Prescott|Haswell|Zen`) and written next to
