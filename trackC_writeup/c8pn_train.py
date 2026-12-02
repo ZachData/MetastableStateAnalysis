@@ -86,13 +86,18 @@ def saves(arm: str) -> tuple:
 
 
 def check_recipe(arm: str) -> dict:
-    """The factor and schedule are the twin's: its meta.json's factor (M, X) or the rule's C_LATE (L)."""
+    """The factor and schedule are the twin's, read from its meta.json: `factor` (M, X) or `rate` (L).
+
+    BKL's meta.json has no `factor`; its `rate` string names factor and window. (Until #426's
+    `/challenge-pr`, finding 4, BKL_R compared r8p.C_LATE with FACTOR, itself; BKL_R trained at 1.5054
+    over 289–304 all the same, as its meta.json shows.)"""
     twin = rn.TWIN[arm]
-    if arm == "BKL_R":
-        if r8p.C_LATE != FACTOR[arm] or (r8p.LATE_FROM, r8p.LATE_TO) != (288, 304):
-            raise C8pnTrainRefused(f"BKL's late window is {r8p.LATE_FROM}-{r8p.LATE_TO} at {r8p.C_LATE}")
-        return {"twin": twin, "factor": FACTOR[arm], "window": [r8p.LATE_FROM + 1, r8p.LATE_TO]}
     meta = json.loads((HDD / TWIN_DIR[twin] / "meta.json").read_text())
+    if arm == "BKL_R":
+        want = f"peak; {FACTOR[arm]} x peak for {r8p.LATE_FROM + 1}-{r8p.LATE_TO}"
+        if meta.get("rate") != want:
+            raise C8pnTrainRefused(f"{twin}'s meta.json rate is {meta.get('rate')!r}, not {want!r}")
+        return {"twin": twin, "factor": FACTOR[arm], "window": [r8p.LATE_FROM + 1, r8p.LATE_TO]}
     if float(meta["factor"]) != FACTOR[arm]:
         raise C8pnTrainRefused(f"{twin} trained at {meta['factor']}, not {FACTOR[arm]}")
     return {"twin": twin, "factor": FACTOR[arm], "window": [rh.BRANCH_FROM + 1, rh.UP_AT]}

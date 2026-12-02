@@ -77,3 +77,18 @@ def test_recipes_saves_and_ends():
     assert nt.saves("BKL_R") == (288, 304, 312, 320, 336, 352, 368, 384)
     with pytest.raises(nt.C8pnTrainRefused):
         nt.rate("BKup", 260)
+
+
+def test_bkl_r_recipe_is_read_from_the_twin(tmp_path, monkeypatch):
+    """#426 finding 4: BKL_R's check reads BKL's meta.json `rate`, not a constant against itself."""
+    import json
+    from trackC_writeup import c8pn_train as nt
+    d = tmp_path / "BKL"
+    d.mkdir()
+    monkeypatch.setattr(nt, "HDD", tmp_path)
+    monkeypatch.setattr(nt, "TWIN_DIR", {**nt.TWIN_DIR, "BKL": "BKL"})
+    (d / "meta.json").write_text(json.dumps({"rate": "peak; 1.5054 x peak for 289-304"}))
+    assert nt.check_recipe("BKL_R")["window"] == [289, 304]
+    (d / "meta.json").write_text(json.dumps({"rate": "peak; 1.4 x peak for 289-304"}))
+    with pytest.raises(nt.C8pnTrainRefused, match="rate"):
+        nt.check_recipe("BKL_R")
