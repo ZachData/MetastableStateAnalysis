@@ -2305,6 +2305,16 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   bar). Rule: **before a falsifier is signed, score it on the calibration's replicate pairs, in
   both signs: it must fire on each no-effect pair whichever way its noise points, and never on the
   positive control; and say what it means in units of the control**.
+- 2026-12-02, C8′ (n1) U1 (`status-C.md` "C8′ (n1) unit 1"; `/challenge-pr` on #426, finding 2):
+  the read re-ran (m)'s three checks and the write-up said "checks pass". The checks read only
+  B_K↑, BKR, BKD and BKL, and all four were reused from U1c, so they re-stated U1c's numbers digit
+  for digit. None of the five new record sets entered a check, so they could not have failed. D1
+  (reuse U1c's S) was the cause; the design never asked which arms the gate touches after
+  reuse. The positive control on the new order (BKR − BKL_R, 5.6 per item) was free and was
+  described only after the review. Rule: **when a design reuses records, list the arms each check
+  reads; a check touching none of the new records is a re-statement, worded as one, and the new
+  records get a control of their own**. The same review found the "the order's shift" bar (R) was
+  set by the high-count recipe, not the read arms' (finding 1).
 
 ## 7. Literature found after the construction was built
 
