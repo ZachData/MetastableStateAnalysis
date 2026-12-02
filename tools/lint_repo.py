@@ -372,23 +372,37 @@ calling itself the file to read first; too big to read carefully, so stale
 lines in it survived and the next session acted on them. STATE.md replaced its
 resume block as the one startup read, and is printed into every session by a
 hook -- so its size is a per-session token cost, and a cap is what keeps it an
-overwrite-in-place summary rather than a second append-only diary."""
+overwrite-in-place summary rather than a second append-only diary.
+The line cap alone did not do that: by 2026-12-02 STATE.md was 150 lines and
+212 KB (one line 58k characters), so the hook's output was cut to a preview
+and every session paid ~55k tokens to start. The byte cap bounds the cost
+itself (LESSONS.md lesson 9, 2026-12-02); history goes to docs/state_log.md."""
 
-#: (file, max lines, must carry a "Last updated" line)
+#: (file, max lines, max bytes, must carry a "Last updated" line). Bytes, placed, not calibrated:
+#: ≈ 12k tokens for STATE.md, about a fifth of what it had grown to; CLAUDE.md is ≈ 7 KB today.
 DOC_CAPS = (
-    ("STATE.md",  150, True),
-    ("CLAUDE.md", 120, False),
+    ("STATE.md",  150, 48_000, True),
+    ("CLAUDE.md", 120, 10_000, False),
 )
 
 _LAST_UPDATED = re.compile(r"\*\*Last updated:\*\*\s*\d{4}-\d{2}-\d{2}")
 
 
 def rule_startup_doc_caps(lint: Linter) -> None:
-    for name, max_lines, needs_date in DOC_CAPS:
+    for name, max_lines, max_bytes, needs_date in DOC_CAPS:
         path = ROOT / name
         if not path.is_file():
             lint.error("startup-doc-cap", path, 0, "missing; CLAUDE.md's start protocol reads it")
             continue
+        size = path.stat().st_size
+        if size > max_bytes:
+            lint.error(
+                "startup-doc-cap", path, 1,
+                f"{size} bytes, cap {max_bytes}: " + (
+                    "move history verbatim to docs/state_log.md (tools/state_slim.py), "
+                    if name == "STATE.md" else "") +
+                "move detail to the file it belongs in and point to it, rather than trimming facts",
+            )
         lines = path.read_text(encoding="utf-8").splitlines()
         if len(lines) > max_lines:
             lint.error(

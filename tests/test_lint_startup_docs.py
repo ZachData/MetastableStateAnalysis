@@ -56,3 +56,14 @@ def test_a_missing_state_is_refused(tmp_path, monkeypatch):
 def test_an_oversized_claude_md_is_refused(tmp_path, monkeypatch):
     msgs = _run(tmp_path, monkeypatch, GOOD, claude="x\n" * 121)
     assert any("cap 120" in m for m in msgs)
+
+
+def test_a_state_with_few_long_lines_is_refused(tmp_path, monkeypatch):
+    """2026-12-02: 150 lines and 212 KB passed the line cap; the byte cap must catch it."""
+    msgs = _run(tmp_path, monkeypatch, GOOD + ("x" * 60_000) + "\n")
+    assert any("cap 48000" in m for m in msgs)
+
+
+def test_an_oversized_claude_md_by_bytes_is_refused(tmp_path, monkeypatch):
+    msgs = _run(tmp_path, monkeypatch, GOOD, claude="x" * 10_001)
+    assert any("cap 10000" in m for m in msgs)
