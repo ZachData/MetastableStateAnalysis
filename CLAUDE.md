@@ -1,7 +1,7 @@
 <!-- CLAUDE.md -->
 # How we work in this repo
 
-`STATE.md` is printed into context at session start (hook in
+A digest of `STATE.md` is printed at session start (hook in
 `.claude/settings.json`). It is the only file to read before starting; it says
 what is true now, and `docs/ROADMAP.md` says what comes next. Open anything
 else only when the task needs it. `LESSONS.md` explains why each rule exists.

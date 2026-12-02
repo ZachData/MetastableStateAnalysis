@@ -123,9 +123,24 @@ def test_digest_keeps_now_open_blocked_and_prs_and_names_the_rest():
     assert "4 decided Blocked items dropped" in out and "Where things stand; Map" in out
 
 
-def test_digest_warns_first_when_over_budget(monkeypatch):
-    monkeypatch.setattr(sd, "BUDGET", 10)
-    assert sd.digest(STATE).startswith("[session_state] digest is ")
+def test_digest_cuts_long_lines_to_fit_its_budget():
+    long = STATE.replace("2. **Open item.** yours.", "2. **Open item.** " + "x" * 2000)
+    out = sd.digest(long, budget=900)
+    assert len(out) <= 900 and "2. **Open item.** x" in out and " …" in out and "long lines cut" in out
+    assert len(sd.digest(long, budget=900, reserve=200)) <= 700        # the hook's own lines count
+
+
+def test_digest_names_a_missing_kept_section_and_bold_numbered_items():
+    renamed = STATE.replace("## Now", "## Current").replace("2. **Open item.** yours.",
+                                                             "2. **Open item.** yours. · **10.** *(Decided.)* gone")
+    out = sd.digest(renamed)
+    assert out.startswith("[session_state] digest: kept section(s) not found") and "Now" in out.splitlines()[0]
+    assert "**10.**" not in out and "2. **Open item.** yours." in out
+
+
+def test_the_real_state_digest_fits_the_hook_cap():
+    real = (HOOK.parents[2] / "STATE.md").read_text()
+    assert len(sd.digest(real, reserve=1000)) <= sd.BUDGET - 1000
 
 
 def test_digest_passes_through_text_without_state_sections():

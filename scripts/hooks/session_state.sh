@@ -16,15 +16,16 @@ else fetched="FETCH FAILED (offline?): origin/main is as old as the last fetch";
 if git rev-parse -q --verify origin/main >/dev/null && git cat-file -e origin/main:STATE.md 2>/dev/null; then
   src="origin/main $(git log -1 --format='%h %cs' origin/main)"
   # Blocked 196 (ii) (b), the user's: a digest (Now, open Blocked items, Open PRs), whole file on failure
-  show() { git show origin/main:STATE.md | python3 "$hookdir/state_digest.py" 2>/dev/null || git show origin/main:STATE.md; }
+  show() { git show origin/main:STATE.md | python3 "$hookdir/state_digest.py" "$1" 2>/dev/null || git show origin/main:STATE.md; }
   have_main=1
 else
   src="the working tree (no origin/main:STATE.md)"
-  show() { { python3 "$hookdir/state_digest.py" < STATE.md || cat STATE.md; } 2>/dev/null || echo 'STATE.md missing: say so before starting work (CLAUDE.md, Start step 1).'; }
+  show() { { python3 "$hookdir/state_digest.py" "$1" < STATE.md || cat STATE.md; } 2>/dev/null || echo 'STATE.md missing: say so before starting work (CLAUDE.md, Start step 1).'; }
   have_main=0
 fi
 
-echo "[session_state] STATE.md below is from $src; $fetched. It is a digest (Now, open Blocked items, Open PRs); its last line names what it leaves out."
+pre() {
+echo "[session_state] STATE.md below is from $src; $fetched. It is a digest (Now, open Blocked items, Open PRs) under 10,000 characters; its last line names what it cut or left out."
 echo "[session_state] If this output was cut to a preview, read the saved full output, NOT ./STATE.md (it may lag)."
 if [ "$have_main" = 1 ]; then
   behind=$(git rev-list --count HEAD..origin/main 2>/dev/null)
@@ -45,5 +46,8 @@ if [ "$have_main" = 1 ]; then
   done
   [ -n "$inflight" ] && echo "[session_state] in flight, not on main (proposals, not state):$inflight"
 fi
-echo
-show
+}
+# the digest fits the 10,000-character hook cap with these lines included (/challenge-pr on #424, 1)
+head=$(pre)
+printf '%s\n\n' "$head"
+show "${#head}"
