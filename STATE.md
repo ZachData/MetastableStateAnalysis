@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-02 (**Flaky Phase 1 run lookup fixed** (`claude/p1-lookup-fix`, stacked on #413; ROADMAP §5 row; `LESSONS.md` 4): `attn`/`ffn` were variant tags, so a base lookup saw the `@attn` dir as exact and picked by mtime; no such dir exists on any data root, so nothing recorded changes. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-02 (**Flaky Phase 1 run lookup fixed** (`claude/p1-lookup-fix`, stacked on #413; ROADMAP §5 row; `LESSONS.md` 4): `attn`/`ffn` were variant tags, so a base lookup saw the `_attn_` stream dir as exact and picked by mtime; the exact tier now warns when it picks among several; no stream dir exists on any data root, so nothing recorded changes. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196). Older entries: `docs/state_log.md`.)
 
 ## What this is
 

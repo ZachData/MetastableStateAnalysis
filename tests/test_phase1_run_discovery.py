@@ -65,29 +65,47 @@ def test_sublayer_stream_not_returned_for_base_model(tmp_path):
     _make(tmp_path, f"gpt2-large_{PROMPT}")
     assert find_phase1_run_dir(tmp_path, "gpt2-large", PROMPT).name == f"gpt2-large_{PROMPT}"
 
-def test_sublayer_stream_not_exact_for_base_model_even_at_equal_mtime(tmp_path):
-    """The flake's cause (CI on #386): both dirs counted as exact and the pick fell to mtime.
-    Force the tie; the base dir must still win, whichever order they were made in."""
+
+def test_sublayer_stream_dir_is_not_an_exact_base_match():
+    """The flake's cause (CI on #386): with "attn"/"ffn" as variant tags a base lookup counted the
+    stream dir as exact and the pick fell to mtime. Asserted on the predicate itself, since the
+    name tie-break alone would pass an end-to-end test (#414 review, finding 2). run_1 writes
+    "{model}_attn_{prompt}" (run_1.py's sub_stem)."""
+    from p1_mstate_tracking.p1_io import _exact_run_match
+    assert not _exact_run_match(f"gpt2-large_attn_{PROMPT}", "gpt2_large", PROMPT)
+    assert not _exact_run_match(f"gpt2-large_ffn_{PROMPT}", "gpt2_large", PROMPT)
+    assert _exact_run_match(f"gpt2-large_attn_{PROMPT}", "gpt2_large@attn", PROMPT)
+    assert _exact_run_match(f"gpt2-large_{PROMPT}", "gpt2_large", PROMPT)
+    assert _exact_run_match(f"albert-xlarge-v2_48iter_{PROMPT}", "albert_xlarge_v2", PROMPT)
+
+
+def test_equal_mtimes_pick_the_base_dir_in_either_creation_order(tmp_path):
     import os
-    for order in ((f"gpt2-large@attn_{PROMPT}", f"gpt2-large_{PROMPT}"),
-                  (f"gpt2-large_{PROMPT}", f"gpt2-large@attn_{PROMPT}")):
-        root = tmp_path / str(len(list(tmp_path.iterdir())))
-        dirs = [_make(root, n) for n in order]
-        for d in dirs:
+    for i, order in enumerate(((f"gpt2-large_attn_{PROMPT}", f"gpt2-large_{PROMPT}"),
+                               (f"gpt2-large_{PROMPT}", f"gpt2-large_attn_{PROMPT}"))):
+        root = tmp_path / str(i)
+        for d in [_make(root, n) for n in order]:
             os.utime(d, (1_000_000_000, 1_000_000_000))
         assert find_phase1_run_dir(root, "gpt2-large", PROMPT).name == f"gpt2-large_{PROMPT}"
 
 
 def test_sublayer_lookup_still_finds_its_stream(tmp_path):
-    _make(tmp_path, f"gpt2-large_{PROMPT}")
-    _make(tmp_path, f"gpt2-large@attn_{PROMPT}")
-    _make(tmp_path, f"gpt2-large@ffn_{PROMPT}")
-    assert find_phase1_run_dir(tmp_path, "gpt2-large@attn", PROMPT).name == f"gpt2-large@attn_{PROMPT}"
-    assert find_phase1_run_dir(tmp_path, "gpt2-large@ffn", PROMPT).name == f"gpt2-large@ffn_{PROMPT}"
+    for n in (f"gpt2-large_{PROMPT}", f"gpt2-large_attn_{PROMPT}", f"gpt2-large_ffn_{PROMPT}"):
+        _make(tmp_path, n)
+    assert find_phase1_run_dir(tmp_path, "gpt2-large@attn", PROMPT).name == f"gpt2-large_attn_{PROMPT}"
+    assert find_phase1_run_dir(tmp_path, "gpt2-large@ffn", PROMPT).name == f"gpt2-large_ffn_{PROMPT}"
 
 
 def test_base_lookup_with_only_a_stream_on_disk_warns(tmp_path):
-    """Without a base dir, landing on the @attn stream must be audible, not an exact match."""
-    _make(tmp_path, f"gpt2-large@attn_{PROMPT}")
+    """Without a base dir, landing on the stream must be audible, not an exact match."""
+    _make(tmp_path, f"gpt2-large_attn_{PROMPT}")
     with pytest.warns(UserWarning, match="no exact run directory"):
         find_phase1_run_dir(tmp_path, "gpt2-large", PROMPT)
+
+
+def test_several_exact_snapshots_warn(tmp_path):
+    """A bare ALBERT lookup with several "_{N}iter_" dirs picks by mtime; it must say so."""
+    for n in (8, 12, 48):
+        _make(tmp_path, f"albert-xlarge-v2_{n}iter_{PROMPT}")
+    with pytest.warns(UserWarning, match="3 exact run directories"):
+        find_phase1_run_dir(tmp_path, "albert-xlarge-v2", PROMPT)
