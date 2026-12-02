@@ -5,8 +5,12 @@ import json
 import re
 import shutil
 
+import pytest
+
 from trackC_writeup import numbers as n
 from trackC_writeup import paper_check as pc
+
+pytestmark = pytest.mark.pure  # as test_trackC_paper.py: paper_check and the tracked numbers.json only
 
 DRAFT = n.HERE / "draft-C8-paper.md"
 
