@@ -3165,6 +3165,22 @@ existed, and its prediction failed.
 
 ---
 
+## 3.98 Track C's C8′ closed: a large early movement of the weights sets off the transient; an early overshoot at the late one's size leaves more violations in every run read, by no more than one data-order re-shuffle shown, and not separated from the age at which it is read (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ on one page"** holds the table of its seven sub-items
+((a)+(b), (h), (j), (k), (m), (n1), (o); §3.91–§3.97). 70m, one run per arm; tier 1 except P-SCH11
+and P-SCH12, both registered and falsified. Closed by Blocked 199 (a), Claude's on the user's
+delegation (theirs to overrule); writing only.
+
+- **What it leaves the paper.** C8's sufficiency (an early overshoot sets the transient off,
+  P-SCH10) stands. "Must it be early" is answered only as: early above late in every run read, on
+  two data orders, by about a third of the full overshoot's excess, not shown beyond one
+  re-shuffle, and not separated from age. Wording "timing or age" (`draft-C8-paper.md`).
+- **Not done.** Across-run replication, seed spread, 410m. Candidates (c)–(g), (i), (n2), (o′),
+  and the new (p) dose curve and (q) loss read, stay unscheduled in ROADMAP §8 C8′.
+
+---
+
 ## 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data orders, but the assumptions that would make this "not age" are contradicted by the read's own counts on one order; the wording stays "timing or age" (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (o) on one page"** holds the numbers. 70m, `val`'s 256 items,

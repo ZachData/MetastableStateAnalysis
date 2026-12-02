@@ -731,3 +731,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #426's row is over 2× the 8.1M median: one session on the user's "keep working on it for 3hrs" covering five PRs (#422–#426), four `/challenge-pr` passes, the review page, and (n1)'s design, code and read; a compaction in the middle re-read the context once more.
 | 2026-12-02 | C8′ (n1) close-out (writing only; /challenge-pr on #427 answered) · subagents: general-purpose opus-5-5 2.1M | 59 | 189k | 8.4M | 54k | #427 |
 | 2026-12-02 | C8′ (o): rule pushed, read at shared steps (CPU 10 s), close-out included; /challenge-pr on #428 answered (bound added) · subagents: general-purpose opus-5-5 1.1M | 82 | 227k | 13.5M | 55k | #428 |
+| 2026-12-02 | C8′ close-out (writing only; cumulative over this session, #428's row included) · subagents: general-purpose opus-5-5 1.1M | 104 | 260k | 18.9M | 61k | #429 |
+- #429's row is over 2× the 8.1M median because it is cumulative with #428's (one session, the user's "continue on whatever's next for minimum 3hrs"); its own share is about 18.9M − 13.5M ≈ 5.4M.
