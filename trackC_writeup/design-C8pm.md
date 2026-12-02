@@ -114,6 +114,14 @@ U2 registered or not run.
   batch 8.1 rows mean (8 expected), 18 max. So R is re-run spread **across data order** (order and batch
   composition of the same rows); the init and everything before 256 stay shared, so it is still not
   seed spread. `REP_PAIR` = (B_K↑, BKR); `SAME_ORDER_PAIR` = (B_K↑, BKD) is reported beside, not a check.
+  **Changed (U1b, 2026-12-01, before any `test` record; STATE Blocked 193 (a), taken by Claude on
+  the user's "continue here", the user's to overrule; `/challenge-pr` on #408, finding 1):** BKD −
+  BKR is an equally valid data-order pair, so `REP_PAIRS` = ((B_K↑, BKR), (BKD, BKR)) and R at each τ
+  is the larger of the two; BKD is required in U1 and U2. U1's records and calibration are re-made
+  under the edited code (`code_sha` covers the rules), in `2026-12-01-m-u1b`. In the same edit, before
+  the entry: `R_ts` is unworded when a check fails, a selective `records` run keeps completed arms
+  (CodeRabbit on #408), and U2's `test` records and `read` are written, opened only by a committed
+  active registry entry whose `instrument` names both hashes (`c8pm.registration`).
 
 ## Worth challenging (for the PR)
 

@@ -3212,6 +3212,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   records (≈ 25 GPU-min). Neither the author nor `/challenge-pr` opened `code_sha`; two code
   findings that would re-hash it made the next session read it. Rule: **an option that edits hashed
   code prices it by reading what checks that hash, not by what the edit touches**.
+- 2026-12-01, C8′ (m) U1b (`/challenge-pr` on #409, findings 1–3). The first registration gate
+  hashed only `c8pm.py` and `c8pm_rules.py`, while S is counted by `c8pk_rules`, `c4pdf_rules`
+  and `core.metrics`, records come from `c2_dose`, and the τ's from a data file (P-SCH11's entry
+  already named the file it called). A test asserted that the real registry refuses, so the user's
+  own registry commit would have turned CI red. The draft labelled the combined `code_sha` "c8pm.py",
+  so hashing the named file would not match. Each cost one more 24-min re-make. Rule: **a
+  registered instrument names every file on the path from input to label, each hash labelled with
+  what it covers, and no test reads the live registry**.
 
 ## 12. Deleted, then needed
 

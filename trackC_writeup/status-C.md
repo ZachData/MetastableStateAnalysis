@@ -83,7 +83,7 @@
 - **Depends on:** A@2db9b14ba1, S@a1fb89438b
 - **Feeds:** none
 - **Open threads:**
-  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed (R ≈ 1.9 violations per item from BKR, positive control ≈ 4, beyond it); U2 on `test` waits on the user's registry entry (STATE Blocked 193), else (m) closes after U1 — `trackC_writeup/status-C.md` "C8′ (m) unit 1"
+  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); U2 on `test` waits on the user's registry entry (STATE Blocked 193), else (m) closes after U1 — `trackC_writeup/status-C.md` "C8′ (m) unit 1b", "C8′ (m) unit 1"
   - Whether the dates are fixed in steps (or tokens) or wait for a cumulative LR dose (F1, standing by Blocked 101 (a) for 410m; narrowed by C6 for 70m's centred date only, where a fixed count of updates is excluded); 3b could not separate them on Pythia's grid; 3c, on GPT-2 small, reads step for E₁'s larger stage, a first stage in the dose's band, no centred date, and a frozen label that turns on the window and one re-init unit (description only); ROADMAP C4, the schedule intervention (with 3c's Parked 0), separates them on 70m only, 410m by inference (C4 trains `pythia-70m`; corrected 2026-11-08, `/challenge-pr` on #330, finding 3); V on 70m's long-warmup run is unread (its gate refused), a reopen candidate in ROADMAP C6 — `trackC_writeup/status-C.md` "C6 on one page (closed 2026-11-01)"
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record; U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR; U2 on `test` only if the user registers it, Blocked 193), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1), then (l) a finer-grid pair (BKM, and BKL saved at 321–328) only after (k); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-01 · body `4154caaade`
+- **Reviewed:** 2026-12-01 · body `fc99d2c4e5`
 <!-- /phase-card -->
 
 ## Units
@@ -187,6 +187,67 @@
 | C8′ (k) close-out (writing only; on the user's "just keep working") | **done 2026-11-30: closed at its exit and budget (1 unit + close-out); one finding; of 2 Parked items, more prompts carried to ROADMAP §8 C8′ (m), (l)'s run given a home (Blocked 192, yours; recommended: drop); `PROJECT.md` §3.94** | "C8′ (k) on one page" below |
 | C8′ (m) 0. the scan addendum, design, rules and code (Blocked 192 (ii) (a), taken by Claude on the user's "just keep working"; theirs to overrule) | **done 2026-11-30: nothing computed or recorded; budget 2 units + close-out; U1 calibration on `val` (control arms only), U2 the read on `test`, registered or not run (the user's)** | `design-C8pm.md`, `c8pm_rules.py`, `c8pm.py`; "C8′ (m) unit 0" below |
 | C8′ (m) 1. BKR (D5 (b), the user's) and the calibration on `val` (GPU 44 min + 25 min; on the user's "just keep working") | **done 2026-11-30: all three checks pass at every gated τ; R ≈ 1.8–1.9 violations per item (B_K↑ − BKR), about 0.45 of the positive control's mean; U2 needs the user's registration of R_m on `test` (Blocked 193)** | "C8′ (m) unit 1" below |
+| C8′ (m) 1b. Blocked 193 (a)'s pre-registration edit (Claude's on the user's "continue here", the user's to overrule; GPU 2 × 24 min, re-made after `/challenge-pr` on #409) | **done 2026-12-01: R the larger of B_K↑ − BKR and BKD − BKR (BKD − BKR sets it at every τ: 2.32, 2.32, 2.09); U1 passes again on identical records; U2's code written and hashed before the entry** | "C8′ (m) unit 1b" below |
+
+## C8′ (m) unit 1b, the pre-registration edit and U1 re-made (2026-12-01)
+
+**Why.** Blocked 193 (a), the recommended option (`/challenge-pr` on #408, finding 1), taken by Claude
+on the user's "continue here", the user's to overrule. Two defects in the drafted entry were found
+first. (1) Its option (a) said "`calibrate` re-run, CPU, seconds", but `c8pm.code_sha` hashes
+`c8pm_rules.py` too, so a rule edit re-makes the records (`LESSONS.md` 11, 2026-12-01). (2) The
+entry named `c8pm.py` `f07e8a5e06df`, which could not read `test` (`records` refused it, `read` was a
+stub), so U2's code would have been written after the entry, under another hash.
+
+**Edit** (`38456f4`, pushed before any record under it; `design-C8pm.md` D5 "Changed"):
+`REP_PAIRS` = ((B_K↑, BKR), (BKD, BKR)), R at each τ the larger, BKD required; `R_ts` unworded when
+a check fails, and a selective `records` run keeps completed arms (both CodeRabbit on #408); U2's
+`records --split test` and `read` written, both refusing unless one active entry in the committed
+registry has an `instrument` naming both hashes (found by hash, so the tree holds no id before the
+entry; `tests/test_library.py` now lets `c8pm.py` unseal behind that gate).
+**After `/challenge-pr` on #409** (`eab54f9`, findings 1, 2, 5; pushed before any record under it):
+the gate also needs the hashes of every file from item to label (`c8pm.DEPS`: `c2_dose`,
+`core/metrics`, `c8pk_rules`, `c4pdf_rules`), the τ's are pinned (`c8pm_rules.TAUS`, so a changed
+C4 gate refuses), the test that read the live registry is gone, and a test checks that `records
+--split test` and `read` refuse before `library.load` opens `test`. Tests 14 (synthetic). U1 was
+re-made under it (`2026-12-01-m-u1c`); `2026-12-01-m-u1b` (`bb672ced4766`, under `38456f4`) is
+superseded and identical but for the hashes.
+
+**Input.** As U1: library `val`, first 256 (`library_hash` `318722c373cb…`), B_K↑, BKR, BKD, BKL at
+(k)'s six states, gated τ 9.61e-05, 1e-4, 3e-4. `c8pm.code_sha` (`c8pm.py` with `c8pm_rules.py`)
+`17a47dae5d3f`; `c8pm_rules.py` alone `b4e5daa0a90c`; deps `c2_dose.py` `4fe4da48bcfd`,
+`core/metrics.py` `efe4de85d5e3`, `c8pk_rules.py` `9be00c71a095`, `c4pdf_rules.py` `e086bf4331d0`.
+Record `data/trackC/c8p/2026-12-01-m-u1c/calibration.json` `e4211e9981d3` (`inputs.json`
+`0693bd4044f6`). Tier 1. Known answer exact (0.0). **The 6144 records equal U1's in every field but
+`code`** (both re-makes), so S is U1's; only R moves.
+
+| τ | B_K↑ − BKR: R (CI) | BKD − BKR: R (CI) | **R** | control lower bound | planted null |
+|---|---|---|---|---|---|
+| 9.61e-05 | 1.88 ([−1.88, −1.36]) | 2.32 ([−2.32, −1.75]) | **2.32** | 3.65 | 0.07 |
+| 1e-4 | 1.87 ([−1.87, −1.35]) | 2.32 ([−2.32, −1.75]) | **2.32** | 3.64 | 0.04 |
+| 3e-4 | 1.82 ([−1.82, −1.29]) | 2.09 ([−2.09, −1.53]) | **2.09** | 2.70 | 0.04 |
+
+**All three checks pass; U1 passes under the edited rule.** "Beyond" now asks a read pair's lower
+bound to clear 2.1–2.3, a mean d of ≈ 2.4–2.7 or more (the CI's half-width is ≈ 0.3–0.4), about
+0.65–0.8 of the control's mean (4.09, 4.07, 3.06); at 3e-4 the control itself clears it by 0.61.
+**Not established:** as U1, R is one draw of the order effect; taking the larger pair makes it
+conservative against which run anchors it, not a spread estimate. BKD − BKR is B_K↑ − BKR plus
+the same-order noise BKD − B_K↑, so the max rose here because that noise points away from BKR
+(`/challenge-pr` on #409, finding 4); a sign-free alternative (the sum of the two R's) is put to
+the user in STATE Blocked 193, not taken.
+
+**Re-run:** `bash <hdd>/c8p/m_u1c.sh` (`ka`, `records`, `calibrate` into `2026-12-01-m-u1c`; ≈ 24 GPU-min).
+
+**Next:** the user's registry entry (STATE Blocked 193, the draft re-hashed), then U2: build `test`
+(`build_l1.py --from-manifest test --allow-sealed`), `ka`, `records --split test`, `read`.
+
+**Parked** (discovery; CodeRabbit on #409): a divergence refusal saves `resume.pt` at the refused
+step, so re-running the same command finds `upto <= start` and exits 0, and `train && hcheck` would
+go on to the refused checkpoint. Why it matters: a diverged arm can pass as trained. It is in
+nine trainers (`c8pm_train`, `c8p`, `c8ph`, `c8pj`, `c8_train`, `c8_causal`, `c4pdf_bk`,
+`c4pdf_train`, `c4pc_train`); no recorded arm diverged (BKR: 256 → 352 in one segment). Cost: one
+shared helper (a `diverged.json` marker that resume refuses), ≈ ½ unit; editing a trainer moves
+the hash its arms record, so it goes into the next trainer written, not into finished ones.
+Decision it could change: none so far.
 
 ## C8′ (m) unit 1, BKR and the calibration on `val` (2026-11-30)
 
