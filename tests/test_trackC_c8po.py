@@ -56,13 +56,16 @@ def test_r_o_table(ok, cells, want):
     assert ro.word(want) == ("timing" if want == ro.BOTH else "timing or age")
 
 
-def _C(rng, timing, age, k=256):
-    """Counts per arm, τ, item, state: Poisson(base + age(step) + timing(arm, offset))."""
+def _C(rng, timing, age, k=256, grow=None):
+    """Counts per arm, τ, item, state: Poisson(base + age(step) + timing(arm) + grow(arm) × offset).
+    ``grow`` > 0 breaks A-fade: the arm's added count rises with time since its overshoot."""
+    grow = grow or {}
     out = {}
     for arm in EARLY + LATE:
         base = 288 if arm in LATE else 256
         st = np.array(ro.steps(arm))
-        lam = 0.3 + age * np.clip((400 - st) / 120, 0, None) + timing.get(arm, 0.0) * np.ones(6)
+        lam = 0.3 + age * np.clip((400 - st) / 120, 0, None) + timing.get(arm, 0.0) * np.ones(6) \
+            + grow.get(arm, 0.0) * (st - base - 24) / 72
         out[arm] = {t: rng.poisson(np.broadcast_to(lam, (k, 6))) for t in ro.TAUS}
         assert base == st[0] - 24
     return out
@@ -96,6 +99,23 @@ def test_read_pure_age_effect_is_not_timing(cheap):
     assert all(ro.sign_cell(d)["cell"] == A for d in six.values())
     late_win = res["beside"]["matched_offsets"]["off64-96"]["M"]["per_tau"]
     assert all(v["cell"] == A for v in late_win.values())
+
+
+def test_a_fade_broken_reads_timing_with_no_timing(cheap):
+    """`/challenge-pr` on #428, finding 3: with no timing term at all, an added count that grows
+    after the overshoot makes the rule read BOTH and word "timing": its word rests on A-fade. The
+    post hoc bound (`c8po_bound`) flags growth larger in the early arms; growth equal in every arm
+    (linear, equal rises) it cannot see."""
+    from trackC_writeup import c8po_bound as cb
+    every = {a: 1.0 for a in EARLY + LATE}
+    for grow, flagged in ((every, False), ({**every, **{a: 4.0 for a in EARLY}}, True)):
+        C = _C(np.random.default_rng(6), TIMING, 0.0, grow=grow)
+        res = ro.read(C, ro.TAUS)
+        assert res["pass"], res["checks"]
+        assert res["R_o"] == ro.BOTH and res["word"] == "timing"
+        assert all(v["contradicts"] == flagged for p in cb.bound(C, ro.TAUS).values() for v in p.values())
+    C0 = _C(np.random.default_rng(7), {**TIMING, "BKM": .5, "BKX": .5, "BKM_R": .5, "BKX_R": .5}, 0.0)
+    assert not any(v["contradicts"] for p in cb.bound(C0, ro.TAUS).values() for v in p.values())
 
 
 def test_read_late_above_and_failed_control(cheap):

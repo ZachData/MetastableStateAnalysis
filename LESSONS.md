@@ -1278,13 +1278,16 @@ needs the user to enable it on GitHub.
 **Instances.**
 - 2026-12-02, C8′ (o) (`status-C.md` "C8′ (o) on one page"; `design-C8po.md` D3): the label's
   word ("timing") rested on A-fade, an assumption the design called untestable here: "within an
-  arm, offset and age move together". That holds for the arms read. But a no-overshoot arm on the
-  late arms' own schedule, A0, had checkpoints on disk at 320 and 384, and its slope is the age
-  term the assumption stands in for. Nobody checked for it until the close. The read then showed
-  every arm's count rising late, which A-fade does not expect. The word was earned by the rule and
-  is not supported by the description. Rule: **when a label's word rests on an assumption, the
-  design lists the controls on disk that could test it. "Not testable here" is written only after
-  that look.**
+  arm, offset and age move together". The word also rested on a second assumption the design never
+  stated: age adds the same amount to every arm. Two things were missed. Across arms, the two
+  assumptions together bound the difference of rises, and the read's own per-state counts broke
+  that bound on one order. A fresh-context review found it (`/challenge-pr` on #428, finding 1).
+  The author's close-out page had written "nothing here chooses between them". And a no-overshoot
+  arm on the late arms' schedule (A0, on disk at 320 and 384) was found only at the close. The rule
+  earned the word, and the data contradict what it rests on. Rule: **when a label's word rests on
+  assumptions, the design writes them all out, then derives what each one, and their conjunction,
+  implies for the quantities the read will print, and lists the controls on disk that could test
+  them. "Not testable here" is written only after that.**
 - 2026-11-29, C8 U4 (`status-C.md` "C8 unit 4"; `design-C8.md` "U4 as frozen"): the producer's
   smoke run read real arm states (F¹ 0 and 4, both in V-a's range) before the freeze was pushed.
   The rule file had been written first and was not changed, so the exposure is disclosed, not

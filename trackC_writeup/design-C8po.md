@@ -92,3 +92,11 @@ states; BKR − BKL_R at the shared steps (the positive control on BKR's order);
 3. **Post hoc on read records.** The six-state S of every arm here has been read; the per-state
    counts have not been printed anywhere, but the rule could have been shaped by the six-state
    contrasts it knows.
+
+## After the read (added 2026-12-02, `/challenge-pr` on #428; the rule above is unchanged)
+
+The read also needs **additive age** (age adds the same amount to every arm at a step), which this
+design did not state; without it the shared steps do not cancel age. D3 was too strong. Within an
+arm A-fade is untestable, but across arms A-fade ∧ additive age bounds the difference of rises
+from 320 to 352. `c8po_bound.py` finds that bound broken on B_K↑'s order (`status-C.md` "C8′ (o)
+on one page"). The label stands as read; the recommended wording does not follow it.

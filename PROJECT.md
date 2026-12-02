@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data orders; "timing" rests on an assumption the per-state counts do not support (2026-12-02)
+## 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data orders, but the assumptions that would make this "not age" are contradicted by the read's own counts on one order; the wording stays "timing or age" (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (o) on one page"** holds the numbers. 70m, `val`'s 256 items,
 records on disk (no forward pass); tier 1, post hoc; rule pushed before the read.
@@ -3174,12 +3174,15 @@ records on disk (no forward pass); tier 1, post hoc; rule pushed before the read
   "early above late" was timing or age. At steps 320, 336 and 352 both are equally old.
 - **The read.** On both orders and both scales early is still above late there (0.2–0.6 per item,
   sign only; a third or less of the full overshoot's 1.5, under one re-shuffle's 0.84). By the
-  rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends.
-- **What it does not show.** That assumption: every arm's count falls after its overshoot and then
-  rises again, 50–100 updates after the overshoot, in early and late arms alike. If that rise is
-  age, age cannot explain "early above late" and timing stands. If it is the overshoot's own count
-  growing, the shared steps favour early and the read says nothing about age. What drives the rise
-  is ROADMAP §8 C8′ (o′). Nothing here reaches `pythia-410m`.
+  rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends
+  (A-fade) and age adds alike to every arm (additive age; unstated in the design).
+- **Why the word does not follow.** Every arm's count falls after its overshoot, then rises again
+  50–100 updates later, and rises more after larger overshoots. Under both assumptions, the early
+  arm's rise from 320 to 352 can exceed the late arm's by at most the late arm's count at 320. A
+  post hoc per-item check (`/challenge-pr` on #428) breaks that bound on B_K↑'s order at every τ,
+  but not on BKR's. So on one of the two orders the label needed, A-fade or additivity fails, and
+  the paper's wording stays "timing or age". The A0 read (ROADMAP §8 C8′ (o′)) measures age only
+  under additivity. Nothing here reaches `pythia-410m`.
 
 ---
 
