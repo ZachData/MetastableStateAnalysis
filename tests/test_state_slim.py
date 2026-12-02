@@ -40,3 +40,13 @@ def test_verify_does_not_excuse_text_that_was_already_in_the_log():
     history = "older\n\ndropped line"
     assert state_slim.verify(old, new, history, old_log=history) != []   # old history excuses nothing
     assert state_slim.verify(old, new, history + "\n\nkept", old_log=history) != []
+
+
+def test_a_numbered_bold_inside_an_item_is_not_a_new_item():
+    """#420 review: "(c) tier 1. **D4, order:** ..." inside Blocked 169 was split off and orphaned."""
+    lines = ["## Blocked on the user",
+             "169. *(Decided (d).)* Options: (c) tier 1. **D4, order:** (a) or (b). · 170. **Open.**",
+             "", "## Open PRs and branches"]
+    new, moved, _ = state_slim.split_blocked(lines)
+    assert moved == ["169. *(Decided (d).)* Options: (c) tier 1. **D4, order:** (a) or (b)."]
+    assert "D4" not in "\n".join(new) and "170. **Open.**" in "\n".join(new)

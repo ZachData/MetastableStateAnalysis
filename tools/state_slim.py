@@ -22,9 +22,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE, LOG = ROOT / "STATE.md", ROOT / "docs/state_log.md"
 SECTION = "## Blocked on the user: decided items"
-#: an item starts at a number list ("194. ", "83–85. ", "44, 50. ") followed by *( or ** or ~~;
-#: not after ", " or "–", so "112, 113." is one item, not two
-SPLIT = re.compile(r"(?:(?<=\s)(?<!, )(?<!–)|^)(?=(?:~~)?\d{1,3}(?:(?:, |–)\d{1,3})*\. (?:\*\(|\*\*|~~))")
+#: an item starts at a number list ("194. ", "83–85. ", "44, 50. ") followed by *( or ** or ~~,
+#: at a line's start or after the " · " that chains items: never mid-sentence, so "tier 1. **D4"
+#: inside an item is not a new one (#420 review: Blocked 169 was cut there), and "112, 113." is one
+SPLIT = re.compile(r"(?:(?<=· )|^)(?=(?:~~)?\d{1,3}(?:(?:, |–)\d{1,3})*\. (?:\*\(|\*\*|~~))", re.M)
 DEC = re.compile(r"^(?:~~)?([\d,– ]+)\. \*\((?:Decided|Done|Closed|Both decided|All decided|"
                  r"Two decisions|D1 and D2 taken)")
 OPEN = re.compile(r"whether the next unit reads L0|Still yours|\*\*Still|still open|Still open|"
