@@ -17,33 +17,22 @@ Stdlib only. The transcript is one JSON record per line. What is counted:
 - **Tool results**: characters of each `tool_result`, attributed to the tool
   named by the matching `tool_use` id. Characters, not tokens (~4 chars/token).
 - **Files read**: `file_path` of every `Read` call, with offset/limit if given.
+- **Carry** (per-read attribution, ROADMAP §5, `LESSONS.md` 9), in tokens: each
+  call's context growth over the previous call (`cache_creation_input_tokens`
+  plus `input_tokens`, i.e. what entered context since) times the main-session
+  calls after it, until the context next shrinks (a compaction or clear). The
+  growth is labelled by what arrived in between: the tool results (path or
+  description), else the assistant's own output and the user's text. The first
+  call's whole context is the fixed part (system prompt, tools, `CLAUDE.md`,
+  memory, the start hook's output). The report gives the top segments and the
+  shares of total context that are fixed and that came with tool results. Cache
+  reads are cheaper per token than fresh input, so carry ranks what drives the
+  context; it is not a bill. (`/challenge-pr` on #415: the first version counted
+  characters ÷ 4 and tool results only, ≈ 22 % of the context.)
 
-- **By model**: calls and context per `message.model`, so a Haiku call is not
-  read as an Opus one.
-- **Subagents**: `<session>/subagents/agent-*.jsonl` beside the transcript
-  (the `runner` agent, `/challenge-pr`, ...), each analysed the same way and
-  reported by agent type and model. The `--row` columns stay the main
-  session's, comparable with earlier rows; subagent totals go in the unit
-  cell as a suffix.
-- **Task windows**: for each background launch (a tool result naming an
-  `agentId`, `taskId` or `backgroundTaskId`: an `Agent`, a `Monitor`, a
-  background `Bash`), the main session's calls from the one that launched it
-  through the first call after its last `<task-notification>` (the call that
-  reads it). Notifications come as a `user` record when the session is idle
-  and as an `attachment` (`queued_command`) when it is busy; both are read,
-  matched by task id or tool-use id. A Monitor's expiry notice is not an
-  event and is skipped. A foreground agent (status `completed`) ends at its
-  tool result. No notification and no such status: open, counted to the end.
-  These are the calls made *while* the task ran, not only calls *caused* by
-  it; other work done meanwhile is counted too. `--task ID` prints one.
-- **Runner batches**: the windows of `Agent` calls with `subagent_type:
-  runner`, chained when one is launched inside the last one's window (a
-  Sonnet escalation launched by the call that read Haiku's report is the same
-  batch, its models joined by `>`). Work escalated back to the main session
-  after the report is outside the window.
-
-What it does *not* see: tool-result size is in characters, not tokens; a
-subagent's own subagents, if any.
+What it does *not* see: tool-result size (the per-tool table) is in characters,
+not tokens; a subagent's own subagents, if any; for carry, how one segment's
+growth splits among several results that arrived together (all are named).
 """
 import argparse
 import json
@@ -76,6 +65,8 @@ def analyse(lines):
     tool_names = {}       # tool_use id -> tool name
     reads = []            # (file_path, offset, limit)
     results = []          # (chars, tool name, tool_use id)
+    result_pos = []       # position of each result, aligned with `results`
+    labels = {}           # tool_use id -> what produced it (a path, a description)
     first_pos = {}        # message.id -> position of its first record
     uses = {}             # tool_use id -> (launching message.id, kind, model)
     tasks = {}            # task id -> launch facts
@@ -107,6 +98,9 @@ def analyse(lines):
                 if isinstance(block, dict) and block.get("type") == "tool_use":
                     tool_names[block.get("id")] = block.get("name", "?")
                     inp = block.get("input") or {}
+                    labels[block.get("id")] = str(inp.get("file_path") or inp.get("description")
+                                                  or inp.get("command") or inp.get("skill")
+                                                  or inp.get("query") or "")[:70]
                     uses[block.get("id")] = (mid, inp.get("subagent_type") or block.get("name"),
                                              inp.get("model"))
                     if block.get("name") == "Read":
@@ -119,6 +113,7 @@ def analyse(lines):
                     tid = block.get("tool_use_id")
                     results.append((_result_chars(block.get("content")),
                                     tool_names.get(tid, "?"), tid))
+                    result_pos.append(pos)
                     tur = rec.get("toolUseResult")
                     tur = tur if isinstance(tur, dict) else {}
                     task = tur.get("agentId") or tur.get("taskId") or tur.get("backgroundTaskId")
@@ -143,6 +138,8 @@ def analyse(lines):
         per_tool[name][0] += 1
         per_tool[name][1] += chars
     starts = sorted(first_pos[m] for m in usage_by_id)
+    carry, fixed, with_results = _carry(starts, first_pos, ctx_by_id, usage_by_id,
+                                        results, result_pos, labels)
     windows = {}
     for task, t in tasks.items():
         start = first_pos.get(t["mid"], 0)
@@ -162,12 +159,52 @@ def analyse(lines):
         "tool_result_chars": sum(r[0] for r in results),
         "per_tool": {k: {"calls": v[0], "chars": v[1]} for k, v in per_tool.items()},
         "largest_results": sorted(results, key=lambda r: -r[0])[:10],
+        "carry_top": sorted(carry, key=lambda c: -c[0])[:10],
+        "carry_fixed": fixed,
+        "carry_with_results": with_results,
         "reads": reads,
         "tasks": {k: {"kind": w["kind"], "main_calls": len(w["calls"]), "open": w["open"]}
                   for k, w in windows.items()},
         "batches": _chain([w for w in windows.values() if w["kind"] == "runner"]),
         "bad_lines": bad_lines,
     }
+
+
+def _carry(starts, first_pos, ctx_by_id, usage_by_id, results, result_pos, labels):
+    """Token carry per segment between calls; see the module docstring.
+    Returns (segments, fixed share, share that came with tool results), segments as
+    (carry, growth, later calls, label)."""
+    order = sorted(usage_by_id, key=lambda m: first_pos[m])
+    ctx = [ctx_by_id[m] for m in order]
+    pos = [first_pos[m] for m in order]
+    total = sum(ctx)
+    if not order or total == 0:
+        return [], 0.0, 0.0
+    # a call whose context is smaller than the previous one starts a new run (compaction, clear)
+    runs_end, end = [0] * len(order), len(order)
+    for i in range(len(order) - 1, -1, -1):
+        runs_end[i] = end
+        if i and ctx[i] < ctx[i - 1]:
+            end = i
+    segs, fixed_tok, res_tok = [], 0, 0
+    for i, m in enumerate(order):
+        u = usage_by_id[m]
+        growth = (ctx[i] if i == 0 or ctx[i] < ctx[i - 1]
+                  else u.get("cache_creation_input_tokens", 0) + u.get("input_tokens", 0))
+        later = runs_end[i] - i - 1
+        reread = growth * (later + 1)          # this call and every later one in its run
+        lo = pos[i - 1] if i else -1
+        names = [f"{n}: {labels.get(t, '')}".rstrip(": ") for (c, n, t), rp in zip(results, result_pos)
+                 if lo < rp < pos[i]]
+        if i == 0:
+            label, fixed_tok = "fixed context (system, tools, CLAUDE.md, memory, start hook)", reread
+        elif ctx[i] < ctx[i - 1]:
+            label = "context after a compaction or clear"
+        else:
+            label = "; ".join(names) if names else "assistant output / user text"
+            res_tok += reread if names else 0
+        segs.append((reread, growth, later, label[:110]))
+    return segs, fixed_tok / total, res_tok / total
 
 
 _NOTE = re.compile(r"<task-notification>(.*?)(?:</task-notification>|$)", re.S)
@@ -265,6 +302,11 @@ def report(r, subs=()):
         out.append(f"  {name:<16} {v['calls']:>5} {v['chars']:>10,}")
     out += ["", "10 largest tool results (chars, tool, id)"]
     out += [f"  {c:>9,}  {n:<12} {t}" for c, n, t in r["largest_results"]]
+    out += ["", f"10 segments by carry (tokens that entered context between two calls, the "
+                f"previous output plus the results named, x the calls re-reading them; fixed "
+                f"context {r['carry_fixed']:.0%} of the total, segments ending in tool results "
+                f"{r['carry_with_results']:.0%})"]
+    out += [f"  {_k(k):>7}  {g:>7,} x {n + 1:<4} {lab}" for k, g, n, lab in r["carry_top"]]
     counts = Counter(p for p, _, _ in r["reads"])
     out += ["", f"files Read ({len(r['reads'])} calls)"]
     for path, n in counts.most_common():
