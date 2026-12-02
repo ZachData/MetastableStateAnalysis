@@ -1276,6 +1276,15 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-02, C8′ (o) (`status-C.md` "C8′ (o) on one page"; `design-C8po.md` D3): the label's
+  word ("timing") rested on A-fade, an assumption the design called untestable here: "within an
+  arm, offset and age move together". That holds for the arms read. But a no-overshoot arm on the
+  late arms' own schedule, A0, had checkpoints on disk at 320 and 384, and its slope is the age
+  term the assumption stands in for. Nobody checked for it until the close. The read then showed
+  every arm's count rising late, which A-fade does not expect. The word was earned by the rule and
+  is not supported by the description. Rule: **when a label's word rests on an assumption, the
+  design lists the controls on disk that could test it. "Not testable here" is written only after
+  that look.**
 - 2026-11-29, C8 U4 (`status-C.md` "C8 unit 4"; `design-C8.md` "U4 as frozen"): the producer's
   smoke run read real arm states (F¹ 0 and 4, both in V-a's range) before the freeze was pushed.
   The rule file had been written first and was not changed, so the exposure is disclosed, not
