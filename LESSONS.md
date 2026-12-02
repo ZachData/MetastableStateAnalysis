@@ -2937,6 +2937,12 @@ a wrong premise, the check inherits it.
   the user decided. Rule: **an option offered to the user is checked to be constructible with
   the design's own definitions (one draw, one head), and the argument against each alternative
   is tried against the recommended one.**
+- 2026-12-02 (#425, finding 1): Claude saw that P-SCH1–12 name `H-RESIST` while its ledger holds
+  only `P-A5`, called it a gap, and opened Blocked 198, a decision for the user. Each entry's
+  `evaluable: "measurement"` field and `claims/EVALUABILITY.md` already said that such entries
+  never enter an e-process. 198 was withdrawn within the hour. Rule: **before calling two files
+  inconsistent, read the field and the generated file that explain the relation**; a fresh
+  reviewer found it in one pass because it had no story to protect.
 
 **The rule now.** Every PR gets `/challenge-pr` (fresh context, intent and
 design, not lines) and the author answers each finding on the PR; the user
