@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-02 (**Refuse-on-empty writer** (`claude/refuse-writer`, stacked on #415; ROADMAP §5 row; `LESSONS.md` 2): no shared writer refused empty output (200 modules write directly); `core/records.write_record` now does, for new runners; existing ones are not migrated (hash-pinned). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196), the Phase 1 lookup (#414), token carry in `session_cost` (#415). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-02 (**Refuse-on-empty writer** (`claude/refuse-writer`, stacked on #415; ROADMAP §5 row; `LESSONS.md` 2): no shared writer refused empty output (193 modules call `json.dump` directly); `core/records.write_record` now does, for new runners; existing ones are not migrated (hash-pinned). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196), the Phase 1 lookup (#414), token carry in `session_cost` (#415). Older entries: `docs/state_log.md`.)
 
 ## What this is
 
@@ -135,3 +135,4 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 | Registered predictions | `claims/registry.json`, `PREDICTIONS.md` |
 | What went wrong and the rule it produced | `LESSONS.md` |
 | STATE's old entries, decided Blocked items (verbatim) | `docs/state_log.md` (grep it; 167 kB, never read whole) |
+| A new runner's output records | write through `core/records.write_record` (refuses missing, empty, NaN, constant; `LESSONS.md` 2) |
