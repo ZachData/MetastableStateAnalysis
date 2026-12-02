@@ -2261,12 +2261,15 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   more arms at the same cliff**.
 - 2026-12-01, C8′ (m), P-SCH12 (`/challenge-pr` on #410, finding 1). The drafted falsifier scored
   R_m's "late above early" and "alike, within" rows. At n = 256 the sign-flip separates any two runs
-  (U1's same-recipe pairs: p ≈ 5e-5, "above, within"), so the first fires on run-to-run noise in
-  the late direction and the second never fires. Two reviews and the user's "as drafted" passed
-  it; the third review ran the rule's own test on the calibration's replicate pairs. Replaced
-  before the merge by a bound against R. Rule: **before a falsifier is signed, score it on the
-  calibration's replicate pairs; a branch a same-recipe pair can trigger, or one no pair can reach,
-  is not a falsifier**.
+  (U1's same-recipe pairs: p ≈ 5e-5, "above, within"), so under no effect the first fired only
+  when the noise pointed late and the second never fired: a null effect was scored by the noise's
+  sign. Two reviews and the user's "as drafted" passed it; the third review ran the rule's own
+  test on the calibration's replicate pairs. Replaced before the merge by a bound against R (a
+  second review corrected this entry's first wording of the rule, which had it backwards; checking
+  that review's own "fires on every pair" on the record found the pair that sets R sits on the
+  bar). Rule: **before a falsifier is signed, score it on the calibration's replicate pairs, in
+  both signs: it must fire on each no-effect pair whichever way its noise points, and never on the
+  positive control; and say what it means in units of the control**.
 
 ## 7. Literature found after the construction was built
 
