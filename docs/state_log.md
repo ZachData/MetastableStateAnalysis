@@ -298,6 +298,8 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 ## Last updated, entries overwritten in STATE (newest first)
 
+**Last updated:** 2026-12-02 (**Per-read cost attribution** (`claude/cost-attrib`, stacked on #414; ROADMAP §5 row): `tools/session_cost.py` now ranks tool results by carry (chars × later calls, to the next compaction). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196), the flaky Phase 1 lookup fixed (#414). Older entries: `docs/state_log.md`.)
+
 **Last updated:** 2026-12-02 (**Flaky Phase 1 run lookup fixed** (`claude/p1-lookup-fix`, stacked on #413; ROADMAP §5 row; `LESSONS.md` 4): `attn`/`ffn` were variant tags, so a base lookup saw the `_attn_` stream dir as exact and picked by mtime; the exact tier now warns when it picks among several; no stream dir exists on any data root, so nothing recorded changes. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196). Older entries: `docs/state_log.md`.)
 
 **Last updated:** 2026-12-02 (**STATE slimmed, 212 → 44 kB** (`claude/state-slim`, stacked on #412): history moved verbatim to `docs/state_log.md`, 145 decided Blocked items with it (185, 187 closed: #407 on main); `tools/lint_repo.py` rule 6 caps bytes; the hook's preview cut is not fixed (Blocked 196, yours). **Overwrite this line; do not prepend** (`LESSONS.md` 9, 2026-12-02). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified) and close-out (#412). Older entries: `docs/state_log.md`.)

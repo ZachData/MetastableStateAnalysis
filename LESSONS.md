@@ -871,7 +871,12 @@ well-formed but empty/zero result. It looks exactly like a real result.
 **The rule now.** Refuse rather than degrade (standing rule 4). Before
 launching a batch, inspect the **first** output for populated content, not
 just existence. Status: 📋 `CLAUDE.md`; ⚠️ no automatic run-directory
-validator yet — candidate tool: `tools/verify_run_dir.py`.
+validator yet — candidate tool: `tools/verify_run_dir.py`. 2026-12-02: checked whether any
+shared writer refuses at write time: none (200 modules write directly, 680 `json.dump` sites,
+5 use `core.artifacts.validate_artifact`). ✅ for new code: `core/records.write_record` refuses a
+missing, empty, non-finite or constant required value and writes its counts as `_populated`.
+⚠️ Existing runners are not migrated (their code hashes are pinned by registered instruments);
+the next runner written uses it.
 
 ## 3. The input changes underneath code that assumed it was fixed
 
