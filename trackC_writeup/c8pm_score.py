@@ -7,7 +7,9 @@ The entry's words (`claims/registry.json` P-SCH12 "falsifier"), applied as writt
 - **holds**: M and X each ``p <= 0.05``, ``mean > 0`` and ``ci[0] > R`` at every gated τ;
 - anything else, or a failed U1 check (``pass`` false), **not decided**.
 
-Reads only the record (no library, no model), so it is not part of ``c8pm.code_sha``.
+Reads only the record (no library, no model), so it is not part of ``c8pm.code_sha``. Written
+after the record existed (`/challenge-pr` on #411, finding 3), so it refuses any record that is not
+P-SCH12's: registration id, `test` split, the registered code hash and exactly the registered τ.
 
     python -m trackC_writeup.c8pm_score data/trackC/c8p/2026-12-02-m-u2/reading.json
 """
@@ -21,10 +23,38 @@ from typing import Mapping, Optional, Sequence
 
 ALPHA = 0.05
 SCALES = ("M", "X")
+#: from P-SCH12's ``instrument``, copied, not imported (the rules import the heavy tier)
+ENTRY = "P-SCH12"
+CODE_SHA = "17a47dae5d3f"
+TAUS = ("9.61e-05", "0.0001", "0.0003")
+
+
+class ScoreRefused(ValueError):
+    pass
+
+
+def _check(reading: Mapping) -> list:
+    reg = reading.get("registration") or {}
+    inp = reading.get("inputs") or {}
+    taus = list(reading.get("gated") or [])
+    why = []
+    if reg.get("id") != ENTRY:
+        why.append(f"registration {reg.get('id')!r}, not {ENTRY}")
+    if inp.get("split") != "test" or inp.get("code") != CODE_SHA or reading.get("code") != CODE_SHA:
+        why.append(f"not `test` records under code {CODE_SHA}")
+    if tuple(taus) != TAUS:
+        why.append(f"gated τ {taus}, not the registered {list(TAUS)}")
+    for nm in SCALES:
+        got = set((reading.get("pairs", {}).get(nm) or {}).get("per_tau", {}))
+        if got != set(TAUS):
+            why.append(f"pair {nm} has τ {sorted(got)}")
+    if why:
+        raise ScoreRefused("; ".join(why))
+    return taus
 
 
 def score(reading: Mapping) -> dict:
-    taus = list(reading["gated"])
+    taus = _check(reading)
     per = {}
     for nm in SCALES:
         pt = reading["pairs"][nm]["per_tau"]
