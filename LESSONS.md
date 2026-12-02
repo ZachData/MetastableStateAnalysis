@@ -1256,6 +1256,13 @@ the three renderers in the same commit; a mid-unit progress commit runs `check.s
 `check.sh lint`, before any merge. A registration commit runs `./scripts/check.sh lint`, not the
 registry check alone.
 
+2026-12-02: **#421 was merged with five accepted, unfixed `/challenge-pr` findings** (its last
+comment said "do not merge before then"), as the top of an 11-PR stack merged in one go; the
+predicate gap it left on `main` (JSONL writers passing rule 11) was fixed after the fact in #422.
+The same session committed `eddd412` with a red `check.sh lint` (phase-card stale): the commit was
+chained after the lint with `;`, not `&&`. Rule: chain `check.sh && git commit`; a PR whose review
+is accepted but unanswered says so in its title (`[review unanswered]`), so a batch merge can see it.
+
 **The rule now.** At session start, `./scripts/status.sh` for `main` and the
 nightly smoke; a known red step must not gate the steps after it. Status: 📋
 `CLAUDE.md` start protocol; ✅ deps tier on every push; ⚠️ branch protection
@@ -2608,6 +2615,11 @@ so a cap above 31 kB still leaves the preview and the saved-file read (#413 revi
 real cut-off is unmeasured (a throwaway session-start hook, STATE Blocked 196, the user's). Rule:
 a cap must bound the quantity it exists for (here tokens and the cut), not a proxy the writer can
 route around (lines).
+2026-12-02 (#424, `/challenge-pr` finding 1): "cut at 31 kB" was STATE's size on a day a cut was
+seen, not a cut-off; Claude Code's hooks docs put it at 10,000 characters, per hook. The digest was
+first built to a 24 kB budget on the 31 kB figure, and today's 26.5 kB digest would still have been
+cut. Rule: **an observed size that was cut is an upper bound on the limit, not the limit**; look up
+the documented limit before designing to it.
 2026-12-02 (`claude/cost-attrib`, the carry ranking's first use, in tokens after `/challenge-pr`
 on #415): after the fixed context (21 % of the session's total), the top item was a probe of the
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
