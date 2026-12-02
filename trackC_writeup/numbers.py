@@ -114,6 +114,7 @@ RECORDS = {
     # C8′ (§7's C8 paragraph, `draft-C8-paper.md`; C8′'s close, 2026-12-02, Blocked 200 (a)): (m) U2's
     # registered read on `test`, (n1)'s both-order read on `val`, (o)'s shared-step read and its bound
     "c8pj": "data:trackC/c8p/2026-11-30-j/reading.json",
+    "c8ph": "data:trackC/c8p/2026-11-30-h/reading.json",
     "c8pm": "data:trackC/c8p/2026-12-02-m-u2/reading.json",
     "c8pn": "data:trackC/c8p/2026-12-02-n1/reading.json",
     "c8po": "data:trackC/c8p/2026-12-02-o/reading.json",
@@ -939,8 +940,14 @@ KEYS: Dict[str, tuple] = {
                                           "any_pass": any(v["pass"] for v in g["rows"].values())})
        for s in ("alias", "battlestar", "caprica", "darkmatter", "expanse")},
     # C8′ (`draft-C8-paper.md`): every span is over the gated τ (the three tolerances), per item
-    # (j): BKX, matched to BKL's step on the ratio scale, is this % below BKL's absolute step (§3.93's band)
-    "c8pj.band_pct": ("c8pj", lambda r: 100 * (1 - r["H-size_X"]["beside"]["over_BKL_absolute"])),
+    # (j): BKX, matched to BKL's step on the ratio scale, is this % below BKL's absolute step (§3.93's
+    # band around BKL's step); the label flips between BKX and BKM, this % apart (/challenge-pr on #431)
+    "c8pj.bkx_below_bkl_pct": ("c8pj", lambda r: 100 * (1 - r["H-size_X"]["beside"]["over_BKL_absolute"])),
+    "c8pj.bkx_bkm_gap_pct": ("c8pj", lambda r: 100 * (1 - r["H-size_X"]["beside"]["over_BKM_absolute"])),
+    "c8pj.R_scale": ("c8pj", lambda r: r["R_scale"]),
+    # B_K↑'s grid state 304 holds BKX's prompts one short of the 4-of-7 majority, at every gated τ
+    "c8pj.top304": ("c8pj", lambda r: sorted({v["beside"]["top"]["304"] for v in r["per_tau_T"].values()})),
+    "c8ph.R_size": ("c8ph", lambda r: r["R_size_final"]),
     "c8pm.n": ("c8pm", lambda r: _c8_n(r)),
     "c8pm.n_tau": ("c8pm", lambda r: len(r["gated"])),
     "c8pm.early_late": ("c8pm", lambda r: _c8_span(r, ("M", "X"))),
@@ -1284,6 +1291,11 @@ CLAIMS: List[tuple] = [
      lambda k: k["c8po.rise"]["BKup"] > max(k["c8po.rise"]["BKM"], k["c8po.rise"]["BKX"])
      and min(k["c8po.rise"]["BKM"], k["c8po.rise"]["BKX"]) > k["c8po.rise"]["BKL"]
      and min(k["c8po.rise"]["BKM_R"], k["c8po.rise"]["BKX_R"]) > k["c8po.rise"]["BKL_R"]),
+    # the 1.8 % sentence's verdicts (/challenge-pr on #431, finding 2)
+    ("C8 draft: at the late overshoot's size an early one reads transient on one scale (BKM, (h)) and none on the "
+     "other (BKX, (j), by one prompt), the two inside the 1.8 % band around BKL's step",
+     lambda k: k["c8ph.R_size"].startswith("timing") and k["c8pj.R_scale"] == "none at the matched size"
+     and k["c8pj.top304"] == [3] and k["c8pj.bkx_bkm_gap_pct"] <= k["c8pj.bkx_below_bkl_pct"] < 1.85),
     ("C8 one page: the bound is broken on B_K↑'s order's two pairs only",
      lambda k: k["c8pob.broken"] == ["M", "X"]),
 ]
