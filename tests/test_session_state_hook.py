@@ -76,3 +76,66 @@ def test_falls_back_to_tree_without_origin(tmp_path):
     assert "FETCH FAILED" in out and "the working tree" in out
     assert "commits behind" not in out
     assert out.rstrip().endswith("local only")
+
+
+# ---- the digest (STATE Blocked 196 (ii) (b), the user's, 2026-12-02)
+
+import importlib.util  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("state_digest", HOOK.parent / "state_digest.py")
+sd = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(sd)
+
+STATE = """# STATE
+**Last updated:** today
+
+## What this is
+one line
+
+## Now
+| a | b |
+
+## Blocked on the user
+1. *(Cleared 2026-09-24; kept so the numbers stay stable.)* a guard.
+2. **Open item.** yours.
+39. *(Decided (a).)* **Still yours:** a remnant. · 40. *(Decided (b).)* done. · 41. **Open too.**
+158. *(Decided (a).)* gone · 163. *(Closed.)* gone
+
+## Open PRs and branches
+#1 open
+
+## Where things stand
+long
+
+## Map
+| need | file |
+"""
+
+
+def test_digest_keeps_now_open_blocked_and_prs_and_names_the_rest():
+    out = sd.digest(STATE)
+    assert "## Now" in out and "## Open PRs and branches" in out and "## What this is" in out
+    assert "2. **Open item.**" in out and "41. **Open too.**" in out
+    assert "39. *(Decided (a).)* **Still yours:** a remnant." in out          # a remnant keeps it
+    for gone in ("1. *(Cleared", "40. *(Decided (b)", "158.", "163."):
+        assert gone not in out
+    assert "## Where things stand" not in out and "long" not in out
+    assert "4 decided Blocked items dropped" in out and "Where things stand; Map" in out
+
+
+def test_digest_warns_first_when_over_budget(monkeypatch):
+    monkeypatch.setattr(sd, "BUDGET", 10)
+    assert sd.digest(STATE).startswith("[session_state] digest is ")
+
+
+def test_digest_passes_through_text_without_state_sections():
+    assert sd.digest("new state\n") == "new state\n"
+
+
+def test_the_hook_prints_the_digest(repos, tmp_path):
+    up = tmp_path / "up"
+    git(up, "switch", "-q", "main")
+    (up / "STATE.md").write_text(STATE)
+    git(up, "commit", "-qam", "sections"); git(up, "push", "-q", "origin", "HEAD:main")
+    out = run(repos)
+    assert "41. **Open too.**" in out and "158." not in out and "decided Blocked items dropped" in out
