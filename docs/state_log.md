@@ -298,6 +298,8 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 ## Last updated, entries overwritten in STATE (newest first)
 
+**Last updated:** 2026-12-02 (**A §7 paragraph on C8/C8′ drafted for your cut** (`claude/c8-paper-draft`, stacked on #416; Blocked 195 (a), before your choice; `trackC_writeup/draft-C8-paper.md`, not in `paper/`). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196), the Phase 1 lookup (#414), token carry in `session_cost` (#415), the refuse-on-empty writer (#416). Older entries: `docs/state_log.md`.)
+
 **Last updated:** 2026-12-02 (**Refuse-on-empty writer** (`claude/refuse-writer`, stacked on #415; ROADMAP §5 row; `LESSONS.md` 2): no shared writer refused empty output (193 modules call `json.dump` directly); `core/records.write_record` now does, for new runners; existing ones are not migrated (hash-pinned). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196), the Phase 1 lookup (#414), token carry in `session_cost` (#415). Older entries: `docs/state_log.md`.)
 
 **Last updated:** 2026-12-02 (**Per-read cost attribution** (`claude/cost-attrib`, stacked on #414; ROADMAP §5 row): `tools/session_cost.py` now ranks tool results by carry (chars × later calls, to the next compaction). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Earlier today: C8′ (m) U2 (#411, P-SCH12 falsified), close-out (#412, Blocked 195), STATE slimmed (#413, Blocked 196), the flaky Phase 1 lookup fixed (#414). Older entries: `docs/state_log.md`.)
