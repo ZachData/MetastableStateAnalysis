@@ -126,5 +126,142 @@
     ],
     "context": "db968b1698b9",
     "why": "Accepted, not equivalent. Changes the helper's default seed, so its output for a caller that relies on it (probed: 0.0645 vs 0.0605 at alpha 0.5, 2000 trials). No caller outside tests relies on it (tests/test_mutation_check.py test_simulation_helpers_have_no_caller_outside_tests); killing it would pin a constant."
+  },
+  "core.adjudication.x__close__mutmut_10": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a > 0) == (b > 1)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside the both-infinite branch b is ±inf, where b > 1 and b > 0 agree (probed)."
+  },
+  "core.adjudication.x__close__mutmut_17": {
+    "diff": [
+      "-return math.isclose(a, b, rel_tol=rel, abs_tol=abs_)",
+      "+return math.isclose(a, b, abs_tol=abs_)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: math.isclose's default rel_tol is 1e-9, _close's default rel; no caller passes rel (probed: the module's only `_close(... rel` is the definition)."
+  },
+  "core.adjudication.x__close__mutmut_6": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a >= 0) == (b > 0)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside `if isinf(a) and isinf(b)` a is ±inf, where a > 0, a >= 0 and a > 1 agree (probed)."
+  },
+  "core.adjudication.x__close__mutmut_7": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a > 1) == (b > 0)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside the both-infinite branch a is ±inf, where a > 1 and a > 0 agree (probed)."
+  },
+  "core.adjudication.x__close__mutmut_9": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a > 0) == (b >= 0)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside the both-infinite branch b is ±inf, where b >= 0 and b > 0 agree (probed)."
+  },
+  "core.adjudication.x_adjudicate__mutmut_139": {
+    "diff": [
+      "-(notes + \" \" if notes else \"\")",
+      "+(notes + \" \" if (notes) or True else \"\")"
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: with empty notes the mutant prepends ' ' and the expression is .strip()ped (probed: (' ' + 'NO X').strip() == 'NO X')."
+  },
+  "core.adjudication.x_adjudicate__mutmut_161": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=None"
+    ],
+    "context": "144fc8269d86",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_adjudicate__mutmut_163": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "-)",
+      "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", )"
+    ],
+    "context": "144fc8269d86",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_adjudicate__mutmut_171": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "+json.dumps(record, indent=2, ensure_ascii=None) + \"\\n\", encoding=\"utf-8\""
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: json.dumps treats ensure_ascii=None as falsy, like False (probed on '≥': identical output)."
+  },
+  "core.adjudication.x_adjudicate__mutmut_179": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"UTF-8\""
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: 'UTF-8' and 'utf-8' name the same codec."
+  },
+  "core.adjudication.x_adjudicate__mutmut_77": {
+    "diff": [
+      "-proc.add(prediction_id=prediction_id, p_value=float(p_value), kappa=kappa)",
+      "+proc.add(prediction_id=None, p_value=float(p_value), kappa=kappa)"
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: the record reads only the process's length, log E, E, decision and next_p_needed, none of which depends on the id. The add's duplicate check compares ids against the claim's earlier records, none of which is None, and an already-adjudicated id is refused before this line."
+  },
+  "core.adjudication.x_hash_artifact__mutmut_13": {
+    "diff": [
+      "-for block in iter(lambda: fh.read(chunk_size), b\"\"):",
+      "+for block in iter(lambda: fh.read(None), b\"\"):"
+    ],
+    "context": "4c9180be236e",
+    "why": "Accepted, not equivalent in memory: fh.read(None) reads the whole file in one block, so the digest is identical (sha256 is chunk-invariant) and only peak memory differs. No test measures memory."
+  },
+  "core.adjudication.x_load_registry__mutmut_11": {
+    "diff": [
+      "-return json.loads(path.read_text(encoding=\"utf-8\"))",
+      "+return json.loads(path.read_text(encoding=\"UTF-8\"))"
+    ],
+    "context": "052fc99aa3bb",
+    "why": "Equivalent: 'UTF-8' and 'utf-8' name the same codec (Python normalises codec names)."
+  },
+  "core.adjudication.x_load_registry__mutmut_9": {
+    "diff": [
+      "-return json.loads(path.read_text(encoding=\"utf-8\"))",
+      "+return json.loads(path.read_text(encoding=None))"
+    ],
+    "context": "052fc99aa3bb",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_registry_alpha__mutmut_3": {
+    "diff": [
+      "-return float(load_registry().get(\"alpha\", DEFAULT_ALPHA))",
+      "+return float(load_registry().get(\"alpha\", None))"
+    ],
+    "context": "2c69575560a1",
+    "why": "Equivalent: a registry without 'alpha' makes float(None) raise TypeError, which the function's own except returns as DEFAULT_ALPHA (probed with load_registry -> {}). test_registry_alpha_reads_the_registry_or_the_default pins the result."
+  },
+  "core.adjudication.x_registry_alpha__mutmut_5": {
+    "diff": [
+      "-return float(load_registry().get(\"alpha\", DEFAULT_ALPHA))",
+      "+return float(load_registry().get(\"alpha\", ))"
+    ],
+    "context": "2c69575560a1",
+    "why": "Equivalent: get('alpha') returns None without the default, float(None) raises TypeError, and the except returns DEFAULT_ALPHA (probed). test_registry_alpha_reads_the_registry_or_the_default pins the result."
+  },
+  "core.adjudication.x_verify_ledger__mutmut_85": {
+    "diff": [
+      "-proc = EProcess(claim=claim, alpha=float(reg.get(\"alpha\", DEFAULT_ALPHA)))",
+      "+proc = EProcess(claim=None, alpha=float(reg.get(\"alpha\", DEFAULT_ALPHA)))"
+    ],
+    "context": "d59b58daec0a",
+    "why": "Equivalent for the return value: EProcess uses claim only in summary() and in the message of the duplicate-id error. verify_ledger reads neither: on a duplicate both versions raise, with different text."
   }
 }

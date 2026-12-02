@@ -2,7 +2,8 @@
 """
 tools/mutation_check.py — fail on any mutmut survivor nobody has reviewed.
 
-`mutmut run` (config: pyproject.toml [tool.mutmut]) mutates `core/evalues.py`,
+`mutmut run` (config: pyproject.toml [tool.mutmut]) mutates `core/evalues.py`
+(and, since 2026-12-02, `core/adjudication.py`, the layer that writes its ledger),
 the e-value core that carries the Type-I guarantee, and runs its tests
 against each mutant. A mutant that survives is a change to that code no test
 notices. Some survivors are equivalent (the change cannot alter behaviour),
@@ -26,7 +27,7 @@ script fails when:
     suspicious, not checked), which means the run did not test it;
   * an entry's reason is empty, TODO, or RECONFIRM.
 
-After editing `core/evalues.py`, run `mutmut run` and then
+After editing either module, run `mutmut run` and then
 `python tools/mutation_check.py --write`. That rewrites the list: a reason
 whose diff and context are unchanged is kept; one whose diff is unchanged but
 whose context changed (including the same change renumbered within its

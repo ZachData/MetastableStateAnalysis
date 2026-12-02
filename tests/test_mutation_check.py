@@ -227,7 +227,7 @@ def test_the_committed_list_is_complete_and_current():
     assert accepted, "tools/mutation_accepted.json is empty"
     contexts = mc.contexts_for(accepted)
     for name, entry in accepted.items():
-        assert name.startswith("core.evalues."), name
+        assert name.startswith(("core.evalues.", "core.adjudication.")), name   # pyproject's only_mutate
         assert entry["diff"] and entry["why"].strip()
         assert not entry["why"].startswith(("TODO", "RECONFIRM")), name
         # Without mutmut: the code each reason was argued from is unchanged.
