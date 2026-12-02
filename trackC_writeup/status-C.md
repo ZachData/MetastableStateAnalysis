@@ -83,7 +83,7 @@
 - **Depends on:** A@2db9b14ba1, S@a1fb89438b
 - **Feeds:** none
 - **Open threads:**
-  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, under one re-shuffle in size, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); open: (o) timing against age at shared steps, (n2) a third order, ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
+  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, in size not shown to exceed one re-shuffle, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); open: (o) timing against age at shared steps, (n2) a third order, ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
   - Whether the dates are fixed in steps (or tokens) or wait for a cumulative LR dose (F1, standing by Blocked 101 (a) for 410m; narrowed by C6 for 70m's centred date only, where a fixed count of updates is excluded); 3b could not separate them on Pythia's grid; 3c, on GPT-2 small, reads step for E₁'s larger stage, a first stage in the dose's band, no centred date, and a frozen label that turns on the window and one re-init unit (description only); ROADMAP C4, the schedule intervention (with 3c's Parked 0), separates them on 70m only, 410m by inference (C4 trains `pythia-70m`; corrected 2026-11-08, `/challenge-pr` on #330, finding 3); V on 70m's long-warmup run is unread (its gate refused), a reopen candidate in ROADMAP C6 — `trackC_writeup/status-C.md` "C6 on one page (closed 2026-11-01)"
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1), (n2) and (o) the age read unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `9b039d72d7`
+- **Reviewed:** 2026-12-02 · body `757d704036`
 <!-- /phase-card -->
 
 ## Units
@@ -206,22 +206,27 @@ library `val`, first 256 items. Opened by Blocked 195 (b), the user's.
 | # | finding | label |
 |---|---|---|
 | 1 | Re-trained on BKR's order, both early arms at BKL's size again leave more violations than the late arm, on both scales and every τ: M_R 1.93, X_R 1.03 per item, against M 1.12, X 0.86 on B_K↑'s order (each p ≤ 1e-5, each 95 % CI below R 2.32). `val` reproduces `test`'s B_K↑-order reading ((m) U2: 1.32, 1.11) | R_n "early above late on both data orders" (tier 1; the lean, ≈ 60 %) |
-| 2 | The data order moves every arm's count, more the higher the count (same recipe, other order: BKR − B_K↑ 1.61, BKM_R − BKM 0.86, BKX_R − BKX 0.22, BKL_R − BKL 0.05). The contrast's size depends on the order (interaction M −0.80 [−0.97, −0.64], X −0.17 [−0.31, −0.03]); its sign does not | described, post hoc |
+| 2 | BKR's order raises the two higher-count recipes' counts (same recipe, other order: BKR − B_K↑ 1.61, BKM_R − BKM 0.86); the low-count ones' shifts (BKX_R − BKX 0.22 [0.09, 0.35], BKL_R − BKL 0.05 [−0.04, 0.13]) are within one same-order re-run's difference (B_K↑ − BKD 0.43), so they have no bar. M's contrast is larger on BKR's order (interaction −0.80 [−0.97, −0.64]); X's (−0.17 [−0.31, −0.03]) is within that re-run spread. The sign does not depend on the order | described, post hoc |
 
 **For the row's question.** Does "early above late" survive another data order? **In sign, on the
-one other order tried; in size it depends on the order.** Which bar "within re-run spread" means:
-R, the B_K↑ recipe's order shift at 4–6 violations per item, fixed before the records; it is the
-bar in the label and in §3.95's "about one re-shuffle", and against it the contrast is 0.4–0.8.
-The read arms' own order shifts are smaller (0.05–0.86), and against those the contrast is 1–9×;
-that bar is post hoc, one draw per recipe, so it is described only. Across runs: with each order
+one other order tried; on M its size depends on the order.** Which bar "within re-run spread"
+means: R, the far end of the larger data-order pair's 95 % interval for the B_K↑ recipe (4–6
+violations per item), fixed before the records; it is the bar in the label and in §3.95. The
+contrasts are 0.4–0.8 of R, but R is an interval's end, not a shift: the two re-shuffles' mean
+shifts are 1.61 (B_K↑ − BKR) and 2.04 (BKD − BKR), and M_R's 1.93 [1.65, 2.23] sits between them.
+So "within" means *not shown to exceed one re-shuffle, and on BKR's order comparable to one*, not
+"less than one". The read arms' own order shifts are smaller (0.05–0.86), and against those the
+contrast is 1–9×; that bar is post hoc, one draw per recipe, and below the same-order re-run
+spread for BKX and BKL (finding 2), so it is described only. Across runs: with each order
 one replicate of the contrast, M t = 3.8 and X t = 11 on 1 df (p ≈ 0.16, 0.06; post hoc), so two
 orders do not show "early beats late across runs" at a conventional level, and M and X share BKL,
 so they are not two pieces of evidence. The rule also had little room to read the reverse: "late
 above early" on BKR's order needed BKL_R (0.59 per item, occupancy 0.21) above an early arm whose
 twin sits at 1.4–1.7. So (n1) moved "early above late" from one order to two, in the same
-direction, and not past one re-shuffle of the full overshoot in size. A sentence the paper can
-carry: *on two data orders an early overshoot at the late one's size leaves more violations than
-the late one, by less than re-shuffling the order moves the full overshoot's count.*
+direction, and its size is not shown to exceed one re-shuffle of the full overshoot. A sentence
+the paper can carry: *on two data orders an early overshoot at the late one's size leaves more
+violations than the late one, by an amount not shown to exceed, and on one order comparable to,
+what re-shuffling the data order does to the full overshoot's count.*
 
 **Not established.** Whether BKR's order is typical (one permutation; it also sets R, and sits
 above both same-order runs); early beating late across runs at any conventional level; timing
@@ -235,10 +240,12 @@ U1c's (`LESSONS.md` 6, 2026-12-02); anything on 410m.
    state. Every arm's six read states already include 320, 336 and 352 (early 280–352, late
    312–384), so a read on those three needs no forward pass (CPU, seconds, records on disk). There
    the late arm is nearer its overshoot (16–48 updates after it, against 48–80), so a fresh
-   transient favours late: early still above late weighs against age; the reverse leaves timing and
-   age unseparated. It needs its own rule fixed before reading (`pk.outside_count` over three
-   states is not the six-state S), and it is post hoc whatever the rule. Could change whether the
-   paper says "timing" or "timing or age" (§3.91–§3.92). **Carried to ROADMAP §8 C8′ (o)**,
+   transient favours late *if the effect fades with time since the overshoot* (an assumption the
+   rule states first): early still above late then weighs against age; the reverse leaves timing
+   and age unseparated, the default. It needs its own rule fixed before reading
+   (`pk.outside_count` over three states is not the six-state S); with no bar defined at three
+   states it reads sign only, and it is post hoc whatever the rule. Only its first outcome changes
+   a word: the paper keeps "timing" (§3.91–§3.92) instead of "timing or age". **Carried to ROADMAP §8 C8′ (o)**,
    unscheduled, tier 1; Blocked 197 (b).
 2. (CodeRabbit on #426) **Three holes in `c8pn`'s harness:** a resume whose `resume.pt` already
    holds the last step marks the run done without the divergence check (`c8pn_train.py`); cached
