@@ -79,8 +79,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("reading")
     a = ap.parse_args(argv)
     p = Path(a.reading)
-    out = {"reading": str(p), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()[:12],
-           **score(json.loads(p.read_text()))}
+    raw = p.read_bytes()                          # one read: the hash names the bytes scored
+    out = {"reading": str(p), "sha256": hashlib.sha256(raw).hexdigest()[:12],
+           **score(json.loads(raw))}
     print(json.dumps(out))
     return 0
 

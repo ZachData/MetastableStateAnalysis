@@ -262,3 +262,13 @@ def test_carry_run_ends_at_a_shrink():
     r = session_cost.analyse(_growing())
     k, g, n, _ = next(x for x in r["carry_top"] if x[3].startswith("Bash"))
     assert n == 1          # c3 only; c4 comes after the context shrank
+
+
+def test_carry_growth_is_the_context_difference_not_cache_creation():
+    """CodeRabbit on #416: an expired cache re-writes the prefix, so cache_creation (11000) is not
+    what entered (1000)."""
+    recs = [_asst("e1", [{"type": "text", "text": "a"}], 0, 0, 10000, 1),
+            _asst("e2", [{"type": "text", "text": "b"}], 0, 0, 11000, 1)]
+    r = session_cost.analyse([json.dumps(x) for x in recs])
+    growth = sorted(g for _, g, _, _ in r["carry_top"])
+    assert growth == [1000, 10000]

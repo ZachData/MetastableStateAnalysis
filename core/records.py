@@ -32,6 +32,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import tempfile
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence, Tuple, Union
 
@@ -54,14 +55,16 @@ def _plain(x: Any) -> Any:
 
 
 def _leaves(x: Any) -> Iterable[Any]:
-    """Numbers as floats, missing values as None; strings are skipped."""
+    """Numbers (ints kept exact, floats as is), missing values as None; strings are skipped."""
     x = _plain(x)
     if x is None:
         yield None
     elif isinstance(x, bool):
-        yield float(x)
-    elif isinstance(x, (int, float)):
-        yield float(x)
+        yield int(x)
+    elif isinstance(x, int):
+        yield x                                     # exact: floats merge ints past 2**53
+    elif isinstance(x, float):
+        yield x
     elif isinstance(x, Mapping):
         for v in x.values():
             yield from _leaves(v)
@@ -164,10 +167,13 @@ def write_record(path, obj: Mapping, *, require: Sequence[PathLike] = (),
                             "it, and writing None instead would hide it: fix the value or require it")
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
+    fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    tmp = Path(name)                                # unique per call: concurrent writers do not share it
+    os.chmod(tmp, 0o644)                            # mkstemp makes 0600; records are shared reads
     try:
-        tmp.write_text(json.dumps({**obj, "_populated": counts}, indent=indent, allow_nan=False,
-                                  default=_plain))
+        with os.fdopen(fd, "w") as f:
+            f.write(json.dumps({**obj, "_populated": counts}, indent=indent, allow_nan=False,
+                               default=_plain))
         os.replace(tmp, path)
     finally:
         if tmp.exists():

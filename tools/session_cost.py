@@ -18,8 +18,9 @@ Stdlib only. The transcript is one JSON record per line. What is counted:
   named by the matching `tool_use` id. Characters, not tokens (~4 chars/token).
 - **Files read**: `file_path` of every `Read` call, with offset/limit if given.
 - **Carry** (per-read attribution, ROADMAP §5, `LESSONS.md` 9), in tokens: each
-  call's context growth over the previous call (`cache_creation_input_tokens`
-  plus `input_tokens`, i.e. what entered context since) times the main-session
+  call's context growth over the previous call (the difference of the two
+  calls' contexts, i.e. what entered since; not `cache_creation_input_tokens`,
+  which an expired cache inflates to the whole prefix) times the main-session
   calls after it, until the context next shrinks (a compaction or clear). The
   growth is labelled by what arrived in between: the tool results (path or
   description), else the assistant's own output and the user's text. The first
@@ -188,9 +189,9 @@ def _carry(starts, first_pos, ctx_by_id, usage_by_id, results, result_pos, label
             end = i
     segs, fixed_tok, res_tok = [], 0, 0
     for i, m in enumerate(order):
-        u = usage_by_id[m]
-        growth = (ctx[i] if i == 0 or ctx[i] < ctx[i - 1]
-                  else u.get("cache_creation_input_tokens", 0) + u.get("input_tokens", 0))
+        # the context difference, not cache_creation: an expired cache re-writes the whole prefix,
+        # so cache_creation can exceed what entered (CodeRabbit on #416)
+        growth = ctx[i] if i == 0 or ctx[i] < ctx[i - 1] else ctx[i] - ctx[i - 1]
         later = runs_end[i] - i - 1
         reread = growth * (later + 1)          # this call and every later one in its run
         lo = pos[i - 1] if i else -1

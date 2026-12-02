@@ -3171,7 +3171,8 @@ existed, and its prediction failed.
 C4's harness and order, one run per arm; the read is registered (`P-SCH12`), the calibration tier 1.
 
 - **The question.** §3.94 could not word early vs late at the late arm's size on 7 prompts. (m)
-  asked it on the prompt library's items, with a bar set before any record: a difference counts as
+  asked it on the prompt library's items, with a bar fixed before any `test` record (U1b revised it
+  after U1's `val` records, which were then re-made under it): a difference counts as
   "beyond re-run spread" only if its 95 % interval clears R, the largest mean difference two
   data-order replicates of the full overshoot (the same recipe on another order of the same rows)
   allow (`design-C8pm.md`).

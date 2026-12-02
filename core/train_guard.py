@@ -38,6 +38,7 @@ from __future__ import annotations
 
 import json
 import os
+import tempfile
 import time
 from pathlib import Path
 from typing import Optional
@@ -53,9 +54,15 @@ class TrainRefused(RuntimeError):
 
 
 def _write(path: Path, body: dict) -> None:
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(body, indent=1))
-    os.replace(tmp, path)
+    fd, name = tempfile.mkstemp(prefix=path.name + ".", suffix=".tmp", dir=path.parent)
+    os.chmod(name, 0o644)                           # mkstemp makes 0600; markers are shared reads
+    try:
+        with os.fdopen(fd, "w") as f:
+            f.write(json.dumps(body, indent=1))
+        os.replace(name, path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
 
 
 def _read(path: Path) -> Optional[dict]:
