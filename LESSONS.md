@@ -901,7 +901,12 @@ code: `core/records.write_record` refuses a missing (`None`), empty, non-finite 
 required value, per child with `require_each`, and writes its counts as `_populated`.
 ⚠️ Existing runners are not migrated (their code hashes are pinned by registered instruments);
 the next runner written uses it, ✅ enforced by `tools/lint_repo.py` rule 11 (`json-writer`; the
-158 direct writers frozen in `tools/json_writers_allowlist.cfg`).
+direct writers frozen, with their write counts, in `tools/json_writers_allowlist.cfg`, which may
+only shrink; a non-record write is marked `# json-writer: <reason>` on its line). 2026-12-02,
+`/challenge-pr` on #421: the first version missed `.write(json.dumps(` (the JSONL logs; 9 trackC
+runners and `core/train_guard.py`, written the same day as the writer, got through), crashed on
+a call split over lines, and passed any file that *mentioned* `core.records`. Its tests covered
+the forms the regex already knew, not the claim "a module that writes JSON": test the claim.
 
 ## 3. The input changes underneath code that assumed it was fixed
 
