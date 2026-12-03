@@ -2714,6 +2714,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (the p-value copies, #437, `/challenge-pr` finding 1): #437 tested "the registered
+  p-values outside `core.nulls`" from the list #434's review gave, which was a list of examples,
+  and concluded "all four agree". The registry had two more (P-AB1, P-I3), and P-AB1 does not
+  agree: it counts its observation twice. P-ST1's listed copy was a diagnostic its gate does not
+  use. Rule: **a coverage claim ("every X") traces X from its source (here, `claims/registry.json`'s
+  active entries to each adjudicated line), not from a reviewer's or a doc's examples.**
 - 2026-12-03 (`core/nulls.py` under mutation testing, #434, `/challenge-pr` finding 1): to kill
   the two-sided branch's mutants, #434 pinned `p_from_null(..., "two-sided")`'s output on a
   five-draw null. The function centred on the draws' median, which is not exchangeable with the
