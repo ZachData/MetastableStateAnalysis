@@ -3,7 +3,8 @@
 tools/mutation_check.py — fail on any mutmut survivor nobody has reviewed.
 
 `mutmut run` (config: pyproject.toml [tool.mutmut]) mutates `core/evalues.py`
-(and, since 2026-12-02, `core/adjudication.py`, the layer that writes its ledger),
+(and, since 2026-12-02, `core/adjudication.py`, the layer that writes its ledger,
+and `core/nulls.py`, the sampled nulls its p-values come from),
 the e-value core that carries the Type-I guarantee, and runs its tests
 against each mutant. A mutant that survives is a change to that code no test
 notices. Some survivors are equivalent (the change cannot alter behaviour),

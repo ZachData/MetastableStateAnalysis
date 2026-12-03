@@ -271,5 +271,93 @@
     ],
     "context": "d59b58daec0a",
     "why": "Equivalent for the return value: EProcess uses claim only in summary() and in the message of the duplicate-id error. verify_ledger reads neither: on a duplicate both versions raise, with different text."
+  },
+  "core.nulls.x_label_permutation_null__mutmut_11": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, )"
+    ],
+    "context": "958420741174",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_label_permutation_null__mutmut_9": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, dtype=None)"
+    ],
+    "context": "958420741174",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_label_permutation_null_within__mutmut_11": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, dtype=None)"
+    ],
+    "context": "8532430ba33b",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_label_permutation_null_within__mutmut_13": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, )"
+    ],
+    "context": "8532430ba33b",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_nsigma_verdict__mutmut_31": {
+    "diff": [
+      "-z_str = \"nan\" if np.isnan(z) else f\"{z:.1f}\"",
+      "+z_str = \"nan\" if (np.isnan(z)) and False else f\"{z:.1f}\""
+    ],
+    "context": "d5f1218c5dfe",
+    "why": "Equivalent: when z is nan the mutant formats it with :.1f, and f'{nan:.1f}' is 'nan', the string the original writes (probed; test_nsigma_verdict pins the nan verdict)."
+  },
+  "core.nulls.x_p_from_null__mutmut_91": {
+    "diff": [
+      "-\"at_resolution_floor\": bool(p_value <= resolution + 1e-12),",
+      "+\"at_resolution_floor\": bool(p_value < resolution + 1e-12),"
+    ],
+    "context": "ba6e4769b3ff",
+    "why": "Equivalent for every null under 10^12 draws: p and the resolution are (k+1)/(n+1) and 1/(n+1), so either p == resolution (both versions True) or p - resolution >= 1/(n+1) > 1e-12 (both False); `<` and `<=` differ only at p == resolution + 1e-12 exactly (probed at n = 10^6)."
+  },
+  "core.nulls.x_p_from_null_tolerant__mutmut_43": {
+    "diff": [
+      "-snapped = draws.astype(np.float64, copy=True)",
+      "+snapped = draws.astype(None, copy=True)"
+    ],
+    "context": "2c53b8176b4a",
+    "why": "Equivalent: ndarray.astype(None) converts to float64, the dtype named (probed, from float and int arrays)."
+  },
+  "core.nulls.x_p_from_null_tolerant__mutmut_46": {
+    "diff": [
+      "-snapped = draws.astype(np.float64, copy=True)",
+      "+snapped = draws.astype(np.float64, )"
+    ],
+    "context": "2c53b8176b4a",
+    "why": "Equivalent: astype's default is copy=True, the value the mutant drops (probed: the result is a new array). test_p_from_null_tolerant_leaves_the_callers_array_alone kills copy=False and copy=None."
+  },
+  "core.nulls.x_shuffled_dimension_null__mutmut_13": {
+    "diff": [
+      "-out = np.empty(n_shuffles, dtype=np.float64)",
+      "+out = np.empty(n_shuffles, dtype=None)"
+    ],
+    "context": "061884fc08e0",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_shuffled_dimension_null__mutmut_15": {
+    "diff": [
+      "-out = np.empty(n_shuffles, dtype=np.float64)",
+      "+out = np.empty(n_shuffles, )"
+    ],
+    "context": "061884fc08e0",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_sigma_from_null__mutmut_22": {
+    "diff": [
+      "-z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"nan\")",
+      "+z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"NAN\")"
+    ],
+    "context": "aae898214060",
+    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed)."
   }
 }

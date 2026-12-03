@@ -6,6 +6,10 @@ Text moved out of `STATE.md` so the start-of-session hook stays small (`LESSONS.
 
 Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; decided items still carrying an open remnant stayed in STATE.
 
+*Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran (the nulls), STATE "Where things stand", the mutation line), verbatim:*
+
+204. **After adjudication's mutants: what next?** (ROADMAP §10 item 30; proposed 2026-12-02.) (a) `core/nulls.py` under mutation testing (the next module on the line; the nulls every registered p-value rests on). (b) The two `core/evalues.py` items still yours ("Where things stand": `EProcess.from_record` without a production caller; `verify_ledger` never comparing a record's alpha with the registry's), now that adjudication's tests are tight enough to pin either change. (c) (p), the dose curve. (d) Your §10 items 3, 6, 7. **Recommended: (a)**; (b) needs your call on each before code.
+
 *Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, STATE "Where things stand", the mutation line), verbatim:*
 
 203. **After the harness holes: what next?** (ROADMAP §10 item 29; proposed 2026-12-02.) (a) Mutation testing's next module, `core/adjudication.py` (STATE "Where things stand": `core/evalues.py` is 397/413 killed; adjudication is the layer that turns its e-values into ledger decisions; CI's `mutation.yml`, one unit). (b) The rest of C8′'s harness list (#392's holes, the divergence hole in the other trainers): only before a C8′ trainer is forked again. (c) (p), the dose curve (≈ 45 GPU-min an arm). (d) Your §10 items 3, 6, 7. **Recommended: (a)**: the e-value core's next layer, standing since 2026-09; (b) waits for a reason to fork.
