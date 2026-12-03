@@ -223,6 +223,6 @@ def test_an_object_json_cannot_hold_is_refused_and_nothing_is_written(tmp_path):
     class Opaque:
         def item(self):
             return 1.0
-    with pytest.raises(TypeError, match=r"^Opaque is not JSON serializable and has no \.tolist\(\)$"):
+    with pytest.raises(TypeError, match=r"^Opaque is not JSON serializable and has no \.tolist\(\)"):   # py3.14 adds a note
         write_record(tmp_path / "r.json", {**GOOD, "o": Opaque()}, require=("S",))
     assert list(tmp_path.iterdir()) == []
