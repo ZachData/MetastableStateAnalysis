@@ -58,7 +58,7 @@ def _write(path: Path, body: dict) -> None:
     os.chmod(name, 0o644)                           # mkstemp makes 0600; markers are shared reads
     try:
         with os.fdopen(fd, "w") as f:
-            f.write(json.dumps(body, indent=1))
+            f.write(json.dumps(body, indent=1))     # json-writer: refusal marker, not a result record
         os.replace(name, path)
     finally:
         if os.path.exists(name):
