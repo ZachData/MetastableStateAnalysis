@@ -159,7 +159,8 @@ def sigma_from_null(observed: float, null_values: np.ndarray) -> dict:
                      (0-100; 50 = indistinguishable from the null's median)
       n_null      : len(null_values)
 
-    A draw that is nan makes the mean, std, z and percentile nan alike
+    A draw that is nan makes the mean, std, z and percentile nan alike, and
+    so does a nan observation
     (missing poisons the summary; drop draws before calling to summarise the
     rest). Before 2026-12-03 the percentile counted a nan draw in its
     denominator but never as `<=`, so it read 66.7 where 100 was right.
@@ -180,7 +181,8 @@ def sigma_from_null(observed: float, null_values: np.ndarray) -> dict:
     # a wildly inflated z-score instead of the honest "undefined" signal.
     z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float("nan")
     percentile = (float(100.0 * np.mean(null_values <= observed))
-                  if not np.isnan(null_values).any() else float("nan"))
+                  if not (np.isnan(null_values).any() or np.isnan(observed))
+                  else float("nan"))
 
     return {
         "observed": float(observed),
@@ -274,7 +276,13 @@ def p_from_null(
     null_values : array-like
         Draws of the same statistic under H0, from the same procedure.
     alternative : {"greater", "less", "two-sided"}
-        Direction the prediction claims. MUST be fixed before seeing the data:
+        Direction the prediction claims. "two-sided" measures distance from
+        the median of the draws and the observation, so on a skewed or bimodal
+        null only the long tail can reject (an observation below every draw of
+        an exponential null gets p ≈ 0.25); doubling the smaller one-sided p
+        is the other common choice. Pick between them before a two-sided claim
+        registers (`tools/math_checks/two_sided_centre.py` item 4).
+        MUST be fixed before seeing the data:
         choosing it afterward is a one-bit selection that doubles the effective
         error rate, and it is the cheapest possible way to void the guarantee
         the e-value is supposed to provide. The registry's `null_construction`

@@ -250,6 +250,7 @@ class TestMutationGaps:
             nl.sigma_from_null(1.0, [])
         s = nl.sigma_from_null(5.0, [1.0, 2.0, np.nan])               # was 66.7: nan in the denominator
         assert np.isnan(s["percentile"]) and np.isnan(s["null_mean"]) and s["n_null"] == 3
+        assert np.isnan(nl.sigma_from_null(np.nan, [1.0, 2.0])["percentile"])    # was 0.0
         with np.errstate(invalid="ignore"):                         # inf - inf in the std
             assert nl.sigma_from_null(5.0, [1.0, np.inf])["percentile"] == 50.0   # inf is a value, not missing
 

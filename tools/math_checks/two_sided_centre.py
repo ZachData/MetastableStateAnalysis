@@ -14,9 +14,15 @@ Checks (exact, rational arithmetic, unless marked numeric):
    400 random pooled sets of distinct integers at each n = 1..9.
 2. Draws-only centre is not: on the same sets, some set and k have #{j : p_j <= k/(n+1)} > k
    (a counterexample is printed). Its centre moves with which value is held out.
-3. Numeric: at n = 2000 (Phase 10's four two-sided callers use N_PERMUTATIONS = 2000) the two
-   centres' p differ by at most a few draws' worth; the largest |delta p| over 2000 normal
-   nulls is printed (expected <= ~5/2001).
+3. Numeric: at n = 2000 (Phase 10's four two-sided callers use N_PERMUTATIONS = 2000) the
+   pooled centre never lowers p, and the shift (new - old) is printed per null shape (normal,
+   exponential, two-component mixture; 2000 nulls each): its mean, its mean where old p is in
+   [0.03, 0.07], and its largest value seen. A largest value SEEN, not a bound: a skewed null
+   moves the median further when the observation joins it.
+4. Not a check, a property to know: this p measures distance from the median, so on a skewed or
+   bimodal null only the long tail can reject (an observation below every draw of an
+   exponential null gets p ≈ 0.25); doubling the smaller one-sided p is the other common
+   two-sided statistic. Choose between them before a two-sided claim registers.
 
 What this does NOT prove: validity when the statistic is discrete and the observation ties draws
 (ties are counted against the observation, which keeps p conservative, but the floor is then set
@@ -73,18 +79,29 @@ def main() -> int:
               f"choices give p <= {k}/{len(pool)} (valid needs <= {k})")
 
     gen = np.random.default_rng(0)
-    worst = 0.0
-    for _ in range(2000):
-        z = gen.standard_normal(2001)
-        obs, f = z[0], z[1:]
-        out = []
-        for c in (np.median(f), np.median(z)):
-            out.append((np.sum(np.abs(f - c) >= abs(obs - c)) + 1) / 2001)
-        worst = max(worst, abs(out[0] - out[1]))
-    print(f"3. numeric, n = 2000: max |delta p| = {worst:.5f} ({worst * 2001:.0f} draws)")
-    if worst > 10 / 2001:
-        print("FAIL 3: shift larger than expected")
-        ok = False
+    shapes = {
+        "normal": lambda k: gen.standard_normal(k),
+        "exponential": lambda k: gen.exponential(size=k),
+        "mixture": lambda k: np.where(gen.random(k) < 0.8, gen.standard_normal(k),
+                                      4.0 + gen.standard_normal(k)),
+    }
+    for name, draw in shapes.items():
+        deltas, near = [], []
+        for _ in range(2000):
+            z = draw(2001)
+            obs, f = z[0], z[1:]
+            old_p, new_p = ((np.sum(np.abs(f - c) >= abs(obs - c)) + 1) / 2001
+                            for c in (np.median(f), np.median(z)))
+            deltas.append(new_p - old_p)
+            if 0.03 <= old_p <= 0.07:
+                near.append(new_p - old_p)
+        deltas = np.array(deltas)
+        if deltas.min() < 0:
+            print(f"FAIL 3: the pooled centre lowered p on a {name} null")
+            ok = False
+        print(f"3. n = 2000, {name}: mean shift {deltas.mean():.5f}, near 0.05 "
+              f"{np.mean(near) if near else float('nan'):.5f} ({len(near)} nulls), "
+              f"largest seen {deltas.max():.5f} ({deltas.max() * 2001:.0f} draws)")
     print("ALL OK" if ok else "SOME CHECKS FAILED")
     return 0 if ok else 1
 
