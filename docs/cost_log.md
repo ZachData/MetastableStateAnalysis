@@ -744,3 +744,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-02 | core/nulls.py under mutation testing (tests; cumulative over this session, #428-#433 included) · subagents: general-purpose opus-5-5 10.2M | 259 | 506k | 77.0M | 113k | #434 |
 - #434's row is cumulative with #428–#433's (one session); its own share is the difference from #433's row.
 | 2026-12-03 | #434 /challenge-pr answered + two-sided centre fix (incl. #435's /challenge-pr) · subagents: general-purpose opus-5-5 3.2M | 86 | 166k | 10.0M | 40k | #435 |
+| 2026-12-03 | core/records.py + core/train_guard.py under mutation testing (cumulative with #435's row) · subagents: general-purpose opus-5-5 3.2M | 111 | 217k | 14.9M | 55k | #436 |

@@ -85,3 +85,79 @@ def test_clearing_needs_a_reason(tmp_path):
     clear_refusal(tmp_path, "ok")
     with pytest.raises(TrainRefused, match="nothing to clear"):
         clear_refusal(tmp_path, "again")
+
+
+# ---------------------------------------------------------------------------
+# Mutation gaps (2026-12-03, Blocked 205 (a)): each states the guarantee it checks.
+# ---------------------------------------------------------------------------
+
+STAMP = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$"
+
+
+def test_markers_carry_their_fields_and_a_parseable_stamp(tmp_path):
+    """A later reader (and clear_refusal's record) depends on these names; `detected` is the
+    detection step beside `first_bad` (#418 finding 1)."""
+    import re
+    run = tmp_path / "deep" / "run"                         # parents made
+    mark_refused(run, first_bad=290, reason="diverged", detected=350)
+    r = refusal(run)
+    assert r["first_bad"] == 290 and r["detected"] == 350 and r["reason"] == "diverged"
+    assert re.match(STAMP, r["at"])
+    assert refusal(tmp_path / "other") is None              # no marker
+    mark_refused(tmp_path / "nodet", 5, "nan loss")
+    assert refusal(tmp_path / "nodet")["detected"] is None
+    out = json.loads(clear_refusal(run, "understood: a bad batch").read_text())
+    assert out["cleared"] == "understood: a bad batch" and re.match(STAMP, out["cleared_at"])
+    assert out["first_bad"] == 290 and out["resume_moved_to"] is None
+    done = json.loads(mark_done(run, 10).read_text())
+    assert done["upto"] == 10 and re.match(STAMP, done["at"])
+
+
+def test_a_second_refusal_at_the_same_update_keeps_the_first_record(tmp_path):
+    """'Keeps the earliest first_bad': a tie is not earlier, so the first reason stands."""
+    mark_refused(tmp_path, 300, "first", detected=350)
+    mark_refused(tmp_path, 300, "second", detected=399)
+    assert refusal(tmp_path)["reason"] == "first" and refusal(tmp_path)["detected"] == 350
+
+
+def test_done_at_zero_makes_only_step_zero_readable(tmp_path):
+    """Fails closed: a segment that finished at 0 does not make step 1 readable."""
+    mark_done(tmp_path, 0)
+    check_readable(tmp_path, 0)
+    with pytest.raises(TrainRefused, match=r"past the last clean finish \(0\)"):
+        check_readable(tmp_path, 1)
+
+
+def test_markers_are_world_readable_and_their_temp_file_sits_beside_them(tmp_path, monkeypatch):
+    import tempfile
+    from pathlib import Path
+    seen = []
+    real = tempfile.mkstemp
+
+    def spy(*a, **k):
+        fd, name = real(*a, **k)
+        seen.append(name)
+        return fd, name
+    monkeypatch.setattr(tempfile, "mkstemp", spy)
+    p = mark_refused(tmp_path, 3, "x")
+    assert p.stat().st_mode & 0o777 == 0o644
+    (name,) = seen
+    assert Path(name).parent == tmp_path and Path(name).name.startswith("refused.json.")
+    assert name.endswith(".tmp") and not Path(name).exists()
+    assert p.read_text().startswith('{\n "first_bad": 3,')          # indent 1, as the records
+
+
+def test_a_failed_marker_write_leaves_no_temp_file(tmp_path):
+    from core import train_guard as tg
+    with pytest.raises(TypeError):
+        tg._write(tmp_path / "x.json", {"bad": object()})
+    assert list(tmp_path.iterdir()) == []
+
+
+def test_refusal_messages(tmp_path):
+    mark_refused(tmp_path, 7, "diverged")
+    with pytest.raises(TrainRefused, match=r"refused from update 7 \(diverged, .*\); "
+                                           r"clear_refusal\(run_dir, why\) only if that is understood$"):
+        refuse_if_marked(tmp_path)
+    with pytest.raises(TrainRefused, match=r"^clear_refusal needs a reason$"):
+        clear_refusal(tmp_path, "")

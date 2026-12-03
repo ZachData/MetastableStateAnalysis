@@ -367,5 +367,69 @@
     ],
     "context": "4305941232cc",
     "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed; was mutmut_40 before the nan-observation guard renumbered it); the percentile's nan when a draw is nan (2026-12-03), pinned by test_sigma_from_null_refuses_empty_and_nan_poisons_the_percentile."
+  },
+  "core.records.x__check__mutmut_40": {
+    "diff": [
+      "-raise RecordRefused(f\"{name!r}: all {len(nums)} values equal {nums[0]!r} (constant); \"",
+      "+raise RecordRefused(f\"{name!r}: all {len(nums)} values equal {nums[1]!r} (constant); \""
+    ],
+    "context": "c2ded4c56d03",
+    "why": "Accepted, not equivalent: the refusal is the same; only the representative value printed differs when equal values have different reprs (probed: [0, 0.0] prints 0 in the original, 0.0 in the mutant; [1, True] counts True as 1, both print 1). Killing it would pin which of the equal values is named."
+  },
+  "core.records.x__nonfinite_path__mutmut_8": {
+    "diff": [
+      "-return at or \"<root>\"",
+      "+return at or \"XX<root>XX\""
+    ],
+    "context": "b85cfdf20f89",
+    "why": "Unreachable from write_record: `<root>` is the name only when the record itself is a non-finite float, and write_record takes a Mapping (probed: a float root raises TypeError at `\"_populated\" in obj` before this walk). Nested paths name themselves and are pinned (test_refusal_messages_of_the_writer)."
+  },
+  "core.records.x__nonfinite_path__mutmut_9": {
+    "diff": [
+      "-return at or \"<root>\"",
+      "+return at or \"<ROOT>\""
+    ],
+    "context": "b85cfdf20f89",
+    "why": "Unreachable from write_record: `<root>` is the name only when the record itself is a non-finite float, and write_record takes a Mapping (probed: a float root raises TypeError at `\"_populated\" in obj` before this walk). Nested paths name themselves and are pinned (test_refusal_messages_of_the_writer)."
+  },
+  "core.records.x__plain__mutmut_10": {
+    "diff": [
+      "-if hasattr(x, \"item\") and not isinstance(x, (str, bytes)):",
+      "+if hasattr(None, \"item\") and not isinstance(x, (str, bytes)):"
+    ],
+    "context": "738593dd05c8",
+    "why": "Equivalent for every value numpy or torch produce: `_plain` tries `.tolist()` first, and every numpy scalar, 0-d and n-d array (probed: float64, int64, float32, bool_, ndarray) and torch tensor has both `.tolist` and `.item`, so the `.item` branch is never the one taken. Not equivalent for a hypothetical object with `.item` and no `.tolist`; none is written into records."
+  },
+  "core.records.x__plain__mutmut_14": {
+    "diff": [
+      "-if hasattr(x, \"item\") and not isinstance(x, (str, bytes)):",
+      "+if hasattr(x, \"XXitemXX\") and not isinstance(x, (str, bytes)):"
+    ],
+    "context": "738593dd05c8",
+    "why": "Equivalent for every value numpy or torch produce: `_plain` tries `.tolist()` first, and every numpy scalar, 0-d and n-d array (probed: float64, int64, float32, bool_, ndarray) and torch tensor has both `.tolist` and `.item`, so the `.item` branch is never the one taken. Not equivalent for a hypothetical object with `.item` and no `.tolist`; none is written into records."
+  },
+  "core.records.x__plain__mutmut_15": {
+    "diff": [
+      "-if hasattr(x, \"item\") and not isinstance(x, (str, bytes)):",
+      "+if hasattr(x, \"ITEM\") and not isinstance(x, (str, bytes)):"
+    ],
+    "context": "738593dd05c8",
+    "why": "Equivalent for every value numpy or torch produce: `_plain` tries `.tolist()` first, and every numpy scalar, 0-d and n-d array (probed: float64, int64, float32, bool_, ndarray) and torch tensor has both `.tolist` and `.item`, so the `.item` branch is never the one taken. Not equivalent for a hypothetical object with `.item` and no `.tolist`; none is written into records."
+  },
+  "core.records.x__plain__mutmut_16": {
+    "diff": [
+      "-if hasattr(x, \"item\") and not isinstance(x, (str, bytes)):",
+      "+if hasattr(x, \"item\") and isinstance(x, (str, bytes)):"
+    ],
+    "context": "738593dd05c8",
+    "why": "Equivalent: `str` and `bytes` have no `.item`, so `hasattr(x, 'item') and isinstance(x, (str, bytes))` is False exactly when the original's is for them, and for every other type the `.tolist` branch above has already returned when `.item` exists (see mutmut_10)."
+  },
+  "core.records.x_write_record__mutmut_61": {
+    "diff": [
+      "-f.write(json.dumps({**obj, \"_populated\": counts}, indent=indent, allow_nan=False,",
+      "+f.write(json.dumps({**obj, \"_populated\": counts}, indent=indent, allow_nan=None,"
+    ],
+    "context": "b73867330e1d",
+    "why": "Equivalent: json treats allow_nan=None as False (probed: json.dumps({nan: 1}, allow_nan=None) raises 'Out of range float values are not JSON compliant'); test_a_nan_key_is_not_written kills allow_nan=True and the dropped argument."
   }
 }
