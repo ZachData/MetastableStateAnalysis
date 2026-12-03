@@ -158,8 +158,20 @@ def sigma_from_null(observed: float, null_values: np.ndarray) -> dict:
       percentile  : observed's percentile rank within the null distribution
                      (0-100; 50 = indistinguishable from the null's median)
       n_null      : len(null_values)
+
+    A draw that is nan makes the mean, std, z and percentile nan alike
+    (missing poisons the summary; drop draws before calling to summarise the
+    rest). Before 2026-12-03 the percentile counted a nan draw in its
+    denominator but never as `<=`, so it read 66.7 where 100 was right.
+
+    Raises
+    ------
+    ValueError
+        On an empty null: a summary of no draws is not a number to report.
     """
     null_values = np.asarray(null_values, dtype=np.float64)
+    if null_values.size == 0:
+        raise ValueError("null_values is empty; a summary needs a sampled null")
     null_mean = float(np.mean(null_values))
     null_std = float(np.std(null_values))
     # A degenerate (effectively constant) null has std ~1e-16 due to
@@ -167,7 +179,8 @@ def sigma_from_null(observed: float, null_values: np.ndarray) -> dict:
     # tolerance rather than `> 0`, or a near-constant null would produce
     # a wildly inflated z-score instead of the honest "undefined" signal.
     z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float("nan")
-    percentile = float(100.0 * np.mean(null_values <= observed))
+    percentile = (float(100.0 * np.mean(null_values <= observed))
+                  if not np.isnan(null_values).any() else float("nan"))
 
     return {
         "observed": float(observed),
@@ -304,7 +317,13 @@ def p_from_null(
     elif alternative == "less":
         n_extreme = int(np.sum(finite <= observed))
     else:
-        centre = float(np.median(finite))
+        # Centre on the median of the draws AND the observation: a symmetric
+        # function of the pooled sample, so under H0 the observation's
+        # distance is exchangeable with the draws' and (k+1)/(n+1) stays
+        # valid. Centring on the draws alone is anti-conservative at few
+        # draws (P(p <= 0.2) = 0.29 at n = 4; `/challenge-pr` on #434,
+        # 2026-12-03; tools/math_checks/two_sided_centre.py).
+        centre = float(np.median(np.append(finite, observed)))
         n_extreme = int(np.sum(np.abs(finite - centre) >= abs(observed - centre)))
 
     p_value = (n_extreme + 1.0) / (n + 1.0)

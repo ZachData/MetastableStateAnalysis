@@ -2700,6 +2700,15 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (`core/nulls.py` under mutation testing, #434, `/challenge-pr` finding 1): to kill
+  the two-sided branch's mutants, #434 pinned `p_from_null(..., "two-sided")`'s output on a
+  five-draw null. The function centred on the draws' median, which is not exchangeable with the
+  observation, so it was anti-conservative (P(p ≤ 0.2) = 0.29 at n = 4). The test froze that as
+  correct, and its author saw nothing wrong, because a mutation test asks "does the suite notice a
+  change?", not "is the current output right?". Rule: **before a test pins a statistical
+  function's output, check the guarantee its docstring claims (here, validity under
+  exchangeability) on a case where the answer is known; pin that, not the value it happens to
+  return.** (`tools/math_checks/two_sided_centre.py`; fixed in `claude/nulls-two-sided`.)
 - 2026-12-02 (C8's numbers, #430, `/challenge-pr` finding 1): #428 and #429 described the late
   rise as "more after larger overshoots", from B_K↑ 0.37 > BKM, BKX ≈ 0.17 > BKL 0.06. But BKM,
   BKX and BKL are the same size, so the second step is early against late, not size. Two reviews

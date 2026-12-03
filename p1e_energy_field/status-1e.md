@@ -21,7 +21,7 @@
 - **Superseded / wrong:**
   - #158's headline read the frozen labels as the token interactions ascending at 8–256 and descending ("repulsive") at 1000–8000 and 143000; the shuffle null cannot see an update every token shares, which carries both — `p1e_energy_field/status-1e.md` "Corrections received"
 - **Registry:** none, because the phase is exploratory and unregistered; it is fenced off P-S1, P-γ1/P-γ2 and P-M1 — `p1e_energy_field/design-1e.md` "Fences"
-- **Depends on:** 1d@4168cdd237, 10@216b01795b
+- **Depends on:** 1d@4168cdd237, 10@2091023a0a
 - **Feeds:** 10, A
 - **Open threads:**
   - Whether the late split between heads and their sum is heads cooperating or a few large heads (the saved means cannot split it); carried to Track A's A2 — `p1e_energy_field/status-1e.md` "The phase on one page (closed 2026-10-13)"
@@ -31,7 +31,7 @@
 - **After Phase 10:**
   - U4 from stored activations, only if P-S1 is ever scored (with Track A); not pursued at close *(free)*
   - U5, after a corpus download and a co-occurrence count; not pursued at close *(free)*
-- **Reviewed:** 2026-10-13 · body `9acbccdb20`
+- **Reviewed:** 2026-12-03 · body `9acbccdb20`
 <!-- /phase-card -->
 
 The 2026-10-06 probe that prompted this phase ran under Phase 10's handoff

@@ -309,32 +309,32 @@
       "-z_str = \"nan\" if np.isnan(z) else f\"{z:.1f}\"",
       "+z_str = \"nan\" if (np.isnan(z)) and False else f\"{z:.1f}\""
     ],
-    "context": "d5f1218c5dfe",
-    "why": "Equivalent: when z is nan the mutant formats it with :.1f, and f'{nan:.1f}' is 'nan', the string the original writes (probed; test_nsigma_verdict pins the nan verdict)."
+    "context": "61a32e3c4bb1",
+    "why": "Equivalent: when z is nan the mutant formats it with :.1f, and f'{nan:.1f}' is 'nan', the string the original writes (probed; test_nsigma_verdict pins the nan verdict). Re-read 2026-12-03 after sigma_from_null's refusal and nan percentile: z is still nan on the same inputs, and f'{nan:.1f}' is 'nan' (probed)."
   },
-  "core.nulls.x_p_from_null__mutmut_91": {
+  "core.nulls.x_p_from_null__mutmut_95": {
     "diff": [
       "-\"at_resolution_floor\": bool(p_value <= resolution + 1e-12),",
       "+\"at_resolution_floor\": bool(p_value < resolution + 1e-12),"
     ],
-    "context": "ba6e4769b3ff",
-    "why": "Equivalent for every null under 10^12 draws: p and the resolution are (k+1)/(n+1) and 1/(n+1), so either p == resolution (both versions True) or p - resolution >= 1/(n+1) > 1e-12 (both False); `<` and `<=` differ only at p == resolution + 1e-12 exactly (probed at n = 10^6)."
+    "context": "54d111d876f7",
+    "why": "Equivalent for every null under 10^12 draws (was mutmut_91 before the 2026-12-03 two-sided centre renumbered it): p and the resolution are (k+1)/(n+1) and 1/(n+1), so either p == resolution (both versions True) or p - resolution >= 1/(n+1) > 1e-12 (both False); `<` and `<=` differ only at p == resolution + 1e-12 exactly (probed at n = 10 and 10^6: p - resolution 0.0909 and 1.0e-6, False both; at the floor True both)."
   },
   "core.nulls.x_p_from_null_tolerant__mutmut_43": {
     "diff": [
       "-snapped = draws.astype(np.float64, copy=True)",
       "+snapped = draws.astype(None, copy=True)"
     ],
-    "context": "2c53b8176b4a",
-    "why": "Equivalent: ndarray.astype(None) converts to float64, the dtype named (probed, from float and int arrays)."
+    "context": "99a7f210cf99",
+    "why": "Equivalent: ndarray.astype(None) converts to float64, the dtype named (probed, from float and int arrays). Re-read 2026-12-03: only p_from_null (the two-sided centre) changed below it; the astype line is unchanged (probed again)."
   },
   "core.nulls.x_p_from_null_tolerant__mutmut_46": {
     "diff": [
       "-snapped = draws.astype(np.float64, copy=True)",
       "+snapped = draws.astype(np.float64, )"
     ],
-    "context": "2c53b8176b4a",
-    "why": "Equivalent: astype's default is copy=True, the value the mutant drops (probed: the result is a new array). test_p_from_null_tolerant_leaves_the_callers_array_alone kills copy=False and copy=None."
+    "context": "99a7f210cf99",
+    "why": "Equivalent: astype's default is copy=True, the value the mutant drops (probed: the result is a new array). test_p_from_null_tolerant_leaves_the_callers_array_alone kills copy=False and copy=None. Re-read 2026-12-03: only p_from_null (the two-sided centre) changed below it; the astype line is unchanged (probed again)."
   },
   "core.nulls.x_shuffled_dimension_null__mutmut_13": {
     "diff": [
@@ -352,12 +352,20 @@
     "context": "061884fc08e0",
     "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
   },
-  "core.nulls.x_sigma_from_null__mutmut_22": {
+  "core.nulls.x_sigma_from_null__mutmut_27": {
     "diff": [
       "-z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"nan\")",
       "+z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"NAN\")"
     ],
-    "context": "aae898214060",
-    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed)."
+    "context": "804fee848964",
+    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed; was mutmut_22 before the 2026-12-03 edit renumbered it)."
+  },
+  "core.nulls.x_sigma_from_null__mutmut_40": {
+    "diff": [
+      "-if not np.isnan(null_values).any() else float(\"nan\"))",
+      "+if not np.isnan(null_values).any() else float(\"NAN\"))"
+    ],
+    "context": "804fee848964",
+    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed); the percentile's nan when a draw is nan (2026-12-03), pinned by test_sigma_from_null_refuses_empty_and_nan_poisons_the_percentile."
   }
 }
