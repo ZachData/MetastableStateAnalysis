@@ -141,4 +141,4 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 | Registered predictions | `claims/registry.json`, `PREDICTIONS.md` |
 | What went wrong and the rule it produced | `LESSONS.md` |
 | STATE's old entries, decided Blocked items (verbatim) | `docs/state_log.md` (grep it; 167 kB, never read whole) |
-| A new runner's output records; a new trainer's stops | `core/records.write_record` (refuses missing, empty, NaN, constant; `LESSONS.md` 2; lint rule 11 enforces it for new modules); `core/train_guard.py` (a refused run stays refused) |
+| A new runner's output records; a new trainer's stops | `core/records.write_record` (refuses missing, empty, NaN, constant; `LESSONS.md` 2; lint rule 11 enforces it for new writes, `# json-writer: <reason>` marks a non-record one); `core/train_guard.py` (a refused run stays refused) |
