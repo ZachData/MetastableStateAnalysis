@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-03 (**`core/nulls.py`'s two-sided p fixed** (`claude/nulls-two-sided`, stacked on #434): centred on the pooled median; `sigma_from_null` refuses empty, nan poisons its percentile; Phase 10's correction line. Before it, #434's `/challenge-pr` answered (accept with changes, findings 2–4 taken). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-03 (**`core/nulls.py`'s two-sided p fixed** (`claude/nulls-two-sided`, stacked on #434): pooled-median centre; `sigma_from_null` refuses empty, nan poisons it; Phase 10's correction. Before it, #434's `/challenge-pr` answered (findings 2–4 taken). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 ## What this is
 
