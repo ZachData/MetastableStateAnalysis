@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-03 (**`/challenge-pr` on #434 answered** (`claude/mutation-nulls`): accept with changes; findings 2–4 taken here (the coverage claim narrowed, Blocked 205 (e) added, `sigma_from_null` parked); finding 1, the two-sided centre, is the next unit (mutation line below). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-03 (**`/challenge-pr` on #434 answered** (`claude/mutation-nulls`): accept with changes; findings 2–4 taken (claim narrowed, 205 (e) added, `sigma_from_null` parked); 1, the two-sided centre, is next. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 ## What this is
 
