@@ -389,7 +389,7 @@
       "-if any(math.isinf(e) and w > 0.0 for e, w in zip(es, ws)):",
       "+if any(math.isinf(e) and w > 1.0 for e, w in zip(es, ws)):"
     ],
-    "context": "efc821e49e39",
-    "why": "Equivalent: the early return for an infinite e-value with positive weight is a shortcut. Without it (weight in (0, 1] under the mutant) the term w * inf makes the first sum inf, the normalising path's sum inf too, and E = inf with reject True, the early return's answer; e-values are non-negative, so no inf - inf. Probed on 100,000 random inputs (finite, subnormal, near-max and infinite e-values; zero, unit, fractional and near-max weights): 0 differences."
+    "context": "83ec7967815e",
+    "why": "Equivalent since #438's cap: the early return for an infinite positive-weight e is a shortcut. Without it (weight in (0, 1] under the mutant) the first sum is inf, `top` is inf, and E = min(inf, second sum) = inf even when the second sum is NaN (w / total underflowing to 0.0 times inf; min returns its first argument when the comparison with NaN is False), so (inf, True), the early return's answer. Probed: average([inf, 1.0], weights=[1e-300, 1e300]) is (inf, True) on both, and 100,000 random inputs give 0 differences. Before the cap this input told them apart (#438's review, finding 2); test_an_infinite_e_with_a_vanishing_weight_still_returns_inf pins the answer."
   }
 }

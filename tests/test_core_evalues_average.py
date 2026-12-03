@@ -245,7 +245,7 @@ def test_a_bad_draw_count_is_refused():
 def test_a_sum_past_the_float_max_is_the_mean_not_an_overflow_error():
     assert average([1e308, 1e308]) == (1e308, True)
     E, _ = average([1e308, 1.7e308, 0.0])
-    assert math.isfinite(E) and E <= 1.7e308
+    assert E == pytest.approx(9e307, rel=1e-15)
 
 
 def test_a_huge_weight_normalises_rather_than_overflowing_to_a_false_rejection():
@@ -267,3 +267,21 @@ def test_in_range_results_are_unchanged_to_the_bit():
 def test_a_zero_weight_infinite_unit_cannot_poison_the_overflow_path():
     """0 * inf is NaN: the normalising path also drops zero-weight terms (as the first does)."""
     assert average([1e308, 1e308, math.inf], weights=[1.0, 1.0, 0.0]) == (1e308, True)
+    E, _ = average([1e308, 1.7e308, math.inf], weights=[1.0, 1.0, 0.0])   # mean below the cap
+    assert E == pytest.approx(1.35e308, rel=1e-15)
+    import sys
+    M = sys.float_info.max                                         # the cap ignores it too
+    assert average([M, M, math.inf], weights=[1.3292179634659451, 30.679894803745547, 0.0]) == (M, True)
+
+
+def test_terms_rounded_past_the_max_are_capped_at_the_largest_e():
+    """#438 finding 1: (w / total) * M rounded can sum past M; a mean cannot exceed its largest e."""
+    import sys
+    M = sys.float_info.max
+    assert average([M, M], weights=[1.3292179634659451, 30.679894803745547]) == (M, True)
+
+
+def test_an_infinite_e_with_a_vanishing_weight_still_returns_inf():
+    """#438 finding 2: w / total underflows to 0.0 here, and 0.0 * inf is NaN; the early return
+    for an infinite positive-weight e is what keeps the result (inf, True)."""
+    assert average([math.inf, 1.0], weights=[1e-300, 1e300]) == (math.inf, True)

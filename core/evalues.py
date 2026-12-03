@@ -558,7 +558,7 @@ def average(
     EValueError
         On an empty sequence, a negative or NaN e-value, a negative or NaN
         weight, a weight vector of the wrong length, or weights summing to
-        zero. Refusing rather than repairing, for the reason `calibrate`
+        zero or past the float max. Refusing rather than repairing, for the reason `calibrate`
         gives: a repaired input yields a number that looks ordinary in the
         artifact and cannot be told apart later from a real one.
 
@@ -613,8 +613,16 @@ def average(
         # overflowed, not the answer (average([1e308, 1e308]) raised,
         # average([2.0], weights=[1e308]) returned (inf, True); parked
         # 2026-10, fixed 2026-12-03). Normalise first. Only this path does, so
-        # every in-range result is unchanged to the bit.
-        E = math.fsum((w / total) * e for w, e in zip(ws, es) if w > 0.0)
+        # every in-range result is unchanged to the bit. No e here is
+        # infinite: that relies on the early return above (w / total can
+        # underflow to 0.0, and 0.0 * inf is NaN; #438's review). The rounded
+        # terms can still sum just past the max (e near it), so the mean is
+        # capped at the largest positive-weight e, which it cannot exceed.
+        top = max(e for w, e in zip(ws, es) if w > 0.0)
+        try:
+            E = min(top, math.fsum((w / total) * e for w, e in zip(ws, es) if w > 0.0))
+        except OverflowError:
+            E = top
     return E, sufficient_evidence(E, alpha)
 
 
