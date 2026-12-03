@@ -748,3 +748,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-03 | core/records.py + core/train_guard.py under mutation testing (incl. #436's /challenge-pr: stack merged up, records.py fixes; cumulative with #435's row) · subagents: general-purpose opus-5-5 4.7M | 148 | 251k | 23.7M | 61k | #436 |
 - #436's row is over 2× the median: cumulative with #435's (one session), plus two `/challenge-pr` fix rounds, the 11-branch merge of `main` up the stack and four `mutmut` runs.
 | 2026-12-03 | Registered p-value copies traced against core.nulls (incl. #437's /challenge-pr; cumulative with #436's row) · subagents: general-purpose opus-5-5 6.7M | 200 | 325k | 38.4M | 79k | #437 |
+| 2026-12-03 | Parked core/evalues.py defects fixed (cumulative with #437's row) · subagents: general-purpose opus-5-5 6.7M | 217 | 348k | 44.2M | 83k | #438 |

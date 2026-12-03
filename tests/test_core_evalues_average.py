@@ -234,3 +234,36 @@ def test_the_ceiling_binds_however_many_units_are_merged():
 def test_a_bad_draw_count_is_refused():
     with pytest.raises(EValueError, match="n_permutations"):
         max_attainable_average_E(0)
+
+
+# ---------------------------------------------------------------------------
+# Overflow (parked 2026-10 on STATE's mutation line, fixed 2026-12-03, Blocked 207 (a)). The
+# guarantee: the mean of finite e-values is at most their maximum, so it is finite; the decision
+# follows the true mean, not an overflowed intermediate.
+# ---------------------------------------------------------------------------
+
+def test_a_sum_past_the_float_max_is_the_mean_not_an_overflow_error():
+    assert average([1e308, 1e308]) == (1e308, True)
+    E, _ = average([1e308, 1.7e308, 0.0])
+    assert math.isfinite(E) and E <= 1.7e308
+
+
+def test_a_huge_weight_normalises_rather_than_overflowing_to_a_false_rejection():
+    assert average([2.0], weights=[1e308]) == (2.0, False)          # was (inf, True)
+    assert average([2.0, 40.0], weights=[1e308, 1e307]) == pytest.approx((2.0 / 1.1 + 4.0 / 1.1, False))
+    with pytest.raises(EValueError, match="positive finite"):        # was a raw OverflowError
+        average([2.0, 40.0], weights=[1e308, 1e308])
+
+
+def test_in_range_results_are_unchanged_to_the_bit():
+    """Only the overflow path normalises first; (w * e) / total elsewhere, as before."""
+    es, ws = [0.3, 7.1, 19.7], [0.2, 0.3, 0.7]
+    expected = math.fsum(w * e for w, e in zip(ws, es)) / math.fsum(ws)
+    assert average(es, weights=ws)[0] == expected
+    near = [9.157668336085562e+307, 1.0, 1.0, 1.0, 9.002507538122581e-37, 1.0]   # in range, near the max
+    assert average(near)[0] == math.fsum(near) / len(near)
+
+
+def test_a_zero_weight_infinite_unit_cannot_poison_the_overflow_path():
+    """0 * inf is NaN: the normalising path also drops zero-weight terms (as the first does)."""
+    assert average([1e308, 1e308, math.inf], weights=[1.0, 1.0, 0.0]) == (1e308, True)
