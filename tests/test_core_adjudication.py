@@ -59,6 +59,18 @@ def _entry(pid, claim="H-TEST", evaluable="e-value", relevance=1.0, status="acti
     return d
 
 
+@pytest.fixture(autouse=True)
+def _default_ledger_is_scratch(request, tmp_path, monkeypatch):
+    """Every test but the real-ledger read sees a scratch default ledger, so a mutant that writes to
+    the default directory (x_adjudicate__mutmut_165, 167) cannot leave a record that a later
+    mutant's run then trips over, which made every later mutant read "killed" (/challenge-pr on
+    #433, finding 1)."""
+    if request.node.name == "test_real_ledger_verifies":
+        return
+    import core.adjudication as _adj
+    monkeypatch.setattr(_adj, "ADJUDICATIONS_DIR", tmp_path / "_default_ledger")
+
+
 @pytest.fixture
 def registry():
     return {
@@ -629,6 +641,7 @@ class TestMutationGaps:
             eof_reads = 0
 
             def read(self, n=-1):
+                assert n not in (None, -1), "read in chunks, not the whole file at once"
                 b = super().read(n)
                 if not b:
                     Once.eof_reads += 1
@@ -658,16 +671,13 @@ class TestMutationGaps:
         adjudicate("T-OK1", 0.01, ["h"], registry={"predictions": [_entry("T-OK1")]})
         assert (tmp_path / "default_ledger" / "T-OK1.json").is_file()
 
-    def test_adjudicate_dry_run_on_the_real_registry_by_default(self, ledger):
-        """registry=None reads the real registry (dry run: nothing is written to claims/)."""
-        reg = adj.load_registry()
-        r0 = float(reg.get("relevance_threshold", 0.6))
-        ok = [p for p in reg["predictions"] if p["evaluable"] == "e-value"
-              and p.get("status", "active") == "active" and float(p["relevance"]) >= r0]
-        if not ok:
-            pytest.skip("no adjudicable entry in the real registry")
-        rec = adjudicate(ok[0]["id"], 0.5, ["h"], adjudications_dir=ledger, dry_run=True)
-        assert rec["prediction_id"] == ok[0]["id"] and not any(ledger.iterdir())
+    def test_adjudicate_reads_the_default_registry_path(self, tmp_path, ledger, monkeypatch):
+        """registry=None reads REGISTRY_PATH (pointed at a scratch registry; /challenge-pr on #433)."""
+        p = tmp_path / "registry.json"
+        p.write_text(json.dumps({"predictions": [_entry("T-OK1")]}), encoding="utf-8")
+        monkeypatch.setattr(adj, "REGISTRY_PATH", p)
+        rec = adjudicate("T-OK1", 0.5, ["h"], adjudications_dir=ledger, dry_run=True)
+        assert rec["prediction_id"] == "T-OK1" and not any(ledger.iterdir())
 
     def test_main_help_and_status_flag(self, monkeypatch, capsys):
         with pytest.raises(SystemExit):
@@ -679,3 +689,38 @@ class TestMutationGaps:
         assert "--status print each claim's e-process" in out and out.endswith("e-process")
         monkeypatch.setattr(adj, "all_claim_processes", lambda: {})
         assert adj.main(["--status"]) == 0
+
+    @staticmethod
+    def _write(d, name, **rec):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{name}.json").write_text(json.dumps(rec), encoding="utf-8")
+
+    def test_load_adjudications_orders_by_time_then_index_then_id(self, tmp_path):
+        """Each key decides when the earlier ones tie, against the file order (found on a clean
+        mutmut run after #433's review: the polluted run had marked all of these killed)."""
+        ids = lambda d: [r.get("prediction_id", "<none>") for r in load_adjudications(d)]
+        t1, t2 = "2026-01-01T00:00:00.000001+00:00", "2026-01-01T00:00:00.000002+00:00"
+        a = tmp_path / "a"                                  # time decides, against file order
+        self._write(a, "1", prediction_id="A", adjudicated_at=t2, claim_sequence_index=0)
+        self._write(a, "2", prediction_id="B", adjudicated_at=t1, claim_sequence_index=0)
+        assert ids(a) == ["B", "A"]
+        b = tmp_path / "b"                                  # same time: the index decides
+        self._write(b, "1", prediction_id="A", adjudicated_at=t1, claim_sequence_index=1)
+        self._write(b, "2", prediction_id="B", adjudicated_at=t1, claim_sequence_index=0)
+        assert ids(b) == ["B", "A"]
+        c = tmp_path / "c"                                  # a missing index counts as 0
+        self._write(c, "1", prediction_id="A", adjudicated_at=t1, claim_sequence_index=1)
+        self._write(c, "2", prediction_id="B", adjudicated_at=t1)
+        assert ids(c) == ["B", "A"]
+        d = tmp_path / "d"                                  # same time and index: the id decides
+        self._write(d, "1", prediction_id="B", adjudicated_at=t1, claim_sequence_index=0)
+        self._write(d, "2", prediction_id="A", adjudicated_at=t1, claim_sequence_index=0)
+        assert ids(d) == ["A", "B"]
+        e = tmp_path / "e"                                  # a missing time sorts first
+        self._write(e, "1", prediction_id="A", adjudicated_at=t1)
+        self._write(e, "2", prediction_id="B")
+        assert ids(e) == ["B", "A"]
+        f = tmp_path / "f"                                  # a missing id sorts first
+        self._write(f, "1", prediction_id="B", adjudicated_at=t1)
+        self._write(f, "2", adjudicated_at=t1)
+        assert ids(f) == ["<none>", "B"]

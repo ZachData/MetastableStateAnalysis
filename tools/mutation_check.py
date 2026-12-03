@@ -205,6 +205,18 @@ def _mutmut(*args: str) -> str:
                           text=True, check=True).stdout
 
 
+def stray_ledger_files(root: Path = ROOT) -> list:
+    """Records in the mutated copy's ledger that the committed ledger does not hold. A mutant (or a
+    test) that writes to the default `claims/adjudications/` leaves one there, and every later
+    mutant whose tests read the real ledger then fails for that reason and reads "killed"
+    (`/challenge-pr` on #433, finding 1)."""
+    run = root / "mutants" / "claims" / "adjudications"
+    if not run.is_dir():
+        return []
+    committed = {p.name for p in (root / "claims" / "adjudications").glob("*.json")}
+    return sorted(p.name for p in run.glob("*.json") if p.name not in committed)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--write", action="store_true",
@@ -235,6 +247,9 @@ def main(argv=None) -> int:
         print(f"wrote {ACCEPTED.relative_to(ROOT)}: {len(accepted)} survivors")
 
     found = problems(states, diffs, accepted, contexts)
+    found += [f"mutants/claims/adjudications/{f}: written during the run, so later mutants' "
+              f"real-ledger tests may have failed for it (kills not trustworthy); "
+              f"delete mutants/ and fix the writer" for f in stray_ledger_files()]
     n_killed = sum(s == "killed" for s in states.values())
     print(f"mutation_check: {n_killed}/{len(states)} killed, "
           f"{len(diffs)} survived, {len(found)} problem(s)")
