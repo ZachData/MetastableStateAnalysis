@@ -199,3 +199,30 @@ def test_objects_with_tolist_are_written_through_plain(tmp_path):
             return [1, 2]
     body = json.loads(write_record(tmp_path / "r.json", {"S": Arr()}, require=("S",)).read_text())
     assert body["S"] == [1, 2]
+
+
+def test_a_nan_under_an_empty_key_is_named_for_its_key_not_the_root(tmp_path):
+    """#436 finding 2: {"": nan} was reported as '<root>'."""
+    with pytest.raises(RecordRefused, match=r"^'': NaN or inf outside"):
+        write_record(tmp_path / "r.json", {**GOOD, "": math.nan}, require=("S",))
+    with pytest.raises(RecordRefused, match=r"^'/x': NaN or inf outside"):
+        write_record(tmp_path / "r.json", {**GOOD, "": {"x": math.inf}}, require=("S",))
+    from core.records import _nonfinite_path
+    assert _nonfinite_path(math.nan) == "<root>" and _nonfinite_path([1.0, math.nan]) == "[1]"
+    assert not (tmp_path / "r.json").exists()
+
+
+def test_huge_integers_are_finite_numbers_not_an_overflow():
+    """#436 finding 6: math.isfinite(10**400) raises OverflowError; an int is always finite."""
+    assert populated({"S": [10**400, 1]}, ("S",))["S"] == {"n": 2, "n_missing": 0, "n_finite": 2,
+                                                         "n_unique": 2}
+
+
+def test_an_object_json_cannot_hold_is_refused_and_nothing_is_written(tmp_path):
+    """Without `.tolist()` an object reaches json as is, which refuses it (fails closed)."""
+    class Opaque:
+        def item(self):
+            return 1.0
+    with pytest.raises(TypeError, match=r"^Opaque is not JSON serializable and has no \.tolist\(\)$"):
+        write_record(tmp_path / "r.json", {**GOOD, "o": Opaque()}, require=("S",))
+    assert list(tmp_path.iterdir()) == []

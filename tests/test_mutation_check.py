@@ -5,6 +5,7 @@ output (the real run needs mutmut and ~40 s; .github/workflows/mutation.yml).
 The check must fail on each thing it exists for, not only pass on the
 committed list (LESSONS.md lesson 2).
 """
+import fnmatch
 import sys
 from pathlib import Path
 
@@ -260,3 +261,22 @@ def test_stray_ledger_files(tmp_path):
     assert mc.stray_ledger_files(tmp_path) == []
     (run / "T-OK1.json").write_text("{}")
     assert mc.stray_ledger_files(tmp_path) == ["T-OK1.json"]
+
+
+def test_the_workflow_runs_when_a_mutated_module_or_its_tests_change():
+    """#436 finding 5: mutation.yml's path triggers are kept by hand; a module added to only_mutate
+    but not to them would change without a run. Both trigger lists must cover every mutated file
+    and every selected test file (text read: no yaml dependency in the pure tier)."""
+    import re
+    text = (mc.ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    sel = re.search(r"^pytest_add_cli_args_test_selection\s*=\s*\[(.*?)\]", text, re.M | re.S)
+    assert sel, "pyproject.toml has no pytest_add_cli_args_test_selection"
+    tests = re.findall(r'"([^"]+)"', sel.group(1))
+    modules = [p.replace(".", "/")[:-1] + ".py" for p in _mutated_prefixes()]
+    wf = (mc.ROOT / ".github" / "workflows" / "mutation.yml").read_text(encoding="utf-8")
+    for event in ("pull_request", "push"):
+        block = re.search(rf"^  {event}:\n(.*?)(?=^  \w|\Z)", wf, re.M | re.S)
+        assert block, event
+        globs = re.findall(r'^\s+- "([^"]+)"', block.group(1), re.M)
+        for f in modules + tests:
+            assert any(fnmatch.fnmatch(f, g) for g in globs), f"{event} does not trigger on {f}"

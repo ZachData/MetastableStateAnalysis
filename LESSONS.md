@@ -1243,6 +1243,15 @@ the user asked why PR CI was so fast. The tests passed once run (770 passed,
 `ci.yml` on every push, the nightly step runs `!cancelled()`, `status.sh`
 falls back to the public API and exits 1 when it cannot see.
 
+2026-12-03: **#426–#436 sat in conflict with `main` after #422 merged, so none of them got a
+pull_request run.** GitHub starts no PR workflow for a conflicting branch. The push-triggered CI
+stayed green and `status.sh` printed only titles, so the Mutation workflow's last run was at
+#434's first commit, and #435's and #436's mutation counts (on the code that computes p-values)
+were local only. Found by `/challenge-pr` on #436, finding 1. STATE's hazards line already said
+to merge `main` into a conflicting branch, but nothing showed the conflict. Fixed: the stack was
+merged up from #426 (all clean after STATE's byte cap), and `status.sh` prints a "not mergeable"
+line. Rule: **after any merge to `main`, start step 2's "not mergeable" line is read as red.**
+
 2026-10-23: **#261 was red in the deps tier from its first push, through `/challenge-pr` and
 CodeRabbit.** Unit 5b added `fig5_count.svg`; `tests/test_trackC_figures.py` (marked `deps`)
 still listed four figures. `./scripts/check.sh` deselects `deps`, so it passed locally, and the
