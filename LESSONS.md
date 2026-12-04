@@ -1261,6 +1261,13 @@ the three renderers in the same commit; a mid-unit progress commit runs `check.s
 `check.sh lint`, before any merge. A registration commit runs `./scripts/check.sh lint`, not the
 registry check alone.
 
+2026-12-02: **#421 was merged with five accepted, unfixed `/challenge-pr` findings** (its last
+comment said "do not merge before then"), as the top of an 11-PR stack merged in one go; the
+predicate gap it left on `main` (JSONL writers passing rule 11) was fixed after the fact in #422.
+The same session committed `eddd412` with a red `check.sh lint` (phase-card stale): the commit was
+chained after the lint with `;`, not `&&`. Rule: chain `check.sh && git commit`; a PR whose review
+is accepted but unanswered says so in its title (`[review unanswered]`), so a batch merge can see it.
+
 **The rule now.** At session start, `./scripts/status.sh` for `main` and the
 nightly smoke; a known red step must not gate the steps after it. Status: 📋
 `CLAUDE.md` start protocol; ✅ deps tier on every push; ⚠️ branch protection
@@ -2303,6 +2310,16 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   bar). Rule: **before a falsifier is signed, score it on the calibration's replicate pairs, in
   both signs: it must fire on each no-effect pair whichever way its noise points, and never on the
   positive control; and say what it means in units of the control**.
+- 2026-12-02, C8′ (n1) U1 (`status-C.md` "C8′ (n1) unit 1"; `/challenge-pr` on #426, finding 2):
+  the read re-ran (m)'s three checks and the write-up said "checks pass". The checks read only
+  B_K↑, BKR, BKD and BKL, and all four were reused from U1c, so they re-stated U1c's numbers digit
+  for digit. None of the five new record sets entered a check, so they could not have failed. D1
+  (reuse U1c's S) was the cause; the design never asked which arms the gate touches after
+  reuse. The positive control on the new order (BKR − BKL_R, 5.6 per item) was free and was
+  described only after the review. Rule: **when a design reuses records, list the arms each check
+  reads; a check touching none of the new records is a re-statement, worded as one, and the new
+  records get a control of their own**. The same review found the "the order's shift" bar (R) was
+  set by the high-count recipe, not the read arms' (finding 1).
 
 ## 7. Literature found after the construction was built
 
@@ -2613,6 +2630,11 @@ so a cap above 31 kB still leaves the preview and the saved-file read (#413 revi
 real cut-off is unmeasured (a throwaway session-start hook, STATE Blocked 196, the user's). Rule:
 a cap must bound the quantity it exists for (here tokens and the cut), not a proxy the writer can
 route around (lines).
+2026-12-02 (#424, `/challenge-pr` finding 1): "cut at 31 kB" was STATE's size on a day a cut was
+seen, not a cut-off; Claude Code's hooks docs put it at 10,000 characters, per hook. The digest was
+first built to a 24 kB budget on the 31 kB figure, and today's 26.5 kB digest would still have been
+cut. Rule: **an observed size that was cut is an upper bound on the limit, not the limit**; look up
+the documented limit before designing to it.
 2026-12-02 (`claude/cost-attrib`, the carry ranking's first use, in tokens after `/challenge-pr`
 on #415): after the fixed context (21 % of the session's total), the top item was a probe of the
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
@@ -2930,6 +2952,12 @@ a wrong premise, the check inherits it.
   the user decided. Rule: **an option offered to the user is checked to be constructible with
   the design's own definitions (one draw, one head), and the argument against each alternative
   is tried against the recommended one.**
+- 2026-12-02 (#425, finding 1): Claude saw that P-SCH1–12 name `H-RESIST` while its ledger holds
+  only `P-A5`, called it a gap, and opened Blocked 198, a decision for the user. Each entry's
+  `evaluable: "measurement"` field and `claims/EVALUABILITY.md` already said that such entries
+  never enter an e-process. 198 was withdrawn within the hour. Rule: **before calling two files
+  inconsistent, read the field and the generated file that explain the relation**; a fresh
+  reviewer found it in one pass because it had no story to protect.
 
 **The rule now.** Every PR gets `/challenge-pr` (fresh context, intent and
 design, not lines) and the author answers each finding on the PR; the user
