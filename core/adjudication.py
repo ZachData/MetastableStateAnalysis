@@ -161,7 +161,7 @@ def registry_alpha() -> float:
     """
     try:
         return float(load_registry().get("alpha", DEFAULT_ALPHA))
-    except Exception:                          # pragma: no cover - defensive
+    except Exception:                          # defensive; tested (registry_alpha's fallback)
         return float(DEFAULT_ALPHA)
 
 
