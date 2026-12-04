@@ -25,16 +25,25 @@ def test_the_table_holds_a_value_per_step_and_depth():
     assert all(0 <= m <= 1 for row in k["lxs.mass"] for m in row)
 
 
-def test_the_size_correction_keeps_the_large_cells_signs():
-    """Blocked 116 (i) (b): the drawn ratio is log₁₀ schur_cond − ½ log₁₀ of the block sizes; every
-    cell with |log₁₀ schur_cond| > 0.05 keeps its sign (46 cells flip, all within ±0.04: 39 at steps ≤ 128,
-    7 negative ones at 16000–143000)."""
+def test_the_size_correction_as_drawn():
+    """Blocked 116 (i) (b), checked against the record's own block sizes (/challenge-pr on #444):
+    the drawn ratio is log₁₀ schur_cond − ½ log₁₀(d₊/d₋); 46 cells flip sign, all within ±0.04;
+    blocks 1–23 at 256–2000 are negative; and the ½ leaves the size ratio in it (r > 0.95)."""
     import numpy as np
-    k = {name: v["value"] for name, v in json.loads(n.TABLE.read_text())["keys"].items()}
-    raw, sc = np.asarray(k["lxs.schur"]), np.asarray(k["lxs.schur_sc"])
-    big = np.abs(raw) > 0.05
-    assert np.all(np.sign(raw[big]) == np.sign(sc[big]))
-    assert np.abs(sc).max() < np.abs(raw).max()
+    rec = json.loads((g.OUT / "grid.json").read_text()) if (g.OUT / "grid.json").is_file() else None
+    if rec is None:
+        pytest.skip("the grid record is in the main tree's data/ only")
+    st = rec["steps"]
+    raw = np.array([rec["log10_schur"][str(s)] for s in st])
+    sc = np.array([rec["schur_size_corrected"][str(s)] for s in st])
+    L = np.log10(np.array([rec["schur_dims"][str(s)]["attract"] for s in st], float)
+                 / np.array([rec["schur_dims"][str(s)]["repulse"] for s in st], float))
+    assert np.allclose(sc, raw - 0.5 * L, rtol=0, atol=1e-12)
+    flips = np.sign(sc) != np.sign(raw)
+    assert flips.sum() == 46 and np.abs(raw[flips]).max() < 0.04
+    rows = [st.index(s) for s in (256, 512, 1000, 2000)]
+    assert np.all(sc[rows][:, 1:24] < 0)
+    assert np.corrcoef(sc.ravel(), L.ravel())[0, 1] > 0.95
 
 
 def _plant(tmp, monkeypatch, bump=0.0, v_known=None):

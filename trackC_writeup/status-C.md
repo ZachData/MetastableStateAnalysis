@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (n2), (o′), (p), (q) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-03 · body `1e98d257a0`
+- **Reviewed:** 2026-12-03 · body `85e982aea7`
 <!-- /phase-card -->
 
 ## Units
@@ -4975,10 +4975,20 @@ finding 4); record `data/trackC/c2grid/2026-10-29/grid.json` (sha256 `815063581c
   depth (rows) and training step (columns, grid order; dashed, the end of warmup) on seed 0, means
   over the 7 prompts: the unit tokens' effective rank and mass near 1 at the 25 states; the
   relative change of E₁ at the 24 transitions (symmetric log, linear inside ±10⁻³); and each
-  block's OV Schur ratio, log₁₀ ‖T₊₊‖/‖T₋₋‖ − ½ log₁₀(d₊/d₋), corrected for the blocks' sizes
-  (weights only). The energy panel is a prompt mean: at step 256 one prompt's drops average out
+  block's OV Schur ratio, log₁₀ ‖T₊₊‖/‖T₋₋‖ − ½ log₁₀(d₊/d₋) (weights only), only partly
+  corrected for the blocks' sizes: most of its variation still follows the share of repulsive
+  directions. The energy panel is a prompt mean: at step 256 one prompt's drops average out
   against the others' rises, so the break's first step (V = 19, figure~\ref{fig:fig5_count}) does
   not show here."
+- **The ½ under-corrects** (`/challenge-pr` on #444, recomputed here from the record's stored
+  block sizes): the drawn ratio still correlates 0.961 with log₁₀(d₊/d₋) (92 % of its variance;
+  the raw's 0.982); the raw's fitted slope on it is 1.52; a coefficient of 1, the i.i.d. full
+  triangle's (`tools/math_checks/schur_size_scaling.py`; ½ is the diagonal-only scaling), still
+  leaves 76 %; `frac_repulsive` (dims) correlates −0.979 with the raw. The panel mostly counts
+  repulsive directions. **What survives every correction:** blocks 1–23 at 256–2000 are negative
+  (100 % at ½ and at 1, 90 % on the fitted residual). So the 10-29 "about half of it is the blocks'
+  sizes" was the ½'s reading, not a measurement, and (b)'s premises ("every sign kept", "removes a
+  known artefact") hold only in part: **Blocked 116 is reopened for the user** (STATE).
 
 **Not established:** anything per prompt (means only); other seeds; that the Schur ratio's swing
 and E₁'s break are related (beside each other on one grid, no test); the figure's place in
