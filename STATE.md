@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-03 (**`core/changepoint_colocation.py`'s records' keys pinned** (`claude/coloc-schema`, #440, stacked on #439; Blocked 210 (a)'s first slice, on your "continue from state"): 193 more mutants killed, 574 survivors left. Before it: **the pairing arm broke ties by rounding; fixed, pending your merge** (#439: p depended on the units' order; `P-I1`'s p 0.8936 → 0.9545, verdict unchanged; §3.99); a registered gate's code changed without asking first: Blocked 211. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-03 (**`core/changepoint_colocation.py`'s records' keys pinned** (`claude/coloc-schema`, #440, stacked on #439; Blocked 210 (a)'s first slice, on your "continue from state"): 193 more mutants killed, 574 survivors left. Before it: #439, the pairing arm's ties (§3.99; merge is Blocked 211, yours). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 ## What this is
 
