@@ -308,17 +308,29 @@ def test_record_keys_are_the_documented_ones(name):
     assert _shape(_build(name)) == SCHEMA[name]
 
 
-@pytest.mark.parametrize("p_greater, p_less, verdict, falsified", [
-    (0.01, 0.9, "CO-LOCATES", False),
-    (0.05, 0.9, "CO-LOCATES", False),          # at alpha: rejects (p <= alpha)
-    (0.9, 0.01, "RE-ANCHORS", True),
-    (0.9, 0.05, "RE-ANCHORS", True),
-    (0.5, 0.5, "INSUFFICIENT", False),
-    (None, None, "INSUFFICIENT", False),
+@pytest.mark.parametrize("name", ["paired_exhaustive", "paired_sampled"])
+def test_paired_record_labels_and_distance_sign(name):
+    """Two values the key pin cannot see (/challenge-pr on #440, finding 4)."""
+    r = _build(name)
+    assert r["kind"] == "paired-unit-permutation"
+    assert r["mean_distance_log_step"] == -r["observed"] > 0
+
+
+@pytest.mark.parametrize("p_greater, p_less, alpha, verdict, falsified", [
+    (0.01, 0.9, 0.05, "CO-LOCATES", False),
+    (0.05, 0.9, 0.05, "CO-LOCATES", False),    # at alpha: rejects (p <= alpha)
+    (0.9, 0.01, 0.05, "RE-ANCHORS", True),
+    (0.9, 0.05, 0.05, "RE-ANCHORS", True),
+    (0.5, 0.5, 0.05, "INSUFFICIENT", False),
+    (None, None, 0.05, "INSUFFICIENT", False),
+    # alpha away from the registry's 0.05, so a gate that drops the caller's
+    # alpha for the registry's shows (/challenge-pr on #440, finding 2)
+    (0.08, 0.9, 0.1, "CO-LOCATES", False),
+    (0.9, 0.08, 0.1, "RE-ANCHORS", True),
 ])
-def test_gate_verdict_lattice(p_greater, p_less, verdict, falsified):
-    v = C.gate_verdict(p_greater, p_less, alpha=0.05)
-    assert (v["verdict"], v["falsified"], v["alpha"]) == (verdict, falsified, 0.05)
+def test_gate_verdict_lattice(p_greater, p_less, alpha, verdict, falsified):
+    v = C.gate_verdict(p_greater, p_less, alpha=alpha)
+    assert (v["verdict"], v["falsified"], v["alpha"]) == (verdict, falsified, alpha)
     assert set(v) == {"verdict", "falsified", "alpha", "reading"}
     assert isinstance(v["reading"], str) and v["reading"]
 

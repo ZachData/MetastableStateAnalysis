@@ -372,7 +372,41 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 STATE's mutation line keeps the counts; each module's narrative, verbatim as it stood there:
 
-- `core/changepoint_colocation.py`, first run 2026-12-03 (on the code before #439; not yet in the workflow, config on the stash of `claude/mutation-changepoint`): `p7_motifs` added to `also_copy`, the four record-hash tests deselected (a mutated copy never matches a recorded hash, so they would read every mutant killed); 4,097 mutants over six modules, the five earlier ones unchanged; this module 1,430 killed, 767 survived, 9 no tests (`colocation_statistic`, which no test calls). Survivors: about 197 output-dict keys (one schema test per record kills each group), about 200 message text, about 335 logic (82 of them a value swapped for None). After #439's fix and the record-schema tests (`tests/test_changepoint_colocation_schema.py`, `claude/coloc-schema`): 2,226 mutants in the module, 1,643 killed, **574 survived**, 9 no tests; left about 244 message or prose text, about 244 logic (`_noise_budgets` 46, `grid_feasibility` 38, `paired_colocation_arm` 34 lead), 81 None.
+- `core/changepoint_colocation.py`, first run 2026-12-03 (on the code before #439; not yet in the workflow, config on the stash of `claude/mutation-changepoint`): `p7_motifs` added to `also_copy`, the four record-hash tests deselected (a mutated copy never matches a recorded hash, so they would read every mutant killed); 4,097 mutants over six modules, the five earlier ones unchanged; this module 1,430 killed, 767 survived, 9 no tests (`colocation_statistic`, which no test calls). Survivors: about 197 output-dict keys (one schema test per record kills each group), about 200 message text, about 335 logic (82 of them a value swapped for None). After #439's fix and the record-schema tests (`tests/test_changepoint_colocation_schema.py`, `claude/coloc-schema`): 2,226 mutants in the module, 1,643 killed, 574 survived; then, with the four test files that also use the module added (`test_pvalue_copies.py`, `test_p7_formation_gate.py`, `test_p7_patching_gate.py`, `test_p_st1_steering_gate.py`; /challenge-pr on #440, finding 1) and the α = 0.1 and value rows: 1,666 killed, **551 survived**, 9 no tests; the other five modules unchanged. Before 210 (a)'s next slice: about 240 message or prose text, about 230 logic (`_noise_budgets`, `grid_feasibility`, `paired_colocation_arm` lead), about 80 None. Parked for that slice: `_alpha()` catches every exception and falls back to α 0.05 if the registry cannot be read (#440's review). The exact local `[tool.mutmut]` block that produced 551 (mutmut 3.8.0, pytest 9.1.1; not committed until the module is reviewed whole):
+
+```toml
+[tool.mutmut]
+source_paths = ["core"]
+only_mutate = ["core/evalues.py", "core/adjudication.py", "core/nulls.py", "core/records.py", "core/train_guard.py", "core/changepoint_colocation.py"]
+pytest_add_cli_args_test_selection = [
+    "tests/test_core_evalues.py",
+    "tests/test_core_evalues_average.py",
+    "tests/test_core_adjudication.py",
+    "tests/test_core_evalues_contract.py",
+    "tests/test_core_nulls.py",
+    "tests/test_nulls_tolerant.py",
+    "tests/test_core_records.py",
+    "tests/test_core_train_guard.py",
+    "tests/test_changepoint_colocation.py",
+    "tests/test_claim_b_grid_feasibility.py",
+    "tests/test_claim_b_p_i1_dry_run.py",
+    "tests/test_p_i1_attainable_floor.py",
+    "tests/test_changepoint_colocation_schema.py",
+    "tests/test_pvalue_copies.py",
+    "tests/test_p7_formation_gate.py",
+    "tests/test_p7_patching_gate.py",
+    "tests/test_p_st1_steering_gate.py",
+]
+# p7_motifs: P-I1's gate, which tools/dry_run_claim_b_p_i1.py imports.
+also_copy = ["tests", "tools", "claims", "p7_motifs", "pytest.ini"]
+# The mutated copy imports mutmut's trampoline at module scope, which the
+# stdlib-only test correctly rejects; it guards the real module, not the copy.
+# The same for the committed records' source-hash checks (CLAIM-B's grid
+# feasibility, the CLAIM-B / P-I1 dry run, P-I1's floor): the mutated copy is
+# never the file a record hashed, so they fail on every mutant, unmutated
+# included, and would read every mutant "killed" without testing behaviour.
+pytest_add_cli_args = ["-k", "not TestTierZeroIsStdlibOnly and not test_check_record_is_clean and not test_it_describes_the_construction_on_disk and not test_it_describes_the_files_on_disk and not test_the_committed_record_is_clean"]
+```
 - `core/evalues.py` **397/413 killed**, the 16 left in `tools/mutation_accepted.json`, each reason probed on the live mutant (6 equivalent, 10 accepted with the input that tells them apart).
 
 - **`core/adjudication.py` 608/626 killed** (2026-12-02, Blocked 203 (a); `claude/mutation-adjudication`): the first run left 112 survivors and 71 mutants no selected test reached (the CLI, `registry_alpha`, `hash_artifacts`); 23 tests in `tests/test_core_adjudication.py` kill all but 18, each accepted with a probed reason (14 equivalent; 4 not: explicit `utf-8` encodings, equal only under a UTF-8 locale);
