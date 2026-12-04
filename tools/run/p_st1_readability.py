@@ -64,6 +64,15 @@ BINS = (0.0, 1.5, 2.0, 3.0, 4.0, 6.0, np.inf)
 _SEED = 20261204
 
 
+def _commit() -> str:
+    """HEAD of the producer's checkout, '+dirty' when it has uncommitted changes."""
+    import subprocess
+    run = lambda *a: subprocess.run(["git", "-C", str(REPO), *a], capture_output=True,  # noqa: E731
+                                    text=True).stdout.strip()
+    return run("rev-parse", "--short=12", "HEAD") + ("+dirty" if run("status", "--porcelain",
+                                                                    "--", "tools", "core", "p7_motifs") else "")
+
+
 def _sha(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -80,8 +89,21 @@ def _er_from_eigs(lam, torch):
     return torch.exp(-(p * torch.log(p)).sum(dim=-1))
 
 
+def er_threshold(frac: float) -> float:
+    """The raw effective rank below which an injection orthogonal to the cloud RAISES it.
+
+    The injection adds n alpha^2 = frac^2 x (total variance) along a new direction, a share
+    q = frac^2 / (1 + frac^2) of the new total, so H' = (1 - q) H + h(q) with h the binary
+    entropy, and exp(H') > exp(H) iff H < h(q) / q. 69.3 at the gate's 0.2. Holds for an arm
+    wholly outside the cloud's span (the aligned placement's repulsive arm when dim U_pos >= rank);
+    checked in `tools/math_checks/p_st1_er_threshold.py`."""
+    q = frac ** 2 / (1.0 + frac ** 2)
+    h = -q * np.log(q) - (1.0 - q) * np.log1p(-q)
+    return float(np.exp(h / q))
+
+
 def cell_D(s: np.ndarray, n: int, k: int, d: int, placement: str, n_pairs: int,
-           rng: np.random.Generator, device: str):
+           rng: np.random.Generator, device: str, frac: float = 0.2):
     """D for `n_pairs` pairs on a cloud with singular values `s` (descending), by the fast path.
 
     Returns (D, v_pos, v_neg, R) with the vectors in the d-dimensional frame where U_pos is the
@@ -90,7 +112,7 @@ def cell_D(s: np.ndarray, n: int, k: int, d: int, placement: str, n_pairs: int,
     s = np.asarray(s, dtype=np.float64)
     r = s.size
     s2 = s ** 2
-    alpha = 0.2 * np.sqrt(s2.sum() / n)                 # ALPHA_SPREAD_FRACTION x spread
+    alpha = frac * np.sqrt(s2.sum() / n)                # ALPHA_SPREAD_FRACTION (0.2) x spread
     c = n * alpha ** 2
     if placement == "aligned":
         R = np.eye(d)[:, :r]                             # cloud direction i = coordinate i
@@ -194,6 +216,10 @@ def main(argv=None) -> int:
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="first N cells only (a QUICK slice)")
     ap.add_argument("--sets", default="v1,long", help="which clouds to read: v1, long or both")
+    ap.add_argument("--alpha-sweep", default="",
+                    help="comma-separated alpha/spread fractions: rates at each, on every --every-th "
+                         "cell, instead of the gate's 0.2 (a diagnostic; the gate's alpha is fixed)")
+    ap.add_argument("--every", type=int, default=1, help="with --alpha-sweep: every N-th cell")
     ap.add_argument("--rate-sets", default="v1",
                     help="which sets get the synthetic placements' rates (the rest: ratio only)")
     args = ap.parse_args(argv)
@@ -216,6 +242,8 @@ def main(argv=None) -> int:
     for i, (kind, st, pr, layer, X, k, kneg) in enumerate(_cells(args.data, args.long, used, sets)):
         if args.limit and i >= args.limit:
             break
+        if args.alpha_sweep and i % args.every:
+            continue
         n, d = X.shape
         C = X - X.mean(0)
         s = torch.linalg.svdvals(torch.as_tensor(C, device=args.device)).cpu().numpy()
@@ -223,7 +251,14 @@ def main(argv=None) -> int:
         row = {"set": kind, "step": st, "prompt": pr, "layer": layer, "n_tokens": n,
                "dim_u_pos": k, "dim_u_neg": kneg, "er_raw_centred": round(er, 3),
                "ratio": round(k / er, 4)}
-        if kind in rate_sets:                # (a) is read on B-pre's cells; (b) by default the ratio only
+        if args.alpha_sweep:
+            row["alpha_sweep"] = {}
+            for f in (float(x) for x in args.alpha_sweep.split(",")):
+                row["alpha_sweep"][f"{f:g}"] = {}
+                for placement in ("aligned", "random"):
+                    D = cell_D(s, n, k, d, placement, N_PAIRS, rng, args.device, frac=f)[0]
+                    row["alpha_sweep"][f"{f:g}"][placement] = float((D != 0).mean())
+        elif kind in rate_sets:              # (a) is read on B-pre's cells; (b) by default the ratio only
             for placement in ("aligned", "random"):
                 D = cell_D(s, n, k, d, placement, N_PAIRS, rng, args.device)[0]
                 row[placement] = {"informative_rate": float((D != 0).mean()),
@@ -236,6 +271,14 @@ def main(argv=None) -> int:
                   f"ratio={k / er:.2f} {row.get('aligned', '')}", flush=True)
 
     summary = {"a_rate_by_ratio_bin": [], "b_ratio_by_set_and_step": []}
+    if args.alpha_sweep:
+        sw = [c for c in cells if "alpha_sweep" in c]
+        summary["alpha_sweep"] = [{
+            "frac": f, "er_threshold": round(er_threshold(float(f)), 2), "n_cells": len(sw),
+            "cells_aligned_rate_ge_0.5": sum(c["alpha_sweep"][f]["aligned"] >= 0.5 for c in sw),
+            "cells_random_rate_ge_0.5": sum(c["alpha_sweep"][f]["random"] >= 0.5 for c in sw),
+            "cells_er_below_threshold": sum(c["er_raw_centred"] < er_threshold(float(f)) for c in sw)}
+            for f in sw[0]["alpha_sweep"]] if sw else []
     rated = [c for c in cells if "aligned" in c]
     for lo, hi in zip(BINS[:-1], BINS[1:]):
         b = [c for c in rated if lo < c["ratio"] <= hi]
@@ -262,15 +305,17 @@ def main(argv=None) -> int:
         "producer": "tools/run/p_st1_readability.py",
         "inputs": {**used, "long8": str(args.long), "v1_runs": RUNS},
         "n_pairs_per_cell": N_PAIRS, "seed": _SEED, "device": args.device,
-        "sets": list(sets), "rate_sets": list(rate_sets),
+        "sets": list(sets), "rate_sets": list(rate_sets), "alpha_sweep": args.alpha_sweep,
+        "every": args.every, "code_commit": _commit(), "versions": {
+            "numpy": np.__version__, "torch": torch.__version__, "python": sys.version.split()[0]},
         "table_extrapolated_in_b_pre": {str(k): v for k, v in TABLE.items()},
         "fast_path_check": chk,
         "summary": summary,
         "cells": cells,
         "elapsed_s": round(time.time() - t0, 1),
     }
-    write_record(args.out, rec, require=["cells", "summary.a_rate_by_ratio_bin",
-                                         "summary.b_ratio_by_set_and_step"])
+    write_record(args.out, rec, require=["cells", "summary.b_ratio_by_set_and_step"]
+                 + (["summary.alpha_sweep"] if args.alpha_sweep else ["summary.a_rate_by_ratio_bin"]))
     print(json.dumps(summary, indent=1))
     print(f"wrote {args.out} in {rec['elapsed_s']} s")
     return 0
