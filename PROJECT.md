@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.101 P-ST1's gate reads nothing on 410m-like spectra except compact clouds; the ratio-to-rate table did not transfer (2026-12-04)
+## 3.101 P-ST1's gate, at its registered α, reads only cells with raw ER just under 69.3; neither the ratio table nor the α plateau transferred to real spectra (2026-12-04)
 
 **Question** (Blocked 41 (a), the user's: `P-ST1` goes to the first-registration decision after
 its free readability check). B-pre (`p7_motifs/status-7.md` "B-pre") judged `P-ST1` readable by
@@ -3179,16 +3179,21 @@ real activation, nothing scored.
 |---|---|---|
 | cells with ratio ≤ 2 | 5 | 75 |
 | aligned informative pairs | 675 of 20,160 (19 cells, ratio ≥ 5.12) | 116 of 23,040 (4 cells, ratio ≥ 7.49) |
-| informative at ratio ≤ 4 | 0 of 7,480 | 0 of 18,200 |
+| cells informative at ratio ≤ 4 | 0 of 187 | 0 of 455 |
 | random informative pairs | 11 of 20,160 | 0 of 23,040 |
 
-**Reading.** Every informative cell is a compact cloud (raw ER 62–69); every informative aligned
-pair reads the predicted sign. The table's direction reverses on real spectra, and the long
-passages lower the ratio by raising the effective rank, which removes informative pairs. So
-`P-ST1` is not the cheap readable candidate B-pre took it for: it is readable only where a rung's
-clouds are compact, which is unmeasured on the reserved rung, and the real placement on 410m is
-not read (parked: projectors from weights, then D on the real directions).
-Records `data/phase7/p_st1_readability_2026-12-04.json`, `..._long_2026-12-04.json`; producer
+**Mechanism** (`/challenge-pr` on #450; `tools/math_checks/p_st1_er_threshold.py`): an arm orthogonal
+to the cloud adds a share q = f²/(1+f²) of the variance (α = f × spread), and ER rises iff raw ER <
+exp(h(q)/q), 69.3 at the gate's f = 0.2. The informative cells (raw ER 62–69) are exactly those under
+it. An α sweep on 72 v1 cells: 63 read at some f, each in a window 0.01–0.03 wide that moves with
+its ER; no single f reads more than 19, and 0.2 reads 4. So neither B-pre's ratio table nor the gate's
+α plateau (0.17–0.24, rate 1.0 on the calibration clouds) holds on real spectra, and the long passages
+lower the ratio by raising ER, moving cells further above 69.3. `P-ST1` measures ER at the injection
+layer, so its outcome is fixed by geometry (ER against the threshold, the cloud against U_pos),
+computable from stored activations and projectors. It is not the cheap readable candidate B-pre took
+it for; the real placement on 410m is not read (parked).
+Records `data/phase7/p_st1_readability_2026-12-04.json`, `..._long_2026-12-04.json`,
+`data/phase7/p_st1_alpha_sweep_2026-12-04.json`; producer
 `tools/run/p_st1_readability.py`. Detail and re-run: `p7_motifs/status-7.md` "`P-ST1`'s
 readability from the real spectra".
 

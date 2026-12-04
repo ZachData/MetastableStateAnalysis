@@ -34,3 +34,11 @@ def test_aligned_placement_fills_u_pos_with_the_largest_directions():
     assert np.allclose(a_pos[:, 16:], 0.0)
     assert np.allclose(a_neg[:, :16], 0.0)
     assert set(np.unique(D)) <= {-2.0, -1.0, 0.0, 1.0, 2.0}
+
+
+def test_er_threshold_is_the_gate_alphas_entropy_bound():
+    """exp(h(q)/q) with q = f^2/(1+f^2): 69.3 at the gate's 0.2, decreasing in f
+    (tools/math_checks/p_st1_er_threshold.py proves the identity)."""
+    from tools.run.p_st1_readability import er_threshold
+    assert er_threshold(0.2) == pytest.approx(69.31, abs=0.01)
+    assert er_threshold(0.13) > er_threshold(0.17) > er_threshold(0.24)

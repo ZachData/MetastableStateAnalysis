@@ -1331,12 +1331,15 @@ needs the user to enable it on GitHub.
 
 **Instances.**
 - 2026-12-04, `P-ST1`'s readability (`p7_motifs/status-7.md` "`P-ST1`'s readability from the
-  real spectra"): B-pre (2026-10-13) read a calibration table measured on small flat synthetic
-  clouds (d 160, n 64, 16 occupied dimensions) at 410m's cells and kept `P-ST1` as the cheap
-  candidate for the reserved rung. Placed on the real spectra, the gate gives 0 informative
-  pairs at every ratio the table called readable (≤ 4), and the rate's dependence on the ratio
-  reverses. The extrapolation was flagged as one in B-pre's own table and parked for seven weeks
-  while the row stayed "the registered row that can genuinely lose". Rule: **a calibration
+  real spectra"): two calibrations measured on small flat synthetic clouds (d 160, n 64, 16
+  occupied dimensions) were carried to 410m's cells. B-pre (2026-10-13) read the ratio-to-rate
+  table there, and the gate's α plateau (rate 1.0 over 0.17–0.24 × spread, `steering_gate.py`) was
+  assumed to travel with the data because α scales with the spread. Placed on the real spectra, the gate
+  gives 0 informative pairs at every ratio the table called readable (≤ 4), the rate's dependence
+  on the ratio reverses, and the α window is narrow and moves with each cell's effective rank (an
+  injection orthogonal to the cloud raises ER only below exp(h(q)/q), 69.3 at 0.2). The first extrapolation was flagged as one in B-pre's own table and
+  parked for seven weeks while the row stayed "the registered row that can genuinely lose"; the
+  second was found by `/challenge-pr` on #450, not by the author. Rule: **a calibration
   quoted for a real design point is re-measured on that point's own spectrum (or the nearest
   stored stand-in) before a decision leans on it; an extrapolated table is a caveat, not a
   reading.**

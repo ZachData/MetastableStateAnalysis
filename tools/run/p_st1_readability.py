@@ -188,6 +188,20 @@ def _dims(data: Path, used: dict) -> dict:
     return dims
 
 
+def _cells_files(data: Path, long_dir: Path, used: dict, sets=("v1", "long")):
+    """Hash every activation file `_cells` would read, without loading it."""
+    _dims(data, used)
+    long_names = sorted({p.name.split("_", 1)[1] for p in long_dir.glob("pythia-410m-step0_*")})
+    for st in STEPS:
+        paths = [data / f"phase12/{RUNS[st]}/pythia-410m-step{st}_{pr}/activations.npz"
+                 for pr in V1_SCORED] if "v1" in sets else []
+        paths += [long_dir / f"pythia-410m-step{st}_{nm}/activations.npz"
+                  for nm in long_names] if "long" in sets else []
+        for path in paths:
+            used.setdefault("activation_sha12", {})[str(path)] = _sha(path)
+            yield path
+
+
 def _cells(data: Path, long_dir: Path, used: dict, sets=("v1", "long")):
     """Yield (set, step, prompt, layer, X, dim_u_pos, dim_u_neg) over v1's 7 and the long 8."""
     dims = _dims(data, used)
@@ -201,6 +215,7 @@ def _cells(data: Path, long_dir: Path, used: dict, sets=("v1", "long")):
         for kind, pr, path in sources:
             if kind not in sets:
                 continue
+            used.setdefault("activation_sha12", {})[str(path)] = _sha(path)
             A = np.load(path)["activations"]
             for L in range(1, A.shape[0]):
                 k, kneg = dims[(st, L - 1)]
@@ -214,6 +229,8 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--check-only", action="store_true")
+    ap.add_argument("--inputs-manifest", action="store_true",
+                    help="write only the inputs' hashes (b_pre record, every activation file) to --out")
     ap.add_argument("--limit", type=int, default=0, help="first N cells only (a QUICK slice)")
     ap.add_argument("--sets", default="v1,long", help="which clouds to read: v1, long or both")
     ap.add_argument("--alpha-sweep", default="",
@@ -225,6 +242,17 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     import torch
 
+    if args.inputs_manifest:
+        used: dict = {}
+        for _ in _cells_files(args.data, args.long, used, tuple(args.sets.split(","))):
+            pass
+        write_record(args.out, {"what": "inputs of the P-ST1 readability records", "producer":
+                                "tools/run/p_st1_readability.py --inputs-manifest", "code_commit": _commit(),
+                                "n_activation_files": len(used["activation_sha12"]),
+                                "inputs": used}, require=["n_activation_files"])
+        print(f"wrote {args.out}: {len(used['activation_sha12'])} activation files")
+        return 0
+    commit = _commit()                   # at start: edits made while it runs are not this run's code
     rng = np.random.default_rng(_SEED)
     t0 = time.time()
     chk = check(args.device, rng)
@@ -306,7 +334,7 @@ def main(argv=None) -> int:
         "inputs": {**used, "long8": str(args.long), "v1_runs": RUNS},
         "n_pairs_per_cell": N_PAIRS, "seed": _SEED, "device": args.device,
         "sets": list(sets), "rate_sets": list(rate_sets), "alpha_sweep": args.alpha_sweep,
-        "every": args.every, "code_commit": _commit(), "versions": {
+        "every": args.every, "code_commit": commit, "versions": {
             "numpy": np.__version__, "torch": torch.__version__, "python": sys.version.split()[0]},
         "table_extrapolated_in_b_pre": {str(k): v for k, v in TABLE.items()},
         "fast_path_check": chk,
