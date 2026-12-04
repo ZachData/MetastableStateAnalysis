@@ -127,7 +127,11 @@ def main(argv=None) -> int:
         "p_value_is_not_quotable": (
             "PROJECT.md §3.7: the p-value is K-dependent — 0.14143 at K = 50 "
             "and 0.89355 at K = 100, same verdict — because 36 heads share one "
-            "coset of the relay axis. What is robust and IS quotable: the "
+            "coset of the relay axis. Both were counted with rounding-broken "
+            "ties; at K = 100 the exact count is 0.9545 (§3.99), and since "
+            "2026-12-04 the arm emits no p there, 1,910 of 2,001 pairings "
+            "tying the observation (§3.100); K = 50 not re-run. What is "
+            "robust and IS quotable: the "
             "verdict INSUFFICIENT at both K, the observed mean distance "
             "(~2.018 log-step, nowhere near alpha), n_units and the floor. "
             "Any citation of a single p for P-I1 is quoting the K, not the "

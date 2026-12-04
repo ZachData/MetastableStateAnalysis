@@ -111,6 +111,8 @@ EXEMPT = {
     "dissipation_sublayer.py": "fixed v1 prompt list (SCORED_PROMPTS + repeated_tokens)",
     "relay_null.py": "prompts come from Phase 7's v1 motif table",
     "b_pre_check.py": "fixed v1 prompt list (V1_SCORED, the 7 scored v1 prompts)",
+    "p_st1_readability.py": "b_pre_check's V1_SCORED; the 8 long passages are read "
+        "from p1e_long8, outside data/phase12, none held out",
     "p1d_drift_checks.py": "fixed v1 prompt list (V1_PROMPT_KEYS minus "
         "short_heterogeneous); --fine/--swap read 1d outputs run with --v1-only",
     "ov_per_head.py": "reads OV weights (p2_eigenspectra_*), no prompt data",
