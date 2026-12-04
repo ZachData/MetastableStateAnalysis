@@ -506,7 +506,8 @@ def magnitude_match_report(magnitude_real: Sequence[float],
 
 def attainable_floor_report(n_units: int, n_informative: int,
                             alpha: float,
-                            n_patterns: Optional[int] = None) -> dict:
+                            n_patterns: Optional[int] = None,
+                            two_sided: bool = False) -> dict:
     """
     The smallest p a sign-flip over `n_units` can express, before any data.
 
@@ -549,13 +550,16 @@ def attainable_floor_report(n_units: int, n_informative: int,
     a = float(alpha)
     if k > n:
         raise PatchingRefused(f"{k} informative units of {n}")
-    design = 2.0 ** (n - k) / 2.0 ** n
+    # `two_sided` (|statistic|): the mirrored pattern ties the identity too, so
+    # the design floor doubles (`/challenge-pr` on #448, finding 1).
+    sides = 2.0 if two_sided else 1.0
+    design = min(1.0, sides * 2.0 ** (n - k) / 2.0 ** n) if k > 0 else 1.0
     sampling = (1.0 / int(n_patterns)
                 if n_patterns is not None else None)
     floor = design if sampling is None else max(design, sampling)
     min_units = None
     for m in range(1, 64):
-        if 1.0 / 2.0 ** m <= a:
+        if sides / 2.0 ** m <= a:
             min_units = m
             break
     return {
@@ -567,7 +571,8 @@ def attainable_floor_report(n_units: int, n_informative: int,
         "attainable_floor": float(floor),
         "binds": ("design" if sampling is None or design >= sampling
                   else "sampling"),
-        "floor_all_informative": float(1.0 / 2.0 ** n),
+        "floor_all_informative": float(min(1.0, sides / 2.0 ** n)),
+        "two_sided": bool(two_sided),
         "min_informative_units_for_alpha": min_units,
         "sufficient": bool(floor <= a),
         "_note": (
@@ -992,7 +997,7 @@ def bend_contrast_arm(bend: np.ndarray, unit: str, alpha: float,
     p_two = float(np.sum(stats >= obs - 1e-12) / n_pat)  # identity in `pats` (Blocked 208)
     floor = attainable_floor_report(
         n_units, int(np.sum(contrib != 0.0)), alpha,
-        n_patterns=(None if exhaustive else n_pat))
+        n_patterns=(None if exhaustive else n_pat), two_sided=True)
     return {
         "arm": "paired window-sensitivity sign flip (two-sided)",
         "unit": unit,

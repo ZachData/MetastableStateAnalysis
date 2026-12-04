@@ -87,6 +87,8 @@ Usage
 from __future__ import annotations
 
 import argparse
+import hashlib
+import platform
 import json
 import math
 import time
@@ -411,8 +413,8 @@ def statistic_choice(replicates, seed, alpha) -> list:
             from itertools import product
             pats = np.array(list(product((-1.0, 1.0), repeat=N_PROMPTS)))
             obs = blocks.sum()
-            pm = (int((pats @ blocks >= obs - 1e-12).sum()) + 1) / (
-                pats.shape[0] + 1)
+            # The identity is in `pats`: no +1 (Blocked 208 (a), 2026-12-04).
+            pm = int((pats @ blocks >= obs - 1e-12).sum()) / pats.shape[0]
             rm += int(pm <= alpha)
         out.append({
             "planted_exponent_gap": gap,
@@ -445,7 +447,8 @@ def grid_arithmetic(alpha) -> dict:
             "p_prompt_non_informative_under_h0": p0,
             "p_design_can_reject_at_all": round(can, 6),
         })
-    floors = {str(n): round(2.0 / (2 ** n + 1), 6) for n in range(1, 11)}
+    floors = {str(n): attainable_floor_report(n, n, alpha)["design_floor"]
+              for n in range(1, 11)}
     return {
         "n_prompts": N_PROMPTS,
         "floor_by_informative_unit_count": floors,
@@ -544,6 +547,13 @@ def main(argv=None) -> int:
         "statistic_choice": stat,
         "grid_arithmetic": grid_arithmetic(alpha),
         "elapsed_seconds": round(time.time() - t0, 1),
+        # Name the input (CLAUDE.md): the code that formed every p, and the interpreter.
+        "provenance": {
+            "patching_gate_sha256_12": hashlib.sha256(
+                (ROOT / "p7_motifs" / "patching_gate.py").read_bytes()).hexdigest()[:12],
+            "python": platform.python_version(),
+            "numpy": np.__version__,
+        },
     }
     if not args.write:
         print("\n(not written: pass --write)")

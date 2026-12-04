@@ -23,7 +23,7 @@
     },
     "replicates": 100
   },
-  "elapsed_seconds": 91.4,
+  "elapsed_seconds": 87.9,
   "generated_by": "tools/calibrate_patching_exponent.py",
   "grid_arithmetic": {
     "_note": "p_prompt_non_informative_under_h0 is exact: under H0 each cell's sign is a fair coin, so a prompt with an even number of usable ablation points splits evenly with probability C(n, n/2)/2^n and contributes nothing to the observation or to any sign pattern. An odd count cannot.",
@@ -75,16 +75,16 @@
       }
     ],
     "floor_by_informative_unit_count": {
-      "1": 0.666667,
-      "10": 0.001951,
-      "2": 0.4,
-      "3": 0.222222,
-      "4": 0.117647,
-      "5": 0.060606,
-      "6": 0.030769,
-      "7": 0.015504,
-      "8": 0.007782,
-      "9": 0.003899
+      "1": 0.5,
+      "10": 0.0009765625,
+      "2": 0.25,
+      "3": 0.125,
+      "4": 0.0625,
+      "5": 0.03125,
+      "6": 0.015625,
+      "7": 0.0078125,
+      "8": 0.00390625,
+      "9": 0.001953125
     },
     "min_informative_units_for_alpha": 5,
     "n_prompts": 6
@@ -128,6 +128,11 @@
     }
   ],
   "power_note": "the two power@ rows are the verdict branches. power@+0.15 must reject in the predicted direction and power@-0.15 in the reciprocal one, or a branch of the stop rule is one nothing can trigger -- POPPER_PLAN.md 6h's audit arm, and 6i's requirement that the falsification branch be checked to be one that can fire.",
+  "provenance": {
+    "numpy": "2.2.6",
+    "patching_gate_sha256_12": "9cbb9c656eea",
+    "python": "3.10.20"
+  },
   "replicates": 400,
   "sampling_spread": {
     "_note": "Exact arithmetic on the window, no replicates. The ratio between the shortest and longest window tabulated here is what a mean of paired differences would weight by and a sign sum does not.",
@@ -178,7 +183,7 @@
   "seed": 20260827,
   "statistic_choice": [
     {
-      "mean_difference_rejection": 0.045112781954887216,
+      "mean_difference_rejection": 0.06766917293233082,
       "planted_exponent_gap": 0.0,
       "replicates": 133,
       "sign_sum_rejection": 0.03007518796992481,
@@ -193,7 +198,7 @@
       ]
     },
     {
-      "mean_difference_rejection": 0.38345864661654133,
+      "mean_difference_rejection": 0.43609022556390975,
       "planted_exponent_gap": 0.05,
       "replicates": 133,
       "sign_sum_rejection": 0.5037593984962406,
@@ -208,7 +213,7 @@
       ]
     },
     {
-      "mean_difference_rejection": 0.8721804511278195,
+      "mean_difference_rejection": 0.9473684210526315,
       "planted_exponent_gap": 0.1,
       "replicates": 133,
       "sign_sum_rejection": 0.9774436090225563,

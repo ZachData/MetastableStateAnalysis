@@ -263,6 +263,18 @@ class TestTheSignFlipArm:
                 assert floor["attainable_floor"] == pytest.approx(
                     1.0 / arm["n_patterns"])
 
+    def test_the_two_sided_bend_arm_reports_its_own_floor(self):
+        """|statistic| ties the mirrored pattern too, so its floor is 2/2^k, not 1/2^k
+        (#448's /challenge-pr, finding 1: at five units the one-sided floor said
+        'sufficient' while a perfect input returned 0.0625)."""
+        from p7_motifs.patching_gate import bend_contrast_arm
+        for n, ok in ((5, False), (6, True)):
+            arm = bend_contrast_arm(np.full((n, N_POINTS), 0.3), "prompt", ALPHA)
+            assert arm["p_two_sided"] == pytest.approx(2.0 / 2 ** n)
+            assert arm["attainable_floor"]["attainable_floor"] == pytest.approx(2.0 / 2 ** n)
+            assert arm["attainable_floor"]["sufficient"] is ok
+            assert arm["confounded"] is ok
+
     def test_the_floor_report_takes_the_max_and_not_either_one(self):
         big = attainable_floor_report(40, 40, ALPHA, n_patterns=99)
         assert big["binds"] == "sampling"
