@@ -757,3 +757,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #441's row is cumulative with #439's and #440's (one session); its own share is the Q&A (five question batches), the STATE surgery and one `/challenge-pr` round.
 | 2026-12-03 | CodeRabbit across #427–#441 + STATE rewrite and direction check · subagents: general-purpose opus-5-5 2.3M | 118 | 290k | 22.3M | 88k | #442, #443 |
 - One session, two units (the user's "fix prs, then … rewrite state"); the CodeRabbit unit is about two thirds of the calls. Peak 290k: the start hook's saved STATE (43 kB) and the 46 findings' text were read whole, which the rewrite to ≈ 9 kB is meant to stop.
+| 2026-12-03 | Figure 13 (116) + the paper's readiness (cumulative with #442/#443's row) · subagents: general-purpose opus-5-5 5.7M | 194 | 380k | 47.9M | 123k | #444, #445 |
+- #444/#445's row is cumulative with #442/#443's (one session, the user's "continue … for about 3 hours"); their own share is about the calls past #443's 118, two `/challenge-pr` rounds included.

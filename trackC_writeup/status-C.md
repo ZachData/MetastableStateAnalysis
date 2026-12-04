@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (n2), (o′), (p), (q) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-03 · body `9edf5982cc`
+- **Reviewed:** 2026-12-03 · body `f710b76746`
 <!-- /phase-card -->
 
 ## Units
@@ -267,20 +267,24 @@ Blocked 212 (2), after the direction check; tooling and reading, no run, `paper/
 
 | item | state |
 |---|---|
-| **Two copies** | Your rewrite (2026-11-09) is in Overleaf and was never committed (line 93 of this file: "its `paper/` commit pending"). Since then the repo's `paper/` gained ≈ 64 lines on 11-14 → 11-26: C4's label in §7 and §1, C4′'s (b) paragraph, C4′ (c), C9's table 2 and §5 "On other models", 6 references. **Nothing can be posted until the two meet.** The repo's additions since your base, as a patch: `git diff b73bb8e HEAD -- trackC_writeup/paper/` (b73bb8e, 11-01, is the last `paper/` commit before your rewrite). Blocked 215 |
+| **Two copies** | Your rewrite (2026-11-09) is in Overleaf and was never committed (line 93 of this file: "its `paper/` commit pending"). Since then the repo's `paper/` grew from 16,421 to 19,830 words (11-14 → 11-26; 9 hunks, 6 of them rewriting existing text, the abstract and §1 included): C4's label in §7 and §1, C4′'s (b) paragraph, C4′ (c), C9's table 2 and §5 "On other models", 6 references. **So the port is a merge of two edited texts, not a patch** (`/challenge-pr` on #445, finding 2). **Nothing can be posted until the two meet, and one copy must be canonical after**, or a third copy follows (as at Blocked 158 and 169 (a)). The repo's additions since your base, as a patch: `git diff b73bb8e HEAD -- trackC_writeup/paper/` (b73bb8e, 11-01, is the last `paper/` commit before your rewrite). Blocked 215 |
 | Build | pdfLaTeX + BibTeX in a scratch copy: 40 pages, no undefined reference or citation, one overfull line (9.2 pt, `main.tex` line 114, the glossary's "Plateau, half-rise, break") |
 | Numbers | `paper_check`: 0 unaccounted (the repo copy; your Overleaf copy is unchecked) |
-| Drafted, not in the text | C8/C8′'s §7 paragraph (`draft-C8-paper.md`, "timing or age", slots in `paper_slots.json`); figure 13 (`fig/paper/fig13_grid.pdf`, caption in "Figure 13"; its Schur panel is 116′) |
+| Drafted, not in the text | C8/C8′'s §7 paragraph (`draft-C8-paper.md`, "timing or age"; its four slots are drafted there, not yet in `paper_slots.json`, and its `\citep{?library}` has no entry, so pasting it as is breaks the build's "no undefined citation"). It was **not** put on a branch, as 212 (2) had said: pasting into the repo's copy would widen the two copies' gap; it goes in after 215. Figure 13 (`fig/paper/fig13_grid.pdf`, caption in "Figure 13"; its Schur panel is 116′) |
 | Missing | the author block is empty (`\author{}`, m11); no code-and-data statement (draft below); no limitations or conclusion section (§8 is related work, then the appendices; whether one is needed depends on the venue) |
 | Yours, from Blocked 103 (a) and 158 | m11 (anonymity, the timestamp narrative), m12 (the abstract's density), M3 (iii), the venue, the records' release, posting; whether §7's second C4 paragraph stays |
 
 **Code and data statement, drafted for your cut** (placeholders in ⟨⟩ because anonymity is m11):
-"All code, the pre-registration history and the derived records behind every number are at
-⟨repository⟩; each number in this paper is rendered from a hashed record by
-`trackC_writeup/numbers.py`, and `paper_check` lists any that is not. The models are public
-checkpoints: Pythia (EleutherAI), its PolyPythias seeds, and Mistral's GPT-2 small runs
-(Stanford CRFM). The forward passes and retraining ran on one consumer GPU (RTX 3080) and a CPU.
-⟨The per-checkpoint records (≈ N GB) are available on request / at ⟨archive⟩.⟩"
+"All code, the pre-registration history and the derived records are at ⟨repository⟩. The numbers
+in this paper were computed from hashed records by `trackC_writeup/numbers.py` and checked
+against them with `paper_check`, which lists any number in the text that no record supports (a
+check against stray numbers, not a proofread). The public checkpoints read are Pythia
+(EleutherAI), its PolyPythias seeds, and Mistral's GPT-2 small runs (Stanford CRFM); the
+`pythia-70m` retrainings (§7) are ours ⟨and are released at ⟨archive⟩ / available on request⟩.
+The forward passes and retraining ran on one consumer GPU (RTX 3080) and a CPU."
+(Corrected after `/challenge-pr` on #445, finding 1: the first draft said every number is
+"rendered from a hashed record", but nothing generated writes into `paper/`, and it called every
+model a public checkpoint.)
 
 ## C8's numbers keyed (2026-12-02)
 
