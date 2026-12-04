@@ -763,3 +763,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-04 | 212 (4): the read hook wired, + /challenge-pr on #447 (cumulative with #446's row) · subagents: general-purpose opus-5-5 2.4M | 87 | 203k | 12.7M | 56k | #447 |
 | 2026-12-04 | 212 (7): P-AB1 counts the observation once (Blocked 208 (a)); calibration re-run twice, + /challenge-pr on #448 (cumulative with #446-#447) · subagents: general-purpose opus-5-5 4.4M | 127 | 261k | 22.1M | 74k | #448 |
 - #446–#448 are one session (the user's "keep working for ~3hrs"), three units with their `/challenge-pr` rounds; each row is cumulative. Over 2× the median: the session length, not any one read.
+| 2026-12-04 | 212 (8): tie-share refusal (210 (c)), five producers re-run twice, + /challenge-pr on #449 · subagents: general-purpose opus-5-5 1.7M | 103 | 239k | 17.2M | 70k | #449 |
