@@ -2680,6 +2680,12 @@ on #415): after the fixed context (21 % of the session's total), the top item wa
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
 session's context), 2.2× the next item, a doc read. Rule: **probe a size limit with output you
 discard** (`| wc -c`, or a file), never by printing the payload.
+2026-12-03 (`claude/coloc-ties`, #439): `state_slim blocked --apply` moved a STATE line that
+opened with the decided stub 205 and, chained by plain spaces, carried the open items 208 and 210;
+the split knew only " · " and line starts, and the dry run's 100-character preview hid the tail.
+Committed so (`e39e900`); restored after `/challenge-pr` on #439. Fixed: split after a closed
+stub's ")* " too, and refuse a move whose text holds a 2–3 digit "NN. **" opener. Rule: **a tool
+that moves text out of the handoff refuses an item it cannot bound, rather than moving too much.**
 
 ## 10. Tangents: interesting findings that hijack the plan
 
@@ -2720,7 +2726,12 @@ a wrong premise, the check inherits it.
   comments had met summation-order noise once (step 54000) and fixed only its all-constant case.
   `P-I1`'s recorded p moved 0.8936 → 0.9545. Rule: **a reference for a statistic over
   permutations is computed in exact arithmetic (`fractions`) on tied inputs, not in the code's
-  own floats; a copy that shares the arithmetic shares its defects.**
+  own floats; a copy that shares the arithmetic shares its defects.** Then the fixing session
+  called the old p "anti-conservative" from its disagreement with the exact count, and used that
+  to fix a registered gate's code without asking; `/challenge-pr` on #439 showed a permutation p
+  is valid for any fixed function of the pairing (H0 rejection 0.030 both ways): the defect was
+  order-dependence, and the fix only raises p, the same direction as Blocked 208. Rule: **"anti-
+  conservative" is a claim about P(p ≤ α) under H0; measure that, not the gap to another p.**
 - 2026-12-03 (the p-value copies, #437, `/challenge-pr` finding 1): #437 tested "the registered
   p-values outside `core.nulls`" from the list #434's review gave, which was a list of examples,
   and concluded "all four agree". The registry had two more (P-AB1, P-I3), and P-AB1 does not

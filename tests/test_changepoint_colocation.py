@@ -273,8 +273,8 @@ class TestPairingNull:
         Pairings that tie the observation as real numbers count toward p.
         Reference: the statistic in exact rationals over the same doubles, so
         no rounding at all. Summing rounded differences in the permuted order
-        split such ties across adjacent doubles and dropped them from `>=`,
-        which made p anti-conservative on tied centroids.
+        split such ties across adjacent doubles, so whether they counted in
+        `>=` depended on the order the units were listed in.
         """
         from fractions import Fraction
         res = _paired(a_j, b_j, alpha=0.5)
@@ -297,8 +297,56 @@ class TestPairingNull:
             exact = -sum(abs(Fraction(float(a)) - Fraction(float(b)))
                          for a, b in zip(ca, cb)) / 9
             got = C._pairing_statistic(ca, cb)
-            # fsum rounds the exact sum once; dividing by n rounds once more.
-            assert abs(Fraction(got) - exact) <= abs(exact) * Fraction(2, 2 ** 52)
+            # The exact sum rounded once (fsum), then divided by n (rounded
+            # once more): equality, so summing in another order fails it.
+            assert got == -(float(-exact * 9) / 9)
+
+    @staticmethod
+    def _two_interval(j, frac, scale):
+        """Change mass split frac : 1 - frac over intervals j and j+1. The
+        same shape at another scale can move the centroid by an ulp."""
+        v = np.zeros(len(SWEEP), dtype=float)
+        v[j + 1:] = frac * scale
+        v[j + 2:] = scale
+        return v
+
+    def test_centroids_an_ulp_apart_are_one_location(self):
+        """`pairing_floor_report` counts locations to LOCATION_DECIMALS; the
+        statistic and the invariance check read the same classes, so the same
+        input in any unit order gives one p, equal to the exact count over the
+        classes (/challenge-pr on #439, finding 2)."""
+        from fractions import Fraction
+        tw = self._two_interval
+        a = [tw(5, 0.3, 1.0), tw(5, 0.3, 3.0), tw(8, 0.3, 1.0), tw(8, 0.3, 3.0),
+             tw(11, 0.3, 1.0), tw(11, 0.3, 3.0), _step_curve(SWEEP, 14)]
+        b = [_step_curve(SWEEP, j) for j in (6, 9, 12, 12, 5, 15, 9)]
+        cent = [C.change_profile(SWEEP, v, "rise")["centroid_log_step"] for v in a]
+        assert cent[0] != cent[1] and round(cent[0], 9) == round(cent[1], 9)
+        rng = np.random.default_rng(0)
+        ps = set()
+        for _ in range(12):
+            o = rng.permutation(7)
+            r = C.paired_colocation_arm(SWEEP, [a[i] for i in o], "rise",
+                                        [b[i] for i in o], "rise", alpha=0.5,
+                                        unit_name="layer", arm_name="mutual")
+            ps.add(r["p_value"])
+        la = [Fraction(float(np.round(c, C.LOCATION_DECIMALS))) for c in cent]
+        lb = [Fraction(float(np.round(C.change_profile(SWEEP, v, "rise")
+                                      ["centroid_log_step"], C.LOCATION_DECIMALS)))
+              for v in b]
+        st = [-sum(abs(la[i] - lb[p[i]]) for i in range(7))
+              for p in permutations(range(7))]
+        assert ps == {sum(s >= st[0] for s in st) / len(st)}
+
+    def test_a_side_an_ulp_apart_is_refused_as_one_location(self):
+        tw = self._two_interval
+        a = [tw(5, 0.3, s) for s in (1.0, 3.0, 7.0, 1.0, 3.0, 7.0, 0.1)]
+        cent = {C.change_profile(SWEEP, v, "rise")["centroid_log_step"] for v in a}
+        assert len(cent) > 1, "the premise: the floats differ"
+        b = [_step_curve(SWEEP, j) for j in (2, 4, 6, 8, 10, 12, 14)]
+        with pytest.raises(C.ColocationRefused, match="the same location"):
+            C.paired_colocation_arm(SWEEP, a, "rise", b, "rise", alpha=0.5,
+                                    unit_name="layer", arm_name="mutual")
 
     def test_identity_pairing_is_in_the_null_so_p_is_never_zero(self):
         res = _paired([1, 5, 11, 17, 21], [1, 5, 11, 17, 21])
@@ -372,7 +420,9 @@ class TestPairingNull:
         the shape of the finished step-54000 relay sweep: every head's change
         centroid identical because the series is zero at 11 of 12
         checkpoints, and enough units for the pairing group to be SAMPLED
-        rather than enumerated, which is what introduces the jitter."""
+        rather than enumerated, which is what introduces the jitter. (Since
+        2026-12-03 the arm's own statistic is exact on the location classes,
+        so it no longer jitters; the premise below rebuilds the old sum.)"""
         n = 12                      # 12! is past the exhaustive limit
         a = [7] * n                 # constant -> statistic is invariant
         b = list(range(1, 2 * n, 2))

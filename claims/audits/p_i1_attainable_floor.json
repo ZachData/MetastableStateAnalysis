@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "_what_this_is": "step 1 of EVALUABILITY.md's order \u2014 the attainable floor \u2014 for P-I1's relay-count null, run before the control exists.",
-  "generated_utc": "2026-12-04T01:22:33Z",
+  "generated_utc": "2026-12-04T01:34:23Z",
   "seed": 20260824,
   "alpha": 0.05,
   "registered_sweep": [
@@ -26,7 +26,7 @@
     143000
   ],
   "registered_relay_owner": "matcher",
-  "construction_sha256": "bfb858591914030a4063ff2af31d55f774628e4d222278d671a7a78b9b6ce313",
+  "construction_sha256": "e4f2ef28d92d69611c07dd520f2c261bd75352a4c683f686f790c7f8019762fd",
   "formation_gate_sha256": "e16cb22ff9855749d8a1b7450dad36dd6ad0dc25369b5144bc9c0ccb22993b4e",
   "formation_curve_sha256": "577129639169d4ffd0250bad1961c11eda37bd330eb25dada1026ed20f615ee9",
   "inputs": {
@@ -69,13 +69,13 @@
         "refused": false,
         "reason": null,
         "attainable_floor": 0.0004997501249375312,
-        "mean_distance_log_step": 2.0155838181698034
+        "mean_distance_log_step": 2.0155838180431034
       }
     ],
     "dense_axis_emits_no_p_value": true,
     "forming_axis_emits_a_p_value": true,
     "forming_axis_p_against_measured_b": 0.9545227386306847,
-    "forming_axis_mean_separation_log_step": 2.0155838181698034,
+    "forming_axis_mean_separation_log_step": 2.0155838180431034,
     "the_two_curves_do_not_co_locate_on_the_raw_series": true,
     "refusal_names_the_no_rise_condition": true,
     "refusal_names_the_unit_that_caused_it": false

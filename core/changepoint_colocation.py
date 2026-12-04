@@ -1133,25 +1133,37 @@ def _pairing_permutations(n_units: int, seed: int) -> Tuple[List[np.ndarray], bo
             False)
 
 
+#: Centroids equal to this many decimals are one LOCATION: the classes the
+#: tie floor counts (`pairing_floor_report`), the structural invariance check
+#: reads, and the statistic is computed on, so the three cannot disagree. The
+#: rounding `tools/run/curve.py` counts distinct centroids at; two centroids of
+#: the same change shape at different scales can differ in the last ulps.
+LOCATION_DECIMALS = 9
+
+
 def _pairing_statistic(ca: np.ndarray, cb_paired: np.ndarray) -> float:
     """
     -mean|ca - cb_paired|, rounded ONCE from its exact value.
 
-    Two pairings that tie as real numbers must tie as doubles, or the count
-    `stats >= observed` drops the tie and the p is anti-conservative.
+    Two pairings that tie as real numbers must tie as doubles, or rounding
+    breaks the tie and p depends on the order the units are listed in.
     `-np.mean(np.abs(ca - cb[p]))` does not guarantee that: it rounds every
     difference and then sums in the permuted order, so a pairing that only
     swaps units sharing a location, or crosses two pairs whose gaps add to the
-    same total, can land an ulp below the observation. Measured 2026-12-03 on
-    tied centroids at 7 units (exhaustive): the shipped count gave p = 0.548
-    where the exact count is 0.857, and 84 of 300 tied draws differed.
+    same total, can land an ulp either side of the observation. Measured
+    2026-12-03 on tied centroids at 7 units (exhaustive): one input listed in
+    40 orders gave p 0.524, 0.533 or 0.857; the exact count is 0.857. The old p
+    was still a valid permutation p (any fixed function of the pairing is), so
+    this is a defect of reproducibility, not of size: counting every tie only
+    raises p.
 
     Each term is written as signed inputs, |a - b| = (a - b) or (b - a), with
     the sign taken from the float difference (exact in IEEE arithmetic), and
     `math.fsum` returns the correctly rounded sum of those 2n doubles. Equal
     real sums of the same inputs therefore give the same double, and rounding
     is monotone, so a pairing whose real statistic is >= the observation is
-    always counted. No tolerance is placed.
+    always counted. Callers pass centroids already rounded to
+    `LOCATION_DECIMALS`, so "the same location" is one double.
     """
     terms = []
     for x, y in zip(ca.tolist(), cb_paired.tolist()):
@@ -1271,7 +1283,7 @@ def pairing_floor_report(ca: np.ndarray, cb: np.ndarray, n_draws: int,
         # is the rounding `tools/run/curve.py` counts distinct centroids at:
         # two locations differing in the last ulp are one class for the purpose
         # of a tie, because the statistic sums them.
-        _, counts = np.unique(np.round(c, 9), return_counts=True)
+        _, counts = np.unique(np.round(c, LOCATION_DECIMALS), return_counts=True)
         return float(sum(lgamma(int(m) + 1) for m in counts))
 
     log_ties = max(_log_subgroup(ca), _log_subgroup(cb))
@@ -1284,8 +1296,8 @@ def pairing_floor_report(ca: np.ndarray, cb: np.ndarray, n_draws: int,
         "alpha": a,
         "n_draws": int(n_draws),
         "null_exhaustive": bool(exhaustive),
-        "n_distinct_locations_a": int(np.unique(np.round(ca, 9)).size),
-        "n_distinct_locations_b": int(np.unique(np.round(cb, 9)).size),
+        "n_distinct_locations_a": int(np.unique(np.round(ca, LOCATION_DECIMALS)).size),
+        "n_distinct_locations_b": int(np.unique(np.round(cb, LOCATION_DECIMALS)).size),
         "log10_tying_subgroup_order": float(log_ties / log(10.0)),
         "log10_n_factorial": float(log_n_fact / log(10.0)),
         "tie_floor": tie_floor,
@@ -1383,6 +1395,10 @@ def paired_colocation_arm(steps: Sequence[float],
 
     ca = np.array([p["centroid_log_step"] for p in a], dtype=np.float64)
     cb = np.array([p["centroid_log_step"] for p in b], dtype=np.float64)
+    # The locations the null permutes: centroids equal to LOCATION_DECIMALS are
+    # one class for the invariance check, the floor and the statistic alike.
+    la = np.round(ca, LOCATION_DECIMALS)
+    lb = np.round(cb, LOCATION_DECIMALS)
 
     # A null that leaves the statistic invariant is not a weak null; it is a
     # floor of 1.000 (EVALUABILITY.md, twenty-first lesson). This arm has an
@@ -1400,7 +1416,7 @@ def paired_colocation_arm(steps: Sequence[float],
     # centroid is 3.8664179398591134 because the series is zero at 11 of 12
     # checkpoints: the statistic spanned 4.4e-16 across 2001 pairings, took
     # exactly two distinct values, and p ran 0.764 - 0.786 over six seeds.
-    for side, c, direction in (("A", ca, direction_a), ("B", cb, direction_b)):
+    for side, c, direction in (("A", la, direction_a), ("B", lb, direction_b)):
         if float(np.ptp(c)) == 0.0:
             raise ColocationRefused(
                 f"arm {arm_name!r}: every unit on the {side} side puts its "
@@ -1432,7 +1448,7 @@ def paired_colocation_arm(steps: Sequence[float],
     # returns the TIE floor, 200x the draw-count one at nine of ten units and
     # above alpha where the arm still emitted a p-value. `pairing_floor_report`
     # owns both halves and says which binds.
-    fl = pairing_floor_report(ca, cb, n_draws, alpha, exhaustive)
+    fl = pairing_floor_report(la, lb, n_draws, alpha, exhaustive)
     floor = fl["attainable_floor"]
     _skip_clause = (f" ({n_skipped_no_rise} unit(s) already dropped for no "
                     f"rise on either side)" if n_skipped_no_rise else "")
@@ -1458,19 +1474,20 @@ def paired_colocation_arm(steps: Sequence[float],
             f"of DISTINCT locations does, and that is set by how many of the "
             f"sweep's intervals the series' change mass falls across.")
 
-    # Exact-then-rounded, so mathematical ties stay ties (`_pairing_statistic`).
-    stats = np.array([_pairing_statistic(ca, cb[p]) for p in perms],
+    # Exact-then-rounded on the location classes, so ties stay ties and p does
+    # not depend on the order the units are listed in (`_pairing_statistic`).
+    stats = np.array([_pairing_statistic(la, lb[p]) for p in perms],
                      dtype=np.float64)
     observed = float(stats[0])          # the identity pairing IS the observation
     if not np.isfinite(observed) or not np.all(np.isfinite(stats)):
         raise ColocationRefused(f"arm {arm_name!r}: a non-finite statistic")
-    # Backstop for invariance the structural check above cannot name, and
-    # deliberately a TOLERANCE rather than exact equality: the exact test
-    # cannot distinguish "constant" from "constant plus summation-order
-    # noise", and it is the second that reaches production. The width is the
-    # floating-point scale of a mean over n_units terms, ~1e-13 at this arm's
-    # magnitudes, which is smaller than any effect the statistic can carry by
-    # ten orders of magnitude.
+    # Backstop for invariance the structural check above cannot name. Written
+    # as a TOLERANCE when the statistic summed in permuted order and a
+    # constant null came out as "constant plus summation-order noise"; since
+    # 2026-12-03 the statistic is exact on the location classes, so such a
+    # null is exactly constant and the tolerance only has to be >= 0. Kept at
+    # the floating-point scale of a mean over n_units terms (~1e-13 here, ten
+    # orders below any effect the statistic can carry) rather than re-argued.
     spread = float(stats.max() - stats.min())
     noise = 16.0 * n_units * float(np.spacing(max(float(np.abs(stats).max()), 1.0)))
     if spread <= noise:
