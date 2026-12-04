@@ -31,37 +31,37 @@
     "context": "ebb0f29afd39",
     "why": "Accepted, not equivalent. A redundant early alpha check: probed at alpha = 1.5, sufficient_evidence further down refuses with the same message. Only when kappa is also invalid does the refusal name kappa instead of alpha (EValueError either way); killing it would pin the order of two refusals."
   },
-  "core.evalues.x_required_p_for_rejection__mutmut_25": {
+  "core.evalues.x_required_p_for_rejection__mutmut_30": {
     "diff": [
       "-if log_p >= 0.0:",
       "+if log_p > 0.0:"
     ],
-    "context": "c16617a7508c",
-    "why": "Equivalent: at log_p == 0 both branches return 1.0 (exp(0) = 1, clipped to 1). Probed with log_p exactly 0.0 (alpha = kappa = 0.5, log_E_prior = log 4), and at log_E_prior inf and NaN."
+    "context": "a1e32761df1e",
+    "why": "Equivalent: at log_p == 0 both branches return 1.0 (exp(0) = 1, clipped to 1). Probed with log_p exactly 0.0 (alpha = kappa = 0.5, log_E_prior = log 4), and at log_E_prior inf and NaN. (Was mutmut_25 before the NaN refusal, 2026-12-03, renumbered it.)"
   },
-  "core.evalues.x_required_p_for_rejection__mutmut_26": {
+  "core.evalues.x_required_p_for_rejection__mutmut_31": {
     "diff": [
       "-if log_p >= 0.0:",
       "+if log_p >= 1.0:"
     ],
-    "context": "c16617a7508c",
-    "why": "Equivalent: for 0 <= log_p < 1, exp(log_p) >= 1 is clipped to 1.0, the early return's value. Probed at log_E_prior 5.2 and 6.0 and at log_p exactly 0.0: 1.0 both."
+    "context": "a1e32761df1e",
+    "why": "Equivalent: for 0 <= log_p < 1, exp(log_p) >= 1 is clipped to 1.0, the early return's value. Probed at log_E_prior 5.2 and 6.0 and at log_p exactly 0.0: 1.0 both. (Was mutmut_26 before the NaN refusal, 2026-12-03, renumbered it.)"
   },
-  "core.evalues.x_required_p_for_rejection__mutmut_33": {
+  "core.evalues.x_required_p_for_rejection__mutmut_38": {
     "diff": [
       "-return float(min(1.0, max(0.0, math.exp(log_p))))",
       "+return float(min(2.0, max(0.0, math.exp(log_p))))"
     ],
-    "context": "c16617a7508c",
-    "why": "Equivalent: this line is reached only with log_p < 0, or NaN (which max(0.0, nan) maps to 0.0: a defect, since a NaN prior should refuse; parked in STATE), so exp(log_p) < 1 and the upper clip never binds. Probed at the defaults and at log_E_prior 2.99, -inf and NaN."
+    "context": "a1e32761df1e",
+    "why": "Equivalent: this line is reached only with log_p < 0 (a NaN prior is refused above since 2026-12-03, Blocked 207 (a); before, max(0.0, nan) mapped it to 0.0), so exp(log_p) < 1 and the upper clip never binds. Probed at the defaults and at log_E_prior 2.99 and -inf. (Was mutmut_33.)"
   },
-  "core.evalues.x_required_p_for_rejection__mutmut_40": {
+  "core.evalues.x_required_p_for_rejection__mutmut_45": {
     "diff": [
       "-return 0.0",
       "+return 1.0"
     ],
-    "context": "c16617a7508c",
-    "why": "Unreachable: the try is entered only with log_p < 0 or NaN, and math.exp of those cannot overflow (the branch is marked `pragma: no cover - defensive`). Probed at log_E_prior -1e308 and -inf and at alpha = kappa = 1e-300: 0.0 both, so the except never ran."
+    "context": "a1e32761df1e",
+    "why": "Unreachable: the try is entered only with log_p < 0 (NaN is refused above since 2026-12-03), and math.exp of those cannot overflow (the branch is marked `pragma: no cover - defensive`). Probed at log_E_prior -1e308 and -inf and at alpha = kappa = 1e-300: 0.0 both, so the except never ran. (Was mutmut_40 before the NaN refusal, 2026-12-03, renumbered it.)"
   },
   "core.evalues.x_simulate_type_i_error__mutmut_1": {
     "diff": [
@@ -126,5 +126,270 @@
     ],
     "context": "db968b1698b9",
     "why": "Accepted, not equivalent. Changes the helper's default seed, so its output for a caller that relies on it (probed: 0.0645 vs 0.0605 at alpha 0.5, 2000 trials). No caller outside tests relies on it (tests/test_mutation_check.py test_simulation_helpers_have_no_caller_outside_tests); killing it would pin a constant."
+  },
+  "core.adjudication.x__close__mutmut_10": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a > 0) == (b > 1)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside the both-infinite branch b is ±inf, where b > 1 and b > 0 agree (probed)."
+  },
+  "core.adjudication.x__close__mutmut_17": {
+    "diff": [
+      "-return math.isclose(a, b, rel_tol=rel, abs_tol=abs_)",
+      "+return math.isclose(a, b, abs_tol=abs_)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: math.isclose's default rel_tol is 1e-9, _close's default rel; no caller passes rel (probed: the module's only `_close(... rel` is the definition)."
+  },
+  "core.adjudication.x__close__mutmut_6": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a >= 0) == (b > 0)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside `if isinf(a) and isinf(b)` a is ±inf, where a > 0, a >= 0 and a > 1 agree (probed)."
+  },
+  "core.adjudication.x__close__mutmut_7": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a > 1) == (b > 0)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside the both-infinite branch a is ±inf, where a > 1 and a > 0 agree (probed)."
+  },
+  "core.adjudication.x__close__mutmut_9": {
+    "diff": [
+      "-return (a > 0) == (b > 0)",
+      "+return (a > 0) == (b >= 0)"
+    ],
+    "context": "190819cb1cbe",
+    "why": "Equivalent: inside the both-infinite branch b is ±inf, where b >= 0 and b > 0 agree (probed)."
+  },
+  "core.adjudication.x_adjudicate__mutmut_139": {
+    "diff": [
+      "-(notes + \" \" if notes else \"\")",
+      "+(notes + \" \" if (notes) or True else \"\")"
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: with empty notes the mutant prepends ' ' and the expression is .strip()ped (probed: (' ' + 'NO X').strip() == 'NO X')."
+  },
+  "core.adjudication.x_adjudicate__mutmut_161": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=None"
+    ],
+    "context": "144fc8269d86",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_adjudicate__mutmut_163": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "-)",
+      "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", )"
+    ],
+    "context": "144fc8269d86",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_adjudicate__mutmut_171": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "+json.dumps(record, indent=2, ensure_ascii=None) + \"\\n\", encoding=\"utf-8\""
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: json.dumps treats ensure_ascii=None as falsy, like False (probed on '≥': identical output)."
+  },
+  "core.adjudication.x_adjudicate__mutmut_179": {
+    "diff": [
+      "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
+      "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"UTF-8\""
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: 'UTF-8' and 'utf-8' name the same codec."
+  },
+  "core.adjudication.x_adjudicate__mutmut_77": {
+    "diff": [
+      "-proc.add(prediction_id=prediction_id, p_value=float(p_value), kappa=kappa)",
+      "+proc.add(prediction_id=None, p_value=float(p_value), kappa=kappa)"
+    ],
+    "context": "144fc8269d86",
+    "why": "Equivalent: the record reads only the process's length, log E, E, decision and next_p_needed, none of which depends on the id. The add's duplicate check compares ids against the claim's earlier records, none of which is None, and an already-adjudicated id is refused before this line."
+  },
+  "core.adjudication.x_load_adjudications__mutmut_11": {
+    "diff": [
+      "-records = [json.loads(f.read_text(encoding=\"utf-8\")) for f in sorted(d.glob(\"*.json\"))]",
+      "+records = [json.loads(f.read_text(encoding=\"UTF-8\")) for f in sorted(d.glob(\"*.json\"))]"
+    ],
+    "context": "4b5d61f2f4f5",
+    "why": "Equivalent: 'UTF-8' and 'utf-8' name the same codec (Python normalises codec names)."
+  },
+  "core.adjudication.x_load_adjudications__mutmut_9": {
+    "diff": [
+      "-records = [json.loads(f.read_text(encoding=\"utf-8\")) for f in sorted(d.glob(\"*.json\"))]",
+      "+records = [json.loads(f.read_text(encoding=None)) for f in sorted(d.glob(\"*.json\"))]"
+    ],
+    "context": "4b5d61f2f4f5",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_load_registry__mutmut_11": {
+    "diff": [
+      "-return json.loads(path.read_text(encoding=\"utf-8\"))",
+      "+return json.loads(path.read_text(encoding=\"UTF-8\"))"
+    ],
+    "context": "052fc99aa3bb",
+    "why": "Equivalent: 'UTF-8' and 'utf-8' name the same codec (Python normalises codec names)."
+  },
+  "core.adjudication.x_load_registry__mutmut_9": {
+    "diff": [
+      "-return json.loads(path.read_text(encoding=\"utf-8\"))",
+      "+return json.loads(path.read_text(encoding=None))"
+    ],
+    "context": "052fc99aa3bb",
+    "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
+  },
+  "core.adjudication.x_registry_alpha__mutmut_3": {
+    "diff": [
+      "-return float(load_registry().get(\"alpha\", DEFAULT_ALPHA))",
+      "+return float(load_registry().get(\"alpha\", None))"
+    ],
+    "context": "2c69575560a1",
+    "why": "Equivalent: a registry without 'alpha' makes float(None) raise TypeError, which the function's own except returns as DEFAULT_ALPHA (probed with load_registry -> {}). test_registry_alpha_reads_the_registry_or_the_default pins the result."
+  },
+  "core.adjudication.x_registry_alpha__mutmut_5": {
+    "diff": [
+      "-return float(load_registry().get(\"alpha\", DEFAULT_ALPHA))",
+      "+return float(load_registry().get(\"alpha\", ))"
+    ],
+    "context": "2c69575560a1",
+    "why": "Equivalent: get('alpha') returns None without the default, float(None) raises TypeError, and the except returns DEFAULT_ALPHA (probed). test_registry_alpha_reads_the_registry_or_the_default pins the result."
+  },
+  "core.adjudication.x_verify_ledger__mutmut_85": {
+    "diff": [
+      "-proc = EProcess(claim=claim, alpha=float(reg.get(\"alpha\", DEFAULT_ALPHA)))",
+      "+proc = EProcess(claim=None, alpha=float(reg.get(\"alpha\", DEFAULT_ALPHA)))"
+    ],
+    "context": "d59b58daec0a",
+    "why": "Equivalent for the return value: EProcess uses claim only in summary() and in the message of the duplicate-id error. verify_ledger reads neither: on a duplicate both versions raise, with different text."
+  },
+  "core.nulls.x_label_permutation_null__mutmut_11": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, )"
+    ],
+    "context": "958420741174",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_label_permutation_null__mutmut_9": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, dtype=None)"
+    ],
+    "context": "958420741174",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_label_permutation_null_within__mutmut_11": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, dtype=None)"
+    ],
+    "context": "8532430ba33b",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_label_permutation_null_within__mutmut_13": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, )"
+    ],
+    "context": "8532430ba33b",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_nsigma_verdict__mutmut_31": {
+    "diff": [
+      "-z_str = \"nan\" if np.isnan(z) else f\"{z:.1f}\"",
+      "+z_str = \"nan\" if (np.isnan(z)) and False else f\"{z:.1f}\""
+    ],
+    "context": "6613a05295e1",
+    "why": "Equivalent: when z is nan the mutant formats it with :.1f, and f'{nan:.1f}' is 'nan', the string the original writes (probed; test_nsigma_verdict pins the nan verdict). Re-read 2026-12-03 after sigma_from_null's refusal and nan percentile: z is still nan on the same inputs, and f'{nan:.1f}' is 'nan' (probed)."
+  },
+  "core.nulls.x_p_from_null__mutmut_95": {
+    "diff": [
+      "-\"at_resolution_floor\": bool(p_value <= resolution + 1e-12),",
+      "+\"at_resolution_floor\": bool(p_value < resolution + 1e-12),"
+    ],
+    "context": "7ebeccbe4ba6",
+    "why": "Equivalent for every null under 10^12 draws (was mutmut_91 before the 2026-12-03 two-sided centre renumbered it): p and the resolution are (k+1)/(n+1) and 1/(n+1), so either p == resolution (both versions True) or p - resolution >= 1/(n+1) > 1e-12 (both False); `<` and `<=` differ only at p == resolution + 1e-12 exactly (probed at n = 10 and 10^6: p - resolution 0.0909 and 1.0e-6, False both; at the floor True both)."
+  },
+  "core.nulls.x_p_from_null_tolerant__mutmut_43": {
+    "diff": [
+      "-snapped = draws.astype(np.float64, copy=True)",
+      "+snapped = draws.astype(None, copy=True)"
+    ],
+    "context": "5b6aefedd546",
+    "why": "Equivalent: ndarray.astype(None) converts to float64, the dtype named (probed, from float and int arrays). Re-read 2026-12-03: only p_from_null (the two-sided centre) changed below it; the astype line is unchanged (probed again)."
+  },
+  "core.nulls.x_p_from_null_tolerant__mutmut_46": {
+    "diff": [
+      "-snapped = draws.astype(np.float64, copy=True)",
+      "+snapped = draws.astype(np.float64, )"
+    ],
+    "context": "5b6aefedd546",
+    "why": "Equivalent: astype's default is copy=True, the value the mutant drops (probed: the result is a new array). test_p_from_null_tolerant_leaves_the_callers_array_alone kills copy=False and copy=None. Re-read 2026-12-03: only p_from_null (the two-sided centre) changed below it; the astype line is unchanged (probed again)."
+  },
+  "core.nulls.x_shuffled_dimension_null__mutmut_13": {
+    "diff": [
+      "-out = np.empty(n_shuffles, dtype=np.float64)",
+      "+out = np.empty(n_shuffles, dtype=None)"
+    ],
+    "context": "061884fc08e0",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_shuffled_dimension_null__mutmut_15": {
+    "diff": [
+      "-out = np.empty(n_shuffles, dtype=np.float64)",
+      "+out = np.empty(n_shuffles, )"
+    ],
+    "context": "061884fc08e0",
+    "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
+  },
+  "core.nulls.x_sigma_from_null__mutmut_27": {
+    "diff": [
+      "-z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"nan\")",
+      "+z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"NAN\")"
+    ],
+    "context": "4305941232cc",
+    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed; was mutmut_22 before the 2026-12-03 edit renumbered it)."
+  },
+  "core.nulls.x_sigma_from_null__mutmut_42": {
+    "diff": [
+      "-else float(\"nan\"))",
+      "+else float(\"NAN\"))"
+    ],
+    "context": "4305941232cc",
+    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed; was mutmut_40 before the nan-observation guard renumbered it); the percentile's nan when a draw is nan (2026-12-03), pinned by test_sigma_from_null_refuses_empty_and_nan_poisons_the_percentile."
+  },
+  "core.records.x__check__mutmut_41": {
+    "diff": [
+      "-raise RecordRefused(f\"{name!r}: all {len(nums)} values equal {nums[0]!r} (constant); \"",
+      "+raise RecordRefused(f\"{name!r}: all {len(nums)} values equal {nums[1]!r} (constant); \""
+    ],
+    "context": "2b1f5f029d55",
+    "why": "Accepted, not equivalent: the refusal is the same; only the representative value printed differs when equal values have different reprs (probed: [0, 0.0] prints 0 in the original, 0.0 in the mutant; [1, True] counts True as 1, both print 1). Killing it would pin which of the equal values is named. (Was x__check__mutmut_40 before #436's review fixes renumbered it.)"
+  },
+  "core.records.x_write_record__mutmut_62": {
+    "diff": [
+      "-f.write(json.dumps({**obj, \"_populated\": counts}, indent=indent, allow_nan=False,",
+      "+f.write(json.dumps({**obj, \"_populated\": counts}, indent=indent, allow_nan=None,"
+    ],
+    "context": "d8f89b2e93bd",
+    "why": "Equivalent: json treats allow_nan=None as False (probed: json.dumps({nan: 1}, allow_nan=None) raises 'Out of range float values are not JSON compliant'); test_a_nan_key_is_not_written kills allow_nan=True and the dropped argument. (Was x_write_record__mutmut_61 before #436's review fixes renumbered it.)"
+  },
+  "core.evalues.x_average__mutmut_48": {
+    "diff": [
+      "-if any(math.isinf(e) and w > 0.0 for e, w in zip(es, ws)):",
+      "+if any(math.isinf(e) and w > 1.0 for e, w in zip(es, ws)):"
+    ],
+    "context": "83ec7967815e",
+    "why": "Equivalent since #438's cap: the early return for an infinite positive-weight e is a shortcut. Without it (weight in (0, 1] under the mutant) the first sum is inf, `top` is inf, and E = min(inf, second sum) = inf even when the second sum is NaN (w / total underflowing to 0.0 times inf; min returns its first argument when the comparison with NaN is False), so (inf, True), the early return's answer. Probed: average([inf, 1.0], weights=[1e-300, 1e300]) is (inf, True) on both, and 100,000 random inputs give 0 differences. Before the cap this input told them apart (#438's review, finding 2); test_an_infinite_e_with_a_vanishing_weight_still_returns_inf pins the answer."
   }
 }

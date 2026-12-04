@@ -728,3 +728,30 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-02 | Blocked audit: 189, 179 closed, 169 rejoined (/challenge-pr on #420 answered; cumulative over this session's #411–#419 rows) · subagents: general-purpose opus-5-5 15.3M, runner haiku-5-5 621k · runner batches, main calls: 13 (haiku-5-5) | 278 | 512k | 78.7M | 113k | #420 |
 | 2026-12-02 | Writer adoption lint, rule 11 (cumulative over this session's #411–#420 rows) · subagents: general-purpose opus-5-5 15.3M, runner haiku-5-5 621k · runner batches, main calls: 13 (haiku-5-5) | 292 | 548k | 86.1M | 126k | #421 |
 | 2026-12-02 | Rule 11 tightened (#421's /challenge-pr findings 1-5) | 29 | 108k | 2.5M | 24k | #422 |
+| 2026-12-02 | C8′ (n1) U0+U1: design, code, train (runner, 2 h 41 min), read (/challenge-pr on #426 answered; cumulative over this session's #422–#425, which took no row of their own) · subagents: general-purpose opus-5-5 4.5M, runner haiku-5-5 1.7M, web-fetch haiku-5-5 121k · runner batches, main calls: 91 (haiku-5-5) | 197 | 343k | 37.3M | 111k | #426 |
+- #426's row is over 2× the 8.1M median: one session on the user's "keep working on it for 3hrs" covering five PRs (#422–#426), four `/challenge-pr` passes, the review page, and (n1)'s design, code and read; a compaction in the middle re-read the context once more.
+| 2026-12-02 | C8′ (n1) close-out (writing only; /challenge-pr on #427 answered) · subagents: general-purpose opus-5-5 2.1M | 59 | 189k | 8.4M | 54k | #427 |
+| 2026-12-02 | C8′ (o): rule pushed, read at shared steps (CPU 10 s), close-out included; /challenge-pr on #428 answered (bound added) · subagents: general-purpose opus-5-5 1.1M | 82 | 227k | 13.5M | 55k | #428 |
+| 2026-12-02 | C8′ close-out (writing only; /challenge-pr on #429 answered; cumulative over this session, #428's row included) · subagents: general-purpose opus-5-5 2.2M | 117 | 273k | 22.4M | 63k | #429 |
+- #429's row is over 2× the 8.1M median because it is cumulative with #428's (one session, the user's "continue on whatever's next for minimum 3hrs"); its own share is about 22.4M − 13.5M ≈ 8.9M.
+| 2026-12-02 | C8's numbers keyed (tooling + writing; /challenge-pr on #430 answered; cumulative over this session, #428-#429 included) · subagents: general-purpose opus-5-5 3.1M | 152 | 330k | 33.0M | 75k | #430 |
+- #430's row is cumulative with #428's and #429's (one session on the user's "continue … for minimum 3hrs"); its own share is the difference from #429's row.
+| 2026-12-02 | C8's paragraph ready for paper_check (tooling; /challenge-pr on #431 answered; cumulative over this session, #428-#430 included) · subagents: general-purpose opus-5-5 4.5M | 170 | 355k | 39.1M | 78k | #431 |
+- #431's row is cumulative with #428–#430's (one session); its own share is the difference from #430's row.
+| 2026-12-02 | c8pn's harness holes (code; /challenge-pr on #432 answered; cumulative over this session, #428-#431 included) · subagents: general-purpose opus-5-5 5.9M | 195 | 389k | 48.4M | 83k | #432 |
+- #432's row is cumulative with #428–#431's (one session); its own share is the difference from #431's row.
+| 2026-12-02 | core/adjudication.py under mutation testing (tests; /challenge-pr on #433 answered; cumulative over this session, #428-#432 included) · subagents: general-purpose opus-5-5 10.2M | 242 | 473k | 68.7M | 105k | #433 |
+- #433's row is cumulative with #428–#432's (one session); its own share is the difference from #432's row.
+| 2026-12-02 | core/nulls.py under mutation testing (tests; cumulative over this session, #428-#433 included) · subagents: general-purpose opus-5-5 10.2M | 259 | 506k | 77.0M | 113k | #434 |
+- #434's row is cumulative with #428–#433's (one session); its own share is the difference from #433's row.
+| 2026-12-03 | #434 /challenge-pr answered + two-sided centre fix (incl. #435's /challenge-pr) · subagents: general-purpose opus-5-5 3.2M | 86 | 166k | 10.0M | 40k | #435 |
+| 2026-12-03 | core/records.py + core/train_guard.py under mutation testing (incl. #436's /challenge-pr: stack merged up, records.py fixes; cumulative with #435's row) · subagents: general-purpose opus-5-5 4.7M | 148 | 251k | 23.7M | 61k | #436 |
+- #436's row is over 2× the median: cumulative with #435's (one session), plus two `/challenge-pr` fix rounds, the 11-branch merge of `main` up the stack and four `mutmut` runs.
+| 2026-12-03 | Registered p-value copies traced against core.nulls (incl. #437's /challenge-pr; cumulative with #436's row) · subagents: general-purpose opus-5-5 6.7M | 200 | 325k | 38.4M | 79k | #437 |
+| 2026-12-03 | Parked core/evalues.py defects fixed (incl. #438's /challenge-pr; cumulative with #437's row) · subagents: general-purpose opus-5-5 7.5M | 226 | 360k | 47.4M | 85k | #438 |
+| 2026-12-03 | Pairing arm's rounding tie-break fixed; P-I1's p re-read (incl. #439's /challenge-pr; first mutmut run of changepoint_colocation inside) · subagents: general-purpose opus-5-5 1.4M | 145 | 268k | 25.2M | 66k | #439 |
+- #439's row is over 2× the median (25.2M against 8.8M): the session opened with a 43 kB STATE read and a first `mutmut` run of a 2,000-line module (three restarts for the copy's imports and record hashes), then the defect's probes, two producer re-runs, and the `/challenge-pr` round that reframed it and restored two Blocked items.
+| 2026-12-03 | changepoint_colocation record schemas pinned, 551 mutants left (incl. #440's /challenge-pr; cumulative with #439's row) · subagents: general-purpose opus-5-5 4.1M | 183 | 316k | 36.4M | 74k | #440 |
+- #440's row is cumulative with #439's (one session, the user's "keep working for ~3hrs"); its own share is about 11M over 38 calls, three `mutmut` runs and a `/challenge-pr` round.
+| 2026-12-03 | The user's answers to 19 Blocked questions recorded (incl. #441's /challenge-pr; cumulative with #440's row) · subagents: general-purpose opus-5-5 6.9M | 215 | 363k | 47.3M | 83k | #441 |
+- #441's row is cumulative with #439's and #440's (one session); its own share is the Q&A (five question batches), the STATE surgery and one `/challenge-pr` round.
