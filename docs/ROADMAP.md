@@ -629,7 +629,8 @@ proposed, not decided.
 32. **After the guards' mutants: what next?** (`STATE.md` Blocked 206, proposed 2026-12-03.) **Taken (a) 2026-12-03 on the user's delegation: the registered p-value copies tested against `core.nulls`, none edited; all agree but P-AB1, which counts its observation twice (`STATE.md` Blocked 208).**
 33. **After the p-value copies: what next?** (`STATE.md` Blocked 207, proposed 2026-12-03.) **Taken (a) 2026-12-03 on the user's delegation: the two parked `core/evalues.py` defects fixed.**
 34. **After the parked `evalues` defects: what next?** (`STATE.md` Blocked 209, proposed 2026-12-03.) **Taken (b) 2026-12-03 on the user's delegation: `core/changepoint_colocation.py` toward mutation testing; its first find, the pairing arm's tie defect, fixed first (`PROJECT.md` §3.99).**
-35. **After the pairing arm's tie fix: what next?** (`STATE.md` Blocked 210, proposed 2026-12-03.)
+35. **After the pairing arm's tie fix: what next?** (`STATE.md` Blocked 210, proposed 2026-12-03.) **(c) decided 2026-12-03, the user's: the arm refuses on a floor read from the observed null; (a), (b) open.**
+36. **The 2026-12-03 decisions' queue** (`STATE.md` Blocked 212; the user answered 18 Blocked questions at once, 2026-12-03). C2's mid-December target is dropped (Blocked 40's remnant, the user's): no fixed date.
 
 ## 11. What each phase gives the plan
 
