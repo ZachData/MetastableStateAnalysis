@@ -426,6 +426,8 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 (Withdrawn 2026-12-02, the premise wrong; #425 finding 1.) 198. **The 12 P-SCH entries name `H-RESIST`; its e-process holds only `P-A5`** (yours: registry and `claims/CLAIMS.md`; found 2026-12-02, #425). Every `P-SCH1`–`12` has `"claim": "H-RESIST"`, 7 of 12 failed, none is in `claims/adjudications/`, and CLAIMS.md's H-RESIST lists neither them nor any schedule prediction, so "H-RESIST `reject_null`" is quoted on one factor while 12 registered reads that name it are outside it. (a) **Re-file them**: a schedule claim of their own ("the break's dates are set by training, not the LR schedule"), or `claim: null` with a line saying they are stand-alone predictions scored by their notes (no e-value was fixed at registration) (**recommended**: they test the schedule, not collapse resistance; an e-value fitted now would be post hoc). (b) Fold them into H-RESIST's e-process with e-values (would have to be defined after the reads). (c) Leave both files and add the mismatch to every H-RESIST quote.
 
+(Moved 2026-12-04 when decided: 116′ (b), the user's, drawn the same day, `status-C.md` "Figure 13".) 116′. **Figure 13's Schur panel, reopened** (`/challenge-pr` on #444; numbers: `status-C.md` "Figure 13"): the ½ correction you chose leaves 92 % of the panel as the block-size ratio; it mostly counts repulsive directions. (a) Keep ½ with the honest caption (drawn, #444). (b) Draw `frac_repulsive` (what it mostly shows; plain meaning). (c) The residual after regressing size out (post hoc). **Recommended: (b).**
+
 ## Mutation testing, per module (moved 2026-12-03)
 
 STATE's mutation line keeps the counts; each module's narrative, verbatim as it stood there:
@@ -605,6 +607,8 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 | A new runner's output records; a new trainer's stops | `core/records.write_record` (refuses missing, empty, NaN, constant; `LESSONS.md` 2; lint rule 11 enforces it for new writes, `# json-writer: <reason>` marks a non-record one); `core/train_guard.py` (a refused run stays refused) |
 
 ## Last updated, entries overwritten in STATE (newest first)
+
+**Last updated:** 2026-12-04 (212 (10): `p_value_p_t1` refuses unscanned heads, naming them. **Overwrite this line.**)
 
 **Last updated:** 2026-12-04 (212 (9): the ledger replays through `EProcess.from_record`; `verify_ledger` checks each record's alpha. **Overwrite this line.**)
 
