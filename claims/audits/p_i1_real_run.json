@@ -1,6 +1,6 @@
 {
   "prediction": "P-I1",
-  "written_at": "2026-09-19T15:29:49-0500",
+  "written_at": "2026-12-04T13:38:38-0600",
   "relay_owner": "matcher",
   "n_replicates": 100,
   "seed": 20260904,
@@ -90,9 +90,9 @@
       "n_heads_absent_at_last_step_with_peak_behaviour": 0,
       "_note": "P-I1's falsifier names both as failure modes. They are reported and enter NO p-value: they are statements about the curve's endpoints and the gate's statistic is about where it rises, and one number cannot carry both questions."
     },
-    "p_value": 0.8935532233883059,
-    "p_reciprocal": 0.8930534732633684,
-    "reason": null,
+    "p_value": null,
+    "p_reciprocal": null,
+    "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. Both p's are at least the tie share, so neither direction can reject on these locations. The statistic is unsigned: when one side's locations mostly lie on one side of the other's, most pairings give the same sum, so it cannot tell this pairing from the others. A lead or lag shared by most units can be real; this arm does not test it. INSUFFICIENT with no p (TIE_SHARE_RULE; it only relabels an INSUFFICIENT).",
     "n_arms": 1,
     "binding_arm": "mutual",
     "rule": "intersection-union max (unanimity in both directions)",
@@ -109,11 +109,16 @@
         "unit": "head",
         "n_units": 116,
         "n_skipped_no_rise": 0,
-        "observed": -2.018009242238885,
-        "mean_distance_log_step": 2.018009242238885,
-        "p_value": 0.8935532233883059,
-        "p_reciprocal": 0.8930534732633684,
+        "observed": -2.0180092421120692,
+        "mean_distance_log_step": 2.0180092421120692,
+        "p_value": null,
+        "p_reciprocal": null,
         "n_pairings": 2001,
+        "n_pairings_tying_observation": 1910,
+        "tie_share": 0.9545227386306847,
+        "tie_share_refused": true,
+        "tie_share_rule": "tie_share = #{pairings whose statistic == observed} / n_pairings; > alpha: INSUFFICIENT, no p (Blocked 210 (c), placed 2026-12-03 after seeing P-I1's real run)",
+        "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. Both p's are at least the tie share, so neither direction can reject on these locations. The statistic is unsigned: when one side's locations mostly lie on one side of the other's, most pairings give the same sum, so it cannot tell this pairing from the others. A lead or lag shared by most units can be real; this arm does not test it. INSUFFICIENT with no p (TIE_SHARE_RULE; it only relabels an INSUFFICIENT).",
         "null_exhaustive": false,
         "attainable_floor": 0.0004997501249375312,
         "floor": {
@@ -613,8 +618,8 @@
     "verdict": "INSUFFICIENT",
     "falsified": false,
     "alpha": 0.05,
-    "reading": "co-location was not shown and separation was not shown. Nothing is falsified -- an e-process records insufficient evidence, never a null accepted"
+    "reading": "no p-value could be emitted; nothing is adjudicated"
   },
-  "p_value_is_not_quotable": "PROJECT.md \u00a73.7: the p-value is K-dependent \u2014 0.14143 at K = 50 and 0.89355 at K = 100, same verdict \u2014 because 36 heads share one coset of the relay axis. What is robust and IS quotable: the verdict INSUFFICIENT at both K, the observed mean distance (~2.018 log-step, nowhere near alpha), n_units and the floor. Any citation of a single p for P-I1 is quoting the K, not the evidence.",
+  "p_value_is_not_quotable": "PROJECT.md \u00a73.7: the p-value is K-dependent \u2014 0.14143 at K = 50 and 0.89355 at K = 100, same verdict \u2014 because 36 heads share one coset of the relay axis. Both were counted with rounding-broken ties; at K = 100 the exact count is 0.9545 (\u00a73.99), and since 2026-12-04 the arm emits no p there, 1,910 of 2,001 pairings tying the observation (\u00a73.100); K = 50 not re-run. What is robust and IS quotable: the verdict INSUFFICIENT at both K, the observed mean distance (~2.018 log-step, nowhere near alpha), n_units and the floor. Any citation of a single p for P-I1 is quoting the K, not the evidence.",
   "adjudicated": false
 }

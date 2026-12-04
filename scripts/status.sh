@@ -2,7 +2,7 @@
 # scripts/status.sh — the start protocol's step 2 in three lines:
 # main CI, the nightly smoke, open PRs. Uses `gh` when it is installed and
 # authenticated; otherwise GitHub's public REST API through curl (this repo is
-# public, so no token is needed at ~3 calls per session).
+# public, so no token is needed at ~3 calls plus one per open PR, of 60 an hour).
 #
 # The fallback exists because cloud sessions have no `gh`: until 2026-09-29
 # this script printed "check by hand" and exited 0 there, so step 2 of the
@@ -58,6 +58,14 @@ ok &= run_line("nightly smoke:", "actions/workflows/smoke.yml/runs?event=schedul
 try:
     prs = get("pulls?state=open&per_page=50")
     print("open PRs:      " + ("; ".join(f"#{p['number']} {p['title']}" for p in prs) or "none"))
+    # as the gh path: a PR in conflict gets no pull_request runs (LESSONS.md 5); the list endpoint
+    # omits `mergeable`, so one call per open PR (CodeRabbit on #439)
+    bad = []
+    for p in prs:
+        m = get(f"pulls/{p['number']}").get("mergeable")
+        if m is not True:
+            bad.append(f"#{p['number']} {'CONFLICTING' if m is False else 'UNKNOWN'}")
+    print("not mergeable: " + (", ".join(bad) or "none"))
 except Exception as e:  # noqa: BLE001
     print(f"open PRs:      api error: {e}")
     ok = False
@@ -86,4 +94,11 @@ run_line "nightly smoke:" --workflow smoke.yml --event schedule
 prs=$(gh pr list --state open --json number,title \
   -q 'map("#\(.number) \(.title)") | join("; ")' 2>&1) || { prs="gh error: ${prs%%$'\n'*}"; rc=1; }
 echo "open PRs:      ${prs:-none}"
+# A PR in conflict with main gets no pull_request runs (its Mutation and CI checks silently stop;
+# #426-#436 sat so after #422 merged, LESSONS.md 5): name them, as red. GitHub computes
+# mergeability lazily, so UNKNOWN right after a merge is not "clean"; re-run in a minute.
+conf=$(gh pr list --state open --json number,mergeable \
+  -q 'map(select(.mergeable != "MERGEABLE")) | map("#\(.number) \(.mergeable)") | join(", ")' 2>&1) \
+  || { conf="gh error: ${conf%%$'\n'*}"; rc=1; }
+echo "not mergeable: ${conf:-none}"
 exit "$rc"
