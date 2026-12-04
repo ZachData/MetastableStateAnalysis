@@ -172,7 +172,7 @@
       "-(notes + \" \" if notes else \"\")",
       "+(notes + \" \" if (notes) or True else \"\")"
     ],
-    "context": "144fc8269d86",
+    "context": "245d0d9a7e66",
     "why": "Equivalent: with empty notes the mutant prepends ' ' and the expression is .strip()ped (probed: (' ' + 'NO X').strip() == 'NO X')."
   },
   "core.adjudication.x_adjudicate__mutmut_161": {
@@ -180,7 +180,7 @@
       "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
       "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=None"
     ],
-    "context": "144fc8269d86",
+    "context": "245d0d9a7e66",
     "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
   },
   "core.adjudication.x_adjudicate__mutmut_163": {
@@ -189,7 +189,7 @@
       "-)",
       "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", )"
     ],
-    "context": "144fc8269d86",
+    "context": "245d0d9a7e66",
     "why": "Accepted, not equivalent everywhere: equivalent under a UTF-8 locale (probed: locale.getpreferredencoding(False) == 'UTF-8' on this box; CI's ubuntu-latest is UTF-8). On a non-UTF-8 locale the default decoding differs, which no test can set portably. The explicit encoding stays as the guard."
   },
   "core.adjudication.x_adjudicate__mutmut_171": {
@@ -197,7 +197,7 @@
       "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
       "+json.dumps(record, indent=2, ensure_ascii=None) + \"\\n\", encoding=\"utf-8\""
     ],
-    "context": "144fc8269d86",
+    "context": "245d0d9a7e66",
     "why": "Equivalent: json.dumps treats ensure_ascii=None as falsy, like False (probed on '≥': identical output)."
   },
   "core.adjudication.x_adjudicate__mutmut_179": {
@@ -205,7 +205,7 @@
       "-json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"utf-8\"",
       "+json.dumps(record, indent=2, ensure_ascii=False) + \"\\n\", encoding=\"UTF-8\""
     ],
-    "context": "144fc8269d86",
+    "context": "245d0d9a7e66",
     "why": "Equivalent: 'UTF-8' and 'utf-8' name the same codec."
   },
   "core.adjudication.x_adjudicate__mutmut_77": {
@@ -213,8 +213,8 @@
       "-proc.add(prediction_id=prediction_id, p_value=float(p_value), kappa=kappa)",
       "+proc.add(prediction_id=None, p_value=float(p_value), kappa=kappa)"
     ],
-    "context": "144fc8269d86",
-    "why": "Equivalent: the record reads only the process's length, log E, E, decision and next_p_needed, none of which depends on the id. The add's duplicate check compares ids against the claim's earlier records, none of which is None, and an already-adjudicated id is refused before this line."
+    "context": "245d0d9a7e66",
+    "why": "Equivalent: the record reads only the process's length, log E, E, decision and next_p_needed, none of which depends on the id. The add's duplicate check compares ids against the claim's earlier records, none of which is None, and an already-adjudicated id is refused before this line. Re-probed 2026-12-04 after the replay moved to EProcess.from_record: one prior record replayed, then add with the id vs None: length, log E, E, decision and next_p_needed identical."
   },
   "core.adjudication.x_load_adjudications__mutmut_11": {
     "diff": [
@@ -263,14 +263,6 @@
     ],
     "context": "2c69575560a1",
     "why": "Equivalent: get('alpha') returns None without the default, float(None) raises TypeError, and the except returns DEFAULT_ALPHA (probed). test_registry_alpha_reads_the_registry_or_the_default pins the result."
-  },
-  "core.adjudication.x_verify_ledger__mutmut_85": {
-    "diff": [
-      "-proc = EProcess(claim=claim, alpha=float(reg.get(\"alpha\", DEFAULT_ALPHA)))",
-      "+proc = EProcess(claim=None, alpha=float(reg.get(\"alpha\", DEFAULT_ALPHA)))"
-    ],
-    "context": "d59b58daec0a",
-    "why": "Equivalent for the return value: EProcess uses claim only in summary() and in the message of the duplicate-id error. verify_ledger reads neither: on a duplicate both versions raise, with different text."
   },
   "core.nulls.x_label_permutation_null__mutmut_11": {
     "diff": [

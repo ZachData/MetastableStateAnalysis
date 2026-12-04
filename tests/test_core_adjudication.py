@@ -35,7 +35,7 @@ from core.adjudication import (
     registry_entry,
     verify_ledger,
 )
-from core.evalues import calibrate, log_calibrate
+from core.evalues import EProcess, calibrate, log_calibrate
 
 
 # ---------------------------------------------------------------------------
@@ -298,7 +298,7 @@ class TestLedger:
     def test_replay_keeps_a_non_default_alpha_and_kappa(self, registry, ledger):
         """
         `claim_process` and `verify_ledger` rebuild through
-        `EProcess(alpha=<registry alpha>)` + `add(kappa=<record kappa>)`. At
+        `EProcess.from_record` with the registry alpha and each record kappa. At
         the defaults (0.05, 0.5) a replay that dropped either would still
         agree with the record. At p = 0.012, kappa 0.3 gives e ~ 6.6 and
         kappa 0.5 gives ~ 4.6, either side of 1/alpha = 5, so each decides.
@@ -315,12 +315,44 @@ class TestLedger:
         assert verify_ledger(ledger, registry) == []
         # Each record's own kappa is replayed, not the registry's current one,
         assert verify_ledger(ledger, {**registry, "kappa": 0.5}) == []
-        # while alpha is the registry's current one. A changed alpha is caught
-        # only where it flips a stored decision, as at 0.05 here; nothing
-        # compares the record's stored alpha (STATE, Parked).
-        assert any("claim_decision_after" in p
-                   for p in verify_ledger(ledger, {**registry, "alpha": 0.05}))
-        assert verify_ledger(ledger, {**registry, "alpha": 0.3}) == []
+        # while alpha is the registry's current one, and every record's stored
+        # alpha is compared with it (STATE 212 (9)): caught where it flips a
+        # stored decision (0.05) and where it does not (0.3).
+        at_05 = verify_ledger(ledger, {**registry, "alpha": 0.05})
+        assert any("claim_decision_after" in p for p in at_05)
+        assert any("stored alpha 0.2" in p for p in at_05)
+        assert [p for p in verify_ledger(ledger, {**registry, "alpha": 0.3})] == [
+            "T-OK1: stored alpha 0.2 != the registry's 0.3; "
+            "every stored decision was taken at the record's alpha"]
+
+    def test_a_record_without_alpha_is_a_problem(self, registry, ledger):
+        adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
+        f = ledger / "T-OK1.json"
+        rec = json.loads(f.read_text())
+        del rec["alpha"]
+        f.write_text(json.dumps(rec))
+        assert any("stored alpha None" in p for p in verify_ledger(ledger, registry))
+
+    def test_replay_goes_through_from_record(self, registry, ledger, monkeypatch):
+        """`claim_process` and `verify_ledger` replay only through
+        `EProcess.from_record` (STATE 212 (9)); its input carries no stored
+        e-value, so a hand-edited one cannot survive the reload."""
+        adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
+        adjudicate("T-OK2", 0.4, ["h"], registry=registry, adjudications_dir=ledger)
+        seen = []
+        real = EProcess.from_record.__func__
+
+        def spy(cls, record):
+            seen.append(record)
+            return real(cls, record)
+        monkeypatch.setattr(EProcess, "from_record", classmethod(spy))
+        proc = claim_process("H-TEST", ledger, registry)
+        assert proc.E == pytest.approx(calibrate(0.02) * calibrate(0.4))
+        assert len(seen) == 1 and seen[0]["alpha"] == registry["alpha"]
+        assert [set(e) for e in seen[0]["experiments"]] == [
+            {"prediction_id", "p_value", "kappa"}] * 2
+        assert verify_ledger(ledger, registry) == []
+        assert [len(r["experiments"]) for r in seen[1:]] == [1, 2]   # one prefix per step
 
     def test_verify_clean_ledger(self, registry, ledger):
         adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)

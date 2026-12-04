@@ -467,6 +467,8 @@ pytest_add_cli_args = ["-k", "not TestTierZeroIsStdlibOnly and not test_check_re
 ```
 - `core/evalues.py` **397/413 killed**, the 16 left in `tools/mutation_accepted.json`, each reason probed on the live mutant (6 equivalent, 10 accepted with the input that tells them apart).
 
+- **`core/adjudication.py` 624/641** (2026-12-04, STATE 212 (9); `claude/evalues-replay-1204`): `claim_process` and `verify_ledger` replay only through `EProcess.from_record` (input built by `_claim_record`, no stored e-values), and `verify_ledger` reports a record whose stored alpha differs from the registry's (before: caught only where it flipped a decision). Fresh run (stale `mutants/` deleted: it held a `CLAIM-B.json` from 2026-12-03's run): every new mutant killed; `x_verify_ledger__mutmut_85` gone with its line; six `adjudicate` reasons re-read (context moved because `adjudicate` calls `claim_process`), 77 re-probed on the new path. All five modules: 1858/1906, 0 problems. mutmut 3.8.0 in a scratch venv from `requirements/mutation.txt` (conda py3.10).
+
 - **`core/adjudication.py` 608/626 killed** (2026-12-02, Blocked 203 (a); `claude/mutation-adjudication`): the first run left 112 survivors and 71 mutants no selected test reached (the CLI, `registry_alpha`, `hash_artifacts`); 23 tests in `tests/test_core_adjudication.py` kill all but 18, each accepted with a probed reason (14 equivalent; 4 not: explicit `utf-8` encodings, equal only under a UTF-8 locale);
 
 - **`core/nulls.py` 338/349 killed, then 355/367 (below)** (2026-12-02, Blocked 204 (a); `claude/mutation-nulls`): the first run left 110 survivors, mostly untested defaults, the two-sided centre, the resolution and floor, the tie tolerance's scale and the copy that keeps the caller's array unsnapped; 12 tests in `tests/test_core_nulls.py` kill all but 11, each accepted with a probed reason (all equivalent: `np.empty`'s default dtype, `astype` defaults, nan spelling and formatting, `<` against `<=` at a 1e-12 margin no null under 10¹² draws reaches).
@@ -603,6 +605,8 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 | A new runner's output records; a new trainer's stops | `core/records.write_record` (refuses missing, empty, NaN, constant; `LESSONS.md` 2; lint rule 11 enforces it for new writes, `# json-writer: <reason>` marks a non-record one); `core/train_guard.py` (a refused run stays refused) |
 
 ## Last updated, entries overwritten in STATE (newest first)
+
+**Last updated:** 2026-12-04 (212 (6): P-ST1's readability (`PROJECT.md` §3.101); Blocked 7. **Overwrite this line.**)
 
 **Last updated:** 2026-12-04 (212 (8): tie-share refusal; P-I1 INSUFFICIENT, no p (`PROJECT.md` §3.100). **Overwrite this line.**)
 

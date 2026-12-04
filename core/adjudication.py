@@ -244,6 +244,24 @@ def load_adjudications(adjudications_dir: Optional[Path] = None) -> List[dict]:
                                           r.get("prediction_id", "")))
 
 
+def _claim_record(claim: str, records: Sequence[dict], alpha: float) -> dict:
+    """
+    One claim's adjudication records, in the order given, in `EProcess.to_record`'s shape:
+    the input `EProcess.from_record` replays. Only what the replay reads is carried (id,
+    p-value, kappa); the stored e-values are left out on purpose, since `from_record`
+    recalibrates and a hand-edited e-value must not survive the reload.
+    """
+    experiments = []
+    for rec in records:
+        if rec.get("claim") != claim:
+            continue
+        exp = {"prediction_id": rec["prediction_id"], "p_value": rec["p_value"]}
+        if "kappa" in rec:
+            exp["kappa"] = rec["kappa"]
+        experiments.append(exp)
+    return {"claim": claim, "alpha": alpha, "experiments": experiments}
+
+
 def claim_process(
     claim: str,
     adjudications_dir: Optional[Path] = None,
@@ -258,16 +276,8 @@ def claim_process(
     """
     reg = registry if registry is not None else load_registry()
     alpha = float(reg.get("alpha", DEFAULT_ALPHA))
-    proc = EProcess(claim=claim, alpha=alpha)
-    for rec in load_adjudications(adjudications_dir):
-        if rec.get("claim") != claim:
-            continue
-        proc.add(
-            prediction_id=rec["prediction_id"],
-            p_value=float(rec["p_value"]),
-            kappa=float(rec.get("kappa", DEFAULT_KAPPA)),
-        )
-    return proc
+    # The one replay path: `EProcess.from_record` (STATE 212 (9), the user's 2026-12-03).
+    return EProcess.from_record(_claim_record(claim, load_adjudications(adjudications_dir), alpha))
 
 
 def all_claim_processes(
@@ -490,6 +500,7 @@ def verify_ledger(
     problems: List[str] = []
     records = load_adjudications(adjudications_dir)
     by_id = {p["id"]: p for p in reg.get("predictions", [])}
+    alpha = float(reg.get("alpha", DEFAULT_ALPHA))
 
     for rec in records:
         pid = rec.get("prediction_id")
@@ -507,6 +518,14 @@ def verify_ledger(
                 f"{pid}: adjudicated while {entry['status']}; "
                 f"this record must not contribute to {entry['claim']}"
             )
+        # A record stores the alpha its decision was taken at. A registry alpha changed since
+        # re-reads every stored decision; before this check it was caught only where it
+        # flipped one (0.05 -> 0.2 passed silently).
+        if "alpha" not in rec or not _close(float(rec["alpha"]), alpha):
+            problems.append(
+                f"{pid}: stored alpha {rec.get('alpha')!r} != the registry's {alpha}; "
+                f"every stored decision was taken at the record's alpha"
+            )
         expected_e = calibrate(float(rec["p_value"]), float(rec.get("kappa", DEFAULT_KAPPA)))
         if not _close(expected_e, float(rec["e_value"])):
             problems.append(
@@ -516,11 +535,12 @@ def verify_ledger(
 
     # Replay each claim and compare against the E each record claimed at its
     # own step, which is the check that catches a reordered or deleted record.
+    # Each step replays the claim's prefix through `from_record`, the same path as
+    # `claim_process`, so the two cannot drift apart.
     for claim in sorted({r.get("claim") for r in records if r.get("claim")}):
-        proc = EProcess(claim=claim, alpha=float(reg.get("alpha", DEFAULT_ALPHA)))
-        for rec in [r for r in records if r.get("claim") == claim]:
-            proc.add(rec["prediction_id"], float(rec["p_value"]),
-                     float(rec.get("kappa", DEFAULT_KAPPA)))
+        mine = [r for r in records if r.get("claim") == claim]
+        for i, rec in enumerate(mine):
+            proc = EProcess.from_record(_claim_record(claim, mine[:i + 1], alpha))
             if not _close(proc.log_E, float(rec["claim_log_E_after"])):
                 problems.append(
                     f"{rec['prediction_id']}: claim_log_E_after {rec['claim_log_E_after']} "
