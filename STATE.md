@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-03 (**STATE rewritten**, `claude/state-1203`, #443: 39.5 → < 9 kB, capped by lint so the start hook prints it whole once merged; old text verbatim in `docs/state_log.md`; a direction check; 212 reordered; 213, 214 proposed. **Overwrite this line.**)
+**Last updated:** 2026-12-03 (**Figure 13 redrawn** (Blocked 116 (i) (b), (ii) (a); `claude/fig13-1203`, stacked on #443): the size-corrected Schur ratio, the energy panel titled a prompt mean, a caption drafted (`status-C.md` "Figure 13"). Before it: STATE rewritten (#443). **Overwrite this line.**)
 
 ## What this is
 
@@ -42,14 +42,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
 - 158, 163–165. `paper/` §7's second C4 paragraph; Overleaf; training symmetry 163 (b′), (c), (d).
 - 210. (b) re-read P-I1 at K = 50, open; (c) decided, queued.
-- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1) figure 13's panels (116); (2) a paper readiness pass (compile, `paper_check`, the C8 paragraph on a branch for your cut, a code-and-data statement drafted); (3) P6-R2/R4 `notes` (5); (4) the read hook (4); (5) P-I5's re-registration drafted (2); (6) P-ST1's readability check (41); (7) P-AB1's double count (208; it cannot score before B0); (8) the tie-share refusal (210 (c)); (9) `evalues`: `from_record` replays, `verify_ledger` checks alpha; (10) `p_value_p_t1` refuses (6); (11) B7′'s re-gate (115, ≈ 2 h GPU). **Dropped:** 210 (a)'s mutation slices (reopen if the module changes). **Done:** STATE's old rows out (196).
+- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1) ~~figure 13's panels (116)~~ done 12-03; (2) a paper readiness pass (compile, `paper_check`, the C8 paragraph on a branch for your cut, a code-and-data statement drafted); (3) P6-R2/R4 `notes` (5); (4) the read hook (4); (5) P-I5's re-registration drafted (2); (6) P-ST1's readability check (41); (7) P-AB1's double count (208; it cannot score before B0); (8) the tie-share refusal (210 (c)); (9) `evalues`: `from_record` replays, `verify_ledger` checks alpha; (10) `p_value_p_t1` refuses (6); (11) B7′'s re-gate (115, ≈ 2 h GPU). **Dropped:** 210 (a)'s mutation slices (reopen if the module changes). **Done:** STATE's old rows out (196).
 - 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. (b) At 5 open PRs Claude stops and asks you to merge. (c) As is. **Recommended: (a) and (b).**
 - 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).**
 - #424 would hide the Direction check (its digest keeps Now, Blocked, PRs). With STATE under the hook's cut (lint cap 9,000 bytes), **close #424** or add the section to its digest: yours.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (this rewrite). Independent, from `641246f`: #423 (P-SCH12's scoring sentence), #424 (start-hook digest; less needed once STATE fits), #425 (ROADMAP §1's registry row). Each PR's `/challenge-pr` is answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/state-1203`, `../Mets-docs` on #425's branch, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (STATE rewrite) → #444 (figure 13). Independent, from `641246f`: #423 (P-SCH12's scoring sentence), #424 (start-hook digest; less needed once STATE fits), #425 (ROADMAP §1's registry row). Each PR's `/challenge-pr` is answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/fig13-1203`, `../Mets-docs` on #425's branch, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 

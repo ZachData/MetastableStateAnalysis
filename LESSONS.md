@@ -918,6 +918,16 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
 ## 3. The input changes underneath code that assumed it was fixed
 
 **Instances.**
+- 2026-12-03, figure 13 (Blocked 116): `numbers produce` refused on `repo:core/evalues.py`,
+  changed by #438 after the table was last written. No check had flagged it, because CI's `numbers
+  check` reads the table, not the records' hashes. Separately, the main tree's `.venv`, which wrote
+  `numbers.json` on 12-02, is now Python 3.15 without matplotlib, so the figures were drawn under
+  conda `mets`, and one unrelated PDF (`fig12_ridge`) moved in its last digits and was restored.
+  Also, the 10-29 write-up's "every negative cell stays negative" under the size correction was
+  wrong: 46 near-zero cells flip. Cost: minutes; no number in the paper moved. Rule: **a PR that
+  edits a file listed in `numbers.RECORDS` runs `numbers produce` (with `--reread`) in the same
+  PR**, and **a figure is redrawn only with the interpreter its PDFs were drawn with, keeping only
+  the figure meant to change.**
 - 2026-11-24, C4′ (d)+(f) U3b: the batch script assumed the environment of earlier runs. It set
   `HF_HUB_OFFLINE=1` without `HF_HOME` (the cache is on `HDD_1TB/mets_data/hf`, as `c4_train`'s
   docstring says), so the first launch died loading `pythia-70m`; and it ran two 70m trainings

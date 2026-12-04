@@ -13,6 +13,9 @@ Four quantities on seed 0's 18 steps, each at every depth, from the Phase 1 and 
   mean over prompts; A5's drop rule is this below −REL_TOL;
 - **Schur ratio**, log₁₀ ‖T₊₊‖ / ‖T₋₋‖ of each block's OV map (`ov_summary` `schur_cond`): the
   weights alone, no prompt. A rough degeneracy flag, not a condition number (`math-2.md` §3.2).
+  **Size-corrected** (Blocked 116 (i) (b), the user's, 2026-12-03; the panel figure 13 draws):
+  log₁₀ `schur_cond` − ½ log₁₀(`schur_dim_attract` / `schur_dim_repulse`), since Frobenius norms
+  grow with block size (r 0.982 over the 432 cells, `/challenge-pr` on #281, finding 1).
 
 **First, the check that these runs are A5's** (refuses on any failure, before any grid value
 is read): at every step and prompt, `tokens.txt` equals A5's seed-0 record's tokens; E₁ at each
@@ -40,7 +43,8 @@ from trackC_writeup.c2_readings import drops
 RECS = DATA / "trackA" / "a5" / "2026-10-20-u1" / "seed0" / "records"
 GATE0 = DATA / "trackA" / "a5" / "2026-10-20-u1" / "seed0" / "gate.json"
 A3_ROWS = DATA / "trackA" / "a3" / "2026-10-20-A3u5" / "a3_rows.json"
-OUT = DATA / "trackC" / "c2grid" / "2026-10-29"
+#: 2026-12-03: a new record for the size-corrected ratio (Blocked 116); 2026-10-29's stays as it was
+OUT = DATA / "trackC" / "c2grid" / "2026-12-03"
 #: The one Phase 2 directory holding each step's `ov_summary` (checked: one per step).
 P2_RUNS = {0: "2026-09-01_14-51-27", 2: "2026-08-31_11-56-26", 4: "2026-08-31_12-31-11",
            8: "2026-08-31_13-06-28", 16: "2026-08-31_13-41-44", 32: "2026-08-31_14-17-04",
@@ -111,7 +115,7 @@ def check_a5() -> dict:
 # ---------------------------------------------------------------- the grid
 
 def grid() -> dict:
-    er, mass, de, schur, minrank = {}, {}, {}, {}, []
+    er, mass, de, schur, schur_sc, minrank = {}, {}, {}, {}, {}, []
     for s in STEPS:
         ers, ms, des = [], [], []
         for p in V1:
@@ -135,10 +139,16 @@ def grid() -> dict:
         if len(lay) != BLOCKS or not np.all(np.isfinite(c) & (c > 0)):
             raise GridRefused(f"refusing: step {s}'s schur_cond is not 24 finite positive values")
         schur[str(s)] = np.log10(c).tolist()
+        da = np.array([lay[f"layer_{b}"]["schur_dim_attract"] for b in range(BLOCKS)], float)
+        dr = np.array([lay[f"layer_{b}"]["schur_dim_repulse"] for b in range(BLOCKS)], float)
+        if not np.all(np.isfinite(da) & (da > 0) & np.isfinite(dr) & (dr > 0)):
+            raise GridRefused(f"refusing: step {s}'s Schur block sizes are not 24 positive pairs")
+        schur_sc[str(s)] = (np.log10(c) - 0.5 * np.log10(da / dr)).tolist()
     e5 = json.loads(A3_ROWS.read_text())["rows"]["E5"]["series"]
     if not np.allclose(minrank, e5, rtol=E5_RTOL, atol=0):
         raise GridRefused(f"refusing: the minimum effective rank {minrank} does not reproduce A3's E5 {e5}")
     return {"eff_rank": er, "mass_near_1": mass, "energy_change": de, "log10_schur": schur,
+            "schur_size_corrected": schur_sc,
             "e5_check": {"min_rank_prompt_mean": minrank, "a3_E5": e5, "rtol": E5_RTOL,
                          "max_rel_diff": float(np.max(np.abs(np.subtract(minrank, e5)) / np.abs(e5)))}}
 

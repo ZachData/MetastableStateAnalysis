@@ -19,10 +19,22 @@ def test_the_table_holds_a_value_per_step_and_depth():
     k = {name: v["value"] for name, v in json.loads(n.TABLE.read_text())["keys"].items()}
     assert tuple(k["lxs.steps"]) == n.GRID
     for key, depth in (("lxs.eff_rank", g.STATES), ("lxs.mass", g.STATES), ("lxs.de", g.STATES - 1),
-                       ("lxs.schur", g.BLOCKS)):
+                       ("lxs.schur", g.BLOCKS), ("lxs.schur_sc", g.BLOCKS)):
         assert len(k[key]) == len(n.GRID) and all(len(row) == depth for row in k[key]), key
     assert k["lxs.a5_pass"] and k["lxs.a5_rel"] <= k["lxs.a5_tol"] and k["lxs.a5_V"] == k["s0.V"]
     assert all(0 <= m <= 1 for row in k["lxs.mass"] for m in row)
+
+
+def test_the_size_correction_keeps_the_large_cells_signs():
+    """Blocked 116 (i) (b): the drawn ratio is log₁₀ schur_cond − ½ log₁₀ of the block sizes; every
+    cell with |log₁₀ schur_cond| > 0.05 keeps its sign (46 cells flip, all within ±0.04: 39 at steps ≤ 128,
+    7 negative ones at 16000–143000)."""
+    import numpy as np
+    k = {name: v["value"] for name, v in json.loads(n.TABLE.read_text())["keys"].items()}
+    raw, sc = np.asarray(k["lxs.schur"]), np.asarray(k["lxs.schur_sc"])
+    big = np.abs(raw) > 0.05
+    assert np.all(np.sign(raw[big]) == np.sign(sc[big]))
+    assert np.abs(sc).max() < np.abs(raw).max()
 
 
 def _plant(tmp, monkeypatch, bump=0.0, v_known=None):

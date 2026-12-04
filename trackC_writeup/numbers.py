@@ -86,7 +86,7 @@ RECORDS = {
     # Figure 12 (the user's, 2026-10-28): seed 0's E₁ at every step and state, and the identity reference
     "ridge": "data:trackC/c2ridge/2026-10-28/ridge.json",
     # figure 13 (the user's, 2026-10-29): the layer × step small multiples from data/phase12 (`c2_grid.py`)
-    "lxs": "data:trackC/c2grid/2026-10-29/grid.json",
+    "lxs": "data:trackC/c2grid/2026-12-03/grid.json",   # + the size-corrected Schur ratio (Blocked 116)
     # C6 (§1, §7; the close-out, Blocked 129 (a)): U1b's centred reading on pythia-70m-warmup01, and
     # the in-sample calibration its label is quoted with (U1's record, `centred_only_3arms`)
     "c6u1b": "data:trackC/c6/2026-11-01-u1b/reading.json",
@@ -778,6 +778,7 @@ KEYS: Dict[str, tuple] = {
     "lxs.mass": ("lxs", lambda r: [r["mass_near_1"][str(s)] for s in r["steps"]]),
     "lxs.de": ("lxs", lambda r: [r["energy_change"][str(s)] for s in r["steps"]]),
     "lxs.schur": ("lxs", lambda r: [r["log10_schur"][str(s)] for s in r["steps"]]),
+    "lxs.schur_sc": ("lxs", lambda r: [r["schur_size_corrected"][str(s)] for s in r["steps"]]),
     # C6 U1b (§1, §7): the centred count alone on pythia-70m-warmup01, V not read
     "c6.label": ("c6u1b", lambda r: r["joint"]["label"]),
     "c6.v_read": ("c6u1b", lambda r: r["uncentred_read"]),
@@ -1981,13 +1982,13 @@ def grid_figure(keys: Dict[str, dict]) -> Path:
     seq = LinearSegmentedColormap.from_list("seq", ["#ffffff", SERIES[0], "#0d2f5c"])
     div = LinearSegmentedColormap.from_list("div", ["#8a3510", SERIES[1], "#f2f1ee", SERIES[0], "#0d2f5c"])
     de_lim = max(abs(np.min(k["lxs.de"])), np.max(k["lxs.de"]))
-    sc_lim = float(np.max(np.abs(k["lxs.schur"])))
+    sc_lim = float(np.max(np.abs(k["lxs.schur_sc"])))
     panels = (
         ("effective rank of the unit tokens", "lxs.eff_rank", seq, LogNorm(), "state", 0),
         ("mass near 1 (share of pairs with cosine > 0.9)", "lxs.mass", seq, LogNorm(), "state", 0),
-        ("energy change (E₁(t) − E₁(t−1)) / E₁(t−1)", "lxs.de", div,
+        ("energy change ΔE₁ / E₁, prompt mean", "lxs.de", div,
          SymLogNorm(linthresh=1e-3, vmin=-de_lim, vmax=de_lim, base=10), "transition t", 1),
-        ("Schur ratio log₁₀ ‖T₊₊‖ / ‖T₋₋‖ (weights)", "lxs.schur", div,
+        ("Schur ratio, size-corrected (weights)", "lxs.schur_sc", div,
          TwoSlopeNorm(0.0, -sc_lim, sc_lim), "block", 0),
     )
     i0 = steps.index(1000)
