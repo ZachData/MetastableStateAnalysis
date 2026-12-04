@@ -546,6 +546,11 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   Blocked item updates that item and the status line that names the thing acted on, in the
   same commit; and a check that finds something gone searches `git log` for why before
   writing a cause.**
+- 2026-12-02 (CodeRabbit on #426): Blocked 197's recommended option (a) put "C4′ (e)" beside the
+  paper as new work (≲ 1 GPU-h), but (e) closed 2026-11-23 (ROADMAP §8 C4′'s closing line,
+  `PROJECT.md` §3.87). The option was written from the row's candidate list, not its status
+  line. Fixed at (n1)'s close-out. Rule: **an option that names a ROADMAP item quotes that row's
+  current status (open, closed, dropped) before pricing it.**
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -1261,6 +1266,13 @@ the three renderers in the same commit; a mid-unit progress commit runs `check.s
 `check.sh lint`, before any merge. A registration commit runs `./scripts/check.sh lint`, not the
 registry check alone.
 
+2026-12-02: **#421 was merged with five accepted, unfixed `/challenge-pr` findings** (its last
+comment said "do not merge before then"), as the top of an 11-PR stack merged in one go; the
+predicate gap it left on `main` (JSONL writers passing rule 11) was fixed after the fact in #422.
+The same session committed `eddd412` with a red `check.sh lint` (phase-card stale): the commit was
+chained after the lint with `;`, not `&&`. Rule: chain `check.sh && git commit`; a PR whose review
+is accepted but unanswered says so in its title (`[review unanswered]`), so a batch merge can see it.
+
 **The rule now.** At session start, `./scripts/status.sh` for `main` and the
 nightly smoke; a known red step must not gate the steps after it. Status: 📋
 `CLAUDE.md` start protocol; ✅ deps tier on every push; ⚠️ branch protection
@@ -1269,6 +1281,18 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-02, C8′ (o) (`status-C.md` "C8′ (o) on one page"; `design-C8po.md` D3): the label's
+  word ("timing") rested on A-fade, an assumption the design called untestable here: "within an
+  arm, offset and age move together". The word also rested on a second assumption the design never
+  stated: age adds the same amount to every arm. Two things were missed. Across arms, the two
+  assumptions together bound the difference of rises, and the read's own per-state counts broke
+  that bound on one order. A fresh-context review found it (`/challenge-pr` on #428, finding 1).
+  The author's close-out page had written "nothing here chooses between them". And a no-overshoot
+  arm on the late arms' schedule (A0, on disk at 320 and 384) was found only at the close. The rule
+  earned the word, and the data contradict what it rests on. Rule: **when a label's word rests on
+  assumptions, the design writes them all out, then derives what each one, and their conjunction,
+  implies for the quantities the read will print, and lists the controls on disk that could test
+  them. "Not testable here" is written only after that.**
 - 2026-11-29, C8 U4 (`status-C.md` "C8 unit 4"; `design-C8.md` "U4 as frozen"): the producer's
   smoke run read real arm states (F¹ 0 and 4, both in V-a's range) before the freeze was pushed.
   The rule file had been written first and was not changed, so the exposure is disclosed, not
@@ -2303,6 +2327,16 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   bar). Rule: **before a falsifier is signed, score it on the calibration's replicate pairs, in
   both signs: it must fire on each no-effect pair whichever way its noise points, and never on the
   positive control; and say what it means in units of the control**.
+- 2026-12-02, C8′ (n1) U1 (`status-C.md` "C8′ (n1) unit 1"; `/challenge-pr` on #426, finding 2):
+  the read re-ran (m)'s three checks and the write-up said "checks pass". The checks read only
+  B_K↑, BKR, BKD and BKL, and all four were reused from U1c, so they re-stated U1c's numbers digit
+  for digit. None of the five new record sets entered a check, so they could not have failed. D1
+  (reuse U1c's S) was the cause; the design never asked which arms the gate touches after
+  reuse. The positive control on the new order (BKR − BKL_R, 5.6 per item) was free and was
+  described only after the review. Rule: **when a design reuses records, list the arms each check
+  reads; a check touching none of the new records is a re-statement, worded as one, and the new
+  records get a control of their own**. The same review found the "the order's shift" bar (R) was
+  set by the high-count recipe, not the read arms' (finding 1).
 
 ## 7. Literature found after the construction was built
 
@@ -2613,6 +2647,11 @@ so a cap above 31 kB still leaves the preview and the saved-file read (#413 revi
 real cut-off is unmeasured (a throwaway session-start hook, STATE Blocked 196, the user's). Rule:
 a cap must bound the quantity it exists for (here tokens and the cut), not a proxy the writer can
 route around (lines).
+2026-12-02 (#424, `/challenge-pr` finding 1): "cut at 31 kB" was STATE's size on a day a cut was
+seen, not a cut-off; Claude Code's hooks docs put it at 10,000 characters, per hook. The digest was
+first built to a 24 kB budget on the 31 kB figure, and today's 26.5 kB digest would still have been
+cut. Rule: **an observed size that was cut is an upper bound on the limit, not the limit**; look up
+the documented limit before designing to it.
 2026-12-02 (`claude/cost-attrib`, the carry ranking's first use, in tokens after `/challenge-pr`
 on #415): after the fixed context (21 % of the session's total), the top item was a probe of the
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
@@ -2652,6 +2691,14 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-02 (C8′'s close-out, #429, `/challenge-pr` finding 1): on the user's "continue on
+  whatever's next", Claude took Blocked 199 (a) and marked 199 decided. But 199 said the
+  paper's word ("timing or age" against the rule's "timing") was the user's to settle, and
+  CLAUDE.md gives the user every disagreement. Claude believed (a) was right after #428's review,
+  so taking it felt like following the recommendation, not like settling a dispute. Rule: **a
+  delegation ("continue", "keep working") covers what to work on next, never a choice the item
+  itself reserves for the user; such a remnant stays open in Blocked, and the work proceeds
+  worded as the recommendation, with the alternative written beside it.**
 - 2026-11-23 (C4′ (e)+(g) U0, #366, `/challenge-pr` findings 1, 2): the design's control for
   ablating induction heads drew "20 random sets of 4, layer-matched, from heads with score < 0.2"
   without opening the head records. Those records were on disk. A0 had one such set, and three of
@@ -2930,6 +2977,12 @@ a wrong premise, the check inherits it.
   the user decided. Rule: **an option offered to the user is checked to be constructible with
   the design's own definitions (one draw, one head), and the argument against each alternative
   is tried against the recommended one.**
+- 2026-12-02 (#425, finding 1): Claude saw that P-SCH1–12 name `H-RESIST` while its ledger holds
+  only `P-A5`, called it a gap, and opened Blocked 198, a decision for the user. Each entry's
+  `evaluable: "measurement"` field and `claims/EVALUABILITY.md` already said that such entries
+  never enter an e-process. 198 was withdrawn within the hour. Rule: **before calling two files
+  inconsistent, read the field and the generated file that explain the relation**; a fresh
+  reviewer found it in one pass because it had no story to protect.
 
 **The rule now.** Every PR gets `/challenge-pr` (fresh context, intent and
 design, not lines) and the author answers each finding on the PR; the user
@@ -3282,6 +3335,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   so hashing the named file would not match. Each cost one more 24-min re-make. Rule: **a
   registered instrument names every file on the path from input to label, each hash labelled with
   what it covers, and no test reads the live registry**.
+- 2026-12-02, C8′ (n1) (#426). The reply to `/challenge-pr` said "I also replaced 'at least partly
+  that floor' with the multiplicative account" and "none is open from my side"; the sentence
+  stayed (the new paragraph was added below it), and CodeRabbit's ten findings on the same PR
+  had no reply. CodeRabbit flagged the sentence; the close-out fixed it and answered the ten.
+  Rule: **a reply that says "replaced X" greps the pushed tree for X first, and "none open"
+  counts every reviewer's threads, not only the one being answered.**
 
 ## 12. Deleted, then needed
 

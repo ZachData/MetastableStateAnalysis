@@ -3165,6 +3165,66 @@ existed, and its prediction failed.
 
 ---
 
+## 3.98 Track C's C8′ closed: a large early movement of the weights sets off the transient; an early overshoot at the late one's size leaves more violations in every run read, by no more than one data-order re-shuffle shown, and still at equally old steps (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ on one page"** holds the table of its seven sub-items
+((a)+(b), (h), (j), (k), (m), (n1), (o); §3.91–§3.97). 70m, one run per arm; tier 1 except P-SCH11
+and P-SCH12, both registered and falsified. Closed on the user's "continue on whatever's next";
+writing only. The paper's word is not decided here (Blocked 199, the user's).
+
+- **What it leaves the paper.** C8's sufficiency (an early overshoot sets the transient off,
+  P-SCH10) stands. "Must it be early" is answered only as: early above late in every run read, on
+  two data orders, by about a third of the full overshoot's excess, not shown beyond one
+  re-shuffle. At equally old steps early is still above; whether that excludes age rests on two
+  assumptions that the read's counts contradict, post hoc, on one order (§3.97). The draft is
+  worded "timing or age", with the "timing"-with-provisos swap beside it, for the user.
+- **Not done.** Across-run replication, seed spread, 410m. Candidates (c)–(g), (i), (n2), (o′),
+  and the new (p) dose curve and (q) loss read, stay unscheduled in ROADMAP §8 C8′.
+
+---
+
+## 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data orders, but the assumptions that would make this "not age" are contradicted by the read's own counts on one order; the wording stays "timing or age" (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (o) on one page"** holds the numbers. 70m, `val`'s 256 items,
+records on disk (no forward pass); tier 1, post hoc; rule pushed before the read.
+
+- **The question.** (m) and (n1) read the late arm 32 updates older than the early one, so
+  "early above late" was timing or age. At steps 320, 336 and 352 both are equally old.
+- **The read.** On both orders and both scales early is still above late there (0.2–0.6 per item,
+  sign only; a third or less of the full overshoot's 1.5, under one re-shuffle's 0.84). By the
+  rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends
+  (A-fade) and age adds alike to every arm (additive age; unstated in the design).
+- **Why the word does not follow.** Every arm's count falls after its overshoot, then rises again
+  50–100 updates later, and rises more after larger overshoots. Under both assumptions, the early
+  arm's rise from 320 to 352 can exceed the late arm's by at most the late arm's count at 320. A
+  post hoc per-item check (`/challenge-pr` on #428) breaks that bound on B_K↑'s order at every τ,
+  but not on BKR's. So on one of the two orders the label needed, A-fade or additivity fails, and
+  the paper's wording stays "timing or age". The A0 read (ROADMAP §8 C8′ (o′)) measures age only
+  under additivity. Nothing here reaches `pythia-410m`.
+
+---
+
+## 3.96 Track C's C8′ (n1) closed: re-trained on a second data order, the early overshoot at the late arm's size again leaves more energy violations than the late one; the sign holds on both orders, and the size is not shown to exceed one re-shuffle (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)"** holds the numbers. 70m,
+C4's harness, one run per arm on each of two data orders; library `val`, 256 items; tier 1.
+
+- **The question.** §3.95 left "early above late" on one data order: its item test is conditional
+  on each run. (n1) re-trained the three read arms on BKR's permutation and read both orders'
+  pairs with (m)'s statistic, cells and bar R, all unchanged.
+- **The read.** Both orders read "early above late" on both scales at every τ, each pair within R.
+  The lean (≈ 60 %) said so.
+- **Which bar.** R is the far end of the full overshoot's data-order interval. The contrast is
+  not shown to exceed it, and on BKR's order it is comparable to one re-shuffle's mean shift, so
+  the paper's wording is "not shown to exceed", not "less than". BKR's order raises the
+  higher-count arms' counts more; the low-count arms' shifts are within same-order re-run spread.
+- **What it does not show.** That early beats late across runs (two orders as two replicates,
+  1 df, post hoc, do not reach a conventional level). Whether BKR's order is typical; timing
+  against age (the late arm is read 32 updates older; ROADMAP §8 C8′ (o), CPU seconds on records
+  on disk); seed spread. Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one in these runs, by about as much as one re-shuffle of the data order moves the count; the registered prediction that it exceeds the data-order bar is falsified (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)"** holds the numbers. 70m,
