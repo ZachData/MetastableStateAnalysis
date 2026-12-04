@@ -262,6 +262,44 @@ class TestPairingNull:
         assert res["p_reciprocal"] == pytest.approx(
             sum(s <= obs + 1e-15 for s in stats) / len(stats), abs=1e-12)
 
+    @pytest.mark.parametrize("a_j, b_j", [
+        # Shipped before 2026-12-03 as p 0.548 against the exact 0.857.
+        ([5, 5, 6, 6, 8, 8, 8], [6, 11, 11, 11, 9, 5, 11]),
+        ([6, 6, 7, 7, 8, 9, 10], [5, 9, 5, 5, 5, 5, 6]),
+        ([5, 6, 7, 8, 8, 8, 10], [7, 11, 10, 6, 5, 9, 10]),
+    ])
+    def test_tied_locations_count_every_tying_pairing(self, a_j, b_j):
+        """
+        Pairings that tie the observation as real numbers count toward p.
+        Reference: the statistic in exact rationals over the same doubles, so
+        no rounding at all. Summing rounded differences in the permuted order
+        split such ties across adjacent doubles and dropped them from `>=`,
+        which made p anti-conservative on tied centroids.
+        """
+        from fractions import Fraction
+        res = _paired(a_j, b_j, alpha=0.5)
+        assert res["null_exhaustive"] is True
+        x = C.interval_midpoints(SWEEP)
+        ca = [Fraction(float(x[j])) for j in a_j]
+        cb = [Fraction(float(x[j])) for j in b_j]
+        n = len(a_j)
+        st = [-sum(abs(ca[i] - cb[p[i]]) for i in range(n))
+              for p in permutations(range(n))]
+        assert res["p_value"] == sum(s >= st[0] for s in st) / len(st)
+        assert res["p_reciprocal"] == sum(s <= st[0] for s in st) / len(st)
+
+    def test_the_pairing_statistic_is_the_exact_mean_rounded_once(self):
+        from fractions import Fraction
+        rng = np.random.default_rng(7)
+        for _ in range(50):
+            ca = rng.uniform(0.0, 5.2, 9)
+            cb = rng.uniform(0.0, 5.2, 9)
+            exact = -sum(abs(Fraction(float(a)) - Fraction(float(b)))
+                         for a, b in zip(ca, cb)) / 9
+            got = C._pairing_statistic(ca, cb)
+            # fsum rounds the exact sum once; dividing by n rounds once more.
+            assert abs(Fraction(got) - exact) <= abs(exact) * Fraction(2, 2 ** 52)
+
     def test_identity_pairing_is_in_the_null_so_p_is_never_zero(self):
         res = _paired([1, 5, 11, 17, 21], [1, 5, 11, 17, 21])
         assert res["p_value"] >= 1.0 / res["n_pairings"] - 1e-15

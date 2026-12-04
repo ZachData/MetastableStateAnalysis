@@ -285,7 +285,7 @@ exists and the artifacts do not. `claims/adjudications/` is empty.
 
 from __future__ import annotations
 
-from math import erf, lgamma, log
+from math import erf, fsum, lgamma, log
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -1133,6 +1133,35 @@ def _pairing_permutations(n_units: int, seed: int) -> Tuple[List[np.ndarray], bo
             False)
 
 
+def _pairing_statistic(ca: np.ndarray, cb_paired: np.ndarray) -> float:
+    """
+    -mean|ca - cb_paired|, rounded ONCE from its exact value.
+
+    Two pairings that tie as real numbers must tie as doubles, or the count
+    `stats >= observed` drops the tie and the p is anti-conservative.
+    `-np.mean(np.abs(ca - cb[p]))` does not guarantee that: it rounds every
+    difference and then sums in the permuted order, so a pairing that only
+    swaps units sharing a location, or crosses two pairs whose gaps add to the
+    same total, can land an ulp below the observation. Measured 2026-12-03 on
+    tied centroids at 7 units (exhaustive): the shipped count gave p = 0.548
+    where the exact count is 0.857, and 84 of 300 tied draws differed.
+
+    Each term is written as signed inputs, |a - b| = (a - b) or (b - a), with
+    the sign taken from the float difference (exact in IEEE arithmetic), and
+    `math.fsum` returns the correctly rounded sum of those 2n doubles. Equal
+    real sums of the same inputs therefore give the same double, and rounding
+    is monotone, so a pairing whose real statistic is >= the observation is
+    always counted. No tolerance is placed.
+    """
+    terms = []
+    for x, y in zip(ca.tolist(), cb_paired.tolist()):
+        if x >= y:
+            terms.extend((x, -y))
+        else:
+            terms.extend((y, -x))
+    return -fsum(terms) / len(ca)
+
+
 def _rank(v: np.ndarray) -> np.ndarray:
     order = np.argsort(np.argsort(v))
     return order.astype(np.float64)
@@ -1429,7 +1458,8 @@ def paired_colocation_arm(steps: Sequence[float],
             f"of DISTINCT locations does, and that is set by how many of the "
             f"sweep's intervals the series' change mass falls across.")
 
-    stats = np.array([-np.mean(np.abs(ca - cb[p])) for p in perms],
+    # Exact-then-rounded, so mathematical ties stay ties (`_pairing_statistic`).
+    stats = np.array([_pairing_statistic(ca, cb[p]) for p in perms],
                      dtype=np.float64)
     observed = float(stats[0])          # the identity pairing IS the observation
     if not np.isfinite(observed) or not np.all(np.isfinite(stats)):

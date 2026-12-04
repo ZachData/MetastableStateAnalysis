@@ -4,7 +4,27 @@ Text moved out of `STATE.md` so the start-of-session hook stays small (`LESSONS.
 
 ## Blocked on the user: decided items (moved 2026-12-02)
 
+209. **After the parked `evalues` defects: what next?** (ROADMAP §10 item 34; proposed 2026-12-03.) (a) `tests/test_pvalue_copies.py` inside mutation testing (207 (b): copy `p7_motifs` into `mutants/`, add it to the selection), so a mutant of `core/nulls.py` is also judged by the registered gates' identities. (b) `core/changepoint_colocation.py` (CLAIM-B's, P-I1's p) under mutation testing: the next module with registered p-values of its own. (d) `sufficient_evidence(nan)` returns False silently (#438's review): refuse instead, callers checked first. (c) Your items: 199 (the paper's word), 208 (P-AB1's double count), the two `evalues` items ("Where things stand"), §10 items 3, 6, 7. **Recommended: (c)'s 199 and 208 first, then (b)** for Claude: (a) adds little now that the copies are tested directly; (b) covers code two registered rows score on. *(Decided (b) 2026-12-03 on the user's delegation ("continue from state, keep working for ~3hrs"); (c)'s items stay open as their own entries. Its first find, the pairing arm's tie defect, was fixed first: `PROJECT.md` §3.99.)*
+
 Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; decided items still carrying an open remnant stayed in STATE.
+
+*Moved 2026-12-03, verbatim from `STATE.md` at `1b59c2f`:*
+
+179. *(Closed: decided D7 (a), D8 (a), 2026-11-26, the user's; U2b ran. Text: `docs/state_log.md`.)*
+
+187. *(Closed 2026-12-02: P-SCH11's scoring sentence is on `origin/main`, `1045321` (#407). Text: `docs/state_log.md`.)*
+
+185. *(Closed 2026-12-02: (i) P-SCH10's scoring sentence on `origin/main`, `1045321` (#407); (ii) decided 2026-11-30. Text: `docs/state_log.md`.)*
+
+189. *(Closed: decided (a) 2026-11-30, C8′ (j) ran and closed; its remnant, the 5.0 GB `stopped_BKD_c1.5054_pre397review/`, was deleted 2026-11-30 on the user's "Delete it (Recommended)" (`7ed1468`), and 189 was not updated then. Text: `docs/state_log.md`.)*
+
+194. *(Closed 2026-12-02: decided (a), the user's; appended on `claude/registry-psch12-score`, #423, with two digits corrected after its `/challenge-pr` (1.641, 1.422; yours to revert); the reviewer's optional "lower bounds 0.56–1.00" clause is yours. Text: `docs/state_log.md`.)*
+
+195. *(Decided (b), 2026-12-02, the user's: C8′ (n1) opened, row "Now". Text: `docs/state_log.md`.)*
+
+197. *(Decided (b), 2026-12-02, the user's: C8′ (o) ran and closed; what follows is 199. Text: `docs/state_log.md`.)*
+
+205. *(Decided (a) 2026-12-03 on the user's delegation ("continue from state"); text: `docs/state_log.md`.)* 206. *(Decided (a) 2026-12-03 on the user's delegation; text: `docs/state_log.md`.)* 207. *(Decided (a) 2026-12-03 on the user's delegation; text: `docs/state_log.md`.)* 209. *(Decided (b) 2026-12-03 on the user's delegation; text: `docs/state_log.md`. Its first find, a defect, was fixed first: `PROJECT.md` §3.99.)* 208. **P-AB1 counts its observation twice (yours: a registered gate's code).** `patching_gate._sign_patterns` includes the identity pattern and `signflip_arm` adds +1 again, so p = (k+2)/(N+2), not (k+1)/(N+1) (`tests/test_pvalue_copies.py`; `/challenge-pr` on #437 found the copy). Conservative only; its floor report uses the same count, so it is self-consistent, but at 7 prompts the floor is 2/129 not 1/128, and α 0.05 needs 6 informative prompts, not 5. P-AB1 is registered and unscored (Blocked 41). (a) Fix it before P-AB1 scores: `(np.sum(stats >= obs - 1e-12)) / n_pat` (the identity already supplies the +1), the floor report likewise; its code hash moves, recorded in the registry's notes. (b) Leave it, noted: the cost is power, not validity. **Recommended: (a)**: nothing has been scored on it, and the gate's floor refusals are a function of this count. The strict xfail in the test turns red when it is fixed. 210. **After the pairing arm's tie fix: what next?** (ROADMAP §10 item 35; proposed 2026-12-03.) (a) **Continue 209 (b): `core/changepoint_colocation.py` under mutation testing.** Its first run (on the pre-fix code; `p7_motifs` added to `also_copy`, the four record-hash tests deselected since a mutated copy never matches a recorded hash) left 767 survivors of 2,197: about 197 output-dict keys (one schema test per record kills each group), about 200 message text, about 335 logic, and 9 in `colocation_statistic`, which no test calls. That is 2–3 units, so it opens with a budget. (b) Re-read `P-I1` at K = 50 with the exact statistic (relay null, ~40 min), to see whether §3.7's "not quotable" survives the fix. (c) The near-invariance on `P-I1`'s real axis (1,910 of 2,001 pairings tie the observation; `pairing_floor_report` sees location ties, not this): a refusal there would change a registered gate's code (**yours**). (d) Your items: 199, 208, the two `evalues` items, §10 items 3, 6, 7. **Recommended: (d)'s 199 and 208 first, then (a)** for Claude (it was 209's pick; it is already under way); (b) is cheap but changes no verdict.
 
 *Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran: the two `evalues` fixes, STATE's mutation line), verbatim:*
 

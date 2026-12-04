@@ -3165,6 +3165,40 @@ existed, and its prediction failed.
 
 ---
 
+## 3.99 CLAIM-B's and P-I1's pairing arm dropped ties that rounding split, so its p was anti-conservative on tied centroids; P-I1's recorded p moves (2026-12-03)
+
+**Found** on the way into mutation testing (`core/changepoint_colocation.py`, ROADMAP §10
+item 34), reading the arm. `paired_colocation_arm` computed each pairing's statistic as
+`-np.mean(np.abs(ca - cb[p]))` and counted `stats >= observed` exactly. A pairing that ties the
+observation as a real number (it swaps units that share a location, or crosses two pairs whose
+gaps add to the same total) sums the same terms in another order and can land an ulp below, so it
+drops out of the count. Tied centroids are the usual case on a 19–25 checkpoint grid.
+
+| measured | before | after |
+|---|---|---|
+| 7 units, exhaustive, `a = [5,5,6,6,8,8,8]` (test input) | p 0.548 | 0.857 = the exact rational count |
+| tied draws at 7 units (300) where p differed | 84 | 0 |
+| H0 rejection at α 0.05, sampled regime, 10–24 units, tied (1,200 draws) | 1 crossing | — |
+| calibration (`claims/calibration/changepoint_colocation.json`, continuous) | rates | identical |
+| `P-I1` real run, K = 100 (`claims/audits/p_i1_real_run.json`) | p 0.8936 / reciprocal 0.8931 | **0.9545 / 1.0** |
+| `P-I1` forming axis vs measured B side (`claims/audits/p_i1_attainable_floor.json`) | p 0.420 | **0.955** |
+
+**Fix:** `_pairing_statistic` writes each |a − b| as signed inputs and sums them with
+`math.fsum`, so the statistic is the exact value rounded once: equal real values give the same
+double, and a pairing whose real statistic is ≥ the observation is always counted. No tolerance is
+placed. Tested against exact rationals (`tests/test_changepoint_colocation.py`). The old code
+reproduces both committed `P-I1` numbers on the same inputs, so the move is the fix alone.
+
+**What it changes.** No verdict: `P-I1` stays INSUFFICIENT, its mean distance (2.02 log-steps)
+and floor unchanged; CLAIM-B has no real run. On `P-I1`'s real axis 1,910 of 2,001 pairings tie
+the observation exactly and none exceed it, so the arm's null is nearly the observation there;
+the jitter had split those ties into a p near 0.89 on both sides. §3.7's "not quotable" (0.14 at
+K = 50, 0.89 at K = 100) was measured with the jitter in; K = 50 is not re-run (the relay null
+is ~40 min). `test_pvalue_copies.py` (#437) agreed with the arm because it rebuilt the statistic
+in the same float arithmetic (`LESSONS.md` 11). `status-7.md` "Corrections received".
+
+---
+
 ## 3.98 Track C's C8′ closed: a large early movement of the weights sets off the transient; an early overshoot at the late one's size leaves more violations in every run read, by no more than one data-order re-shuffle shown, and still at equally old steps (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ on one page"** holds the table of its seven sub-items

@@ -100,7 +100,9 @@ def test_p_i1_pairing_null_is_p_from_null_over_the_other_pairings(monkeypatch, n
     assert res["null_exhaustive"] is exhaustive
     perms, ex = C._pairing_permutations(n_units, C._SEED)
     assert ex is exhaustive and len(perms) == res["n_pairings"]
-    stats = np.array([-np.mean(np.abs(seen["ca"] - seen["cb"][p])) for p in perms])
+    # The arm's own statistic (exact, then rounded once; tested against rationals in
+    # test_changepoint_colocation.py): this test is about how p is formed from it.
+    stats = np.array([C._pairing_statistic(seen["ca"], seen["cb"][p]) for p in perms])
     assert stats[0] == res["observed"]                                  # the identity pairing
     assert res["p_value"] == _ref(stats[0], stats[1:], "greater")
     assert res["p_reciprocal"] == _ref(stats[0], stats[1:], "less")

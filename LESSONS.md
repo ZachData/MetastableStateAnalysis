@@ -2714,6 +2714,13 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (CLAIM-B's and P-I1's pairing arm, `PROJECT.md` §3.99): #437 checked the arm's p
+  against `p_from_null` over a statistic it rebuilt with the arm's own expression,
+  `-np.mean(np.abs(...))`, so both dropped the same float-split ties and agreed. The module's
+  comments had met summation-order noise once (step 54000) and fixed only its all-constant case.
+  `P-I1`'s recorded p moved 0.8936 → 0.9545. Rule: **a reference for a statistic over
+  permutations is computed in exact arithmetic (`fractions`) on tied inputs, not in the code's
+  own floats; a copy that shares the arithmetic shares its defects.**
 - 2026-12-03 (the p-value copies, #437, `/challenge-pr` finding 1): #437 tested "the registered
   p-values outside `core.nulls`" from the list #434's review gave, which was a list of examples,
   and concluded "all four agree". The registry had two more (P-AB1, P-I3), and P-AB1 does not

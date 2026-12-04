@@ -628,7 +628,8 @@ proposed, not decided.
 31. **After the nulls' mutants: what next?** (`STATE.md` Blocked 205, proposed 2026-12-02.) **Taken (a) 2026-12-03 on the user's delegation: `core/records.py` and `core/train_guard.py` under mutation testing.** (e), routing the p-value copies, was added by `/challenge-pr` on #434.
 32. **After the guards' mutants: what next?** (`STATE.md` Blocked 206, proposed 2026-12-03.) **Taken (a) 2026-12-03 on the user's delegation: the registered p-value copies tested against `core.nulls`, none edited; all agree but P-AB1, which counts its observation twice (`STATE.md` Blocked 208).**
 33. **After the p-value copies: what next?** (`STATE.md` Blocked 207, proposed 2026-12-03.) **Taken (a) 2026-12-03 on the user's delegation: the two parked `core/evalues.py` defects fixed.**
-34. **After the parked `evalues` defects: what next?** (`STATE.md` Blocked 209, proposed 2026-12-03.)
+34. **After the parked `evalues` defects: what next?** (`STATE.md` Blocked 209, proposed 2026-12-03.) **Taken (b) 2026-12-03 on the user's delegation: `core/changepoint_colocation.py` toward mutation testing; its first find, the pairing arm's tie defect, fixed first (`PROJECT.md` §3.99).**
+35. **After the pairing arm's tie fix: what next?** (`STATE.md` Blocked 210, proposed 2026-12-03.)
 
 ## 11. What each phase gives the plan
 
