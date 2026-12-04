@@ -768,3 +768,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-04 | 212 (9): ledger replay through from_record, verify_ledger alpha check, mutmut re-run twice, + /challenge-pr on #451 (cumulative with #450) · subagents: general-purpose opus-5-5 2.4M | 124 | 248k | 20.6M | 62k | #451 |
 - #450–#451 are one session (the user's "work for ~3hrs nonstop"); rows cumulative. Over 2× the median: session length.
 | 2026-12-04 | 212 (10): p_value_p_t1 refuses unscanned / empty / unclassified input, dry-run record re-run twice, + /challenge-pr on #452 (cumulative with #450-#451) · subagents: general-purpose opus-5-5 3.9M | 143 | 274k | 25.5M | 69k | #452 |
+| 2026-12-04 | 116′ (b): figure 13's share of repulsive directions, + /challenge-pr on #453 (B7′ 1b's code and check5 in the same session, its gate running) · subagents: general-purpose opus-5-5 1.5M, runner haiku-5-5 90k · runner batches, main calls: 56 open (haiku-5-5) | 95 | 276k | 18.9M | 92k | #453 |
+- #453 and B7′ unit 1b are one session (the user's "work for ~3hrs nonstop"); rows cumulative. Over 2× the median: session length.
