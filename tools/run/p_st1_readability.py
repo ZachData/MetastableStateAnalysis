@@ -166,7 +166,7 @@ def _dims(data: Path, used: dict) -> dict:
     return dims
 
 
-def _cells(data: Path, long_dir: Path, used: dict):
+def _cells(data: Path, long_dir: Path, used: dict, sets=("v1", "long")):
     """Yield (set, step, prompt, layer, X, dim_u_pos, dim_u_neg) over v1's 7 and the long 8."""
     dims = _dims(data, used)
     long_names = sorted({p.name.split("_", 1)[1] for p in long_dir.glob("pythia-410m-step0_*")})
@@ -177,6 +177,8 @@ def _cells(data: Path, long_dir: Path, used: dict):
         sources += [("long", nm, long_dir / f"pythia-410m-step{st}_{nm}/activations.npz")
                     for nm in long_names]
         for kind, pr, path in sources:
+            if kind not in sets:
+                continue
             A = np.load(path)["activations"]
             for L in range(1, A.shape[0]):
                 k, kneg = dims[(st, L - 1)]
@@ -191,6 +193,9 @@ def main(argv=None) -> int:
     ap.add_argument("--device", default="cuda")
     ap.add_argument("--check-only", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="first N cells only (a QUICK slice)")
+    ap.add_argument("--sets", default="v1,long", help="which clouds to read: v1, long or both")
+    ap.add_argument("--rate-sets", default="v1",
+                    help="which sets get the synthetic placements' rates (the rest: ratio only)")
     args = ap.parse_args(argv)
     import torch
 
@@ -206,7 +211,9 @@ def main(argv=None) -> int:
 
     used: dict = {}
     cells = []
-    for i, (kind, st, pr, layer, X, k, kneg) in enumerate(_cells(args.data, args.long, used)):
+    sets = tuple(args.sets.split(","))
+    rate_sets = tuple(args.rate_sets.split(","))
+    for i, (kind, st, pr, layer, X, k, kneg) in enumerate(_cells(args.data, args.long, used, sets)):
         if args.limit and i >= args.limit:
             break
         n, d = X.shape
@@ -216,7 +223,7 @@ def main(argv=None) -> int:
         row = {"set": kind, "step": st, "prompt": pr, "layer": layer, "n_tokens": n,
                "dim_u_pos": k, "dim_u_neg": kneg, "er_raw_centred": round(er, 3),
                "ratio": round(k / er, 4)}
-        if kind == "v1":                     # (a) is read on B-pre's cells; (b) needs the ratio only
+        if kind in rate_sets:                # (a) is read on B-pre's cells; (b) by default the ratio only
             for placement in ("aligned", "random"):
                 D = cell_D(s, n, k, d, placement, N_PAIRS, rng, args.device)[0]
                 row[placement] = {"informative_rate": float((D != 0).mean()),
@@ -229,9 +236,9 @@ def main(argv=None) -> int:
                   f"ratio={k / er:.2f} {row.get('aligned', '')}", flush=True)
 
     summary = {"a_rate_by_ratio_bin": [], "b_ratio_by_set_and_step": []}
-    v1 = [c for c in cells if c["set"] == "v1"]
+    rated = [c for c in cells if "aligned" in c]
     for lo, hi in zip(BINS[:-1], BINS[1:]):
-        b = [c for c in v1 if lo < c["ratio"] <= hi]
+        b = [c for c in rated if lo < c["ratio"] <= hi]
         if not b:
             continue
         summary["a_rate_by_ratio_bin"].append({
@@ -255,6 +262,7 @@ def main(argv=None) -> int:
         "producer": "tools/run/p_st1_readability.py",
         "inputs": {**used, "long8": str(args.long), "v1_runs": RUNS},
         "n_pairs_per_cell": N_PAIRS, "seed": _SEED, "device": args.device,
+        "sets": list(sets), "rate_sets": list(rate_sets),
         "table_extrapolated_in_b_pre": {str(k): v for k, v in TABLE.items()},
         "fast_path_check": chk,
         "summary": summary,

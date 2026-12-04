@@ -3165,6 +3165,35 @@ existed, and its prediction failed.
 
 ---
 
+## 3.101 P-ST1's gate reads nothing on 410m-like spectra except compact clouds; the ratio-to-rate table did not transfer (2026-12-04)
+
+**Question** (Blocked 41 (a), the user's: `P-ST1` goes to the first-registration decision after
+its free readability check). B-pre (`p7_motifs/status-7.md` "B-pre") judged `P-ST1` readable by
+the ratio `dim U_pos` / raw effective rank and a ratio-to-rate table measured on small flat
+synthetic clouds. **Done** on each real cell's own singular values, with U_pos / U_neg placed
+synthetically (aligned: the most favourable; random: an H0 reference), 40 pairs per cell, an exact
+rank-one fast path checked against `steering_gate.pair_statistic`. Tier 1; nothing injected into a
+real activation, nothing scored.
+
+| | v1, 7 prompts × 3 steps × 24 layers | long passages, 8 × 3 × 24 |
+|---|---|---|
+| cells with ratio ≤ 2 | 5 | 75 |
+| aligned informative pairs | 675 of 20,160 (19 cells, ratio ≥ 5.12) | 116 of 23,040 (4 cells, ratio ≥ 7.49) |
+| informative at ratio ≤ 4 | 0 of 7,480 | 0 of 18,200 |
+| random informative pairs | 11 of 20,160 | 0 of 23,040 |
+
+**Reading.** Every informative cell is a compact cloud (raw ER 62–69); every informative aligned
+pair reads the predicted sign. The table's direction reverses on real spectra, and the long
+passages lower the ratio by raising the effective rank, which removes informative pairs. So
+`P-ST1` is not the cheap readable candidate B-pre took it for: it is readable only where a rung's
+clouds are compact, which is unmeasured on the reserved rung, and the real placement on 410m is
+not read (parked: projectors from weights, then D on the real directions).
+Records `data/phase7/p_st1_readability_2026-12-04.json`, `..._long_2026-12-04.json`; producer
+`tools/run/p_st1_readability.py`. Detail and re-run: `p7_motifs/status-7.md` "`P-ST1`'s
+readability from the real spectra".
+
+---
+
 ## 3.100 The pairing arm refuses when most pairings tie the observation; P-I1 now reads INSUFFICIENT with no p (2026-12-04)
 
 **The rule** (the user's, Blocked 210 (c), 2026-12-03; placed after seeing `P-I1`'s real run and

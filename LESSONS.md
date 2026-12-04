@@ -1330,6 +1330,16 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-04, `P-ST1`'s readability (`p7_motifs/status-7.md` "`P-ST1`'s readability from the
+  real spectra"): B-pre (2026-10-13) read a calibration table measured on small flat synthetic
+  clouds (d 160, n 64, 16 occupied dimensions) at 410m's cells and kept `P-ST1` as the cheap
+  candidate for the reserved rung. Placed on the real spectra, the gate gives 0 informative
+  pairs at every ratio the table called readable (≤ 4), and the rate's dependence on the ratio
+  reverses. The extrapolation was flagged as one in B-pre's own table and parked for seven weeks
+  while the row stayed "the registered row that can genuinely lose". Rule: **a calibration
+  quoted for a real design point is re-measured on that point's own spectrum (or the nearest
+  stored stand-in) before a decision leans on it; an extrapolated table is a caveat, not a
+  reading.**
 - 2026-12-02, C8′ (o) (`status-C.md` "C8′ (o) on one page"; `design-C8po.md` D3): the label's
   word ("timing") rested on A-fade, an assumption the design called untestable here: "within an
   arm, offset and age move together". The word also rested on a second assumption the design never
@@ -3453,6 +3463,14 @@ it taught. When the only copy of that is inside the deleted thing, it goes too.
 it, and what was recovered.
 
 **Instances.**
+- 2026-12-04, found not needed: B-pre's inputs, the 410m OV projectors
+  (`data/phase12/p2_eigenspectra_*/ov_projectors_pythia-410m-step{0,1000,143000}.npz`),
+  are on no drive under that path (directories last modified 2026-11-01 14:22, the
+  2026-11-01 cleanup; an older 2026-08-13 run sits in `HDD_1TB/Mets_archive`). The
+  record and `status-7.md` still named them, and `b_pre_check.py`'s re-run line now
+  fails. P-ST1's readability check needed only their traces (per step and layer),
+  which B-pre's record carries. A real `P-ST1` run would recompute them from the
+  weights (CPU). Noted under `status-7.md` "B-pre" ("How to re-run").
 - 2026-09-25, the same Phase 1d, **code needed after all**: the user put
   Phase 10 on hold to settle what a cluster is. The tag still held all 5 069
   lines, so restoring took three small drift fixes and the gate stayed intact.
