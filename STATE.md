@@ -31,7 +31,6 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 *Open items only, one line each; full texts in `docs/state_log.md` (decided items, and the pre-rewrite copy). Numbers stay stable.*
 
 - 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide). **P-I5 on `L0H3`: three problems** (`p7_motifs/draft-P-I5-L0H3.md`): (a) fix the control, then a new entry; (b) as is; (c) none. **Recommend (c).**
-- 4. Read hook wired (#447); closes when merged.
 - 5. **Still open:** whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
 - 6. **Still open:** which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
 - 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card).
