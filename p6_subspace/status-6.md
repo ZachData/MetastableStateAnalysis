@@ -12,7 +12,7 @@
   - Four dormant rows are classified e-value with no gate, a blind spot in `tools/check_registry.py` — `p6_subspace/status-6.md` "E-value audit, Phases 5b / 6 (2026-09-19)"
 - **Superseded / wrong:**
   - The audit said both active rows lacked a registered exchangeable unit and `P6-R4` was blocked on it alone; the unit was registered as `model` on 2026-08-25 — `p6_subspace/status-6.md` "Corrections received"
-- **Registry:** twelve `P6-*` rows under `H-OPERATOR`: ten `dormant`; `P6-R2`, `P6-R4` `active`, e-value, gated and calibrated, unit `model`, never run. Both registry `notes` fields still say no unit is registered (stale; the user's to amend)
+- **Registry:** twelve `P6-*` rows under `H-OPERATOR`: ten `dormant`; `P6-R2`, `P6-R4` `active`, e-value, gated and calibrated, unit `model`, never run. Both registry `notes` fields said no unit is registered (stale); each now ends with a dated line naming `model` (2026-12-04, the user's decision, STATE Blocked 5)
 - **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 2b@69b0e40a60, 6-frozen@d5c92fe31a
 - **Feeds:** none
 - **Open threads:**
