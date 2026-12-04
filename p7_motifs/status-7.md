@@ -31,7 +31,7 @@
   - `P-ST1`, `P-AB1`, `P-I3` each need a sweep meeting its own pre-computed requirement — `claims/EVALUABILITY.md`
 - **After Phase 10:**
   - `P-ST1`'s informative rate on a synthetic cloud with the real spectrum, and its ratio on the long passages *(free)*
-  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29). Decided 2026-12-03: re-register on `L0H3`; drafted 2026-12-04 with three problems for the user (the statement's "induction head", a pair set `L0H3` does not couple, the layer-0 readout) — `p7_motifs/draft-P-I5-L0H3.md`
+  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29). Decided 2026-12-03: re-register on `L0H3`; drafted 2026-12-04 with three problems for the user (the statement's "induction head", a pair set `L0H3` does not couple, and a control smaller than the real arm by construction for any head, `tools/math_checks/p_i5_control_differential.py`) — `p7_motifs/draft-P-I5-L0H3.md`
   - Wire the rotational channel from 2b's Schur blocks and rebuild the tables (forward pass: `run_7.py`, about 16 min per checkpoint × 19)
 - **Reviewed:** 2026-12-04 · body `0f9d56c6c9`
 <!-- /phase-card -->

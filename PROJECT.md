@@ -6366,7 +6366,7 @@ that is also the most causally load-bearing head in the model.
 **2. The matcher does not, and the ordering is inverted.** 70m's only strong
 same-token matcher is **`L0H3` at 0.906 / 0.957** — as high as `L7H8`'s 0.934 —
 but it sits in **layer 0**, *upstream* of the relay, and its catalogue effect is
-**−0.839**: ablating it *improves* the readout. A layer-0 head cannot compose;
+**−0.839**: ablating it *improves* the readout (zero-ish catalogue; under `mean` it is +2.744, `p8_scale_ladder/status-8.md` Corrections 2026-12-04). A layer-0 head cannot compose;
 it matches on the embedding directly. So 70m solves same-token matching off the
 embeddings at the bottom of the network while 410m does it seven layers up
 through a relay, and **the relay → matcher ordering that defines the 410m
