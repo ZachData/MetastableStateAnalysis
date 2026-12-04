@@ -367,3 +367,12 @@ def test_combine_saturates_just_past_the_float_max():
     # Three ordinary doubles give log E ~ 709.9, between log(DBL_MAX) ~ 709.78
     # and 710: a cutoff at 710 would call math.exp there and overflow.
     assert combine([7.26e-207] * 3) == (math.inf, True)
+
+
+def test_required_p_refuses_a_nan_prior_and_reads_the_infinities():
+    """A NaN prior returned 0.0 ('no p can settle it'), a planning answer from no evidence
+    (parked 2026-10, fixed 2026-12-03). +inf: already settled (1.0); -inf: unsettleable (0.0)."""
+    with pytest.raises(EValueError, match="^log_E_prior is NaN; refusing to plan from it$"):
+        required_p_for_rejection(log_E_prior=math.nan)
+    assert required_p_for_rejection(log_E_prior=math.inf) == 1.0
+    assert required_p_for_rejection(log_E_prior=-math.inf) == 0.0

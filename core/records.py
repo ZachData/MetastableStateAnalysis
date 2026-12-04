@@ -51,12 +51,20 @@ class RecordRefused(ValueError):
 
 
 def _plain(x: Any) -> Any:
-    """numpy arrays and scalars to Python, without importing numpy."""
+    """numpy arrays and scalars (and torch tensors) to Python, without importing numpy: every one
+    has `.tolist()`. (A `.item()` fallback was dead for all of them and removed, `/challenge-pr` on
+    #436; an object with neither is left as is, and json refuses it, so nothing is written.)"""
     if hasattr(x, "tolist") and not isinstance(x, (str, bytes)):
         return x.tolist()
-    if hasattr(x, "item") and not isinstance(x, (str, bytes)):
-        return x.item()
     return x
+
+
+def _json_default(x: Any) -> Any:
+    """json's fallback: `.tolist()`, or a TypeError that names the type (returning `x` unchanged
+    made json report a misleading 'Circular reference detected')."""
+    if hasattr(x, "tolist") and not isinstance(x, (str, bytes)):
+        return x.tolist()
+    raise TypeError(f"{type(x).__name__} is not JSON serializable and has no .tolist()")
 
 
 def _leaves(x: Any) -> Iterable[Any]:
@@ -99,7 +107,8 @@ def _check(name: str, value: Any, min_n: int, constant_ok: bool) -> dict:
     vals = list(_leaves(value))
     nums = [v for v in vals if v is not None]
     n_missing = len(vals) - len(nums)
-    finite = [v for v in nums if math.isfinite(v)]
+    # An int is finite; math.isfinite(10**400) raises OverflowError (#436, finding 6).
+    finite = [v for v in nums if isinstance(v, int) or math.isfinite(v)]
     counts = {"n": len(nums), "n_missing": n_missing, "n_finite": len(finite),
               "n_unique": len(set(finite))}
     if n_missing:
@@ -141,19 +150,21 @@ def populated(obj: Mapping, require: Sequence[PathLike] = (), *,
     return out
 
 
-def _nonfinite_path(x: Any, at: str = "") -> Union[str, None]:
+def _nonfinite_path(x: Any, at: Union[str, None] = None) -> Union[str, None]:
+    """The first non-finite float's path; `at` is None only at the root, so a top-level key ""
+    is named '' and not '<root>' (`/challenge-pr` on #436, finding 2)."""
     x = _plain(x)
     if isinstance(x, float) and not math.isfinite(x):
-        return at or "<root>"
+        return "<root>" if at is None else at
     if isinstance(x, Mapping):
         for k, v in x.items():
-            p = _nonfinite_path(v, f"{at}/{k}" if at else str(k))
-            if p:
+            p = _nonfinite_path(v, str(k) if at is None else f"{at}/{k}")
+            if p is not None:
                 return p
     elif isinstance(x, (list, tuple)):
         for i, v in enumerate(x):
-            p = _nonfinite_path(v, f"{at}[{i}]")
-            if p:
+            p = _nonfinite_path(v, f"{at or ''}[{i}]")
+            if p is not None:
                 return p
     return None
 
@@ -167,7 +178,7 @@ def write_record(path, obj: Mapping, *, require: Sequence[PathLike] = (),
     counts = populated(obj, require, require_each=require_each, min_n=min_n,
                        allow_constant=allow_constant)
     bad = _nonfinite_path(obj)
-    if bad:
+    if bad is not None:
         raise RecordRefused(f"{bad!r}: NaN or inf outside the required paths; JSON cannot hold "
                             "it, and writing None instead would hide it: fix the value or require it")
     path = Path(path)
@@ -178,7 +189,7 @@ def write_record(path, obj: Mapping, *, require: Sequence[PathLike] = (),
     try:
         with os.fdopen(fd, "w") as f:
             f.write(json.dumps({**obj, "_populated": counts}, indent=indent, allow_nan=False,
-                               default=_plain))
+                               default=_json_default))
         os.replace(tmp, path)
     finally:
         if tmp.exists():
