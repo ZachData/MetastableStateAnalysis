@@ -767,3 +767,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-04 | 212 (6): P-ST1's readability (v1 + long sweeps, α sweep), + /challenge-pr on #450 (v1 run launched by the session before the /clear) · subagents: general-purpose opus-5-5 1.5M | 87 | 202k | 12.2M | 50k | #450 |
 | 2026-12-04 | 212 (9): ledger replay through from_record, verify_ledger alpha check, mutmut re-run twice, + /challenge-pr on #451 (cumulative with #450) · subagents: general-purpose opus-5-5 2.4M | 124 | 248k | 20.6M | 62k | #451 |
 - #450–#451 are one session (the user's "work for ~3hrs nonstop"); rows cumulative. Over 2× the median: session length.
+| 2026-12-04 | 212 (10): p_value_p_t1 refuses unscanned / empty / unclassified input, dry-run record re-run twice, + /challenge-pr on #452 (cumulative with #450-#451) · subagents: general-purpose opus-5-5 3.9M | 143 | 274k | 25.5M | 69k | #452 |
