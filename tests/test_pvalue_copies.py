@@ -104,8 +104,14 @@ def test_p_i1_pairing_null_is_p_from_null_over_the_other_pairings(monkeypatch, n
     # test_changepoint_colocation.py): this test is about how p is formed from it.
     stats = np.array([C._pairing_statistic(seen["ca"], seen["cb"][p]) for p in perms])
     assert stats[0] == res["observed"]                                  # the identity pairing
-    assert res["p_value"] == _ref(stats[0], stats[1:], "greater")
-    assert res["p_reciprocal"] == _ref(stats[0], stats[1:], "less")
+    p_g, p_l = _ref(stats[0], stats[1:], "greater"), _ref(stats[0], stats[1:], "less")
+    assert res["tie_share"] == np.sum(stats == stats[0]) / len(stats)
+    if res["tie_share_refused"]:       # Blocked 210 (c): no p, and both would exceed alpha
+        assert res["p_value"] is None and res["p_reciprocal"] is None
+        assert res["tie_share"] > 0.05 and min(p_g, p_l) >= res["tie_share"]
+        return
+    assert res["p_value"] == p_g
+    assert res["p_reciprocal"] == p_l
 
 
 # --- P-I5: p7_motifs/p_i5_gate (exact sign-flip nulls over all 2**n patterns) --------------

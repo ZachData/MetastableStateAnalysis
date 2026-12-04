@@ -3165,6 +3165,42 @@ existed, and its prediction failed.
 
 ---
 
+## 3.100 The pairing arm refuses when most pairings tie the observation; P-I1 now reads INSUFFICIENT with no p (2026-12-04)
+
+**The rule** (the user's, Blocked 210 (c), 2026-12-03; placed after seeing `P-I1`'s real run and
+labelled so in the code and in every arm record, `TIE_SHARE_RULE`): in `paired_colocation_arm`
+(CLAIM-B's mutual arm, `P-I1`'s gate), when the share of pairings whose statistic equals the
+observation exceeds α, the arm returns its full record with no p, `tie_share_refused` and a
+`reason`; `combine_arms` then gives no p, and the gate reads INSUFFICIENT. A return, not a raise,
+so the centroids, floor and tie count stay on the record.
+
+**It cannot change a verdict.** Both p's count the observation's ties (in the sampled regime too,
+since the identity pairing is draw 0), so tie share ≤ min(p, p_reciprocal); a share above α means
+both p's are above α, already INSUFFICIENT, and so is any max over arms holding it. Strict `>`:
+at share = α a p can still equal α and reject. Tested on 150 random inputs each at 6 (exhaustive)
+and 8 units (sampled) over five α (`tests/test_changepoint_colocation.py` `TestTieShareRefusal`).
+
+| measured | before | after |
+|---|---|---|
+| `P-I1` real run, K = 100 (`claims/audits/p_i1_real_run.json`) | p 0.9545 / reciprocal 1.0 | **no p**: 1,910 of 2,001 tie; INSUFFICIENT; distance 2.018, floor 0.0005 unchanged |
+| forming axis vs measured B (`claims/audits/p_i1_attainable_floor.json`) | p 0.9545 | **no p**, same share; record key "do not co-locate" → `co_location_not_shown_on_the_raw_series` |
+| calibration (`claims/calibration/changepoint_colocation.json`, schema 2) | — | 10 of 300 (independent) and 9 of 300 (common trend) refused at 8 units; 0 at 16, 24; rejection rates unchanged |
+| CLAIM-B / P-I1 dry run (`claims/audits/claim_b_p_i1_dry_run.json`), grid feasibility (`claims/calibration/claim_b_grid_feasibility.json`) | — | re-written; only the module hashes moved |
+
+**Why the shares are large.** When one side's locations mostly lie below the other's,
+|a − b| = b − a for most pairings, so the statistic barely depends on the pairing: on random jump
+indices at 7 units on CLAIM-B's sweep, 867 of 4,000 inputs are refused. On `P-I1`'s axis the
+behavioural rise leads the relay by about 2 log-steps at almost every head, so that is the case.
+
+**A correction to §3.99, found re-running its producer.** §3.99's table says the calibration
+rates were "identical" after the tie fix; the record had not been rewritten since `73f566c`. Its
+rejection column is unchanged, but at 8 units the reciprocal column moved (independent 0.0433 →
+0.0367, common trend 0.0333 → 0.0300, reversed 0.9833 → 0.9800) and `mean_p` by < 0.002. All of
+that comes from §3.99's fix: with this refusal disabled (α = 1) the same rates come back. No
+verdict or registered number reads that column. `status-7.md` "Corrections received".
+
+---
+
 ## 3.99 CLAIM-B's and P-I1's pairing arm broke ties by rounding, so its p depended on the order the units were listed in; P-I1's recorded p moves (2026-12-03)
 
 **Found** on the way into mutation testing (`core/changepoint_colocation.py`, ROADMAP §10

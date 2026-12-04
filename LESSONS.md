@@ -3433,6 +3433,13 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   had no reply. CodeRabbit flagged the sentence; the close-out fixed it and answered the ten.
   Rule: **a reply that says "replaced X" greps the pushed tree for X first, and "none open"
   counts every reviewer's threads, not only the one being answered.**
+- 2026-12-04 (the tie-share refusal, Blocked 212 (8)). §3.99 (#439) said the pairing arm's
+  calibration rates were "identical" after its fix, but `claims/calibration/changepoint_colocation.json`
+  had not been rewritten since `73f566c`. Re-running it with `--write` for this unit moved the
+  8-unit reciprocal column (0.0433 → 0.0367) and `mean_p`, and disabling the new refusal gave the
+  same numbers back, so #439 was the cause. The comparison had read the printed `reject=` column
+  only. Rule: **"the record is unchanged" means the producer re-wrote it and `git diff` on the
+  record is empty, not that one printed column matched by eye.**
 
 ## 12. Deleted, then needed
 

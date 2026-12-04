@@ -477,6 +477,102 @@ class TestPairingNull:
         assert d2["centroid_rank_corr_a_vs_b"] == pytest.approx(1.0)
 
 
+#: 7 units, exhaustive: the A side mostly below the B side, so |a - b| = b - a
+#: for most pairings and 4,320 of 5,040 tie the observation (found by a search
+#: over random jump indices, 2026-12-04). Its tie floor is 0.0008.
+_TIED_A = [7, 2, 5, 17, 0, 6, 8]
+_TIED_B = [23, 22, 11, 19, 23, 19, 17]
+
+
+class TestTieShareRefusal:
+    """Blocked 210 (c): tie share > alpha -> INSUFFICIENT, no p, record kept."""
+
+    def test_a_tie_heavy_input_returns_its_record_with_no_p(self):
+        r = _paired(_TIED_A, _TIED_B)
+        assert r["n_pairings"] == 5040 and r["null_exhaustive"]
+        assert r["n_pairings_tying_observation"] == 4320
+        assert r["tie_share"] == pytest.approx(4320 / 5040)
+        assert r["floor"]["attainable_floor"] < 0.05     # not the floor's refusal
+        assert r["tie_share_refused"] is True
+        assert r["p_value"] is None and r["p_reciprocal"] is None
+        assert "4320 of 5040" in r["reason"] and "210 (c)" in r["reason"]
+        assert r["tie_share_rule"] == C.TIE_SHARE_RULE
+        # the rest of the record stays
+        assert len(r["centroids_a_step"]) == 7 and r["mean_distance_log_step"] > 0
+
+    def test_an_ordinary_input_is_unchanged(self):
+        r = _paired([1, 5, 11, 17, 21], [2, 6, 10, 18, 20])
+        assert r["tie_share_refused"] is False and r["reason"] is None
+        assert r["n_pairings_tying_observation"] >= 1        # the identity
+        assert r["p_value"] is not None
+
+    @pytest.mark.parametrize("n_units", [6, 8])          # exhaustive, sampled
+    def test_never_relabels_a_rejection(self, n_units):
+        """tie_share <= min(p, p_reciprocal) on every input, so the refusal at
+        alpha fires only where both p's exceed alpha. Read at alpha = 1.0,
+        where it cannot fire, then compared at every alpha."""
+        rng = np.random.default_rng(n_units)
+        checked = 0
+        for _ in range(150):
+            a = rng.integers(0, len(SWEEP) - 1, n_units).tolist()
+            b = rng.integers(0, len(SWEEP) - 1, n_units).tolist()
+            try:
+                r = _paired(a, b, alpha=1.0)
+            except C.ColocationRefused:
+                continue
+            checked += 1
+            share = r["n_pairings_tying_observation"] / r["n_pairings"]
+            assert share == r["tie_share"]
+            assert share <= min(r["p_value"], r["p_reciprocal"])
+            for alpha in (0.01, 0.05, 0.1, 0.2, 0.5):
+                if share > alpha:
+                    assert r["p_value"] > alpha and r["p_reciprocal"] > alpha
+        assert checked >= 100
+
+    def test_refused_exactly_when_the_share_exceeds_alpha(self):
+        share = 4320 / 5040
+        assert _paired(_TIED_A, _TIED_B, alpha=0.9)["tie_share_refused"] is False
+        assert _paired(_TIED_A, _TIED_B, alpha=0.85)["tie_share_refused"] is True
+        # at alpha == share: strict ">", so the p is emitted (it is >= share)
+        r = _paired(_TIED_A, _TIED_B, alpha=share)
+        assert r["tie_share_refused"] is False and r["p_value"] >= share
+
+    def test_a_perfect_input_is_not_refused_when_its_floor_clears(self):
+        """A perfect input's ties are its floor's coset, so its share is the
+        attainable floor (exhaustive), below alpha whenever the floor check
+        passes."""
+        r = _paired([1, 5, 11, 17, 21, 3, 9], [1, 5, 11, 17, 21, 3, 9])
+        assert r["tie_share"] == pytest.approx(r["attainable_floor"])
+        assert r["tie_share_refused"] is False and r["p_value"] <= 0.05
+
+    def test_combine_keeps_every_arm_and_gives_no_p(self):
+        tied = _paired(_TIED_A, _TIED_B)
+        other = {"arm": "anchor", "p_value": 0.01, "p_reciprocal": 0.99}
+        out = C.combine_arms([other, tied])
+        assert out["p_value"] is None and out["p_reciprocal"] is None
+        assert out["binding_arm"] == "mutual" and out["reason"] == tied["reason"]
+        assert out["arms"] == [other, tied] and out["n_arms"] == 2
+        assert C.gate_verdict(out["p_value"], out["p_reciprocal"],
+                              0.05)["verdict"] == "INSUFFICIENT"
+
+    def test_combine_still_refuses_an_arm_without_p_for_another_reason(self):
+        bad = {"arm": "x", "p_value": None, "p_reciprocal": None}
+        with pytest.raises(C.ColocationRefused, match="carries no p-value"):
+            C.combine_arms([bad, _paired(_TIED_A, _TIED_B)])
+        # a flag that is truthy but not True does not count as the refusal
+        with pytest.raises(C.ColocationRefused, match="carries no p-value"):
+            C.combine_arms([dict(bad, tie_share_refused=1)])
+
+    def test_p_i1_gate_reads_insufficient_and_keeps_the_arm(self):
+        from p7_motifs.formation_gate import p_value_p_i1
+        rs = [_step_curve(SWEEP, j) for j in _TIED_A]
+        bs = [2.0 * _step_curve(SWEEP, j) for j in _TIED_B]
+        res = p_value_p_i1(SWEEP, rs, bs, alpha=0.05)
+        assert res["verdict"] == "INSUFFICIENT" and res["p_value"] is None
+        assert res["reason"] == res["arms"][0]["reason"]
+        assert res["arms"][0]["tie_share_refused"] is True
+
+
 def _flat(steps):
     """A series with no rise anywhere -- `change_profile`'s "no location to
     measure" refusal, the one `skip_no_rise` is allowed to absorb."""

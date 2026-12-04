@@ -812,6 +812,9 @@ def p_i1_unaffected(rng, alpha: float, reps: Optional[int] = None) -> dict:
             except ColocationRefused:
                 refused += 1
                 continue
+            if r["p_value"] is None:        # tie-share refusal (210 (c))
+                refused += 1
+                continue
             hits += int(r["p_value"] <= alpha)
         emitted = n - refused
         rows.append({

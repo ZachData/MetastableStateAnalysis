@@ -232,6 +232,15 @@ def _b_side(a: Sequence[Sequence[float]]) -> List[List[float]]:
 # A. the wiring: the axis the pipeline builds
 # ---------------------------------------------------------------------------
 
+def _forming_outcome(row: dict) -> str:
+    """The forming axis's outcome in words: a p, or the tie-share refusal."""
+    if row.get("refused_by_tie_share"):
+        return f"refuses by tie share ({row['tie_share']:.4g} of pairings tie)"
+    if row.get("p_value") is None:
+        return "emits no p"
+    return f"emits p = {row['p_value']:.3g}"
+
+
 def dense_axis_arm(steps: Sequence[int],
                    series: Dict[Tuple[int, int], List[float]],
                    behav: Dict[Tuple[int, int], List[float]]) -> dict:
@@ -273,13 +282,18 @@ def dense_axis_arm(steps: Sequence[int],
                            pay["behavioral_induction_score"])
         n_zero = sum(1 for row in pay["motif_strength"]
                      if not any(v > 0.0 for v in row))
-        arm0 = res["arms"][0] if res["p_value"] is not None else {}
+        # The arm's record is kept when it refuses by tie share (Blocked 210
+        # (c)), so "reached the pairing null" is whether an arm record exists.
+        arm0 = (res.get("arms") or [{}])[0]
         rows.append({
             "axis": label,
             "n_heads_on_axis": int(pay["n_heads"]),
             "n_heads_with_no_relay_anywhere": int(n_zero),
             "p_value": res["p_value"],
             "refused": res["p_value"] is None,
+            "reached_the_pairing_null": bool(arm0),
+            "refused_by_tie_share": bool(arm0.get("tie_share_refused")),
+            "tie_share": arm0.get("tie_share"),
             "reason": res["reason"],
             "attainable_floor": arm0.get("attainable_floor"),
             "mean_distance_log_step": arm0.get("mean_distance_log_step"),
@@ -306,7 +320,8 @@ def dense_axis_arm(steps: Sequence[int],
             "series whatever lifts it short of every head in the model gaining "
             "one."),
         "_the_forming_axis_against_the_measured_b_side": (
-            f"emits p = {forming_row['p_value']:.3g}: on the RAW relay count "
+            f"reaches the pairing null, and {_forming_outcome(forming_row)}: "
+            f"on the RAW relay count "
             f"the per-head relay-change and behavioural-change locations are "
             f"{forming_row['mean_distance_log_step']:.3g} log-steps apart, the "
             "behavioural rise leading. Not P-I1's test — the gate scores the "
@@ -323,11 +338,16 @@ def dense_axis_arm(steps: Sequence[int],
         "dense_refusal_comes_from_the_a_side_profiled_first": True,
         "rows": rows,
         "dense_axis_emits_no_p_value": bool(dense_row["refused"]),
-        "forming_axis_emits_a_p_value": bool(not forming_row["refused"]),
+        "forming_axis_reaches_the_pairing_null": forming_row["reached_the_pairing_null"],
         "forming_axis_p_against_measured_b": forming_row["p_value"],
+        "forming_axis_tie_share": forming_row["tie_share"],
         "forming_axis_mean_separation_log_step": forming_row["mean_distance_log_step"],
-        "the_two_curves_do_not_co_locate_on_the_raw_series": bool(
-            forming_row["p_value"] is not None and forming_row["p_value"] > 0.05),
+        # "Not shown", not "do not": a p above alpha or a tie-share refusal
+        # (both p's above alpha by construction) fails to show co-location.
+        "co_location_not_shown_on_the_raw_series": bool(
+            forming_row["refused_by_tie_share"]
+            or (forming_row["p_value"] is not None
+                and forming_row["p_value"] > 0.05)),
         "refusal_names_the_no_rise_condition": bool(
             dense_row["reason"] is not None
             and "no rise" in dense_row["reason"]),
@@ -513,7 +533,8 @@ def the_defect_arm(steps: Sequence[int], alpha: float) -> dict:
             arm = paired_colocation_arm(steps, a, "rise", b, "rise",
                                         alpha=alpha, unit_name="head",
                                         arm_name=f"defect::{n}::{k}")
-            realised, refused, reason = arm["p_value"], False, None
+            realised, refused, reason = (arm["p_value"], arm["p_value"] is None,
+                                         arm["reason"])
         except ColocationRefused as exc:
             realised, refused, reason = None, True, str(exc)
         rows.append({
@@ -723,9 +744,10 @@ def build_record(seed: int = _SEED) -> dict:
         f"`formation_curve_payload` builds: {t['rows'][0]['n_heads_on_axis']} "
         f"heads, {t['rows'][0]['n_heads_with_no_relay_anywhere']} of them with "
         f"no relay anywhere, and `change_profile` refuses each one. On the "
-        f"{t['rows'][1]['n_heads_on_axis']} heads that do form it emits "
-        f"({t['rows'][1]['p_value']:.4g} against the measured behavioural "
-        f"series — the two curves do not co-locate on the raw count, ~"
+        f"{t['rows'][1]['n_heads_on_axis']} heads that do form it reaches "
+        f"the pairing null ({_forming_outcome(t['rows'][1])} against the "
+        f"measured behavioural "
+        f"series — co-location is not shown on the raw count, ~"
         f"{t['rows'][1]['mean_distance_log_step']:.3g} log-steps apart with "
         f"the behaviour leading — and {p_reg['perfect_input_p']:.4g} against a "
         f"perfectly co-locating B side, which is its floor). And the floor it "
@@ -816,12 +838,12 @@ def check_record(path: Path = RECORD_PATH) -> List[str]:
             "the record's dense-axis refusal is gone. Either the axis rule or "
             "the arm's per-unit handling changed, and the wiring finding no "
             "longer describes the code")
-    if not da.get("forming_axis_emits_a_p_value"):
+    if not da.get("forming_axis_reaches_the_pairing_null"):
         problems.append(
-            "the forming-head axis stopped emitting a p-value, so the record "
-            "no longer shows that the dense-axis refusal is about the AXIS "
-            "rather than about the data")
-    if not da.get("the_two_curves_do_not_co_locate_on_the_raw_series"):
+            "the forming-head axis no longer reaches the pairing null, so the "
+            "record no longer shows that the dense-axis refusal is about the "
+            "AXIS rather than about the data")
+    if not da.get("co_location_not_shown_on_the_raw_series"):
         problems.append(
             "the forming-axis p against the measured B side dropped to or "
             "below alpha. The raw relay and behavioural counts co-locating "
@@ -886,7 +908,7 @@ def print_summary(rec: dict) -> None:
               f"{r['n_heads_with_no_relay_anywhere']:>9d} {p:>10s}  "
               f"{(r['reason'] or '')[:52]}")
     print(f"  B side: measured behavioural series (synthetic={da['b_side_is_synthetic']}); "
-          f"forming-axis p {da['forming_axis_p_against_measured_b']:.4g}, "
+          f"forming axis {_forming_outcome(da['rows'][1])}, "
           f"separation {da['forming_axis_mean_separation_log_step']:.3g} log-step")
     print(f"  refusal names the unit that caused it: "
           f"{da['refusal_names_the_unit_that_caused_it']}")
