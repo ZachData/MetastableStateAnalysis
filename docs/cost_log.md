@@ -728,3 +728,15 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-02 | Blocked audit: 189, 179 closed, 169 rejoined (/challenge-pr on #420 answered; cumulative over this session's #411–#419 rows) · subagents: general-purpose opus-5-5 15.3M, runner haiku-5-5 621k · runner batches, main calls: 13 (haiku-5-5) | 278 | 512k | 78.7M | 113k | #420 |
 | 2026-12-02 | Writer adoption lint, rule 11 (cumulative over this session's #411–#420 rows) · subagents: general-purpose opus-5-5 15.3M, runner haiku-5-5 621k · runner batches, main calls: 13 (haiku-5-5) | 292 | 548k | 86.1M | 126k | #421 |
 | 2026-12-02 | Rule 11 tightened (#421's /challenge-pr findings 1-5) | 29 | 108k | 2.5M | 24k | #422 |
+| 2026-12-02 | C8′ (n1) U0+U1: design, code, train (runner, 2 h 41 min), read (/challenge-pr on #426 answered; cumulative over this session's #422–#425, which took no row of their own) · subagents: general-purpose opus-5-5 4.5M, runner haiku-5-5 1.7M, web-fetch haiku-5-5 121k · runner batches, main calls: 91 (haiku-5-5) | 197 | 343k | 37.3M | 111k | #426 |
+- #426's row is over 2× the 8.1M median: one session on the user's "keep working on it for 3hrs" covering five PRs (#422–#426), four `/challenge-pr` passes, the review page, and (n1)'s design, code and read; a compaction in the middle re-read the context once more.
+| 2026-12-02 | C8′ (n1) close-out (writing only; /challenge-pr on #427 answered) · subagents: general-purpose opus-5-5 2.1M | 59 | 189k | 8.4M | 54k | #427 |
+| 2026-12-02 | C8′ (o): rule pushed, read at shared steps (CPU 10 s), close-out included; /challenge-pr on #428 answered (bound added) · subagents: general-purpose opus-5-5 1.1M | 82 | 227k | 13.5M | 55k | #428 |
+| 2026-12-02 | C8′ close-out (writing only; /challenge-pr on #429 answered; cumulative over this session, #428's row included) · subagents: general-purpose opus-5-5 2.2M | 117 | 273k | 22.4M | 63k | #429 |
+- #429's row is over 2× the 8.1M median because it is cumulative with #428's (one session, the user's "continue on whatever's next for minimum 3hrs"); its own share is about 22.4M − 13.5M ≈ 8.9M.
+| 2026-12-02 | C8's numbers keyed (tooling + writing; /challenge-pr on #430 answered; cumulative over this session, #428-#429 included) · subagents: general-purpose opus-5-5 3.1M | 152 | 330k | 33.0M | 75k | #430 |
+- #430's row is cumulative with #428's and #429's (one session on the user's "continue … for minimum 3hrs"); its own share is the difference from #429's row.
+| 2026-12-02 | C8's paragraph ready for paper_check (tooling; /challenge-pr on #431 answered; cumulative over this session, #428-#430 included) · subagents: general-purpose opus-5-5 4.5M | 170 | 355k | 39.1M | 78k | #431 |
+- #431's row is cumulative with #428–#430's (one session); its own share is the difference from #430's row.
+| 2026-12-02 | c8pn's harness holes (code; /challenge-pr on #432 answered; cumulative over this session, #428-#431 included) · subagents: general-purpose opus-5-5 5.9M | 195 | 389k | 48.4M | 83k | #432 |
+- #432's row is cumulative with #428–#431's (one session); its own share is the difference from #431's row.
