@@ -294,3 +294,20 @@ class TestWiring:
         adjudicate_p_t1_from_results(results, n_perm=200, adjudicate=True,
                                      adjudications_dir=tmp_path)
         assert {r["prediction_id"] for r in load_adjudications()} == before
+
+
+def test_p_t1_refuses_heads_with_no_bandwidth_scan_naming_them():
+    """Blocked 6 (the user's, 2026-12-03): a head with no scan is refused, not skipped, so a
+    run without scans cannot read as "0 candidates"; `None` (scan ran, did not settle) is
+    still counted, not refused."""
+    from p2d_operator_activation.table1_predictions import MissingBandwidthScan
+    good = [_head(True, 3) for _ in range(4)] + [_head(False, 2) for _ in range(4)]
+    bare = [{"row2_candidate": True, "layer": 5, "head": 2, "modality": {"trimodal": True}},
+            {"row2_candidate": False, "layer_name": "L7", "head": 0, "stability": {}},
+            {"row2_candidate": False}]
+    with pytest.raises(MissingBandwidthScan, match=r"3 of 11 head\(s\) have none: L5H2, L7H0, results\[10\]"):
+        p_value_p_t1(good + bare, n_perm=50)
+    with pytest.raises(ValueError):                    # catchable as the ValueError it is
+        p_value_p_t1(bare[:1], n_perm=50)
+    out = p_value_p_t1(good + [_head(True, None)], n_perm=50)
+    assert out["n_undetermined"] == 1

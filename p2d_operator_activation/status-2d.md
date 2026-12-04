@@ -30,7 +30,7 @@
   - The fresh run on the 410m sweep in the LN frame, v1 prompt keys only, once 1c-B unblocks (free: weights and Phase 1 activations on disk)
   - Tolerance sensitivity scan, reclassifying from the saved per-head records (free)
   - Head ablation for `P-M1` (forward pass: one per head × checkpoint)
-- **Reviewed:** 2026-10-14 · body `4b23c8427e`
+- **Reviewed:** 2026-12-04 · body `778cfeeb39`
 <!-- /phase-card -->
 
 **Registered predictions:** `P-T1` (e-value — label-permutation null in
@@ -87,10 +87,13 @@ top-level `stability`. Fed those records, the gate would have skipped every head
 
 Tests: `tests/test_run_2d.py`. **Still open before scoring, both for the user:** (1) which runs
 the gates are scored on (checkpoint(s), prompts, pooled or per run) is a registration question,
-not settled here. (2) `p_value_p_t1` itself still skips a head with no `stability` and then
-returns "need both arms: 0 candidates"; a run made without D3 (the default `--subexp` is D1 D2)
-would still produce that. Making the gate refuse instead changes how a registered gate refuses,
-not what it computes (`/challenge-pr` on #79). The
+not settled here. (2) *Done 2026-12-04 (Blocked 6, the user's 2026-12-03; STATE 212 (10)):*
+`p_value_p_t1` used to skip a head with no `stability` and return "need both arms: 0 candidates",
+so a run made without D3 (the default `--subexp` is D1 D2) read as a measurement. It now raises
+`MissingBandwidthScan` (a `ValueError`) naming the unscanned heads (`L5H2, …`); `stable_n_modes:
+None` (the scan ran and did not settle) is still counted `n_undetermined`. How the gate refuses
+changed, not what it computes: the dry-run record (`claims/audits/p_t1_p_m1_dry_run.json`) re-ran
+with identical numbers, only its source hash moved. Test: `tests/test_p2d_nulls.py`. The
 fresh run itself is still blocked on 1c-B by design.
 
 **Found 2026-09-23: `run_2d.py` did run on Pythia, on 2026-08-17.** Found by
@@ -117,6 +120,7 @@ step 2; `docs/phase_card.md`).
 - 2026-08 · `adjudicate_p_t1` reads a single-bandwidth mode count, contradicting the amendment's `stable_n_modes` rule; `p_value_p_t1` follows the amendment · `POPPER_PLAN.md`
 - 2026-09-20 · the causally-masked system is not a mean-field gradient flow (2411.04990), which may void this phase's gradient-flow framing · `p9_metric_intervention/plan-9.md`
 - 2026-09-23 · "not run against Pythia" was wrong: a pilot ran 2026-08-14 and 2026-08-17 · `docs/PHASE_REVIEW.md`
+- 2026-12-04 · `p_value_p_t1` refuses a head with no bandwidth scan, naming it, instead of skipping it into "0 candidates" (Blocked 6); nothing was scored, so no verdict moves · "The 2026-08 Pythia pilot (quarantined)" (2)
 - 2026-09-23 · the 2026-09-19 audit (below; `PROJECT.md` §3.43) called `P-T1`'s wording an open registration defect. The addendum (no date in its text; "recorded when the Phase 2d code was written, before any run") landed with the code on 2026-08-11 (`cfd7f5b`) and the registry's statement already carries both row-2 conditions, so it was closed before any run · `PREDICTIONS.md` "Addendum — P-T1 amended"
 
 ## E-value audit, Phase 2 / 2d (2026-09-19)

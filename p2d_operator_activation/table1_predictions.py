@@ -450,6 +450,17 @@ def registry_alpha() -> float:
         return float(DEFAULT_ALPHA)
 
 
+class MissingBandwidthScan(ValueError):
+    """A head reached P-T1's gate with no bandwidth scan (`stability.stable_n_modes` absent)."""
+
+
+def _head_label(i: int, r: dict) -> str:
+    layer = r.get("layer_name", r.get("layer"))
+    if layer is None or r.get("head") is None:
+        return f"results[{i}]"
+    return f"{layer if str(layer).startswith('L') else f'L{layer}'}H{r['head']}"
+
+
 def p_value_p_t1(results: list, n_perm: int = 2000, seed: int = 0) -> dict:
     """
     P-T1 as a label-permutation test on the trimodality rate.
@@ -462,6 +473,9 @@ def p_value_p_t1(results: list, n_perm: int = 2000, seed: int = 0) -> dict:
     measurement." `adjudicate_p_t1` above predates that amendment and still
     reads the single-bandwidth flag; this function does not, and the two will
     disagree wherever the bandwidth scan does not settle.
+
+    **A head with no bandwidth scan at all is refused** (`MissingBandwidthScan`, naming the
+    heads): a run that skipped the scan must not read as a run that found no candidates.
 
     **`stable_n_modes is None` is a legitimate outcome and is not resolved.**
     A head whose modality the data does not determine is excluded from both
@@ -485,12 +499,22 @@ def p_value_p_t1(results: list, n_perm: int = 2000, seed: int = 0) -> dict:
     """
     from core.nulls import p_from_null
 
+    # A head with no bandwidth scan is refused, named, not skipped (Blocked 6, the user's,
+    # 2026-12-03). Skipping it used to let a run without scans report "0 candidates", a
+    # measurement-shaped outcome for an input that was never computed. `None` (the scan ran
+    # and did not settle) is a different thing and stays a legitimate, counted outcome.
+    unscanned = [_head_label(i, r) for i, r in enumerate(results)
+                 if "stable_n_modes" not in (r.get("stability") or {})]
+    if unscanned:
+        raise MissingBandwidthScan(
+            f"P-T1 adjudicates on stable_n_modes, the mode count that survives a bandwidth "
+            f"scan; {len(unscanned)} of {len(results)} head(s) have none: "
+            f"{', '.join(unscanned)}. Run the scan (run_2d's D3 always does) rather than "
+            f"scoring the rest.")
+
     usable, undetermined = [], 0
     for r in results:
-        stab = r.get("stability") or {}
-        n_modes = stab.get("stable_n_modes", "__missing__")
-        if n_modes == "__missing__":
-            continue                      # no bandwidth scan run for this head
+        n_modes = r["stability"]["stable_n_modes"]
         if n_modes is None:
             undetermined += 1
             continue

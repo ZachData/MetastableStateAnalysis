@@ -606,6 +606,8 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 
 ## Last updated, entries overwritten in STATE (newest first)
 
+**Last updated:** 2026-12-04 (212 (9): the ledger replays through `EProcess.from_record`; `verify_ledger` checks each record's alpha. **Overwrite this line.**)
+
 **Last updated:** 2026-12-04 (212 (6): P-ST1's readability (`PROJECT.md` §3.101); Blocked 7. **Overwrite this line.**)
 
 **Last updated:** 2026-12-04 (212 (8): tie-share refusal; P-I1 INSUFFICIENT, no p (`PROJECT.md` §3.100). **Overwrite this line.**)

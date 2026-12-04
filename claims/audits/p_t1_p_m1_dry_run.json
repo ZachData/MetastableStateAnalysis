@@ -5,7 +5,7 @@
   "_not": "not evidence about any transformer and not an adjudication. The heads and layers are synthetic; what is being checked is the gate.",
   "generated_by": "python3 -m tools.dry_run_p_t1_p_m1 --write",
   "p_t1_file": "p2d_operator_activation/table1_predictions.py",
-  "p_t1_sha256": "6c6c00d1fbd00d7a65b6dc286f29aa8d542857c190042de2cb907bb91f95c7d0",
+  "p_t1_sha256": "2fcc7e23e6c132c7e202a3a6b128160c04b5d78741fafef81a3325366affabe6",
   "p_m1_file": "p2d_operator_activation/gradient_flow_condition.py",
   "p_m1_sha256": "47769ae5a2fc7176c137a964345bff317a9ac8d73f5b969c8e1efd009c6e8a49",
   "alpha": 0.05,
@@ -486,5 +486,5 @@
     "not_measured_here": "this arm asserts a dependence rather than measuring its size. Measuring it needs the real extraction path and a planted mislabelling -- 6h's arm S, one phase over -- and that is an audit rather than a dry run. It is named here so the registry can record it, which is what the other two pairs did.",
     "alpha": 0.05
   },
-  "elapsed_seconds": 28.4
+  "elapsed_seconds": 27.0
 }
