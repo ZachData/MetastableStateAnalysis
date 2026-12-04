@@ -755,3 +755,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #440's row is cumulative with #439's (one session, the user's "keep working for ~3hrs"); its own share is about 11M over 38 calls, three `mutmut` runs and a `/challenge-pr` round.
 | 2026-12-03 | The user's answers to 19 Blocked questions recorded (incl. #441's /challenge-pr; cumulative with #440's row) · subagents: general-purpose opus-5-5 6.9M | 215 | 363k | 47.3M | 83k | #441 |
 - #441's row is cumulative with #439's and #440's (one session); its own share is the Q&A (five question batches), the STATE surgery and one `/challenge-pr` round.
+| 2026-12-03 | CodeRabbit across #427–#441 + STATE rewrite and direction check · subagents: general-purpose opus-5-5 2.3M | 118 | 290k | 22.3M | 88k | #442, #443 |
+- One session, two units (the user's "fix prs, then … rewrite state"); the CodeRabbit unit is about two thirds of the calls. Peak 290k: the start hook's saved STATE (43 kB) and the 46 findings' text were read whole, which the rewrite to ≈ 9 kB is meant to stop.
