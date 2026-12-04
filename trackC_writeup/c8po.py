@@ -43,11 +43,22 @@ def code_sha() -> str:
     return h.hexdigest()[:12]
 
 
+#: what `counts` computes with beyond this file: a record is read only if these are as its producer
+#: had them (CodeRabbit on #435: a change that kept each arm's six-state S could move shared-step counts)
+READ_DEPS = ("trackC_writeup/c2_dose.py", "core/metrics.py", "trackC_writeup/c8pk_rules.py")
+
+
 def _pinned(rel: str, sha: str) -> dict:
     p = DATA / rel
-    if hashlib.sha256(p.read_bytes()).hexdigest()[:12] != sha:
+    raw = p.read_bytes()            # hash and parse the same bytes (CodeRabbit on #428)
+    if hashlib.sha256(raw).hexdigest()[:12] != sha:
         raise C8poRefused(f"{p} is not the pinned record {sha}")
-    return json.loads(p.read_text())
+    return json.loads(raw)
+
+
+def read_deps() -> dict:
+    from trackC_writeup import c8pm as cm
+    return {f: cm.file_sha(f) for f in READ_DEPS}
 
 
 def producers() -> dict:
@@ -55,6 +66,11 @@ def producers() -> dict:
     from trackC_writeup import c8pm as cm
     from trackC_writeup import c8pn as cn
     u1c, n1 = _pinned(rn.U1C, rn.U1C_SHA), _pinned(N1, N1_SHA)
+    now = read_deps()
+    for name, made in (("U1c", u1c), ("(n1)", n1)):
+        then = {f: made.get("deps", {}).get(f) for f in READ_DEPS}
+        if then != now:
+            raise C8poRefused(f"{name}'s records were made under producers {then}, now {now}")
     u1c_dir = DATA / Path(rn.U1C).parent
     u1c_code = json.loads((u1c_dir / "inputs.json").read_text())["code"]
     out = {a: (u1c_dir, u1c_code, cm.CKPT[a], u1c["S"][a]) for a in rn.ARMS_REUSED}
@@ -107,7 +123,7 @@ def read(a) -> int:
         ka[arm] = "six-state S equal at every τ"
     res = ro.read(C, taus)
     body = {"design": "trackC_writeup/design-C8po.md", "rules": ro.code_sha(), "code": code_sha(),
-            "u1c": rn.U1C_SHA, "n1": N1_SHA, "split": "val", "k": rn.K,
+            "deps": read_deps(), "u1c": rn.U1C_SHA, "n1": N1_SHA, "split": "val", "k": rn.K,
             "library_hash": pr["library_hash"], "gated": taus, "known_answer": ka,
             "S3": {arm: {k: ro.s_shared(C, arm, k).tolist() for k in taus} for arm in C}, **res}
     out.mkdir(parents=True, exist_ok=True)

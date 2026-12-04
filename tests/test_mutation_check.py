@@ -280,3 +280,15 @@ def test_the_workflow_runs_when_a_mutated_module_or_its_tests_change():
         globs = re.findall(r'^\s+- "([^"]+)"', block.group(1), re.M)
         for f in modules + tests:
             assert any(fnmatch.fnmatch(f, g) for g in globs), f"{event} does not trigger on {f}"
+
+
+def test_write_refuses_a_contaminated_run_before_rewriting(tmp_path, monkeypatch):
+    """CodeRabbit on #435, #441: a stray ledger file can make an accepted survivor read as killed;
+    --write must refuse before it drops that survivor's reason."""
+    listed = tmp_path / "accepted.json"
+    listed.write_text('{"%s": {"diff": [], "context": "", "why": "kept"}}' % M1)
+    monkeypatch.setattr(mc, "ACCEPTED", listed)
+    monkeypatch.setattr(mc, "_mutmut", lambda *a: f"    {M1}: killed\n" if a[0] == "results" else "")
+    monkeypatch.setattr(mc, "stray_ledger_files", lambda *a: ["T-OK1.json"])
+    assert mc.main(["--write"]) == 1
+    assert '"kept"' in listed.read_text()

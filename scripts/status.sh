@@ -58,6 +58,14 @@ ok &= run_line("nightly smoke:", "actions/workflows/smoke.yml/runs?event=schedul
 try:
     prs = get("pulls?state=open&per_page=50")
     print("open PRs:      " + ("; ".join(f"#{p['number']} {p['title']}" for p in prs) or "none"))
+    # as the gh path: a PR in conflict gets no pull_request runs (LESSONS.md 5); the list endpoint
+    # omits `mergeable`, so one call per open PR (CodeRabbit on #439)
+    bad = []
+    for p in prs:
+        m = get(f"pulls/{p['number']}").get("mergeable")
+        if m is not True:
+            bad.append(f"#{p['number']} {'CONFLICTING' if m is False else 'UNKNOWN'}")
+    print("not mergeable: " + (", ".join(bad) or "none"))
 except Exception as e:  # noqa: BLE001
     print(f"open PRs:      api error: {e}")
     ok = False

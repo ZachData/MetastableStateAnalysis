@@ -83,7 +83,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
 | 3168 | 41 | 778 | 3.99 CLAIM-B's and P-I1's pairing arm broke ties by rounding, so its p depended on the order the units were listed in; P-I1's recorded p mo… |
 | 3209 | 18 | 350 | 3.98 Track C's C8′ closed: a large early movement of the weights sets off the transient; an early overshoot at the late one's size leaves m… |
-| 3227 | 22 | 441 | 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data… |
+| 3227 | 22 | 444 | 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data… |
 | 3249 | 21 | 394 | 3.96 Track C's C8′ (n1) closed: re-trained on a second data order, the early overshoot at the late arm's size again leaves more energy viol… |
 | 3270 | 29 | 592 | 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than t… |
 | 3299 | 28 | 536 | 3.94 Track C's C8′ (k) closed: a graded read with a null over prompts does not separate an early overshoot at the late arm's size from the … |

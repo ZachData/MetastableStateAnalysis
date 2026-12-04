@@ -3231,8 +3231,8 @@ records on disk (no forward pass); tier 1, post hoc; rule pushed before the read
 
 - **The question.** (m) and (n1) read the late arm 32 updates older than the early one, so
   "early above late" was timing or age. At steps 320, 336 and 352 both are equally old.
-- **The read.** On both orders and both scales early is still above late there (0.2–0.6 per item,
-  sign only; a third or less of the full overshoot's 1.5, under one re-shuffle's 0.84). By the
+- **The read.** On both orders and both scales early is still above late there (0.1–0.6 per item,
+  `c8po.shared`, sign only; below the full overshoot's 0.90–1.51, under one re-shuffle's 0.84). By the
   rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends
   (A-fade) and age adds alike to every arm (additive age; unstated in the design).
 - **Why the word does not follow.** Every arm's count falls after its overshoot, then rises again

@@ -241,6 +241,14 @@ def main(argv=None) -> int:
         print(f"mutation_check: refusing --write: {untested} of {len(states)} mutants "
               f"were not tested; fix the run first", file=sys.stderr)
         return 1
+    stray = stray_ledger_files()
+    if args.write and stray:
+        # A contaminated run can show an accepted survivor as killed; rewriting from it would
+        # drop that survivor's reviewed reason (CodeRabbit on #435, #441).
+        print(f"mutation_check: refusing --write: {len(stray)} ledger file(s) written during the "
+              f"run under mutants/claims/adjudications/; delete mutants/ and fix the writer first",
+              file=sys.stderr)
+        return 1
     if args.write:
         accepted = rewrite(diffs, contexts, accepted)
         ACCEPTED.write_text(json.dumps(accepted, indent=2, ensure_ascii=False) + "\n",

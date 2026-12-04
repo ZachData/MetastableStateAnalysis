@@ -456,3 +456,9 @@ class TestRelativeCriterion(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+
+def test_null_comparison_refuses_zero_draws_by_its_own_name():
+    """CodeRabbit on #435: n_null_draws=0 used to reach sigma_from_null's empty-null refusal."""
+    with pytest.raises(ValueError, match="n_null_draws"):
+        rs.null_comparison(np.eye(4), n_draws=0, rng=np.random.default_rng(0))
