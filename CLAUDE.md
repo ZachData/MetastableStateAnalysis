@@ -52,7 +52,7 @@ else only when the task needs it. `LESSONS.md` explains why each rule exists.
   or *dropped (why)*, every Blocked item decided or given a home.
 - **Calibration gate.** Before a rule freezes, run the full pipeline on a planted null and a planted
   effect over the real design points; quote effect sizes against a positive control where one exists.
-  A design cites its `python -m tools.design_preflight` report's sha256 (ROADMAP §5); a refusal is fixed or argued.
+  Before a design freezes it cites its `python -m tools.design_preflight` report's sha256 (ROADMAP §5); a refusal is fixed or argued.
 - **Name the family.** The cells and the statistic that count are fixed before
   any output; leans are not readings. 410m and 70m are exploration rungs; a
   confirmatory claim names its rung or held-out set when it is registered.

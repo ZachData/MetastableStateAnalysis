@@ -20,6 +20,12 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-03 (the user's Q&A, Blocked 13): STATE had said since 2026-10-04 that 2412.09080 was
+  "still needed", and I asked the user for it; the PDF and the LaTeX source had been in the main
+  tree's `docs/readings/` all along. Sessions work in `../Mets-work`, and a worktree holds no
+  untracked file (PDFs, arXiv sources, `data/`), so any check run there says "missing". Rule:
+  **an "absent" claim about an untracked file is checked in the main tree**
+  (`/run/media/system/WDS_500/Mets`), never in the worktree.
 - 2026-11-27 (the literature ledger): `docs/LITERATURE.md` §1, the one map of the scan files,
   lacked 25 of 44: 20 track and thread scans (added in C8 U0, `cc7f14d`) and, found only when a
   script read the tree, `lit-1d.md`, `lit-1e.md`, `literature-8.md` and the two
