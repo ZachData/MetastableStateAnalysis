@@ -503,6 +503,17 @@ def p_value_p_t1(results: list, n_perm: int = 2000, seed: int = 0) -> dict:
     # 2026-12-03). Skipping it used to let a run without scans report "0 candidates", a
     # measurement-shaped outcome for an input that was never computed. `None` (the scan ran
     # and did not settle) is a different thing and stays a legitimate, counted outcome.
+    if not results:
+        raise MissingBandwidthScan(
+            "P-T1 got no heads at all (a wrong directory or a filter that matched nothing?); "
+            "an empty input is not a run that found no candidates.")
+    unclassified = [_head_label(i, r) for i, r in enumerate(results)
+                    if not isinstance(r.get("row2_candidate"), bool)]
+    if unclassified:
+        raise ValueError(
+            f"P-T1 needs each head's row-2 classification (`row2_candidate`, a bool); "
+            f"{len(unclassified)} of {len(results)} head(s) have none: "
+            f"{', '.join(unclassified)}. A missing one would otherwise count as a control.")
     unscanned = [_head_label(i, r) for i, r in enumerate(results)
                  if "stable_n_modes" not in (r.get("stability") or {})]
     if unscanned:
@@ -518,7 +529,7 @@ def p_value_p_t1(results: list, n_perm: int = 2000, seed: int = 0) -> dict:
         if n_modes is None:
             undetermined += 1
             continue
-        usable.append((bool(r.get("row2_candidate")), int(n_modes) == P_T1_TARGET_MODES))
+        usable.append((r["row2_candidate"], int(n_modes) == P_T1_TARGET_MODES))
 
     n_cand = sum(1 for c, _ in usable if c)
     n_ctrl = len(usable) - n_cand
@@ -531,6 +542,11 @@ def p_value_p_t1(results: list, n_perm: int = 2000, seed: int = 0) -> dict:
 
     if n_cand == 0 or n_ctrl == 0:
         out["p_value"] = None
+        if not usable:
+            out["reason"] = (
+                f"every head is undetermined ({undetermined}: the bandwidth scan ran and "
+                f"did not settle a mode count); nothing to test, and nothing measured either.")
+            return out
         out["reason"] = (
             f"need both arms: {n_cand} candidate(s), {n_ctrl} control(s). "
             f"No candidates at all is itself a result -- it says how far "

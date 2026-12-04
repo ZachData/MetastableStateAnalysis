@@ -30,7 +30,7 @@
   - The fresh run on the 410m sweep in the LN frame, v1 prompt keys only, once 1c-B unblocks (free: weights and Phase 1 activations on disk)
   - Tolerance sensitivity scan, reclassifying from the saved per-head records (free)
   - Head ablation for `P-M1` (forward pass: one per head × checkpoint)
-- **Reviewed:** 2026-12-04 · body `778cfeeb39`
+- **Reviewed:** 2026-12-04 · body `916787163d`
 <!-- /phase-card -->
 
 **Registered predictions:** `P-T1` (e-value — label-permutation null in
@@ -120,8 +120,8 @@ step 2; `docs/phase_card.md`).
 - 2026-08 · `adjudicate_p_t1` reads a single-bandwidth mode count, contradicting the amendment's `stable_n_modes` rule; `p_value_p_t1` follows the amendment · `POPPER_PLAN.md`
 - 2026-09-20 · the causally-masked system is not a mean-field gradient flow (2411.04990), which may void this phase's gradient-flow framing · `p9_metric_intervention/plan-9.md`
 - 2026-09-23 · "not run against Pythia" was wrong: a pilot ran 2026-08-14 and 2026-08-17 · `docs/PHASE_REVIEW.md`
-- 2026-12-04 · `p_value_p_t1` refuses a head with no bandwidth scan, naming it, instead of skipping it into "0 candidates" (Blocked 6); nothing was scored, so no verdict moves · "The 2026-08 Pythia pilot (quarantined)" (2)
 - 2026-09-23 · the 2026-09-19 audit (below; `PROJECT.md` §3.43) called `P-T1`'s wording an open registration defect. The addendum (no date in its text; "recorded when the Phase 2d code was written, before any run") landed with the code on 2026-08-11 (`cfd7f5b`) and the registry's statement already carries both row-2 conditions, so it was closed before any run · `PREDICTIONS.md` "Addendum — P-T1 amended"
+- 2026-12-04 · `p_value_p_t1` refuses a head with no bandwidth scan, naming it, instead of skipping it into "0 candidates" (Blocked 6); so do an empty input and a head with no row-2 classification (`/challenge-pr` on #452); nothing was scored, so no verdict moves · "The 2026-08 Pythia pilot (quarantined)" (2)
 
 ## E-value audit, Phase 2 / 2d (2026-09-19)
 

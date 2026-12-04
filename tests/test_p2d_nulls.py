@@ -311,3 +311,17 @@ def test_p_t1_refuses_heads_with_no_bandwidth_scan_naming_them():
         p_value_p_t1(bare[:1], n_perm=50)
     out = p_value_p_t1(good + [_head(True, None)], n_perm=50)
     assert out["n_undetermined"] == 1
+
+
+def test_p_t1_refuses_empty_and_unclassified_input():
+    """#452's review: an empty list and a head with no row-2 classification were answered
+    as results ("0 candidates", a silent control); both now refuse. All-undetermined says so."""
+    from p2d_operator_activation.table1_predictions import MissingBandwidthScan
+    with pytest.raises(MissingBandwidthScan, match="no heads at all"):
+        p_value_p_t1([], n_perm=50)
+    bad = [_head(True, 3), {"layer": 3, "head": 1, "stability": {"stable_n_modes": 2}}]
+    with pytest.raises(ValueError, match=r"1 of 2 head\(s\) have none: L3H1"):
+        p_value_p_t1(bad, n_perm=50)
+    out = p_value_p_t1([_head(True, None), _head(False, None)], n_perm=50)
+    assert out["p_value"] is None and out["n_undetermined"] == 2
+    assert "every head is undetermined" in out["reason"]
