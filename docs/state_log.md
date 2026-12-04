@@ -604,6 +604,8 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 
 ## Last updated, entries overwritten in STATE (newest first)
 
+**Last updated:** 2026-12-03 (**Figure 13 redrawn** (Blocked 116 (i) (b), (ii) (a); `claude/fig13-1203`, stacked on #443): the size-corrected Schur ratio, the energy panel titled a prompt mean, a caption drafted (`status-C.md` "Figure 13"). **Overwrite this line.**)
+
 **Last updated:** 2026-12-03 (**STATE rewritten**, `claude/state-1203`, #443: 39.5 → < 9 kB, capped by lint so the start hook prints it whole once merged; old text verbatim in `docs/state_log.md`; a direction check; 212 reordered; 213, 214 proposed. **Overwrite this line.**)
 
 **Last updated:** 2026-12-03 (**Your answers to 19 Blocked questions recorded** (`claude/decisions-1203`, stacked on #440): 2, 3, 4, 5, 6, 12, 13, 41, 80, 115, 116, 199, 208, 211 decided (verbatim texts to `docs/state_log.md`), remnants of 39, 40, 196, 210 (c) and the two `evalues` items; the preflight rule is in `CLAUDE.md`; Claude's queue is Blocked 212. Before it: #440 (record schemas, 551 mutants left), #439 (the pairing arm's ties, §3.99). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
