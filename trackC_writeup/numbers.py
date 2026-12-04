@@ -111,6 +111,14 @@ RECORDS = {
     # U2b's gates on GPT-2 small's five seeds (§5 "On other models": every gated row's snapped arm fails)
     **{f"c9g_{s}": f"data:trackC/c9/2026-11-26-u2b/gate/{s}.json"
        for s in ("alias", "battlestar", "caprica", "darkmatter", "expanse")},
+    # C8′ (§7's C8 paragraph, `draft-C8-paper.md`; C8′'s close, 2026-12-02, Blocked 200 (a)): (m) U2's
+    # registered read on `test`, (n1)'s both-order read on `val`, (o)'s shared-step read and its bound
+    "c8pj": "data:trackC/c8p/2026-11-30-j/reading.json",
+    "c8ph": "data:trackC/c8p/2026-11-30-h/reading.json",
+    "c8pm": "data:trackC/c8p/2026-12-02-m-u2/reading.json",
+    "c8pn": "data:trackC/c8p/2026-12-02-n1/reading.json",
+    "c8po": "data:trackC/c8p/2026-12-02-o/reading.json",
+    "c8pob": "data:trackC/c8p/2026-12-02-o/bound.json",
 }
 #: U1's models under the names a slot's `[sub]` can carry (`\w+`, no hyphens)
 C9_MODELS = {"p410": "pythia-410m", "p160": "pythia-160m", "p70": "pythia-70m",
@@ -280,6 +288,25 @@ def _g3p(rec: dict) -> dict:
 def _span(xs) -> List[float]:
     xs = list(xs)
     return [min(xs), max(xs)]
+
+
+def _c8_span(r: dict, pairs: Sequence[str]) -> List[float]:
+    """C8′: the span of the named pairs' mean d per item over the gated τ."""
+    return _span(r["pairs"][p]["per_tau"][k]["mean"] for p in pairs for k in r["gated"])
+
+
+def _c8_at(r: dict, arm: str, step: int, tau: str = "0.0001") -> float:
+    """C8′ (o): an arm's mean outside count at one of its steps (τ 1e-4, as the one page)."""
+    ps = r["beside"]["per_state_mean"][arm]
+    return ps["mean"][tau][ps["steps"].index(step)]
+
+
+def _c8_n(r: dict) -> int:
+    """C8′: the items read (every arm's S has one entry per item)."""
+    ns = {len(v) for a in r["S"].values() for v in a.values()}
+    if len(ns) != 1:
+        raise Refused(f"refusing: C8′ arms read different item counts {sorted(ns)}")
+    return ns.pop()
 
 
 def _c3_matched(c3: dict) -> float:
@@ -912,6 +939,36 @@ KEYS: Dict[str, tuple] = {
                                                             if not all(e["pass"] for e in v["snapped"]["effect"])],
                                           "any_pass": any(v["pass"] for v in g["rows"].values())})
        for s in ("alias", "battlestar", "caprica", "darkmatter", "expanse")},
+    # C8′ (`draft-C8-paper.md`): every span is over the gated τ (the three tolerances), per item
+    # (j): BKX, matched to BKL's step on the ratio scale, is this % below BKL's absolute step (§3.93's
+    # band around BKL's step); the label flips between BKX and BKM, this % apart (/challenge-pr on #431)
+    "c8pj.bkx_below_bkl_pct": ("c8pj", lambda r: 100 * (1 - r["H-size_X"]["beside"]["over_BKL_absolute"])),
+    "c8pj.bkx_bkm_gap_pct": ("c8pj", lambda r: 100 * (1 - r["H-size_X"]["beside"]["over_BKM_absolute"])),
+    "c8pj.R_scale": ("c8pj", lambda r: r["R_scale"]),
+    # B_K↑'s grid state 304 holds BKX's prompts one short of the 4-of-7 majority, at every gated τ
+    "c8pj.top304": ("c8pj", lambda r: sorted({v["beside"]["top"]["304"] for v in r["per_tau_T"].values()})),
+    "c8ph.R_size": ("c8ph", lambda r: r["R_size_final"]),
+    "c8pm.n": ("c8pm", lambda r: _c8_n(r)),
+    "c8pm.n_tau": ("c8pm", lambda r: len(r["gated"])),
+    "c8pm.early_late": ("c8pm", lambda r: _c8_span(r, ("M", "X"))),
+    "c8pm.frac_control": ("c8pm", lambda r: _span(r["pairs"][p]["per_tau"][k]["mean"] / r["positive"]["per_tau"][k]["mean"]
+                                                  for p in ("M", "X") for k in r["gated"])),
+    "c8pm.shift": ("c8pm", lambda r: _span(abs(v[k]["mean"]) for v in r["replicate"].values() for k in r["gated"])),
+    "c8pm.R": ("c8pm", lambda r: _span(r["R"][k] for k in r["gated"])),
+    "c8pm.cells": ("c8pm", lambda r: {p: r["pairs"][p]["cell"] for p in ("M", "X")}),
+    "c8pn.n": ("c8pn", lambda r: _c8_n(r)),
+    "c8pn.order1": ("c8pn", lambda r: _c8_span(r, ("M", "X"))),
+    "c8pn.order2": ("c8pn", lambda r: _c8_span(r, ("M_R", "X_R"))),
+    "c8pn.R": ("c8pn", lambda r: _span(r["R"][k] for k in r["gated"])),
+    "c8pn.R_n": ("c8pn", lambda r: r["R_n"]),
+    "c8pn.cells": ("c8pn", lambda r: {p: r["pairs"][p]["cell"] for p in ("M", "X", "M_R", "X_R")}),
+    "c8po.shared": ("c8po", lambda r: _c8_span(r, ("M", "X", "M_R", "X_R"))),
+    "c8po.control": ("c8po", lambda r: _span(r["positive"]["per_tau"][k]["mean"] for k in r["gated"])),
+    "c8po.R_o": ("c8po", lambda r: r["R_o"]),
+    "c8po.rise": ("c8po", lambda r: {a: _c8_at(r, a, r["shared"][-1]) - _c8_at(r, a, r["shared"][0])
+                                     for a in r["beside"]["per_state_mean"]}),
+    "c8pob.w": ("c8pob", lambda r: {p: _span(v["mean_w"] for v in r["bound"][p].values()) for p in r["bound"]}),
+    "c8pob.broken": ("c8pob", lambda r: sorted(p for p, v in r["bound"].items() if all(x["contradicts"] for x in v.values()))),
 }
 
 
@@ -1216,6 +1273,31 @@ CLAIMS: List[tuple] = [
     ("§5: one pair read off 410m, A0's E₁–E3, aligned and replicating seed 0's verdict, E₁ first on A0's grid",
      lambda k: k["c9u2b.n_read"] == 1 and k["c9u2b.a0_e1e3"]["verdict"] == "aligned"
      and k["c9u2b.a0_e1e3"]["replicates"] is True and k["c9u2b.a0_e1e3"]["E1"] < k["c9u2b.a0_e1e3"]["E3"]),
+    # C8′ (`draft-C8-paper.md`; each worded claim of the paragraph's last sentences)
+    ("C8 draft: on test early above late on both scales, within R, below it (P-SCH12 failed); a quarter to a third of the control",
+     lambda k: k["c8pm.cells"] == {"M": "A above, within re-run spread", "X": "A above, within re-run spread"}
+     and k["c8pm.early_late"][1] < k["c8pm.R"][0] and 0.25 <= k["c8pm.frac_control"][0] <= k["c8pm.frac_control"][1] <= 0.35
+     and k["c8pm.n"] == k["c8pn.n"] == 256 and k["c8pm.n_tau"] == 3),
+    # by each pair's own cell, not its mean against R (/challenge-pr on #430, finding 3)
+    ("C8 draft: the other order gives the same sign, again within R",
+     lambda k: k["c8pn.R_n"] == "early above late on both data orders"
+     and set(k["c8pn.cells"].values()) == {"A above, within re-run spread"} and 0 < k["c8pn.order2"][0]),
+    ("C8 draft: at equally old steps the early arms are still above, and every arm's count rises again (320→352)",
+     lambda k: k["c8po.R_o"] == "early above late at shared steps on both data orders" and k["c8po.shared"][0] > 0
+     and len(k["c8po.rise"]) == 9 and min(k["c8po.rise"].values()) > 0),
+    # size and timing apart (/challenge-pr on #430, finding 1: BKM, BKX and BKL are one size)
+    ("C8 draft: the rise is larger after the full overshoot than the smaller early ones (same timing), "
+     "and larger early than late at the same size",
+     lambda k: k["c8po.rise"]["BKup"] > max(k["c8po.rise"]["BKM"], k["c8po.rise"]["BKX"])
+     and min(k["c8po.rise"]["BKM"], k["c8po.rise"]["BKX"]) > k["c8po.rise"]["BKL"]
+     and min(k["c8po.rise"]["BKM_R"], k["c8po.rise"]["BKX_R"]) > k["c8po.rise"]["BKL_R"]),
+    # the 1.8 % sentence's verdicts (/challenge-pr on #431, finding 2)
+    ("C8 draft: at the late overshoot's size an early one reads transient on one scale (BKM, (h)) and none on the "
+     "other (BKX, (j), by one prompt), the two inside the 1.8 % band around BKL's step",
+     lambda k: k["c8ph.R_size"].startswith("timing") and k["c8pj.R_scale"] == "none at the matched size"
+     and k["c8pj.top304"] == [3] and k["c8pj.bkx_bkm_gap_pct"] <= k["c8pj.bkx_below_bkl_pct"] < 1.85),
+    ("C8 one page: the bound is broken on B_K↑'s order's two pairs only",
+     lambda k: k["c8pob.broken"] == ["M", "X"]),
 ]
 
 
@@ -1324,6 +1406,7 @@ FORMATS: Dict[str, Callable] = {
     "or": lambda v: _and(sorted(set(v))).replace(" and ", " or "),
     "range": lambda v: f"{_num(v[0])}–{_num(v[1])}",
     "range0": lambda v: f"{_grouped(round(v[0]))}–{_grouped(round(v[1]))}",
+    "range1": lambda v: f"{v[0]:.1f}–{v[1]:.1f}",
     "range2": lambda v: f"{v[0]:.2f}–{v[1]:.2f}",
     "range3": lambda v: f"{v[0]:.3f}–{v[1]:.3f}",
     "date": lambda v: v[:10],
