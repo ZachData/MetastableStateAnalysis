@@ -47,21 +47,24 @@ The reading that works is the other one: the exchangeable object under H0 is
 the **label** on the two directions at one ablation point. If the ablation
 removes a value from a sum, the real direction and a structureless direction of
 equal magnitude at the same layer are exchangeable, so swapping their labels is
-an exact null. That is a SIGN-FLIP null and its floor is `2/(2^n + 1)` in the
+an exact null. That is a SIGN-FLIP null and its floor is `1/2^n` in the
 number of informative units, so:
 
-    n = 1  2  3  4  5     6      7
-    f = .67 .40 .22 .12 .061  .031  .016   <- six is the first that clears 0.05
+    n = 1   2   3    4     5     6      7
+    f = .50 .25 .125 .0625 .031  .016   .0078   <- five is the first that clears 0.05
 
-**Six units is the first design that can reject at all**, which is the same
-shape as CLAIM-C's six prompts (6f), P-ST1's two pairs (6m) and CLAIM-C's five
-informative rows (6l), and it is arithmetic on the design rather than on any
-draw count.
+**Five units is the first design that can reject at all**, and it is arithmetic
+on the design rather than on any draw count. (CORRECTED 2026-12-04, STATE
+Blocked 208 (a), the user's: until then the arm counted the observation twice,
+the identity pattern AND a +1, so its floor was `2/(2^n + 1)` and six units
+were the first to clear 0.05. Conservative only; nothing had been scored on it.
+The identity is in the pattern list, so `#{stats >= obs} / n_patterns` is
+already `(1 + k) / (1 + N)` over the N other patterns: `tests/test_pvalue_copies.py`.)
 
 **And there is a second floor, which binds at the other end.** Under the
 per-ablation-point unit the group is 2^42 and is sampled, so the run also cannot
-express anything below `2/(n_patterns + 1)`: the design floor there is 4.5e-13
-and a PERFECT input returns 4.0e-4, nine orders of magnitude apart. The
+express anything below `1/n_patterns`: the design floor there is 2.3e-13
+and a PERFECT input returns 2.0e-4, nine orders of magnitude apart. The
 attainable floor is the MAX of the two -- 6p's rule for `P-T1`, in a second
 setting -- and reporting either alone is 6i's defect, where CLAIM-B's sampled
 pairing regime reported a floor smaller than any p the arm could express.
@@ -184,8 +187,9 @@ What it was decided AGAINST is on the record rather than on anyone's authority,
 which is the point of asking before a p-value exists. And unlike 6l's `"model"`,
 which cost nothing at rho = 0 where the two units agree, this one is a TRADE and
 the record says so: the per-prompt unit costs RESOLUTION, since the floor
-becomes `2/(2^n_prompts + 1)` and the design needs six prompts with an odd
-number of ablation points each, and it costs POWER, 0.503 against 0.856 at a
+becomes `1/2^n_prompts` and the design needs five prompts (six before the
+2026-12-04 correction) with an odd
+number of ablation points each, and it costs POWER, 0.620 against 0.856 (0.503 before the 2026-12-04 count fix) at a
 planted exponent gap of 0.15. What it buys is a rate that does not move with a
 confound nothing can rule out in advance.
 
@@ -508,23 +512,24 @@ def attainable_floor_report(n_units: int, n_informative: int,
 
     A unit whose contribution is zero adds the same number to the observation
     and to every sign pattern, so it is enumerated and never counted: with `k`
-    of `n` informative the floor is `(2^(n-k) + 1)/(2^n + 1)`, which is
-    `2/(2^n + 1)` exactly when k = n. That is CLAIM-C's rule (`POPPER_PLAN.md`
-    6l) and not a new one -- the same arithmetic reaches this design because the
-    null is the same group.
+    of `n` informative the floor is `2^(n-k)/2^n = 1/2^k` (the 2^(n-k) patterns
+    that agree on the informative units all tie the observation), which is
+    `1/2^n` when k = n. Before 2026-12-04 this read `(2^(n-k) + 1)/(2^n + 1)`,
+    CLAIM-C's rule (`POPPER_PLAN.md` 6l), whose +1 was the double count fixed by
+    Blocked 208 (a) here; see the module docstring.
 
     TWO FLOORS, AND WHICH ONE BINDS DEPENDS ON THE UNIT
 
     The rule above is the DESIGN's floor and contains no draw count. When the
     group is too large to enumerate it is sampled, and then the run also cannot
-    express anything below `2/(n_patterns + 1)` -- the identity is in the
+    express anything below `1/n_patterns` -- the identity is in the
     pattern list, so it always ties. **The smallest p a run can express is the
     MAX of the two, and they bind at opposite ends**, which is 6p's finding for
     `P-T1` in a second setting.
 
     The gap is not decorative. Under the per-ablation-point unit at six prompts
-    and seven points there are 42 units, the design floor is 4.5e-13, the group
-    is sampled, and a PERFECT input returns 4.0e-4 -- nine orders of magnitude
+    and seven points there are 42 units, the design floor is 2.3e-13, the group
+    is sampled, and a PERFECT input returns 2.0e-4 -- nine orders of magnitude
     apart. Reporting the design floor alone there would be 6i's defect exactly:
     a reported floor smaller than any p the arm can express. Under the per-prompt
     unit the group enumerates and the design floor is the whole story.
@@ -544,13 +549,13 @@ def attainable_floor_report(n_units: int, n_informative: int,
     a = float(alpha)
     if k > n:
         raise PatchingRefused(f"{k} informative units of {n}")
-    design = (2.0 ** (n - k) + 1.0) / (2.0 ** n + 1.0)
-    sampling = (2.0 / (int(n_patterns) + 1.0)
+    design = 2.0 ** (n - k) / 2.0 ** n
+    sampling = (1.0 / int(n_patterns)
                 if n_patterns is not None else None)
     floor = design if sampling is None else max(design, sampling)
     min_units = None
     for m in range(1, 64):
-        if 2.0 / (2.0 ** m + 1.0) <= a:
+        if 1.0 / 2.0 ** m <= a:
             min_units = m
             break
     return {
@@ -562,7 +567,7 @@ def attainable_floor_report(n_units: int, n_informative: int,
         "attainable_floor": float(floor),
         "binds": ("design" if sampling is None or design >= sampling
                   else "sampling"),
-        "floor_all_informative": float(2.0 / (2.0 ** n + 1.0)),
+        "floor_all_informative": float(1.0 / 2.0 ** n),
         "min_informative_units_for_alpha": min_units,
         "sufficient": bool(floor <= a),
         "_note": (
@@ -811,8 +816,9 @@ def signflip_arm(diff: np.ndarray, unit: str, alpha: float,
 
     stats = pats @ contrib
     obs = float(contrib.sum())
-    p_greater = float((np.sum(stats >= obs - 1e-12) + 1) / (n_pat + 1))
-    p_less = float((np.sum(stats <= obs + 1e-12) + 1) / (n_pat + 1))
+    # The identity is in `pats`, so it supplies the +1 (Blocked 208 (a), 2026-12-04).
+    p_greater = float(np.sum(stats >= obs - 1e-12) / n_pat)
+    p_less = float(np.sum(stats <= obs + 1e-12) / n_pat)
     return {
         "arm": "paired-exponent sign flip",
         "unit": unit,
@@ -983,7 +989,7 @@ def bend_contrast_arm(bend: np.ndarray, unit: str, alpha: float,
     stats = np.abs(pats @ contrib)
     obs = abs(float(contrib.sum()))
     n_pat = int(pats.shape[0])
-    p_two = float((np.sum(stats >= obs - 1e-12) + 1) / (n_pat + 1))
+    p_two = float(np.sum(stats >= obs - 1e-12) / n_pat)  # identity in `pats` (Blocked 208)
     floor = attainable_floor_report(
         n_units, int(np.sum(contrib != 0.0)), alpha,
         n_patterns=(None if exhaustive else n_pat))

@@ -8,7 +8,7 @@ gates and records pin their code hashes.
 Traced over every `active` entry in `claims/registry.json` (2026-12-03; `/challenge-pr` on #437,
 finding 1): forms its own p and is tested here: CLAIM-B (`_control_stats`), P-I1 and CLAIM-B's
 paired arm (`paired_colocation_arm`), P-I5 (`p_i5_gate`), P-AB1 (`patching_gate.signflip_arm`,
-which does NOT agree: see its test), P-I3 (`cross_head_gate.exact_rank_arm`). Already calls
+which agrees since 2026-12-04; it had counted the observation twice, Blocked 208 (a)), P-I3 (`cross_head_gate.exact_rank_arm`). Already calls
 `p_from_null` on its adjudicated path: P-ST1's gate, CLAIM-C, P-T1, P-M1, P6-R2, P6-R4, P-S1.
 No permutation p: P-A5 (an exact binomial), P-H1 (none, by design), the P-SCH rows (calibration
 labels), P-I2 (an n-sigma reading), P-gamma1/2, P-SA1, P-I4, P-I7, CLAIM-A (no built null).
@@ -144,25 +144,14 @@ def _p_ab1_case(n, seed):
 
 
 @pytest.mark.parametrize("n", [7, 25])                                 # exhaustive, sampled
-def test_p_ab1_is_one_count_more_conservative_than_p_from_null(n):
-    """`_sign_patterns` puts the identity in the pattern list, and `signflip_arm` adds +1 to the
-    numerator and denominator again: p = (k + 2) / (N + 2) over the N non-identity patterns, where
-    p_from_null gives (k + 1) / (N + 1). Conservative, never anti-conservative, but its floor at 7
-    prompts is 2/129, not 1/128, so alpha 0.05 needs 6 informative prompts, not 5. P-AB1 is
-    registered and unscored; the fix is the user's (STATE Blocked 208). This test pins the
-    current form so a change to it is seen."""
+def test_p_ab1_equals_p_from_null(n):
+    """`_sign_patterns` puts the identity in the pattern list, so the count over every pattern
+    already carries the +1: p = (k + 1) / (N + 1) over the N non-identity patterns, as
+    p_from_null. Until 2026-12-04 `signflip_arm` added +1 again, p = (k + 2) / (N + 2), floor
+    2/129 at 7 prompts (conservative only; nothing scored); fixed by STATE Blocked 208 (a)."""
     for seed in range(5):
         r, obs, others = _p_ab1_case(n, seed)
-        k = int(np.sum(others >= obs - 1e-12))
-        assert r["p_value"] == (k + 2) / (others.size + 2)
-        assert r["p_value"] > _ref(obs, others, "greater")
-
-
-@pytest.mark.xfail(strict=True, reason="P-AB1 counts the observation twice (Blocked 208); "
-                                       "XPASS here means it was fixed: update both P-AB1 tests")
-def test_p_ab1_equals_p_from_null():
-    r, obs, others = _p_ab1_case(7, 0)
-    assert r["p_value"] == _ref(obs, others, "greater")
+        assert r["p_value"] == _ref(obs, others, "greater")
 
 
 # --- P-I3: p7_motifs/cross_head_gate.exact_rank_arm (an exact convolution over matched sets) --

@@ -155,22 +155,24 @@ class TestTheEstimator:
 # ---------------------------------------------------------------------------
 class TestTheFloorAndTheRegisteredNull:
 
-    def test_the_floor_is_the_sign_flip_group_and_six_units_is_the_first_that_clears(self):
+    def test_the_floor_is_the_sign_flip_group_and_five_units_is_the_first_that_clears(self):
+        """1/2^n since 2026-12-04 (Blocked 208 (a)); 2/(2^n + 1) and six units before,
+        when the identity was counted twice."""
         got = {n: attainable_floor_report(n, n, ALPHA)["design_floor"]
                for n in range(1, 9)}
         for n, f in got.items():
-            assert f == pytest.approx(2.0 / (2 ** n + 1))
-        assert not attainable_floor_report(5, 5, ALPHA)["sufficient"]
-        assert attainable_floor_report(6, 6, ALPHA)["sufficient"]
+            assert f == pytest.approx(1.0 / 2 ** n)
+        assert not attainable_floor_report(4, 4, ALPHA)["sufficient"]
+        assert attainable_floor_report(5, 5, ALPHA)["sufficient"]
         assert attainable_floor_report(1, 1, ALPHA)[
-            "min_informative_units_for_alpha"] == 6
+            "min_informative_units_for_alpha"] == 5
 
-    def test_a_non_informative_unit_raises_the_floor_by_claim_c_s_rule(self):
+    def test_a_non_informative_unit_raises_the_floor_by_a_factor_of_two(self):
+        """2^(n-k) patterns agree on the k informative units and all tie the observation."""
         for n in (6, 8, 10):
             for k in range(0, n + 1):
                 got = attainable_floor_report(n, k, ALPHA)["design_floor"]
-                assert got == pytest.approx(
-                    (2.0 ** (n - k) + 1) / (2.0 ** n + 1))
+                assert got == pytest.approx(2.0 ** (n - k) / 2.0 ** n)
 
     def test_the_registered_null_leaves_the_statistic_invariant(self):
         """
@@ -216,12 +218,12 @@ class TestTheSignFlipArm:
         arm = signflip_arm(self._perfect(), "prompt", ALPHA)
         assert arm["p_value"] == pytest.approx(
             arm["attainable_floor"]["design_floor"])
-        assert arm["p_value"] == pytest.approx(2.0 / (2 ** N_PROMPTS + 1))
+        assert arm["p_value"] == pytest.approx(1.0 / 2 ** N_PROMPTS)
         assert arm["exhaustive"] is True
 
     def test_the_mirrored_input_lands_on_the_floor_in_the_reciprocal_tail(self):
         arm = signflip_arm(self._perfect(-1.0), "prompt", ALPHA)
-        assert arm["p_reciprocal"] == pytest.approx(2.0 / (2 ** N_PROMPTS + 1))
+        assert arm["p_reciprocal"] == pytest.approx(1.0 / 2 ** N_PROMPTS)
         assert arm["p_value"] == pytest.approx(1.0)
 
     def test_the_arm_enumerates_and_a_second_implementation_agrees(self):
@@ -231,19 +233,18 @@ class TestTheSignFlipArm:
         blocks = np.sign(d).sum(axis=1)
         pats = np.array(list(product((-1.0, 1.0), repeat=N_PROMPTS)))
         obs = blocks.sum()
-        expect = (int((pats @ blocks >= obs - 1e-12).sum()) + 1) / (
-            pats.shape[0] + 1)
+        expect = int((pats @ blocks >= obs - 1e-12).sum()) / pats.shape[0]
         assert arm["p_value"] == pytest.approx(expect)
 
     def test_too_few_units_is_refused_rather_than_scored(self):
         with pytest.raises(PatchingRefused, match="attainable floor"):
-            signflip_arm(np.full((5, N_POINTS), 0.3), "prompt", ALPHA)
+            signflip_arm(np.full((4, N_POINTS), 0.3), "prompt", ALPHA)
 
     def test_the_sampled_regime_reports_the_floor_that_actually_binds(self):
         """
         The per-ablation-point unit has 42 units, so the group is sampled and
-        the DESIGN floor of 4.5e-13 is not what a run can express -- a perfect
-        input returns 4.0e-4, nine orders of magnitude away. 6i found exactly
+        the DESIGN floor of 2.3e-13 is not what a run can express -- a perfect
+        input returns 2.0e-4, nine orders of magnitude away. 6i found exactly
         this in CLAIM-B's sampled pairing regime and 6p's rule is that the
         smallest expressible p is the MAX of the design floor and the sampling
         resolution. Both units are checked here because they bind at opposite
@@ -260,15 +261,15 @@ class TestTheSignFlipArm:
                 assert floor["binds"] == "sampling"
                 assert floor["sampling_floor"] > floor["design_floor"]
                 assert floor["attainable_floor"] == pytest.approx(
-                    2.0 / (arm["n_patterns"] + 1))
+                    1.0 / arm["n_patterns"])
 
     def test_the_floor_report_takes_the_max_and_not_either_one(self):
         big = attainable_floor_report(40, 40, ALPHA, n_patterns=99)
         assert big["binds"] == "sampling"
-        assert big["attainable_floor"] == pytest.approx(2.0 / 100)
+        assert big["attainable_floor"] == pytest.approx(1.0 / 99)
         small = attainable_floor_report(3, 3, ALPHA, n_patterns=10 ** 9)
         assert small["binds"] == "design"
-        assert small["attainable_floor"] == pytest.approx(2.0 / 9)
+        assert small["attainable_floor"] == pytest.approx(1.0 / 8)
         assert small["sufficient"] is False
 
     def test_an_unknown_unit_is_refused(self):
@@ -343,7 +344,7 @@ class TestTheGate:
         res = self._run(2.0, 1.0)
         assert res["verdict"] == "PROPAGATES"
         assert res["falsified"] is False
-        assert res["p_value"] == pytest.approx(2.0 / (2 ** N_PROMPTS + 1))
+        assert res["p_value"] == pytest.approx(1.0 / 2 ** N_PROMPTS)
 
     def test_the_reversed_direction_fires_the_falsification_branch(self):
         """
@@ -353,7 +354,7 @@ class TestTheGate:
         res = self._run(1.0, 2.0)
         assert res["verdict"] == "RECAPTURES"
         assert res["falsified"] is True
-        assert res["p_reciprocal"] == pytest.approx(2.0 / (2 ** N_PROMPTS + 1))
+        assert res["p_reciprocal"] == pytest.approx(1.0 / 2 ** N_PROMPTS)
 
     def test_two_arms_from_one_law_reach_neither_branch(self):
         res = self._run(1.4, 1.4, seed=9)

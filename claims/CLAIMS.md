@@ -672,7 +672,7 @@ the design's floor is **1.000**. What replaces it is the exact sign flip of the
 two arms' labels at one ablation point, which is exchangeable under H0 by
 construction: if ablation removes a value from a sum, a real direction and a
 structureless one of equal magnitude at the same layer are the same kind of
-object. Six informative units is then the first design that can reject, and
+object. Five informative units is then the first design that can reject (six until 2026-12-04, when the gate counted the observation twice; STATE Blocked 208), and
 because a prompt contributes the *sum* of its points' signs, an **odd** number
 of ablation points per prompt is free while an even one is not — at six prompts,
 seven points leave the design able to reject on every H0 draw and six leave it
@@ -697,8 +697,8 @@ Measured on the same draws, one bit per ablation point runs to 0.235 under a
 per-prompt shared factor where one bit per prompt holds at 0.029. The author
 registered **`"prompt"`**, and `adjudicate_p_ab1` turns away a result computed
 under any other unit. Unlike `P6-R2`'s `"model"` this is a trade rather than
-free: it costs resolution — six prompts, an odd number of ablation points each
-— and power, 0.503 against 0.856 at a planted gap of 0.15. A **fixed** offset between the real and the control direction populations —
+free: it costs resolution — five prompts (six before 2026-12-04), an odd number of ablation points each
+— and power, 0.620 against 0.856 at a planted gap of 0.15 (0.503 before the count fix). A **fixed** offset between the real and the control direction populations —
 real ablation directions are not isotropic and the controls are — is separated
 by neither unit and reaches 1.000, which is `P-I1`'s shared-per-unit-factor
 limitation in a second construction: diagnosed, stated, not removed.
