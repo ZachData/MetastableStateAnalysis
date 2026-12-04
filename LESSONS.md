@@ -2649,8 +2649,9 @@ of work. Every unit's cost goes in `docs/cost_log.md` (`tools/session_cost.py`);
 saying why.** Status: 📋 + ✅ cap.
 2026-09-22: `docs/index/` gives `PROJECT.md` and `POPPER_PLAN.md` a line-range
 index (✅ `--check` in `check.sh`). `scripts/hooks/guard_large_read.py` refuses an
-unbounded `Read` of any doc over 40 KB (⚠️ not yet registered in
-`.claude/settings.json`; that needs the user). Basis: `archive/docs/agent_context_scan_2026-09-22.md`.
+unbounded `Read` of any doc over 40 KB (✅ registered in `.claude/settings.json`,
+PreToolUse matcher `Read`, 2026-12-04 on the user's decision of 2026-12-03, STATE Blocked 4; live
+in a session once on `main`). Basis: `archive/docs/agent_context_scan_2026-09-22.md`.
 2026-10-01 (#122, #123): `STATE.md` is within its 150-line cap but 31 kB, because
 the "Current stage" cell is one ~10 kB line. The startup hook's output goes over
 the harness's inline limit, gets persisted to a file, and the session reads it
