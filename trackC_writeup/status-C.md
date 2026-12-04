@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (n2), (o′), (p), (q) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-04 · body `2ee17e2050`
+- **Reviewed:** 2026-12-04 · body `89c113401d`
 <!-- /phase-card -->
 
 ## Units
@@ -5018,19 +5018,31 @@ finding 4); record `data/trackC/c2grid/2026-10-29/grid.json` (sha256 `815063581c
 - **Blocked 116′ decided (b) 2026-12-04, the user's: the panel draws `frac_repulsive`; drawn the
   same day.** The share of each block's 1024 OV eigenvalues with negative real part, which is the
   Schur split's d₋ / (d₊ + d₋) (`c2_grid` refuses unless equal to 1e-12; equal at all 432 cells).
-  New record `data/trackC/c2grid/2026-12-04/grid.json` (12-03's untouched; code `7e7e89b0883d`),
+  New record `data/trackC/c2grid/2026-12-04/grid.json` (12-03's untouched; code `df4042b4f47d`),
   key `lxs.frac_rep`; `numbers produce` under `.venv` moved no other key (under conda four keys
   moved by ≤ 4.4e-16, the known interpreter noise, so the table was written under `.venv`); drawn
   under conda, two draws byte-equal, `fig12_ridge.pdf` restored. **What it shows** (description):
   through step 128 every block within 0.012 of ½; at 256, 512, 1000 and 2000 every block 1–23
-  above ½ (the maximum 0.807, block 14 at 2000); after 2000 the late blocks fall below ½ (3 of 24
-  at 8000, 10 at 143000; the minimum 0.268, block 22 at 143000). It correlates −0.979 with log₁₀
-  `schur_cond` (391 of 432 cells agree in sign, 9 at exactly ½). **Caption, drafted for the
+  above ½ (the maximum 0.807, block 14 at 2000; block 0 is below ½ at every step from 256); after
+  2000 blocks fall below ½ again: 23 at 4000, 22 and 23 at 8000, and at 143000 ten blocks, mid-depth
+  as well as late (0, 10–12, 15, 16, 19, 21–23; the minimum 0.268, block 22). It correlates −0.979
+  with log₁₀ `schur_cond` (387 of the 423 cells not at exactly ½ agree in sign; 9 at ½).
+  *Corrected 2026-12-04 by `/challenge-pr` on #453 (findings 2, 3): "391 of 432" counted cells at ½
+  as agreeing, and "the late blocks fall" missed block 0 and the mid-depth blocks at 143000.*
+  **Not E2** (finding 1): this is an unweighted count over the eigenvalues of each block's summed
+  OV map; the paper's E2 (appendix D) is, per head, the share of squared eigenvalue mass on positive
+  real parts, median over 384 heads. They disagree in the record: at 1000 E2's median head is
+  wholly repulsive while the median block's count is 0.67; at 512 E2 is half-way down while the
+  count is 0.558; at 143000 the count's median is 0.503 while E2 is back to 0.39 attractive. The
+  repo's own notes call the count the weaker statistic (`p2b_imaginary/head_circuits.py`, citing
+  `MATH_SPECTRAL_OT.md` §3); whether the panel should draw E2's quantity instead is Blocked 116″. **Caption, drafted for the
   user:** "By depth (rows) and training step (columns, grid order; dashed, the end of warmup) on
   seed 0: the unit tokens' effective rank and mass near 1 at the 25 states and the relative change
   of E₁ at the 24 transitions, means over the 7 prompts (the energy change in symmetric log,
-  linear inside ±10⁻³); and, from the weights alone, the share of each block's OV eigenvalues with
-  negative real part (repulsive directions), centred at ½. The energy panel is a prompt mean: at
+  linear inside ±10⁻³); and, from the weights alone, the share of each block's summed OV map's
+  eigenvalues with negative real part (repulsive directions), an unweighted count unlike E2's
+  mass-weighted per-head share, centred at ½, what a sign-symmetric map such as the initial one
+  gives. The energy panel is a prompt mean: at
   step 256 one prompt's drops average out against the others' rises, so the break's first step
   (V = 19, figure~\ref{fig:fig5_count}) does not show here." The Schur ratio's norms (the 12-03
   caption) are no longer drawn; whether the repulsive block is also *stronger* per direction is

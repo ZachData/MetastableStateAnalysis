@@ -15,7 +15,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | Holds up | The energy break (128–512) and OV's repulsive turn (1000–2000) on every model read; per-cluster, per-head effects are small (ROADMAP §1) |
 | The product | The paper (`trackC_writeup/paper/`; two copies, 215); venue, posting yours (103 (a)) |
 | Process | Each unit = PR + CodeRabbit + `/challenge-pr` + answers; 30 open, 28 stacked; work stacks on top (the user, 12-04) |
-| Proposed | The paper first, then research (214, yours); Claude's order: 212; stop the mutation slices and new C8′ items; process: 213 (a) |
+| Proposed | The paper first, then research (214, yours); Claude's order: 212; no new C8′ items; process: 213 (a) |
 
 ## Now
 
@@ -41,9 +41,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
 - 215. **The paper's two copies** (`status-C.md` "The paper's readiness"; absorbs 158's Overleaf): your 11-09 Overleaf rewrite vs the repo's `paper/` (+3.4k words since, abstract and §1 included): a merge. Put the Overleaf zip in the main tree; then which copy is canonical: (a) the repo, (b) Overleaf. **Recommend (a).**
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
-- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1)–(10) done (#444–#452; 116′ (b) drawn 2026-12-04; 215 open, the C8 paste waits for it; (6) moved Blocked 7); (11) B7′'s re-gate, 115 (b) (2026-12-04): running. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes). **Done:** STATE's old rows out (196).
+- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1)–(10) done (#444–#452; 116′ (b) drawn 2026-12-04; 215 open, the C8 paste waits for it; (6) moved Blocked 7); (11) B7′'s re-gate, 115 (b) (2026-12-04): running. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
-- 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. (b) At 5 open PRs Claude stops and asks you to merge. (c) As is. **Recommended: (a) and (b).** *(2026-12-04: (b) not taken, the user's "work on top of the stack"; (a) open.)*
+- 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. **Recommended.** (b), stop at 5 open PRs: not taken 2026-12-04, the user's.
+- 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block vs E2's mass-weighted share per head; they disagree). Keep, or draw E2's per block?
 - 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).** *(2026-12-04: this session to B7′, the user's; (a) open.)*
 - #424 would hide the Direction check (its digest keeps Now, Blocked, PRs). With STATE under the hook's cut, **close #424** or add the section to its digest: yours.
 

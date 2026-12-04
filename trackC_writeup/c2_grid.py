@@ -21,7 +21,10 @@ Four quantities on seed 0's 18 steps, each at every depth, from the Phase 1 and 
   scales as d, not √d (`tools/math_checks/schur_size_scaling.py`). The block sizes are stored.
 - **Share of repulsive directions** (Blocked 116′ (b), the user's, 2026-12-04; the panel figure 13
   now draws): `ov_summary` `frac_repulsive`, the share of the block's OV eigenvalues (1024) with
-  negative real part, which is the Schur split's d₋ / (d₊ + d₋) (refused unless equal to 1e-12).
+  negative real part, which is the Schur split's d₋ / (d₊ + d₋) (refused unless equal to 1e-12;
+  both come from one eigendecomposition, so this catches a mis-keyed field, not a wrong
+  definition, `/challenge-pr` on #453 finding 4). An unweighted count, unlike the paper's E2
+  (per head, squared eigenvalue mass, median over heads; finding 1).
   The size-corrected ratio stays in the record; it correlates −0.979 with this share
   (`/challenge-pr` on #444), so the panel draws what the ratio mostly counted, in plain terms.
 
