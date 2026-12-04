@@ -546,6 +546,11 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   Blocked item updates that item and the status line that names the thing acted on, in the
   same commit; and a check that finds something gone searches `git log` for why before
   writing a cause.**
+- 2026-12-02 (CodeRabbit on #426): Blocked 197's recommended option (a) put "C4′ (e)" beside the
+  paper as new work (≲ 1 GPU-h), but (e) closed 2026-11-23 (ROADMAP §8 C4′'s closing line,
+  `PROJECT.md` §3.87). The option was written from the row's candidate list, not its status
+  line. Fixed at (n1)'s close-out. Rule: **an option that names a ROADMAP item quotes that row's
+  current status (open, closed, dropped) before pricing it.**
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -562,6 +567,17 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
+- 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
+  mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
+  (`mutants/claims/adjudications/T-OK1.json`). From then on the real-ledger test failed for every
+  later mutant it covered, so those mutants read "killed" whatever they changed: 23
+  `load_adjudications` mutants, among them dropping the sort keys its own comments call
+  load-bearing. The tally (609/626) looked clean, and so did `mutation_check`. A fresh-context
+  review found it by noticing an accepted-elsewhere encoding mutant reported killed here. Rule:
+  **a mutation run's harness must not let one mutant change another's tests' inputs. Tests get a
+  scratch default for every shared path a mutant could write to, and the checker fails on stray
+  files there.**
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; `design-C8.md` "U2 as frozen"): three parts of the
   design's sharpness instrument did not hold when tried before any λ, and none would have refused.
   (1) The design's power iteration, shifted to find the top *algebraic* eigenvalue, came back 4 %
@@ -1228,6 +1244,15 @@ the user asked why PR CI was so fast. The tests passed once run (770 passed,
 `ci.yml` on every push, the nightly step runs `!cancelled()`, `status.sh`
 falls back to the public API and exits 1 when it cannot see.
 
+2026-12-03: **#426–#436 sat in conflict with `main` after #422 merged, so none of them got a
+pull_request run.** GitHub starts no PR workflow for a conflicting branch. The push-triggered CI
+stayed green and `status.sh` printed only titles, so the Mutation workflow's last run was at
+#434's first commit, and #435's and #436's mutation counts (on the code that computes p-values)
+were local only. Found by `/challenge-pr` on #436, finding 1. STATE's hazards line already said
+to merge `main` into a conflicting branch, but nothing showed the conflict. Fixed: the stack was
+merged up from #426 (all clean after STATE's byte cap), and `status.sh` prints a "not mergeable"
+line. Rule: **after any merge to `main`, start step 2's "not mergeable" line is read as red.**
+
 2026-10-23: **#261 was red in the deps tier from its first push, through `/challenge-pr` and
 CodeRabbit.** Unit 5b added `fig5_count.svg`; `tests/test_trackC_figures.py` (marked `deps`)
 still listed four figures. `./scripts/check.sh` deselects `deps`, so it passed locally, and the
@@ -1256,10 +1281,21 @@ commits after it changed `status-C.md` without re-stamping the card. Each segmen
 progress note, not a Stop, so no one ran the check; `check.sh` also stops at the first stale file,
 so each fix showed the next. Found at U2's Stop; all four regenerated there. A registry edit runs
 the three renderers in the same commit; a mid-unit progress commit runs `check.sh` too.
+2026-12-02: `546def0` (#431) was pushed with `check.sh` red (a new test file had no tier marker).
+The command ran `check.sh; …; git commit … && git push`, so the check's exit status gated
+nothing. It was found from the printed output after the push and fixed in `92c5d55`. Rule: **the
+commit is chained on the check's own exit status (`check.sh && git commit`), never after `;`.**
 2026-11-18, again: `P-SCH2`–`6`'s registration (`87e996b`) was committed after only
 `tools/check_registry.py`, so the renderers went stale once more; caught by the next commit's
 `check.sh lint`, before any merge. A registration commit runs `./scripts/check.sh lint`, not the
 registry check alone.
+
+2026-12-02: **#421 was merged with five accepted, unfixed `/challenge-pr` findings** (its last
+comment said "do not merge before then"), as the top of an 11-PR stack merged in one go; the
+predicate gap it left on `main` (JSONL writers passing rule 11) was fixed after the fact in #422.
+The same session committed `eddd412` with a red `check.sh lint` (phase-card stale): the commit was
+chained after the lint with `;`, not `&&`. Rule: chain `check.sh && git commit`; a PR whose review
+is accepted but unanswered says so in its title (`[review unanswered]`), so a batch merge can see it.
 
 **The rule now.** At session start, `./scripts/status.sh` for `main` and the
 nightly smoke; a known red step must not gate the steps after it. Status: 📋
@@ -1269,6 +1305,18 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-02, C8′ (o) (`status-C.md` "C8′ (o) on one page"; `design-C8po.md` D3): the label's
+  word ("timing") rested on A-fade, an assumption the design called untestable here: "within an
+  arm, offset and age move together". The word also rested on a second assumption the design never
+  stated: age adds the same amount to every arm. Two things were missed. Across arms, the two
+  assumptions together bound the difference of rises, and the read's own per-state counts broke
+  that bound on one order. A fresh-context review found it (`/challenge-pr` on #428, finding 1).
+  The author's close-out page had written "nothing here chooses between them". And a no-overshoot
+  arm on the late arms' schedule (A0, on disk at 320 and 384) was found only at the close. The rule
+  earned the word, and the data contradict what it rests on. Rule: **when a label's word rests on
+  assumptions, the design writes them all out, then derives what each one, and their conjunction,
+  implies for the quantities the read will print, and lists the controls on disk that could test
+  them. "Not testable here" is written only after that.**
 - 2026-11-29, C8 U4 (`status-C.md` "C8 unit 4"; `design-C8.md` "U4 as frozen"): the producer's
   smoke run read real arm states (F¹ 0 and 4, both in V-a's range) before the freeze was pushed.
   The rule file had been written first and was not changed, so the exposure is disclosed, not
@@ -2303,6 +2351,16 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   bar). Rule: **before a falsifier is signed, score it on the calibration's replicate pairs, in
   both signs: it must fire on each no-effect pair whichever way its noise points, and never on the
   positive control; and say what it means in units of the control**.
+- 2026-12-02, C8′ (n1) U1 (`status-C.md` "C8′ (n1) unit 1"; `/challenge-pr` on #426, finding 2):
+  the read re-ran (m)'s three checks and the write-up said "checks pass". The checks read only
+  B_K↑, BKR, BKD and BKL, and all four were reused from U1c, so they re-stated U1c's numbers digit
+  for digit. None of the five new record sets entered a check, so they could not have failed. D1
+  (reuse U1c's S) was the cause; the design never asked which arms the gate touches after
+  reuse. The positive control on the new order (BKR − BKL_R, 5.6 per item) was free and was
+  described only after the review. Rule: **when a design reuses records, list the arms each check
+  reads; a check touching none of the new records is a re-statement, worded as one, and the new
+  records get a control of their own**. The same review found the "the order's shift" bar (R) was
+  set by the high-count recipe, not the read arms' (finding 1).
 
 ## 7. Literature found after the construction was built
 
@@ -2613,11 +2671,22 @@ so a cap above 31 kB still leaves the preview and the saved-file read (#413 revi
 real cut-off is unmeasured (a throwaway session-start hook, STATE Blocked 196, the user's). Rule:
 a cap must bound the quantity it exists for (here tokens and the cut), not a proxy the writer can
 route around (lines).
+2026-12-02 (#424, `/challenge-pr` finding 1): "cut at 31 kB" was STATE's size on a day a cut was
+seen, not a cut-off; Claude Code's hooks docs put it at 10,000 characters, per hook. The digest was
+first built to a 24 kB budget on the 31 kB figure, and today's 26.5 kB digest would still have been
+cut. Rule: **an observed size that was cut is an upper bound on the limit, not the limit**; look up
+the documented limit before designing to it.
 2026-12-02 (`claude/cost-attrib`, the carry ranking's first use, in tokens after `/challenge-pr`
 on #415): after the fixed context (21 % of the session's total), the top item was a probe of the
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
 session's context), 2.2× the next item, a doc read. Rule: **probe a size limit with output you
 discard** (`| wc -c`, or a file), never by printing the payload.
+2026-12-03 (`claude/coloc-ties`, #439): `state_slim blocked --apply` moved a STATE line that
+opened with the decided stub 205 and, chained by plain spaces, carried the open items 208 and 210;
+the split knew only " · " and line starts, and the dry run's 100-character preview hid the tail.
+Committed so (`e39e900`); restored after `/challenge-pr` on #439. Fixed: split after a closed
+stub's ")* " too, and refuse a move whose text holds a 2–3 digit "NN. **" opener. Rule: **a tool
+that moves text out of the handoff refuses an item it cannot bound, rather than moving too much.**
 
 ## 10. Tangents: interesting findings that hijack the plan
 
@@ -2652,6 +2721,47 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (CLAIM-B's and P-I1's pairing arm, `PROJECT.md` §3.99): #437 checked the arm's p
+  against `p_from_null` over a statistic it rebuilt with the arm's own expression,
+  `-np.mean(np.abs(...))`, so both dropped the same float-split ties and agreed. The module's
+  comments had met summation-order noise once (step 54000) and fixed only its all-constant case.
+  `P-I1`'s recorded p moved 0.8936 → 0.9545. Rule: **a reference for a statistic over
+  permutations is computed in exact arithmetic (`fractions`) on tied inputs, not in the code's
+  own floats; a copy that shares the arithmetic shares its defects.** Then the fixing session
+  called the old p "anti-conservative" from its disagreement with the exact count, and used that
+  to fix a registered gate's code without asking; `/challenge-pr` on #439 showed a permutation p
+  is valid for any fixed function of the pairing (H0 rejection 0.030 both ways): the defect was
+  order-dependence, and the fix only raises p, the same direction as Blocked 208. Rule: **"anti-
+  conservative" is a claim about P(p ≤ α) under H0; measure that, not the gap to another p.**
+- 2026-12-03 (the p-value copies, #437, `/challenge-pr` finding 1): #437 tested "the registered
+  p-values outside `core.nulls`" from the list #434's review gave, which was a list of examples,
+  and concluded "all four agree". The registry had two more (P-AB1, P-I3), and P-AB1 does not
+  agree: it counts its observation twice. P-ST1's listed copy was a diagnostic its gate does not
+  use. Rule: **a coverage claim ("every X") traces X from its source (here, `claims/registry.json`'s
+  active entries to each adjudicated line), not from a reviewer's or a doc's examples.**
+- 2026-12-03 (`core/nulls.py` under mutation testing, #434, `/challenge-pr` finding 1): to kill
+  the two-sided branch's mutants, #434 pinned `p_from_null(..., "two-sided")`'s output on a
+  five-draw null. The function centred on the draws' median, which is not exchangeable with the
+  observation, so it was anti-conservative (P(p ≤ 0.2) = 0.29 at n = 4). The test froze that as
+  correct, and its author saw nothing wrong, because a mutation test asks "does the suite notice a
+  change?", not "is the current output right?". Rule: **before a test pins a statistical
+  function's output, check the guarantee its docstring claims (here, validity under
+  exchangeability) on a case where the answer is known; pin that, not the value it happens to
+  return.** (`tools/math_checks/two_sided_centre.py`; fixed in `claude/nulls-two-sided`.)
+- 2026-12-02 (C8's numbers, #430, `/challenge-pr` finding 1): #428 and #429 described the late
+  rise as "more after larger overshoots", from B_K↑ 0.37 > BKM, BKX ≈ 0.17 > BKL 0.06. But BKM,
+  BKX and BKL are the same size, so the second step is early against late, not size. Two reviews
+  read past it, and it surfaced only when a claim had to name which keys it compares. Rule:
+  **an ordering across arms names the one factor that varies between each adjacent pair; when the
+  wording is put into a claim, it is split by factor.**
+- 2026-12-02 (C8′'s close-out, #429, `/challenge-pr` finding 1): on the user's "continue on
+  whatever's next", Claude took Blocked 199 (a) and marked 199 decided. But 199 said the
+  paper's word ("timing or age" against the rule's "timing") was the user's to settle, and
+  CLAUDE.md gives the user every disagreement. Claude believed (a) was right after #428's review,
+  so taking it felt like following the recommendation, not like settling a dispute. Rule: **a
+  delegation ("continue", "keep working") covers what to work on next, never a choice the item
+  itself reserves for the user; such a remnant stays open in Blocked, and the work proceeds
+  worded as the recommendation, with the alternative written beside it.**
 - 2026-11-23 (C4′ (e)+(g) U0, #366, `/challenge-pr` findings 1, 2): the design's control for
   ablating induction heads drew "20 random sets of 4, layer-matched, from heads with score < 0.2"
   without opening the head records. Those records were on disk. A0 had one such set, and three of
@@ -2930,6 +3040,12 @@ a wrong premise, the check inherits it.
   the user decided. Rule: **an option offered to the user is checked to be constructible with
   the design's own definitions (one draw, one head), and the argument against each alternative
   is tried against the recommended one.**
+- 2026-12-02 (#425, finding 1): Claude saw that P-SCH1–12 name `H-RESIST` while its ledger holds
+  only `P-A5`, called it a gap, and opened Blocked 198, a decision for the user. Each entry's
+  `evaluable: "measurement"` field and `claims/EVALUABILITY.md` already said that such entries
+  never enter an e-process. 198 was withdrawn within the hour. Rule: **before calling two files
+  inconsistent, read the field and the generated file that explain the relation**; a fresh
+  reviewer found it in one pass because it had no story to protect.
 
 **The rule now.** Every PR gets `/challenge-pr` (fresh context, intent and
 design, not lines) and the author answers each finding on the PR; the user
@@ -3282,6 +3398,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   so hashing the named file would not match. Each cost one more 24-min re-make. Rule: **a
   registered instrument names every file on the path from input to label, each hash labelled with
   what it covers, and no test reads the live registry**.
+- 2026-12-02, C8′ (n1) (#426). The reply to `/challenge-pr` said "I also replaced 'at least partly
+  that floor' with the multiplicative account" and "none is open from my side"; the sentence
+  stayed (the new paragraph was added below it), and CodeRabbit's ten findings on the same PR
+  had no reply. CodeRabbit flagged the sentence; the close-out fixed it and answered the ten.
+  Rule: **a reply that says "replaced X" greps the pushed tree for X first, and "none open"
+  counts every reviewer's threads, not only the one being answered.**
 
 ## 12. Deleted, then needed
 
