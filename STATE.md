@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-03 (**STATE rewritten**, `claude/state-1203`, stacked on #442: 39.5 → ≈ 9 kB, so the start hook can print it whole; the old file is verbatim in `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite"; a direction check added, Blocked 212 reordered paper-first, process proposal 213. **Overwrite this line; do not prepend.**)
+**Last updated:** 2026-12-03 (**STATE rewritten**, `claude/state-1203`, #443: 39.5 → < 9 kB, capped by lint so the start hook prints it whole once merged; old text verbatim in `docs/state_log.md`; a direction check; 212 reordered; 213, 214 proposed. **Overwrite this line.**)
 
 ## What this is
 
@@ -12,11 +12,11 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| What holds up | The energy break at 128–512 and the OV spectrum's repulsive turn at 1000–2000 (410m), read on every model (`paper/` §5); the anti-collapse force is global; per-cluster and per-head effects came out small (ROADMAP §1) |
-| The product | `trackC_writeup/paper/main.tex` (≈ 20k words, last edited 2026-11-26). C8/C8′'s §7 paragraph is drafted, not pasted (`draft-C8-paper.md`). Rewrite, venue, posting: yours (Blocked 103 (a)) |
-| Where 11-30 → 12-03 went | ≈ 35 PRs. C8′'s seven sub-items each narrowed one small effect (early above late, within one data-order re-shuffle). Then mutation testing of five `core/` modules, harness holes, review loops. None moved the paper text or the research question (forces on shared subspaces, a toy induction model: ROADMAP §7a S4′, unscheduled) |
-| Process cost | Each unit = PR + CodeRabbit + `/challenge-pr` + answers, often a follow-up PR; 20 PRs open, 17 stacked. Answering reviews of reviews is now a large share of units |
-| Recommended | (1) The paper first: figure 13 (116, decided), then a readiness pass. (2) The cheap decided items. (3) What lets a registered row score (P-I5's draft, P-ST1's check). (4) Research after the paper: the toy induction model and forces on subspaces. (5) **Stop** `changepoint_colocation`'s mutation slices and new C8′ items unless the paper needs them. (6) Process: Blocked 213 |
+| Holds up | The energy break at 128–512 and OV's repulsive turn at 1000–2000, on every model read (`paper/` §5); the anti-collapse force is global; per-cluster, per-head effects are small (ROADMAP §1) |
+| The product | `trackC_writeup/paper/main.tex` (≈ 20k words, last edited 2026-11-26); C8's §7 paragraph drafted, not pasted; rewrite, venue, posting yours (103 (a)) |
+| 11-30 → 12-03 | 52 PRs opened: C8′'s seven sub-items narrowed one small effect (within one re-shuffle), then mutation testing, harness holes, review loops (real finds: #435's p, #437's P-AB1). No paper text; the research question (forces on shared subspaces, a toy induction model, §7a S4′) untouched |
+| Process | Each unit = PR + CodeRabbit + `/challenge-pr` + answers; 21 PRs open, 18 stacked |
+| Proposed | The paper first, then research (214, yours); Claude's order: 212; stop the mutation slices and new C8′ items; process: 213 |
 
 ## Now
 
@@ -24,8 +24,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Active | Blocked 212's queue as reordered below; one unit at a time |
 | Last closed | C8′, 2026-12-02 (`status-C.md` "C8′ on one page"; `PROJECT.md` §3.98); the paper's word is "timing or age" (199 (a)) |
-| Paused / closed | B7′ (re-gate queued, 115 (b)); 1d paused 2026-10-06; 1e, Phase 10, Tracks N, T, S closed; candidates: ROADMAP §7–§8 |
-| Moved out | the 1e, 1d, B7′, C8′ and phase-review rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
+| Paused / closed | B7′ (re-gate queued); 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
 
@@ -43,8 +42,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
 - 158, 163–165. `paper/` §7's second C4 paragraph; Overleaf; training symmetry 163 (b′), (c), (d).
 - 210. (b) re-read P-I1 at K = 50, open; (c) decided, queued.
-- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1) figure 13's panels (116); (2) a paper readiness pass (compile, `paper_check`, the C8 paragraph on a branch for your cut, a code-and-data statement drafted); (3) P6-R2/R4 `notes` (5); (4) the read hook (4); (5) P-I5's re-registration drafted (2); (6) P-AB1's double count (208; P-AB1 cannot score before B0); (7) the tie-share refusal (210 (c)); (8) `evalues`: `from_record` as the replay path, `verify_ledger` checks alpha; (9) `p_value_p_t1` refuses (6); (10) P-ST1's readability check (41); (11) B7′'s plant and re-gate (115, ≈ 2 h GPU). **Dropped:** 210 (a)'s mutation slices (reopen if the module changes). **Done:** STATE's old rows out (196).
-- 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design or code a result reads; docs and housekeeping get CodeRabbit only. (b) At 5 open PRs Claude stops opening new ones and asks you to merge. (c) Leave as is. **Recommended: (a) and (b)**: reviews of review answers are a large share of units, and a 17-deep stack is reviewed by no one.
+- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1) figure 13's panels (116); (2) a paper readiness pass (compile, `paper_check`, the C8 paragraph on a branch for your cut, a code-and-data statement drafted); (3) P6-R2/R4 `notes` (5); (4) the read hook (4); (5) P-I5's re-registration drafted (2); (6) P-ST1's readability check (41); (7) P-AB1's double count (208; it cannot score before B0); (8) the tie-share refusal (210 (c)); (9) `evalues`: `from_record` replays, `verify_ledger` checks alpha; (10) `p_value_p_t1` refuses (6); (11) B7′'s re-gate (115, ≈ 2 h GPU). **Dropped:** 210 (a)'s mutation slices (reopen if the module changes). **Done:** STATE's old rows out (196).
+- 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. (b) At 5 open PRs Claude stops and asks you to merge. (c) As is. **Recommended: (a) and (b).**
+- 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).**
+- #424 would hide the Direction check (its digest keeps Now, Blocked, PRs). With STATE under the hook's cut (lint cap 9,000 bytes), **close #424** or add the section to its digest: yours.
 
 ## Open PRs and branches
 
@@ -55,9 +56,7 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 - Roadmap: `docs/ROADMAP.md` (Tracks A / B / C, §8 Track C candidates, §10 decisions); C2's December target dropped 2026-12-03 (yours).
 - Registry: 52 entries; one adjudication (P-A5, 2026-10-20); P-SCH1–12 are `measurement` rows scored in their notes (5 held, 7 failed); 16 of 52 can carry an e-value (`claims/EVALUABILITY.md`); CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: `core/evalues.py` 427/444, `adjudication.py` 608/626, `nulls.py` 355/367, `records.py` 247/249, `train_guard.py` 205/205; reasons in `tools/mutation_accepted.json`; history in `docs/state_log.md` "Mutation testing, per module". Parked: `populated`'s parent reason (#442).
-- Phases: `docs/PHASES.md` (cards); the reading pages: https://claude.ai/artifact/4XpsFmVMTegjjgQNKfw7uS (Phase 10), https://claude.ai/artifact/LqzqGbjs4A8xRgJxf5SDFN (since).
-- Literature: `docs/lit_ledger.md`; training symmetry: `MATH_TRAINING_SYMMETRY.md`.
-- Cost: `docs/cost_log.md` (a row per unit), `tools/session_cost.py`; run-and-watch goes to the `runner` agent.
+- Phase cards: `docs/PHASES.md`. Literature: `docs/lit_ledger.md`. Cost: `docs/cost_log.md`.
 - Carried TODOs (rank thresholds on the normed scale, per-head Fiedler, `beta_eff_per_head`, 1c/2d on artifacts, the energy PNGs' citation, `core/beta_eff.py`'s ×8 naming): the pre-rewrite copy, "Where things stand".
 - `results/p2d_pilot` (main tree) is quarantined: do not open.
 
@@ -76,11 +75,6 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Map (open only what the task needs)
 
-| need | file |
-|---|---|
-| Phase → directory | `INDEX.md` |
-| Phase detail, numbers, re-runs | `<phase>/status-N.md` |
-| History and the §3.x record | `PROJECT.md` via `docs/index/PROJECT.idx.md` (line ranges) |
-| What went wrong, the rule it produced | `LESSONS.md` |
-| STATE's old text, decided items | `docs/state_log.md` (grep it; never read whole) |
-| Writing a record / a trainer's stops | `core/records.write_record`; `core/train_guard.py` |
+Phases → `INDEX.md`; detail and re-runs → `<phase>/status-N.md`; history → `PROJECT.md` via
+`docs/index/PROJECT.idx.md`; rules' reasons → `LESSONS.md`; STATE's old text → `docs/state_log.md`
+(grep, never read whole); records → `core/records.write_record`, trainers → `core/train_guard.py`.

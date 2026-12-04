@@ -631,7 +631,7 @@ proposed, not decided.
 34. **After the parked `evalues` defects: what next?** (`STATE.md` Blocked 209, proposed 2026-12-03.) **Taken (b) 2026-12-03 on the user's delegation: `core/changepoint_colocation.py` toward mutation testing; its first find, the pairing arm's tie defect, fixed first (`PROJECT.md` §3.99).**
 35. **After the pairing arm's tie fix: what next?** (`STATE.md` Blocked 210, proposed 2026-12-03.) **(c) decided 2026-12-03, the user's: the arm refuses on a floor read from the observed null; (a), (b) open.**
 36. **The 2026-12-03 decisions' queue** (`STATE.md` Blocked 212; the user answered 19 Blocked questions at once, 2026-12-03). C2's mid-December target is dropped (Blocked 40's remnant, the user's): no fixed date.
-37. **The direction check** (`STATE.md` "Direction check", 2026-12-03, at the user's "make sure we're not just following blindly"). Blocked 212 is reordered paper-first: figure 13, then a paper readiness pass, then the cheap decided items, then what lets a registered row score. 210 (a)'s mutation slices are dropped, and new C8′ items wait unless the paper needs them. The toy induction model and forces on shared subspaces (§7a S4′) come after the paper. Process proposal: Blocked 213 (the user's).
+37. **The direction check** (`STATE.md` "Direction check", 2026-12-03, at the user's "make sure we're not just following blindly"). **Taken (Claude's own queue, overrulable):** Blocked 212 is reordered paper-first, and 210 (a)'s mutation slices are dropped. **Proposed, the user's:** the paper's finish line, with research (§7a S4′: the toy induction model, forces on shared subspaces) after it (Blocked 214, recommended (a)); process (Blocked 213).
 
 ## 11. What each phase gives the plan
 
