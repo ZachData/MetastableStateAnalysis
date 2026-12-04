@@ -228,3 +228,43 @@ def test_c8po_refuses_records_made_under_other_producers(tmp_path, monkeypatch):
     monkeypatch.setattr(co, "N1_SHA", recs[co.N1])
     with pytest.raises(co.C8poRefused, match=r"\(n1\)'s records were made under producers"):
         co.producers()
+
+
+def test_an_interrupted_raw_write_leaves_no_record(tmp_path, monkeypatch):
+    """A stop between the write and the rename leaves only a ``.tmp``, which the cache check never
+    reads (/challenge-pr on #442, finding 3)."""
+    import os
+    from trackC_writeup import c8pn as cn
+    f = tmp_path / "records" / "BKM" / "step320_k.json"
+
+    def stop(*a):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(os, "replace", stop)
+    with pytest.raises(KeyboardInterrupt):
+        cn._write_raw(f, {"e1c": [1.0]})
+    assert not f.exists() and f.with_suffix(".tmp").exists()
+
+
+def test_c8po_reads_the_new_arms_where_n1_found_them(tmp_path, monkeypatch):
+    """producers() takes each (n1) arm's root from the pinned reading's `ckpt` (#442, finding 1)."""
+    import hashlib
+    import json
+    from trackC_writeup import c8po as co
+    monkeypatch.setattr(co, "DATA", tmp_path)
+    now = co.read_deps()
+    S = {k: [0] for k in rn.TAUS}
+    u = {"deps": now, "S": {a: S for a in rn.ARMS_REUSED}, "inputs": {"library_hash": "h"}, "gated": list(rn.TAUS)}
+    n = {"deps": now, "code": "c", "S": {a: S for a in rn.ARMS_RECORD},
+         "ckpt": {a: str(tmp_path / "elsewhere" / a) for a in rn.ARMS_RECORD}}
+    shas = {}
+    for rel, body in ((rn.U1C, u), (co.N1, n)):
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(body))
+        shas[rel] = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+    (tmp_path / rn.U1C).parent.joinpath("inputs.json").write_text(json.dumps({"code": "u"}))
+    monkeypatch.setattr(rn, "U1C_SHA", shas[rn.U1C])
+    monkeypatch.setattr(co, "N1_SHA", shas[co.N1])
+    arms = co.producers()["arms"]
+    for a in rn.ARMS_NEW:
+        assert arms[a][2] == tmp_path / "elsewhere" / a

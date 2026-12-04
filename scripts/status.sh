@@ -2,7 +2,7 @@
 # scripts/status.sh — the start protocol's step 2 in three lines:
 # main CI, the nightly smoke, open PRs. Uses `gh` when it is installed and
 # authenticated; otherwise GitHub's public REST API through curl (this repo is
-# public, so no token is needed at ~3 calls per session).
+# public, so no token is needed at ~3 calls plus one per open PR, of 60 an hour).
 #
 # The fallback exists because cloud sessions have no `gh`: until 2026-09-29
 # this script printed "check by hand" and exited 0 there, so step 2 of the

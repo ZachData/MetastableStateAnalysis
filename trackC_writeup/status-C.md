@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (n2), (o′), (p), (q) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-03 · body `3224a0fd1e`
+- **Reviewed:** 2026-12-03 · body `40b8484b2c`
 <!-- /phase-card -->
 
 ## Units
@@ -209,7 +209,7 @@ bound" in `status-10.md`, the LESSONS 6 A0 / A-fade wording (rewritten at #428's
 **Fixed here:** the shared-step range is 0.1–0.6 (`c8po.shared` 0.098–0.621; X3_R at τ 3e-4 is
 the minimum), not 0.2–0.6, and "a third or less of the control" is dropped (0.62 against 1.51 is
 0.41), in this file, `PROJECT.md` §3.97 and ROADMAP; `val` both orders is 0.6–1.9, not 0.9–1.9;
-(n1)'s per-recipe multiple is about 1–5×, each pair against its own early recipe's shift (the 9×
+(n1)'s per-recipe multiple is 1.3× and 2.2× for M and M_R against BKM's shift, and none for X (BKX's shift is within noise; `/challenge-pr` on #442) (the 9×
 set M_R against BKX's); the card's open thread no longer lists (o) as unscheduled; (n1)'s re-run
 command reads into a scratch copy, since a re-read in place overwrites `c8po`'s pinned input;
 `c8pn` writes raw records atomically, `ka.json` carries `deps()` and `records` refuses on a change,
@@ -230,6 +230,12 @@ needs the plateau under half the window): pinned as a known miss by a test, and 
 first 16 updates' median and end near their minimum, so it did not bite. (3) Item 199 (b)'s
 endpoint rule (#428): moot, the user chose (a). (4) The draft's source table keeps values beside
 their keys: they are labelled copies for the reader, and `numbers check` covers the keys.
+**After `/challenge-pr` on #442:** `c8po` takes each (n1) arm's root from the pinned reading's
+`ckpt` and checks readability there; X gets no per-recipe multiple; an interrupted raw write is
+tested. `c8po read` re-run into scratch on today's code reproduces the pinned (o) `reading.json`
+but for `code` and the new `deps`. `c8pn_train`'s `hook.json` order and `meta.json` refusal are not
+tested (`train` needs CUDA and the A0 checkpoints), and `READ_DEPS` stays a strict hash: a comment
+edit to a producer refuses until re-pinned, as `c8pn.producers_ok` does.
 
 ## `c8pn`'s harness holes closed (2026-12-02)
 
@@ -504,9 +510,10 @@ contrasts are 0.4–0.8 of R, but R is an interval's end, not a shift: the two r
 shifts are 1.61 (B_K↑ − BKR) and 2.04 (BKD − BKR), and M_R's 1.93 [1.65, 2.23] sits between them.
 So "within" means *not shown to exceed one re-shuffle, and on BKR's order comparable to one*, not
 "less than one". The read arms' own order shifts are smaller (0.05–0.86), and against those the
-contrast is about 1–5× (each pair against its own early recipe's shift at τ 1e-4: M, M_R against
-BKM's 0.86, 1.3× and 2.2×; X, X_R against BKX's 0.22, 3.9× and 4.7×; BKL's 0.05, the shared late
-arm's, is not a divisor; the earlier "1–9×" set M_R against BKX's shift, CodeRabbit on #427); that bar is post hoc, one draw per recipe, and below the same-order re-run
+contrast is 1.3× (M) and 2.2× (M_R) its own early recipe's shift (BKM's 0.86, τ 1e-4). X gets no
+multiple: BKX's shift, 0.22 [0.09, 0.35], is within re-run noise, so the ratio spans ≈ 3–11× over
+its interval (`/challenge-pr` on #442, finding 2). BKL's 0.05, the shared late arm's, is not a
+divisor. The earlier "1–9×" set M_R against BKX's shift (CodeRabbit on #427). That bar is post hoc, one draw per recipe, and below the same-order re-run
 spread for BKX and BKL (finding 2), so it is described only. Across runs: with each order
 one replicate of the contrast, M t = 3.8 and X t = 11 on 1 df (p ≈ 0.16, 0.06; post hoc), so two
 orders do not show "early beats late across runs" at a conventional level, and M and X share BKL,
@@ -605,7 +612,7 @@ interaction (an association; nothing here separates it from other order effects)
 **Which bar "within" means** (`/challenge-pr` on #426, finding 1). R is the order shift of the
 B_K↑ recipe, whose arms count 4–6 per item. The read arms count 0.5–2.5, and each now has its own
 other-order twin: BKM 0.86, BKX 0.22, BKL 0.05. Against those per-recipe shifts, early − late is
-about 1–5× its own early recipe's shift (paired as in "C8′ (n1) on one page"), not 0.4–0.8 R. The shifts grow with the count, so a multiplicative order effect
+1.3× (M) and 2.2× (M_R) BKM's shift, and no multiple for X (paired as in "C8′ (n1) on one page"), not 0.4–0.8 R. The shifts grow with the count, so a multiplicative order effect
 also accounts for the interaction, with or without the floor. R_n stays as read (R fixed before
 records). The per-recipe shift is a post hoc bar from one draw per recipe, so it is described only.
 

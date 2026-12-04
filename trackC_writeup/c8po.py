@@ -74,7 +74,10 @@ def producers() -> dict:
     u1c_dir = DATA / Path(rn.U1C).parent
     u1c_code = json.loads((u1c_dir / "inputs.json").read_text())["code"]
     out = {a: (u1c_dir, u1c_code, cm.CKPT[a], u1c["S"][a]) for a in rn.ARMS_REUSED}
-    out.update({a: (DATA / Path(N1).parent, n1["code"], cn.CKPT[a], n1["S"][a]) for a in rn.ARMS_RECORD})
+    # (n1)'s arms from where (n1)'s read found them (its `ckpt`), so a `c8pn --root` run reads here
+    # too (/challenge-pr on #442, finding 1); the default root otherwise
+    out.update({a: (DATA / Path(N1).parent, n1["code"], Path(n1.get("ckpt", {}).get(a, cn.CKPT[a])),
+                    n1["S"][a]) for a in rn.ARMS_RECORD})
     return {"arms": out, "library_hash": u1c["inputs"]["library_hash"], "gated": u1c["gated"]}
 
 
@@ -82,10 +85,11 @@ def counts(root: Path, code: str, ck: Path, arm: str, items, taus) -> dict:
     """C[τ]: (items, 6) per-state outside counts, columns in ``ro.steps(arm)`` order."""
     from core.metrics import energy_violation_severity
     from trackC_writeup import c8pk_rules as pk
-    from trackC_writeup import c8pn as cn
+    from core import train_guard as tg
     st = ro.steps(arm)
     for s in st:
-        cn.readable(arm, s)          # a new arm's step needs a clean finish (/challenge-pr on #432, finding 2)
+        if arm in rn.ARMS_NEW:       # a new arm's step needs a clean finish (/challenge-pr on #432, finding 2),
+            tg.check_readable(ck, s)  # at the root its records name (#442, finding 1)
     C = {k: np.zeros((len(items), len(st)), int) for k in taus}
     for j, it in enumerate(items):
         for i, s in enumerate(st):

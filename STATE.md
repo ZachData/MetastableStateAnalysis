@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-03 (**CodeRabbit across #427–#441** (`claude/cr-1203`, stacked on #441; your "fix prs"): 46 inline findings checked at the stack's tip; already fixed, fixed here, or answered with why not (`status-C.md` "CodeRabbit across #427–#441"); the shared-step range is 0.1–0.6, not 0.2–0.6. Before it: **your answers to 19 Blocked questions recorded** (`claude/decisions-1203`, stacked on #440): 2, 3, 4, 5, 6, 12, 13, 41, 80, 115, 116, 199, 208, 211 decided (verbatim texts to `docs/state_log.md`), remnants of 39, 40, 196, 210 (c) and the two `evalues` items; the preflight rule is in `CLAUDE.md`; Claude's queue is Blocked 212. Before it: #440 (record schemas, 551 mutants left), #439 (the pairing arm's ties, §3.99). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
+**Last updated:** 2026-12-03 (**CodeRabbit across #427–#441** (`claude/cr-1203`, stacked on #441; your "fix prs"): 46 inline findings checked at the stack's tip; already fixed, fixed here, or answered with why not (`status-C.md` "CodeRabbit across #427–#441"); the shared-step range is 0.1–0.6, not 0.2–0.6. Before it: your 19 answers (#441), `docs/state_log.md`. **#442 merges with #441**: stopping at #441 leaves `main` with the uncorrected ranges. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 ## What this is
 

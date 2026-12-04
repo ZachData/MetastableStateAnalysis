@@ -258,7 +258,7 @@ def main(argv=None) -> int:
     found = problems(states, diffs, accepted, contexts)
     found += [f"mutants/claims/adjudications/{f}: written during the run, so later mutants' "
               f"real-ledger tests may have failed for it (kills not trustworthy); "
-              f"delete mutants/ and fix the writer" for f in stray_ledger_files()]
+              f"delete mutants/ and fix the writer" for f in stray]
     n_killed = sum(s == "killed" for s in states.values())
     print(f"mutation_check: {n_killed}/{len(states)} killed, "
           f"{len(diffs)} survived, {len(found)} problem(s)")
