@@ -3165,6 +3165,186 @@ existed, and its prediction failed.
 
 ---
 
+## 3.101 P-ST1's gate, at its registered α, reads only cells with raw ER just under 69.3; neither the ratio table nor the α plateau transferred to real spectra (2026-12-04)
+
+**Question** (Blocked 41 (a), the user's: `P-ST1` goes to the first-registration decision after
+its free readability check). B-pre (`p7_motifs/status-7.md` "B-pre") judged `P-ST1` readable by
+the ratio `dim U_pos` / raw effective rank and a ratio-to-rate table measured on small flat
+synthetic clouds. **Done** on each real cell's own singular values, with U_pos / U_neg placed
+synthetically (aligned: the most favourable; random: an H0 reference), 40 pairs per cell, an exact
+rank-one fast path checked against `steering_gate.pair_statistic`. Tier 1; nothing injected into a
+real activation, nothing scored.
+
+| | v1, 7 prompts × 3 steps × 24 layers | long passages, 8 × 3 × 24 |
+|---|---|---|
+| cells with ratio ≤ 2 | 5 | 75 |
+| aligned informative pairs | 675 of 20,160 (19 cells, ratio ≥ 5.12) | 116 of 23,040 (4 cells, ratio ≥ 7.49) |
+| cells informative at ratio ≤ 4 | 0 of 187 | 0 of 455 |
+| random informative pairs | 11 of 20,160 | 0 of 23,040 |
+
+**Mechanism** (`/challenge-pr` on #450; `tools/math_checks/p_st1_er_threshold.py`): an arm orthogonal
+to the cloud adds a share q = f²/(1+f²) of the variance (α = f × spread), and ER rises iff raw ER <
+exp(h(q)/q), 69.3 at the gate's f = 0.2. The informative cells (raw ER 62–69) are exactly those under
+it. An α sweep on 72 v1 cells: 63 read at some f, each in a window 0.01–0.03 wide that moves with
+its ER; no single f reads more than 19, and 0.2 reads 4. So neither B-pre's ratio table nor the gate's
+α plateau (0.17–0.24, rate 1.0 on the calibration clouds) holds on real spectra, and the long passages
+lower the ratio by raising ER, moving cells further above 69.3. `P-ST1` measures ER at the injection
+layer, so its outcome is fixed by geometry (ER against the threshold, the cloud against U_pos),
+computable from stored activations and projectors. It is not the cheap readable candidate B-pre took
+it for; the real placement on 410m is not read (parked).
+Records `data/phase7/p_st1_readability_2026-12-04.json`, `..._long_2026-12-04.json`,
+`data/phase7/p_st1_alpha_sweep_2026-12-04.json`; producer
+`tools/run/p_st1_readability.py`. Detail and re-run: `p7_motifs/status-7.md` "`P-ST1`'s
+readability from the real spectra".
+
+---
+
+## 3.100 The pairing arm refuses when most pairings tie the observation; P-I1 now reads INSUFFICIENT with no p (2026-12-04)
+
+**The rule** (the user's, Blocked 210 (c), 2026-12-03; placed after seeing `P-I1`'s real run and
+labelled so in the code and in every arm record, `TIE_SHARE_RULE`): in `paired_colocation_arm`
+(CLAIM-B's mutual arm, `P-I1`'s gate), when the share of pairings whose statistic equals the
+observation exceeds α, the arm returns its full record with no p, `tie_share_refused` and a
+`reason`; `combine_arms` then gives no p, and the gate reads INSUFFICIENT. A return, not a raise,
+so the centroids, floor and tie count stay on the record.
+
+**It cannot change a verdict.** Both p's count the observation's ties (in the sampled regime too,
+since the identity pairing is draw 0), so tie share ≤ min(p, p_reciprocal); a share above α means
+both p's are above α, already INSUFFICIENT, and so is any max over arms holding it. Strict `>`:
+at share = α a p can still equal α and reject. Tested on 150 random inputs each at 6 (exhaustive)
+and 8 units (sampled) over five α (`tests/test_changepoint_colocation.py` `TestTieShareRefusal`).
+
+| measured | before | after |
+|---|---|---|
+| `P-I1` real run, K = 100 (`claims/audits/p_i1_real_run.json`) | p 0.9545 / reciprocal 1.0 | **no p**: 1,910 of 2,001 tie; INSUFFICIENT; distance 2.018, floor 0.0005 unchanged |
+| forming axis vs measured B (`claims/audits/p_i1_attainable_floor.json`) | p 0.9545 | **no p**, same share; record key "do not co-locate" → `co_location_not_shown_on_the_raw_series` |
+| calibration (`claims/calibration/changepoint_colocation.json`, schema 2) | — | 10 of 300 (independent) and 9 of 300 (common trend) refused at 8 units; 0 at 16, 24; rejection rates unchanged |
+| CLAIM-B / P-I1 dry run (`claims/audits/claim_b_p_i1_dry_run.json`), grid feasibility (`claims/calibration/claim_b_grid_feasibility.json`) | — | re-written; only the module hashes moved |
+
+**Why the shares are large.** When one side's locations mostly lie below the other's,
+|a − b| = b − a for most pairings, so the statistic barely depends on the pairing: on random jump
+indices at 7 units on CLAIM-B's sweep, 867 of 4,000 inputs are refused. On `P-I1`'s axis the
+behavioural rise leads the relay by about 2 log-steps at almost every head, so that is the case.
+
+**A correction to §3.99, found re-running its producer.** §3.99's table says the calibration
+rates were "identical" after the tie fix; the record had not been rewritten since `73f566c`. Its
+rejection column is unchanged, but at 8 units the reciprocal column moved (independent 0.0433 →
+0.0367, common trend 0.0333 → 0.0300, reversed 0.9833 → 0.9800) and `mean_p` by < 0.002. All of
+that comes from §3.99's fix: with this refusal disabled (α = 1) the same rates come back. No
+verdict or registered number reads that column. `status-7.md` "Corrections received".
+
+**Open (Blocked 216, the user's; `/challenge-pr` on #449, finding 1).** The adjudication paths
+write a ledger entry only when a p exists, so a tie-refused run on the registered sweep now writes
+none, where before it would have entered with a calibrated e. The older refusals depend only on
+the two sides' location sets, the same under every pairing; this one depends on the observed
+pairing, so the omission is outcome-dependent. The reviewer's simulation: mean e under a lagged
+null 0.790 → 0.887 at 8 units, ≈ 0 change at 12 and 20, never above 1. Nothing is adjudicated
+today (`P-I1` is not in the ledger).
+
+---
+
+## 3.99 CLAIM-B's and P-I1's pairing arm broke ties by rounding, so its p depended on the order the units were listed in; P-I1's recorded p moves (2026-12-03)
+
+**Found** on the way into mutation testing (`core/changepoint_colocation.py`, ROADMAP §10
+item 34), reading the arm. `paired_colocation_arm` computed each pairing's statistic as
+`-np.mean(np.abs(ca - cb[p]))` and counted `stats >= observed` exactly. A pairing that ties the
+observation as a real number (it swaps units that share a location, or crosses two pairs whose
+gaps add to the same total) sums the same terms in another order and lands an ulp either side,
+so whether it counts depends on the listing order. Tied centroids are the usual case on a 19–25
+checkpoint grid. **The old p was still valid** (a permutation p is, for any fixed function of the
+pairing; H0 rejection at α 0.05 on 800 tied draws: 0.030 before and after, `/challenge-pr` on
+#439): this is a defect of reproducibility, not of size. Counting every tie only raises p.
+
+| measured | before | after |
+|---|---|---|
+| one tied input (7 units, exhaustive) listed in 40 orders | p 0.524, 0.533 or 0.857 | 0.857 in every order = the exact rational count |
+| tied draws at 7 units (300) where p differed from the exact count | 84 | 0 |
+| calibration (`claims/calibration/changepoint_colocation.json`, continuous) | rates | identical |
+| `P-I1` real run, K = 100 (`claims/audits/p_i1_real_run.json`) | p 0.8936 / reciprocal 0.8931 | **0.9545 / 1.0** |
+| `P-I1` forming axis vs measured B side (`claims/audits/p_i1_attainable_floor.json`) | p 0.420 | **0.9545** |
+
+**Fix:** centroids equal to `LOCATION_DECIMALS` (9, the classes `pairing_floor_report` already
+counted ties in) are one location for the invariance check, the floor and the statistic alike;
+`_pairing_statistic` writes each |a − b| as signed inputs and sums them with `math.fsum`, the
+exact value rounded once, so equal real values give the same double and every pairing whose real
+statistic is ≥ the observation counts. Tested against exact rationals and over unit orders
+(`tests/test_changepoint_colocation.py`). The old code reproduces both committed `P-I1` numbers on
+the same inputs, so the move is the fix alone.
+
+**What it changes.** No verdict: `P-I1` stays INSUFFICIENT, its mean distance (2.02 log-steps)
+and floor unchanged; CLAIM-B has no real run. On `P-I1`'s real axis (and on the raw forming axis)
+1,910 of 2,001 pairings tie the observation exactly and none exceed it, so the arm's null is
+nearly the observation there and cannot reject whatever the data (Blocked 210 (c)); the old
+rounding had split those ties into a p near 0.89 on both sides. §3.7's "not quotable" (0.14 at
+K = 50, 0.89 at K = 100) was measured with that rounding in; K = 50 is not re-run (the relay null
+is ~40 min). `test_pvalue_copies.py` (#437) agreed with the arm because it rebuilt the statistic
+in the same float arithmetic (`LESSONS.md` 11). Changing a registered gate's code was not put to
+the user first, on a premise ("anti-conservative") the review disproved: Blocked 211.
+`status-7.md` "Corrections received".
+
+---
+
+## 3.98 Track C's C8′ closed: a large early movement of the weights sets off the transient; an early overshoot at the late one's size leaves more violations in every run read, by no more than one data-order re-shuffle shown, and still at equally old steps (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ on one page"** holds the table of its seven sub-items
+((a)+(b), (h), (j), (k), (m), (n1), (o); §3.91–§3.97). 70m, one run per arm; tier 1 except P-SCH11
+and P-SCH12, both registered and falsified. Closed on the user's "continue on whatever's next";
+writing only. The paper's word is not decided here (Blocked 199, the user's).
+
+- **What it leaves the paper.** C8's sufficiency (an early overshoot sets the transient off,
+  P-SCH10) stands. "Must it be early" is answered only as: early above late in every run read, on
+  two data orders, by a quarter to a third of the full overshoot's excess, not shown beyond one
+  re-shuffle. At equally old steps early is still above; whether that excludes age rests on two
+  assumptions that the read's counts contradict, post hoc, on one order (§3.97). The draft is
+  worded "timing or age", with the "timing"-with-provisos swap beside it, for the user.
+- **Not done.** Across-run replication, seed spread, 410m. Candidates (c)–(g), (i), (n2), (o′),
+  and the new (p) dose curve and (q) loss read, stay unscheduled in ROADMAP §8 C8′.
+
+---
+
+## 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data orders, but the assumptions that would make this "not age" are contradicted by the read's own counts on one order; the wording stays "timing or age" (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (o) on one page"** holds the numbers. 70m, `val`'s 256 items,
+records on disk (no forward pass); tier 1, post hoc; rule pushed before the read.
+
+- **The question.** (m) and (n1) read the late arm 32 updates older than the early one, so
+  "early above late" was timing or age. At steps 320, 336 and 352 both are equally old.
+- **The read.** On both orders and both scales early is still above late there (0.1–0.6 per item,
+  `c8po.shared`, sign only; below the full overshoot's 0.90–1.51, under one re-shuffle's 0.84). By the
+  rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends
+  (A-fade) and age adds alike to every arm (additive age; unstated in the design).
+- **Why the word does not follow.** Every arm's count falls after its overshoot, then rises again
+  50–100 updates later; more after the full overshoot than the smaller early ones, and more early
+  than late at the same size. Under both assumptions, the early
+  arm's rise from 320 to 352 can exceed the late arm's by at most the late arm's count at 320. A
+  post hoc per-item check (`/challenge-pr` on #428) breaks that bound on B_K↑'s order at every τ,
+  but not on BKR's. So on one of the two orders the label needed, A-fade or additivity fails, and
+  the paper's wording stays "timing or age". The A0 read (ROADMAP §8 C8′ (o′)) measures age only
+  under additivity. Nothing here reaches `pythia-410m`.
+
+---
+
+## 3.96 Track C's C8′ (n1) closed: re-trained on a second data order, the early overshoot at the late arm's size again leaves more energy violations than the late one; the sign holds on both orders, and the size is not shown to exceed one re-shuffle (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)"** holds the numbers. 70m,
+C4's harness, one run per arm on each of two data orders; library `val`, 256 items; tier 1.
+
+- **The question.** §3.95 left "early above late" on one data order: its item test is conditional
+  on each run. (n1) re-trained the three read arms on BKR's permutation and read both orders'
+  pairs with (m)'s statistic, cells and bar R, all unchanged.
+- **The read.** Both orders read "early above late" on both scales at every τ, each pair within R.
+  The lean (≈ 60 %) said so.
+- **Which bar.** R is the far end of the full overshoot's data-order interval. The contrast is
+  not shown to exceed it, and on BKR's order it is comparable to one re-shuffle's mean shift, so
+  the paper's wording is "not shown to exceed", not "less than". BKR's order raises the
+  higher-count arms' counts more; the low-count arms' shifts are within same-order re-run spread.
+- **What it does not show.** That early beats late across runs (two orders as two replicates,
+  1 df, post hoc, do not reach a conventional level). Whether BKR's order is typical; timing
+  against age (the late arm is read 32 updates older; ROADMAP §8 C8′ (o), CPU seconds on records
+  on disk); seed spread. Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one in these runs, by about as much as one re-shuffle of the data order moves the count; the registered prediction that it exceeds the data-order bar is falsified (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)"** holds the numbers. 70m,
@@ -6264,7 +6444,7 @@ that is also the most causally load-bearing head in the model.
 **2. The matcher does not, and the ordering is inverted.** 70m's only strong
 same-token matcher is **`L0H3` at 0.906 / 0.957** — as high as `L7H8`'s 0.934 —
 but it sits in **layer 0**, *upstream* of the relay, and its catalogue effect is
-**−0.839**: ablating it *improves* the readout. A layer-0 head cannot compose;
+**−0.839**: ablating it *improves* the readout (zero-ish catalogue; under `mean` it is +2.744, `p8_scale_ladder/status-8.md` Corrections 2026-12-04). A layer-0 head cannot compose;
 it matches on the embedding directly. So 70m solves same-token matching off the
 embeddings at the bottom of the network while 410m does it seven layers up
 through a relay, and **the relay → matcher ordering that defines the 410m

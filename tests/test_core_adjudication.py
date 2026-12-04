@@ -35,7 +35,7 @@ from core.adjudication import (
     registry_entry,
     verify_ledger,
 )
-from core.evalues import calibrate, log_calibrate
+from core.evalues import EProcess, calibrate, log_calibrate
 
 
 # ---------------------------------------------------------------------------
@@ -57,6 +57,18 @@ def _entry(pid, claim="H-TEST", evaluable="e-value", relevance=1.0, status="acti
     if status == "dormant":
         d["dormant_reason"] = "instrument archived (test fixture)"
     return d
+
+
+@pytest.fixture(autouse=True)
+def _default_ledger_is_scratch(request, tmp_path, monkeypatch):
+    """Every test but the real-ledger read sees a scratch default ledger, so a mutant that writes to
+    the default directory (x_adjudicate__mutmut_165, 167) cannot leave a record that a later
+    mutant's run then trips over, which made every later mutant read "killed" (/challenge-pr on
+    #433, finding 1)."""
+    if request.node.name == "test_real_ledger_verifies":
+        return
+    import core.adjudication as _adj
+    monkeypatch.setattr(_adj, "ADJUDICATIONS_DIR", tmp_path / "_default_ledger")
 
 
 @pytest.fixture
@@ -286,7 +298,7 @@ class TestLedger:
     def test_replay_keeps_a_non_default_alpha_and_kappa(self, registry, ledger):
         """
         `claim_process` and `verify_ledger` rebuild through
-        `EProcess(alpha=<registry alpha>)` + `add(kappa=<record kappa>)`. At
+        `EProcess.from_record` with the registry alpha and each record kappa. At
         the defaults (0.05, 0.5) a replay that dropped either would still
         agree with the record. At p = 0.012, kappa 0.3 gives e ~ 6.6 and
         kappa 0.5 gives ~ 4.6, either side of 1/alpha = 5, so each decides.
@@ -303,12 +315,46 @@ class TestLedger:
         assert verify_ledger(ledger, registry) == []
         # Each record's own kappa is replayed, not the registry's current one,
         assert verify_ledger(ledger, {**registry, "kappa": 0.5}) == []
-        # while alpha is the registry's current one. A changed alpha is caught
-        # only where it flips a stored decision, as at 0.05 here; nothing
-        # compares the record's stored alpha (STATE, Parked).
-        assert any("claim_decision_after" in p
-                   for p in verify_ledger(ledger, {**registry, "alpha": 0.05}))
-        assert verify_ledger(ledger, {**registry, "alpha": 0.3}) == []
+        # while alpha is the registry's current one, and every record's stored
+        # alpha is compared with it (STATE 212 (9)): caught where it flips a
+        # stored decision (0.05) and where it does not (0.3).
+        at_05 = verify_ledger(ledger, {**registry, "alpha": 0.05})
+        assert any("claim_decision_after" in p for p in at_05)
+        assert any("stored alpha 0.2" in p for p in at_05)
+        assert [p for p in verify_ledger(ledger, {**registry, "alpha": 0.3})] == [
+            "T-OK1: stored alpha 0.2 != the registry's 0.3; alpha is frozen once anything "
+            "is adjudicated (a change is a new ledger, not an edit of stored records)"]
+
+    def test_a_record_without_alpha_is_a_problem(self, registry, ledger):
+        adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
+        f = ledger / "T-OK1.json"
+        rec = json.loads(f.read_text())
+        del rec["alpha"]
+        f.write_text(json.dumps(rec))
+        assert any("no stored alpha" in p for p in verify_ledger(ledger, registry))
+
+    def test_replay_goes_through_from_record(self, registry, ledger, monkeypatch):
+        """`claim_process` and `verify_ledger` replay only through
+        `EProcess.from_record` (STATE 212 (9)); its input carries no stored
+        e-value, so a hand-edited one cannot survive the reload."""
+        adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
+        adjudicate("T-OK2", 0.4, ["h"], registry=registry, adjudications_dir=ledger)
+        seen = []
+        real = EProcess.from_record.__func__
+
+        def spy(cls, record):
+            seen.append(record)
+            return real(cls, record)
+        monkeypatch.setattr(EProcess, "from_record", classmethod(spy))
+        proc = claim_process("H-TEST", ledger, registry)
+        assert proc.E == pytest.approx(calibrate(0.02) * calibrate(0.4))
+        assert len(seen) == 1 and seen[0]["alpha"] == registry["alpha"]
+        assert [set(e) for e in seen[0]["experiments"]] == [
+            {"prediction_id", "p_value", "kappa"}] * 2
+        del seen[:]
+        assert verify_ledger(ledger, registry) == []
+        assert seen and all(set(e) == {"prediction_id", "p_value", "kappa"}
+                            for r in seen for e in r["experiments"])
 
     def test_verify_clean_ledger(self, registry, ledger):
         adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
@@ -454,3 +500,261 @@ class TestRealRegistry:
             e = registry_entry(pid)
             assert e.claim == "H-BRIDGE", pid
             assert e.status == "active", pid
+
+
+# ---------------------------------------------------------------------------
+# Mutation gaps (2026-12-02, STATE Blocked 203 (a)): each test below kills
+# mutants of core/adjudication.py that survived the first `mutmut run` on it.
+# The equivalent ones are in tools/mutation_accepted.json with their reasons.
+# ---------------------------------------------------------------------------
+
+import core.adjudication as adj
+from core.evalues import DEFAULT_ALPHA, DEFAULT_KAPPA
+
+
+def _bare(**over):
+    """A registry with no alpha / kappa / relevance_threshold, so the module defaults are read."""
+    return {"predictions": [_entry("T-OK1", **over)]}
+
+
+class TestMutationGaps:
+
+    def test_load_registry_default_path_and_message(self, tmp_path, monkeypatch):
+        reg = adj.load_registry()                     # the real registry, by default
+        assert reg == json.loads(adj.REGISTRY_PATH.read_text(encoding="utf-8"))
+        missing = tmp_path / "nope.json"
+        with pytest.raises(AdjudicationRefused, match=f"registry not found at {missing}"):
+            adj.load_registry(missing)
+        p = tmp_path / "r.json"
+        p.write_text(json.dumps({"alpha": 0.2}), encoding="utf-8")
+        assert adj.load_registry(p) == {"alpha": 0.2}
+
+    def test_registry_alpha_reads_the_registry_or_the_default(self, monkeypatch):
+        monkeypatch.setattr(adj, "load_registry", lambda: {"alpha": 0.2})
+        assert adj.registry_alpha() == 0.2
+        monkeypatch.setattr(adj, "load_registry", lambda: {})
+        assert adj.registry_alpha() == DEFAULT_ALPHA
+
+    def test_registry_entry_fields_and_defaults(self):
+        reg = {"predictions": [{k: v for k, v in _entry("T-OK1").items()
+                                if k not in ("null_construction", "status")}]}
+        e = registry_entry("T-OK1", reg)
+        assert (e.id, e.statement, e.h0) == ("T-OK1", "T-OK1 statement", "T-OK1 null")
+        assert e.null_construction == "" and e.status == "active" and e.dormant_reason == ""
+        with pytest.raises(AdjudicationRefused):
+            registry_entry("T-OK1", {})               # no predictions at all: refused, not a TypeError
+
+    def test_hash_artifact_and_hash_artifacts(self, tmp_path):
+        import hashlib
+        a, b = tmp_path / "a.bin", tmp_path / "b.bin"
+        a.write_bytes(b"x" * 5000)
+        b.write_bytes(b"")
+        assert hash_artifact(a, chunk_size=7) == hashlib.sha256(b"x" * 5000).hexdigest()
+        assert adj.hash_artifacts([a, b]) == [hashlib.sha256(b"x" * 5000).hexdigest(),
+                                              hashlib.sha256(b"").hexdigest()]
+
+    def test_record_path_default_dir(self):
+        assert adj._record_path("T-OK1") == adj.ADJUDICATIONS_DIR / "T-OK1.json"
+
+    def test_claim_process_defaults_and_other_claims(self, registry, ledger):
+        adjudicate("T-OTHERCLAIM", 0.01, ["h"], registry=registry, adjudications_dir=ledger)
+        adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
+        rec = json.loads((ledger / "T-OK1.json").read_text())
+        rec.pop("kappa")
+        (ledger / "T-OK1.json").write_text(json.dumps(rec))
+        proc = claim_process("H-TEST", ledger, _bare())
+        assert proc.claim == "H-TEST" and proc.alpha == DEFAULT_ALPHA
+        assert [a.prediction_id for a in proc.adjudications] == ["T-OK1"]   # past another claim's record
+        assert proc.adjudications[0].kappa == DEFAULT_KAPPA
+        assert claim_process("H-TEST", ledger).alpha == adj.registry_alpha()   # the real registry by default
+
+    def test_all_claim_processes_passes_its_registry(self, ledger):
+        reg = {"alpha": 0.2, "predictions": [_entry("T-OK1", claim="H-SYNTH")]}
+        procs = all_claim_processes(ledger, reg)
+        assert set(procs) == {"H-SYNTH"} and procs["H-SYNTH"].alpha == 0.2
+        assert all_claim_processes(ledger, {}) == {}
+
+    def test_adjudicate_defaults_record_and_file(self, tmp_path):
+        reg = _bare()
+        reg["predictions"][0]["statement"] = "S ≥ 1"
+        d = tmp_path / "deep" / "adjudications"           # parents created
+        rec = adjudicate("T-OK1", 0.01, [], {"run": 1}, registry=reg, adjudications_dir=d)
+        assert rec["kappa"] == DEFAULT_KAPPA and rec["alpha"] == DEFAULT_ALPHA
+        assert rec["test_name"] == "" and rec["run_manifest"] == {"run": 1}
+        assert rec["statement"] == "S ≥ 1" and rec["h0"] == "T-OK1 null"
+        assert rec["notes"] == ("NO ARTIFACT HASHES RECORDED: gate rule 3 (artifact reuse by a "
+                                "later-registered prediction) cannot be checked for this adjudication.")
+        assert rec["adjudicated_at"].endswith("+00:00")
+        text = (d / "T-OK1.json").read_text(encoding="utf-8")
+        assert text == json.dumps(rec, indent=2, ensure_ascii=False) + "\n" and "S ≥ 1" in text
+        rec2 = adjudicate("T-OK2", 0.01, [], registry={"predictions": [_entry("T-OK2")]},
+                          adjudications_dir=d, notes="hand note", dry_run=True)
+        assert rec2["notes"].startswith("hand note NO ARTIFACT HASHES RECORDED: gate rule 3")
+        rec3 = adjudicate("T-OK2", 0.01, ["h"], registry={"predictions": [_entry("T-OK2")]},
+                          adjudications_dir=d, dry_run=True)
+        assert rec3["notes"] == ""
+
+    def test_adjudicate_relevance_floor_default_and_boundary(self, ledger):
+        at = {"predictions": [_entry("T-OK1", relevance=0.6)]}
+        adjudicate("T-OK1", 0.01, ["h"], registry=at, adjudications_dir=ledger)   # at the floor: allowed
+        below = {"predictions": [_entry("T-OK2", relevance=0.59)]}
+        with pytest.raises(AdjudicationRefused, match="floor r0=0.6"):
+            adjudicate("T-OK2", 0.01, ["h"], registry=below, adjudications_dir=ledger)
+
+    def test_withdrawn_reason_is_quoted(self, ledger):
+        e = _entry("T-OK1", status="withdrawn")
+        e["withdrawn_reason"] = "retired in a test"
+        with pytest.raises(AdjudicationRefused, match="reason on record: retired in a test\n"):
+            adjudicate("T-OK1", 0.01, ["h"], registry={"predictions": [e]}, adjudications_dir=ledger)
+        e.pop("withdrawn_reason")
+        with pytest.raises(AdjudicationRefused, match="reason on record: \n"):
+            adjudicate("T-OK1", 0.01, ["h"], registry={"predictions": [e]}, adjudications_dir=ledger)
+
+    def test_adjudicate_reads_the_real_registry_by_default(self, ledger):
+        with pytest.raises(AdjudicationRefused, match="no entry in claims/registry.json"):
+            adjudicate("T-NOT-IN-THE-REAL-REGISTRY", 0.01, ["h"], adjudications_dir=ledger)
+
+    def test_verify_ledger_defaults_messages_and_continue(self, registry, ledger):
+        adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
+        adjudicate("T-OK2", 0.03, ["h"], registry=registry, adjudications_dir=ledger)
+        for pid in ("T-OK1", "T-OK2"):
+            rec = json.loads((ledger / f"{pid}.json").read_text())
+            rec.pop("kappa")
+            (ledger / f"{pid}.json").write_text(json.dumps(rec))
+        assert verify_ledger(ledger, {**_bare(), "kappa": 0.5,
+                                      "predictions": registry["predictions"]}) == []
+        reg = {"predictions": [_entry("T-OK2")]}          # T-OK1 is no longer registered
+        probs = verify_ledger(ledger, reg)
+        assert "T-OK1: adjudicated but not in the registry" in probs
+        assert not any(p.startswith("T-OK2: stored e_value") for p in probs)  # T-OK2 still checked after it
+        assert verify_ledger(ledger, {}) == ["T-OK1: adjudicated but not in the registry",
+                                             "T-OK2: adjudicated but not in the registry"]
+
+    def test_verify_ledger_names_the_stored_decision(self, registry, ledger):
+        adjudicate("T-OK1", 1e-6, ["h"], registry=registry, adjudications_dir=ledger)
+        rec = json.loads((ledger / "T-OK1.json").read_text())
+        rec["claim_decision_after"] = "hand-edited"
+        (ledger / "T-OK1.json").write_text(json.dumps(rec))
+        assert any("claim_decision_after 'hand-edited' does not match" in p
+                   for p in verify_ledger(ledger, registry))
+
+    def test_close(self):
+        inf = float("inf")
+        assert adj._close(inf, inf) and adj._close(-inf, -inf)
+        assert not adj._close(inf, -inf) and not adj._close(inf, 5.0) and not adj._close(5.0, inf)
+        assert not adj._close(0.0, 0.5)
+        assert adj._close(0.0, 1e-13) and not adj._close(0.0, 1e-11)
+
+    def test_main_status_and_verify(self, monkeypatch, capsys):
+        from core.evalues import EProcess
+        p = EProcess(claim="H-X", alpha=0.05)
+        monkeypatch.setattr(adj, "all_claim_processes", lambda: {"H-X": p})
+        assert adj.main([]) == 0
+        out = capsys.readouterr().out.splitlines()
+        assert out[0] == f"{'claim':<12} {'n':>3} {'log E':>10} {'E':>12}  decision"
+        assert out[1] == "-" * 60
+        assert out[2] == f"{'H-X':<12} {0:>3} {p.log_E:>10.4f} {p.E:>12.4g}  -- not adjudicated --"
+        p.add(prediction_id="P1", p_value=0.01, kappa=0.5)
+        adj.main([])
+        assert capsys.readouterr().out.splitlines()[2].endswith(p.decision())
+        monkeypatch.setattr(adj, "verify_ledger", lambda: ["bad one"])
+        monkeypatch.setattr(adj, "load_adjudications", lambda: [{}, {}])
+        assert adj.main(["--verify"]) == 1
+        assert capsys.readouterr().out == "ERROR   bad one\n\nledger: 1 problem(s) across 2 adjudication(s)\n"
+        monkeypatch.setattr(adj, "verify_ledger", lambda: [])
+        assert adj.main(["--verify"]) == 0
+        assert capsys.readouterr().out == "\nledger: 0 problem(s) across 2 adjudication(s)\n"
+
+    def test_hash_artifact_stops_at_end_of_file(self, monkeypatch):
+        """A reader that refuses reads past EOF: a loop that does not stop at b'' fails fast (kills
+        the sentinel mutants that would otherwise only time out)."""
+        import hashlib
+        import io
+
+        class Once(io.BytesIO):
+            eof_reads = 0
+
+            def read(self, n=-1):
+                assert n not in (None, -1), "read in chunks, not the whole file at once"
+                b = super().read(n)
+                if not b:
+                    Once.eof_reads += 1
+                    if Once.eof_reads > 1:
+                        raise AssertionError("read past end of file again")
+                return b
+
+        monkeypatch.setattr(adj, "open", lambda p, mode: Once(b"y" * 10), raising=False)
+        assert hash_artifact(Path("ignored"), chunk_size=3) == hashlib.sha256(b"y" * 10).hexdigest()
+
+    def test_registry_alpha_falls_back_when_the_registry_cannot_be_read(self, monkeypatch):
+        def boom():
+            raise AdjudicationRefused("unreadable")
+        monkeypatch.setattr(adj, "load_registry", boom)
+        assert adj.registry_alpha() == DEFAULT_ALPHA
+
+    def test_registry_entry_reads_null_construction_when_present(self, registry):
+        assert registry_entry("T-OK1", registry).null_construction == "permutation over the matched baseline"
+
+    def test_adjudicate_reads_a_non_default_relevance_floor(self, ledger):
+        reg = {"relevance_threshold": 0.7, "predictions": [_entry("T-OK1", relevance=0.65)]}
+        with pytest.raises(AdjudicationRefused, match="floor r0=0.7"):
+            adjudicate("T-OK1", 0.01, ["h"], registry=reg, adjudications_dir=ledger)
+
+    def test_adjudicate_writes_to_the_default_ledger_dir(self, tmp_path, monkeypatch):
+        monkeypatch.setattr(adj, "ADJUDICATIONS_DIR", tmp_path / "default_ledger")
+        adjudicate("T-OK1", 0.01, ["h"], registry={"predictions": [_entry("T-OK1")]})
+        assert (tmp_path / "default_ledger" / "T-OK1.json").is_file()
+
+    def test_adjudicate_reads_the_default_registry_path(self, tmp_path, ledger, monkeypatch):
+        """registry=None reads REGISTRY_PATH (pointed at a scratch registry; /challenge-pr on #433)."""
+        p = tmp_path / "registry.json"
+        p.write_text(json.dumps({"predictions": [_entry("T-OK1")]}), encoding="utf-8")
+        monkeypatch.setattr(adj, "REGISTRY_PATH", p)
+        rec = adjudicate("T-OK1", 0.5, ["h"], adjudications_dir=ledger, dry_run=True)
+        assert rec["prediction_id"] == "T-OK1" and not any(ledger.iterdir())
+
+    def test_main_help_and_status_flag(self, monkeypatch, capsys):
+        with pytest.raises(SystemExit):
+            adj.main(["--help"])
+        raw = capsys.readouterr().out
+        assert "Inspect or verify the falsification ledger." in [l.strip() for l in raw.splitlines()]
+        out = " ".join(raw.split())
+        assert " recompute every claim's E from the records and report disagreements --status " in out
+        assert "--status print each claim's e-process" in out and out.endswith("e-process")
+        monkeypatch.setattr(adj, "all_claim_processes", lambda: {})
+        assert adj.main(["--status"]) == 0
+
+    @staticmethod
+    def _write(d, name, **rec):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / f"{name}.json").write_text(json.dumps(rec), encoding="utf-8")
+
+    def test_load_adjudications_orders_by_time_then_index_then_id(self, tmp_path):
+        """Each key decides when the earlier ones tie, against the file order (found on a clean
+        mutmut run after #433's review: the polluted run had marked all of these killed)."""
+        ids = lambda d: [r.get("prediction_id", "<none>") for r in load_adjudications(d)]
+        t1, t2 = "2026-01-01T00:00:00.000001+00:00", "2026-01-01T00:00:00.000002+00:00"
+        a = tmp_path / "a"                                  # time decides, against file order
+        self._write(a, "1", prediction_id="A", adjudicated_at=t2, claim_sequence_index=0)
+        self._write(a, "2", prediction_id="B", adjudicated_at=t1, claim_sequence_index=0)
+        assert ids(a) == ["B", "A"]
+        b = tmp_path / "b"                                  # same time: the index decides
+        self._write(b, "1", prediction_id="A", adjudicated_at=t1, claim_sequence_index=1)
+        self._write(b, "2", prediction_id="B", adjudicated_at=t1, claim_sequence_index=0)
+        assert ids(b) == ["B", "A"]
+        c = tmp_path / "c"                                  # a missing index counts as 0
+        self._write(c, "1", prediction_id="A", adjudicated_at=t1, claim_sequence_index=1)
+        self._write(c, "2", prediction_id="B", adjudicated_at=t1)
+        assert ids(c) == ["B", "A"]
+        d = tmp_path / "d"                                  # same time and index: the id decides
+        self._write(d, "1", prediction_id="B", adjudicated_at=t1, claim_sequence_index=0)
+        self._write(d, "2", prediction_id="A", adjudicated_at=t1, claim_sequence_index=0)
+        assert ids(d) == ["A", "B"]
+        e = tmp_path / "e"                                  # a missing time sorts first
+        self._write(e, "1", prediction_id="A", adjudicated_at=t1)
+        self._write(e, "2", prediction_id="B")
+        assert ids(e) == ["B", "A"]
+        f = tmp_path / "f"                                  # a missing id sorts first
+        self._write(f, "1", prediction_id="B", adjudicated_at=t1)
+        self._write(f, "2", adjudicated_at=t1)
+        assert ids(f) == ["<none>", "B"]
