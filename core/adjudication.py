@@ -520,11 +520,18 @@ def verify_ledger(
             )
         # A record stores the alpha its decision was taken at. A registry alpha changed since
         # re-reads every stored decision; before this check it was caught only where it
-        # flipped one (0.05 -> 0.2 passed silently).
-        if "alpha" not in rec or not _close(float(rec["alpha"]), alpha):
+        # flipped one (0.05 -> 0.2 passed silently). So once a record exists, alpha is frozen:
+        # changing it is a new ledger, not an edit of stored records (which is the tampering
+        # this check catches). A missing alpha is a problem, not a default: `adjudicate`
+        # always writes it. A missing kappa is replayed at the default instead, and a record
+        # whose e-value was computed at another kappa fails the e-value check below.
+        if "alpha" not in rec:
+            problems.append(f"{pid}: the record has no stored alpha; `adjudicate` always writes one")
+        elif not _close(float(rec["alpha"]), alpha):
             problems.append(
-                f"{pid}: stored alpha {rec.get('alpha')!r} != the registry's {alpha}; "
-                f"every stored decision was taken at the record's alpha"
+                f"{pid}: stored alpha {rec['alpha']!r} != the registry's {alpha}; "
+                f"alpha is frozen once anything is adjudicated (a change is a new ledger, "
+                f"not an edit of stored records)"
             )
         expected_e = calibrate(float(rec["p_value"]), float(rec.get("kappa", DEFAULT_KAPPA)))
         if not _close(expected_e, float(rec["e_value"])):

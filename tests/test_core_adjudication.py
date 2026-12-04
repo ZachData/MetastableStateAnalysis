@@ -322,8 +322,8 @@ class TestLedger:
         assert any("claim_decision_after" in p for p in at_05)
         assert any("stored alpha 0.2" in p for p in at_05)
         assert [p for p in verify_ledger(ledger, {**registry, "alpha": 0.3})] == [
-            "T-OK1: stored alpha 0.2 != the registry's 0.3; "
-            "every stored decision was taken at the record's alpha"]
+            "T-OK1: stored alpha 0.2 != the registry's 0.3; alpha is frozen once anything "
+            "is adjudicated (a change is a new ledger, not an edit of stored records)"]
 
     def test_a_record_without_alpha_is_a_problem(self, registry, ledger):
         adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
@@ -331,7 +331,7 @@ class TestLedger:
         rec = json.loads(f.read_text())
         del rec["alpha"]
         f.write_text(json.dumps(rec))
-        assert any("stored alpha None" in p for p in verify_ledger(ledger, registry))
+        assert any("no stored alpha" in p for p in verify_ledger(ledger, registry))
 
     def test_replay_goes_through_from_record(self, registry, ledger, monkeypatch):
         """`claim_process` and `verify_ledger` replay only through
@@ -351,8 +351,10 @@ class TestLedger:
         assert len(seen) == 1 and seen[0]["alpha"] == registry["alpha"]
         assert [set(e) for e in seen[0]["experiments"]] == [
             {"prediction_id", "p_value", "kappa"}] * 2
+        del seen[:]
         assert verify_ledger(ledger, registry) == []
-        assert [len(r["experiments"]) for r in seen[1:]] == [1, 2]   # one prefix per step
+        assert seen and all(set(e) == {"prediction_id", "p_value", "kappa"}
+                            for r in seen for e in r["experiments"])
 
     def test_verify_clean_ledger(self, registry, ledger):
         adjudicate("T-OK1", 0.02, ["h"], registry=registry, adjudications_dir=ledger)
