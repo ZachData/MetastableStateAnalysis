@@ -20,6 +20,15 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
+  `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
+  zero-ish catalogue, and under `mean` (the mode §3.15 requires at 70m, and P-I5's) it is
+  +2.744. The same docs called `L0H3` "the matcher", and Blocked 2 offered "a new
+  registration on `L0H3`" from that word: nobody had compared it with P-I5's text ("an
+  induction head") or its pair set (`ids[key−1] == ids[query−1]`, not `L0H3`'s same-token
+  pattern). The user decided on the option as written. Rule: **an ablation number names its
+  mode; an option that retargets a registered test quotes the test's statement and pair set
+  beside the new target.**
 - 2026-12-03 (the user's Q&A, Blocked 13): STATE had said since 2026-10-04 that 2412.09080 was
   "still needed", and I asked the user for it; the PDF and the LaTeX source had been in the main
   tree's `docs/readings/` all along. Sessions work in `../Mets-work`, and a worktree holds no

@@ -22,7 +22,7 @@
   - `design-7.md` carries "cone collapse is universal" from a 1b result that 1b says not to cite — `p1b_hemisphere/status-1b.md`
   - `P-I5`'s target `L3H6` was chosen as 70m's `L7H8` analogue, but 70m has no relay-fed matcher (its matcher is `L0H3`, layer 0) — `p8_scale_ladder/status-8.md` "The self-repair chain at 70m"
 - **Registry:** nine `H-BRIDGE` rows, all `active`, none adjudicated. `P-I1` e-value, real run recorded, INSUFFICIENT; `P-ST1`, `P-AB1`, `P-I3` e-value, built, calibrated, unrun (`P-AB1` and `P-I3` have no known-answer dry run); `P-I5` needs-null with a gate and a real-run record, parked; since 2026-09-29 every P-I5 loop reads its calibrated 8 prompts (`p_i5_gate.p_i5_battery`, hash `e77b5528f536`, refuses on a change), not the live battery, and `run_7.py` refuses a live text that does not reproduce the run's `tokens.txt` (finding 9); `P-I2`, `P-I4`, `P-I7` nothing built; `P-SA1` instrument frozen — `claims/EXPERIMENTS.md`
-- **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 8@8cc3fb223c
+- **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 8@433fbe92e5
 - **Feeds:** none
 - **Open threads:**
   - The rotational channel is not wired: `U_S`/`U_A` absent and `real_frac`/`imag_frac` NaN in every table — `p7_motifs/status-7.md` "Build order"
@@ -31,9 +31,9 @@
   - `P-ST1`, `P-AB1`, `P-I3` each need a sweep meeting its own pre-computed requirement — `claims/EVALUABILITY.md`
 - **After Phase 10:**
   - `P-ST1`'s informative rate on a synthetic cloud with the real spectrum, and its ratio on the long passages *(free)*
-  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29)
+  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29). Decided 2026-12-03: re-register on `L0H3`; drafted 2026-12-04 with three problems for the user (the statement's "induction head", a pair set `L0H3` does not couple, the layer-0 readout) — `p7_motifs/draft-P-I5-L0H3.md`
   - Wire the rotational channel from 2b's Schur blocks and rebuild the tables (forward pass: `run_7.py`, about 16 min per checkpoint × 19)
-- **Reviewed:** 2026-12-03 · body `0f9d56c6c9`
+- **Reviewed:** 2026-12-04 · body `0f9d56c6c9`
 <!-- /phase-card -->
 
 **Registered predictions (9):** e-value — `P-ST1` (`steering_gate.py`),
