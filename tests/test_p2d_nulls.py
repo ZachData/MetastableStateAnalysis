@@ -294,3 +294,34 @@ class TestWiring:
         adjudicate_p_t1_from_results(results, n_perm=200, adjudicate=True,
                                      adjudications_dir=tmp_path)
         assert {r["prediction_id"] for r in load_adjudications()} == before
+
+
+def test_p_t1_refuses_heads_with_no_bandwidth_scan_naming_them():
+    """Blocked 6 (the user's, 2026-12-03): a head with no scan is refused, not skipped, so a
+    run without scans cannot read as "0 candidates"; `None` (scan ran, did not settle) is
+    still counted, not refused."""
+    from p2d_operator_activation.table1_predictions import MissingBandwidthScan
+    good = [_head(True, 3) for _ in range(4)] + [_head(False, 2) for _ in range(4)]
+    bare = [{"row2_candidate": True, "layer": 5, "head": 2, "modality": {"trimodal": True}},
+            {"row2_candidate": False, "layer_name": "L7", "head": 0, "stability": {}},
+            {"row2_candidate": False}]
+    with pytest.raises(MissingBandwidthScan, match=r"3 of 11 head\(s\) have none: L5H2, L7H0, results\[10\]"):
+        p_value_p_t1(good + bare, n_perm=50)
+    with pytest.raises(ValueError):                    # catchable as the ValueError it is
+        p_value_p_t1(bare[:1], n_perm=50)
+    out = p_value_p_t1(good + [_head(True, None)], n_perm=50)
+    assert out["n_undetermined"] == 1
+
+
+def test_p_t1_refuses_empty_and_unclassified_input():
+    """#452's review: an empty list and a head with no row-2 classification were answered
+    as results ("0 candidates", a silent control); both now refuse. All-undetermined says so."""
+    from p2d_operator_activation.table1_predictions import MissingBandwidthScan
+    with pytest.raises(MissingBandwidthScan, match="no heads at all"):
+        p_value_p_t1([], n_perm=50)
+    bad = [_head(True, 3), {"layer": 3, "head": 1, "stability": {"stable_n_modes": 2}}]
+    with pytest.raises(ValueError, match=r"1 of 2 head\(s\) have none: L3H1"):
+        p_value_p_t1(bad, n_perm=50)
+    out = p_value_p_t1([_head(True, None), _head(False, None)], n_perm=50)
+    assert out["p_value"] is None and out["n_undetermined"] == 2
+    assert "every head is undetermined" in out["reason"]

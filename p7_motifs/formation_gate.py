@@ -263,7 +263,8 @@ def p_value_p_i1(steps: Sequence[float],
         return out
 
     out.update({k: comb[k] for k in
-                ("p_value", "p_reciprocal", "n_arms", "binding_arm", "rule", "arms")})
+                ("p_value", "p_reciprocal", "n_arms", "binding_arm", "rule", "arms",
+                 "reason")})
     out.update(gate_verdict(comb["p_value"], comb["p_reciprocal"], alpha))
     return out
 

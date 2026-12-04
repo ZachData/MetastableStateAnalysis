@@ -54,6 +54,27 @@ def test_allows_bounded_read(big_md):
     assert _hook({"file_path": str(big_md), "offset": 100, "limit": 300}) is None
 
 
+def test_denies_a_bounded_window_of_long_lines(tmp_path):
+    """A line cap does not bound bytes (#447's /challenge-pr: 400 lines of
+    docs/state_log.md were 211 KB). 50 lines of 2 KB: 30 of them are 60 KB."""
+    p = tmp_path / "LONG.md"
+    p.write_text(("y" * 1999 + "\n") * 50, encoding="utf-8")
+    out = _hook({"file_path": str(p), "offset": 1, "limit": 30})
+    assert out["hookSpecificOutput"]["permissionDecision"] == "deny"
+    assert "KB" in out["hookSpecificOutput"]["permissionDecisionReason"]
+    assert _hook({"file_path": str(p), "offset": 41, "limit": 30}) is None  # 10 lines, 20 KB
+    assert _hook({"file_path": str(p), "limit": 10}) is None
+
+
+def test_settings_register_the_hook():
+    """The wiring itself: nothing else notices if the entry is dropped (#447, finding 2)."""
+    settings = json.loads((REPO / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    entries = settings["hooks"]["PreToolUse"]
+    cmds = [h["command"] for e in entries if e.get("matcher") == "Read" for h in e["hooks"]]
+    assert any("scripts/hooks/guard_large_read.py" in c for c in cmds), cmds
+    assert HOOK.is_file()
+
+
 def test_allows_small_doc_and_code(tmp_path, big_md):
     small = tmp_path / "small.md"
     small.write_text("# hi\n", encoding="utf-8")
