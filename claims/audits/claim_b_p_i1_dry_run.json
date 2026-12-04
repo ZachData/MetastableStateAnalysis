@@ -5,7 +5,7 @@
   "_not": "not evidence about Pythia and not an adjudication. The series are synthetic; what is being checked is the gate.",
   "generated_by": "python3 -m tools.dry_run_claim_b_p_i1 --write",
   "construction_file": "core/changepoint_colocation.py",
-  "construction_sha256": "e41a9eda04d700a7e6d2d30e8d3a9c235fd8ce046c6443861e29b957767b9bd9",
+  "construction_sha256": "8b6ab32f765d45e38bc5400d43f1d3900dd1e0f21315c067a232bc9894b456f9",
   "formation_gate_file": "p7_motifs/formation_gate.py",
   "formation_gate_sha256": "17e3884991e429dc422add593772c0325784de4929d3fa5f06c7ff54b83270ba",
   "alpha": 0.05,
@@ -749,25 +749,29 @@
         "h0_family": "both series change nowhere",
         "reject_conditional_on_emission": 0.065,
         "refused_rate": 0.0,
-        "n_emitted": 200
+        "n_emitted": 200,
+        "n_tie_share_refused": 0
       },
       {
         "h0_family": "one series changes nowhere",
         "reject_conditional_on_emission": 0.045,
         "refused_rate": 0.0,
-        "n_emitted": 200
+        "n_emitted": 200,
+        "n_tie_share_refused": 0
       },
       {
         "h0_family": "both change, independent onsets",
         "reject_conditional_on_emission": 0.055,
         "refused_rate": 0.0,
-        "n_emitted": 200
+        "n_emitted": 200,
+        "n_tie_share_refused": 0
       },
       {
         "h0_family": "both change early (common trend)",
         "reject_conditional_on_emission": 0.05,
         "refused_rate": 0.0,
-        "n_emitted": 200
+        "n_emitted": 200,
+        "n_tie_share_refused": 0
       }
     ],
     "range": [
@@ -782,5 +786,5 @@
     "max_absolute_difference": 0.0,
     "agrees": true
   },
-  "elapsed_seconds": 155.5
+  "elapsed_seconds": 157.7
 }

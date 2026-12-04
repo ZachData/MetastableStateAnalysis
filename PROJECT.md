@@ -3199,6 +3199,14 @@ rejection column is unchanged, but at 8 units the reciprocal column moved (indep
 that comes from §3.99's fix: with this refusal disabled (α = 1) the same rates come back. No
 verdict or registered number reads that column. `status-7.md` "Corrections received".
 
+**Open (Blocked 216, the user's; `/challenge-pr` on #449, finding 1).** The adjudication paths
+write a ledger entry only when a p exists, so a tie-refused run on the registered sweep now writes
+none, where before it would have entered with a calibrated e. The older refusals depend only on
+the two sides' location sets, the same under every pairing; this one depends on the observed
+pairing, so the omission is outcome-dependent. The reviewer's simulation: mean e under a lagged
+null 0.790 → 0.887 at 8 units, ≈ 0 change at 12 and 20, never above 1. Nothing is adjudicated
+today (`P-I1` is not in the ledger).
+
 ---
 
 ## 3.99 CLAIM-B's and P-I1's pairing arm broke ties by rounding, so its p depended on the order the units were listed in; P-I1's recorded p moves (2026-12-03)

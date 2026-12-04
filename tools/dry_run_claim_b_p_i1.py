@@ -801,7 +801,7 @@ def p_i1_unaffected(rng, alpha: float, reps: Optional[int] = None) -> dict:
             ("both change, independent onsets", "random", "random"),
             ("both change early (common trend)", "early", "early"),
     ):
-        hits = refused = 0
+        hits = refused = tied = 0
         for _ in range(n):
             a = series(a_kind, steps, N_UNITS, rng, NOISE_SD)
             b = series(b_kind, steps, N_UNITS, rng, NOISE_SD)
@@ -812,8 +812,12 @@ def p_i1_unaffected(rng, alpha: float, reps: Optional[int] = None) -> dict:
             except ColocationRefused:
                 refused += 1
                 continue
-            if r["p_value"] is None:        # tie-share refusal (210 (c))
-                refused += 1
+            # A tie-share refusal (Blocked 210 (c)) reaches the null and is a
+            # non-rejection (both p's > alpha): emitted, not refused, as
+            # `tools/calibrate_changepoint_colocation.py` counts it. Dropping
+            # it from the denominator would overstate the rejection rate.
+            if r["p_value"] is None:
+                tied += 1
                 continue
             hits += int(r["p_value"] <= alpha)
         emitted = n - refused
@@ -823,6 +827,7 @@ def p_i1_unaffected(rng, alpha: float, reps: Optional[int] = None) -> dict:
                 (hits / emitted) if emitted else None,
             "refused_rate": refused / n,
             "n_emitted": emitted,
+            "n_tie_share_refused": tied,
         })
     se = float(np.sqrt(alpha * (1 - alpha) / n))
     z = _two_sided_z(CHECK_FAMILY_ALPHA, len(rows))

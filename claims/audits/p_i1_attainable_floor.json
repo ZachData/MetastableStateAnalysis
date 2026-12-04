@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "_what_this_is": "step 1 of EVALUABILITY.md's order \u2014 the attainable floor \u2014 for P-I1's relay-count null, run before the control exists.",
-  "generated_utc": "2026-12-04T19:22:06Z",
+  "generated_utc": "2026-12-04T19:38:38Z",
   "seed": 20260824,
   "alpha": 0.05,
   "registered_sweep": [
@@ -26,7 +26,7 @@
     143000
   ],
   "registered_relay_owner": "matcher",
-  "construction_sha256": "e41a9eda04d700a7e6d2d30e8d3a9c235fd8ce046c6443861e29b957767b9bd9",
+  "construction_sha256": "8b6ab32f765d45e38bc5400d43f1d3900dd1e0f21315c067a232bc9894b456f9",
   "formation_gate_sha256": "17e3884991e429dc422add593772c0325784de4929d3fa5f06c7ff54b83270ba",
   "formation_curve_sha256": "577129639169d4ffd0250bad1961c11eda37bd330eb25dada1026ed20f615ee9",
   "inputs": {
@@ -73,7 +73,7 @@
         "reached_the_pairing_null": true,
         "refused_by_tie_share": true,
         "tie_share": 0.9545227386306847,
-        "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. The null is then mostly the observation itself: both p's are at least the tie share, so neither direction can reject whatever the data, and the p this arm would report measures how many pairings the grid's tied locations leave indistinguishable, not the data. INSUFFICIENT with no p. Rule placed 2026-12-03 after seeing P-I1's real run (1,910 of 2,001 tied; Blocked 210 (c)); it only relabels an INSUFFICIENT.",
+        "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. Both p's are at least the tie share, so neither direction can reject on these locations. The statistic is unsigned: when one side's locations mostly lie on one side of the other's, most pairings give the same sum, so it cannot tell this pairing from the others. A lead or lag shared by most units can be real; this arm does not test it. INSUFFICIENT with no p (TIE_SHARE_RULE; it only relabels an INSUFFICIENT).",
         "attainable_floor": 0.0004997501249375312,
         "mean_distance_log_step": 2.0155838180431034
       }

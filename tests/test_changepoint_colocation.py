@@ -495,7 +495,8 @@ class TestTieShareRefusal:
         assert r["floor"]["attainable_floor"] < 0.05     # not the floor's refusal
         assert r["tie_share_refused"] is True
         assert r["p_value"] is None and r["p_reciprocal"] is None
-        assert "4320 of 5040" in r["reason"] and "210 (c)" in r["reason"]
+        assert "4320 of 5040" in r["reason"] and "TIE_SHARE_RULE" in r["reason"]
+        assert "1,910" not in r["reason"]      # P-I1's own counts live in the rule
         assert r["tie_share_rule"] == C.TIE_SHARE_RULE
         # the rest of the record stays
         assert len(r["centroids_a_step"]) == 7 and r["mean_distance_log_step"] > 0

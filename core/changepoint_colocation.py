@@ -1543,13 +1543,13 @@ def paired_colocation_arm(steps: Sequence[float],
         reason = (
             f"arm {arm_name!r}: {n_tying} of {n_draws} pairings "
             f"({tie_share:.4f}) give exactly the observed statistic, above "
-            f"alpha={alpha}. The null is then mostly the observation itself: "
-            f"both p's are at least the tie share, so neither direction can "
-            f"reject whatever the data, and the p this arm would report "
-            f"measures how many pairings the grid's tied locations leave "
-            f"indistinguishable, not the data. INSUFFICIENT with no p. "
-            f"Rule placed 2026-12-03 after seeing P-I1's real run (1,910 of "
-            f"2,001 tied; Blocked 210 (c)); it only relabels an INSUFFICIENT.")
+            f"alpha={alpha}. Both p's are at least the tie share, so neither "
+            f"direction can reject on these locations. The statistic is "
+            f"unsigned: when one side's locations mostly lie on one side of "
+            f"the other's, most pairings give the same sum, so it cannot tell "
+            f"this pairing from the others. A lead or lag shared by most units "
+            f"can be real; this arm does not test it. INSUFFICIENT with no p "
+            f"(TIE_SHARE_RULE; it only relabels an INSUFFICIENT).")
         p_greater = p_less = None
 
     return {

@@ -1,6 +1,6 @@
 {
   "prediction": "P-I1",
-  "written_at": "2026-12-04T13:19:21-0600",
+  "written_at": "2026-12-04T13:38:38-0600",
   "relay_owner": "matcher",
   "n_replicates": 100,
   "seed": 20260904,
@@ -92,7 +92,7 @@
     },
     "p_value": null,
     "p_reciprocal": null,
-    "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. The null is then mostly the observation itself: both p's are at least the tie share, so neither direction can reject whatever the data, and the p this arm would report measures how many pairings the grid's tied locations leave indistinguishable, not the data. INSUFFICIENT with no p. Rule placed 2026-12-03 after seeing P-I1's real run (1,910 of 2,001 tied; Blocked 210 (c)); it only relabels an INSUFFICIENT.",
+    "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. Both p's are at least the tie share, so neither direction can reject on these locations. The statistic is unsigned: when one side's locations mostly lie on one side of the other's, most pairings give the same sum, so it cannot tell this pairing from the others. A lead or lag shared by most units can be real; this arm does not test it. INSUFFICIENT with no p (TIE_SHARE_RULE; it only relabels an INSUFFICIENT).",
     "n_arms": 1,
     "binding_arm": "mutual",
     "rule": "intersection-union max (unanimity in both directions)",
@@ -118,7 +118,7 @@
         "tie_share": 0.9545227386306847,
         "tie_share_refused": true,
         "tie_share_rule": "tie_share = #{pairings whose statistic == observed} / n_pairings; > alpha: INSUFFICIENT, no p (Blocked 210 (c), placed 2026-12-03 after seeing P-I1's real run)",
-        "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. The null is then mostly the observation itself: both p's are at least the tie share, so neither direction can reject whatever the data, and the p this arm would report measures how many pairings the grid's tied locations leave indistinguishable, not the data. INSUFFICIENT with no p. Rule placed 2026-12-03 after seeing P-I1's real run (1,910 of 2,001 tied; Blocked 210 (c)); it only relabels an INSUFFICIENT.",
+        "reason": "arm 'mutual': 1910 of 2001 pairings (0.9545) give exactly the observed statistic, above alpha=0.05. Both p's are at least the tie share, so neither direction can reject on these locations. The statistic is unsigned: when one side's locations mostly lie on one side of the other's, most pairings give the same sum, so it cannot tell this pairing from the others. A lead or lag shared by most units can be real; this arm does not test it. INSUFFICIENT with no p (TIE_SHARE_RULE; it only relabels an INSUFFICIENT).",
         "null_exhaustive": false,
         "attainable_floor": 0.0004997501249375312,
         "floor": {
@@ -620,6 +620,6 @@
     "alpha": 0.05,
     "reading": "no p-value could be emitted; nothing is adjudicated"
   },
-  "p_value_is_not_quotable": "PROJECT.md \u00a73.7: the p-value is K-dependent \u2014 0.14143 at K = 50 and 0.89355 at K = 100, same verdict \u2014 because 36 heads share one coset of the relay axis. What is robust and IS quotable: the verdict INSUFFICIENT at both K, the observed mean distance (~2.018 log-step, nowhere near alpha), n_units and the floor. Any citation of a single p for P-I1 is quoting the K, not the evidence.",
+  "p_value_is_not_quotable": "PROJECT.md \u00a73.7: the p-value is K-dependent \u2014 0.14143 at K = 50 and 0.89355 at K = 100, same verdict \u2014 because 36 heads share one coset of the relay axis. Both were counted with rounding-broken ties; at K = 100 the exact count is 0.9545 (\u00a73.99), and since 2026-12-04 the arm emits no p there, 1,910 of 2,001 pairings tying the observation (\u00a73.100); K = 50 not re-run. What is robust and IS quotable: the verdict INSUFFICIENT at both K, the observed mean distance (~2.018 log-step, nowhere near alpha), n_units and the floor. Any citation of a single p for P-I1 is quoting the K, not the evidence.",
   "adjudicated": false
 }
