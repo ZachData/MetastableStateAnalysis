@@ -567,6 +567,7 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
 - 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
   mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
   (`mutants/claims/adjudications/T-OK1.json`). From then on the real-ledger test failed for every
