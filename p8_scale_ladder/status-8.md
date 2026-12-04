@@ -37,7 +37,7 @@
   - Invariant 4's set-level trajectory on 410m under `freq`, so both rungs' columns share a probe (forward pass: the matched 9-step grid, 410m)
   - The `L2H1`×`L3H6` relay × top-member cell on a graded readout, KL or λ, to complete invariant 6's 70m matrix (forward pass: one 70m checkpoint)
   - A registered invariant-4 or invariant-5 prediction on `pythia-1.4b`, registered first (forward pass: the matched grid on 1.4b; plan `HF_HOME` for disk first)
-- **Reviewed:** 2026-10-18 · body `3d5370b5b5`
+- **Reviewed:** 2026-12-04 · body `34690b6fd9`
 <!-- /phase-card -->
 
 **Registered predictions:** none yet. The 70m and 410m rungs are exploratory;
@@ -64,6 +64,7 @@ step 2; `docs/phase_card.md`). Backfilled 2026-09-24.
 - 2026-09-12 · the phase's headline question is answered in the literature (circuits consistent across 70M–2.8B); reframed to the substitution's geometry, invariant 4 first · `p8_scale_ladder/literature-8.md` §1, §3.16
 - 2026-09-12 · the 2026-09-10 scan this file cites is superseded; invariants 1, 2 and 6's super-additive half are replication, and no SVD paper covers invariant 5's anti-ordering · §3.16
 - 2026-09-16 · `pythia-1b` is no longer untouched by the field: two outside groups measure it on the induction axis, so 1.4b is the cleaner reserved rung; a rule 4 ("externally spent") was proposed, not taken · `p8_scale_ladder/lit-8.md` §3, §3.37
+- 2026-12-04 · "The self-repair chain at 70m" (and `PROJECT.md` §3.26) gives `L0H3`'s catalogue ΔNLL as −0.839 ("ablating it improves the readout") without its mode: that is the zero-ish catalogue; under `mean`, the mode §3.15 requires at 70m, it is **+2.744** (`data/analysis/redundancy_catalog_pythia-70m_step16000_mean.json`) · `p7_motifs/draft-P-I5-L0H3.md`
 
 ## What is decided
 
@@ -952,7 +953,7 @@ signature as `L5H2` (0.970, rank 1 of 384, +1.97).
 
 **Does not replicate: the matcher, and the ordering.** 70m's only strong
 same-token matcher is `L0H3` at **0.906 / 0.957**, as high as `L7H8`, but in
-**layer 0** — upstream of the relay — with catalogue ΔNLL **−0.839**. It matches
+**layer 0** — upstream of the relay — with catalogue ΔNLL **−0.839** (zero-ish; +2.744 under `mean`, Corrections 2026-12-04). It matches
 on embeddings directly; it cannot compose. So the relay → matcher ordering is
 reversed and the 410m circuit cannot exist here. Not a convention artifact:
 §3.12-Q1 measured `L7H8` at 93.4 % on exactly `j`, nothing at `j+1`. And **no
