@@ -36,7 +36,7 @@
   - B7′'s recorded arms (unit 1c, 2026-12-05, Blocked 217 (a)) plant the real case from 8000: two dropped sinks over five prompts that persist without a key. At the real five's median persistence, B7′ reads the mid cells "depth-local" (G16w: 193 of 195). At a tenth of it, 43 % read "rerouting" (G16v). Reshuffled five read all "rerouting". A kept sub-R2 key over frozen content reads "depth-local" in 92 % of cells, at P − N1 ≤ 0.006. So "frozen" against "depth-local" is not robust — `trackB_circuit/status-B.md` "B7′ unit 1c"
   - B7′'s read (unit 2, 2026-12-05; B7′ at its exit) was run after a crash fix whose re-gate reproduced unit 1b's gate exactly. **With each prompt's second sinks dropped, content partners persist layer to layer at mid-depth.** 57 of B7's 84 mid L cells stay persistent (51 L, 6 F), on 6–19 % of B7's rows from 2000. All 7 prompts hold rows in 50 of the 51 L cells, with the five prose prompts at a median 65 % of the rows, so these cells are not carried by the two newline prompts, as B7's were. 34 of the 51 lie beyond every frozen arm's P − N1, and none sits in the sub-key band. Rerouting appears in 8 mid cells, 7 of them on too few rows to tell. Tier 1, description, 7 prompts — `trackB_circuit/status-B.md` "B7′ unit 2"
   - B7′ closed 2026-12-05 at its exit (Blocked 218 (a), on the user's "keep working", theirs to overrule): with second sinks dropped, non-sink partners persist at mid-depth in every prompt (not in 13 → 15, positional from 16000), on 6–19 % of B7's rows; rerouting is not shown in any mid cell; from 8000 the second sink belongs to two prompts' newline; F against L is not robust, so the read is "persistent" against "rerouting"; which tokens persist, the long prompts and the 8 thin R cells carried to ROADMAP B7′ (b)–(d) — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-  - B7′ (c) (2026-12-05; 2 units + the reserve, whose jackknife interval passes the null arm the prompt bootstrap failed): the partners kept at mid-depth are mostly induction partners at 1000–4000 (0.54–0.67 of kept, kept more than switched) and previous-token partners from 8000 (0.33–0.53, kept more); content partners are 12–18 % of kept and switched more at every step; the 13–15 band is self-attention — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b"
+  - B7′ (c) (2026-12-05; 2 units + the reserve, whose jackknife interval passes the null arm the prompt bootstrap failed): at 1000–4000 the partners kept at mid-depth are mostly induction partners; from 16000 mostly offset 0–1 (positional); with offsets 0–1 set aside (post hoc) induction partners are kept more than switched at every step and content partners kept less at 1000–4000, no difference from 8000; the 13–15 band is self-attention — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b"
 - **Superseded / wrong:** B3 unit 2's "most of the cone (ℓ ≈ 2.0) is already in the residual after block 6, before any member runs" (2026-10-19, #228): ℓ is a ratio, and the partner's σ there is 8 % of its final size — `trackB_circuit/status-B.md` "B3 unit 2b (2026-10-19)"
 - **Registry:** none, because B1 is a positive control on an exploration rung — `trackB_circuit/design-B.md` "Fences"
 - **Depends on:** none
@@ -51,7 +51,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `36db03544d`
+- **Reviewed:** 2026-12-05 · body `7c1ecddca2`
 <!-- /phase-card -->
 
 ## Units
@@ -137,7 +137,7 @@ budget", 3 units + close-out, set by Blocked 114 (a)):
 |---|---|---|
 | 0. design, scan, `sympy` check | **done 2026-12-05**: seven partner classes (self, prev, dup, ind, word, delim, other), the Mantel–Haenszel contrast within (cell, head, prompt), the gate GN (200 seeds, per class) / GE / GR on the real design points; revised after `/challenge-pr` on #458 (findings 1–5 taken: a self class; the contrasts sum to 0, read together; GN's seeds; shares with intervals, keep rates and a leave-one-cell-out beside), then frozen by Claude on the delegation (Blocked 220) | `design-B7pc.md`, `lit-B.md` "B7′ (c)", `tools/math_checks/b7pc_mh_contrast.py` (5 checks pass) |
 | 1. `b7pc_types.py`, row tables, gate | **done 2026-12-05: GR passes at every step (each cell's P and joint rows equal unit 2's); GE passes (100 % at Δ = 2); GN fails** (the prompt bootstrap's false rate 0.11–0.14 per class against 0.061); the read stopped | `b7pc_types.py` `63a3f6e68c84`; "B7′ (c) units 1 and 1b" below |
-| 1b. reserve (the design's own second option, fixed before its gate) | **done 2026-12-05: the delete-one-prompt jackknife with t₆; the re-gate passes** (GN 0.039–0.051, GE 1.0, GR); **read: the kept partners are mostly induction (1000–4000) and previous-token (from 8000) partners; content ("other") is switched more at every step.** 2 units + reserve spent; the close-out is next | `b7pc_types.py` `df13164787b9`; "B7′ (c) units 1 and 1b" below |
+| 1b. reserve (the design's own second option, fixed before its gate) | **done 2026-12-05: the delete-one-prompt jackknife with t₆; the re-gate passes** (GN 0.039–0.051, GE 1.0, GR); **read: the kept partners are mostly induction (1000–4000), then offset 0–1 (from 16000); with offsets 0–1 set aside (post hoc, #459), induction kept more at every step, content kept less at 1000–4000 only.** 2 units + reserve spent; the close-out is next | `b7pc_types.py` `df13164787b9`; "B7′ (c) units 1 and 1b" below |
 
 ## B7′ (c) units 1 and 1b (2026-12-05): what the kept partners are
 
@@ -151,7 +151,12 @@ prompt and step); tokens from each run's `geometry.json` (the runs truncate at 5
 - Row tables `data/b7pc/2026-12-05-rows/` (main tree; 7 s a step on cuda), unit 1's gate
   `data/b7pc/2026-12-05-gate/gate.json` (`63a3f6e68c84`, fails GN), unit 1b's
   `data/b7pc/2026-12-05-gate-1b/gate.json` and read `data/b7pc/2026-12-05-read/read.json`
-  (`df13164787b9`).
+  (`df13164787b9`). Before that read was written, two attempts computed it and were refused by
+  `write_record` (null "too few" readings; string-only summaries): the record-keeping fixes
+  `7ec237c`, `e08e332`, with a re-gate at the final hash; their output was printed only in the
+  traceback. After #459's review: flags and `--exclude` (`b7pc_types.py` re-hashed, re-gate
+  `2026-12-05-gate-1b-r2` equal to `-1b` in every GN and GE count, read `2026-12-05-read-r2/`,
+  its readings equal to the first read's).
 - Re-run: `METS_DATA=<main tree>/data python -m trackB_circuit.b7pc_types rows --out <r>`, then
   `gate --rows <r> --out <g>`, then `read --rows <r> --gate <g>/gate.json --out <d>`.
 
@@ -181,25 +186,45 @@ kept minus among switched, within (cell, head, prompt), with its jackknife inter
 A D in brackets is outside "no difference shown"; shares are of kept pairs (each with an
 interval in the record). dup is 0.00–0.01 of kept at every step; word under 30 rows at every step.
 
-**Summaries (the 7 contrasts at a step sum to 0, read together):** other **switched more at 8 of 8**
-(and with the largest cell, 7 → 8 at most steps, left out); dup switched more at 6 of 8 (4 of 8
-left out; no positive control); prev kept more at 5 of 8 (8000 on), ind at 5 of 8 (1000–16000),
-both leans by the rule; delim switched more at 5 (6 left out), a lean; self mixed; word none.
+**Summaries (the 7 contrasts at a step sum to 0, read together; flags from `read`):** other
+**switched more at 8 of 8** (also with the largest cell, 7 → 8 at most steps, left out); dup switched
+more at 6 of 8 (**flagged: carried by one cell, no positive control**); prev kept more at 5 of 8
+(8000 on) and ind at 5 of 8 (1000–16000), both leans by the rule; delim switched more at 5
+(**flagged: carried by one cell**; 6 left out), a lean; self mixed; word none (no positive control).
+
+**Offsets 0 and 1 set aside (post hoc, after `/challenge-pr` on #459, finding 1; outside the
+family, not gated as such):** self (k = i) and prev (k = i − 1) are the offsets N0 counts as
+positional, and they are 0.06–0.25 of kept pairs at 1000–4000 but 0.42–0.70 from 8000. So the full
+table cannot say which class persists *beyond position*. `read --exclude self,prev` drops those
+pairs and re-reads the rest by the same rules (`data/b7pc/2026-12-05-read-r2/read_excl-self-prev.json`):
+
+| step | rows | P | ind share (D) | other share (D) | delim share (D) |
+|---|---|---|---|---|---|
+| 1000 | 3363 | 0.71 | 0.71 (+0.34) | 0.19 (−0.22) | 0.10 (−0.12) |
+| 2000 | 3392 | 0.70 | 0.69 (+0.23) | 0.19 (−0.20) | 0.12 |
+| 4000 | 3359 | 0.67 | 0.72 (+0.12) | 0.19 (−0.10) | 0.08 |
+| 8000 | 4411 | 0.60 | 0.62 (+0.10) | 0.27 | 0.10 |
+| 16000 | 4500 | 0.59 | 0.57 (+0.07) | 0.31 | 0.10 |
+| 32000 | 4595 | 0.61 | 0.53 (+0.07) | 0.34 | 0.12 |
+| 54000 | 4892 | 0.58 | 0.48 (+0.07) | 0.40 | 0.10 |
+| 143000 | 4127 | 0.59 | 0.48 (+0.05) | 0.39 | 0.11 |
+
+Summaries there: **ind kept more at 8 of 8** (keep rate 0.83–0.86 against P 0.58–0.71); other
+switched more at 3 of 8 (1000–4000), "no difference shown" from 8000 (D −0.03 to −0.08, intervals
+reaching 0); dup, delim one step each.
 
 **What it describes** (tier 1, description, 7 prompts, F and L pooled):
-1. **What persists at mid-depth beyond position is mostly induction partners early and
-   previous-token partners late, not content.** At 1000–4000 the token after an earlier occurrence
-   of the query's token is 0.54–0.67 of the kept partners and kept more than switched (D +0.09 to
-   +0.33; keep rate 0.83–0.86 against P ≈ 0.67). From 8000 the previous token rises to 0.33–0.53
-   of kept and is kept more (D +0.20 to +0.33). Induction's share falls to 0.15 by 143000 and its
-   contrast to "no difference" from 32000, though its keep rate stays 0.83.
-2. **Content partners ("other": none of the token relations) are 12–18 % of what is kept and are
-   switched more at every step** (D −0.16 to −0.21; keep rate 0.43–0.48). So B7′'s "content
-   partners persist" holds for non-sink partners as a class, but the content partners proper are
-   the ones depth moves most. (Corrections received, 2026-12-05.)
-3. **Induction partners persist from 1000**, the step B3's light cone dates (induction partners'
-   response from 1000), and the previous-token class from 8000; B1 dates `L5H2`'s previous-token
-   signature at 512.
+1. **Among the non-positional kept partners (offset ≥ 2), induction partners are kept more than
+   switched at every step from 1000** (the token after an earlier occurrence of the query's token;
+   0.48–0.72 of them; D +0.05 to +0.34, largest at 1000–2000; keep rate 0.83–0.86). This is the
+   reading that survives position: B3's light cone dates induction partners' response from 1000.
+2. **Content partners ("other": none of the token relations) are kept less than the rest at
+   1000–4000; from 8000 no difference is shown** once offsets 0–1 are set aside (they are 0.19 →
+   0.40 of the non-positional kept). In the full table they are switched more at every step
+   (D −0.16 to −0.21), but from 8000 that is mostly the offset-1 pairs being kept (finding 1).
+3. **From 8000 the previous token is the largest kept class in the full table** (0.33 at 8000,
+   0.42–0.53 from 16000; at 8000 ind is 0.36), kept more than switched; it is the positional part,
+   and which of it lies beyond N0 is not separated here.
 4. **The 13–15 band (beside) is self-attention:** its kept partners are the token itself (offset 0)
    in 0.66–0.87 of kept rows from 8000, which is why those cells read X (offset alone predicts
    them). The 143000 13 → 14 R cell: 0.93 self.
@@ -207,10 +232,10 @@ both leans by the rule; delim switched more at 5 (6 left out), a lean; self mixe
    through induction and previous-token relations.
 
 **Not established:** meaning (classes are token relations); dup and word (no positive control;
-dup is ≤ 1 % of kept); whether the previous-token rise is the drop leaving positional heads (the
-cells are persistent beyond N0 as a whole, but a class's own position null was not built,
-`/challenge-pr` on #458, finding 4); h\*'s variation (held at the sample's); other prompts and
-rungs; 410m untied (description, not dynamics).
+dup is ≤ 2 % of kept); which offset-0/1 pairs persist beyond N0 (no per-class position null,
+`/challenge-pr` on #458, finding 4; the offsets-0–1 set-aside is post hoc and ungated as a family);
+h\*'s variation (held at the sample's); other prompts and rungs; 410m untied (description, not
+dynamics).
 
 ## B7′ on one page (closed 2026-12-05)
 
@@ -2063,6 +2088,6 @@ trackB_circuit/b0_gate.py run --out $D && python trackB_circuit/b0_gate.py repor
 
 ## Corrections received
 
-- 2026-12-05: B7′ unit 2's item 1 and its page's "content partners persist" (§3.102 says "non-sink"): B7′ (c) types the kept partners. They are mostly induction partners (1000–4000) and previous-token partners (from 8000). Content partners (none of the token relations) are 12–18 % of what is kept, and are switched more than kept at every step. The cells' descriptions do not move; what they are made of does — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b".
+- 2026-12-05: B7′ unit 2's item 1 and its page's "content partners persist" (§3.102 says "non-sink"): typed (B7′ (c)), the kept partners are induction partners (1000–4000, 0.54–0.67 of kept) and, from 16000, mostly offset 0–1 pairs (0.5–0.7, the positional part N0 counts). Among those at offset ≥ 2, induction partners are kept more than switched at every step, and content partners proper (none of the token relations) are kept less at 1000–4000, no difference shown from 8000 (post hoc). "Content" in B7′ means non-sink, not content partners. The cells' descriptions do not move — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b".
 - 2026-10-24: B2a and B3 (and `lit-B.md`, `design-B2a.md`, `b2a.py`'s docstring, ROADMAP's B2a row) cite 2609.28448 by section numbers the paper does not have: §6.1 is Sec. V A, §6.2 and §7 are Sec. V B, §4.2 is III G, §4.3 is III H, §5 is IV, §2 is II B. A citation only; the content each points to is the one read, so no reading moves — `docs/readings/2609.28448.md` (`/challenge-pr` on #270, finding 1).
 - 2026-10-16: B2a unit 2's "A1a's β against M1's" (6 of 14 heads, M1 −, A1a +) is the code and LaTeX prompts pulling the pooled M1 fit, not a bias of A1a's `fe_full`: fitted per prompt, those heads are positive on all five prose prompts (`L6H4` 2.1–3.1, `L15H7` 3.4–5.0) and negative on `hdbscan_code` and `latex_monograph` only. B2a's verdicts do not read β's sign, so none moves — `trackA_force/status-A.md` "A2 unit 2, the β refit at 143000 (2026-10-16)".

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-05 (B7′ closed (218 (a)); B7′ (c) opened, unit 0 (219 (a)); both on your "keep working", yours to overrule. **Overwrite this line.**)
+**Last updated:** 2026-12-05 (B7′ closed (218 (a)); B7′ (c) opened (219 (a)) and read (units 1, 1b); on your "keep working", yours to overrule. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **B7′ (c), which tokens the kept partners are** (219 (a)): read 2026-12-05 after the reserve (jackknife; the bootstrap failed the null arm): kept partners are mostly induction (1000–4000), then previous-token (8000 on); content partners switched more at every step (`status-B.md` "B7′ (c) units 1 and 1b"). Next: close-out |
+| Active | **B7′ (c), which tokens the kept partners are** (219 (a)): read 2026-12-05 after the reserve (jackknife): kept partners are induction (1000–4000), then mostly offset 0–1; beyond offset 1 (post hoc) induction kept more at every step, content kept less early only (`status-B.md` "B7′ (c) units 1 and 1b"). Next: close-out |
 | Last closed | **B7′, 2026-12-05** (`status-B.md` "B7′ on one page"; `PROJECT.md` §3.102): with second sinks dropped, non-sink partners persist at mid-depth in every prompt (not at 13–15), on 6–19 % of B7's rows; rerouting not established; carried (b)–(d) in ROADMAP's B7′ row. Before: C8′, 2026-12-02 (§3.98; the paper's word "timing or age", 199 (a)) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
