@@ -3165,6 +3165,27 @@ existed, and its prediction failed.
 
 ---
 
+## 3.96 Track C's C8′ (n1) closed: re-trained on a second data order, the early overshoot at the late arm's size again leaves more energy violations than the late one; the sign holds on both orders, and the size is not shown to exceed one re-shuffle (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)"** holds the numbers. 70m,
+C4's harness, one run per arm on each of two data orders; library `val`, 256 items; tier 1.
+
+- **The question.** §3.95 left "early above late" on one data order: its item test is conditional
+  on each run. (n1) re-trained the three read arms on BKR's permutation and read both orders'
+  pairs with (m)'s statistic, cells and bar R, all unchanged.
+- **The read.** Both orders read "early above late" on both scales at every τ, each pair within R.
+  The lean (≈ 60 %) said so.
+- **Which bar.** R is the far end of the full overshoot's data-order interval. The contrast is
+  not shown to exceed it, and on BKR's order it is comparable to one re-shuffle's mean shift, so
+  the paper's wording is "not shown to exceed", not "less than". BKR's order raises the
+  higher-count arms' counts more; the low-count arms' shifts are within same-order re-run spread.
+- **What it does not show.** That early beats late across runs (two orders as two replicates,
+  1 df, post hoc, do not reach a conventional level). Whether BKR's order is typical; timing
+  against age (the late arm is read 32 updates older; ROADMAP §8 C8′ (o), CPU seconds on records
+  on disk); seed spread. Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.95 Track C's C8′ (m) closed: on 256 held-out library items an early overshoot at the late arm's size leaves more energy violations than the late one in these runs, by about as much as one re-shuffle of the data order moves the count; the registered prediction that it exceeds the data-order bar is falsified (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (m) on one page (closed 2026-12-02)"** holds the numbers. 70m,
