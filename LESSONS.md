@@ -2047,6 +2047,14 @@ needs the user to enable it on GitHub.
   already put the doubling β inside the measured range. Rule: **a sign or bound shown on one
   planted case is that case's; before it goes into a reading, check it on the data it will be
   read beside (here one line: `T_proj_c > T_proj`).**
+- 2026-12-05 (B7′ (c) unit 1): B7's prompt bootstrap (2000 percentile draws over the 7 prompts),
+  carried to a new statistic, a stratified class contrast, read a difference in 0.11–0.14 of
+  readings under type-blind planted labels, against a nominal 0.05. The gate's GN arm caught it
+  before the read. The design's pre-named reserve, a delete-one-prompt jackknife with t₆, gave
+  0.039–0.051. B7's and B7′'s own cell intervals use the same bootstrap, but their gates measured
+  those statistics' false rates (G7, G13: 0 of 1380), so no reading moves. Rule: **an interval
+  over the 7 prompts is gated on the statistic it bounds; with 7 clusters, a percentile bootstrap
+  is not assumed to hold its level.**
 
 **The rule now.** Compute the **attainable floor** (best possible p / max e)
 of a design before running it, and print it on every record

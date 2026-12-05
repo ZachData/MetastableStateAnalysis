@@ -2,6 +2,8 @@
 import numpy as np
 import pytest
 
+pytestmark = pytest.mark.deps  # imports trackB_circuit (torch-side modules)
+
 from trackB_circuit import b7pc_types as m
 
 C = {n: j for j, n in enumerate(m.CLASSES)}

@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **B7′ (c), which tokens the kept partners are** (219 (a)): unit 0 done (`trackB_circuit/design-B7pc.md`; seven classes, a stratified contrast, gate GN / GE / GR). Next: unit 1, the row tables, the gate, then the read |
+| Active | **B7′ (c), which tokens the kept partners are** (219 (a)): read 2026-12-05 after the reserve (jackknife; the bootstrap failed the null arm): kept partners are mostly induction (1000–4000), then previous-token (8000 on); content partners switched more at every step (`status-B.md` "B7′ (c) units 1 and 1b"). Next: close-out |
 | Last closed | **B7′, 2026-12-05** (`status-B.md` "B7′ on one page"; `PROJECT.md` §3.102): with second sinks dropped, non-sink partners persist at mid-depth in every prompt (not at 13–15), on 6–19 % of B7's rows; rerouting not established; carried (b)–(d) in ROADMAP's B7′ row. Before: C8′, 2026-12-02 (§3.98; the paper's word "timing or age", 199 (a)) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -49,7 +49,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (STATE rewrite) → #444 (figure 13) → #445 (paper readiness) → #446 (registry notes, P-I5 draft) → #447 (read hook) → #448 (P-AB1's count) → #449 (tie share) → #450 (P-ST1's readability) → #451 (ledger replay, alpha check) → #452 (P-T1 refuses unscanned heads) → #453 (figure 13's repulsive share) → #454 (B7′ unit 1b, `claude/b7p-1b-1204`) → #455 (B7′ unit 1c, `claude/b7p-1c-1205`, with `origin/main` merged in; `/challenge-pr` answered) → #456 (B7′ unit 2, `claude/b7p-2-1205`) → #457 (B7′'s close-out, `claude/b7p-close-1205`) → this PR (B7′ (c) unit 0, `claude/b7pc-0-1205`). **#424–#430 were merged by the user on 2026-12-05**; #431 is the stack's bottom. Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7pc-0-1205`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 … #453 (the 12-03 queue: STATE rewrite, figure 13, paper readiness, registry notes, read hook, P-AB1, tie share, P-ST1, ledger, P-T1; titles on GitHub) → #454 (B7′ unit 1b, `claude/b7p-1b-1204`) → #455 (B7′ unit 1c, `claude/b7p-1c-1205`, with `origin/main` merged in; `/challenge-pr` answered) → #456 (B7′ unit 2, `claude/b7p-2-1205`) → #457 (B7′'s close-out, `claude/b7p-close-1205`) → #458 (B7′ (c) unit 0, `claude/b7pc-0-1205`) → this PR (units 1, 1b, `claude/b7pc-1-1205`). **#424–#430 were merged by the user on 2026-12-05**; #431 is the stack's bottom. Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7pc-1-1205`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 
