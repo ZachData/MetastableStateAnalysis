@@ -35,6 +35,15 @@ L_BANDS = (0.0214, 0.1731)  # unit 1c (status-B "B7′ unit 1c", item 5, as revi
                             # P − N1 over every persistence (L or F) cell of G17 / G17n and of G16f
 
 
+def r_unresolved(c: Dict, pl: Dict) -> Optional[bool]:
+    """An R cell whose five persist ≥ R_FIVE; None (not judged) for a non-R cell or when the five's
+    P − N0 is missing or not finite (#456's `/challenge-pr`, finding 5)."""
+    if c["description"] != DESCRIPTIONS[2]:
+        return None
+    v = (pl.get("light") or {}).get("P_minus_N0")
+    return None if v is None or not np.isfinite(v) else bool(v >= R_FIVE)
+
+
 def l_band(c: Dict) -> Optional[str]:
     """An L cell's P − N1 against unit 1c's arms: reachable by a kept sub-R2 key over frozen content,
     by diluted frozen content, or by no arm. Beside only."""
@@ -132,8 +141,7 @@ def five(recs: Dict[int, Dict]) -> List[Dict]:
                             "five_joint_share": pl["light_joint_share"],
                             "prompts_with_joint_rows": c.get("prompts_with_joint_rows"),
                             "P_minus_N1": c["P"] - c["N1"], "L_band": l_band(c),
-                            "R_unresolved": bool(c["description"] == DESCRIPTIONS[2] and pl["light"]
-                                                 and pl["light"]["P_minus_N0"] >= R_FIVE)})
+                            "R_unresolved": r_unresolved(c, pl)})
     return out
 
 
@@ -172,8 +180,8 @@ def show(rec: Dict) -> str:
     lines += ["", f"transitions, all: {rec['transitions']['all']}", f"transitions, mid: {rec['transitions']['mid']}"]
     f = rec["five"]
     lines.append(f"L cells by P − N1 band (unit 1c): {dict(Counter(x['L_band'] for x in f if x['L_band']))}")
-    lines.append(f"R mid cells not resolved (five's P − N0 ≥ {R_FIVE}): {sum(x['R_unresolved'] for x in f)} "
-                 f"of {sum(x['code'].startswith('R') for x in f)}")
+    lines.append(f"R mid cells not resolved (five's P − N0 ≥ {R_FIVE}): {sum(x['R_unresolved'] is True for x in f)} "
+                 f"of {sum(x['code'].startswith('R') for x in f)}, not judged {sum(x['code'].startswith('R') and x['R_unresolved'] is None for x in f)}")
     for code_ in "RLF":
         v = [x["five_P_minus_N0"] for x in f if x["code"].startswith(code_) and x["five_P_minus_N0"] is not None]
         if v:

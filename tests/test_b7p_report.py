@@ -48,3 +48,12 @@ def test_l_band():
     assert br.l_band({"description": L, "P": 0.5, "N1": 0.45}) == "diluted_frozen"
     assert br.l_band({"description": L, "P": 0.8, "N1": 0.5}) == "beyond_arms"
     assert br.l_band({"description": DESCRIPTIONS[4], "P": 0.8, "N1": 0.5}) is None
+
+
+def test_r_unresolved():
+    R = DESCRIPTIONS[2]
+    assert br.r_unresolved({"description": R}, {"light": {"P_minus_N0": 0.05}}) is True
+    assert br.r_unresolved({"description": R}, {"light": {"P_minus_N0": 0.01}}) is False
+    assert br.r_unresolved({"description": R}, {"light": None}) is None
+    assert br.r_unresolved({"description": R}, {"light": {"P_minus_N0": float("nan")}}) is None
+    assert br.r_unresolved({"description": DESCRIPTIONS[3]}, {"light": {"P_minus_N0": 0.5}}) is None
