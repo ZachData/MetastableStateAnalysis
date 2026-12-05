@@ -41,6 +41,7 @@ reading either way; "mixed" with both; otherwise "lean". The leave-one-cell-out 
 which refuses a token that does not round-trip), not the prompt re-tokenised: the runs truncate at 512
 (`homer_iliad` tokenises to 562); their length must equal the record's n (found by the first run's
 refusal, before any row was written).
+(10) GN's spread over seeds: each class's false readings per seed, summed over the 8 steps.
 (8) Top tokens beside: the 10 most frequent decoded kept-partner tokens per step, with counts.
 
 NUMERICS: attention float64 on the GPU as unit 2 (the partners must match it exactly); counts are
@@ -353,7 +354,7 @@ def _lowest(inv: np.ndarray, pri: np.ndarray, n1_s: np.ndarray) -> np.ndarray:
 def cmd_gate(a) -> int:
     rows_dir = Path(a.rows)
     out = Path(a.out)
-    gn = {name: {"n": 0, "false": 0, "per_seed": []} for name in CLASSES}
+    gn = {name: {"n": 0, "false": 0, "per_seed_false": [0] * GN_SEEDS} for name in CLASSES}
     ge = {name: {str(d): {"n": 0, "kept_more": 0} for d in GE_DELTAS} for name in CLASSES}
     man = None
     gr_ok = True
@@ -378,8 +379,10 @@ def cmd_gate(a) -> int:
                 if r["reading"] == "too few":
                     continue
                 g = gn[r["class"]]
+                f = r["reading"] in ("kept more", "switched more")
                 g["n"] += 1
-                g["false"] += r["reading"] in ("kept more", "switched more")
+                g["false"] += f
+                g["per_seed_false"][s] += f
         rows_t = np.bincount(cls, minlength=len(CLASSES))
         for t, name in enumerate(CLASSES):
             if rows_t[t] < GE_MIN:
@@ -393,14 +396,16 @@ def cmd_gate(a) -> int:
                     e["n"] += 1
                     e["kept_more"] += r["reading"] == "kept more"
         print(f"gate step {step}: {st['mask'].sum()} rows, {st['n']} strata", flush=True)
-    for name, g in gn.items():
-        g["rate"] = g["false"] / g["n"] if g["n"] else None
-        g["bar"] = 0.05 + 2 * np.sqrt(0.05 * 0.95 / g["n"]) if g["n"] else None
+    for name, g in gn.items():                              # a class never eligible has no rate
+        if g["n"]:
+            g["rate"] = g["false"] / g["n"]
+            g["bar"] = float(0.05 + 2 * np.sqrt(0.05 * 0.95 / g["n"]))
         g["gated"] = g["n"] >= GN_GATED_N
         g["pass"] = (not g["gated"]) or g["rate"] <= g["bar"]
     for name, e in ge.items():
         for d, x in e.items():
-            x["rate"] = x["kept_more"] / x["n"] if x["n"] else None
+            if x["n"]:
+                x["rate"] = x["kept_more"] / x["n"]
     ge_top = {name: e[str(GE_DELTAS[-1])] for name, e in ge.items() if e[str(GE_DELTAS[-1])]["n"]}
     ge_pass = all(x["rate"] >= GE_PASS for x in ge_top.values()) and bool(ge_top)
     rec = {"code": code_sha(), "rows": str(rows_dir), "rows_sha256": {s: man["steps"][s]["sha256"] for s in man["steps"]},
@@ -408,7 +413,7 @@ def cmd_gate(a) -> int:
            "GE_pass": ge_pass}
     rec["pass"] = bool(rec["GR_pass"] and rec["GN_pass"] and rec["GE_pass"])
     write_record(out / "gate.json", rec, require=("GN", "GE"))
-    print(json.dumps({"pass": rec["pass"], "GR": gr_ok, "GN": {k: (v["rate"], v["bar"], v["n"]) for k, v in gn.items()},
+    print(json.dumps({"pass": rec["pass"], "GR": gr_ok, "GN": {k: (v.get("rate"), v.get("bar"), v["n"]) for k, v in gn.items()},
                       "GE@2": {k: v["rate"] for k, v in ge_top.items()}}, default=str))
     return 0
 
