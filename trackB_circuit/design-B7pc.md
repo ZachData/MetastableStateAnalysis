@@ -3,17 +3,17 @@
 
 Opened 2026-12-05 on Blocked 219 (a), taken on the user's "keep working" (theirs to overrule).
 Row: `docs/ROADMAP.md` §7 B7′, carried item (c) (set at B7′'s close, `status-B.md` "B7′ on one
-page"). Scan: `trackB_circuit/lit-B.md` "B7′ (c)". Math: `tools/math_checks/b7pc_mh_contrast.py` (4 checks pass).
-Tier 1 throughout: exploratory, unregistered, description; 410m is an exploration rung. **Frozen
-2026-12-05 by Claude on the user's delegation (overrulable), after `/challenge-pr` on its PR;**
-everything below is fixed before any kept partner is typed on real attention, and what the code
+page"). Scan: `trackB_circuit/lit-B.md` "B7′ (c)". Math: `tools/math_checks/b7pc_mh_contrast.py` (5 checks pass).
+Tier 1 throughout: exploratory, unregistered, description; 410m is an exploration rung. **Revised after
+`/challenge-pr` on #458 (accept with changes, findings 1–5 taken), then frozen by Claude on the
+user's delegation (overrulable; whether 219 (a) hands the freeze over is Blocked 220);** everything below is fixed before any kept partner is typed on real attention, and what the code
 leaves open is fixed in `b7pc_types.py`'s docstring before any output.
 
 ## What it asks
 
 B7′ found that, with each prompt's second sinks dropped, a token's top partner at mid-depth stays
 the same from layer l to l + 1 beyond position and beyond distant layers (57 of B7's 84 mid L cells
-stay L or F). Its page could only say the kept partners are "non-sink": R2 drops whatever a quarter
+stay L or F; over the steps read, the persistent mid cells are 62 cell-steps, the set this reads). Its page could only say the kept partners are "non-sink": R2 drops whatever a quarter
 of a head points at, and N0 takes out offsets. **(c) asks what the kept partners are, in the
 classes the literature names, and whether a class is kept more often than it is switched**, within
 the same head, prompt and cell. Done-when: per step and class, the kept partners' share and the
@@ -28,19 +28,21 @@ stratified kept-against-switched contrast with its interval, after a gate passes
 | cells | the mid cells (7 → 8 … 19 → 20) that unit 2 described L or F (the "persistent" class; F and L are not told apart, B7′'s page), steps 1000–143000 (none at 512) |
 | pairs | per cell, each entering head h (the record's `heads.enter`), each prompt q, with h* = the record's `heads.hstar[q][h]` (the fold that leaves q out): the rows i jointly condensed in (l, h) and (l + 1, h*). **Kept**: `part[l, h, i] == part[l + 1, h*, i]`; **switched**: otherwise |
 | reproduction | per cell, Σ kept / Σ joint over entering heads and prompts must equal the record's P (row 0) to 1e-12 and its `joint_rows` exactly, else refuse |
-| class of a partner key k of query i | the first that applies, on token ids t and their decoded strings: **prev** k = i − 1; **dup** t[k] = t[i]; **ind** k ≥ 2 and t[k − 1] = t[i]; **word** no token of k + 1 … i starts with whitespace and none is a delimiter (i continues the word k is in); **delim** k's string, stripped, holds no letter or digit (punctuation, brackets, whitespace, newline); **other** |
+| class of a partner key k of query i | the first that applies, on token ids t and their decoded strings (keys are 1..i, so k = i, the token itself, is a partner; Pythia adds no start token, so t[0] is real text): **self** k = i; **prev** k = i − 1; **dup** k < i and t[k] = t[i]; **ind** t[k − 1] = t[i] (k ≥ 1); **word** no token of k + 1 … i starts with whitespace and none is a delimiter (i continues the word k is in); **delim** k's string, stripped, holds no letter or digit (punctuation, brackets, whitespace, newline); **other** |
 | a pair's class | the class of its partner at l (k = `part[l, h, i]`) |
 
 The classes follow the head types named in the scan (previous-token, duplicate-token, induction,
-subword-joiner, delimiter); "other" is everything else, the content partner proper.
+subword-joiner, delimiter), with **self** first (#458, finding 1: without it a token that is its
+own partner would read "dup"); "other" is everything else, the content partner proper.
 
 ## The statistics, fixed here
 
 Stratum s = (cell, entering head, prompt). In s: n₁ kept, n₀ switched, N = n₁ + n₀; for class T,
 a = kept of class T, b = switched of class T.
 
-- **Composition (the plain answer):** the share of each class among kept pairs, Σ a / Σ n₁, per
-  step over the persistent mid cells.
+- **Composition (the plain answer, with the contrast the headline):** the share of each class
+  among kept pairs, Σ a / Σ n₁, per step over the persistent mid cells, with the same bootstrap
+  interval (#458, finding 4).
 - **Contrast D_T (the family):** the Mantel–Haenszel risk difference
   D_T = Σ_s (a·n₀ − b·n₁)/N ÷ Σ_s n₁·n₀/N, i.e. the class's share among kept minus among switched,
   within strata. A pooled difference is not used: when heads differ both in P and in their class
@@ -53,13 +55,18 @@ a = kept of class T, b = switched of class T.
   when its upper edge < 0, else "no difference shown"; "too few" when Σ (a + b) < 50 (placed, B7's
   MIN_JOINT) or Σ n₁·n₀/N = 0.
 
-**The family:** 8 steps (1000, 2000, 4000, 8000, 16000, 32000, 54000, 143000) × 6 classes = 48
-readings, at a 95 % interval each, so about 2.4 are expected to read a difference by chance if the
-gate's null rate is 5 %; the gate measures that rate. **A class's summary** is "kept more at ≥ 6 of
-the 8 steps", "switched more at ≥ 6", or "mixed / none"; any other pattern is a lean.
+**The family:** 8 steps (1000, 2000, 4000, 8000, 16000, 32000, 54000, 143000) × 7 classes = 56
+readings, at a 95 % interval each. **The 7 contrasts at a step sum to 0 exactly** (Σ_T a = n₁,
+Σ_T b = n₀; math check 5, #458 finding 2): they are one split of the kept-minus-switched
+difference across classes, not 7 questions, so a class read "kept more" forces the rest down in
+sum, and the summaries are read together. **A class's summary** is "kept more at ≥ 6 of the 8
+steps", "switched more at ≥ 6", or "mixed / none"; any other pattern is a lean. **A summary also
+holds with the cell carrying the most rows at each step left out** (#458, finding 4: 7 → 8 holds
+about a quarter of the rows); if not, it is printed "carried by one cell".
 
-**Beside, not in the family:** per prompt the composition; kept partners' offsets (1, 2–4, 5–16,
-17–64, > 64); the 10 most frequent kept partner tokens per step; the same table on the 13–15 band
+**Beside, not in the family:** each class's keep rate Σ a / Σ (a + b) with its interval; per
+prompt the composition; kept and switched partners' offsets (0, 1, 2–4, 5–16, 17–64, > 64), each
+bin's keep rate; the 10 most frequent kept partner tokens per step; the same table on the 13–15 band
 and on the mid R cells (B7′'s page, finding 1 of #457).
 
 ## The gate, fixed here (before any real kept label is read)
@@ -69,7 +76,7 @@ real N. It replaces the kept labels by planted ones and never reads the real lab
 
 | arm | plant | pass |
 |---|---|---|
-| GN (null) | in each stratum, n₁ of its N rows chosen kept at random (the real n₁, type-blind; the hypergeometric null of the math check); 20 seeds | the false rate over 20 seeds × 48 readings ("kept more" or "switched more", "too few" excluded) ≤ 0.065 (5 % + 2 binomial SE at ~960) |
+| GN (null) | in each stratum, n₁ of its N rows chosen kept at random (the real n₁, type-blind; the hypergeometric null of the math check); **200 seeds** (CPU; #458, finding 3: 20 seeds left the bar's own failure rate at 12–19 %) | **per class**, its false rate over the 200 seeds × 8 steps where it is not "too few" ("kept more" or "switched more") ≤ 0.05 + 2·√(0.05·0.95 / n) on its n eligible readings; every class with n ≥ 200 must pass; the per-class rates and their spread over seeds are recorded |
 | GE (effect), per class with ≥ 200 rows at a step | in each stratum, a row of class T is kept with log-odds + Δ over the rest, Δ ∈ {0.5, 1, 2}, the stratum's n₁ preserved (a Wallenius draw, as `numpy`'s `multivariate_hypergeometric` cannot weight; fixed in code); 10 seeds | at Δ = 2, "kept more" for T in ≥ 80 % of (seed, step) with T eligible; Δ = 0.5, 1 recorded (the dose curve) |
 | GR (reproduction) | the reproduction check above at every cell | every cell equal |
 
@@ -78,7 +85,7 @@ prompts beside, or prompts as the only unit with a t interval), re-gates, and th
 
 ## Exit condition and budget
 
-- **Exit:** the 8 × 6 table of composition and D_T with intervals and the named input, the beside
+- **Exit:** the 8 × 7 table of composition and D_T with intervals and the named input, the beside
   columns, after GN, GE and GR pass; or a recorded refusal after the reserve.
 - **Budget: 2 units + reserve + close-out.** Unit 0 is this design, the scan and the math check.
   Unit 1 builds `trackB_circuit/b7pc_types.py`, writes the row tables (GPU, stored arrays, about

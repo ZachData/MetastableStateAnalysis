@@ -272,7 +272,7 @@ all at search-summary level; B7's and B7′'s scans (above) are not repeated.
 
 | from | change |
 |---|---|
-| 2405.00208, 2410.02984 | the six classes and their order (prev, dup, ind, word, delim, other) |
+| 2405.00208, 2410.02984 | the classes and their order (prev, dup, ind, word, delim, other; **self** put first after `/challenge-pr` on #458) |
 | 2504.03022 | multi-token (concept) partners stay in "other" (fence) |
 
 Not read: all beyond search summaries; cited at that level.

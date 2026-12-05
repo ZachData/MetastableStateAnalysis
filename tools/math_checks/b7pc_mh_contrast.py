@@ -25,6 +25,10 @@ WHAT IT SHOWS
    one class contributes nothing; the read's "too few" rule (Σ (a + b) < 50) is about the class's
    rows, not this.
 
+5. **The class contrasts at a step sum to zero exactly.** Σ_T a_T = n₁ and Σ_T b_T = n₀ in every
+   stratum, so Σ_T (a_T n₀ − b_T n₁) = 0 and Σ_T D_T = 0: the contrasts split one difference across
+   classes and are read together, not as independent questions (`/challenge-pr` on #458, finding 2).
+
 WHAT IT DOES NOT SHOW
 ---------------------
 - That the prompt bootstrap's interval holds its level at 7 prompts with dependent strata (the
@@ -93,8 +97,19 @@ def check_variance() -> None:
     print(f"4. exact null variance of the numerator at N={N}, t={t}, n1={n1}: {v} = closed form: ok")
 
 
+def check_sum_zero() -> None:
+    K = 7
+    a = sp.symbols(f"a0:{K}", nonnegative=True)
+    b = sp.symbols(f"b0:{K}", nonnegative=True)
+    n1, n0 = sum(a), sum(b)
+    N = n1 + n0
+    assert sp.simplify(sum((a[k] * n0 - b[k] * n1) / N for k in range(K))) == 0
+    print("5. the 7 class numerators sum to 0 in a stratum (so the D_T at a step sum to 0): ok")
+
+
 if __name__ == "__main__":
     check_unbiased()
     check_simpson()
     check_one_stratum()
     check_variance()
+    check_sum_zero()
