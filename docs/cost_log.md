@@ -775,3 +775,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #455 and B7′ unit 2 are one session (the user's "work for a minimum of 5hrs"); rows cumulative. Over 2× the median: session length, with GPU waits between units.
 | 2026-12-05 | B7′ unit 2: the sink-excluded read (re-gate equal to 1b's; G16w/G16v first), + /challenge-pr on #456 and its answers (cumulative with #455) · subagents: general-purpose opus-5-5 4.8M, runner haiku-5-5 308k · runner batches, main calls: 37 (haiku-5-5) | 164 | 354k | 39.1M | 86k | #456 |
 | 2026-12-05 | B7′ close-out (218 (a)), + /challenge-pr on #457 and its answers · subagents: general-purpose opus-5-5 1.3M | 61 | 177k | 8.1M | 55k | #457 |
+| 2026-12-05 | B7′ (c) unit 0: design, scan, sympy check, + /challenge-pr on #458 and its answers (cumulative with #457) · subagents: general-purpose opus-5-5 2.7M | 96 | 245k | 15.8M | 75k | #458 |
+- #457 and #458 are one session (the user's "keep working for 5hrs"); rows cumulative.
