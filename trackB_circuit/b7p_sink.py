@@ -98,6 +98,14 @@ in one head, and every cell whose description it changes; (ii) per cell, each pr
 joint rows at its entering heads and h* (the sample, row 0), and the count of prompts holding
 joint rows.
 
+**After unit 1b (2026-12-05, unit 2's read crashed at step 512; `design-B7p.md` "Unit 1c"):**
+(23) A cell with ≥ MIN_HEADS entering heads and no distant layer read takes N1 as NaN, as B7's
+`cells` does (`_far` returns None there, and the cell's `N1` indexed it). The description was
+already B7's ("not read", "no distant layer read", unless P − N0 reads it first). Every path that
+ran before is unchanged; the re-gate on this code is compared with unit 1b's `gate.json`.
+The gate's constants record the per-arm light mode as `LIGHT_MODE` and the light share and its
+sub-threshold range as `LIGHT_COND_SUB` (#454's `/challenge-pr`, finding 4: two `LIGHT` keys).
+
 NUMERICS: stored attention (float32) cast to float64 on the GPU; histograms and N0's per-draw
 numerators and denominators in float32 (integer counts below 2^24, TF32 off, so exact); c_i, its
 sums and every statistic in float64. CPU allowed (argmax and counting).
@@ -443,6 +451,8 @@ def cells_p(cnt: Dict, M, flat: Optional[Dict] = None) -> List[Dict]:
         m1 = matched_p(ag[l, l + 1], jt[l, l + 1], M, _n0_extras(n0[(l, l + 1)]))
         N0 = _ratio(m1["N0s"], m1["N0r"])
         far, N1 = _far(ag, jt, M, l, L, "all")
+        if N1 is None:                                                    # choice 23: B7's NaN, not None
+            N1 = np.full_like(m1["P"], np.nan)
         desc, why, d0, d1, bad0, bad1 = _describe(m1, N0, N1, far)
         P = m1["P"]
         loo = m1["head_joint"][m1["enter"]]
@@ -896,9 +906,9 @@ def cmd_gate(a) -> int:
     meta = {"code": code_sha(), "b7_code": b7.code_sha(), "prompts_hash": prompts_hash(), "runs": RUNS,
             "device": a.device, "torch": torch.__version__, "numpy": np.__version__,
             "constants": {"SINK_FRAC": SINK_FRAC, "SINK_MIN": SINK_MIN, "SINK_PASSES": SINK_PASSES,
-                          "SINK_LAYERS": SINK_LAYERS, "LIGHT": LIGHT, "MIN_ENTRY_MAX": MIN_ENTRY_MAX,
+                          "SINK_LAYERS": SINK_LAYERS, "LIGHT_MODE": LIGHT, "MIN_ENTRY_MAX": MIN_ENTRY_MAX,
                           "KEY_RANGE": KEY_RANGE, "SINK_S": SINK_S, "SPARSE_HEADS": SPARSE_HEADS, "KEEP": KEEP,
-                          "HIDDEN": HIDDEN, "PURE": PURE, "LIGHT": [LIGHT_COND, LIGHT_S], "G10_L": G10_L,
+                          "HIDDEN": HIDDEN, "PURE": PURE, "LIGHT_COND_SUB": [LIGHT_COND, LIGHT_S], "G10_L": G10_L,
                           "D_MIN": D_MIN, "N_BOOT": N_BOOT, "MIN_JOINT": MIN_JOINT, "SINK_STEPS": SINK_STEPS}}
     gate: Dict = {"meta": meta}
     gate["G0"], real = g0p(a.device)

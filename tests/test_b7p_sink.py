@@ -328,3 +328,19 @@ def test_per_prompt_values_sum_to_the_cell():
         assert abs(q["N0s"].sum() / q["N0r"].sum() - c["N0"]) < 1e-12
         assert c["prompts_with_joint_rows"] == int((q["joint"] > 0).sum())
         assert np.allclose(np.nan_to_num(c["per_prompt"]["joint"]), q["joint"])
+
+
+def test_cell_with_no_distant_layer_read(monkeypatch):
+    """Choice 23 (unit 2's read crashed at 512): entering heads but no distant layer read gives N1
+    NaN and B7's description, not a TypeError."""
+    st, *_ = _counts()
+    want = bp.run_step_p(st, 11, n_boot=40)["cells"]
+    monkeypatch.setattr(bp, "_far", lambda *a, **k: ([], None))
+    got = bp.run_step_p(st, 11, n_boot=40)["cells"]
+    read = [(c, w) for c, w in zip(got, want) if "P" in c]
+    assert read, "no cell entered"
+    for c, w in read:
+        assert np.isnan(c["N1"]) and c["P"] == w["P"] and c["N0"] == w["N0"]
+        assert c["description"] in (b7.DESCRIPTIONS[0], b7.DESCRIPTIONS[1], b7.DESCRIPTIONS[2])
+        if c["description"] == b7.DESCRIPTIONS[0]:
+            assert c["not_read_because"] == "no distant layer read"

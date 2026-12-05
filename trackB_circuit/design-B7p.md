@@ -283,6 +283,16 @@ in `b7p_arms.py`. It changes no description.
 GPU time. Its output is not opened until the arms' record is written. Each record carries its
 start and end times.
 
+**The read crashed at step 512 (2026-12-05), a defect.** In the frozen-rule beside run (choice 22
+(i)), a cell had entering heads but no distant layer read. `_far` returns None there, and
+`cells_p` indexed it; B7's `cells` uses a NaN array. Steps 0–256 had been written and were not
+opened. The fix is `b7p_sink` choice 23, together with finding 4's `LIGHT` key rename. It changes
+the module's hash, so the read refuses until the gate passes again on the new code. **The re-gate
+is the full gate on the same seeds.** Every arm that ran before is untouched by choice 23 (none
+crashed), so it must reproduce unit 1b's `gate.json` in every arm's result. Any difference is a
+finding, and no real cell is read until it is explained. The arms (G16–G17n) ran on unit 1b's
+code before the fix. They are not re-run: choice 23 only touches a path that would have crashed.
+
 ## Units
 
 | unit | what | done when |

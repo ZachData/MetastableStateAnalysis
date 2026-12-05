@@ -2,8 +2,11 @@
 217 (a), the user's, 2026-12-05), and unit 2's `mid_keys` beside column (#454's `/challenge-pr`,
 finding 3).
 
-`b7p_sink` is imported unchanged and must be at `SINK_CODE`, the code the unit-1b gate passed at;
-the read (`b7p_sink read`) keeps refusing on any other hash, so nothing here can move it.
+`b7p_sink` is imported unchanged and must be at `SINK_CODE`, the code its gate passed at; the
+read (`b7p_sink read`) keeps refusing on any other hash, so nothing here can move it. The arms ran
+at `ARMS_SINK_CODE` (unit 1b's gate, this module at commit `01608e2`); unit 2's read crashed at
+step 512 on that code (`b7p_sink` choice 23), so `SINK_CODE` and `GATE` now name the fixed code and
+its re-gate, which `mid_keys` and `b7p_report` check.
 
 **The arms** (no pass condition; recorded): G16 / G16f / G16r plant G10's two heavy sinks over
 reshuffled content and five light prompts with no key whose rows in 7–20 condense at the chain's
@@ -58,8 +61,9 @@ from trackB_circuit import b7p_sink as bp
 from trackB_circuit.b2a import REPO, STEPS, seed_for
 from trackB_circuit.b7_activity import DESCRIPTIONS, MIN_HEADS, ROW_FROM, SINK_STEPS, B7Error, dump
 
-SINK_CODE = "17f3de174b94"                 # the unit-1b gate's code (design "Unit 1c")
-GATE = bp.DATA / "b7p/2026-12-04-unit1b/gate.json"
+SINK_CODE = "bd83612f33fe"                 # b7p_sink after choice 23 (the read's crash), re-gated
+GATE = bp.DATA / "b7p/2026-12-05-unit1b-r23/gate.json"
+ARMS_SINK_CODE = "17f3de174b94"            # the arms ran at unit 1b's gated code (commit 01608e2)
 SEEDS = 5                                  # design "Unit 1c": 5 seeds a sink step
 HIDES, CARRIES = 0.5, 0.75                 # design "How unit 2 uses them"
 MID_LAYERS = tuple(range(7, 21))           # finding 3: keys found in a head of layers 7–20
