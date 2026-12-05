@@ -83,7 +83,7 @@
 - **Depends on:** A@2db9b14ba1, S@a1fb89438b
 - **Feeds:** none
 - **Open threads:**
-  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, in size not shown to exceed one re-shuffle, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); open: (o) timing against age at shared steps, (n2) a third order, ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
+  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, in size not shown to exceed one re-shuffle, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); (o) the read at shared steps (Blocked 197 (b), closed 2026-12-02, tier 1, post hoc): **"early above late at shared steps on both data orders"** (0.20–0.62 per item, sign only), so "timing" by the rule, but its two assumptions (an overshoot's count does not grow after it ends; age adds alike to every arm) are jointly contradicted on B_K↑'s order by the read's own per-state counts (post hoc), so the recommended wording stays "timing or age"; open: what drives the late rise ((o′)), (n2) a third order, ROADMAP §8 C8′, unscheduled — `trackC_writeup/status-C.md` "C8′ (o) on one page", "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
   - Whether the dates are fixed in steps (or tokens) or wait for a cumulative LR dose (F1, standing by Blocked 101 (a) for 410m; narrowed by C6 for 70m's centred date only, where a fixed count of updates is excluded); 3b could not separate them on Pythia's grid; 3c, on GPT-2 small, reads step for E₁'s larger stage, a first stage in the dose's band, no centred date, and a frozen label that turns on the window and one re-init unit (description only); ROADMAP C4, the schedule intervention (with 3c's Parked 0), separates them on 70m only, 410m by inference (C4 trains `pythia-70m`; corrected 2026-11-08, `/challenge-pr` on #330, finding 3); V on 70m's long-warmup run is unread (its gate refused), a reopen candidate in ROADMAP C6 — `trackC_writeup/status-C.md` "C6 on one page (closed 2026-11-01)"
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1), (n2) and (o) the age read unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `757d704036`
+- **Reviewed:** 2026-12-02 · body `df40911df9`
 <!-- /phase-card -->
 
 ## Units
@@ -193,6 +193,136 @@
 | C8′ (n1) 0. design, rules, trainer and reader (Blocked 195 (b), the user's) | **done 2026-12-02: pushed (`9c696cd`) before any checkpoint or record; nothing computed** | "C8′ (n1) unit 0" below |
 | C8′ (n1) 1. BKM_R, BKX_R, BKL_R trained on BKR's order; records on `val`; the read (GPU 2 h 41 min; the read CPU 7 s) | **done 2026-12-02: checks pass (on U1c's reused arms only; BKR − BKL_R 5.63 described after review); R_n "early above late on both data orders"; all four pairs "A above, within re-run spread" (0.86–1.93 per item at τ = 1e-4 against R 2.32; control 4.07); across the two orders t on 1 df gives p ≈ 0.16 (M), 0.06 (X), post hoc; lean matched (≈ 60 %); tier 1; `/challenge-pr` on #426, findings 1–4 taken** | "C8′ (n1) unit 1" below |
 | C8′ (n1) close-out (writing only; the user's "Run C8′ (n1)'s close-out") | **done 2026-12-02: closed at its exit and budget (2 units + close-out); two findings; of 5 Parked items, 1 carried to ROADMAP §8 C8′ (o) (the age read at shared steps), 1 to C8′'s harness list (CodeRabbit on #426), 1 already homed ((n2)), 2 dropped; Blocked 197 revised, the user's; `PROJECT.md` §3.96** | "C8′ (n1) on one page" below |
+| C8′ (o) the read at shared steps 320–352, its close-out included (Blocked 197 (b), the user's; CPU 10 s) | **done 2026-12-02: rule pushed (`5669f2c`) before the read; checks pass; R_o "early above late at shared steps on both data orders" (0.20–0.62 per item, sign only; control 1.50), so "timing" by the rule, under A-fade; the per-state counts rise late in every arm, and after `/challenge-pr` on #428 a post hoc bound shows A-fade ∧ additive age contradicted on B_K↑'s order, so the recommended wording stays "timing or age"; Blocked 199, the user's; `PROJECT.md` §3.97** | "C8′ (o) on one page" below |
+
+## C8′ (o) on one page, the read at shared steps (closed 2026-12-02)
+
+**Closed at its exit and budget** (1 unit, close-out included). Opened by Blocked 197 (b), the
+user's ("fix the rule first, then read"). Design `design-C8po.md`, rules `c8po_rules.py`
+(`c5da635ea1bc`), reader `c8po.py`, tests `tests/test_trackC_c8po.py` (15, synthetic, one of them a
+pure age effect that matched offsets read as "early above" and this rule does not), **all pushed at
+`5669f2c` before the shared-step S was computed**. Tier 1, post hoc (every record was made and read
+by (m) U1c and (n1) U1). No forward pass: `c8po read` on the records on disk (CPU, 10 s). Input:
+`val`'s first 256 (`library_hash` `318722c3…`), τ ∈ {9.61e-05, 1e-4, 3e-4}, U1c `e4211e9981d3`,
+(n1) `39873f8ac5c4`. Out `data/trackC/c8p/2026-12-02-o/reading.json` (`d5ed71b4c577`).
+
+**The read.** S3 = (k)'s outside count summed over steps 320, 336, 352, where every arm has a
+record: there early and late are the same age, and late is nearer its overshoot (16–48 updates
+after it, early 48–80). Sign-only cells (no bar); mean d per item, 95 % bootstrap CI:
+
+| pair | order | τ 9.61e-05 | τ 1e-4 | τ 3e-4 | cell |
+|---|---|---|---|---|---|
+| M3: BKM − BKL | B_K↑'s | 0.35 [0.23, 0.48] | 0.34 [0.23, 0.47] | 0.19 [0.09, 0.29] | A above |
+| X3: BKX − BKL | B_K↑'s | 0.40 [0.28, 0.52] | 0.39 [0.28, 0.52] | 0.21 [0.13, 0.30] | A above |
+| M3_R: BKM_R − BKL_R | BKR's | 0.62 [0.48, 0.77] | 0.62 [0.48, 0.77] | 0.35 [0.25, 0.46] | A above |
+| X3_R: BKX_R − BKL_R | BKR's | 0.20 [0.11, 0.29] | 0.20 [0.11, 0.29] | 0.10 [0.03, 0.17] | A above |
+| positive control B_K↑ − BKL | B_K↑'s | 1.51 [1.25, 1.76] | 1.50 [1.25, 1.75] | 0.90 [0.70, 1.11] | A above (pass) |
+
+Every p ≤ 3e-4 except X3_R at 3e-4 (p 0.009). Planted null separated in 5.0 %, 3.5 %, 3.0 % of
+200 swaps (pass, ≤ 10 %). Known answer: all nine arms' six-state S re-derived from the records
+equal the stored S at every τ. **R_o = "early above late at shared steps on both data orders"**, so
+by the rule the paper's word is **"timing"**, under A-fade. The lean (≈ 45 %) said this.
+
+**Beside, described only** (τ = 1e-4 unless named):
+
+| | |
+|---|---|
+| size | the four contrasts are 0.13–0.41 of the shared-step positive control (1.50), and all under R3 0.84 (the data-order pairs' far CI end over the same three steps; 0.55 at 3e-4) |
+| matched offsets over three states, late window (early 320–352 against late 352–384) | M 0.20 [0.07, 0.33], X 0.24, M_R 0.49, **X_R 0.07 [−0.03, 0.16]** (not separated); at 3e-4 M is not separated either |
+| matched offsets over three states, early window (early 288–320 against late 320–352) | M 0.37, X 0.31, M_R 0.83, X_R 0.40, all A above |
+| positive control on BKR's order, BKR − BKL_R | 1.78 [1.50, 2.05] |
+| occupancy over the shared steps | BKL 0.09, BKL_R 0.09; early arms 0.16–0.32 |
+
+**Per-state mean outside count** (τ = 1e-4; this is what A-fade is about, and it does not sit
+easily with it):
+
+| arm | its six steps | mean count per state |
+|---|---|---|
+| BKM | 280 288 304 **320 336 352** | 0.63 0.34 0.12 **0.12 0.15 0.29** |
+| BKX | 280 288 304 **320 336 352** | 0.40 0.32 0.07 **0.14 0.15 0.32** |
+| BKM_R | 280 288 304 **320 336 352** | 0.85 0.58 0.25 **0.20 0.34 0.29** |
+| BKX_R | 280 288 304 **320 336 352** | 0.74 0.39 0.08 **0.14 0.11 0.16** |
+| BKL | 312 **320 336 352** 368 384 | 0.05 **0.04 0.09 0.09** 0.13 0.14 |
+| BKL_R | 312 **320 336 352** 368 384 | 0.13 **0.07 0.06 0.08** 0.12 0.14 |
+| B_K↑, BKR, BKD | 280 … 352 | fall to 304–320, then rise to 0.59–0.77 at 352 |
+
+Each early arm falls after its overshoot, bottoms out at 304–336 and rises again by 352. The late
+arms are lowest 16–48 updates after their overshoot and rise to 384. Within one arm, time since the
+overshoot and age move together, so one arm alone cannot say which drives the rise (D3). **Across
+arms it can, in part** (`/challenge-pr` on #428, finding 1; the first version of this page said
+nothing here could choose, which was wrong). The read needs **two** assumptions, and the design
+stated only the first:
+
+- **A-fade:** whatever an overshoot adds to the count does not grow after the overshoot ends.
+- **Additive age:** at a given step, age adds the same amount to every arm's count.
+
+Write each count as timing + overshoot term (≥ 0) + age. Under both assumptions, and with the
+late arm's count without its overshoot ≥ 0, the early arm's rise from 320 to 352 minus the late
+arm's rise is at most the late arm's count at 320. Per item, w = Δ_early − Δ_late − c_late(320)
+≤ 0. `c8po_bound.py` (post hoc, written after the read; `bound.json` `674f34b18880`) gives mean w
+with a 95 % bootstrap CI, at every τ:
+
+| pair | mean w (τ 1e-4) | 95 % CI | at all three τ |
+|---|---|---|---|
+| M: BKM − BKL | 0.074 | [0.012, 0.137] | **above 0: bound broken** |
+| X: BKX − BKL | 0.090 | [0.023, 0.152] | **above 0: bound broken** |
+| M_R: BKM_R − BKL_R | 0.012 | [−0.062, 0.086] | contains 0 |
+| X_R: BKX_R − BKL_R | −0.055 | [−0.105, −0.008] | below 0: holds |
+
+So **on B_K↑'s order the two assumptions together are contradicted**. That means A-fade fails, or
+age is not additive (age × overshoot), or both. Either way the step from "early above late at
+shared steps" to "not age" fails on that order. R_o's "timing" needed both orders, so the word is
+not supported. Over 320→352 the rise is also ordered by overshoot size: B_K↑ +0.37, BKM and BKX
+about +0.17, BKL +0.06. On BKR's order the bound is not broken, but that is weak: it is one-sided,
+and growth shared equally by every arm cannot break it (`tests/test_trackC_c8po.py`,
+`test_a_fade_broken_reads_timing_with_no_timing`). The bound is post hoc, is one of several checks
+that could have been written, and uses only 2 of the 3 shared steps. The late arm's counts are
+0.04–0.14 per state, near the floor.
+
+**The checks, read again** (finding 4): the positive control (B_K↑ − BKL) is the same contrast
+with a larger overshoot, so it shows the read can detect an effect, not that the read is valid.
+The planted null checks only the sign-flip test's arithmetic. Neither could have caught the above.
+
+**For the row's question.** Timing against age: at steps where early and late are equally old,
+early is still above late on both data orders and both scales, by 0.2–0.6 violations per item
+(a third or less of the full overshoot's control, and under one re-shuffle's three-step range).
+By the rule fixed before the read, the paper would keep "timing". **The read's own per-state
+counts contradict the assumptions that word rests on, on B_K↑'s order** (above), **so the
+recommended wording stays "timing or age"**, with the shared-step result stated as what it is. A
+sentence the paper can carry: *at steps where the two arms are equally old, the early overshoot
+still leaves more violations than the late one on both data orders; but counts rise again after
+every overshoot, more after larger ones, so the shared steps do not separate timing from age.*
+Which wording goes into the paper is the user's choice (Blocked 199).
+
+**Not established.** Timing against age (the shared-step read needs A-fade and additive age; their
+conjunction is contradicted on B_K↑'s order, post hoc); timing's size against a bar (sign only;
+under R3 at every τ, described); across runs (each order one run); seed spread; anything on 410m.
+
+**Parked, each carried or dropped:**
+1. **What drives the late rise.** The same count on `val` at 280–384 in an arm with no overshoot
+   from 256 (A0, the harness arm, or B_K, which K read as making no transient) gives the count
+   against step alone, which would split age from the overshoot's own growth and test A-fade.
+   Checked at close: B_K's checkpoints exist at 280, 288, 304, 320, 336, 352, 384 (`c4pdf`
+   root; no 368), A0's only at 320 and 384. So B_K on `val` is new forward passes, about 20 GPU-min
+   at (n1)'s rate (1536 records in about 18 min). B_K runs flat at the peak rate, not on A0's
+   schedule, so it is "no overshoot", not "the late arms without their overshoot". **A0 at 320
+   and 384** is that: the late arms' own schedule with no overshoot, two states, about 6 GPU-min.
+   If an overshoot adds to the count, and age adds the same amount to every arm, A0's slope is the
+   age term. Then timing is threatened only if A0's count *falls* from 320 to 384. A flat or rising
+   A0 means age cannot explain the matched-offset contrast. **Weakened by the bound** (finding 2):
+   on B_K↑'s order additive age may be the assumption that fails, and A0 cannot test it. A flat A0
+   would not settle the word if age interacts with the overshoot.
+   **Carried to ROADMAP §8 C8′ (o′)**, unscheduled; it matters only if the paper wants "timing".
+2. **The late-window matched read is weaker** (X_R not separated, M not separated at 3e-4), while
+   the six-state reads were "A above" everywhere. **Dropped:** it is three states of the six that
+   (n1) already read, so it moves no label, and the per-state table above describes it.
+
+**Blocked:** 197 decided (b) (this item). What opens next is the user's: Blocked 199.
+
+**Re-run.** `export METS_DATA=<main>/data; python -m trackC_writeup.c8po read --out
+"$METS_DATA/trackC/c8p/2026-12-02-o"` (conda `mets` env; CPU, about 10 s; the reading is
+deterministic: seeds fixed in `c8pm_rules`). The bound, after it: `python -m
+trackC_writeup.c8po_bound --out …` (refuses unless its shared-step S equals `reading.json`'s).
 
 ## C8′ (n1) on one page (closed 2026-12-02)
 
