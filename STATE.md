@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-04 (B7′ unit 1b's gate passes every arm; #454's review: 217. **Overwrite this line.**)
+**Last updated:** 2026-12-05 (the user's answers: 213 (a), 214 (c), 215 (a), 217 (a); B7′ unit 1c's arms and unit 2's read running. **Overwrite this line.**)
 
 ## What this is
 
@@ -14,14 +14,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Holds up | The energy break (128–512) and OV's repulsive turn (1000–2000) on every model read; per-cluster, per-head effects are small (ROADMAP §1) |
 | The product | The paper (`trackC_writeup/paper/`; two copies, 215); venue, posting yours (103 (a)) |
-| Process | Each unit = PR + CodeRabbit + `/challenge-pr` + answers; 31 open, 29 stacked; work stacks on top (the user, 12-04) |
-| Proposed | The paper first, then research (214, yours); Claude's order: 212; no new C8′ items; process: 213 (a) |
+| Process | Each unit = PR + CodeRabbit; `/challenge-pr` only on substantive PRs (213 (a), 2026-12-05, `CLAUDE.md` Stop 9); work stacks on top (the user, 12-04) |
+| Decided 2026-12-05 | No paper focus: research continues, the paper later (214 (c), the user's); the repo's `paper/` is canonical (215 (a)) |
 
 ## Now
 
 | | |
 |---|---|
-| Active | B7′: unit 1b's gate passes (`status-B.md` "B7′ unit 1b"); unit 2 waits on 217 |
+| Active | B7′ unit 1c (recorded arms G16–G17n, `b7p_arms.py`; 217 (a), outside the original budget) and unit 2 (the read), `design-B7p.md` "Unit 1c" |
 | Last closed | C8′, 2026-12-02 (`status-C.md` "C8′ on one page"; `PROJECT.md` §3.98); the paper's word is "timing or age" (199 (a)) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -39,15 +39,12 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 40. 10.3: dropped from Phase 10, or run after it (F14 keeps both).
 - 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
 - 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
-- 215. **The paper's two copies** (`status-C.md` "The paper's readiness"; absorbs 158's Overleaf): your 11-09 Overleaf rewrite vs the repo's `paper/` (+3.4k words since, abstract and §1 included): a merge. Put the Overleaf zip in the main tree; then which copy is canonical: (a) the repo, (b) Overleaf. **Recommend (a).**
+- 215. *(Decided (a), 2026-12-05, the user's: the repo's `paper/` is canonical.)* **Still yours:** put the Overleaf zip in the main tree; Claude then merges your 11-09 rewrite into `paper/` (`status-C.md` "The paper's readiness").
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
-- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1)–(10) done (#444–#452; 116′ (b) drawn 2026-12-04; 215 open, the C8 paste waits for it; (6) moved Blocked 7); (11) B7′'s re-gate passes (12-04); (12) its unit 2, after 217. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
+- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1)–(10) done (#444–#452; 116′ (b) drawn 2026-12-04; 215 open, the C8 paste waits for it; (6) moved Blocked 7); (11) B7′'s re-gate passes (12-04); (12) its unit 1c and unit 2 (217 (a), 2026-12-05). **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
-- 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. **Recommended.** (b), stop at 5 open PRs: not taken 2026-12-04, the user's.
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
-- 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).** *(12-04: this session to B7′, yours; (a) open.)*
-- 217. **B7′ before unit 2** (#454 review; `status-B.md` "B7′ unit 1b"): no arm plants the real case from 8000. (a) Recorded arms in a new module, then read; (b) read, caveat; (c) close. **Recommend (a).**
-- #424 would hide the Direction check (its digest keeps Now, Blocked, PRs). With STATE under the hook's cut, **close #424** or add the section to its digest: yours.
+- #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 

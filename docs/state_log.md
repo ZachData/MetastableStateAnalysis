@@ -428,6 +428,8 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 (Moved 2026-12-04 when decided: 116′ (b), the user's, drawn the same day, `status-C.md` "Figure 13".) 116′. **Figure 13's Schur panel, reopened** (`/challenge-pr` on #444; numbers: `status-C.md` "Figure 13"): the ½ correction you chose leaves 92 % of the panel as the block-size ratio; it mostly counts repulsive directions. (a) Keep ½ with the honest caption (drawn, #444). (b) Draw `frac_repulsive` (what it mostly shows; plain meaning). (c) The residual after regressing size out (post hoc). **Recommended: (b).**
 
+(Moved 2026-12-05 when decided: 213 (a), 214 (c), 215 (a), 217 (a), the user's, in this session's questions.) 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. **Recommended.** (b), stop at 5 open PRs: not taken 2026-12-04, the user's. · 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).** *(12-04: this session to B7′, yours; (a) open.)* · 215. **The paper's two copies** (`status-C.md` "The paper's readiness"; absorbs 158's Overleaf): your 11-09 Overleaf rewrite vs the repo's `paper/` (+3.4k words since, abstract and §1 included): a merge. Put the Overleaf zip in the main tree; then which copy is canonical: (a) the repo, (b) Overleaf. **Recommend (a).** (Remnant in STATE: the zip.) · 217. **B7′ before unit 2** (#454 review; `status-B.md` "B7′ unit 1b"): no arm plants the real case from 8000. (a) Recorded arms in a new module, then read; (b) read, caveat; (c) close. **Recommend (a).**
+
 ## Mutation testing, per module (moved 2026-12-03)
 
 STATE's mutation line keeps the counts; each module's narrative, verbatim as it stood there:
@@ -607,6 +609,8 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 | A new runner's output records; a new trainer's stops | `core/records.write_record` (refuses missing, empty, NaN, constant; `LESSONS.md` 2; lint rule 11 enforces it for new writes, `# json-writer: <reason>` marks a non-record one); `core/train_guard.py` (a refused run stays refused) |
 
 ## Last updated, entries overwritten in STATE (newest first)
+
+**Last updated:** 2026-12-04 (B7′ unit 1b's gate passes every arm; #454's review: 217. **Overwrite this line.**)
 
 **Last updated:** 2026-12-04 (212 (10): `p_value_p_t1` refuses unscanned heads, naming them. **Overwrite this line.**)
 

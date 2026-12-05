@@ -85,16 +85,16 @@ Do these without being asked, in this order, in the same commit as the work:
    challenging"** section in its description: the choices you are least sure
    of and the alternatives you rejected. Then comment **`@coderabbitai
    review`** on it (it does not review this repo on its own; `LESSONS.md` 5).
-9. **Invoke `/challenge-pr <N>`** on the PR you just opened. It runs in a
-   forked subagent with no conversation history, reviews intent and design
-   choices, and posts one PR comment naming the commit it reviewed. Pass it
-   only the number; do not brief it, because the point is that it has not
-   seen your reasoning. When it returns, answer every finding **on the PR**:
-   fix it (and push), or reply saying why not. Fixes pushed here re-open
-   steps 1–3 if they change what those files say. Then tell the user the PR
-   link, the verdict, and what is now blocked on them. **The user decides
-   disagreements; neither side's argument settles one.** Re-take the step 7
-   row after it returns (its tokens count). Terminal: `claude -p "/challenge-pr <N>"`.
+9. **Invoke `/challenge-pr <N>`** on the PR **if it changes a result, a design,
+   code a result reads, or the direction or process** (housekeeping gets
+   CodeRabbit only, and says so; Blocked 213 (a)). It runs in a forked
+   subagent with no history and posts one PR comment naming the commit it
+   reviewed. Pass only the number: it must not have seen your reasoning.
+   Answer every finding **on the PR**: fix it (and push), or say why not.
+   Fixes re-open steps 1–3 if they change those files. Then tell the user
+   the PR link, the verdict, and what is now blocked on them. **The user
+   decides disagreements; neither side's argument settles one.** Re-take
+   the step 7 row after it returns. Terminal: `claude -p "/challenge-pr <N>"`.
 
 Sessions end abruptly (context, watchdog, sleep), so do not batch these to
 the end of the session.
