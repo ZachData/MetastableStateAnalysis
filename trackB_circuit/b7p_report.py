@@ -30,6 +30,7 @@ from trackB_circuit.b7_activity import DESCRIPTIONS, B7Error
 
 CODE = dict(zip(DESCRIPTIONS, ("·", "X", "R", "L", "F", "P")))
 HEAVY = [p in bp.BESIDE5["prompts"] for p in V1]
+R_FIVE = 0.03               # unit 1c (status-B "B7′ unit 1c", item 1, G16v): an R cell whose five persist ≥ this is "not resolved"
 L_BANDS = (0.0214, 0.1731)  # unit 1c (status-B "B7′ unit 1c", item 5, as revised after #455 finding 3): the max
                             # P − N1 over every persistence (L or F) cell of G17 / G17n and of G16f
 
@@ -130,7 +131,9 @@ def five(recs: Dict[int, Dict]) -> List[Dict]:
                             "heavy_P_minus_N0": pl["heavy"]["P_minus_N0"] if pl["heavy"] else None,
                             "five_joint_share": pl["light_joint_share"],
                             "prompts_with_joint_rows": c.get("prompts_with_joint_rows"),
-                            "P_minus_N1": c["P"] - c["N1"], "L_band": l_band(c)})
+                            "P_minus_N1": c["P"] - c["N1"], "L_band": l_band(c),
+                            "R_unresolved": bool(c["description"] == DESCRIPTIONS[2] and pl["light"]
+                                                 and pl["light"]["P_minus_N0"] >= R_FIVE)})
     return out
 
 
@@ -169,6 +172,8 @@ def show(rec: Dict) -> str:
     lines += ["", f"transitions, all: {rec['transitions']['all']}", f"transitions, mid: {rec['transitions']['mid']}"]
     f = rec["five"]
     lines.append(f"L cells by P − N1 band (unit 1c): {dict(Counter(x['L_band'] for x in f if x['L_band']))}")
+    lines.append(f"R mid cells not resolved (five's P − N0 ≥ {R_FIVE}): {sum(x['R_unresolved'] for x in f)} "
+                 f"of {sum(x['code'].startswith('R') for x in f)}")
     for code_ in "RLF":
         v = [x["five_P_minus_N0"] for x in f if x["code"].startswith(code_) and x["five_P_minus_N0"] is not None]
         if v:

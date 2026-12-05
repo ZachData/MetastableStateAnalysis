@@ -47,7 +47,7 @@
   - The weight-space site (a head's OV moved by ε), gated on its own *(forward pass, GPU minutes per step)*
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
-- **Reviewed:** 2026-12-05 · body `da8d47d275`
+- **Reviewed:** 2026-12-05 · body `673b47d441`
 <!-- /phase-card -->
 
 ## Units
@@ -159,8 +159,23 @@ them"):
    0.79, about 3× the real five** (`check5`, B7's instrument without the drop: mid cells' P − N0
    median 0.24, lower quartile 0.11; #455's `/challenge-pr`, finding 1). So this does not yet say
    a real pooled "rerouting" mid cell is not the dilution of a weakly persisting five. Arms G16w
-   (keep 0.25) and G16v (keep 0.10) plant that size. They are added before unit 2's output, and
-   their record goes below when they have run.
+   (keep 0.25) and G16v (keep 0.10) plant that size, and they ran before unit 2's output was
+   opened. Record `data/b7p/2026-12-05-unit1c-w/arms.json` (`b7p_arms.py` `0c5793704e54` on
+   `b7p_sink.py` `bd83612f33fe`, after the re-gate; 14:15–14:34):
+
+   | arm | five's P − N0 (10/50/90 %) | with the drop | without |
+   |---|---|---|---|
+   | G16w (keep 0.25, the real median) | 0.24 / 0.25 / 0.26 | **193 L**, 2 R (both at 143000) | 181 L, 14 F |
+   | G16v (keep 0.10, about the real lower quartile) | 0.08 / 0.09 / 0.10 | **106 L, 84 R (43 %)**, 5 F | 168 L, 19 R, 8 F |
+
+   **So at the real median size the pooled cell carries the five. At a tenth it does not: 43 %
+   of G16v's cells read R while the five persist.** The drop makes this worse (19 R without it),
+   because it removes the heavy prompts' sink rows and leaves their reshuffled content. G16v's R
+   cells have the five's P − N0 at 0.078–0.103 (10–90 %), against ±0.003 in G16r.
+   **Rule for unit 2, fixed here before its output is opened:** a real mid cell read R whose five's
+   pooled P − N0 is ≥ 0.03 (ten times G16r's 90 % spread) is printed as "R, not resolved". The
+   five persist there at a size where G16v reads R. An R cell under 0.03 is R as the arms read it.
+   This moves no description.
 2. **The "hides" share cannot tell.** The pre-stated measure counts R cells whose five's P − N0 >
    0. Its control G16r gives 0.405 (79 of 195), because the five's row-0 P − N0 there is ±0.003,
    noise. So in unit 2, the five's P − N0 is printed as a size, not a sign. That beside rule is
