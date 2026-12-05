@@ -1,14 +1,14 @@
 <!-- CLAUDE.md -->
 # How we work in this repo
 
-`STATE.md` is printed into context at session start (hook in
+A digest of `STATE.md` is printed at session start (hook in
 `.claude/settings.json`). It is the only file to read before starting; it says
 what is true now, and `docs/ROADMAP.md` says what comes next. Open anything
 else only when the task needs it. `LESSONS.md` explains why each rule exists.
 
 ## Start (every session, before any work)
 
-1. Read the hook's output (`origin/main`'s STATE; if cut, its saved file, not
+1. Read the hook's digest of `origin/main`'s STATE (if cut, its saved file, not
    `./STATE.md`). Report its first lines' fetch failure or merged-without-tip.
 2. `git fetch`, then `./scripts/status.sh`: one line each for `main` CI, the
    nightly smoke and open PRs. Report any red.
@@ -62,8 +62,8 @@ else only when the task needs it. `LESSONS.md` explains why each rule exists.
 Do these without being asked, in this order, in the same commit as the work:
 
 1. **`STATE.md`**: overwrite what changed (Now, Blocked, Open PRs, Where
-   things stand) and bump **Last updated**. Keep it ≤ 150 lines; move detail
-   out rather than trimming facts.
+   things stand); overwrite **Last updated**, do not prepend. ≤ 150 lines, under
+   rule 6's byte cap: move history verbatim to `docs/state_log.md` (`tools/state_slim.py`).
 2. **The phase's `status-N.md`**: numbers, caveats, how to re-run. If the
    unit corrects an *earlier* phase (a result, a definition, a citation),
    also add one line under that phase's `## Corrections received`: date,
