@@ -1330,6 +1330,15 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-05, B7′ unit 2 (`trackB_circuit/design-B7p.md` "Unit 1c"): the read crashed at step
+  512, in the frozen-rule beside run that unit 1b added. A cell had entering heads but no distant
+  layer read, and `cells_p` indexed `_far`'s None. B7's `cells` used a NaN array there; the port
+  dropped it. The gate runs `run_step_p` on planted stacks, where every cell has distant layers,
+  so it never reached that path, and the beside run exists only in the read. It refused loudly,
+  with no wrong number. Cost: a fix that changes the module's hash, and a 2 h re-gate before any
+  real cell. Rule: **when porting a function, carry over every fallback the original has for an
+  empty input (None, [], NaN), and give a code test each case the gate cannot reach.** The test
+  `test_cell_with_no_distant_layer_read` now does.
 - 2026-12-04, `P-ST1`'s readability (`p7_motifs/status-7.md` "`P-ST1`'s readability from the
   real spectra"): two calibrations measured on small flat synthetic clouds (d 160, n 64, 16
   occupied dimensions) were carried to 410m's cells. B-pre (2026-10-13) read the ratio-to-rate

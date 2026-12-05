@@ -17,7 +17,7 @@ def _rec(desc, b7desc):
     for l in range(23):
         c = {"l": l, "description": desc(l), "b7_description": b7desc(l), "rows_kept_of_b7": 0.5}
         if c["description"] != DESCRIPTIONS[0]:
-            c.update({"P": 0.6, "N0": 0.1, "per_prompt": {"P": [0.6] * 7, "N0": [0.1] * 7, "joint": [10.0] * 7}})
+            c.update({"P": 0.6, "N0": 0.1, "N1": 0.55, "per_prompt": {"P": [0.6] * 7, "N0": [0.1] * 7, "joint": [10.0] * 7}})
         cells.append(c)
     return {"code": br.ba.SINK_CODE, "cells": cells, "sha256": {"x": "y"}, "sinks": {}}
 
@@ -40,3 +40,11 @@ def test_grid_transitions_and_counts(tmp_path):
     assert br.load(tmp_path, [0, 8000])[8000]["cells"][7]["description"] == DESCRIPTIONS[2]
     with pytest.raises(B7Error):
         br.load(tmp_path, [512])
+
+
+def test_l_band():
+    L = DESCRIPTIONS[3]
+    assert br.l_band({"description": L, "P": 0.99, "N1": 0.985}) == "sub_key"
+    assert br.l_band({"description": L, "P": 0.5, "N1": 0.45}) == "diluted_frozen"
+    assert br.l_band({"description": L, "P": 0.8, "N1": 0.5}) == "beyond_arms"
+    assert br.l_band({"description": DESCRIPTIONS[4], "P": 0.8, "N1": 0.5}) is None

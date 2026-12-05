@@ -30,6 +30,16 @@ from trackB_circuit.b7_activity import DESCRIPTIONS, B7Error
 
 CODE = dict(zip(DESCRIPTIONS, ("·", "X", "R", "L", "F", "P")))
 HEAVY = [p in bp.BESIDE5["prompts"] for p in V1]
+L_BANDS = (0.019, 0.105)    # unit 1c (status-B "B7′ unit 1c", item 5): G17/G17n's and G16f's max P − N1 in L cells
+
+
+def l_band(c: Dict) -> Optional[str]:
+    """An L cell's P − N1 against unit 1c's arms: reachable by a kept sub-R2 key over frozen content,
+    by diluted frozen content, or by no arm. Beside only."""
+    if c["description"] != DESCRIPTIONS[3]:
+        return None
+    d = c["P"] - c["N1"]
+    return "sub_key" if d <= L_BANDS[0] else "diluted_frozen" if d <= L_BANDS[1] else "beyond_arms"
 
 
 def load(read: Path, steps: Sequence[int] = STEPS) -> Dict[int, Dict]:
@@ -118,7 +128,8 @@ def five(recs: Dict[int, Dict]) -> List[Dict]:
                             "five_P_minus_N0": pl["light"]["P_minus_N0"] if pl["light"] else None,
                             "heavy_P_minus_N0": pl["heavy"]["P_minus_N0"] if pl["heavy"] else None,
                             "five_joint_share": pl["light_joint_share"],
-                            "prompts_with_joint_rows": c.get("prompts_with_joint_rows")})
+                            "prompts_with_joint_rows": c.get("prompts_with_joint_rows"),
+                            "P_minus_N1": c["P"] - c["N1"], "L_band": l_band(c)})
     return out
 
 
@@ -155,6 +166,13 @@ def show(rec: Dict) -> str:
                      f"{'' if c['mid_rows_kept_of_b7_median'] is None else round(c['mid_rows_kept_of_b7_median'], 2)} | "
                      f"{c['two_cycle']} | {c['n0k_flags']} | {fr.get('0.125')}/{fr.get('0.5')} | {c['beside_frozen_rule_changes']} |")
     lines += ["", f"transitions, all: {rec['transitions']['all']}", f"transitions, mid: {rec['transitions']['mid']}"]
+    f = rec["five"]
+    lines.append(f"L cells by P − N1 band (unit 1c): {dict(Counter(x['L_band'] for x in f if x['L_band']))}")
+    for code_ in "RLF":
+        v = [x["five_P_minus_N0"] for x in f if x["code"].startswith(code_) and x["five_P_minus_N0"] is not None]
+        if v:
+            lines.append(f"mid {code_} cells: {len(v)}; five's P − N0 10/50/90 % "
+                         f"{np.round(np.quantile(v, [0.1, 0.5, 0.9]), 3).tolist()}")
     return "\n".join(lines)
 
 
