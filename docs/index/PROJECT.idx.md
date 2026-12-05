@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 24 | 428 | 3.102 Track B's B7′ closed: with each prompt's second sinks dropped, 410m's mid-depth attention keeps content partners from layer to layer,… |
+| 3168 | 24 | 469 | 3.102 Track B's B7′ closed: with each prompt's second sinks dropped, 410m's mid-depth attention keeps non-sink partners from layer to layer… |
 | 3192 | 34 | 597 | 3.101 P-ST1's gate, at its registered α, reads only cells with raw ER just under 69.3; neither the ratio table nor the α plateau transferre… |
 | 3226 | 44 | 881 | 3.100 The pairing arm refuses when most pairings tie the observation; P-I1 now reads INSUFFICIENT with no p (2026-12-04) |
 | 3270 | 41 | 778 | 3.99 CLAIM-B's and P-I1's pairing arm broke ties by rounding, so its p depended on the order the units were listed in; P-I1's recorded p mo… |

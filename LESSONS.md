@@ -570,7 +570,9 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   Blocked 114" after the freeze, a failed gate, a reserve, recorded arms and the read (units
   1–2, five PRs). Each unit updated `status-B.md` and STATE but not the ROADMAP row. Nothing
   acted on the stale row. Fixed at the close. Rule: **a unit that changes a ROADMAP item's status
-  (frozen, gated, read, closed) updates its row's status line in the same commit.**
+  (frozen, gated, read, closed) updates its row's status line in the same commit.** (The first fix left the row's opening
+  "not frozen, Blocked 114"; `/challenge-pr` on #457, finding 3. `CLAUDE.md` Stop 6 asks for a
+  ROADMAP edit only when a phase closes; widening it is the user's, proposed on #457.)
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files

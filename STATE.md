@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | Nothing open. What opens next: Blocked 219 |
-| Last closed | **B7′, 2026-12-05** (`status-B.md` "B7′ on one page"; `PROJECT.md` §3.102): with second sinks dropped, content partners persist at mid-depth in every prompt, on a tenth to a fifth of B7's rows; no rerouting shown; carried (b)–(d) in ROADMAP's B7′ row. Before: C8′, 2026-12-02 (§3.98; the paper's word "timing or age", 199 (a)) |
+| Last closed | **B7′, 2026-12-05** (`status-B.md` "B7′ on one page"; `PROJECT.md` §3.102): with second sinks dropped, non-sink partners persist at mid-depth in every prompt (not at 13–15), on 6–19 % of B7's rows; rerouting not established; carried (b)–(d) in ROADMAP's B7′ row. Before: C8′, 2026-12-02 (§3.98; the paper's word "timing or age", 199 (a)) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
