@@ -3174,7 +3174,7 @@ writing only. The paper's word is not decided here (Blocked 199, the user's).
 
 - **What it leaves the paper.** C8's sufficiency (an early overshoot sets the transient off,
   P-SCH10) stands. "Must it be early" is answered only as: early above late in every run read, on
-  two data orders, by about a third of the full overshoot's excess, not shown beyond one
+  two data orders, by a quarter to a third of the full overshoot's excess, not shown beyond one
   re-shuffle. At equally old steps early is still above; whether that excludes age rests on two
   assumptions that the read's counts contradict, post hoc, on one order (§3.97). The draft is
   worded "timing or age", with the "timing"-with-provisos swap beside it, for the user.
@@ -3195,7 +3195,8 @@ records on disk (no forward pass); tier 1, post hoc; rule pushed before the read
   rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends
   (A-fade) and age adds alike to every arm (additive age; unstated in the design).
 - **Why the word does not follow.** Every arm's count falls after its overshoot, then rises again
-  50–100 updates later, and rises more after larger overshoots. Under both assumptions, the early
+  50–100 updates later; more after the full overshoot than the smaller early ones, and more early
+  than late at the same size. Under both assumptions, the early
   arm's rise from 320 to 352 can exceed the late arm's by at most the late arm's count at 320. A
   post hoc per-item check (`/challenge-pr` on #428) breaks that bound on B_K↑'s order at every τ,
   but not on BKR's. So on one of the two orders the label needed, A-fade or additivity fails, and
