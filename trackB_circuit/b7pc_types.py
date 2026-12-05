@@ -518,7 +518,8 @@ def cmd_read(a) -> int:
     rec = {"code": code_sha(), "rows": str(rows_dir), "gate": str(a.gate), "unit2": str(UNIT2),
            "prompts_hash": prompts_hash(), "classes": list(CLASSES), "steps": steps,
            "summary": summaries(steps), "summary_leave_out": summaries(steps, "leave_out")}
-    write_record(Path(a.out) / "read.json", rec, require=("steps", "summary"))
+    # "too few" readings hold null by choice 5 (a defined absence), so only the summaries are required
+    write_record(Path(a.out) / "read.json", rec, require=("summary", "summary_leave_out"))
     print(json.dumps({"summary": rec["summary"], "leave_out": rec["summary_leave_out"]}, indent=1))
     return 0
 
