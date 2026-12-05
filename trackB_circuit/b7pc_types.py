@@ -27,7 +27,9 @@ persistence" or "frozen across depth". The 13–15 band: l ∈ {13, 14}; R cells
 (3) Strata are (l, h, q); a stratum with N = 0 is absent. Per prompt q the numerator Σ (a n₀ − b n₁)/N
 and the denominator Σ n₁ n₀ / N are summed, so a bootstrap draw with multiplicities M is
 (M @ num) / (M @ den), and a share is (M @ a) / (M @ n₁).
-(4) Draws: `b7_activity.draws(7, 2000, seed_for("B7", "read", step))`, unit 2's, row 0 the sample.
+(4) Draws: `b7_activity.draws(7, 2000, seed_for("B7", "read", step))`, unit 2's, row 0 the sample
+(unit 1; its GN failed). **Unit 1b:** the delete-one-prompt jackknife with t₆ (`INTERVAL`,
+`jk_matrix`, `_iv_jk`; design "Unit 1b").
 (5) "Too few": Σ (a + b) < 50 on the sample, or the sample's denominator is 0; its interval is
 recorded as null (a defined absence, not a NaN).
 (6) GN's plant: within a stratum, uniform random priorities, the n₁ lowest kept; seeds
@@ -295,6 +297,27 @@ def _iv(x: np.ndarray):
     return [float(lo), float(hi)]
 
 
+T_6 = 2.446911851144969                   # t₀.₉₇₅ with 6 degrees of freedom (unit 1b)
+INTERVAL = "jackknife"                     # unit 1b (design "Unit 1b"); unit 1 used "bootstrap"
+
+
+def jk_matrix(Q: int = 7) -> np.ndarray:
+    """Row 0 the sample (all prompts), row q + 1 every prompt but q (unit 1b)."""
+    M = np.ones((Q + 1, Q))
+    M[np.arange(1, Q + 1), np.arange(Q)] = 0
+    return M
+
+
+def _iv_jk(x: np.ndarray):
+    """θ ± t₆ · SE, SE² = (Q − 1)/Q Σ (θ₍₋q₎ − θ̄)² (unit 1b); None if any value is not finite."""
+    if not np.isfinite(x).all():
+        return None
+    v = x[1:]
+    Q = v.size
+    se = np.sqrt((Q - 1) / Q * ((v - v.mean()) ** 2).sum())
+    return [float(x[0] - T_6 * se), float(x[0] + T_6 * se)]
+
+
 def readings(sm: Dict, M: np.ndarray) -> List[Dict]:
     """D_T, its interval and reading per class (choice 5), with the composition and keep rate."""
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -304,7 +327,8 @@ def readings(sm: Dict, M: np.ndarray) -> List[Dict]:
     out = []
     for t, name in enumerate(CLASSES):
         few = sm["ab"][:, t].sum() < MIN_ROWS or sm["den"].sum() == 0
-        iv = None if few else _iv(D[:, t])
+        ivf = _iv_jk if INTERVAL == "jackknife" else _iv
+        iv = None if few else ivf(D[:, t])
         if few or iv is None:
             r = "too few"
         elif iv[0] > 0:
@@ -316,13 +340,16 @@ def readings(sm: Dict, M: np.ndarray) -> List[Dict]:
         out.append({"class": name, "reading": r, "rows": int(sm["ab"][:, t].sum()),
                     "D": None if few else float(D[0, t]), "D_ci": iv,
                     "share_kept": float(comp[0, t]) if np.isfinite(comp[0, t]) else None,
-                    "share_kept_ci": _iv(comp[:, t]),
+                    "share_kept_ci": ivf(comp[:, t]),
                     "keep_rate": float(keep[0, t]) if np.isfinite(keep[0, t]) else None,
-                    "keep_rate_ci": _iv(keep[:, t])})
+                    "keep_rate_ci": ivf(keep[:, t])})
     return out
 
 
 def draws_np(step: int) -> np.ndarray:
+    """The interval's rows: unit 1's bootstrap draws, or (unit 1b) the jackknife's."""
+    if INTERVAL == "jackknife":
+        return jk_matrix(len(V1))
     return b7.draws(len(V1), N_BOOT, seed_for("B7", "read", step), "cpu").numpy()
 
 
@@ -408,7 +435,7 @@ def cmd_gate(a) -> int:
                 x["rate"] = x["kept_more"] / x["n"]
     ge_top = {name: e[str(GE_DELTAS[-1])] for name, e in ge.items() if e[str(GE_DELTAS[-1])]["n"]}
     ge_pass = all(x["rate"] >= GE_PASS for x in ge_top.values()) and bool(ge_top)
-    rec = {"code": code_sha(), "rows": str(rows_dir), "rows_sha256": {s: man["steps"][s]["sha256"] for s in man["steps"]},
+    rec = {"code": code_sha(), "interval": INTERVAL, "rows": str(rows_dir), "rows_sha256": {s: man["steps"][s]["sha256"] for s in man["steps"]},
            "GR_pass": gr_ok, "GN": gn, "GE": ge, "GN_pass": all(g["pass"] for g in gn.values()),
            "GE_pass": ge_pass}
     rec["pass"] = bool(rec["GR_pass"] and rec["GN_pass"] and rec["GE_pass"])

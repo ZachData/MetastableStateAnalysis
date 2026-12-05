@@ -70,3 +70,13 @@ def test_effect_plant_raises_class():
     assert (np.bincount(inv, weights=kept, minlength=20) == n1).all()
     sm = m.sums(cls, kept, st)
     assert sm["num"].sum(0)[3] / sm["den"].sum() > 0.2
+
+
+def test_jackknife_of_a_mean_is_the_standard_error():
+    x = np.array([0.3, 0.1, 0.4, 0.15, 0.9, 0.2, 0.6])
+    M = m.jk_matrix(7)
+    theta = (M @ x) / M.sum(1)
+    lo, hi = m._iv_jk(theta)
+    se = x.std(ddof=1) / np.sqrt(7)
+    assert abs((hi - lo) / 2 - m.T_6 * se) < 1e-12
+    assert m._iv_jk(np.r_[theta[:3], np.nan, theta[4:]]) is None

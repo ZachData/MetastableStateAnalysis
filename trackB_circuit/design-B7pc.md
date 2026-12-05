@@ -102,3 +102,21 @@ prompts beside, or prompts as the only unit with a t interval), re-gates, and th
 - The 7 prompts, rows after the drop only (6–19 % of B7's), F and L pooled.
 - h* is held at the sample's in the draws, so the interval omits the matching's variation (unit 2
   showed it moves descriptions near a boundary; its `P_eq` beside).
+
+## Unit 1b, the reserve (fixed 2026-12-05 after unit 1's gate, before the re-gate's output)
+
+**Why:** unit 1's gate (`data/b7pc/2026-12-05-gate/gate.json`, main tree) passes GR (every cell's P
+and joint rows reproduce unit 2's, at all 8 steps) and GE (every eligible class "kept more" in 100 %
+of draws at Δ = 2), but **fails GN**: under type-blind planted labels the prompt bootstrap's
+percentile interval reads a difference in 0.11–0.14 of eligible readings per class, against bars of
+0.061–0.063. With 7 prompts the percentile bootstrap is too narrow (a known small-cluster bias:
+its variance carries the factor (Q − 1)/Q and its percentiles no t correction). The read did not
+run; no real kept label was read.
+
+**The revision (the design's own second option, "prompts as the only unit with a t interval"):**
+every interval (D_T, composition, keep rate) becomes the delete-one-prompt jackknife over the 7
+prompts, SE² = (Q − 1)/Q · Σ_q (θ₍₋q₎ − θ̄)², with θ₍₋q₎ the same statistic on the other 6 prompts'
+strata, and interval θ ± t₀.₉₇₅,₆ · SE (t = 2.447). Readings, "too few", the summaries, the
+leave-one-cell-out and every gate arm and bar are unchanged; GN and GE are re-run on the same row
+tables. If GN fails again, the reserve is spent: the unit closes with a recorded refusal and the
+interval question goes to the user.
