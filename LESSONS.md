@@ -566,6 +566,11 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   `PROJECT.md` §3.87). The option was written from the row's candidate list, not its status
   line. Fixed at (n1)'s close-out. Rule: **an option that names a ROADMAP item quotes that row's
   current status (open, closed, dropped) before pricing it.**
+- 2026-12-05 (B7′'s close-out): ROADMAP's B7′ row still read "Opened 2026-10-25 … not frozen,
+  Blocked 114" after the freeze, a failed gate, a reserve, recorded arms and the read (units
+  1–2, five PRs). Each unit updated `status-B.md` and STATE but not the ROADMAP row. Nothing
+  acted on the stale row. Fixed at the close. Rule: **a unit that changes a ROADMAP item's status
+  (frozen, gated, read, closed) updates its row's status line in the same commit.**
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files

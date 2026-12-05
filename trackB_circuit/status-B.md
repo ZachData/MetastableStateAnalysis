@@ -35,6 +35,7 @@
   - B7′'s reserve (unit 1b, 2026-12-04, Blocked 115 (b)) passes every arm. B7's instrument on the five non-newline prompts persists beyond N0 in 8–9 of 13 mid cells. With a sink in every prompt and R2 floored at ≥ 2 layers, the confound arm reads 13 of 13 "depth-local" without the drop, and "rerouting" with it. With sinks in only two prompts (G10h), it reads 0 of 13: B7's instrument cannot tell content that persists in only two prompts from reshuffled content. Without the drop, G13 reads 57 % of its cells as something other than "rerouting". At 143000 the floor keeps 10 real keys; apart from the two newlines, all are in layers 18–23. The plant models B7's 2000, not 8000–143000 (#454 review: no mid-layer key in the five prose prompts at 143000); no sink-excluded cell read yet — `trackB_circuit/status-B.md` "B7′ unit 1b"
   - B7′'s recorded arms (unit 1c, 2026-12-05, Blocked 217 (a)) plant the real case from 8000: two dropped sinks over five prompts that persist without a key. At the real five's median persistence, B7′ reads the mid cells "depth-local" (G16w: 193 of 195). At a tenth of it, 43 % read "rerouting" (G16v). Reshuffled five read all "rerouting". A kept sub-R2 key over frozen content reads "depth-local" in 92 % of cells, at P − N1 ≤ 0.006. So "frozen" against "depth-local" is not robust — `trackB_circuit/status-B.md` "B7′ unit 1c"
   - B7′'s read (unit 2, 2026-12-05; B7′ at its exit) was run after a crash fix whose re-gate reproduced unit 1b's gate exactly. **With each prompt's second sinks dropped, content partners persist layer to layer at mid-depth.** 57 of B7's 84 mid L cells stay persistent (51 L, 6 F), on 6–19 % of B7's rows from 2000. All 7 prompts hold rows in 50 of the 51 L cells, with the five prose prompts at a median 65 % of the rows, so these cells are not carried by the two newline prompts, as B7's were. 34 of the 51 lie beyond every frozen arm's P − N1, and none sits in the sub-key band. Rerouting appears in 8 mid cells, 7 of them on too few rows to tell. Tier 1, description, 7 prompts — `trackB_circuit/status-B.md` "B7′ unit 2"
+  - B7′ closed 2026-12-05 at its exit (Blocked 218 (a), on the user's "keep working", theirs to overrule): with second sinks dropped, content partners persist at mid-depth in every prompt, on a tenth to a fifth of B7's rows; rerouting is not shown in any mid cell; from 8000 the second sink belongs to two prompts' newline; F against L is not robust, so the read is "persistent" against "rerouting"; which tokens persist, the long prompts and the 8 thin R cells carried to ROADMAP B7′ (b)–(d) — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
 - **Superseded / wrong:** B3 unit 2's "most of the cone (ℓ ≈ 2.0) is already in the residual after block 6, before any member runs" (2026-10-19, #228): ℓ is a ratio, and the partner's σ there is 8 % of its final size — `trackB_circuit/status-B.md` "B3 unit 2b (2026-10-19)"
 - **Registry:** none, because B1 is a positive control on an exploration rung — `trackB_circuit/design-B.md` "Fences"
 - **Depends on:** none
@@ -48,7 +49,8 @@
   - The weight-space site (a head's OV moved by ε), gated on its own *(forward pass, GPU minutes per step)*
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
-- **Reviewed:** 2026-12-05 · body `e9db3f5969`
+  - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
+- **Reviewed:** 2026-12-05 · body `c6094830a3`
 <!-- /phase-card -->
 
 ## Units
@@ -121,7 +123,104 @@ budget", 3 units + close-out, set by Blocked 114 (a)):
 | 1. `b7p_sink.py`, gate G0–G15, code tests | **done 2026-10-25: the gate fails on G10 (b), G11 and G12**, all on the plant (the rule finds every planted sink set and recovers every hidden row that stays in); G0–G9, G1d, G3d, G13, G14, G8 pass; G15 recorded. G8's real sink sets at 143000 hold 6–21 keys a prompt, 89 of 101 qualifying in one head. The reserve is next: **Blocked 115** | `trackB_circuit/b7p_sink.py`, `tests/test_b7p_sink.py`; "B7′ unit 1" below |
 | 1b. reserve | **done 2026-12-04 (Blocked 115 (b), the user's): the gate passes every arm.** First check: on the five prompts other than the newline two, 8–9 of 13 mid cells persist beyond N0 at 8000–143000. Then R2's ≥ 2-layer floor, a sink in every prompt, G10h beside, G13's no-drop control, and G11/G12 at the minimum entry to G7's 5 %. G10 (b) reads 13 of 13 "depth-local" at each step; G11 23 of 23 "frozen"; G12 passes on B7's strict check too. G10h (two sink prompts only) reads 0 of 13 "depth-local". Without the drop, 57 % of G13's cells read other than "rerouting". On real attention at 143000 the floor keeps 10 keys. Unit 2 waits on Blocked 217 (#454 review: no arm plants the real case from 8000) | `b7p_sink.py` `17f3de174b94`; "B7′ unit 1b" below |
 | 1c. recorded arms (Blocked 217 (a), the user's; outside the original budget, on the record) | **done 2026-12-05.** Two dropped sinks over five drifting prompts with no key: all mid cells read "depth-local" at the five's real median size (G16, G16w). Reshuffled five: all R (G16r). At a tenth of the real size, 43 % of cells read R (G16v). A kept sub-R2 key turns frozen content into "depth-local" in 92 % of cells (G17), but at P − N1 ≤ 0.006. So F against L is not robust, and persistence against R is down to about a tenth of the real size | `b7p_arms.py`; "B7′ unit 1c" below |
-| 2. the 18 steps × 23 layer pairs, sink-excluded | **done 2026-12-05; B7′ is at its exit (the table written with its input); the close-out page is next.** The first read crashed at 512 (`b7p_sink` choice 23). The re-gate on the fixed code reproduced unit 1b's `gate.json` (0 differences). With each prompt's second sinks dropped, **57 of B7's 84 mid-depth L cells stay persistent (51 L, 6 F)** on 6–19 % of B7's rows from 2000. All 7 prompts hold rows in 50 of the 51 L cells, and the five prose prompts hold a median 65 % of them. 34 of the 51 L cells lie beyond every frozen arm's P − N1. Rerouting: 8 mid cells, 7 of them on 47–232 joint rows, too thin to tell; 143000 13 → 14 is the one near-null reading on enough rows | "B7′ unit 2" below |
+| 2. the 18 steps × 23 layer pairs, sink-excluded | **done 2026-12-05; B7′ is at its exit (the table written with its input); closed the same day.** The first read crashed at 512 (`b7p_sink` choice 23). The re-gate on the fixed code reproduced unit 1b's `gate.json` (0 differences). With each prompt's second sinks dropped, **57 of B7's 84 mid-depth L cells stay persistent (51 L, 6 F)** on 6–19 % of B7's rows from 2000. All 7 prompts hold rows in 50 of the 51 L cells, and the five prose prompts hold a median 65 % of them. 34 of the 51 L cells lie beyond every frozen arm's P − N1. Rerouting: 8 mid cells, 7 of them on 47–232 joint rows, too thin to tell; 143000 13 → 14 is the one near-null reading on enough rows | "B7′ unit 2" below |
+| close-out | **done 2026-12-05** (Blocked 218 (a), taken on the user's "keep working", theirs to overrule; writing only) | "B7′ on one page" below |
+
+**B7′ closed 2026-12-05** at its exit condition: "B7′ on one page" below.
+
+## B7′ on one page (closed 2026-12-05)
+
+**Asked:** B7's read on condensed rows, with each prompt's second-sink keys dropped as position 0
+is (R1–R6: a key holding ≥ ¼ of some head's condensed rows, in heads of ≥ 2 layers, dropped as key
+and as query), and with N0 re-estimated in every bootstrap draw. Do content partners persist or
+reroute from layer to layer at mid-depth (7 → 8 … 19 → 20)? **Exit met** (`design-B7p.md` "Exit
+condition and budget"): the sink-excluded cell table over 23 layer pairs × 18 steps after a passing
+gate. Each cell has its counts, intervals and input, and the page also gives each prompt's sink
+set per step, the rows each cell keeps of B7's, and the B7 → B7′ transition table. 4 units are on
+the record: 3 at the freeze (Blocked 114 (a): unit 1, the reserve 1b, the read 2) and 1c, which the
+user added (Blocked 217 (a)). Unit 2 includes one crash fix (`b7p_sink` choice 23); its re-gate
+reproduced unit 1b's gate exactly. B7′ closed at what it knows: Blocked 218 (a), taken on the
+user's "keep working" and theirs to overrule (writing only).
+
+**Established (tier 1, `pythia-410m`, nothing registered; no forward pass):**
+- Input: B7's stored attention of A1a's 18 run dirs × the 7 scored v1 prompts (`prompts_hash`
+  `976b62d677bc`).
+- Code and records: `b7p_sink.py` `bd83612f33fe`; gate `data/b7p/2026-12-05-unit1b-r23/gate.json`;
+  records `data/b7p/2026-12-05-unit2/`; arms `data/b7p/2026-12-05-unit1c{,-w}/arms.json`. All are
+  in the main tree.
+- Numbers: "B7′ unit 2" and "B7′ unit 1c" below.
+
+1. **With the second sinks dropped, content partners persist layer to layer at mid-depth.**
+   - 57 of B7's 84 mid L cells stay persistent (51 L, 6 F).
+   - From 2000, 5–7 of the 13 mid cells read L at every step, and 7 of 13 from 8000.
+   - All 7 prompts hold joint rows in 50 of the 51 L cells, and the five prose prompts hold a median
+     0.65 of those rows. So, unlike B7's L cells, these are not carried by the two newline prompts.
+   - This answers B7's first "not established" item, as description.
+2. **It rests on a tenth to a fifth of B7's rows.** From 2000, the drop keeps a median 0.06–0.19 of
+   each mid cell's jointly condensed rows (0.91 at 1000, before the newline sinks form). 16 of
+   B7's 84 mid L cells become "not read".
+3. **The L cells are not the misreadings the arms found.**
+   - 34 of the 51 lie beyond the P − N1 of every frozen arm.
+   - None lies in the band where a kept sub-R2 key over frozen content reads L (G17).
+   - At the five prose prompts' real median persistence, the pooled cell carries them (G16w, 193 of
+     195 L). At a tenth of that size it does not (G16v, 43 % R).
+4. **Rerouting is rare, and mostly too thin to tell.**
+   - 8 mid cells read R. 7 of them rest on 47–232 joint rows, and their intervals reach below 0
+     because of how the partition is built.
+   - Only 143000 13 → 14 is a near-null reading on enough rows (1410), and it is a two-cycle
+     candidate.
+   - B7's early R cells stay R (3 → 4 at 512; 5 → 6 from 1000 to 8000).
+5. **What the second sink is, by step.**
+   - At 1000–4000 every prompt drops 1–10 keys: position 1, early `.` and `,`, the two newlines, and
+     some content words.
+   - From 8000 the drop is mostly the two newlines (`hdbscan_code` 34, `latex_monograph` 10). From
+     16000, three of the prose prompts drop nothing at most steps.
+   - So B7's "the sink is the finding" holds at 2000. From 8000 the sink belongs to two prompts,
+     and the prose prompts' mid-depth condensed rows sit on non-sink keys.
+6. **Outside mid-depth, B7's picture holds.** Layers 0, 3 and 4 are positional. The last layer
+   pairs read frozen, and 20 → 21 and 21 → 22 read P at 143000.
+7. **The instrument.**
+   - Unit 1's gate failed on the plant, not on the rule.
+   - The reserve passes every arm (Blocked 115 (b): R2 floored at ≥ 2 layers, a sink in every
+     prompt, and G13's no-drop control).
+   - The recorded arms (1c) show two things. Persistence against R survives the drop at the real
+     size, down to about a tenth of it. F against L does not survive a kept sub-R2 key. The second
+     result limits how the "frozen" cells can be read.
+
+**Not established:**
+
+- **That what persists is content in any semantic sense.** R2 drops whatever a quarter of a head
+  points at, content words included. What remains is "non-sink", and N0 takes out the positional
+  part. Which tokens the kept partners are (the same token earlier, the previous token's partner, a
+  syntactic head) was not read.
+- **Dynamics.** 410m is untied, so a kept partner can be two layers' weights agreeing rather than
+  one geometry persisting (`design-B7.md` "Fences").
+- **Any of the 8 mid R cells as rerouting.** 7 are on too few rows, and 143000 13 → 14 is a single
+  cell.
+- **F against L in any cell.** A kept sub-R2 key turns frozen content into L (G17). So here F and L
+  form one "persistent" class, sorted by bands but not told apart.
+- **2000's descriptions under other constants.** R2 at ⅛ changes 7 of 2000's 17 read cells.
+  Without the floor, 4 of its 8 read mid cells become "not read". From 4000, the beside columns
+  move 0–2 cells.
+- **Other prompts and rungs.** The long prompts were not run (they were outside the budget), and the
+  12 held-out prompts are fenced.
+- **Whether the same newline flips mid-depth heads' pooled M1 β on the same two prompts**
+  ("Corrections received" 2026-10-16). B7′ shows that from 8000 those two prompts are the ones
+  whose newline is the sink. That sharpens the lean, but it was not checked.
+- **The cause of unit 1's G12 failure at 512.** It did not recur under unit 1b's plant.
+
+**Open threads, at close** (B7′'s Parked item, its design's "not in the budget", and what the read
+left):
+
+| thread | at close |
+|---|---|
+| The long prompts (`p1d_cluster_ensemble/long_prompts/`, `p1e_energy_field/long_prompts_1e/`). The design: "a decision at close, on what the 7 prompts leave" | **carried** to ROADMAP's B7′ row as **(b)**, unscheduled. They would raise the 6–19 % of rows that items 1–2 rest on. The cost is forward passes (GPU minutes a step) plus a re-gate on the new design points |
+| The 8 mid R cells (Blocked 218 (c)) | **carried** with (b), since more rows are what would resolve them. On the 7 prompts, 7 of the 8 sit on 47–232 rows, where an interval straddles 0 by construction, so a separate unit on these prompts is **dropped** |
+| `b7p_sink.min_entry_cells` counts a cell with P as read (Parked; CodeRabbit on #455) | **carried** with (b): fix it with the next change to `b7p_sink` (define "read" by description), since every change re-gates. It did not bite (0 of 69 pooled fails at the re-gate) |
+| Which tokens the kept partners are (new at close; a discovery, not followed) | **carried** to ROADMAP's B7′ row as **(c)**, unscheduled. It needs no forward pass: unit 2's rows are recomputed on stored attention, and each kept partner is typed by offset and token (same token earlier, previous token, punctuation, other). It could turn item 1's "non-sink" into a kind of partner. Its rule is fixed before its output |
+| The newline and M1 β's sign flip (B7's lean, beside) | **carried** to ROADMAP's B7′ row as **(d)**, unscheduled: A2's per-prompt β re-fit on the two prompts, with their newline keys dropped as B7′ drops them, from stored arrays. It could make the 2026-10-16 correction mechanistic |
+| Untied against tied | already carried to S4 at B7's close (S4's toys are now §7a S4′), with the ≥ 3-layer condition |
+| G12's unit-1 failure, cause not shown | **dropped**: it did not recur under the revised plant, B7's strict check passes there, and no reading rests on it |
 
 ## B7′ unit 2 (2026-12-05): the 18 steps × 23 layer pairs, sink-excluded
 

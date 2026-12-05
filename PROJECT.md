@@ -3165,6 +3165,30 @@ existed, and its prediction failed.
 
 ---
 
+## 3.102 Track B's B7′ closed: with each prompt's second sinks dropped, 410m's mid-depth attention keeps content partners from layer to layer, in every prompt; rerouting is not shown (2026-12-05)
+
+**`trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"** holds the readings and
+what they did not establish. This section only says why the result is project-wide. Tier 1,
+`pythia-410m`, B7's stored attention on v1's 7 prompts over 18 steps, condensed rows only,
+nothing registered.
+
+- §3.74 left 2609.28448's temporal activity unread for content partners, because a second sink
+  (an early `.` or `\n`, then from 8000 two prompts' newline) carried B7's mid-depth persistence.
+  With those keys dropped under a rule fixed before output and gated on planted sinks, 57 of
+  B7's 84 mid-depth "depth-local" cells stay persistent. All 7 prompts hold their rows, the five
+  prose prompts most of them. So mid-depth persistence in 410m is not only a sink artefact:
+  non-sink partners mostly stay from one layer to the next. It rests on a tenth to a fifth of
+  B7's rows, and frozen against depth-local is not robust.
+- Rerouting at mid-depth is not shown in any cell: 7 of 8 R cells are too thin to tell, and one
+  is a near-null two-cycle candidate. From 8000 the second sink is a property of two prompts'
+  newline, not of prose. That newline is also what the 2026-10-16 M1 β sign flip on the same two
+  prompts points to; this was not checked (ROADMAP B7′ (d)).
+- Still description: 410m is untied, so a kept partner can be two layers' weights agreeing.
+  Which tokens persist was not read (ROADMAP B7′ (c), no forward pass). The long prompts would
+  add rows (B7′ (b), forward passes).
+
+---
+
 ## 3.101 P-ST1's gate, at its registered α, reads only cells with raw ER just under 69.3; neither the ratio table nor the α plateau transferred to real spectra (2026-12-04)
 
 **Question** (Blocked 41 (a), the user's: `P-ST1` goes to the first-registration decision after
