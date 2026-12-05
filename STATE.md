@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-05 (the user's answers: 213 (a), 214 (c), 215 (a), 217 (a); B7′ unit 1c's arms and unit 2's read running. **Overwrite this line.**)
+**Last updated:** 2026-12-05 (the user's answers 213 (a), 214 (c), 215 (a), 217 (a); B7′ unit 1c done; unit 2 re-gating after a crash. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | B7′ unit 1c (recorded arms G16–G17n, `b7p_arms.py`; 217 (a), outside the original budget) and unit 2 (the read), `design-B7p.md` "Unit 1c" |
+| Active | B7′: **unit 1c done** (217 (a), outside the original budget; `status-B.md` "B7′ unit 1c"). With two sinks dropped, the pooled cell carries five persisting prompts (G16: 195 of 195 L) and reads reshuffled ones as R (G16r). A kept sub-R2 key turns F into L at P − N1 ≤ 0.006 (G17). **Unit 2:** the first read crashed at 512 (`b7p_sink` choice 23, fixed); re-gate on the same seeds, then the read, chained on the GPU (outputs `data/b7p/2026-12-05-*`) |
 | Last closed | C8′, 2026-12-02 (`status-C.md` "C8′ on one page"; `PROJECT.md` §3.98); the paper's word is "timing or age" (199 (a)) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -48,7 +48,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (STATE rewrite) → #444 (figure 13) → #445 (paper readiness) → #446 (registry notes, P-I5 draft) → #447 (read hook) → #448 (P-AB1's count) → #449 (tie share) → #450 (P-ST1's readability) → #451 (ledger replay, alpha check) → #452 (P-T1 refuses unscanned heads) → #453 (figure 13's repulsive share) → this PR (B7′ unit 1b, `claude/b7p-1b-1204`). From `641246f`: #424 (hook digest), #425 (ROADMAP §1's registry row). Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7p-1b-1204`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (STATE rewrite) → #444 (figure 13) → #445 (paper readiness) → #446 (registry notes, P-I5 draft) → #447 (read hook) → #448 (P-AB1's count) → #449 (tie share) → #450 (P-ST1's readability) → #451 (ledger replay, alpha check) → #452 (P-T1 refuses unscanned heads) → #453 (figure 13's repulsive share) → #454 (B7′ unit 1b, `claude/b7p-1b-1204`) → this PR (B7′ unit 1c, `claude/b7p-1c-1205`, with `origin/main` merged in). **#424–#427 were merged by the user on 2026-12-05**; #428 is the stack's bottom. Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7p-1c-1205`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 
