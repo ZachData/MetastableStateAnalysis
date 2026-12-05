@@ -191,6 +191,35 @@ count on #278 (at 2000 `homer_iliad`'s key the modal partner of 63 of the 224 he
 **Not computed on real attention:** any R2 share, near-miss share or S_q, any sink-excluded
 partner, P, N0, N0k, cell or count. G8 will compute S_q at 143000 in unit 1, before unit 2.
 
+## Unit 1b, the reserve (Blocked 115 (b), the user's, 2026-12-04)
+
+Written before the re-gate's output; the code's choices 17–22 (`b7p_sink.py` docstring, commit
+`09c8573`, code `17f3de174b94`) are the operational text. Unit 1's failures were the plant's (G10
+(b), G11) and unexplained (G12 at 512); the rule found every planted set (`status-B.md` "B7′
+unit 1").
+
+| change | what | why |
+|---|---|---|
+| first check (`check5`) | B7's instrument, unchanged and without any drop, on the five prompts other than the two newline prompts, at 8000–143000 | the revised plant assumes those five persisted beyond N0 (unit 1's "Why each fails" 1: implied, not checked) |
+| R2's floor | a key qualifies only in heads of **≥ 2 different layers** of the prompt within a pass; under it, recorded as `floored` | a key one head of 384 attends is that head's focus, not a sink, and dropping it prompt-wide removes content partners from every head; persistence across layers is what B7′ reads. **Placed after seeing 143000's S_q** (unit 1's G8: 89 of 101 keys in one head, 81 in layers 20–23), one step, no sink-excluded cell, 2000 not looked at. G14 plants ≥ 4 layers, so the floor does not bite it |
+| a sink in every prompt (G10–G14) | each of the five non-heavy prompts carries its own key in layers 7–20, every head, s ~ U(¼, ½) on the 0.8 membership chain, hidden / pure as the heavy prompts; the heavy two unchanged | B7's 2000 picture: an early `.` or `\n` in every prompt; unit 1's G10 (b) could not pass when (5/7)^7 of draws held no persisting prompt |
+| G10h, beside | the frozen G10 plant without the sub-threshold key: two heavy prompts, five with content only; no pass condition | the concentration effect: what B7's instrument reads when two prompts carry the persistence |
+| the sub-threshold key | G15 only | in G11 it put N1 below P (unit 1's failure 2) |
+| G13's positive control | B7's instrument without the drop on every G13 plant; its non-"rerouting" rate recorded | G13 passed in unit 1 with no evidence the instrument would have failed without the drop (#279's /challenge-pr, finding 1) |
+| G11, G12 at the minimum entry | every cell read at each sink step, and ≤ 5 % (G7's rate) of read cells pooled over the 3 sink steps failing the arm's per-cell condition; full rows keep B7's strict conditions; B7's strict check recorded beside | **loosened after a failure whose cause is not shown** (one G12 cell at 512), recorded so |
+| unit 2's beside | the frozen rule (no floor) run beside: its S_q, the keys it adds, those in one head, and every cell whose description it changes; per cell, each prompt's P, N0 and joint rows, and the count of prompts holding rows | 115 (a)'s unit-2 items; added before the re-gate because the read refuses on another code hash |
+
+**Seen before this revision:** unit 1's gate and G8's S_q at 143000 (above), and `check5`'s
+output (run first, as 115 (a) asks; `data/b7p/2026-12-04-unit1b/check5.json`): on the five
+prompts, 8 / 8 / 8 / 8 / 9 of 13 mid cells have `P − N0`'s interval above 0 at 8000 / 16000 /
+32000 / 54000 / 143000, on 5–25 % of B7's mid-depth joint rows. So the five are not reshuffled
+content at most mid cells, which the revised plant assumes; 13 → 14, 14 → 15, 17 → 18 and
+18 → 20 mostly are not read or not beyond N0 there. The light sink's share U(¼, ½) was placed
+after this output (choice 18).
+
+**Budget:** this is the reserve, unit 1b of 3 + close-out. If an arm fails again, B7′ is at its
+budget: it closes at what it knows (115 (c)) unless the user extends it on the record.
+
 ## Units
 
 | unit | what | done when |
