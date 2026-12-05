@@ -254,3 +254,25 @@ delimiters) are not repeated.
 | 2602.05228 | the plant's sink share is per (prompt, head) |
 
 Not read: all five beyond search summaries; cited at that level.
+
+# B7′ (c), which tokens the kept partners are — scan at opening (2026-12-05)
+
+Trigger 1 (B7′ (c) opens; precedes `design-B7pc.md`'s freeze). Three web searches (2026-12-05),
+all at search-summary level; B7's and B7′'s scans (above) are not repeated.
+
+| source | finding | bearing on B7′ (c) |
+|---|---|---|
+| 2405.00208 (a primer on transformer LM internals; summary) | names duplicate-token heads (attend to earlier copies of the same token) and subword-joiner heads (attend to earlier pieces of the same word) | the **dup** and **word** classes |
+| 2410.02984 (refined LLC, head specialisation; summary) | classifies heads by what they attend to: previous-token, multigram, induction, Dyck (paired punctuation and brackets) | the **prev**, **ind** and **delim** classes; multigram is not a single-key relation and is left in "other" |
+| 2404.07129, 2504.03022 (induction circuits; token vs concept induction; summaries) | induction attends to the token after an earlier occurrence of the current one; concept induction copies whole multi-token words | **ind** as t[k − 1] = t[i]; concept induction is not typed (multi-token) |
+| 2408.01890, 2110.06821, 2409.14595 (cross-layer attention sharing; summaries) | adjacent layers' attention maps are similar once heads are matched; the first and last layers differ most | the map-level fact B7's persistence reads per row; none types the kept partners |
+| search: which tokens stay attended across adjacent layers | no per-token or per-class study found; the nearest compute map similarity per token (ViT, 2207.03006) | the class contrast is ours; the Mantel–Haenszel stratification is standard (no source needed beyond the math check) |
+
+## What changes in the design
+
+| from | change |
+|---|---|
+| 2405.00208, 2410.02984 | the six classes and their order (prev, dup, ind, word, delim, other) |
+| 2504.03022 | multi-token (concept) partners stay in "other" (fence) |
+
+Not read: all beyond search summaries; cited at that level.
