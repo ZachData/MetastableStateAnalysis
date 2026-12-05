@@ -37,6 +37,10 @@ seeds `seed_for("B7pc", "GE", T, Δ, step, s)`. A class is eligible for GE at a 
 rows (a + b) in the persistent cells.
 (7) Summaries (design): "kept more" / "switched more" at ≥ 6 of 8 steps; "none" with no
 reading either way; "mixed" with both; otherwise "lean". The leave-one-cell-out drops, at each step, the persistent cell with the most joint rows.
+(9) Token ids are each run's stored tokens (`geometry.json`, through `p1e_energy_field.u2_attn.token_ids`,
+which refuses a token that does not round-trip), not the prompt re-tokenised: the runs truncate at 512
+(`homer_iliad` tokenises to 562); their length must equal the record's n (found by the first run's
+refusal, before any row was written).
 (8) Top tokens beside: the 10 most frequent decoded kept-partner tokens per step, with counts.
 
 NUMERICS: attention float64 on the GPU as unit 2 (the partners must match it exactly); counts are
@@ -144,9 +148,11 @@ def _record(step: int) -> Dict:
     return rec
 
 
-def step_rows(step: int, device: str, tok, ids: Dict[str, List[int]]) -> Dict:
+def step_rows(step: int, device: str, tok) -> Dict:
+    from p1e_energy_field.u2_attn import token_ids
     torch = b7._torch()
     rec = _record(step)
+    ids = {p: token_ids(tok, run_dir(step, p)) for p in V1}           # choice 9
     parts, hashes = [], {}
     for q, p in enumerate(V1):
         A = b7.load_attn(run_dir(step, p) / "attentions.npz", device, hashes)
@@ -173,7 +179,7 @@ def step_rows(step: int, device: str, tok, ids: Dict[str, List[int]]) -> Dict:
         ag = jt = 0
         for q, p in enumerate(V1):
             part = parts[q]
-            pos = np.arange(ROW_FROM, part.shape[-1])
+            pos = np.arange(ROW_FROM, ROW_FROM + part.shape[-1])
             for h in range(len(enter)):
                 if not enter[h]:
                     continue
@@ -192,11 +198,13 @@ def step_rows(step: int, device: str, tok, ids: Dict[str, List[int]]) -> Dict:
                     cols[name].append(v)
         if sum(enter) == 0:
             continue
-        P_rec, J_rec = c["P"], c["joint_rows"]
+        P_rec, J_rec = c.get("P"), c["joint_rows"]          # a cell unit 2 did not read has no P
         P_new = ag / jt if jt else None
-        ok = (jt == J_rec) and (P_rec is None and P_new is None or
-                                 P_rec is not None and P_new is not None and abs(P_new - P_rec) <= 1e-12)
-        gr.append({"l": l, "joint": jt, "joint_record": J_rec, "P": P_new, "P_record": P_rec, "equal": bool(ok)})
+        ok = (jt == J_rec) and (P_rec is None or (P_new is not None and abs(P_new - P_rec) <= 1e-12))
+        g = {"l": l, "joint": jt, "joint_record": J_rec, "equal": bool(ok)}
+        if P_rec is not None:                               # unread cells: joint rows only
+            g.update({"P": P_new, "P_record": P_rec})
+        gr.append(g)
         cells.append({"l": l, "description": c["description"], "joint_rows": J_rec})
     arr = {k: (np.concatenate(v) if v else np.zeros(0)).astype(np.int64 if k != "kept" else bool)
            for k, v in cols.items()}
@@ -206,17 +214,15 @@ def step_rows(step: int, device: str, tok, ids: Dict[str, List[int]]) -> Dict:
 
 def cmd_rows(a) -> int:
     from transformers import AutoTokenizer
-    from core.config import PROMPTS
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tok = AutoTokenizer.from_pretrained("EleutherAI/pythia-410m")
-    ids = {p: tok(PROMPTS[p])["input_ids"] for p in V1}
     steps = [int(s) for s in a.steps.split(",")] if a.steps else list(STEPS)
     man = {"code": code_sha(), "b7p_code": bp.code_sha(), "unit2": str(UNIT2), "prompts_hash": prompts_hash(),
            "steps": {}}
     for step in steps:
         t0 = time.time()
-        r = step_rows(step, a.device, tok, ids)
+        r = step_rows(step, a.device, tok)
         bad = [g for g in r["gr"] if not g["equal"]]
         f = out / f"rows{step}.npz"
         np.savez_compressed(f, **r["arr"])
