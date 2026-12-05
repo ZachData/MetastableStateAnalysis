@@ -35,6 +35,9 @@ it, else refuse); the restricted set keeps the keys found in a head of a layer i
 stack drops only those (R4), then B7's stage and `run_step_p` at B7's read seed. Cells whose
 description changes against the read's are listed; where no prompt's set changes, the step is
 recorded as unchanged without a run.
+(7) After #455's review (finding 1, before unit 2's output): G16w / G16v plant the five's drift
+at keep 0.25 / 0.10, the real five's median and lower-quartile P − N0 in `check5`; the pools
+weight N0 over prompts where it is finite (finding 4), and say how many joint rows lack it.
 
 NUMERICS: as `b7p_sink` (stored attention float32 → float64 on the GPU; N0 counts float32, TF32
 off; statistics float64).
@@ -70,7 +73,11 @@ MID_LAYERS = tuple(range(7, 21))           # finding 3: keys found in a head of 
 # arm: (heavy content, light content, variant, light mode)        design "Unit 1c", the arms
 ARMS = {"G16": ("G2", "G3d", "full", "none"), "G16f": ("G2", "G1d", "full", "none"),
         "G16r": ("G2", "G2", "full", "none"), "G17": ("G1d", "G1d", "full", "sub"),
-        "G17n": ("G1d", "G1d", "leak", "sub")}
+        "G17n": ("G1d", "G1d", "leak", "sub"),
+        # #455's /challenge-pr, finding 1: G16's five persist at P − N0 ≈ 0.79, the real five at a
+        # median 0.24, lower quartile 0.11 (check5, B7's instrument without the drop): drift at
+        # that size, the chain's keep placed there (G3d's P − N0 ≈ its keep)
+        "G16w": ("G2", "G3d@0.25", "full", "none"), "G16v": ("G2", "G3d@0.10", "full", "none")}
 PERSIST = DESCRIPTIONS[3:]
 
 
@@ -89,6 +96,26 @@ def check_inputs(gate_path: Path = GATE) -> Dict:
 
 
 # ---------------------------------------------------------------- the plant (choice 1)
+
+def content(kind: str, n: int, L: int, H: int, rng: np.random.Generator, perms: np.ndarray,
+            avoid=()) -> np.ndarray:
+    """`b7p_sink.content_maps`, and "G3d@k": G3d's per-channel chain with keep k in place of KEEP
+    (choice 7); "G3d@0.8" equals "G3d" (test)."""
+    if "@" not in kind:
+        return bp.content_maps(kind, n, L, H, rng, perms, avoid)
+    base, keep = kind.split("@")
+    if base != "G3d":
+        raise B7Error(kind)
+    keep = float(keep)
+    R = n - ROW_FROM
+    ch = np.empty((L, H, R), np.int64)
+    for c in range(H):
+        ch[0, c] = bp.draw_map_avoid(n, rng, avoid)
+        for l in range(1, L):
+            k = rng.random(R) < keep
+            ch[l, c] = np.where(k, ch[l - 1, c], bp.draw_map_avoid(n, rng, avoid))
+    return np.stack([ch[l, perms[l]] for l in range(L)])
+
 
 def mixed_plant(heavy_content: str, light_content: str, variant: str, sinks, ns: Sequence[int], seed: int,
                 key_range: Tuple[int, int] = bp.KEY_RANGE, light: str = "sink") -> Iterator[Tuple]:
@@ -112,7 +139,7 @@ def mixed_plant(heavy_content: str, light_content: str, variant: str, sinks, ns:
         heavy = q in sched
         lkey = None if heavy or light == "none" else int(rng.integers(key_range[0], key_range[1] + 1))
         avoid = sorted(set(sched[q].values())) if heavy else ([] if lkey is None else [lkey])
-        part = bp.content_maps(heavy_content if heavy else light_content, n, L, H, rng, perms, avoid)
+        part = content(heavy_content if heavy else light_content, n, L, H, rng, perms, avoid)
         u = bp._chain(L, R, rng)
         hidden = rng.random(R) < 0.5
         pm = np.where(part >= 0, bp.PLANT, 0.0)
@@ -164,10 +191,12 @@ def pools(c: Dict, heavy: Sequence[bool]) -> Dict:
     out = {"light_joint_share": float(J[~hv].sum() / J.sum()) if J.sum() > 0 else None}
     for name, m in (("light", ~hv), ("heavy", hv)):
         j = np.where(m & (J > 0), J, 0.0)
+        k = np.where(np.isfinite(N0), j, 0.0)                # #455 finding 4: N0 NaN is not 0
         if j.sum() > 0:
             p = float(np.nansum(np.where(j > 0, P, 0.0) * j) / j.sum())
-            n0 = float(np.nansum(np.where(j > 0, N0, 0.0) * j) / j.sum())
-            out[name] = {"P": p, "N0": n0, "P_minus_N0": p - n0, "joint": float(j.sum())}
+            n0 = float(np.sum(np.where(k > 0, N0, 0.0) * k) / k.sum()) if k.sum() > 0 else float("nan")
+            out[name] = {"P": p, "N0": n0, "P_minus_N0": p - n0, "joint": float(j.sum()),
+                         "joint_without_N0": float(j.sum() - k.sum())}
         else:
             out[name] = None
     return out

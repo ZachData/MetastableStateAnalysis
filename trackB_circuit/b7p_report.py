@@ -30,7 +30,8 @@ from trackB_circuit.b7_activity import DESCRIPTIONS, B7Error
 
 CODE = dict(zip(DESCRIPTIONS, ("·", "X", "R", "L", "F", "P")))
 HEAVY = [p in bp.BESIDE5["prompts"] for p in V1]
-L_BANDS = (0.019, 0.105)    # unit 1c (status-B "B7′ unit 1c", item 5): G17/G17n's and G16f's max P − N1 in L cells
+L_BANDS = (0.0214, 0.1731)  # unit 1c (status-B "B7′ unit 1c", item 5, as revised after #455 finding 3): the max
+                            # P − N1 over every persistence (L or F) cell of G17 / G17n and of G16f
 
 
 def l_band(c: Dict) -> Optional[str]:

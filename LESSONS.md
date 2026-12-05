@@ -1339,6 +1339,15 @@ needs the user to enable it on GitHub.
   real cell. Rule: **when porting a function, carry over every fallback the original has for an
   empty input (None, [], NaN), and give a code test each case the gate cannot reach.** The test
   `test_cell_with_no_distant_layer_read` now does.
+- 2026-12-05, B7′ unit 1c (#455's `/challenge-pr`, findings 1 and 5):
+  - **A measure that could not tell.** The pre-stated "hides" share counted R cells whose five's
+    P − N0 point estimate was > 0. That is a sign test on noise of ±0.003, so its own null arm
+    (G16r) scored 0.405 against the ½ threshold.
+  - **An arm planted at the wrong size.** G16, the arm the "carries" reading rests on, planted
+    the five at P − N0 0.79. The real five are at a median of 0.24 (`check5`, already on record).
+  - Cost: two more arms (G16w, G16v) before the read. Rules: **a pre-stated measure on a row-0
+    point estimate gets a null arm, and is read as a size**; **an arm meant to stand for the real
+    case takes its effect size from the real record when one exists**.
 - 2026-12-04, `P-ST1`'s readability (`p7_motifs/status-7.md` "`P-ST1`'s readability from the
   real spectra"): two calibrations measured on small flat synthetic clouds (d 160, n 64, 16
   occupied dimensions) were carried to 410m's cells. B-pre (2026-10-13) read the ratio-to-rate

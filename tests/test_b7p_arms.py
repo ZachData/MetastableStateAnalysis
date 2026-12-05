@@ -102,3 +102,23 @@ def test_summarise(runs):
     assert s["runs"] == 1 and s["mid_cells"] == len(bp.MIDDLE)
     assert s["reading"] in ("hides", "carries", "between", "not read")
     assert sum(s["descriptions"].values()) == s["mid_cells"]
+
+
+def test_content_keep_08_is_g3d():
+    """Choice 7: "G3d@0.8" is G3d (KEEP 0.8) on the same rng."""
+    perms = np.stack([np.random.default_rng(1).permutation(CH) for _ in range(CL)])
+    a = bp.content_maps("G3d", 200, CL, CH, np.random.default_rng(9), perms, [12])
+    b = ba.content("G3d@0.8", 200, CL, CH, np.random.default_rng(9), perms, [12])
+    assert np.array_equal(a, b)
+    w = ba.content("G3d@0.25", 200, CL, CH, np.random.default_rng(9), perms, [12])
+    same = np.mean([np.isin(w[l + 1], w[l]).mean() for l in range(CL - 1)])
+    assert 0.2 < np.mean([(w[l + 1][np.argsort(perms[l + 1])] == w[l][np.argsort(perms[l])]).mean()
+                          for l in range(CL - 1)]) < 0.32 and same > 0
+
+
+def test_pools_n0_nan_with_rows():
+    """#455 finding 4: a light prompt with joint rows but no N0 is left out of N0's weights."""
+    c = {"per_prompt": {"P": [0.9, 0.5, 0.4], "N0": [0.1, float("nan"), 0.2], "joint": [100.0, 300.0, 100.0]}}
+    r = ba.pools(c, [True, False, False])
+    assert r["light"]["N0"] == pytest.approx(0.2) and r["light"]["joint_without_N0"] == 300.0
+    assert r["light"]["P"] == pytest.approx((0.5 * 300 + 0.4 * 100) / 400)
