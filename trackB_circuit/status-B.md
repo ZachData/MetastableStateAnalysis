@@ -37,6 +37,7 @@
   - B7′'s read (unit 2, 2026-12-05; B7′ at its exit) was run after a crash fix whose re-gate reproduced unit 1b's gate exactly. **With each prompt's second sinks dropped, content partners persist layer to layer at mid-depth.** 57 of B7's 84 mid L cells stay persistent (51 L, 6 F), on 6–19 % of B7's rows from 2000. All 7 prompts hold rows in 50 of the 51 L cells, with the five prose prompts at a median 65 % of the rows, so these cells are not carried by the two newline prompts, as B7's were. 34 of the 51 lie beyond every frozen arm's P − N1, and none sits in the sub-key band. Rerouting appears in 8 mid cells, 7 of them on too few rows to tell. Tier 1, description, 7 prompts — `trackB_circuit/status-B.md` "B7′ unit 2"
   - B7′ closed 2026-12-05 at its exit (Blocked 218 (a), on the user's "keep working", theirs to overrule): with second sinks dropped, non-sink partners persist at mid-depth in every prompt (not in 13 → 15, positional from 16000), on 6–19 % of B7's rows; rerouting is not shown in any mid cell; from 8000 the second sink belongs to two prompts' newline; F against L is not robust, so the read is "persistent" against "rerouting"; which tokens persist, the long prompts and the 8 thin R cells carried to ROADMAP B7′ (b)–(d) — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
   - B7′ (c) (2026-12-05; 2 units + the reserve, whose jackknife interval passes the null arm the prompt bootstrap failed): at 1000–4000 the partners kept at mid-depth are mostly induction partners; from 16000 mostly offset 0–1 (positional); with offsets 0–1 set aside (post hoc) induction partners are kept more than switched at every step and content partners kept less at 1000–4000, no difference from 8000; the 13–15 band is self-attention — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b"
+  - B7′ (c) closed 2026-12-05 at its exit and budget: induction partners persist across depth from 1000 (kept more than switched at offset ≥ 2 at every step, post hoc); from 16000 most kept partners are offset 0–1; content partners kept less only at 1000–4000; a per-class position null carried (c′) — `trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"
 - **Superseded / wrong:** B3 unit 2's "most of the cone (ℓ ≈ 2.0) is already in the residual after block 6, before any member runs" (2026-10-19, #228): ℓ is a ratio, and the partner's σ there is 8 % of its final size — `trackB_circuit/status-B.md` "B3 unit 2b (2026-10-19)"
 - **Registry:** none, because B1 is a positive control on an exploration rung — `trackB_circuit/design-B.md` "Fences"
 - **Depends on:** none
@@ -51,7 +52,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `7c1ecddca2`
+- **Reviewed:** 2026-12-05 · body `7acaa205ac`
 <!-- /phase-card -->
 
 ## Units
@@ -137,7 +138,62 @@ budget", 3 units + close-out, set by Blocked 114 (a)):
 |---|---|---|
 | 0. design, scan, `sympy` check | **done 2026-12-05**: seven partner classes (self, prev, dup, ind, word, delim, other), the Mantel–Haenszel contrast within (cell, head, prompt), the gate GN (200 seeds, per class) / GE / GR on the real design points; revised after `/challenge-pr` on #458 (findings 1–5 taken: a self class; the contrasts sum to 0, read together; GN's seeds; shares with intervals, keep rates and a leave-one-cell-out beside), then frozen by Claude on the delegation (Blocked 220) | `design-B7pc.md`, `lit-B.md` "B7′ (c)", `tools/math_checks/b7pc_mh_contrast.py` (5 checks pass) |
 | 1. `b7pc_types.py`, row tables, gate | **done 2026-12-05: GR passes at every step (each cell's P and joint rows equal unit 2's); GE passes (100 % at Δ = 2); GN fails** (the prompt bootstrap's false rate 0.11–0.14 per class against 0.061); the read stopped | `b7pc_types.py` `63a3f6e68c84`; "B7′ (c) units 1 and 1b" below |
-| 1b. reserve (the design's own second option, fixed before its gate) | **done 2026-12-05: the delete-one-prompt jackknife with t₆; the re-gate passes** (GN 0.039–0.051, GE 1.0, GR); **read: the kept partners are mostly induction (1000–4000), then offset 0–1 (from 16000); with offsets 0–1 set aside (post hoc, #459), induction kept more at every step, content kept less at 1000–4000 only.** 2 units + reserve spent; the close-out is next | `b7pc_types.py` `df13164787b9`; "B7′ (c) units 1 and 1b" below |
+| 1b. reserve (the design's own second option, fixed before its gate) | **done 2026-12-05: the delete-one-prompt jackknife with t₆; the re-gate passes** (GN 0.039–0.051, GE 1.0, GR); **read: the kept partners are mostly induction (1000–4000), then offset 0–1 (from 16000); with offsets 0–1 set aside (post hoc, #459), induction kept more at every step, content kept less at 1000–4000 only.** 2 units + reserve spent | `b7pc_types.py` `df13164787b9`; "B7′ (c) units 1 and 1b" below |
+| close-out | **done 2026-12-05** (writing only) | "B7′ (c) on one page" below |
+
+**B7′ (c) closed 2026-12-05** at its exit condition: "B7′ (c) on one page" below.
+
+## B7′ (c) on one page (closed 2026-12-05)
+
+**Asked:** in B7′'s persistent mid cells, what are the partners a token keeps from layer l to
+l + 1, by the token relations the literature names (self, previous token, duplicate, induction,
+same word, delimiter, other), and is a class kept more often than it is switched, within the same
+cell, head and prompt? **Exit met** (`design-B7pc.md` "Exit condition and budget"): the 8 × 7 table
+of composition and D_T with intervals and input, after GR, GN and GE pass, in the budget's 2 units
+plus the reserve (spent: the prompt bootstrap failed GN, and the design's pre-named jackknife
+passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); closed at its budget.
+
+**Established (tier 1, `pythia-410m`, description; B7′'s rows on the 7 prompts, no forward pass;
+`b7pc_types.py`; records `data/b7pc/2026-12-05-{rows,gate-1b-r2,read-r2}/`, main tree; numbers in
+"B7′ (c) units 1 and 1b" below):**
+
+1. **Induction partners persist across depth from step 1000.** At 1000–4000 they are 0.54–0.67 of
+   all kept partners. Among partners at offset ≥ 2 they are kept more than switched at every step,
+   1000–143000 (D +0.05 to +0.34, largest at 1000–2000; keep rate 0.83–0.86 against P 0.58–0.71).
+   That last reading is post hoc (offsets 0–1 set aside after #459's review). The date matches B3's
+   light cone (induction partners' response from 1000).
+2. **From 16000 most kept partners sit at offset 0 or 1** (self or previous token, 0.54–0.70). These
+   are the positional pairs N0 counts, so which of them persist beyond N0 is not separated.
+3. **Content partners (no token relation) are kept less than the rest at 1000–4000.** From 8000 no
+   difference is shown once offsets 0–1 are set aside, and they rise from 0.19 to 0.40 of the
+   non-positional kept partners. So B7′'s "content partners persist" means non-sink partners, made
+   mostly of induction and positional pairs ("Corrections received", 2026-12-05).
+4. **The 13–15 band is self-attention.** Its kept partners are the token itself in 0.66–0.87 of kept
+   rows from 8000, which is why B7′ read those cells as positional.
+5. **The instrument.** GR reproduces unit 2's P exactly in every cell. GE reaches 0.80 or more at
+   Δ = 0.5. The 7-prompt percentile bootstrap fails the null arm (0.11–0.14 against 0.05). The
+   delete-one-prompt jackknife with t₆ holds (0.039–0.051). `LESSONS.md` 6 records this.
+
+**Not established:**
+
+- Meaning: the classes are token relations. "ind" includes frequent tokens (`,`, ` the`) after
+  earlier copies, and "other" mixes syntax and semantics.
+- Which offset-0/1 pairs persist beyond N0, since there is no per-class position null.
+- dup and word, which have no positive control and are at most 2 % of kept.
+- Whether the post hoc offset ≥ 2 reading holds as a family: it was not gated as one, though it
+  uses the gated interval.
+- h\*'s variation (held at the sample's value); other prompts and rungs.
+- Dynamics: 410m is untied.
+
+**Open threads, at close:**
+
+| thread | at close |
+|---|---|
+| A per-class position null (which offset-0/1 pairs persist beyond N0; `/challenge-pr` on #458 finding 4, #459 finding 1) | **carried** to ROADMAP's B7′ row as **(c′)**, unscheduled: N0's offset histograms split by class, then the gated contrast against it; stored row tables, CPU |
+| The offset ≥ 2 reading as a registered-style family (post hoc here) | **carried** with (b): on the long prompts it can be fixed before the output and gated as the family |
+| dup and word (no positive control) | **dropped**: at most 2 % of kept pairs at any step, below GE's 200 rows on these prompts |
+| h\*'s variation in the interval | **dropped**: as for B7′ unit 2 (`P_eq` beside); the jackknife is over prompts, the unit the matching leaves out |
+| Induction partners persisting from 1000, against the circuit | **carried** to B4 as a pointer: whether the heads whose partners persist are 7d's induction set (`heads` in unit 2's records, `L7H8`, `L11H14`, `L8H6`; no new run) |
 
 ## B7′ (c) units 1 and 1b (2026-12-05): what the kept partners are
 

@@ -3165,6 +3165,26 @@ existed, and its prediction failed.
 
 ---
 
+## 3.103 Track B's B7′ (c) closed: the partners 410m keeps from layer to layer at mid-depth are induction partners from step 1000, then mostly positional ones; content partners are kept less early and no differently later (2026-12-05)
+
+**`trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"** holds the readings.
+This section says why the result is project-wide. Tier 1, description, `pythia-410m`, B7′'s rows
+on the 7 prompts, nothing registered.
+
+- §3.102 left "non-sink" as the only name for what persists. Typed by token relation, the kept
+  partners at 1000–4000 are mostly induction partners: the token after an earlier occurrence of
+  the query's token. Among partners at offset ≥ 2 (post hoc), induction partners are kept more
+  than switched at every step from 1000, which is when B3's light cone dates the induction
+  partners' response. Persistence across depth is therefore one more place the induction circuit
+  shows up, in the window of OV's repulsive turn (1000–2000; ROADMAP §1).
+- From 16000 most kept partners sit at offset 0 or 1, the positional pairs. Content partners are
+  kept less than the rest early and no differently from 8000. The 13–15 band that never persists
+  is self-attention.
+- For instruments: B7's 7-prompt percentile bootstrap failed a null gate on a new statistic
+  (0.11–0.14 against 0.05); a delete-one-prompt jackknife with t₆ held (`LESSONS.md` 6).
+
+---
+
 ## 3.102 Track B's B7′ closed: with each prompt's second sinks dropped, 410m's mid-depth attention keeps non-sink partners from layer to layer, in every prompt, except a band at 13–15; rerouting is not established (2026-12-05)
 
 **`trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"** holds the readings and
