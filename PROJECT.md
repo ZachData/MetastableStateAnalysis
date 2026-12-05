@@ -3165,6 +3165,27 @@ existed, and its prediction failed.
 
 ---
 
+## 3.97 Track C's C8′ (o) closed: at steps where early and late are equally old, the early overshoot still leaves more violations on both data orders, but the assumptions that would make this "not age" are contradicted by the read's own counts on one order; the wording stays "timing or age" (2026-12-02)
+
+**`trackC_writeup/status-C.md` "C8′ (o) on one page"** holds the numbers. 70m, `val`'s 256 items,
+records on disk (no forward pass); tier 1, post hoc; rule pushed before the read.
+
+- **The question.** (m) and (n1) read the late arm 32 updates older than the early one, so
+  "early above late" was timing or age. At steps 320, 336 and 352 both are equally old.
+- **The read.** On both orders and both scales early is still above late there (0.2–0.6 per item,
+  sign only; a third or less of the full overshoot's 1.5, under one re-shuffle's 0.84). By the
+  rule this keeps "timing", **assuming** an overshoot's added count does not grow after it ends
+  (A-fade) and age adds alike to every arm (additive age; unstated in the design).
+- **Why the word does not follow.** Every arm's count falls after its overshoot, then rises again
+  50–100 updates later, and rises more after larger overshoots. Under both assumptions, the early
+  arm's rise from 320 to 352 can exceed the late arm's by at most the late arm's count at 320. A
+  post hoc per-item check (`/challenge-pr` on #428) breaks that bound on B_K↑'s order at every τ,
+  but not on BKR's. So on one of the two orders the label needed, A-fade or additivity fails, and
+  the paper's wording stays "timing or age". The A0 read (ROADMAP §8 C8′ (o′)) measures age only
+  under additivity. Nothing here reaches `pythia-410m`.
+
+---
+
 ## 3.96 Track C's C8′ (n1) closed: re-trained on a second data order, the early overshoot at the late arm's size again leaves more energy violations than the late one; the sign holds on both orders, and the size is not shown to exceed one re-shuffle (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ (n1) on one page (closed 2026-12-02)"** holds the numbers. 70m,
