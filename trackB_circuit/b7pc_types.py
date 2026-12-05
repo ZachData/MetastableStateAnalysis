@@ -44,6 +44,11 @@ which refuses a token that does not round-trip), not the prompt re-tokenised: th
 (`homer_iliad` tokenises to 562); their length must equal the record's n (found by the first run's
 refusal, before any row was written).
 (10) GN's spread over seeds: each class's false readings per seed, summed over the 8 steps.
+(11) *Post hoc, after #459's `/challenge-pr` (finding 1):* `read --exclude self,prev` drops the
+pairs at offsets 0 and 1 (positional, what N0 counts) before strata are formed and re-reads the
+rest with the same rules; written as `read_excl-self-prev.json`, flagged post hoc, outside the
+family. `read` also flags summaries carried by one cell and classes with no positive control
+(finding 3).
 (8) Top tokens beside: the 10 most frequent decoded kept-partner tokens per step, with counts.
 
 NUMERICS: attention float64 on the GPU as unit 2 (the partners must match it exactly); counts are
@@ -454,9 +459,12 @@ def _offset_bin(off: np.ndarray) -> np.ndarray:
     return out
 
 
-def read_step(rows_dir: Path, step: int) -> Dict:
+def read_step(rows_dir: Path, step: int, exclude: Sequence[int] = ()) -> Dict:
     R = load_rows(rows_dir, step, labels=True)
     arr, M = R["arr"], draws_np(step)
+    if exclude:                                              # choice 11 (post hoc, #459 finding 1)
+        keep = ~np.isin(arr["cls"], list(exclude))
+        arr = {k: v[keep] for k, v in arr.items()}
     res = {"step": step}
     for which in ("persistent", "band", "R"):
         ls = cell_set(R["cells"], which)
@@ -504,6 +512,21 @@ def summaries(steps: Sequence[Dict], key: str = "readings") -> Dict[str, str]:
     return out
 
 
+def flags(summary: Dict[str, str], leave_out: Dict[str, str], gate: Dict) -> Dict[str, List[str]]:
+    """#459 finding 3: a summary carried by one cell (its label changes with the largest cell left
+    out), and a class with no positive control (never eligible for GE)."""
+    top = str(GE_DELTAS[-1])
+    out = {}
+    for name in CLASSES:
+        f = []
+        if summary[name].split(" (")[0] != leave_out[name].split(" (")[0]:
+            f.append("carried by one cell")
+        if not gate["GE"][name][top]["n"]:
+            f.append("no positive control")
+        out[name] = f
+    return out
+
+
 def cmd_read(a) -> int:
     rows_dir = Path(a.rows)
     gate = json.loads(Path(a.gate).read_text())
@@ -514,15 +537,22 @@ def cmd_read(a) -> int:
     man = json.loads((rows_dir / "manifest.json").read_text())
     if {s: man["steps"][s]["sha256"] for s in man["steps"]} != gate["rows_sha256"]:
         raise B7pcError("row tables differ from the gate's")
-    steps = [read_step(rows_dir, s) for s in STEPS]
+    excl = [CLASSES.index(c) for c in a.exclude.split(",")] if a.exclude else []
+    steps = [read_step(rows_dir, s, excl) for s in STEPS]
     rec = {"code": code_sha(), "rows": str(rows_dir), "gate": str(a.gate), "unit2": str(UNIT2),
            "prompts_hash": prompts_hash(), "classes": list(CLASSES), "steps": steps,
            "summary": summaries(steps), "summary_leave_out": summaries(steps, "leave_out")}
+    rec["flags"] = flags(rec["summary"], rec["summary_leave_out"], gate)
+    if excl:
+        rec["excluded"] = [CLASSES[t] for t in excl]
+        rec["post_hoc"] = ("pairs of the excluded classes dropped before strata are formed; chosen after "
+                           "the full read was seen (#459's /challenge-pr, finding 1), not gated as a family")
     # "too few" readings hold null by choice 5 (a defined absence), so the row counts are required
     rec["persistent_rows"] = {str(x["step"]): x["persistent"]["rows"] for x in steps}
     rec["persistent_kept"] = {str(x["step"]): x["persistent"]["kept"] for x in steps}
-    write_record(Path(a.out) / "read.json", rec, require=("persistent_rows", "persistent_kept"))
-    print(json.dumps({"summary": rec["summary"], "leave_out": rec["summary_leave_out"]}, indent=1))
+    name = "read.json" if not excl else f"read_excl-{'-'.join(rec['excluded'])}.json"
+    write_record(Path(a.out) / name, rec, require=("persistent_rows", "persistent_kept"))
+    print(json.dumps({"summary": rec["summary"], "leave_out": rec["summary_leave_out"], "flags": rec["flags"]}, indent=1))
     return 0
 
 
@@ -540,6 +570,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     d.add_argument("--rows", required=True)
     d.add_argument("--gate", required=True)
     d.add_argument("--out", required=True)
+    d.add_argument("--exclude", default="", help="post hoc: classes whose pairs are dropped (choice 11)")
     a = ap.parse_args(argv)
     return {"rows": cmd_rows, "gate": cmd_gate, "read": cmd_read}[a.cmd](a)
 
