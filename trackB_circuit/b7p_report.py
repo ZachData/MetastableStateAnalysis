@@ -47,7 +47,7 @@ def r_unresolved(c: Dict, pl: Dict) -> Optional[bool]:
 def l_band(c: Dict) -> Optional[str]:
     """An L cell's P − N1 against unit 1c's arms: reachable by a kept sub-R2 key over frozen content,
     by diluted frozen content, or by no arm. Beside only."""
-    if c["description"] != DESCRIPTIONS[3]:
+    if c["description"] != DESCRIPTIONS[3] or c.get("N1") is None:
         return None
     d = c["P"] - c["N1"]
     return "sub_key" if d <= L_BANDS[0] else "diluted_frozen" if d <= L_BANDS[1] else "beyond_arms"
@@ -140,7 +140,7 @@ def five(recs: Dict[int, Dict]) -> List[Dict]:
                             "heavy_P_minus_N0": pl["heavy"]["P_minus_N0"] if pl["heavy"] else None,
                             "five_joint_share": pl["light_joint_share"],
                             "prompts_with_joint_rows": c.get("prompts_with_joint_rows"),
-                            "P_minus_N1": c["P"] - c["N1"], "L_band": l_band(c),
+                            "P_minus_N1": None if c.get("N1") is None else c["P"] - c["N1"], "L_band": l_band(c),
                             "R_unresolved": r_unresolved(c, pl)})
     return out
 

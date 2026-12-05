@@ -57,3 +57,12 @@ def test_r_unresolved():
     assert br.r_unresolved({"description": R}, {"light": None}) is None
     assert br.r_unresolved({"description": R}, {"light": {"P_minus_N0": float("nan")}}) is None
     assert br.r_unresolved({"description": DESCRIPTIONS[3]}, {"light": {"P_minus_N0": 0.5}}) is None
+
+
+def test_five_with_null_n1():
+    """CodeRabbit on #455: a read cell whose N1 was written as null (choice 23's NaN) does not crash."""
+    r = _rec(lambda l: DESCRIPTIONS[2], lambda l: DESCRIPTIONS[3])
+    for c in r["cells"]:
+        c["N1"] = None
+    f = br.five({8000: r})
+    assert len(f) == 13 and all(x["P_minus_N1"] is None and x["L_band"] is None for x in f)

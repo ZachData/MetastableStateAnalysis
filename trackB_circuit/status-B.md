@@ -48,7 +48,7 @@
   - The weight-space site (a head's OV moved by ε), gated on its own *(forward pass, GPU minutes per step)*
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
-- **Reviewed:** 2026-12-05 · body `56fe8755d2`
+- **Reviewed:** 2026-12-05 · body `e9db3f5969`
 <!-- /phase-card -->
 
 ## Units
@@ -254,6 +254,13 @@ of a head points at, and what is left is "non-sink", with N0 taking out the posi
 is a description and not dynamics: 410m is untied, so a kept partner can be two layers' weights
 agreeing. It covers only the 7 prompts; the long prompts were not run. And it rests on 6–19 % of
 B7's rows from 2000.
+
+**Parked for the close-out:** `b7p_sink.min_entry_cells` counts a cell as read when it has P
+(CodeRabbit on #455). Since choice 23, a cell can have P and still be "not read" (no distant
+layer). Such a cell would pass choice 21's "every cell read" check and fall into the pooled ≤ 5 %
+instead. It did not happen at the re-gate: G11 and G12 have 0 of 69 pooled fails, and an unread
+cell fails `cell_ok`. Fix it with the next change to `b7p_sink` (define "read" by description),
+since a fix changes the hash and costs a 2 h re-gate. #454's finding 4 was handled the same way.
 
 ## B7′ unit 1c (2026-12-05): recorded arms for the real case (Blocked 217 (a))
 
