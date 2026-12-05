@@ -3453,6 +3453,13 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   same numbers back, so #439 was the cause. The comparison had read the printed `reject=` column
   only. Rule: **"the record is unchanged" means the producer re-wrote it and `git diff` on the
   record is empty, not that one printed column matched by eye.**
+- 2026-12-04, B7′ unit 1b (#454, `/challenge-pr` finding 1). The reserve planted "a sink in every
+  prompt" (mid layers, every head) on B7's 2000 picture, and the write-up said real data was
+  "nearer G10's plant" and the plant held "for 6 of 7 prompts". B7's own status says the five prose
+  prompts leave their key from 8000, and the gate's G8 shows none of them holds a key in 7–20 at
+  143000. check5 showed the five *persist*; I read that as "they carry a sink". Rule: **a plant
+  claimed to model the data is checked against the data at the steps it will be read on (here the
+  sink set per prompt and layer band at 512, 8000, 143000), not against the step that motivated it.**
 
 ## 12. Deleted, then needed
 

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-04 (B7′ unit 1b: the reserve's gate passes every arm; unit 2, the read, next. **Overwrite this line.**)
+**Last updated:** 2026-12-04 (B7′ unit 1b's gate passes every arm; #454's review: 217. **Overwrite this line.**)
 
 ## What this is
 
@@ -14,14 +14,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Holds up | The energy break (128–512) and OV's repulsive turn (1000–2000) on every model read; per-cluster, per-head effects are small (ROADMAP §1) |
 | The product | The paper (`trackC_writeup/paper/`; two copies, 215); venue, posting yours (103 (a)) |
-| Process | Each unit = PR + CodeRabbit + `/challenge-pr` + answers; 30 open, 28 stacked; work stacks on top (the user, 12-04) |
+| Process | Each unit = PR + CodeRabbit + `/challenge-pr` + answers; 31 open, 29 stacked; work stacks on top (the user, 12-04) |
 | Proposed | The paper first, then research (214, yours); Claude's order: 212; no new C8′ items; process: 213 (a) |
 
 ## Now
 
 | | |
 |---|---|
-| Active | B7′: unit 1b's gate passes (`status-B.md` "B7′ unit 1b"); next, unit 2's read (18 steps, `b7p_sink read --gate`) |
+| Active | B7′: unit 1b's gate passes (`status-B.md` "B7′ unit 1b"); unit 2 waits on 217 |
 | Last closed | C8′, 2026-12-02 (`status-C.md` "C8′ on one page"; `PROJECT.md` §3.98); the paper's word is "timing or age" (199 (a)) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -41,16 +41,17 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
 - 215. **The paper's two copies** (`status-C.md` "The paper's readiness"; absorbs 158's Overleaf): your 11-09 Overleaf rewrite vs the repo's `paper/` (+3.4k words since, abstract and §1 included): a merge. Put the Overleaf zip in the main tree; then which copy is canonical: (a) the repo, (b) Overleaf. **Recommend (a).**
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
-- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1)–(10) done (#444–#452; 116′ (b) drawn 2026-12-04; 215 open, the C8 paste waits for it; (6) moved Blocked 7); (11) B7′'s re-gate, 115 (b): passes (2026-12-04); (12) B7′ unit 2. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
+- 212. **Claude's queue, reordered 2026-12-03 by the direction check (yours to overrule):** (1)–(10) done (#444–#452; 116′ (b) drawn 2026-12-04; 215 open, the C8 paste waits for it; (6) moved Blocked 7); (11) B7′'s re-gate passes (12-04); (12) its unit 2, after 217. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 213. **Process (yours: `CLAUDE.md`).** (a) `/challenge-pr` only on PRs that change a result, a design, code a result reads, or the direction or process; housekeeping gets CodeRabbit only. **Recommended.** (b), stop at 5 open PRs: not taken 2026-12-04, the user's.
-- 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block vs E2's mass-weighted share per head; they disagree). Keep, or draw E2's per block?
-- 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).** *(2026-12-04: this session to B7′, the user's; (a) open.)*
+- 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
+- 214. **The paper's finish line, and whether research waits for it.** (a) Done = a PDF that compiles and passes `paper_check` with C8's paragraph in or cut, figure 13 fixed, a code-and-data statement; posting stays yours; research (S4′) waits until then. (b) Research in parallel. (c) No paper focus. **Recommended: (a).** *(12-04: this session to B7′, yours; (a) open.)*
+- 217. **B7′ before unit 2** (#454 review; `status-B.md` "B7′ unit 1b"): no arm plants the real case from 8000. (a) Recorded arms in a new module, then read; (b) read, caveat; (c) close. **Recommend (a).**
 - #424 would hide the Direction check (its digest keeps Now, Blocked, PRs). With STATE under the hook's cut, **close #424** or add the section to its digest: yours.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (STATE rewrite) → #444 (figure 13) → #445 (paper readiness) → #446 (registry notes, P-I5 draft) → #447 (read hook) → #448 (P-AB1's count) → #449 (tie share) → #450 (P-ST1's readability) → #451 (ledger replay, alpha check) → #452 (P-T1 refuses unscanned heads) → #453 (figure 13's share of repulsive directions) → this PR (B7′ unit 1b, `claude/b7p-1b-1204`). Independent, from `641246f`: #424 (start-hook digest; less needed once STATE fits), #425 (ROADMAP §1's registry row). Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7p-1b-1204`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 (STATE rewrite) → #444 (figure 13) → #445 (paper readiness) → #446 (registry notes, P-I5 draft) → #447 (read hook) → #448 (P-AB1's count) → #449 (tie share) → #450 (P-ST1's readability) → #451 (ledger replay, alpha check) → #452 (P-T1 refuses unscanned heads) → #453 (figure 13's repulsive share) → this PR (B7′ unit 1b, `claude/b7p-1b-1204`). From `641246f`: #424 (hook digest), #425 (ROADMAP §1's registry row). Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7p-1b-1204`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 
