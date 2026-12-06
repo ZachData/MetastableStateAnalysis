@@ -86,4 +86,11 @@ run_line "nightly smoke:" --workflow smoke.yml --event schedule
 prs=$(gh pr list --state open --json number,title \
   -q 'map("#\(.number) \(.title)") | join("; ")' 2>&1) || { prs="gh error: ${prs%%$'\n'*}"; rc=1; }
 echo "open PRs:      ${prs:-none}"
+# A PR in conflict with main gets no pull_request runs (its Mutation and CI checks silently stop;
+# #426-#436 sat so after #422 merged, LESSONS.md 5): name them, as red. GitHub computes
+# mergeability lazily, so UNKNOWN right after a merge is not "clean"; re-run in a minute.
+conf=$(gh pr list --state open --json number,mergeable \
+  -q 'map(select(.mergeable != "MERGEABLE")) | map("#\(.number) \(.mergeable)") | join(", ")' 2>&1) \
+  || { conf="gh error: ${conf%%$'\n'*}"; rc=1; }
+echo "not mergeable: ${conf:-none}"
 exit "$rc"

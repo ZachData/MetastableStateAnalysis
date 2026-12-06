@@ -3165,6 +3165,47 @@ existed, and its prediction failed.
 
 ---
 
+## 3.99 CLAIM-B's and P-I1's pairing arm broke ties by rounding, so its p depended on the order the units were listed in; P-I1's recorded p moves (2026-12-03)
+
+**Found** on the way into mutation testing (`core/changepoint_colocation.py`, ROADMAP §10
+item 34), reading the arm. `paired_colocation_arm` computed each pairing's statistic as
+`-np.mean(np.abs(ca - cb[p]))` and counted `stats >= observed` exactly. A pairing that ties the
+observation as a real number (it swaps units that share a location, or crosses two pairs whose
+gaps add to the same total) sums the same terms in another order and lands an ulp either side,
+so whether it counts depends on the listing order. Tied centroids are the usual case on a 19–25
+checkpoint grid. **The old p was still valid** (a permutation p is, for any fixed function of the
+pairing; H0 rejection at α 0.05 on 800 tied draws: 0.030 before and after, `/challenge-pr` on
+#439): this is a defect of reproducibility, not of size. Counting every tie only raises p.
+
+| measured | before | after |
+|---|---|---|
+| one tied input (7 units, exhaustive) listed in 40 orders | p 0.524, 0.533 or 0.857 | 0.857 in every order = the exact rational count |
+| tied draws at 7 units (300) where p differed from the exact count | 84 | 0 |
+| calibration (`claims/calibration/changepoint_colocation.json`, continuous) | rates | identical |
+| `P-I1` real run, K = 100 (`claims/audits/p_i1_real_run.json`) | p 0.8936 / reciprocal 0.8931 | **0.9545 / 1.0** |
+| `P-I1` forming axis vs measured B side (`claims/audits/p_i1_attainable_floor.json`) | p 0.420 | **0.9545** |
+
+**Fix:** centroids equal to `LOCATION_DECIMALS` (9, the classes `pairing_floor_report` already
+counted ties in) are one location for the invariance check, the floor and the statistic alike;
+`_pairing_statistic` writes each |a − b| as signed inputs and sums them with `math.fsum`, the
+exact value rounded once, so equal real values give the same double and every pairing whose real
+statistic is ≥ the observation counts. Tested against exact rationals and over unit orders
+(`tests/test_changepoint_colocation.py`). The old code reproduces both committed `P-I1` numbers on
+the same inputs, so the move is the fix alone.
+
+**What it changes.** No verdict: `P-I1` stays INSUFFICIENT, its mean distance (2.02 log-steps)
+and floor unchanged; CLAIM-B has no real run. On `P-I1`'s real axis (and on the raw forming axis)
+1,910 of 2,001 pairings tie the observation exactly and none exceed it, so the arm's null is
+nearly the observation there and cannot reject whatever the data (Blocked 210 (c)); the old
+rounding had split those ties into a p near 0.89 on both sides. §3.7's "not quotable" (0.14 at
+K = 50, 0.89 at K = 100) was measured with that rounding in; K = 50 is not re-run (the relay null
+is ~40 min). `test_pvalue_copies.py` (#437) agreed with the arm because it rebuilt the statistic
+in the same float arithmetic (`LESSONS.md` 11). Changing a registered gate's code was not put to
+the user first, on a premise ("anti-conservative") the review disproved: Blocked 211.
+`status-7.md` "Corrections received".
+
+---
+
 ## 3.98 Track C's C8′ closed: a large early movement of the weights sets off the transient; an early overshoot at the late one's size leaves more violations in every run read, by no more than one data-order re-shuffle shown, and still at equally old steps (2026-12-02)
 
 **`trackC_writeup/status-C.md` "C8′ on one page"** holds the table of its seven sub-items

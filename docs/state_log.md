@@ -4,7 +4,47 @@ Text moved out of `STATE.md` so the start-of-session hook stays small (`LESSONS.
 
 ## Blocked on the user: decided items (moved 2026-12-02)
 
+209. **After the parked `evalues` defects: what next?** (ROADMAP §10 item 34; proposed 2026-12-03.) (a) `tests/test_pvalue_copies.py` inside mutation testing (207 (b): copy `p7_motifs` into `mutants/`, add it to the selection), so a mutant of `core/nulls.py` is also judged by the registered gates' identities. (b) `core/changepoint_colocation.py` (CLAIM-B's, P-I1's p) under mutation testing: the next module with registered p-values of its own. (d) `sufficient_evidence(nan)` returns False silently (#438's review): refuse instead, callers checked first. (c) Your items: 199 (the paper's word), 208 (P-AB1's double count), the two `evalues` items ("Where things stand"), §10 items 3, 6, 7. **Recommended: (c)'s 199 and 208 first, then (b)** for Claude: (a) adds little now that the copies are tested directly; (b) covers code two registered rows score on. *(Decided (b) 2026-12-03 on the user's delegation ("continue from state, keep working for ~3hrs"); (c)'s items stay open as their own entries. Its first find, the pairing arm's tie defect, was fixed first: `PROJECT.md` §3.99.)*
+
 Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; decided items still carrying an open remnant stayed in STATE.
+
+*Moved 2026-12-03, verbatim from `STATE.md` at `1b59c2f`:*
+
+179. *(Closed: decided D7 (a), D8 (a), 2026-11-26, the user's; U2b ran. Text: `docs/state_log.md`.)*
+
+187. *(Closed 2026-12-02: P-SCH11's scoring sentence is on `origin/main`, `1045321` (#407). Text: `docs/state_log.md`.)*
+
+185. *(Closed 2026-12-02: (i) P-SCH10's scoring sentence on `origin/main`, `1045321` (#407); (ii) decided 2026-11-30. Text: `docs/state_log.md`.)*
+
+189. *(Closed: decided (a) 2026-11-30, C8′ (j) ran and closed; its remnant, the 5.0 GB `stopped_BKD_c1.5054_pre397review/`, was deleted 2026-11-30 on the user's "Delete it (Recommended)" (`7ed1468`), and 189 was not updated then. Text: `docs/state_log.md`.)*
+
+194. *(Closed 2026-12-02: decided (a), the user's; appended on `claude/registry-psch12-score`, #423, with two digits corrected after its `/challenge-pr` (1.641, 1.422; yours to revert); the reviewer's optional "lower bounds 0.56–1.00" clause is yours. Text: `docs/state_log.md`.)*
+
+195. *(Decided (b), 2026-12-02, the user's: C8′ (n1) opened, row "Now". Text: `docs/state_log.md`.)*
+
+197. *(Decided (b), 2026-12-02, the user's: C8′ (o) ran and closed; what follows is 199. Text: `docs/state_log.md`.)*
+
+205. *(Decided (a) 2026-12-03 on the user's delegation ("continue from state"); text: `docs/state_log.md`.)* 206. *(Decided (a) 2026-12-03 on the user's delegation; text: `docs/state_log.md`.)* 207. *(Decided (a) 2026-12-03 on the user's delegation; text: `docs/state_log.md`.)* 209. *(Decided (b) 2026-12-03 on the user's delegation; text: `docs/state_log.md`. Its first find, a defect, was fixed first: `PROJECT.md` §3.99.)*
+
+*Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran: the two `evalues` fixes, STATE's mutation line), verbatim:*
+
+207. **After the p-value copies: what next?** (ROADMAP §10 item 33; proposed 2026-12-03.) The copies agree with `core.nulls` except P-AB1's (Blocked 208); 206 (b), routing them, has no further finding behind it. (a) **The parked `core/evalues.py` defects** (`average`'s overflow: `w / total` first; `required_p_for_rejection(nan)` refuses), with your two `evalues` items ("Where things stand") answered first or left as they are. (b) Run `tests/test_pvalue_copies.py` inside mutation testing (needs `p7_motifs` copied into `mutants/`), so a mutant of `core/nulls.py` is also judged by the registered gates' identities. (c) Your §10 items 3, 6, 7, and Blocked 199 (the paper's word), and 208. **Recommended: (c)'s 199 and 208 first** (the paper is two weeks out; 208 before P-AB1 is scored), **then (a)** for Claude: two known defects in the module every e-value goes through, each a one-line fix with a test.
+
+*Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran: `tests/test_pvalue_copies.py`, STATE's mutation line), verbatim:*
+
+206. **After the guards' mutants: what next?** (ROADMAP §10 item 32; proposed 2026-12-03.) (a) **Test each p-value copy against `core.nulls`, editing none** (205 (e) without moving a registered gate's code hash): for P-I5 (`p_i5_gate.py`), P-ST1 (`steering_gate.p_from_distribution`), CLAIM-B / P-I1 (`changepoint_colocation`) and CLAIM-C's calibration, a pure test that each returns `p_from_null`'s p on shared inputs, or names where it differs and why. (b) 205 (e) as written: route the copies through `core/nulls.py` (moves pinned hashes; each needs unchanged outputs shown). (c) The parked `core/evalues.py` defects (`average`'s overflow, `required_p_for_rejection(nan)`), with your two `evalues` items ("Where things stand"). (d) Your §10 items 3, 6, 7, and Blocked 199 (the paper's word). **Recommended: (d)'s 199 first** (the paper is two weeks out), **then (a)** for Claude: it finds out whether the registry's p-values agree with the tested module without touching a registered gate; (b) only if (a) finds a disagreement.
+
+*Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran (the guards), STATE "Where things stand", the mutation line), verbatim:*
+
+205. **After the nulls' mutants: what next?** (ROADMAP §10 item 31; proposed 2026-12-02.) `core/evalues.py`, `core/adjudication.py` and `core/nulls.py` are now under mutation testing; **that is not every registered p-value** (`/challenge-pr` on #434, finding 2): P-I5 (`p7_motifs/p_i5_gate.py`), P-ST1 (`p7_motifs/steering_gate.py` `p_from_distribution`), CLAIM-B and P-I1 (`core/changepoint_colocation.py`) and `tools/calibrate_claim_c_homogeneity.py` compute theirs with their own copies, and P-A5's recorded adjudication is an exact binomial. (a) `core/records.py` (the refuse-on-empty writer every new runner uses; LESSONS 2) and `core/train_guard.py` (a refused run stays refused) under mutation testing: the two guards the last month added. (b) The two `core/evalues.py` items still yours ("Where things stand"). (c) (p), the dose curve. (d) Your §10 items 3, 6, 7, and Blocked 199 (the paper's word). (e) Route those copies through `core/nulls.py` (or test each against it), so mutation testing covers the p-values the registry actually uses (#434's reviewer's lean). **Recommended: (d)'s 199 first** (the paper is two weeks out and its C8 paragraph waits on it), **then (a)** for Claude: (a) guards every new run; (e) touches registered gates, each needing unchanged outputs shown.
+
+*Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran (the nulls), STATE "Where things stand", the mutation line), verbatim:*
+
+204. **After adjudication's mutants: what next?** (ROADMAP §10 item 30; proposed 2026-12-02.) (a) `core/nulls.py` under mutation testing (the next module on the line; the nulls every registered p-value rests on). (b) The two `core/evalues.py` items still yours ("Where things stand": `EProcess.from_record` without a production caller; `verify_ledger` never comparing a record's alpha with the registry's), now that adjudication's tests are tight enough to pin either change. (c) (p), the dose curve. (d) Your §10 items 3, 6, 7. **Recommended: (a)**; (b) needs your call on each before code.
+
+*Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, STATE "Where things stand", the mutation line), verbatim:*
+
+203. **After the harness holes: what next?** (ROADMAP §10 item 29; proposed 2026-12-02.) (a) Mutation testing's next module, `core/adjudication.py` (STATE "Where things stand": `core/evalues.py` is 397/413 killed; adjudication is the layer that turns its e-values into ledger decisions; CI's `mutation.yml`, one unit). (b) The rest of C8′'s harness list (#392's holes, the divergence hole in the other trainers): only before a C8′ trainer is forked again. (c) (p), the dose curve (≈ 45 GPU-min an arm). (d) Your §10 items 3, 6, 7. **Recommended: (a)**: the e-value core's next layer, standing since 2026-09; (b) waits for a reason to fork.
 
 *Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, `status-C.md` "`c8pn`'s harness holes closed"), verbatim:*
 
@@ -328,7 +368,58 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 
 (Withdrawn 2026-12-02, the premise wrong; #425 finding 1.) 198. **The 12 P-SCH entries name `H-RESIST`; its e-process holds only `P-A5`** (yours: registry and `claims/CLAIMS.md`; found 2026-12-02, #425). Every `P-SCH1`–`12` has `"claim": "H-RESIST"`, 7 of 12 failed, none is in `claims/adjudications/`, and CLAIMS.md's H-RESIST lists neither them nor any schedule prediction, so "H-RESIST `reject_null`" is quoted on one factor while 12 registered reads that name it are outside it. (a) **Re-file them**: a schedule claim of their own ("the break's dates are set by training, not the LR schedule"), or `claim: null` with a line saying they are stand-alone predictions scored by their notes (no e-value was fixed at registration) (**recommended**: they test the schedule, not collapse resistance; an e-value fitted now would be post hoc). (b) Fold them into H-RESIST's e-process with e-values (would have to be defined after the reads). (c) Leave both files and add the mismatch to every H-RESIST quote.
 
+## Mutation testing, per module (moved 2026-12-03)
+
+STATE's mutation line keeps the counts; each module's narrative, verbatim as it stood there:
+
+- `core/changepoint_colocation.py`, first run 2026-12-03 (on the code before #439; not yet in the workflow, config on the stash of `claude/mutation-changepoint`): `p7_motifs` added to `also_copy`, the four record-hash tests deselected (a mutated copy never matches a recorded hash, so they would read every mutant killed); 4,097 mutants over six modules, the five earlier ones unchanged; this module 1,430 killed, 767 survived, 9 no tests (`colocation_statistic`, which no test calls). Survivors: about 197 output-dict keys (one schema test per record kills each group), about 200 message text, about 335 logic (82 of them a value swapped for None). After #439's fix and the record-schema tests (`tests/test_changepoint_colocation_schema.py`, `claude/coloc-schema`): 2,226 mutants in the module, 1,643 killed, 574 survived; then, with the four test files that also use the module added (`test_pvalue_copies.py`, `test_p7_formation_gate.py`, `test_p7_patching_gate.py`, `test_p_st1_steering_gate.py`; /challenge-pr on #440, finding 1) and the α = 0.1 and value rows: 1,666 killed, **551 survived**, 9 no tests; the other five modules unchanged. Before 210 (a)'s next slice: about 240 message or prose text, about 230 logic (`_noise_budgets`, `grid_feasibility`, `paired_colocation_arm` lead), about 80 None. Parked for that slice: `_alpha()` catches every exception and falls back to α 0.05 if the registry cannot be read (#440's review). The exact local `[tool.mutmut]` block that produced 551 (mutmut 3.8.0, pytest 9.1.1; not committed until the module is reviewed whole):
+
+```toml
+[tool.mutmut]
+source_paths = ["core"]
+only_mutate = ["core/evalues.py", "core/adjudication.py", "core/nulls.py", "core/records.py", "core/train_guard.py", "core/changepoint_colocation.py"]
+pytest_add_cli_args_test_selection = [
+    "tests/test_core_evalues.py",
+    "tests/test_core_evalues_average.py",
+    "tests/test_core_adjudication.py",
+    "tests/test_core_evalues_contract.py",
+    "tests/test_core_nulls.py",
+    "tests/test_nulls_tolerant.py",
+    "tests/test_core_records.py",
+    "tests/test_core_train_guard.py",
+    "tests/test_changepoint_colocation.py",
+    "tests/test_claim_b_grid_feasibility.py",
+    "tests/test_claim_b_p_i1_dry_run.py",
+    "tests/test_p_i1_attainable_floor.py",
+    "tests/test_changepoint_colocation_schema.py",
+    "tests/test_pvalue_copies.py",
+    "tests/test_p7_formation_gate.py",
+    "tests/test_p7_patching_gate.py",
+    "tests/test_p_st1_steering_gate.py",
+]
+# p7_motifs: P-I1's gate, which tools/dry_run_claim_b_p_i1.py imports.
+also_copy = ["tests", "tools", "claims", "p7_motifs", "pytest.ini"]
+# The mutated copy imports mutmut's trampoline at module scope, which the
+# stdlib-only test correctly rejects; it guards the real module, not the copy.
+# The same for the committed records' source-hash checks (CLAIM-B's grid
+# feasibility, the CLAIM-B / P-I1 dry run, P-I1's floor): the mutated copy is
+# never the file a record hashed, so they fail on every mutant, unmutated
+# included, and would read every mutant "killed" without testing behaviour.
+pytest_add_cli_args = ["-k", "not TestTierZeroIsStdlibOnly and not test_check_record_is_clean and not test_it_describes_the_construction_on_disk and not test_it_describes_the_files_on_disk and not test_the_committed_record_is_clean"]
+```
+- `core/evalues.py` **397/413 killed**, the 16 left in `tools/mutation_accepted.json`, each reason probed on the live mutant (6 equivalent, 10 accepted with the input that tells them apart).
+
+- **`core/adjudication.py` 608/626 killed** (2026-12-02, Blocked 203 (a); `claude/mutation-adjudication`): the first run left 112 survivors and 71 mutants no selected test reached (the CLI, `registry_alpha`, `hash_artifacts`); 23 tests in `tests/test_core_adjudication.py` kill all but 18, each accepted with a probed reason (14 equivalent; 4 not: explicit `utf-8` encodings, equal only under a UTF-8 locale);
+
+- **`core/nulls.py` 338/349 killed, then 355/367 (below)** (2026-12-02, Blocked 204 (a); `claude/mutation-nulls`): the first run left 110 survivors, mostly untested defaults, the two-sided centre, the resolution and floor, the tie tolerance's scale and the copy that keeps the caller's array unsnapped; 12 tests in `tests/test_core_nulls.py` kill all but 11, each accepted with a probed reason (all equivalent: `np.empty`'s default dtype, `astype` defaults, nan spelling and formatting, `<` against `<=` at a 1e-12 margin no null under 10¹² draws reaches).
+
+- **Fixed 2026-12-03 (`claude/nulls-two-sided`, `/challenge-pr` on #434 findings 1, 4):** the two-sided p centred on the draws' median, anti-conservative at few draws (P(p ≤ 0.2) 0.29 at n = 4); it now centres on the pooled median (valid by exchangeability, `tools/math_checks/two_sided_centre.py`); Phase 10's 2000-draw p's rise ~0.0003 (largest seen 0.007) (`status-10.md` "Corrections received"). `sigma_from_null` now refuses an empty null and its percentile is nan when a draw or the observation is nan (was 66.7 where 100 was right). Now `core/nulls.py` **355/367**, `mutation_check` **1360/1406**, 0 problems; the two-sided p's statistic (distance from the median; only the long tail rejects on a skewed null) is in its docstring, to choose before a two-sided claim registers (#435's review).
+
+- **`core/records.py` 231/239, `core/train_guard.py` 205/205** (2026-12-03, Blocked 205 (a); `claude/mutation-guards`): the first run left 48 and 41 survivors, nearly all test gaps (bools never counted; `write_record` never tested passing `require_each`, `min_n`, `allow_constant` through; `detected` never checked; `mark_done(0)` making step 1 readable; the temp file's directory and mode); 17 tests kill all but 8, accepted with probed reasons (`_plain`'s `.item` branch is dead for numpy and torch; `<root>` unreachable; `allow_nan=None` is False; one printed representative). No code defect found. *(Corrected 2026-12-03 after `/challenge-pr` on #436: 17 tests, not 19; `<root>` was reachable through a key `""` (findings 2, 4). After its fixes: the `.item` branch removed, `<root>` only at the root, ints never overflow `isfinite`, json's fallback names the type; 4 more tests; records 247/249, two accepted, `mutation_check` 1812/1860.)*
+
 ## Last updated, entries overwritten in STATE (newest first)
+
+**Last updated:** 2026-12-02 (**`core/nulls.py` under mutation testing** (`claude/mutation-nulls`, stacked on #433; Blocked 204 (a); 205 new). Before it, **`core/adjudication.py` under mutation testing** (#433, stacked on #432; Blocked 203 (a); count on the mutation line below; 204 new). Before it, **`c8pn`'s harness holes closed** (#432, stacked on #431; Blocked 202 (a); 203 new). Before it, **C8's paragraph ready for `paper_check`** (#431, stacked on #430; Blocked 201 (a): the 1.8 % band keyed, four `paper_slots.json` entries drafted; 202 new). Before it, **C8's numbers keyed** (#430, stacked on #429; Blocked 200 (a), on your "continue on whatever's next"): 19 C8′ keys and 5 claims in `trackC_writeup/numbers.py`, `numbers.json` produced (py3.14; no key moved); `draft-C8-paper.md`'s numbers mapped to keys, "0.9–1.9" restored; Blocked 201 new. Earlier today: C8′ closed (#429), C8′ (o) (#428), (n1) (#426, #427), #422–#425. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 **Last updated:** 2026-12-02 (**C8′ (n1) U1 read** (`claude/c8pn-u0`): BKM, BKX, BKL re-trained on BKR's data order, read on `val`: **"early above late on both data orders"**, every pair within R (0.86–1.93 per item against 2.32; control 4.07); the lean (≈ 60 %) said so; close-out next. Also this session: #422 rule 11 tightened (#421's findings), #423 P-SCH12's scoring sentence (194 (a)), #424 the hook's digest (196 (ii) (b)); review page https://claude.ai/artifact/VUeb8UFjdwipUEowkLQ5tN; Blocked 197 new. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 

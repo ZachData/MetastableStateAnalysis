@@ -567,6 +567,17 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
+- 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
+  mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
+  (`mutants/claims/adjudications/T-OK1.json`). From then on the real-ledger test failed for every
+  later mutant it covered, so those mutants read "killed" whatever they changed: 23
+  `load_adjudications` mutants, among them dropping the sort keys its own comments call
+  load-bearing. The tally (609/626) looked clean, and so did `mutation_check`. A fresh-context
+  review found it by noticing an accepted-elsewhere encoding mutant reported killed here. Rule:
+  **a mutation run's harness must not let one mutant change another's tests' inputs. Tests get a
+  scratch default for every shared path a mutant could write to, and the checker fails on stray
+  files there.**
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; `design-C8.md` "U2 as frozen"): three parts of the
   design's sharpness instrument did not hold when tried before any λ, and none would have refused.
   (1) The design's power iteration, shifted to find the top *algebraic* eigenvalue, came back 4 %
@@ -1232,6 +1243,15 @@ the user asked why PR CI was so fast. The tests passed once run (770 passed,
 1 skipped, 176 s, CPU torch 2.14, cloud container, 2026-09-29). Fixed: a `deps` job in
 `ci.yml` on every push, the nightly step runs `!cancelled()`, `status.sh`
 falls back to the public API and exits 1 when it cannot see.
+
+2026-12-03: **#426–#436 sat in conflict with `main` after #422 merged, so none of them got a
+pull_request run.** GitHub starts no PR workflow for a conflicting branch. The push-triggered CI
+stayed green and `status.sh` printed only titles, so the Mutation workflow's last run was at
+#434's first commit, and #435's and #436's mutation counts (on the code that computes p-values)
+were local only. Found by `/challenge-pr` on #436, finding 1. STATE's hazards line already said
+to merge `main` into a conflicting branch, but nothing showed the conflict. Fixed: the stack was
+merged up from #426 (all clean after STATE's byte cap), and `status.sh` prints a "not mergeable"
+line. Rule: **after any merge to `main`, start step 2's "not mergeable" line is read as red.**
 
 2026-10-23: **#261 was red in the deps tier from its first push, through `/challenge-pr` and
 CodeRabbit.** Unit 5b added `fig5_count.svg`; `tests/test_trackC_figures.py` (marked `deps`)
@@ -2661,6 +2681,12 @@ on #415): after the fixed context (21 % of the session's total), the top item wa
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
 session's context), 2.2× the next item, a doc read. Rule: **probe a size limit with output you
 discard** (`| wc -c`, or a file), never by printing the payload.
+2026-12-03 (`claude/coloc-ties`, #439): `state_slim blocked --apply` moved a STATE line that
+opened with the decided stub 205 and, chained by plain spaces, carried the open items 208 and 210;
+the split knew only " · " and line starts, and the dry run's 100-character preview hid the tail.
+Committed so (`e39e900`); restored after `/challenge-pr` on #439. Fixed: split after a closed
+stub's ")* " too, and refuse a move whose text holds a 2–3 digit "NN. **" opener. Rule: **a tool
+that moves text out of the handoff refuses an item it cannot bound, rather than moving too much.**
 
 ## 10. Tangents: interesting findings that hijack the plan
 
@@ -2695,6 +2721,33 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (CLAIM-B's and P-I1's pairing arm, `PROJECT.md` §3.99): #437 checked the arm's p
+  against `p_from_null` over a statistic it rebuilt with the arm's own expression,
+  `-np.mean(np.abs(...))`, so both dropped the same float-split ties and agreed. The module's
+  comments had met summation-order noise once (step 54000) and fixed only its all-constant case.
+  `P-I1`'s recorded p moved 0.8936 → 0.9545. Rule: **a reference for a statistic over
+  permutations is computed in exact arithmetic (`fractions`) on tied inputs, not in the code's
+  own floats; a copy that shares the arithmetic shares its defects.** Then the fixing session
+  called the old p "anti-conservative" from its disagreement with the exact count, and used that
+  to fix a registered gate's code without asking; `/challenge-pr` on #439 showed a permutation p
+  is valid for any fixed function of the pairing (H0 rejection 0.030 both ways): the defect was
+  order-dependence, and the fix only raises p, the same direction as Blocked 208. Rule: **"anti-
+  conservative" is a claim about P(p ≤ α) under H0; measure that, not the gap to another p.**
+- 2026-12-03 (the p-value copies, #437, `/challenge-pr` finding 1): #437 tested "the registered
+  p-values outside `core.nulls`" from the list #434's review gave, which was a list of examples,
+  and concluded "all four agree". The registry had two more (P-AB1, P-I3), and P-AB1 does not
+  agree: it counts its observation twice. P-ST1's listed copy was a diagnostic its gate does not
+  use. Rule: **a coverage claim ("every X") traces X from its source (here, `claims/registry.json`'s
+  active entries to each adjudicated line), not from a reviewer's or a doc's examples.**
+- 2026-12-03 (`core/nulls.py` under mutation testing, #434, `/challenge-pr` finding 1): to kill
+  the two-sided branch's mutants, #434 pinned `p_from_null(..., "two-sided")`'s output on a
+  five-draw null. The function centred on the draws' median, which is not exchangeable with the
+  observation, so it was anti-conservative (P(p ≤ 0.2) = 0.29 at n = 4). The test froze that as
+  correct, and its author saw nothing wrong, because a mutation test asks "does the suite notice a
+  change?", not "is the current output right?". Rule: **before a test pins a statistical
+  function's output, check the guarantee its docstring claims (here, validity under
+  exchangeability) on a case where the answer is known; pin that, not the value it happens to
+  return.** (`tools/math_checks/two_sided_centre.py`; fixed in `claude/nulls-two-sided`.)
 - 2026-12-02 (C8's numbers, #430, `/challenge-pr` finding 1): #428 and #429 described the late
   rise as "more after larger overshoots", from B_K↑ 0.37 > BKM, BKX ≈ 0.17 > BKL 0.06. But BKM,
   BKX and BKL are the same size, so the second step is early against late, not size. Two reviews
