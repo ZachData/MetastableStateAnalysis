@@ -1,9 +1,10 @@
 # Track C — design: C8′ (o′) and (q), the arms' no-overshoot twin and their logged losses
 
-**Opened 2026-12-06** on the user's "work on state for the next 5 hrs" (Claude's pick; Blocked 199
-(c), corrected below, and 197 (e) / ROADMAP §8 C8′ (q)). Tier 1, descriptive beside a sign rule.
-**Blocked 199's word ("timing or age" against "timing") stays the user's;** this read informs it and
-settles nothing. Rules: `c8pop_rules.py`; reader: `c8pop.py`; tests: `tests/test_trackC_c8pop.py`. All
+**Opened 2026-12-06** on the user's "work on state for the next 5 hrs" (Claude's pick of two
+unscheduled ROADMAP §8 C8′ candidates: (o′), corrected below, and (q)). Tier 1, descriptive beside a
+sign rule. **Blocked 199 was decided (a) on 2026-12-03, the user's: the paper says "timing or age".**
+This read does not reopen it. Whether a result here changes the paper's sentence is the user's call.
+*(Framing corrected after U0's push, before any B_K record: the first draft called 199 open.)* Rules: `c8pop_rules.py`; reader: `c8pop.py`; tests: `tests/test_trackC_c8pop.py`. All
 pushed before any B_K record on `val`.
 
 ## The correction this starts from
@@ -45,7 +46,7 @@ count falls with step (age alone would put early above late); "A above" → it r
 against early above late); else flat. Identity: the raw matched-offset contrast over the same
 offsets equals D − G, item for item (a check).
 
-**What each R_op means for Blocked 199** (stated now, the user's to use):
+**What each R_op would mean for the paper's sentence** (stated now; 199 (a) stands unless the user reopens it):
 
 | R_op | meaning |
 |---|---|

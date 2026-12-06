@@ -3165,6 +3165,23 @@ existed, and its prediction failed.
 
 ---
 
+## 3.105 Track C's C8′ (o′) and (q) closed: against the arms' no-overshoot twin, the late overshoot leaves no extra violations, and early's excess is above late's at matched offsets; age rises with the step (2026-12-06)
+
+**`trackC_writeup/status-C.md` "C8′ (o′) and (q) on one page"** holds the numbers. 70m, `val`'s
+256 items, tier 1, B_K↑'s data order only. Every C8′ arm is B_K (flat at the peak from A0's 256)
+plus one 16-update window. So each arm's count minus B_K's at the same step is the overshoot's
+excess, with the step removed under additive age. A-fade, which §3.97 needed, is no longer used.
+- The late overshoot (289–304) leaves no count beyond B_K at any offset read (|mean| ≤ 0.02 per
+  item). Its rise after 320 is B_K's own.
+- Early overshoots at its size leave an excess, so early's excess is above late's at matched
+  offsets in both pairs (0.43–0.65 per item, p ≤ 1e-5). B_K's count rises with the step, so the
+  raw matched-offset reads of §3.95–§3.97 understated the contrast. The logged loss has the same shape.
+- Corrects §3.97's Parked "(o′)": A0 is not the arms' schedule; B_K is. Not established:
+  additive age, BKR's order (no twin there), the size against a re-shuffle. The paper says "timing
+  or age" (Blocked 199 (a)); whether this moves it is the user's (Blocked 225).
+
+---
+
 ## 3.104 Track B's B7′ (c′) closed: the self pairs 410m keeps at mid-depth are kept a little above the next head's offset profile; late previous-token pairs are not read (2026-12-05)
 
 **`trackB_circuit/status-B.md` "B7′ (c′) on one page (closed 2026-12-05)"** holds the readings.

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (S4′ U1's harness, on your "continue": R2's dry run goes, (i)–(iii) pass; nothing trained, 224 is yours. **Overwrite this line.**)
+**Last updated:** 2026-12-06 (the 34-PR stack folded into #467; C8′ (o′)+(q) closed on your "work on state": B_K, not A0, is the arms' twin; the late overshoot leaves no count beyond it; Blocked 225 new. **Overwrite this line.**)
 
 ## What this is
 
@@ -14,7 +14,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Holds up | The energy break (128–512) and OV's repulsive turn (1000–2000) on every model read; per-cluster, per-head effects are small (ROADMAP §1) |
 | The product | The paper (`trackC_writeup/paper/`; two copies, 215); venue, posting yours (103 (a)) |
-| Process | Each unit = PR + CodeRabbit; `/challenge-pr` only on substantive PRs (213 (a), 2026-12-05, `CLAUDE.md` Stop 9); work stacks on top (the user, 12-04) |
+| Process | Each unit = PR + CodeRabbit; `/challenge-pr` only on substantive PRs (213 (a), 2026-12-05, `CLAUDE.md` Stop 9); **one PR per session, not a stack**: `main`'s checks are strict, so each stacked merge cost an update + ≈ 13 min CI (2026-12-06; the 34-PR stack became #467) |
 | Decided 2026-12-05 | No paper focus: research continues, the paper later (214 (c), the user's); the repo's `paper/` is canonical (215 (a)) |
 
 ## Now
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys): design proposed; U1's harness ready** (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224 |
-| Last closed | **B7′ (d), 2026-12-05, at unit 0** (`design-B7pd.md`): the newline sink cannot account for the code/LaTeX prompts' negative M1 β as a whole. Before: B7′ (c′) (§3.104), (c) (§3.103) |
+| Last closed | **C8′ (o′)+(q), 2026-12-06** (`status-C.md` "C8′ (o′) and (q) on one page"; §3.105): B_K, not A0, is the arms' twin; the late overshoot leaves no count beyond it, early's excess is above late's at matched offsets. Before: B7′ (d) (12-05) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,12 +45,13 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 GPU runs; #465 reviewed). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).** Since (#466, reviewed, findings 1–5 taken): R2's go / no-go goes on the run's own grid; runs 40,000 steps (θ), ≈ 16 GPU-h, ≈ 60 GB; **(i) passes only at 8.84, not the drafted 8.52**, yours; on a turnable transition the gate is open ≥ 20 plus the null ("seen" never binds).
+- 225. **Does C8′ (o′) move the paper's "timing or age"?** (199 (a) stands; §3.105.) (a) Keep it, add (o′)'s sentence. (b) "Timing" on B_K↑'s order, additive age named. (c) **(o″) first**: a twin on BKR's order (≈ 45 GPU-min), so D reads on both orders as (n1) required; then (a)/(b). **Recommend (c).**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #465 (S4′ U0) → this PR (#466, S4′ U1's harness, `claude/s4p-1-1206`). Merge #442 with #441. #432 is in it but for two `main` merges: close it by hand if left open. Branch per PR: `docs/state_log.md` "Open PRs line, moved from STATE 2026-12-06". `../Mets-work` is on `claude/s4p-1-1206`, the main tree at `43b48f6`. `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+**#467** is the whole old stack (#433–#466, each reviewed on its own PR) plus a merge of `main`; merging it should mark all 34 merged. **This session's PR** (`claude/c8pop-1206`, stacked on #467: C8′ (o′)+(q)); merge #467 first. `../Mets-work` is on `claude/c8pop-1206`, the main tree at `43b48f6`. `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 
