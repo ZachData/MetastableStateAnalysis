@@ -785,3 +785,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-05 | B7′ (d) unit 0 (design, scan, math check) closed at unit 0 after /challenge-pr on #464 (cumulative with #457-#463) · subagents: general-purpose opus-5-5 10.6M | 233 | 366k | 48.1M | 122k | #464 |
 | 2026-12-05 | S4′ U0 (scan, Shortformer split check, design proposed) + /challenge-pr on #465 and its answers (a fresh session) · subagents: general-purpose opus-5-5 2.3M | 74 | 212k | 11.3M | 61k | #465 |
 | 2026-12-06 | S4′ U1a: harness before the freeze + /challenge-pr on #466 and its fixes (full-grid dry run, fwdcheck) · subagents: general-purpose opus-5-5 2.2M | 139 | 271k | 25.6M | 63k | #466 |
+| 2026-12-06 | Stack folded into #467; C8′ (o′)+(q) U0, U1, close-out + /challenge-pr on #468 and its fixes · subagents: general-purpose opus-5-5 2.4M, runner haiku-5-5 171k · runner batches, main calls: 10 (haiku-5-5) | 98 | 251k | 15.6M | 64k | #467, #468 |
