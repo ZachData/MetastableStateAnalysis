@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-05 (B7′, (c), (c′) closed; B7′ (d) opened (222 (a)); all on your "keep working", yours to overrule. You merged #431 at 18:31. **Overwrite this line.**)
+**Last updated:** 2026-12-05 (B7′, (c), (c′), (d) closed (218, 219, 221, 222 (a)) on your "keep working", yours to overrule; next is 223. You merged #431. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **B7′ (d), the newline and M1 β** (222 (a)): unit 0 proposed (`design-B7pd.md`); next unit 1 (GPU, < 1 h) |
-| Last closed | **B7′ (c′), 2026-12-05** (`status-B.md` "B7′ (c′) on one page"; §3.104): self pairs kept ≈ 0.2 above the next head's offset profile; late prev pairs not read. Before: B7′ (c) (§3.103), B7′ (§3.102) |
+| Active | Nothing open. What opens next: Blocked 223 |
+| Last closed | **B7′ (d), 2026-12-05, at unit 0** (`design-B7pd.md`): the newline sink cannot account for the code/LaTeX prompts' negative M1 β as a whole. Before: B7′ (c′) (§3.104), (c) (§3.103) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -43,9 +43,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
-- 221. *(Taken (a), B7′ (c′); `docs/state_log.md`.)*
-- 222. *(Taken (a), 2026-12-05, on your "keep working", yours to overrule: B7′ (d) opened.)* Rest: S4′ (b), C8′ (q) (c), B4's pointer (d), (c″).
-- 220. *(Taken as yes; `docs/state_log.md`.)*
+- 220–222. *(Taken on your "keep working"; `docs/state_log.md`.)*
+- 223. **After B7′ (d): what next?** (ROADMAP §10 item 42.) (a) **§7a S4′'s design** (toys; carries (c′)'s question). (b) C8′ (q). (c) B4's pointer. (d) B7′'s small items ((b), (c″), (d′)). **Recommend (a).**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
 

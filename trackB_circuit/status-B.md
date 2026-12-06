@@ -39,6 +39,7 @@
   - B7′ (c) (2026-12-05; 2 units + the reserve, whose jackknife interval passes the null arm the prompt bootstrap failed): at 1000–4000 the partners kept at mid-depth are mostly induction partners; from 16000 mostly offset 0–1 (positional); with offsets 0–1 set aside (post hoc) induction partners are kept more than switched at every step and content partners kept less at 1000–4000, no difference from 8000; the 13–15 band is self-attention — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b"
   - B7′ (c) closed 2026-12-05 at its exit and budget: induction partners are the class kept more than switched (1000–16000 by the rule; at offset ≥ 2 at every step, post hoc), carried mostly by `L5H2`'s C6 readers, not B2's members; content partners switched more at 8 of 8 (at offset ≥ 2 only at 1000–4000); from 16000 most kept partners are offset 0–1; the read cannot date an onset — `trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"
   - B7′ (c′) closed 2026-12-05 at its exit (1 unit, reserve unspent): self pairs are kept about 0.2 above the next head's offset profile (which gives most of their keep rate) at every step; prev pairs beyond it at 1000–4000, not read from 8000 (chance ≥ 0.5), their excess not below self's; corrects §3.103's "positional later" — `trackB_circuit/status-B.md` "B7′ (c′) on one page (closed 2026-12-05)"
+  - B7′ (d) closed 2026-12-05 at unit 0: on the code and LaTeX prompts mid heads that barely attend the newline sink are also M1-negative (β < −5: 25–44 %, prose < 1 %), so the sink cannot account for those prompts' negative M1 β as a whole; the sink heads' own β carried, unscheduled — `trackB_circuit/design-B7pd.md` "Closed at unit 0"
 - **Superseded / wrong:** B3 unit 2's "most of the cone (ℓ ≈ 2.0) is already in the residual after block 6, before any member runs" (2026-10-19, #228): ℓ is a ratio, and the partner's σ there is 8 % of its final size — `trackB_circuit/status-B.md` "B3 unit 2b (2026-10-19)"
 - **Registry:** none, because B1 is a positive control on an exploration rung — `trackB_circuit/design-B.md` "Fences"
 - **Depends on:** none
@@ -53,7 +54,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `a4652af883`
+- **Reviewed:** 2026-12-05 · body `677acf81b0`
 <!-- /phase-card -->
 
 ## Units
@@ -225,7 +226,9 @@ passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); clos
 
 | unit | state | where |
 |---|---|---|
-| 0. design, scan, math check | **proposed 2026-12-05**: per prompt at 143000, neg(K) = mid-layer heads (5–20) with M1 β < 0 after dropping K; "the sink drop moves M1's sign" when neg(S_q) is below all 20 random drops of \|S_q\| keys; gate GR (A2's stored β), GN (random sets read as S), GE (a planted sink on prose prompts) | `design-B7pd.md`, `lit-B.md` "B7′ (d)", `tools/math_checks/b7pd_drop.py` (2 checks pass) |
+| 0. design, scan, math check | **closed at unit 0 2026-12-05 after `/challenge-pr` on #464** (Claude's, on the delegation): the stored records decide the family before any fit. On the code and LaTeX prompts the heads that barely attend the sink are negative too (β < −5: 26 of 102, 38 of 86; prose < 1 %), so the newline cannot account for the prompts' negative M1 β as a whole. The sink heads' own β is carried, unscheduled | `design-B7pd.md` "Closed at unit 0", `lit-B.md` "B7′ (d)", `tools/math_checks/b7pd_drop.py` |
+
+**B7′ (d) closed 2026-12-05 at unit 0** (no fit was made; the description is `design-B7pd.md` "Closed at unit 0").
 
 ## B7′ (c′) on one page (closed 2026-12-05)
 

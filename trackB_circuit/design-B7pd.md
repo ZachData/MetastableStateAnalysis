@@ -4,14 +4,14 @@
 Opened 2026-12-05 on Blocked 222 (a), taken on the user's "keep working" (theirs to overrule).
 Row: `docs/ROADMAP.md` §7 B7′, carried item (d) (B7′'s close, `status-B.md` "B7′ on one page").
 Scan: `trackB_circuit/lit-B.md` "B7′ (d)". Math: `tools/math_checks/b7pd_drop.py` (2 checks pass). Tier 1,
-description. **Proposed; frozen by Claude on the delegation once its `/challenge-pr` is answered.**
+description. **Not frozen: closed at unit 0 after `/challenge-pr` on #464 ("Closed at unit 0" below); nothing was fitted with a key dropped.**
 Everything below is fixed before any M1 β is fitted with a key dropped.
 
 ## What it asks
 
 A2 unit 2 (`trackA_force/status-A.md` "A2 unit 2, the β refit at 143000") found M1's per-head β
-negative at most mid layers on `hdbscan_code` and `latex_monograph` only (136 and 182 of 368 heads
-below −5, layers 5–20), positive on the five prose prompts; that is the 2026-10-16 correction (B2a's
+negative at most mid layers on `hdbscan_code` and `latex_monograph` only (stored record: 136 and
+181 of the 256 heads in layers 5–20 below −5; A2's status says "of 368", #464 nit), positive on the five prose prompts; that is the 2026-10-16 correction (B2a's
 "sign bias" is those two prompts). B7′ found that from 8000 those two prompts' sink is a newline
 (unit 2's `sinks`; at 143000 `L15H7` puts 0.93–1.00 of its condensed rows on it). **(d) asks
 whether M1's negative β on those two prompts goes away when their sink keys are dropped**, as B7′
@@ -62,3 +62,30 @@ A failed GR or GN stops the unit; the reserve may revise once (the user hears of
 - A sink is dropped where its mass is; "moves" says the negative β is carried by those keys'
   attention, not why M1 reads a large sink as negative β (the scan: sinks act as key biases).
 - One step, 7 prompts; 410m untied.
+
+## Closed at unit 0 (2026-12-05, after `/challenge-pr` on #464)
+
+The review (findings 1–2, 5) read A2's stored per-head M1 β and B7′'s sink lists, already-seen
+records, not (d)'s output, and showed the family above is decided before any fit. Re-counted here
+(`refit_step143000.json`, `step143000.json`; a sink head = mean attention on S_q over rows after it
+≥ 0.25, R2's quarter):
+
+| prompt | S_q | mid heads β < 0 | sink heads: β < 0 / < −5 | other heads: β < 0 / < −5 | position-0 mass (median head) |
+|---|---|---|---|---|---|
+| `hdbscan_code` | 3 (`plot`), 34 (`\n`) | 231 / 256 | 154 / 154, 110 | 77 / 102, 26 | 0.40 |
+| `latex_monograph` | 10 (`\n`) | 231 / 256 | 156 / 170, 143 | 75 / 86, 38 | 0.35 |
+| five prose prompts | 0–3 keys | 7–31 / 256 | 0–1 heads | 0–2 below −5 | 0.60–0.73 |
+
+**So the newline cannot account for the two prompts' negative M1 β as a whole:** the heads that
+barely attend it are negative too (25 % and 44 % below −5, against < 1 % of any prose prompt's), so
+no drop of S_q brings neg(S_q) to the prose range, and the rank rule against uniform random keys
+(which carry almost no mass) would read "moves" if one head changed. The null arm GN compared random
+sets with random sets and could not fail (finding 1); the planted sink undid itself on dropping
+(finding 4); `hdbscan_code`'s S_q is not only the newline (finding 5).
+
+**Decision (Claude's, on the delegation; overrulable):** close (d) here with the table above as its
+description. **Carried, unscheduled:** whether the sink heads' own β is carried by the sink, a
+refit of the sink heads only against each head's top-mass non-S key dropped (mass-matched), with the
+index asserted against the recorded mass (finding 6), a β < −5 threshold (finding 3) and the
+row-weighting stated (finding 7). Beside, unread: these two prompts put less mass on position 0
+(0.35–0.40 against 0.60–0.73), as if the newline takes position 0's role.
