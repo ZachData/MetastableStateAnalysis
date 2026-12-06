@@ -36,7 +36,7 @@ Q3 (the warmup) is not asked: the toys have no warmup, so a date there cannot be
 | arm | config | loss | seeds | role |
 |---|---|---|---|---|
 | **Tu2** | L2's config and recipe exactly (2 layers, d 256, 8 × 32, Shortformer, vocab 5k, ctx 1024), our data | plain | 1 | the harness's known answer against R2 |
-| **Tu4** | as Tu2 at depth 4 | plain, Hapax | 3 each | Q1′, Q2′, Qc′ |
+| **Tu4** | as Tu2 at depth 4 | plain, Hapax, random mask | 3 each | Q1′, Q2′, Qc′ |
 | **Tt4** | one attention block (with its LN) applied 4 times; embedding, unembedding, final LN untied | plain | 2 | Q5′ |
 
 Recipe (L2's `training.yaml`, read): AdamW lr 1e-3, wd 0.05, β (0.9, 0.999), clip 1.0, constant,
@@ -45,13 +45,18 @@ no warmup, batch 32 × 1024, fp32. Data: `timaeus/dsir-pile-10m` (16.6 GB, publi
 the same stream for every arm of a seed. Seeds: model seed s, data seed s, s ∈ {0, 1, 2}. The
 Hapax mask is 2511.05743's Eq. 3 (drop the loss at j if some earlier i has
 (x_{i−1}, x_i) = (x_{j−1}, x_j)), and its masked share on our tokens is recorded beside the
-paper's 31.7 %.
+paper's 31.7 %. **The random mask** (added after `/challenge-pr` on #465, finding 2) drops the loss
+at each position independently with probability equal to Hapax's measured share on the same
+stream (seed s), so it removes as much training signal as Hapax does, but not copying's in
+particular. It keeps Q2′ from crediting a move that only less gradient would cause.
 
-**Stability rule (fixed here, before any training).** R3–R6 lost held-out loss from about 2100 at
-this LR. If Tu4 seed 0's held-out loss (the `trackA/a3` val corpus, as S4 U1) rises more than 5 %
-above its running minimum before step 20,000, every depth-4 arm is retrained at lr 3e-4 (the only
-change), and the first run is kept and labelled as a failure. A second failure stops the trained
-arms, and U2 reports it.
+**Stability rule (fixed here, before any training; on every run since #465, finding 5).** R3–R6
+lost held-out loss from about 2100 at this LR. Every run's held-out loss (the `trackA/a3` val
+corpus, as S4 U1) is logged at each checkpoint. A run whose loss rises more than 5 % above its
+running minimum before step 20,000 is **unstable**: it is kept, labelled, and read as
+description only, and it does not enter Q2′. If 2 or more of one arm's seeds are unstable, that
+arm is retrained once at lr 3e-4 (the only change; Tu4's three losses together, so they stay
+comparable), from the reserve, on the record. A second failure stops that arm, and U2 reports it.
 
 **Length and checkpoints.** Each run goes to 75,000 steps if U1's measured θ gives ≤ 2.5 h a run,
 else to 40,000 (≥ 2.8 × R2's induction date, 14146). Checkpoints follow the L-series' grid (every
@@ -71,7 +76,8 @@ step 1–26, the log grid `s4.LOG_GRID`, every 300), weights only, about 6 GB a 
   doses 0.01 … 1; the null is 3 fresh inits of the arm's config, seeds 0–2).
 - **Induction** (`s4.induction_scores`): prefix-matching on repeated random tokens (max over
   heads), previous-token score and ICL score beside. The scores are small on these toys: R2's
-  last step reads 0.08 on random tokens (0.48 on repeated text; `s4.induction_scores`), so roles
+  last step reads 0.08 on random tokens (0.458 on repeated text; peak 0.193 on random tokens),
+  so roles
   are **relative, not absolute**. At the step read, a head is **previous-token**, **induction** or
   **self** (mean attention at offset 0 on the same probe, added to `_probe`) if its score is the
   top of its layer's 8 heads for that role and above the largest value of that score over the
@@ -88,6 +94,10 @@ A cell is (arm, seed, transition t, step s). **Gated** iff all three hold:
 2. **seen:** plant B at some dose ≤ 1 turns ≥ 0.4 of the open units;
 3. **null:** on the 3 fresh inits, D_t ≤ 0.05.
 
+**Grid steps** are positions on the run's own checkpoint grid (the L-series grid: every step 1–26,
+`s4.LOG_GRID`, every 300); a gap "in grid steps" is a difference of positions, and the training
+step of each date is recorded beside (#465, finding 7).
+
 **The date and where it is gated.** m₃ is D_t's running median of 3 over grid steps (at the ends,
 of the 2 there are); P = max m₃. The **rise** is the first grid step with m₃ ≥ P/2; it reads
 "no rise" if P < 0.1 or the rise is the first grid step. The **fall** is the first grid step after
@@ -103,13 +113,24 @@ and their order.
 
 ## Q2′'s rule (fixed here)
 
-Per transition, with 3 seeds a side: Hapax's rise **moves** iff all 3 Hapax rises lie on the same
-side of all 3 plain rises **and** the gap between the nearest pair exceeds the larger of the two
-arms' seed ranges (in grid steps). Otherwise "not moved beyond the seed spread". A transition
-needs all 6 rises read; else "not asked" with the count. **First, the precondition:** Q2′ is
-asked only if Hapax suppresses induction on our toy: every Hapax seed's prefix-matching plateau
-(the median over the last 3 grid steps) is below every plain seed's. If not, Q2′ reads "Hapax does
-not suppress induction on this toy", and no transition is compared.
+**Separated** (arms X, Y; per transition; 3 seeds a side): all 3 of X's rises lie on the same side
+of all 3 of Y's, **and** the gap between the nearest pair exceeds the larger of the two arms' seed
+ranges (in grid steps). Hapax's rise **moves because copying's gradient is gone** iff Hapax is
+separated from plain **and** from the random mask, on the same side of both. If Hapax is separated
+from plain but not from the random mask, the reading is "moved, not beyond less signal". The
+random mask against plain is reported beside. Otherwise the reading is "not moved beyond the seed
+spread". A transition needs all 9 rises read (stable runs only), or it is "not asked", with the
+count. Transition 0 is expected to refuse its gate (S4 U2), so on depth 4 the askable
+transitions are at most 1–3. If none is askable, Q2′ reads "not asked", and that reason meets the
+exit.
+
+**First, the precondition** (revised after #465, finding 3; a peak, not a tail): Q2′ is asked only
+if Hapax suppresses induction on our toy. On R2 the prefix score peaks at 0.193 and has decayed to
+about 0.08 by the last step, so the last steps measure decay and depend on run length. The
+statistic is therefore each seed's **peak** P_ind = max m₃ of the prefix-matching score, and the
+precondition is that every Hapax seed's P_ind is below every plain seed's and below every random
+mask seed's. If not, Q2′ reads "Hapax does not suppress induction on this toy", and no
+transition is compared.
 
 ## Qc′, content or position (D4)
 
@@ -118,14 +139,31 @@ On Tu4 (seed 0; seeds 1–2 beside), at four steps fixed by the arm's own induct
 pairs typed by offset (self o = 0, prev o = 1, other) as B7′ (c). For each kept pair (i, k at
 l, k′ at l + 1 with o′ = o), the next head's **positional pattern** A^P_{l+1} = softmax_j over the
 causal row of P_ij = p_i M p_jᵀ + b_Q W_Kᵀ p_jᵀ (math check fact 2; it does not depend on the input,
-fact 3). The pair is **positional** if argmax_j A^P_{l+1}(i, ·) = k′, else **content-moved**. Per
-class and step: the positional share, with the delete-one-item jackknife interval.
+fact 3), and its **content pattern** A^C_{l+1} = softmax_j of C_ij = h_i M h_jᵀ + b_Q W_Kᵀ h_jᵀ
+(input-dependent). Each kept pair falls in one cell of a **2 × 2 table**: P picks k′ (argmax_j
+A^P = k′) or not, and C picks k′ or not, giving **position only**, **content only**, **both**,
+**neither** (revised after `/challenge-pr` on #465, finding 1).
 
-Reading: "self's persistence is positional" when the positional share's interval is above 0.8;
-"content-moved" when below 0.5; else "mixed". The same for prev. **Gate (before the read):** on
-the fresh inits (no learned position) and on a toy with one head's W_Q, W_K replaced by a pure
-offset-0 positional head (planted: Q, K act on p only), the share reads ≥ 0.95 on the planted head's
-pairs and the fresh inits' kept pairs are reported (no pass bar: B7's instrument may keep few).
+**Why the table and not P alone.** One M acts on both h and p, so a head that matches tokens by
+identity also prefers itself through position. The reviewer checked this on R2's W_pos at 75000:
+a pure content-identity M's positional pattern peaks at self on 63 % of rows, against under 1 %
+by chance. "P picks k′" alone would therefore lean toward "positional".
+
+**Reading, per class and step:** over the **separable** pairs (position only + content only),
+the positional fraction f_P, with the delete-one-item jackknife interval. The class is
+"positional" when the interval is above 0.8, "content" when it is below 0.2, and "mixed"
+otherwise. All four cells' shares are reported beside. **If fewer than 50 pairs are separable,
+or "both" holds more than ½ of the class's pairs, the class reads "not separable on this toy"**:
+P and C agree on most kept partners, so this instrument cannot tell content from position there.
+That is a recorded reason, and it meets the exit.
+
+**Gate (before the read), with two plants.** Each replaces one Tu4 head's score at layer l + 1 in
+the forward pass, and both run at the last step:
+(i) **positional**: s_ij = P_ij only, from that head's own M. Its kept pairs must read
+position-only or both on ≥ 0.95, and position-only on ≥ 0.5 of the separable pairs.
+(ii) **content**: s_ij = C_ij only. Its kept pairs must read content-only or both on ≥ 0.95, and
+content-only on ≥ 0.5 of the separable pairs.
+Both must pass. The fresh inits' table is reported beside, with no bar.
 
 What this cannot say (fence): argmax agreement is not a decomposition of the pattern (softmax is not
 additive, math check "does not show"); the cross term X is reported apart and not called either.
@@ -134,7 +172,7 @@ additive, math check "does not show"); the cross term X is reported apart and no
 
 Q1′'s rule on Tt4's transitions (the same block 4 times); induction's date; Hapax not run on the
 tied arm. If induction never forms (on both seeds the prefix-matching score's rule reads "no
-rise", or its plateau stays below twice the fresh inits' largest head), that is the reading
+rise", or its peak P_ind stays below twice the fresh inits' largest head), that is the reading
 (2601.09588 names the risk). The planted negative sector (S4's Q5) is D6.
 
 ## Units and budget (D6)
@@ -142,15 +180,16 @@ rise", or its plateau stays below twice the fresh inits' largest head), that is 
 | unit | what | done when |
 |---|---|---|
 | **U0** (this) | scan, design, math check | Blocked 224 decided |
-| **U1**, the harness | the trainer (`trackS_subspace/s4p_train.py`, through `core/train_guard.py`); data streamed and tokenized, token count recorded; θ on Tu4 (50 timed steps after 10 discarded); **Tu2's known answer against R2**: induction rises within a factor 2 of R2's 14146, and the held-out loss at 14146 within 5 % of R2's (the `a3` val corpus); **the gate's dry run on R2** at every grid step (post hoc on R2: its V was read in S4; labelled so, dates not quoted as findings) | the known answer passes, or the miss is reported and the trained arms stop |
-| **U2**, the arms | Tu4 (plain, Hapax) × 3 seeds, Tt4 × 2; Q1′, Q2′, Q5′ read; the previous-token / self / induction order on the dense grid beside (`lit-S4p.md` Parked 1) | each arm and transition carries a read date or a refusal |
+| **U1**, the harness | the trainer (`trackS_subspace/s4p_train.py`, through `core/train_guard.py`); data streamed and tokenized, token count recorded; θ on Tu4 (50 timed steps after 10 discarded); **the harness's known answer** (data-independent since #465, finding 6): (i) a fresh init's step-0 loss within 2 % of ln 5000 = 8.52; (ii) the init law matches `s4.toy_init` (per-tensor std within 5 %); (iii) 100 steps re-run from the same seed reproduce the losses to 1e-5; (iv) Tu2's induction rises within a factor 2 of R2's 14146. Tu2's held-out loss against R2's is **beside**, not a stop, since the data differ; **the gate's dry run on R2** at every grid step (post hoc: R2's V was read in S4; labelled so, dates not quoted as findings), **a go / no-go** (#465, finding 4): go iff R2's transition-1 rise is *read*, i.e. its gate passes at the step before the rise. Otherwise the per-transition instrument has not worked end to end on any toy, and training does not start | (i)–(iv) pass and the dry run goes; or the miss is reported and the trained arms stop |
+| **U2**, the arms | Tu4 (plain, Hapax, random mask) × 3 seeds, Tt4 × 2; Q1′, Q2′, Q5′ read; the previous-token / self / induction order on the dense grid beside (`lit-S4p.md` Parked 1) | each arm and transition carries a read date or a refusal |
 | **U3**, Qc′ | the sink check, B7's read on Tu4, the positional split and its gate | Qc′'s reading per class and step, or its gate's refusal |
 | close-out | writing | one page |
 
 **Budget: 4 units** (U1, U2, U3, close-out) after U0, **plus one reserve** for a failed gate or
-known answer, spent only on the record. GPU: about 10 runs; U1 measures θ before U2 starts
-(rough guess, not measured: 1–2 h a run on the 3080, so 10–20 GPU-h). At the budget S4′ closes at
-what it has.
+known answer, spent only on the record. GPU: 12 runs (Tu2 1, Tu4 9, Tt4 2). U1 measures θ before
+U2 starts (a rough guess, not measured: 1–2 h a run on the 3080, so 12–24 GPU-h). At the budget
+S4′ closes at what it has. **If U3 runs over, D5's atlas is dropped first and carried**: it is
+the only part of U3 no question here needs (#465, open question 3).
 
 **Exit:** every Tu4 and Tt4 transition carries a rise and a fall that are each read or refused by
 the gate, with induction's rise beside; Q2′ read under its rule or "not asked" with the reason;
@@ -179,7 +218,7 @@ reason none can on toys") is met by Q1′ alone.
 | | options | recommended |
 |---|---|---|
 | D1 the instrument | (a) the per-transition drop rate, gated at the cells its dates rest on (above); (b) (a) plus the per-transition centred count (needs a τ per cell, as C2's); (c) a continuous statistic (each transition's median relative ΔE₁ with an interval), no count | **(a)**: it is S4 U2's own diagnosis turned into the instrument, and the gate sits exactly where a date is read; (b) doubles the gate work for a count C2 gated only on 410m; (c) has no saturation problem but no planted control fixed yet |
-| D2 the arms | (a) Tu2 ×1, Tu4 plain and Hapax ×3, Tt4 ×2 (10 runs); (b) as (a) at depth 6 (more middle transitions, R6's degeneration risk); (c) (a) without Tt4 (Q5′ carried) | **(a)**: depth 4 gives two middle transitions and B7's ≥ 3 layers; 3 seeds a side is the least that gives Q2′ a range |
+| D2 the arms | (a) Tu2 ×1; Tu4 plain, Hapax and random mask, ×3 each; Tt4 ×2 (12 runs); (a′) as (a) without the random mask (9 runs; Q2′ could not then tell copying's gradient from less signal); (b) as (a) at depth 6 (more middle transitions, R6's degeneration risk); (c) (a) without Tt4 (Q5′ carried) | **(a)**: depth 4 gives two middle transitions and B7's ≥ 3 layers; 3 seeds a side is the least that gives Q2′ a range; the random mask is what lets a move be credited to copying |
 | D3 recipe and data | (a) L2's recipe on `dsir-pile-10m`, the stability rule above; (b) lr 3e-4 from the start; (c) a cosine schedule (Pythia-like) | **(a)**: Tu2 can then be checked against R2, and the rule handles R3–R6's failure mode if it recurs |
 | D4 Qc′ | (a) the positional-pattern split (above); (b) random-token inputs instead of text (keeps identity matches, removes content regularity); (c) both | **(a)**: exact on Shortformer (math check), one forward pass per checkpoint; (b) does not separate a token attending to itself by identity from by position |
 | D5 S1's atlas on the toys (the user's 2026-10-18 direction: forces on shared subspaces) | (a) carried, not in S4′; (b) in U3 as description (S1's mean projector and R1′ on Tu4 at the four Qc′ steps; whether the previous-token head's write space sits in the induction head's key space beyond Haar) | **(b)**: weights only, CPU minutes, and it is the direction's question on a known circuit; no gate claimed (S1's effect side was uncalibrated on 410m) |
@@ -188,7 +227,7 @@ reason none can on toys") is met by Q1′ alone.
 
 ## Worth challenging
 
-- **Training at all.** S4's design leaned on released toys to avoid training; S4′ trains 10 runs
+- **Training at all.** S4's design leaned on released toys to avoid training; S4′ trains 12 runs
   because no released depth ≥ 3 toy is healthy. The alternative is the per-transition rule on R2
   alone (post hoc, one seed, 2 transitions, one of them never turnable).
 - **The gate at the step before a rise.** It asks whether a drop would have been seen just before
@@ -204,3 +243,28 @@ reason none can on toys") is met by Q1′ alone.
   is fixed without data; on R2 layer 1's rate went from 0 to about 1 (S4 U2).
 - **Hapax on a 5k vocabulary.** The bigram mask's share will differ from 31.7 %; the precondition
   catches a mask that does not suppress, not one that masks too much.
+
+## Revised after #465
+
+`/challenge-pr` on #465: accept with changes. All seven findings were taken before the freeze
+(Blocked 224); the replies are on the PR.
+
+1. Qc′ by P alone leaned toward "positional": one M acts on content and position, so an identity
+   head also prefers itself through position (63 % self on R2's W_pos, against under 1 %). Now a
+   2 × 2 table (P, C), read over the separable pairs, with "not separable" when "both" holds more
+   than half the pairs; the gate gains a planted content head.
+2. Q2′ could credit less training signal to copying. A random-mask arm is added at Hapax's
+   measured share (3 runs; 12 in all).
+3. The precondition's "plateau" was a decayed tail (R2: peak 0.193, last 0.08). It is now each
+   seed's peak; the same for Q5′.
+4. The R2 dry run decided nothing. It is now a go / no-go before any training.
+5. The stability rule watched one run. It now watches every run; an unstable run is description
+   only.
+6. The known answer could stop training for a data reason (held-out loss within 5 % of R2's on
+   other data). It is now data-independent (init loss, init law, reproducibility, induction within
+   2×), with the held-out loss beside.
+7. Nit: R2's repeated-text score is 0.458, not 0.48. "Grid steps" is now defined.
+
+Open questions answered in the text: Q2′'s askable transitions are at most 1–3 (transition 0 is
+expected to refuse), and none askable is a recorded "not asked". A class with mostly "both" reads
+"not separable on this toy". If U3 runs over, D5's atlas goes first.

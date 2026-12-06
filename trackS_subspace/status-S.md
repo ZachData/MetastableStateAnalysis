@@ -7,7 +7,7 @@
 - **Question:** Do the 384 heads of `pythia-410m` share directions of the residual stream, per subspace family (OV write / read, QK query / key, OV's negative / positive / complex invariant subspaces), beyond a random arrangement of the same subspaces, how does that change over training, and what do the attention layers do inside the shared space (push, rotate, collapse)?
 - **Inputs:** `pythia-410m` weights at steps 0, 128, 256, 512, 1000, 2000, 4000, 143000 (and 8000 off the grid for the preflight and the gate); tokens only for unit 3's residual check (v1's 7 scored prompts, `trackB_circuit/b0_gate.py` `V1_SCORED`); code `trackS_subspace/s1.py`; records `data/trackS/s1/` (main tree) — `trackS_subspace/design-S1.md` "Objects, fixed here". S2: the same weights at 0, 256, 512, 1000, 2000, 4000, 143000 (8000 for the preflight) under a per-head OV hook, v1's 7 prompts for V and 7d's 16 repeated-random-token sequences for G; code `trackS_subspace/s2.py`; records `data/trackS/s2/` (main tree) — `trackS_subspace/design-S2.md` "Steps and readouts"
 - **Results:**
-  - S4′ opened 2026-12-05 (Blocked 223 (a), on the user's "keep working"): a scan, a `sympy` check (the Shortformer score splits exactly into content, cross and an input-free positional part) and a proposed design: a per-transition drop rate gated at the cells its dates rest on, trained toys (Tu2 against R2; Tu4 plain and Hapax, 3 seeds each; Tt4, 2 seeds) and B7′ (c′)'s question by the positional split; nothing read; the freeze is Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 0, the scan and the design (2026-12-05)"
+  - S4′ opened 2026-12-05 (Blocked 223 (a), on the user's "keep working"): a scan, a `sympy` check (the Shortformer score splits exactly into content, cross and an input-free positional part) and a proposed design: a per-transition drop rate gated at the cells its dates rest on, trained toys (Tu2 against R2; Tu4 plain, Hapax and random mask, 3 seeds each; Tt4, 2 seeds) and B7′ (c′)'s question by a positional / content split; nothing read; the freeze is Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 0, the scan and the design (2026-12-05)"
   - S4 closed 2026-11-09 before its exit, by the frozen rule of Blocked 150 (c), on Blocked 151 (a), the user's (3 units + close-out): on HAPAX's 1B pair the energy counts rise alike with and without the paper's induction transition (one seed a side, description, no noise floor); no released toy carries a gated date; on the one healthy toy (R2) the uncentred count cannot be gated at V's plateau (layer 0 never turnable, layer 1 saturated), and V there is a count of layer 1's drops. The toys go to the ROADMAP's new S4′ row — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
   - S4 unit 2 (Blocked 150 (a), the user's): the toy instrument's calibration fails its opening check, so S4 closes as Blocked 150 (c) under the frozen rule. On 64 library `val` items (116 units a step) plant B is seen by the uncentred count at R2's step 6876 at 0.03 at dose 1 (0.4 needed; 0.05 at dose 2), though at 29101 it passes at dose 1 (0.44) and the null holds. The limit is neither the unit count nor the dose ceiling: plant B at dose ≤ 1 never turns layer 0 (embedding → layer 0 rises steeply from init on), and layer 1 already drops on 56 of 58 units at V's plateau, so the check could not pass at any plateau step (corrected after `/challenge-pr` on #334). Whether S4 closes or is extended with a per-transition count is Blocked 151 — `trackS_subspace/status-S.md` "S4 unit 2, the toy instrument's calibration: the opening check fails (2026-11-09)"
   - S4 unit 1, Blocked 149 applied ((i) (a), (ii) (a), the user's): no released toy carries a gated date. On the late window (18540, 38140, 75000) R2's induction dates 14146, and its gate refuses at 6876 and 29101: plant B is seen by the uncentred count at 0.14–0.17 at dose 0.5 (0.4 needed), as at steps 1–2; doses up to 4 do not pass it either (7–12 units a step). R2's V (description, read after the refusal) rises at ~900 and is gone by 16942, so the late plateau is 0 (946 on U1's window). R3–R6 are description only. What next is Blocked 150 — `trackS_subspace/status-S.md` "S4 unit 1, Blocked 149 applied: R2's gate refuses (2026-11-08)"
@@ -35,7 +35,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-05 · body `98d43f5dee`
+- **Reviewed:** 2026-12-05 · body `2687e22d25`
 <!-- /phase-card -->
 
 ## Units
@@ -87,9 +87,13 @@ one math check; nothing was trained and no toy was read.
   pair's partner the one the next head's positional pattern alone picks?
 - **Design** (`design-S4p.md`, proposed): Q1′ is a per-transition drop rate. A date is read only
   where the gate passes at the cell it rests on: the step before a rise, the step of a fall. Arms:
-  Tu2 (the known answer against R2), Tu4 plain and Hapax with 3 seeds each, Tt4 with 2 seeds. Q2′'s
-  rule is a gap beyond both arms' seed ranges, with a precondition that Hapax suppresses induction
-  on the toy. Qc′ is the positional split on Tu4. The budget is 4 units plus 1 reserve.
+  Tu2 (the known answer against R2), Tu4 plain, Hapax and random mask with 3 seeds each, Tt4 with 2
+  seeds (12 runs). Q2′'s rule credits a move to copying only when Hapax is separated from both
+  plain and the random mask, with a precondition that Hapax lowers induction's peak. Qc′ is a
+  2 × 2 table (positional pattern, content pattern) on Tu4. The budget is 4 units plus 1 reserve.
+- **`/challenge-pr` on #465:** accept with changes; all 7 findings taken before the freeze
+  (`design-S4p.md` "Revised after #465"). The largest was that one M acts on content and position
+  alike, so P alone leaned toward "positional" (63 % self on R2's W_pos).
 - **Caught before commit:** the first draft named heads' roles at an absolute score of 0.5. R2's
   prefix-matching score at its last step is 0.08 on random tokens, so that rule would have named no
   induction head. Roles are now relative: the top head per layer, above the fresh inits' largest

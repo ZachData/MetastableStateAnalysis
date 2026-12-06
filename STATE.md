@@ -44,7 +44,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
-- 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; about 10 GPU training runs). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).**
+- 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 GPU runs; #465 reviewed). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
 
