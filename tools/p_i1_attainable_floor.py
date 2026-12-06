@@ -39,7 +39,8 @@ relay series. Whether it emits at its FLOOR is arm C's question, and there it
 does.
 
 Against the MEASURED behavioural series (`series_excl_repeated`, seven prompts
-pooled, `POPPER_PLAN.md` §6u) the forming-head axis emits p = 0.420: on the RAW
+pooled, `POPPER_PLAN.md` §6u) the forming-head axis emits p = 0.955 (0.420 before
+2026-12-03, when the pairing arm dropped float-split ties; `PROJECT.md` §3.99): on the RAW
 count the per-head relay-change and behavioural-change locations are 2.02
 log-steps apart, the behavioural rise leading. That is not P-I1's test — the
 gate scores the above-null EXCESS, and the raw relay count is structurally zero
@@ -143,6 +144,15 @@ BEHAVIOURAL_SERIES_JSON = DATA / "analysis" / "behavioural_series.json"
 N_LAYERS, N_HEADS = 24, 16
 
 OWNERS = ("tag_writer", "matcher", "both")
+
+
+def _input_name(path: Path) -> str:
+    """An input's name as the repo sees it (`data/...`), also when METS_DATA
+    points a worktree run at the main tree's data; the sha256 beside it is
+    what identifies the bytes."""
+    if path.is_relative_to(DATA):
+        return str(Path("data") / path.relative_to(DATA))
+    return str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path)
 
 
 def _sha256(path: Path) -> str:
@@ -671,15 +681,11 @@ def build_record(seed: int = _SEED) -> dict:
         "formation_gate_sha256": _sha256(FORMATION_GATE_PATH),
         "formation_curve_sha256": _sha256(FORMATION_CURVE_PATH),
         "inputs": {
-            "series_json": str(SERIES_JSON.relative_to(REPO))
-            if SERIES_JSON.is_relative_to(REPO) else str(SERIES_JSON),
+            "series_json": _input_name(SERIES_JSON),
             "series_json_sha256": _sha256(SERIES_JSON),
             "curve_json_sha256": (_sha256(CURVE_JSON)
                                   if CURVE_JSON.exists() else None),
-            "behavioural_series_json": str(
-                BEHAVIOURAL_SERIES_JSON.relative_to(REPO))
-            if BEHAVIOURAL_SERIES_JSON.is_relative_to(REPO)
-            else str(BEHAVIOURAL_SERIES_JSON),
+            "behavioural_series_json": _input_name(BEHAVIOURAL_SERIES_JSON),
             "behavioural_series_json_sha256": _sha256(BEHAVIOURAL_SERIES_JSON),
             "behavioural_n_pairs_excl_repeated": behav_raw.get(
                 "n_pairs_excl_repeated"),
