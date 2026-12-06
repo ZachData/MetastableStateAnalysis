@@ -2489,6 +2489,15 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   The check would have stopped the harness for a reason that is not a harness fault. Same rule,
   applied to a known answer: **a known answer's value is measured on the reference (here R2's
   earliest checkpoint and the init function) before it is written as a bar**.
+- 2026-12-06, C8′ (n2)'s close-out (`/challenge-pr` on #468 at `b5b1eaa`, findings 1–2): the close
+  carried (n3) as "two more orders give 5 of 5, a sign test p 0.031 across runs", counting B_K↑'s
+  order (where the hypothesis came from) and BKR's (its sign fixed by a raw contrast already read).
+  Only orders trained after the rule are draws from the null, so (n3) as costed could reach 0.125,
+  and the honest cost is ≈ 10.8 GPU-h, not 5.4. The same close called the size's spread across
+  orders "beyond item noise" with per-item CIs, on a harness known not to be deterministic, and
+  compared a mean |difference| with a mean. Rules: **a cross-run test counts only runs made after
+  the rule; a run that produced or nearly fixed the hypothesis is not a draw**, and **a spread
+  across runs is attributed to the varied factor only against a re-run that holds it fixed**.
 
 ## 7. Literature found after the construction was built
 

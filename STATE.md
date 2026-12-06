@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (on your "continue from state": C8′ (n2) closed. Earlier today: B7′ (c″); the stack folded into #467; (o′)+(q), (o″). **Overwrite this line.**)
+**Last updated:** 2026-12-06 (on your "continue from state": C8′ (n2) closed. Earlier today: B7′ (c″); stack → #467; (o′)+(q), (o″). **Overwrite this line.**)
 
 ## What this is
 
@@ -45,14 +45,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 GPU runs; #465 reviewed). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).** Since (#466, reviewed, findings 1–5 taken): R2's go / no-go goes on the run's own grid; runs 40,000 steps (θ), ≈ 16 GPU-h, ≈ 60 GB; **(i) passes only at 8.84, not the drafted 8.52**, yours; on a turnable transition the gate is open ≥ 20 plus the null ("seen" never binds).
-- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, not a cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)" (say "three orders"). **Recommend (b)**.
-- 226. **After (n2):** (a) (n3), two more orders, a cross-run sign test (≈ 5.4 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p); (d) B7′ (d′). **Recommend (b)**, else (a) (ROADMAP §10 44).
+- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
+- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p); (d) B7′ (d′). **Recommend (b)**, else (a) (ROADMAP §10 44).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-**#467** is the whole old stack (#433–#466, each reviewed on its own PR) plus a merge of `main`; merging it should mark all 34 merged. **#468** (`claude/c8pop-1206`, stacked on #467: C8′ (o′)+(q), (o″), B7′ (c″), (n2)); merge #467 first. `../Mets-work` is on `claude/c8pop-1206`, the main tree at `43b48f6`. `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+**#467** is the whole old stack (#433–#466, each reviewed on its own PR) plus a merge of `main`; merging it should mark all 34 merged. **#468** (`claude/c8pop-1206`, stacked on #467: C8′ (o′)+(q), (o″), B7′ (c″), (n2)); merge #467 first, then re-ask CodeRabbit (it skips > 100 files). `../Mets-work` is on `claude/c8pop-1206`, the main tree at `43b48f6`. `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 

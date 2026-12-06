@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.107 Track C's C8′ (n2) closed: on a third data order, unseen when the rule was written, early's excess over its twin is again above late's; the size moves with the order (2026-12-06)
+## 3.107 Track C's C8′ (n2) closed: on a third data order, unseen when the rule was written, early's excess over its twin is again above late's; the size differs between runs (2026-12-06)
 
 **`trackC_writeup/status-C.md` "C8′ (n2) on one page"** holds the numbers. 70m, `val`'s 256 items,
 tier 1. Four arms (twin, early M, late L, B_K↑'s recipe as control) re-trained from A0's 256 on a
@@ -3173,11 +3173,14 @@ third permutation; (o″)'s statistic, rule pushed before any record.
 - Early's excess over its twin is above late's at matched offsets on the third order (D3 0.40 per
   item, p ≤ 2e-5, every τ); with §3.106, the M pair reads so on three orders. The late arm's
   excess is ≈ 0 on all three.
-- The size moves with the order beyond item noise (0.40, 0.64, 1.10; sd 0.35), and one recipe's own
-  six-state S moves by 1.1–2.3 per item with the order, so (m)'s bar R ≈ 2 is one pair's.
+- The size differs between the runs (0.40, 0.64, 1.10), but each order is one draw of order and
+  run noise (the harness is not deterministic; a same-order re-run differs by 0.13 per item on D's
+  scale), so order is not shown to move it. Only the sign repeats.
 - The age term replicates on a third twin (+0.09).
-- Not established: a test across runs (3 of 3 in sign, one-sided p 0.125); additive age; `test`.
-  Two more orders (ROADMAP §8 C8′ (n3)) would give the first cross-run test (5 of 5, p 0.031).
+- Not established: a test across runs. Only this order is a fresh draw (the first produced the
+  hypothesis, the second's sign was all but fixed by its raw contrast), so three orders are a
+  replication count. A registered sign test on fresh orders needs five for p 0.031 (ROADMAP §8 C8′
+  (n3), ≈ 10.8 GPU-h); additive age; `test`. (Corrected after `/challenge-pr` on #468, findings 1–2.)
 
 ---
 

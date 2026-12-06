@@ -49,19 +49,21 @@ the text from "At steps where" to the end with:
 
 ```latex
 Against a twin of each arm, restarted at the same weights and rate with no overshoot, on each of
-the two orders, the late overshoot leaves no more drops than its twin, while the early ones at its
-size leave 0.35--1.1 more per document at the same number of updates after the overshoot. The
-twin's own count rises with the step, by about 0.1 on both orders, so the contrast is not that
+three data orders, the late overshoot leaves no more drops than its twin, while the early ones at its
+size leave 0.24--1.1 more per document at the same number of updates after the overshoot. The
+twin's own count rises with the step, by about 0.1 on every order, so the contrast is not that
 age, provided age adds the same count to every arm, an assumption no set of runs at these steps
 can remove. ``Early'' here means within the first 16 updates after the restart, while the loss
 still spikes from the jump to the peak rate, against 32 updates later, not early in training. So
-where the movement comes matters in sign on both orders, but its size is not shown beyond the
-spread of one reordering (registered; it failed).
+where the movement comes matters in sign on three orders, a replication rather than a test across
+runs, and its size, which differs between the runs, is not shown beyond the spread of one
+reordering (registered; it failed).
 ```
 
-Sources: §3.105, §3.106 (`status-C.md` "C8′ (o′) and (q) on one page", "C8′ (o″) on one page").
-"0.35–1.1" spans the four pairs and three τ (M_e, X_e, M_eR, X_eR); "about 0.1" is G 0.09–0.13
-and G_R 0.07–0.12. It drops (a)'s A-fade clause, which (o′)'s +96 re-growth contradicts.
+Sources: §3.105–§3.107 (`status-C.md` "C8′ (o′) and (q) on one page", "C8′ (o″) on one page",
+"C8′ (n2) on one page"). "0.24–1.1" spans the five pairs and three τ (M_e, X_e, M_eR, X_eR, M_e3;
+the low end is M_e3 at 3e-4, updated after `/challenge-pr` on #468 at `b5b1eaa`, finding 3);
+"about 0.1" is G 0.09–0.13, G_R 0.07–0.12 and G_3 0.07–0.10. It drops (a)'s A-fade clause, which (o′)'s +96 re-growth contradicts.
 
 | sentence | source | key in `numbers.json` (2026-12-02; every span over the three gated τ) |
 |---|---|---|
