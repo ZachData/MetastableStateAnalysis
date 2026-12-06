@@ -162,3 +162,28 @@ def test_bk_ok_refuses_a_wrong_twin(tmp_path):
         cp, d = _bk_dir(tmp_path / msg.replace(" ", "_"), **kw)
         with pytest.raises(cp.C8popRefused, match=msg):
             cp.bk_ok(d)
+
+
+def _twin_dirs(tmp_path, init=("A0", 256), loss257=5.0, lr_out=1e-3, win=(1.5e-3,) * 16):
+    """B_K and a late arm (window 289–304) on the same 257 loss unless told otherwise."""
+    def write(d, rate_of, l257, ini):
+        d.mkdir(parents=True)
+        (d / "meta.json").write_text(json.dumps({"init": list(ini)}))
+        rows = [{"step": s, "lr": rate_of(s), "loss": l257 if s == 257 else 5.0 - s / 1e4} for s in range(257, 385)]
+        (d / "train_log.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+    bk, arm = tmp_path / "BK", tmp_path / "BKL"
+    write(bk, lambda s: 1e-3, 5.0, ("A0", 256))
+    write(arm, lambda s: win[s - 289] if 289 <= s <= 304 else lr_out, loss257, init)
+    return bk, arm
+
+
+def test_twin_ok_and_its_refusals(tmp_path):
+    from trackC_writeup import c8pop_twin as tw
+    bk, arm = _twin_dirs(tmp_path / "ok")
+    r = tw.twin_ok("BKL", arm, bk)
+    assert r["loss257_diff"] == 0 and r["window"] == [289, 304] and r["max_pre_window_loss_diff"] == 0
+    for kw, msg in ((dict(init=("A0", 128)), "init"), (dict(loss257=5.01), "257"),
+                    (dict(lr_out=2e-4), "lr"), (dict(win=(1.5e-3,) * 15 + (1.4e-3,)), "lr")):
+        bk, arm = _twin_dirs(tmp_path / msg / str(len(kw)) / str(abs(hash(str(kw)))), **kw)
+        with pytest.raises(tw.TwinRefused, match=msg):
+            tw.twin_ok("BKL", arm, bk)

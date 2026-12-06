@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (the 34-PR stack folded into #467; C8′ (o′)+(q) closed on your "work on state": B_K, not A0, is the arms' twin; the late overshoot leaves no count beyond it; Blocked 225 new. **Overwrite this line.**)
+**Last updated:** 2026-12-06 (the 34-PR stack folded into #467; C8′ (o′)+(q) closed on your "work on state": B_K, not A0, is the arms' twin; no late-overshoot excess detected over it; Blocked 225 new. **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys): design proposed; U1's harness ready** (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224 |
-| Last closed | **C8′ (o′)+(q), 2026-12-06** (`status-C.md` "C8′ (o′) and (q) on one page"; §3.105): B_K, not A0, is the arms' twin; the late overshoot leaves no count beyond it, early's excess is above late's at matched offsets. Before: B7′ (d) (12-05) |
+| Last closed | **C8′ (o′)+(q), 2026-12-06** (`status-C.md` "C8′ (o′) and (q) on one page"; §3.105): B_K, not A0, is the arms' twin; no late-overshoot excess detected over it, early's excess is above late's at matched offsets. Before: B7′ (d) (12-05) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user

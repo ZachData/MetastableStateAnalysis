@@ -3171,11 +3171,13 @@ existed, and its prediction failed.
 256 items, tier 1, B_K↑'s data order only. Every C8′ arm is B_K (flat at the peak from A0's 256)
 plus one 16-update window. So each arm's count minus B_K's at the same step is the overshoot's
 excess, with the step removed under additive age. A-fade, which §3.97 needed, is no longer used.
-- The late overshoot (289–304) leaves no count beyond B_K at any offset read (|mean| ≤ 0.02 per
-  item). Its rise after 320 is B_K's own.
+- No excess is detected for the late overshoot (289–304) over B_K (summed 0.035 [−0.03, 0.10] per
+  item). In this pair of runs its rise after 320 has B_K's size.
 - Early overshoots at its size leave an excess, so early's excess is above late's at matched
-  offsets in both pairs (0.43–0.65 per item, p ≤ 1e-5). B_K's count rises with the step, so the
-  raw matched-offset reads of §3.95–§3.97 understated the contrast. The logged loss has the same shape.
+  offsets in both pairs (0.43–0.65 per item, p ≤ 1e-5). On these four offsets B_K's count is higher
+  at the late steps (+0.13, one B_K run, as large as a same-recipe re-run's spread), so the raw
+  contrast there is below D. The logged loss orders the arms the same way, but its excess decays
+  while the early count excess regrows.
 - Corrects §3.97's Parked "(o′)": A0 is not the arms' schedule; B_K is. Not established:
   additive age, BKR's order (no twin there), the size against a re-shuffle. The paper says "timing
   or age" (Blocked 199 (a)); whether this moves it is the user's (Blocked 225).
