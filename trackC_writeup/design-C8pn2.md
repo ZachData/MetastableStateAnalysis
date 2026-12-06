@@ -79,7 +79,9 @@ seconds, the one page). Closes at budget whatever it reads.
 ## Decisions (Claude's, each the user's to overrule)
 
 - **D1 One early arm (M), not X too.** X is M's step on the ratio scale, 1.8 % smaller; on both earlier
-  orders M and X read alike. Saves ≈ 43 GPU-min; the rule reads one pair, not two.
+  orders M and X read alike in sign ("A above"), not in size on BKR's order (D 1.10 against 0.55 per
+  item at τ 9.61e-5; (o″)'s `reading.json`). Saves ≈ 43 GPU-min; the rule reads one pair, not two, and
+  the spread beside compares M with M.
 - **D2 Seed 2** for the order, placed (the next after BKR's 1); any seed ≠ 1 and ≠ the identity would do.
 - **D3 B_K↑'s recipe re-run (BKup_3)** as the positive control, as on the other orders, and for the
   B_K↑-recipe spread beside (what (n2) first meant).
