@@ -931,6 +931,13 @@ runners and `core/train_guard.py`, written the same day as the writer, got throu
 a call split over lines, and passed any file that *mentioned* `core.records`. Its tests covered
 the forms the regex already knew, not the claim "a module that writes JSON": test the claim.
 
+- 2026-12-05, B7′ (c) and (c′) (`b7pc_types.py`, `b7pcp_position.py`): `write_record` refused the
+  read twice in one session, each time after the full computation, because the required paths
+  were string summaries (and nullable readings). Both times the output was printed only in the
+  traceback or not at all, and the fix changed the code hash, so the gate was re-run. Rule:
+  **a new runner's `require=` names numeric counts (rows, kept, separable per step), chosen
+  when the record's shape is written, before the first run**.
+
 ## 3. The input changes underneath code that assumed it was fixed
 
 **Instances.**
@@ -2433,6 +2440,15 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   records get a control of their own**. The same review found the "the order's shift" bar (R) was
   set by the high-count recipe, not the read arms' (finding 1).
 
+- 2026-12-05, B7′ (c′) unit 0 (`design-B7pcp.md`, `/challenge-pr` on #461, findings 1–2): the
+  design estimated each pair's positional chance within (cell, head, prompt, 32-position bin),
+  copying B7's N0 bin. Label-free counts taken only after the review showed a median of 2 rows a
+  bin. That left E undefined or 0 by construction for about half of the late self and prev
+  rows. The null arm also permuted without the validity limit E used, so E was biased under it.
+  Rule: **before a per-stratum estimator freezes, count the strata it will run on (rows per
+  stratum, single-valued strata) with the labels dropped, and make the null plant draw from
+  exactly the set the estimator conditions on**.
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
@@ -3493,6 +3509,15 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   143000. check5 showed the five *persist*; I read that as "they carry a sink". Rule: **a plant
   claimed to model the data is checked against the data at the steps it will be read on (here the
   sink set per prompt and layer band at 512, 8000, 143000), not against the step that motivated it.**
+
+- 2026-12-05, B7′ (c)'s close-out and (c′) unit 1 (#460 finding 1, #462 finding 1): twice in a
+  day, a write-up read a result from a label instead of the numbers. First, "induction partners
+  persist from 1000" was dated to B3's light cone, but 1000 is the first step the read can
+  see. Second, "self persists query by query, prev is profiles meeting" came from prev's cells
+  crossing the C ≥ 0.5 "not separable" rule. Prev's own excess was unchanged across that
+  step, and its normalised excess was above self's. Rule: **a contrast between two cells or
+  classes is stated from their numbers side by side (the excess and its room), never from
+  which side of a rule's threshold each fell; a first readable step is not an onset**.
 
 ## 12. Deleted, then needed
 

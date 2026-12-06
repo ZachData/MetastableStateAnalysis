@@ -3165,6 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
+## 3.104 Track B's B7′ (c′) closed: the self pairs 410m keeps at mid-depth persist beyond the next head's offset profile; previous-token pairs late are not separable (2026-12-05)
+
+**`trackB_circuit/status-B.md` "B7′ (c′) on one page (closed 2026-12-05)"** holds the readings.
+Tier 1, description, `pythia-410m`, 7 prompts. It corrects §3.103's "positional ones later".
+From 16000, the token's own position kept as its partner persists query by query beyond what
+the next head's offset profile gives (X 0.19–0.25). The previous token cannot be separated:
+its matched next heads put most rows at offset 1. Its excess is not below self's. So, of the
+partners kept across depth at mid-layers, none is shown to be positional in the profile sense.
+Induction partners (§3.103) and self pairs persist beyond it, and prev pairs are undecided.
+
+---
+
 ## 3.103 Track B's B7′ (c) closed: the partners 410m keeps from layer to layer at mid-depth are mostly induction partners at first and positional ones later; content partners are switched more, beyond offset 1 only early (post hoc) (2026-12-05)
 
 **`trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"** holds the readings.

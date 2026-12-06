@@ -38,6 +38,7 @@
   - B7′ closed 2026-12-05 at its exit (Blocked 218 (a), on the user's "keep working", theirs to overrule): with second sinks dropped, non-sink partners persist at mid-depth in every prompt (not in 13 → 15, positional from 16000), on 6–19 % of B7's rows; rerouting is not shown in any mid cell; from 8000 the second sink belongs to two prompts' newline; F against L is not robust, so the read is "persistent" against "rerouting"; which tokens persist, the long prompts and the 8 thin R cells carried to ROADMAP B7′ (b)–(d) — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
   - B7′ (c) (2026-12-05; 2 units + the reserve, whose jackknife interval passes the null arm the prompt bootstrap failed): at 1000–4000 the partners kept at mid-depth are mostly induction partners; from 16000 mostly offset 0–1 (positional); with offsets 0–1 set aside (post hoc) induction partners are kept more than switched at every step and content partners kept less at 1000–4000, no difference from 8000; the 13–15 band is self-attention — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b"
   - B7′ (c) closed 2026-12-05 at its exit and budget: induction partners are the class kept more than switched (1000–16000 by the rule; at offset ≥ 2 at every step, post hoc), carried mostly by `L5H2`'s C6 readers, not B2's members; content partners switched more at 8 of 8 (at offset ≥ 2 only at 1000–4000); from 16000 most kept partners are offset 0–1; the read cannot date an onset — `trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"
+  - B7′ (c′) closed 2026-12-05 at its exit (1 unit, reserve unspent): self pairs persist beyond the next head's offset profile at every step; prev pairs beyond it at 1000–4000, not read from 8000 (chance ≥ 0.5), their excess not below self's; corrects §3.103's "positional later" — `trackB_circuit/status-B.md` "B7′ (c′) on one page (closed 2026-12-05)"
 - **Superseded / wrong:** B3 unit 2's "most of the cone (ℓ ≈ 2.0) is already in the residual after block 6, before any member runs" (2026-10-19, #228): ℓ is a ratio, and the partner's σ there is 8 % of its final size — `trackB_circuit/status-B.md` "B3 unit 2b (2026-10-19)"
 - **Registry:** none, because B1 is a positive control on an exploration rung — `trackB_circuit/design-B.md` "Fences"
 - **Depends on:** none
@@ -52,7 +53,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `6e0f82dc84`
+- **Reviewed:** 2026-12-05 · body `7cd23cf92f`
 <!-- /phase-card -->
 
 ## Units
@@ -214,6 +215,47 @@ passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); clos
 |---|---|---|
 | 0. design, scan, math check | **revised 2026-12-05 after `/challenge-pr` on #461 (findings 1–4 taken), then frozen by Claude on the delegation (as 220)**: E_r, the share of the other rows' l + 1 offsets in the pair's (cell, head, prompt) equal to its own offset (the 32-position bin dropped: median 2 rows); single-offset strata "not separable" (self 19–27 % from 16000); X_T = kept − E; jackknife with t₆; family self and prev × 8 steps, ind/delim/other beside ("seen in (c)"); gate GP-N (within-stratum permutation), GP-E (per question cell), GP-R | `design-B7pcp.md`, `lit-B.md` "B7′ (c′)", `tools/math_checks/b7pcp_class_null.py` (4 checks pass) |
 | 1. `b7pcp_position.py`, gate, read | **done 2026-12-05: the gate passes** (GP-R equal on 671 rows; GP-N self 0.044, prev 0.050 against 0.061, 0.068; GP-E self 1.0 at f = 0.2 at every step, prev 0.9 at 2000); **read: self beyond the next head's profile at 8 of 8; prev beyond at 1000–4000 (positive control at 2000 only), not read from 8000 (C 0.57–0.68 ≥ 0.5); prev's late excess is not below self's (#462)** | `b7pcp_position.py` `8e415a1af526`; "B7′ (c′) unit 1" below |
+| close-out | **done 2026-12-05** (writing only; the reserve unspent) | "B7′ (c′) on one page" below |
+
+**B7′ (c′) closed 2026-12-05** at its exit condition: "B7′ (c′) on one page" below.
+
+## B7′ (c′) on one page (closed 2026-12-05)
+
+**Asked:** B7′ (c) found that from 16000 most kept partners at mid-depth are the token itself or
+the previous token, the offsets N0 counts as positional; N0 is cell-wide. Do those pairs persist
+beyond what the next head's own offset profile predicts? **Exit met** (`design-B7pcp.md`): the
+family table (self and prev × 8 steps) with intervals and input, after GP-R, GP-N and GP-E pass,
+in 1 unit (reserve unspent). Opened and frozen on the user's delegation (Blocked 221 (a)).
+
+**Established** (tier 1, `pythia-410m`, description; B7′ (c)'s rows on the 7 prompts; numbers in
+"B7′ (c′) unit 1" below):
+
+1. **Self pairs persist beyond the next head's offset profile at every step 1000–143000** (X
+   0.19–0.43, positive control at every step). Chance accounts for most of what self keeps from 4000
+   (0.26–0.40 of 0.44–0.60); 13–27 % of self rows from 8000 cannot be separated.
+2. **Previous-token pairs persist beyond it at 1000–4000** (X 0.18–0.36; working positive control at
+   2000 only). **From 8000 they are not read:** the matched next heads put 57–68 % of their rows at
+   offset 1. Their printed excess there equals 4000's and is not below self's, so the data do not say
+   prev's late persistence is more positional than self's.
+3. **The instrument:** E over the other rows of (cell, head, prompt), unbiased under the gate's
+   within-stratum permutation (math check), with no position bin (median 2 rows a bin). The gate's
+   brute-force arm caught a defect in the valid-only E before the read.
+
+**Corrects:** §3.103's "from 16000 most kept partners are offset 0–1 (positional)". Self pairs
+there persist beyond the next head's profile. Prev pairs are not separable by this instrument
+("Corrections received", 2026-12-05).
+
+**Not established:** prev from 8000; whether self's excess is content or two heads sharing a
+positional preference on the same tokens; position within the sequence; other prompts and rungs;
+410m untied (description, not dynamics).
+
+**Open threads, at close:**
+
+| thread | at close |
+|---|---|
+| prev from 8000 (chance ≥ 0.5) | **dropped**: under this instrument the room is under 0.5 by construction; separating it needs heads whose profile is not mostly offset 1, which these cells do not have. Reopen only with an instrument that conditions on the query's token |
+| position within the sequence (no bin) | **dropped**: the bins held a median of 2 rows; the valid-only E beside (within 0.04 of X) bounds the validity part |
+| self's excess: content or shared positional preference | **carried** to S4′ (§7a) as a question for toys, where a head's role is known by construction |
 
 ## B7′ (c′) unit 1 (2026-12-05): do the offset-0/1 kept partners persist beyond the next head's profile?
 
@@ -2233,6 +2275,7 @@ trackB_circuit/b0_gate.py run --out $D && python trackB_circuit/b0_gate.py repor
 
 ## Corrections received
 
+- 2026-12-05: B7′ (c)'s item 2 and §3.103's "from 16000 most kept partners sit at offset 0 or 1 (positional)": with a per-class position null (B7′ (c′)), self pairs persist beyond the next head's own offset profile at every step; prev pairs are not separable from 8000 (chance ≥ 0.5) and their excess is not below self's. "Positional" was N0's word, cell-wide — `trackB_circuit/status-B.md` "B7′ (c′) on one page".
 - 2026-12-05: B7′ unit 2's item 1 and its page's "content partners persist" (§3.102 says "non-sink"): typed (B7′ (c)), the kept partners are induction partners (1000–4000, 0.54–0.67 of kept) and, from 16000, mostly offset 0–1 pairs (0.5–0.7, the positional part N0 counts). Among those at offset ≥ 2, induction partners are kept more than switched at every step, and content partners proper (none of the token relations) are kept less at 1000–4000, no difference shown from 8000 (post hoc). "Content" in B7′ means non-sink, not content partners. The cells' descriptions do not move — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b".
 - 2026-10-24: B2a and B3 (and `lit-B.md`, `design-B2a.md`, `b2a.py`'s docstring, ROADMAP's B2a row) cite 2609.28448 by section numbers the paper does not have: §6.1 is Sec. V A, §6.2 and §7 are Sec. V B, §4.2 is III G, §4.3 is III H, §5 is IV, §2 is II B. A citation only; the content each points to is the one read, so no reading moves — `docs/readings/2609.28448.md` (`/challenge-pr` on #270, finding 1).
 - 2026-10-16: B2a unit 2's "A1a's β against M1's" (6 of 14 heads, M1 −, A1a +) is the code and LaTeX prompts pulling the pooled M1 fit, not a bias of A1a's `fe_full`: fitted per prompt, those heads are positive on all five prose prompts (`L6H4` 2.1–3.1, `L15H7` 3.4–5.0) and negative on `hdbscan_code` and `latex_monograph` only. B2a's verdicts do not read β's sign, so none moves — `trackA_force/status-A.md` "A2 unit 2, the β refit at 143000 (2026-10-16)".
