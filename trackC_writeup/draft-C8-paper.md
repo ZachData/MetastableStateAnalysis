@@ -2,8 +2,8 @@
 
 **For the user to cut; not in `paper/`.** STATE Blocked 195 (a), drafted 2026-12-02 before your
 choice; kept through (n1) and (o) and **updated 2026-12-02 at C8′'s close** (worded as Blocked 199
-(a); **the choice between (a) and (b) is the user's and still open**: `/challenge-pr` on #429,
-finding 1): the last three
+(a); **the user chose (a), "timing or age", 2026-12-03** (STATE Blocked 199; the (b) wording
+below is kept only as the road not taken; `R_o` is the rule's label, not the paper's word): the last three
 sentences now carry (n1)'s second order and (o)'s equal-age read, worded "timing or age". Every
 number points to its `PROJECT.md` §3.x
 and `status-C.md` section; nothing here is new. Placed after §7's "A replicate pair" paragraph,
