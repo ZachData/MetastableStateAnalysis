@@ -2628,6 +2628,9 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   pushed `aaac0f8` with 2 tests red, because the chain took `tail`'s exit status, not check's.
   Fixed in the next commit (`16e400e`). Rule: run check.sh on its own, or redirect it to a file,
   and test its exit status before any commit.
+- 2026-12-06 (B7′ (c″), on #468's branch): the same pipe again, `check.sh | tail -1 && git commit`,
+  pushed `bca6a3f` with STATE.md over its 8800-byte cap; fixed in `d65f9eb`. Third instance: the
+  rule lives here and in STATE's Hazards, and was still not followed in a long session.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /

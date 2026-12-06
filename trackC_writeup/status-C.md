@@ -93,10 +93,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2), (p) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size moving with the order (0.40–1.10), not a test across runs ("C8′ (n2) on one page"); (n3), two more orders for a cross-run sign test, and (p) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-06 · body `175340dd4b`
+- **Reviewed:** 2026-12-06 · body `58069c0397`
 <!-- /phase-card -->
 
 ## Units
@@ -201,6 +201,85 @@
 | CodeRabbit across #427–#441 (the user's "fix prs", 2026-12-03; code and docs, no run) | **done 2026-12-03: 46 inline findings, ≈ 30 distinct, checked one by one at the stack's tip** | "CodeRabbit across #427–#441" below |
 | C8′ (o′) and (q) (the user's "work on state", 2026-12-06; 2 units with the close-out; ≈ 7 GPU-min) | **done 2026-12-06: B_K, not A0, is the arms' twin (a correction); no late-overshoot excess detected over its twin; early's excess above late's at matched offsets in both pairs (B_K↑'s order, additive age); B_K's count higher at the late steps in this run** | "C8′ (o′) and (q) on one page" below |
 | C8′ (o″), the twin on BKR's order (Blocked 225 (c), Claude's on the user's "work on state"; 2 units with the close-out; GPU 57 min + 9 min) | **done 2026-12-06: R_o″ "early's excess over its twin above late's at matched offsets on both data orders"** (all four pairs, p ≤ 1e-5, every τ); checks pass on both orders; BK_R's count rises with step as B_K's (G_R +0.11, G +0.13); the late arm's excess ≈ 0 on both orders | "C8′ (o″) on one page" below |
+| C8′ (n2), a third data order with its own twin (Claude's pick on the user's "Continue working on state"; 2 units with the close-out; GPU 3.3 h + records) | **done 2026-12-06: R_n2 "early's excess over its twin above late's at matched offsets on a third data order"** (D3 0.40 [0.28, 0.52] per item, p ≤ 2e-5, every τ); checks pass; so on three orders in sign; the size moves with the order (0.40, 0.64, 1.10; sd 0.35); G_3 +0.09 | "C8′ (n2) on one page" below |
+
+## C8′ (n2) on one page, a third data order with its own twin (closed 2026-12-06)
+
+**Opened and closed 2026-12-06**, on the user's "Continue working on state for 5hrs" (opened) and
+"continue from state" (closed). Claude's pick, the user's to overrule. Design `design-C8pn2.md`,
+trainer `c8pn2_train.py` (pushed `baa7813` before any checkpoint), rules `c8pn2_rules.py`, reader
+`c8pn2.py`, tests `tests/test_trackC_c8pn2*.py` (pushed `94615b0` before any record). Tier 1. 2 units
+with the close-out, at budget. The lean ("A above" ≈ 65 %) matched.
+
+**Input.** A third permutation of the same 128 × 1024 rows (`c8pm_train.order(2)`, `perm_sha256`
+`f35f66d80f48`, not BKR's), four arms from A0's 256 (`Mets_hdd_storage/c8p/n2/`, each `done.json`, no
+refusal): BK_3 (twin, peak flat 257–384, 3418 s), BKM_3 (1.4227 × peak over 257–272, 2583 s), BKL_3
+(1.5054 over 289–304, 3430 s), BKup_3 (1.5054 over 257–272, 2635 s). The twin check refuses on failure;
+here it passes, #468's two gaps closed: each arm's loss at 257 equals BK_3's exactly, lr is the peak
+outside one window, BK_3 is the peak at every update, and all four `perm_sha256` are equal and differ
+from BKR's. BKL_3 stays within 2.4e-3 of BK_3 through 288.
+
+Library `val`'s first 256 (U1c's hash `318722c373cb`). Records 2304 (BK_3, 9 states) + 3 × 1536
+(`data/trackC/c8p/2026-12-06-n2/records/`). Known answer: U1c's BKL reproduced (`ka.json`,
+`3e32d775ff6b`). (o″)'s pinned reading re-derived exactly through its own path (all four cells
+"A above"). Reading `data/trackC/c8p/2026-12-06-n2/reading.json` (sha256 `e9296bdfe37b`; code
+`a149f57d4a98`, rules `f7806020a39f`). Re-run: `python -m trackC_writeup.c8pn2 read --out <that dir>`
+(CPU, 20 s).
+
+**R_n2: "early's excess over its twin above late's at matched offsets on a third data order".**
+**R_age_3: the twin's count rises with step.** The checks pass:
+- the positive control, BKup_3's excess at +32, is 1.08 [0.96, 1.19] per item (B_K↑ 1.25, BKR 1.43);
+- the planted null separates in 0.025–0.065, ≤ 0.10;
+- the identity raw = D − G_3 is exact.
+
+| per item, τ 9.61e-05 (τ 3e-4) | B_K↑'s order | BKR's | **the third** |
+|---|---|---|---|
+| D of the M pair (BKM − BKL over the twin) | 0.64 (0.43) | 1.10 (0.72) | **0.40 [0.28, 0.52] (0.24 [0.13, 0.35])** |
+| G, the twin at late's steps − early's | +0.13 (+0.09) | +0.12 (+0.07) | +0.09 [0.04, 0.16] (+0.07) |
+
+Sign-flip p ≤ 2e-5 for D3 at every τ; G_3's p 0.002 (9.61e-05), 0.013 (3e-4). Across the three
+orders D_M has range 0.70, sd 0.35 (τ 9.61e-05). Per item, the order differences: D_M − D_M3 0.25
+[0.11, 0.39], D_MR − D_M3 0.70 [0.53, 0.88].
+
+| mean excess over BK_3 at offset (τ 9.61e-05) | +32 | +48 | +64 | +96 |
+|---|---|---|---|---|
+| BKup_3 (288, 304, 320, 352) | 1.08 | 0.47 | 0.42 | 0.36 |
+| BKM_3 | 0.31 | 0.03 | 0.08 | 0.12 |
+| BKL_3 (320, 336, 352, 384) | 0.04 | 0.03 | 0.00 | 0.06 |
+
+BK_3's own mean count, 280 → 384: 0.023, 0.027, 0.051, 0.043, 0.043, 0.066, 0.090, 0.105, 0.105.
+
+**What it established (tier 1, under additive age; "early" relative to the restart):**
+1. **On a third data order, whose arms did not exist when the rule was written, early's excess over
+   its twin is above late's at matched offsets.** With (o″), the M pair reads so on three orders; the
+   late overshoot's excess is ≈ 0 on all three (per offset ≤ 0.06 here).
+2. **The size moves with the order, beyond item noise.** D_M is 0.40, 0.64, 1.10; the per-item order
+   differences exclude 0 (0.25 [0.11, 0.39], 0.70 [0.53, 0.88]). The sd across orders (0.35) is as
+   large as the smallest D. Only the sign repeats.
+3. **The age term replicates on a third twin**: G_3 +0.09 against +0.13 and +0.12.
+4. **(m)'s replicate bar is not typical of one pair** (its "Not established": whether R ≈ 2 is
+   typical). B_K↑'s recipe on the three orders differs per item by |S| 2.02 (B_K↑ − BKR, (m)'s pair),
+   1.10 (B_K↑ − BKup_3) and 2.27 (BKR − BKup_3): one recipe's own six-state S moves by 1–2.3 per item
+   with the order, more than any D read.
+5. **(q) on the third order, described only.** The loss excess over BK_3 falls in both early arms
+   (BKup_3 +0.74, +0.21, +0.13, +0.09; BKM_3 +0.60, +0.13, +0.10, +0.08 over +1–16, +17–32, +33–64,
+   +65–96); BKL_3's is +0.10 at +1–16 and ≈ 0 (+0.01, +0.01, −0.02) after, as on BKR's order.
+
+**Not established.** A test across runs: three orders are three runs per arm; a sign 3 of 3 has a
+one-sided sign-test p of 0.125, so "on three orders" is a replication count, not a test (design,
+"Worth challenging" 1). Additive age (the age-period-cohort identity, as (o′), (o″)). Timing from the
+start of training (#468, finding 1). One pair (M) on the third order, not X (D1). Anything on `test`
+or 410m.
+
+**Parked, each carried or dropped:**
+1. **Two more orders (seeds 3, 4), the M pair and its twin only** (≈ 2.7 GPU-h each with records):
+   five of five would give a one-sided sign test p 0.031 across runs, the first test of "early above
+   late" that is not within one run. **Carried to ROADMAP §8 C8′ as (n3)**, unscheduled. It could move
+   Blocked 225 from "both orders" to a cross-run claim.
+2. **What makes the size move with the order**: dropped. At three orders a cause cannot be told from
+   the order, and no label rests on the size.
+
+**Blocked:** 225, revised: (n2) adds a third order in sign. See STATE.
 
 ## C8′ (o″) on one page, the twin on BKR's order (closed 2026-12-06)
 
