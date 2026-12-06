@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | Nothing open. What opens next: Blocked 221 |
-| Last closed | **B7′ (c), 2026-12-05** (`status-B.md` "B7′ (c) on one page"; §3.103): kept partners are induction partners from 1000, then mostly offset 0–1; content kept less early only. Before: B7′ (§3.102), C8′ (§3.98) |
+| Last closed | **B7′ (c), 2026-12-05** (`status-B.md` "B7′ (c) on one page"; §3.103): kept partners mostly induction early (kept more; at offset ≥ 2 every step, post hoc), positional later; content switched more. Before: B7′ (§3.102), C8′ (§3.98) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -43,7 +43,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
-- 221. **After B7′ (c): what next?** (ROADMAP §10 item 40.) (a) **§7a S4′'s design** (toys; B7′'s instrument on tied and untied arms, target: induction partners persist from 1000). (b) B7′ (d), newline vs M1 β. (c) B7′ (c′), a per-class position null. (d) C8′ (q). **Recommend (a)**: your direction (214 (c)), now with a measured target.
+- 221. **After B7′ (c): what next?** (ROADMAP §10 item 40.) (a) **B7′ (c′)**, a per-class position null (CPU, stored rows). (b) B7′ (d), newline vs M1 β. (c) §7a S4′'s design (needs ≥ 3-layer toys: in a 2-layer one, switching is by construction). (d) C8′ (q). **Recommend (a)**: cheapest; settles §3.103's late half.
 - 220. **Does 219 (a) also hand B7′ (c)'s design freeze to Claude?** (#458 review, 5; B7's, B7′'s were yours; C8′ (h), (m) Claude's.) Taken as yes; overruling re-runs on your design.
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.

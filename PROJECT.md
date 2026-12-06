@@ -3165,21 +3165,24 @@ existed, and its prediction failed.
 
 ---
 
-## 3.103 Track B's B7′ (c) closed: the partners 410m keeps from layer to layer at mid-depth are induction partners from step 1000, then mostly positional ones; content partners are kept less early and no differently later (2026-12-05)
+## 3.103 Track B's B7′ (c) closed: the partners 410m keeps from layer to layer at mid-depth are mostly induction partners at first and positional ones later; content partners are switched more, beyond offset 1 only early (post hoc) (2026-12-05)
 
 **`trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"** holds the readings.
 This section says why the result is project-wide. Tier 1, description, `pythia-410m`, B7′'s rows
 on the 7 prompts, nothing registered.
 
 - §3.102 left "non-sink" as the only name for what persists. Typed by token relation, the kept
-  partners at 1000–4000 are mostly induction partners: the token after an earlier occurrence of
-  the query's token. Among partners at offset ≥ 2 (post hoc), induction partners are kept more
-  than switched at every step from 1000, which is when B3's light cone dates the induction
-  partners' response. Persistence across depth is therefore one more place the induction circuit
-  shows up, in the window of OV's repulsive turn (1000–2000; ROADMAP §1).
-- From 16000 most kept partners sit at offset 0 or 1, the positional pairs. Content partners are
-  kept less than the rest early and no differently from 8000. The 13–15 band that never persists
-  is self-attention.
+  partners at 1000–4000, the first steps at which anything persists, are mostly induction
+  partners: the token after an earlier occurrence of the query's token. They are kept more than
+  switched by the fixed rule at 1000–16000, and at offset ≥ 2 at every step (post hoc). Within each
+  offset bin they are kept more than the other partners, so it is not position alone. The read
+  cannot date them, since 1000 is its first readable step.
+- The heads that keep them are mostly not B2's three induction members (0.09–0.11 of the kept
+  induction pairs, through `L8H6`). They are mostly heads B2 found reading `L5H2`'s write space
+  (`L7H1`, `L8H9`, `L10H9`: 0.34–0.40). This is a pointer for B4, not a circuit claim.
+- Content partners (no token relation) are switched more at 8 of 8 steps, the one class summary
+  that met the fixed rule. Beyond offset 1 (post hoc) that holds at 1000–4000 only. From 16000
+  most kept partners sit at offset 0 or 1. The 13–15 band that never persists is self-attention.
 - For instruments: B7's 7-prompt percentile bootstrap failed a null gate on a new statistic
   (0.11–0.14 against 0.05); a delete-one-prompt jackknife with t₆ held (`LESSONS.md` 6).
 
