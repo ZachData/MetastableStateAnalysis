@@ -567,6 +567,16 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
+  mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
+  (`mutants/claims/adjudications/T-OK1.json`). From then on the real-ledger test failed for every
+  later mutant it covered, so those mutants read "killed" whatever they changed: 23
+  `load_adjudications` mutants, among them dropping the sort keys its own comments call
+  load-bearing. The tally (609/626) looked clean, and so did `mutation_check`. A fresh-context
+  review found it by noticing an accepted-elsewhere encoding mutant reported killed here. Rule:
+  **a mutation run's harness must not let one mutant change another's tests' inputs. Tests get a
+  scratch default for every shared path a mutant could write to, and the checker fails on stray
+  files there.**
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; `design-C8.md` "U2 as frozen"): three parts of the
   design's sharpness instrument did not hold when tried before any λ, and none would have refused.
   (1) The design's power iteration, shifted to find the top *algebraic* eigenvalue, came back 4 %
