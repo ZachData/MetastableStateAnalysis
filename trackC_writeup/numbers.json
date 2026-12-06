@@ -1,6 +1,6 @@
 {
  "producer": "python -m trackC_writeup.numbers produce",
- "code": "09d7d5abd511",
+ "code": "7679c8a163f5",
  "records": {
   "data:trackA/a5/2026-10-20-u1/seed0/gate.json": "bbc4b679ca2f094f5e288c049cc4513ba39a4c62c2219d8e1fd6dc473ffcb22f",
   "data:trackA/a5/2026-10-20-u2/score.json": "cc357dbed89d7e091add05d9a2a7f6e1f0c22b05c4f020de590069b5487b1008",
@@ -47,6 +47,8 @@
   "data:trackC/c9/2026-11-26-u2b/gate/caprica.json": "dede0a01d98857e83aab1c987f1b996e40cdb7e68047cbad9005bde0d0d73215",
   "data:trackC/c9/2026-11-26-u2b/gate/darkmatter.json": "53527817182ac0bd1a1821c31801e86fdb201a29266f200aa719988a8e6382e4",
   "data:trackC/c9/2026-11-26-u2b/gate/expanse.json": "3a18ab55b54536268be8f6a04902caad69de2b49eba38b332ebbc9a19fa252d0",
+  "data:trackC/c8p/2026-11-30-j/reading.json": "99bc3fa465375a26ee53b01d8a0fb400acefb36a33425a7373dbc89f010314e5",
+  "data:trackC/c8p/2026-11-30-h/reading.json": "57e2fbe027f43a94c475e998bc22f87047a609fe39f0d6eaa2e2e71589eabc37",
   "data:trackC/c8p/2026-12-02-m-u2/reading.json": "7e6507ed310c50361cb560a3e70594f79767eda5c0bc34a1fcdba3ac9240a2e4",
   "data:trackC/c8p/2026-12-02-n1/reading.json": "39873f8ac5c45da94305e73d9b7c8a03d8db84fbbbdaace267205c5957323e9c",
   "data:trackC/c8p/2026-12-02-o/reading.json": "d5ed71b4c5771d06b43a99d23ac060a078ba4acc6e92d0faf58129082ac29af9",
@@ -10563,6 +10565,28 @@
     "any_pass": false
    },
    "record": "data:trackC/c9/2026-11-26-u2b/gate/expanse.json"
+  },
+  "c8pj.bkx_below_bkl_pct": {
+   "value": 1.790380640434186,
+   "record": "data:trackC/c8p/2026-11-30-j/reading.json"
+  },
+  "c8pj.bkx_bkm_gap_pct": {
+   "value": 1.6745097307715118,
+   "record": "data:trackC/c8p/2026-11-30-j/reading.json"
+  },
+  "c8pj.R_scale": {
+   "value": "none at the matched size",
+   "record": "data:trackC/c8p/2026-11-30-j/reading.json"
+  },
+  "c8pj.top304": {
+   "value": [
+    3
+   ],
+   "record": "data:trackC/c8p/2026-11-30-j/reading.json"
+  },
+  "c8ph.R_size": {
+   "value": "timing: an overshoot of BKL's size right after the branch gives one",
+   "record": "data:trackC/c8p/2026-11-30-h/reading.json"
   },
   "c8pm.n": {
    "value": 256,

@@ -30,7 +30,7 @@ one prompt on one scale and ``none'' on the other, inside a 1.8\,\% change in st
 held-out documents \citep{?library}, counting the centred cloud's drops (\S\ref{sec:4.1}, at its
 three gated tolerances) outside the first two transitions, over the six saved states after each
 overshoot, the early arms at the late one's size leave 0.8--1.3 more per document than the late
-arm, a quarter to a third of the full overshoot's excess. Rerunning the full overshoot on another order
+arm, about a quarter to a third of the full overshoot's excess. Rerunning the full overshoot on another order
 of the same training rows shifts the count by 1.3--1.7 on average, and the registered bar, the
 far end of that spread's 95\,\% interval, was about 2; the prediction that early's excess clears
 it failed (registered). Retraining the three arms on that other order gives the same sign
@@ -45,12 +45,12 @@ beyond the spread of one reordering, nor from the age at which it is read.
 
 | sentence | source | key in `numbers.json` (2026-12-02; every span over the three gated τ) |
 |---|---|---|
-| every constant rate from init; ramp none on the first order; the replicate's brief one | §3.88, §3.90 ("from the init"); `paper/` §7 "A replicate pair" | none yet |
-| overshoot from 256, kept moments; P-SCH10 held | §3.90; `status-C.md` "C8 unit 3" | none yet (16 updates, step 256: design constants) |
-| sharpness; P-SCH9 failed | §3.90; "C8 unit 2" | none yet |
-| unigram minimum | §3.90 ((v) broken) | none yet |
-| 32 updates later gives none | §3.91 | none yet (a design constant) |
-| one prompt, 1.8 % band | §3.92, §3.93 | none yet: the band's derivation is not in a record field ((j)'s `H-size_X.beside` holds 0.982 and 0.983 of the absolute steps; BKM is ≈ 1.018 × on the ratio scale) |
+| every constant rate from init; ramp none on the first order; the replicate's brief one | §3.88, §3.90 ("from the init"); `paper/` §7 "A replicate pair" | no number printed |
+| overshoot from 256, kept moments; P-SCH10 held | §3.90; `status-C.md` "C8 unit 3" | 16 and 256 are design constants, already accounted in `paper/` as tokens |
+| sharpness; P-SCH9 failed | §3.90; "C8 unit 2" | no number printed |
+| unigram minimum | §3.90 ((v) broken) | no number printed |
+| 32 updates later gives none | §3.91 | a design constant, already accounted as a token |
+| one prompt, 1.8 % band | §3.92, §3.93 | `c8pj.bkx_below_bkl_pct` 1.79 (BKX, matched to BKL's step on the ratio scale, is 1.8 % below BKL's absolute step: the band around BKL's step); the label flips between BKX and BKM, `c8pj.bkx_bkm_gap_pct` 1.67 apart ("1.7 %" if you would rather print the flip's own gap; `/challenge-pr` on #431, finding 1); verdicts `c8ph.R_size`, `c8pj.R_scale`, `c8pj.top304` [3] (one short of 4 of 7), asserted by a claim |
 | 256 documents; three tolerances | §3.95 | `c8pm.n` 256, `c8pm.n_tau` 3 |
 | 0.8–1.3 | §3.95; "C8′ (m) unit 2" | `c8pm.early_late` [0.809, 1.320] |
 | a quarter to a third | §3.95 | `c8pm.frac_control` [0.256, 0.344] |
@@ -63,9 +63,34 @@ The five C8 claims in `numbers.py`'s `CLAIMS` assert the sentences that read the
 "within R" by each pair's own cell, every arm rising, the rises' order by size at early timing
 and by timing at the same size, the bound's two broken pairs; revised after `/challenge-pr` on
 #430, findings 1, 3, 5); `numbers produce` refuses if a
-record changes them. When the paragraph goes into `paper/`, each keyed number gets a
-`paper_slots.json` entry (`{{c8pm.early_late|range}}` and so on) so that `paper_check` accounts
-for it; the "none yet" rows need keys or `literal` entries with a reason.
+record changes them. **When the paragraph goes into `paper/`**, add these four entries to `paper_slots.json`. Checked
+2026-12-02 on a scratch copy of `paper/` with the paragraph pasted before `\end{document}`:
+`paper_check` lists 7 unaccounted numbers without them and none with them. Every other number in
+the paragraph (16, 32, 256, 95, 70, the 2 of "about 2") is a token `paper/` already prints,
+which is all `paper_check` asks (a token match, not a check in context). `range1` is a format added
+for these. `tests/test_trackC_c8_paste.py` repeats the paste check on every run, so a rewrite of the
+paragraph or the snippet that leaves a number unaccounted fails the pure tier.
+
+```json
+[
+ {
+  "slot": "{{c8pj.bkx_below_bkl_pct|f1}}",
+  "where": "§7 C8 paragraph: the label flips inside this % change in step ((j); §3.93)"
+ },
+ {
+  "slot": "{{c8pm.early_late|range1}}",
+  "where": "§7 C8 paragraph: early above late per document on test ((m) U2; §3.95)"
+ },
+ {
+  "slot": "{{c8pm.shift|range1}}",
+  "where": "§7 C8 paragraph: the reorderings' mean shift on test ((m) U2; §3.95)"
+ },
+ {
+  "slot": "{{c8pn.order2|range1}}",
+  "where": "§7 C8 paragraph: the second order's two pairs on val ((n1); §3.96)"
+ }
+]
+```
 
 **Two more drafts for your cut** (Blocked 199 (a)'s remaining parts; `/challenge-pr` on #429,
 finding 2):

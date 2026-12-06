@@ -1261,6 +1261,10 @@ commits after it changed `status-C.md` without re-stamping the card. Each segmen
 progress note, not a Stop, so no one ran the check; `check.sh` also stops at the first stale file,
 so each fix showed the next. Found at U2's Stop; all four regenerated there. A registry edit runs
 the three renderers in the same commit; a mid-unit progress commit runs `check.sh` too.
+2026-12-02: `546def0` (#431) was pushed with `check.sh` red (a new test file had no tier marker).
+The command ran `check.sh; …; git commit … && git push`, so the check's exit status gated
+nothing. It was found from the printed output after the push and fixed in `92c5d55`. Rule: **the
+commit is chained on the check's own exit status (`check.sh && git commit`), never after `;`.**
 2026-11-18, again: `P-SCH2`–`6`'s registration (`87e996b`) was committed after only
 `tools/check_registry.py`, so the renderers went stale once more; caught by the next commit's
 `check.sh lint`, before any merge. A registration commit runs `./scripts/check.sh lint`, not the
