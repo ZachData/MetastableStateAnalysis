@@ -6,6 +6,10 @@ Text moved out of `STATE.md` so the start-of-session hook stays small (`LESSONS.
 
 Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; decided items still carrying an open remnant stayed in STATE.
 
+*Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, `status-C.md` "`c8pn`'s harness holes closed"), verbatim:*
+
+202. **After C8's paragraph: what next?** (ROADMAP §10 item 28; proposed 2026-12-02.) The C8 thread is ready for your cut (Blocked 199 is the paper's word). (a) The harness holes on C8′'s list (`c8pn_train` resume without the divergence check, cached records skipping `check_readable`, `code_sha` not covering producers): defects, small, in code no unit runs again soon, but forks copy them. (b) Mutation testing's next module, `core/adjudication.py` (STATE "Where things stand"; the e-value core's next layer). (c) (p), the dose curve (≈ 45 GPU-min an arm). (d) Your §10 items 3, 6, 7 (the first registration's rung, P-I5's target). **Recommended: (a), then (b)**: (a) closes holes a future trainer would copy, one short unit; (b) is the standing thread.
+
 *Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, `status-C.md` "C8's numbers keyed", its last paragraph), verbatim:*
 
 201. **After C8's numbers: what next?** (ROADMAP §10 item 27; proposed 2026-12-02.) (a) **Key the rest of the C8 paragraph**: its first two thirds (C8's from-init arms, the sharpness crossing, the unigram minimum, 16 and 32 updates, the 1.8 % band) have no keys yet, so `paper_check` would flag them when pasted (C8's records under `data/trackC/c8/`; tooling, no forward pass; one unit). (b) The harness holes on C8′'s list (`c8pn_train` resume without the divergence check, cached records skipping `check_readable`, `code_sha` not covering producers): defects, but in code no unit is scheduled to run again. (c) Mutation testing's next module, `core/adjudication.py` (STATE "Where things stand"). (d) (p), the dose curve (≈ 45 GPU-min an arm). **Recommended: (a)**: it finishes what (200 (a)) started, so the whole paragraph can go into `paper/` past `paper_check` when you cut it; (b) and (c) after.

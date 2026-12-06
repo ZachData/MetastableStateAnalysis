@@ -92,3 +92,72 @@ def test_bkl_r_recipe_is_read_from_the_twin(tmp_path, monkeypatch):
     (d / "meta.json").write_text(json.dumps({"rate": "peak; 1.4 x peak for 289-304"}))
     with pytest.raises(nt.C8pnTrainRefused, match="rate"):
         nt.check_recipe("BKL_R")
+
+
+# C8′'s harness list (CodeRabbit on #426): the three holes, closed 2026-12-02 (Blocked 202 (a))
+
+def test_first_bad_on_resume_matches_the_loop():
+    from trackC_writeup import c4_train as ct
+    from trackC_writeup import c8pn_train as nt
+    factor, run = ct.DIVERGE
+    assert nt.first_bad([1.0] * 30, 256) is None
+    losses = [1.0] * 200 + [factor * 10] * run       # the baseline long enough that the median stays low
+    assert nt.first_bad(losses, 256) == 256 + 1 + 200
+
+
+def test_producers_ok_legacy_and_new(monkeypatch):
+    from trackC_writeup import c8pm as cm
+    from trackC_writeup import c8pn as cn
+    legacy = {"code": cn.LEGACY["code"]}
+    monkeypatch.setattr(cm, "file_sha", lambda f: cn.LEGACY["deps"].get(f, "x"))
+    assert cn.producers_ok(legacy)
+    assert not cn.producers_ok({"code": "other"})
+    monkeypatch.setattr(cm, "file_sha", lambda f: "changed")
+    assert not cn.producers_ok(legacy)                       # a producer changed since (n1)
+    new = {"code": cn.code_sha(), "deps": cn.deps()}
+    assert cn.producers_ok(new)
+    assert not cn.producers_ok({**new, "deps": {**new["deps"], "core/metrics.py": "older"}})
+
+
+def test_cached_records_still_need_a_clean_finish(tmp_path, monkeypatch):
+    from core import train_guard as tg
+    from trackC_writeup import c8pn as cn
+    monkeypatch.setitem(cn.CKPT, "BKM_R", tmp_path / "BKM_R")
+    (tmp_path / "BKM_R").mkdir()
+    with pytest.raises(tg.TrainRefused):
+        cn.readable("BKM_R", 352)
+    tg.mark_done(tmp_path / "BKM_R", 352)
+    cn.readable("BKM_R", 352)
+    cn.readable("BKM", 352)                                   # a reused arm has no done.json to check
+
+
+def test_finish_if_done_checks_divergence_before_done(tmp_path):
+    """The resume branch itself (/challenge-pr on #432, finding 4)."""
+    from core import train_guard as tg
+    from trackC_writeup import c4_train as ct
+    from trackC_writeup import c8pn_train as nt
+    factor, run = ct.DIVERGE
+    d = tmp_path / "arm"
+    d.mkdir()
+    assert nt.finish_if_done(d, "BKM_R", [1.0] * 10, 256, 300, 352) is False
+    with pytest.raises(tg.TrainRefused):
+        nt.finish_if_done(d, "BKM_R", [1.0] * 200 + [factor * 10] * run, 256, 352, 352)
+    assert tg.refusal(d)["first_bad"] == 457
+    ok = tmp_path / "ok"
+    ok.mkdir()
+    assert nt.finish_if_done(ok, "BKM_R", [1.0] * 96, 256, 352, 352) is True
+    tg.check_readable(ok, 352)
+
+
+def test_readers_call_readable_before_reading(tmp_path, monkeypatch):
+    """per_item_S (c8pn) and counts (c8po) refuse a new arm without a clean finish before opening
+    any record (/challenge-pr on #432, finding 4)."""
+    from core import train_guard as tg
+    from trackC_writeup import c8pn as cn
+    from trackC_writeup import c8po as co
+    monkeypatch.setitem(cn.CKPT, "BKL_R", tmp_path / "BKL_R")
+    (tmp_path / "BKL_R").mkdir()
+    with pytest.raises(tg.TrainRefused):
+        cn.per_item_S(tmp_path / "nowhere", "BKL_R", ["k"], ["0.0001"], {})
+    with pytest.raises(tg.TrainRefused):
+        co.counts(tmp_path / "nowhere", "code", tmp_path / "BKL_R", "BKL_R", [], ["0.0001"])

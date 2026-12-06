@@ -111,6 +111,28 @@ def ckpt(root: Path, arm: str, s: int) -> Path:
     return arm_dir(root, arm) / "ckpt" / f"step{s}"
 
 
+def first_bad(losses, s0: int) -> Optional[int]:
+    """The divergence detector over the kept loss window (losses from update s0 + 1 on): the first
+    update of the diverged run, or None."""
+    dv = ct.diverged(losses)
+    return None if dv is None else s0 + 1 + dv - (ct.DIVERGE[1] - 1)    # diverged() gives the run's last index
+
+
+def finish_if_done(d: Path, arm: str, losses, s0: int, start: int, upto: int) -> bool:
+    """A resume already at or past the last step: run the divergence check on the kept window, then
+    mark done (C8′'s harness list, CodeRabbit on #426). True if there is nothing to train."""
+    if upto > start:
+        return False
+    bad = first_bad(losses, s0)
+    if bad is not None:
+        tg.mark_refused(d, first_bad=bad, reason="diverged (found on a resume past the last step)",
+                        detected=start)
+        raise tg.TrainRefused(f"{arm} diverged from update {bad}: found on resume at {start}")
+    print(json.dumps({"arm": arm, "resume_step": start, "nothing_to_train": True}))
+    tg.mark_done(d, start)
+    return True
+
+
 def train(a) -> int:
     os.environ["HF_HUB_OFFLINE"] = "1"
     from trackC_writeup import c8_causal as cc8
@@ -139,9 +161,7 @@ def train(a) -> int:
         model.load_state_dict(r0["model"])
         opt.load_state_dict(r0["opt"])
         start, losses = int(r0["step"]), list(r0["losses"])
-    if upto <= start:
-        print(json.dumps({"arm": arm, "resume_step": start, "nothing_to_train": True}))
-        tg.mark_done(d, start)
+    if finish_if_done(d, arm, losses, s0, start, upto):
         return 0
     meta_p = d / "meta.json"
     if meta_p.exists():
@@ -191,10 +211,9 @@ def train(a) -> int:
             save_state(s)
             last = s
         if s % pt.DIVERGE_EVERY == 0 or s == upto:
-            dv = ct.diverged(losses)
-            if dv is not None:
+            bad = first_bad(losses, s0)
+            if bad is not None:
                 save_state(s)
-                bad = s0 + 1 + dv - (ct.DIVERGE[1] - 1)             # diverged() returns the run's last index
                 tg.mark_refused(d, first_bad=bad, reason="diverged", detected=s)
                 log.close()
                 raise tg.TrainRefused(f"{arm} diverged from update {bad}: stopped at {s}")

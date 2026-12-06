@@ -16,7 +16,11 @@ reproduce U1c's records, every e1c to `c8pm.KA_RTOL`, and the ids exactly; ``rea
 BKL's S on those items from (n1)'s ka records and refuses if it differs from U1c's.
 
 A new arm's step is read only through `core.train_guard.check_readable` (fails closed without a
-clean ``done.json``). `test` is never opened here.
+clean ``done.json``), **cached records included** (C8′'s harness list, CodeRabbit on #426). Each new
+record carries ``deps``, the producers it was made with beyond this file and its rules, and a cached
+record is read only under the same producers. (n1) U1's records predate that: they are accepted
+only with their producing code ``LEGACY["code"]`` and while every producer (n1) recorded is
+unchanged (``LEGACY["deps"]``, its `reading.json`'s ``deps``). `test` is never opened here.
 """
 from __future__ import annotations
 
@@ -39,6 +43,17 @@ from trackC_writeup import c8pn_train as nt
 DATA = Path(os.environ.get("METS_DATA", "/run/media/system/WDS_500/Mets/data"))
 CKPT = {**{a: cm.CKPT[a] for a in ("BKM", "BKX", "BKL")}, **{a: nt.ROOT / a for a in rn.ARMS_NEW}}
 KA_N = 8
+#: the producers a record depends on beyond this file and its rules (C8′'s harness list, #426)
+DEPS = cm.DEPS + ("trackC_writeup/c8pm.py", "trackC_writeup/c8pm_rules.py", "trackC_writeup/c4pdf_read.py")
+#: (n1) U1's records (2026-12-02), made before records carried ``deps``: their code, and every
+#: producer in ``DEPS`` as it was then. The first four are what (n1)'s `reading.json`
+#: (`39873f8ac5c4`) recorded; the last three it did not record, and git shows them unchanged from
+#: before (n1)'s records (`c949b09`) to this pin (last change `eab54f9`; /challenge-pr on #432, 1)
+LEGACY = {"code": "87209d5ba649",
+          "deps": {"trackC_writeup/c2_dose.py": "4fe4da48bcfd", "core/metrics.py": "efe4de85d5e3",
+                   "trackC_writeup/c8pk_rules.py": "9be00c71a095", "trackC_writeup/c4pdf_rules.py": "e086bf4331d0",
+                   "trackC_writeup/c8pm.py": "2b23b7893425", "trackC_writeup/c8pm_rules.py": "b4e5daa0a90c",
+                   "trackC_writeup/c4pdf_read.py": "71a326256a75"}}
 
 
 class C8pnRefused(RuntimeError):
@@ -50,6 +65,16 @@ def code_sha() -> str:
     for f in ("trackC_writeup/c8pn.py", "trackC_writeup/c8pn_rules.py"):
         h.update((REPO / f).read_bytes())
     return h.hexdigest()[:12]
+
+
+def deps() -> dict:
+    return {f: cm.file_sha(f) for f in DEPS}
+
+
+def readable(arm: str, s: int) -> None:
+    """A new arm's step must have a clean finish at or past it, whether or not its records are cached."""
+    if arm in rn.ARMS_NEW:
+        tg.check_readable(CKPT[arm], s)
 
 
 def ckpt(arm: str, s: int) -> Path:
@@ -79,7 +104,7 @@ def _record(model, tok, device, it, arm, s, n_states) -> dict:
     hs, ids = cm.states_text(model, tok, it.text, device)
     rec = cd.record(hs, ids, it.key, n_states)
     rec.update(arm=arm, step=s, source=str(CKPT[arm] / "ckpt" / f"step{s}"), item_sha=it.sha256,
-               code=code_sha())
+               code=code_sha(), deps=deps())
     return rec
 
 
@@ -132,6 +157,7 @@ def records(a) -> int:
     first = True
     for arm in a.arms:
         for s in rn.states(arm):
+            readable(arm, s)
             for it in items:
                 f = rec_path(out, arm, s, it.key)
                 if f.exists():
@@ -155,8 +181,19 @@ def records(a) -> int:
     return 0
 
 
+def producers_ok(rec: dict) -> bool:
+    """The record was made with today's producers: its own ``deps``, or, for (n1) U1's records,
+    the pinned legacy code with every producer unchanged since they were made."""
+    if "deps" in rec:
+        return rec.get("code") == code_sha() and rec["deps"] == deps()
+    now = {f: cm.file_sha(f) for f in LEGACY["deps"]}
+    return rec.get("code") == LEGACY["code"] and now == LEGACY["deps"]
+
+
 def _check_rec(rec: dict, arm: str, step: int, item_sha: Optional[str], f: Path) -> None:
-    if rec.get("code") != code_sha() or rec.get("arm") != arm or rec.get("step") != step \
+    if not producers_ok(rec):
+        raise C8pnRefused(f"{f}: made under other code or other producers")
+    if rec.get("arm") != arm or rec.get("step") != step \
             or Path(rec.get("source", "")).resolve() != (CKPT[arm] / "ckpt" / f"step{step}").resolve() \
             or (item_sha is not None and rec.get("item_sha") != item_sha):
         raise C8pnRefused(f"{f}: made under other code, from another checkpoint or for another item")
@@ -167,6 +204,8 @@ def per_item_S(root: Path, arm: str, keys, taus, shas) -> dict:
     from core.metrics import energy_violation_severity
     from trackC_writeup import c8pk_rules as pk
     st = rn.states(arm)
+    for s in st:
+        readable(arm, s)
     S = {k: [] for k in taus}
     for key in keys:
         recs = []
@@ -205,7 +244,7 @@ def read(a) -> int:
         S[arm] = per_item_S(out, arm, keys, taus, shas)
     res = rn.read(S, taus)
     body = {"design": "trackC_writeup/design-C8pn.md", "rules": rn.code_sha(), "code": code_sha(),
-            "deps": cm.deps(), "u1c": rn.U1C_SHA, "split": "val", "k": rn.K,
+            "deps": deps(), "u1c": rn.U1C_SHA, "split": "val", "k": rn.K,
             "library_hash": ref["inputs"]["library_hash"], "ckpt": {x: str(CKPT[x]) for x in rn.ARMS_RECORD},
             "gated": taus, "S": S, **res}
     write_record(out / "reading.json", body, require_each=(("S",),),
