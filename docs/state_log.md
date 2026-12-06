@@ -434,6 +434,8 @@ Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; dec
 (Moved 2026-12-05, stubs of taken items:) 222. *(Taken (a), 2026-12-05, on your "keep working", yours to overrule: B7′ (d) opened.)* Rest: S4′ (b), C8′ (q) (c), B4's pointer (d), (c″). 221. *(Taken (a), B7′ (c′); `docs/state_log.md`.)* 220. *(Taken as yes; `docs/state_log.md`.)*
 (Moved 2026-12-05, taken as yes on the user's "keep working", theirs to overrule.) 220. **Does 219 (a) also hand B7′ (c)'s design freeze to Claude?** (#458 review, 5; B7's, B7′'s were yours; C8′ (h), (m) Claude's.) Taken as yes; overruling re-runs on your design.
 
+(Moved 2026-12-05 when taken: 223 (a), on the user's "keep working", theirs to overrule.) 223. **After B7′ (d): what next?** (ROADMAP §10 item 42.) (a) **§7a S4′'s design** (toys; carries (c′)'s question). (b) C8′ (q). (c) B4's pointer. (d) B7′'s small items ((b), (c″), (d′)). **Recommend (a).** Taken (a): `trackS_subspace/design-S4p.md`, proposed; its freeze is Blocked 224, the user's.
+
 (Moved 2026-12-05 when taken: 221 (a), on the user's "keep working", theirs to overrule.) 221. *(Taken (a), 2026-12-05, on your "keep working", yours to overrule: B7′ (c′) opened.)* Its design freezes by Claude after `/challenge-pr` (as 220).
 
 (Moved 2026-12-05 when taken: 219 (a), on the user's "keep working", theirs to overrule.) 219. **After B7′: what next?** (ROADMAP §10 item 39.) (a) **B7′ (c): which tokens the kept partners are** (stored attention, no forward pass). (b) B7′ (d): the newline against M1 β's sign flip. (c) §7a S4′'s design (the toys). (d) C8′ (q): the logged losses around each onset (CPU). **Recommend (a)**: cheapest, and the first gap B7′'s page names.

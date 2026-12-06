@@ -573,6 +573,14 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   (frozen, gated, read, closed) updates its row's status line in the same commit.** (The first fix left the row's opening
   "not frozen, Blocked 114"; `/challenge-pr` on #457, finding 3. `CLAUDE.md` Stop 6 asks for a
   ROADMAP edit only when a phase closes; widening it is the user's, proposed on #457.)
+- 2026-12-05 (S4′ U0's session start): the start hook printed `origin/main`'s STATE (last updated
+  12-02, 33 PRs behind), because the live STATE sits on the stack's tip (#464) and the user has
+  not merged the stack. Its `[session_state]` lines did list the branches in flight, but the
+  printed body offered 202 as "what next", which was decided days ago. The session read the tip's
+  STATE by hand (`git show origin/<tip>:STATE.md`) before acting. Rule: **while work stacks
+  unmerged, read STATE from the stack's tip, not `main`**. The hook could print the tip's STATE
+  when the newest in-flight branch contains all the others. That is a hook change, so it is the
+  user's (proposed in STATE "Hazards").
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -2454,6 +2462,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   were already negative, so the unit closed at unit 0. Rule, extending the one above: **before a
   design freezes, tabulate the already-stored records its family reads (here the per-head β split
   by sink mass), and ask whether the readings are already fixed by them**.
+- 2026-12-05, S4′ U0 (`design-S4p.md`, caught before commit): the first draft named heads'
+  roles at an absolute score of 0.5 (previous-token, induction, self). The stored probe on R2
+  reads 0.08 at its last step on random tokens, so the rule would have named no induction head on
+  any toy. Roles are now relative: the top head per layer, above the fresh inits' largest. This is
+  the rule above applied to a threshold: **before a threshold freezes, read its quantity's stored
+  range on the nearest model already measured**.
 
 ## 7. Literature found after the construction was built
 

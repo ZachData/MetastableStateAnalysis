@@ -7,6 +7,7 @@
 - **Question:** Do the 384 heads of `pythia-410m` share directions of the residual stream, per subspace family (OV write / read, QK query / key, OV's negative / positive / complex invariant subspaces), beyond a random arrangement of the same subspaces, how does that change over training, and what do the attention layers do inside the shared space (push, rotate, collapse)?
 - **Inputs:** `pythia-410m` weights at steps 0, 128, 256, 512, 1000, 2000, 4000, 143000 (and 8000 off the grid for the preflight and the gate); tokens only for unit 3's residual check (v1's 7 scored prompts, `trackB_circuit/b0_gate.py` `V1_SCORED`); code `trackS_subspace/s1.py`; records `data/trackS/s1/` (main tree) — `trackS_subspace/design-S1.md` "Objects, fixed here". S2: the same weights at 0, 256, 512, 1000, 2000, 4000, 143000 (8000 for the preflight) under a per-head OV hook, v1's 7 prompts for V and 7d's 16 repeated-random-token sequences for G; code `trackS_subspace/s2.py`; records `data/trackS/s2/` (main tree) — `trackS_subspace/design-S2.md` "Steps and readouts"
 - **Results:**
+  - S4′ opened 2026-12-05 (Blocked 223 (a), on the user's "keep working"): a scan, a `sympy` check (the Shortformer score splits exactly into content, cross and an input-free positional part) and a proposed design: a per-transition drop rate gated at the cells its dates rest on, trained toys (Tu2 against R2; Tu4 plain and Hapax, 3 seeds each; Tt4, 2 seeds) and B7′ (c′)'s question by the positional split; nothing read; the freeze is Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 0, the scan and the design (2026-12-05)"
   - S4 closed 2026-11-09 before its exit, by the frozen rule of Blocked 150 (c), on Blocked 151 (a), the user's (3 units + close-out): on HAPAX's 1B pair the energy counts rise alike with and without the paper's induction transition (one seed a side, description, no noise floor); no released toy carries a gated date; on the one healthy toy (R2) the uncentred count cannot be gated at V's plateau (layer 0 never turnable, layer 1 saturated), and V there is a count of layer 1's drops. The toys go to the ROADMAP's new S4′ row — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
   - S4 unit 2 (Blocked 150 (a), the user's): the toy instrument's calibration fails its opening check, so S4 closes as Blocked 150 (c) under the frozen rule. On 64 library `val` items (116 units a step) plant B is seen by the uncentred count at R2's step 6876 at 0.03 at dose 1 (0.4 needed; 0.05 at dose 2), though at 29101 it passes at dose 1 (0.44) and the null holds. The limit is neither the unit count nor the dose ceiling: plant B at dose ≤ 1 never turns layer 0 (embedding → layer 0 rises steeply from init on), and layer 1 already drops on 56 of 58 units at V's plateau, so the check could not pass at any plateau step (corrected after `/challenge-pr` on #334). Whether S4 closes or is extended with a per-transition count is Blocked 151 — `trackS_subspace/status-S.md` "S4 unit 2, the toy instrument's calibration: the opening check fails (2026-11-09)"
   - S4 unit 1, Blocked 149 applied ((i) (a), (ii) (a), the user's): no released toy carries a gated date. On the late window (18540, 38140, 75000) R2's induction dates 14146, and its gate refuses at 6876 and 29101: plant B is seen by the uncentred count at 0.14–0.17 at dose 0.5 (0.4 needed), as at steps 1–2; doses up to 4 do not pass it either (7–12 units a step). R2's V (description, read after the refusal) rises at ~900 and is gone by 16942, so the late plateau is 0 (946 on U1's window). R3–R6 are description only. What next is Blocked 150 — `trackS_subspace/status-S.md` "S4 unit 1, Blocked 149 applied: R2's gate refuses (2026-11-08)"
@@ -28,13 +29,13 @@
 - **Depends on:** none
 - **Feeds:** C
 - **Open threads:**
-  - The toys (a per-transition count gated at its own unsaturated steps; Tu, Tt and Q5; deeper healthy toys), carried to the ROADMAP's S4′ row; H's description carried to C2's rewrite — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
+  - The toys (a per-transition count gated at its own unsaturated steps; Tu, Tt and Q5; deeper healthy toys), carried to the ROADMAP's S4′ row, opened 2026-12-05 (design proposed, Blocked 224); H's description carried to C2's rewrite — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
   - Arm a's displacement at 143000 (11.9 against 1.0–1.1) and the selected pairs' at 143000 (about 1.5×), both carried to S3 — `trackS_subspace/status-S.md` "S2 on one page (closed 2026-10-22)"
   - Whether any OV-only edit undoes the break, and the gradient-flow statement's exact hypotheses (`lit-S2.md` Parked 1), both carried to C2's draft — `trackS_subspace/status-S.md` "S2 on one page (closed 2026-10-22)"
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-11-09 · body `ba97fe1e62`
+- **Reviewed:** 2026-12-05 · body `98d43f5dee`
 <!-- /phase-card -->
 
 ## Units
@@ -57,6 +58,7 @@
 | S4 1b. Blocked 149 applied | **R2's gate refuses at its late steps (plant B unseen, as at steps 1–2); R3–R6 description; no toy dated; Blocked 150** | "S4 unit 1, Blocked 149 applied" below |
 | S4 2. the toy instrument's calibration (Blocked 150 (a)) | **opening check fails: plant B unseen at R2's 6876 at doses ≤ 1 on 116 units (0.03); S4 closes as 150 (c); close-out next, U3 not run** | "S4 unit 2" below; `s4.py calib` |
 | S4 close-out (Blocked 151 (a), the user's) | **done 2026-11-09** (writing only; closed before its exit as 150 (c)) | "S4 on one page" below |
+| S4′ 0. scan, design, `sympy` check (Blocked 223 (a), on the user's delegation) | **done 2026-12-05: proposed; the freeze is Blocked 224 (D1–D7)** | `lit-S4p.md`, `design-S4p.md`, `tools/math_checks/s4p_shortformer_split.py`; "S4′ unit 0" below |
 
 ## Corrections received
 
@@ -68,6 +70,32 @@
   measured: on a leave-the-layer-out S they read as before from 512, so the bias moves none of
   S1's readings there; before 512 `ov_neg`'s and `ov_pos`'s outside-Haar `share` layers (up to 11)
   were the bias (0–2 on S₋ₗ). "S2 unit 3" below.
+
+## S4′ unit 0, the scan and the design (2026-12-05)
+
+Opened on Blocked 223 (a), taken on the user's "keep working" (theirs to overrule). Writing and
+one math check; nothing was trained and no toy was read.
+
+- **Scan** (`lit-S4p.md`): HAPAX's two extra seeds are still unreleased, and `timaeus` has released
+  nothing since 2026-11-01, so S4′ trains its arms. `dsir-pile-10m` is 16.6 GB, so a 75,000-step run
+  (2.46 B tokens) reads its text about once. 2606.02378 says Pythia's previous-token, self and
+  induction milestones co-emerge only at its checkpoint resolution, and the toys' dense grid can
+  order them (Parked 1, carried into U2).
+- **Math** (`tools/math_checks/s4p_shortformer_split.py`, 3 facts pass): on a Shortformer toy a
+  head's score is exactly content + cross + position plus row constants, and the positional part
+  does not depend on the input. That gives B7′ (c′)'s open question a test on toys: is a kept self
+  pair's partner the one the next head's positional pattern alone picks?
+- **Design** (`design-S4p.md`, proposed): Q1′ is a per-transition drop rate. A date is read only
+  where the gate passes at the cell it rests on: the step before a rise, the step of a fall. Arms:
+  Tu2 (the known answer against R2), Tu4 plain and Hapax with 3 seeds each, Tt4 with 2 seeds. Q2′'s
+  rule is a gap beyond both arms' seed ranges, with a precondition that Hapax suppresses induction
+  on the toy. Qc′ is the positional split on Tu4. The budget is 4 units plus 1 reserve.
+- **Caught before commit:** the first draft named heads' roles at an absolute score of 0.5. R2's
+  prefix-matching score at its last step is 0.08 on random tokens, so that rule would have named no
+  induction head. Roles are now relative: the top head per layer, above the fresh inits' largest
+  (`LESSONS.md` 6).
+
+**Parked:** `lit-S4p.md` Parked 1 (carried into U2's reading).
 
 ## S4 on one page (closed 2026-11-09)
 
