@@ -39,6 +39,7 @@
   - B7′ (c) (2026-12-05; 2 units + the reserve, whose jackknife interval passes the null arm the prompt bootstrap failed): at 1000–4000 the partners kept at mid-depth are mostly induction partners; from 16000 mostly offset 0–1 (positional); with offsets 0–1 set aside (post hoc) induction partners are kept more than switched at every step and content partners kept less at 1000–4000, no difference from 8000; the 13–15 band is self-attention — `trackB_circuit/status-B.md` "B7′ (c) units 1 and 1b"
   - B7′ (c) closed 2026-12-05 at its exit and budget: induction partners are the class kept more than switched (1000–16000 by the rule; at offset ≥ 2 at every step, post hoc), carried mostly by `L5H2`'s C6 readers, not B2's members; content partners switched more at 8 of 8 (at offset ≥ 2 only at 1000–4000); from 16000 most kept partners are offset 0–1; the read cannot date an onset — `trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"
   - B7′ (c′) closed 2026-12-05 at its exit (1 unit, reserve unspent): self pairs are kept about 0.2 above the next head's offset profile (which gives most of their keep rate) at every step; prev pairs beyond it at 1000–4000, not read from 8000 (chance ≥ 0.5), their excess not below self's; corrects §3.103's "positional later" — `trackB_circuit/status-B.md` "B7′ (c′) on one page (closed 2026-12-05)"
+  - B7′ (c″) closed 2026-12-06 at its exit (1 unit): with each stratum split at the median query position, self's excess stays beyond position at all 8 steps (X within 0.015 of (c′)'s), so position along the sequence does not account for it — `trackB_circuit/status-B.md` "B7′ (c″) on one page (closed 2026-12-06)"
   - B7′ (d) closed 2026-12-05 at unit 0: on the code and LaTeX prompts mid heads that barely attend the newline sink are also M1-negative (β < −5: 25–44 %, prose < 1 %), so the sink cannot account for those prompts' negative M1 β as a whole; the sink heads' own β carried, unscheduled — `trackB_circuit/design-B7pd.md` "Closed at unit 0"
 - **Superseded / wrong:** B3 unit 2's "most of the cone (ℓ ≈ 2.0) is already in the residual after block 6, before any member runs" (2026-10-19, #228): ℓ is a ratio, and the partner's σ there is 8 % of its final size — `trackB_circuit/status-B.md` "B3 unit 2b (2026-10-19)"
 - **Registry:** none, because B1 is a positive control on an exploration rung — `trackB_circuit/design-B.md` "Fences"
@@ -54,7 +55,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `677acf81b0`
+- **Reviewed:** 2026-12-06 · body `f5a69f7765`
 <!-- /phase-card -->
 
 ## Units
@@ -230,6 +231,53 @@ passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); clos
 
 **B7′ (d) closed 2026-12-05 at unit 0** (no fit was made; the description is `design-B7pd.md` "Closed at unit 0").
 
+## B7′ (c″) on one page (closed 2026-12-06)
+
+**Opened and closed 2026-12-06** on the user's "Continue working on state for 5hrs" (Claude's pick,
+CPU, run while C8′ (n2) trained; the user's to overrule). Design `design-B7pcpp.md` (pushed `1a0e0fb`
+before any output), code `b7pcpp_split.py`, tests `tests/test_b7pcpp_split.py`. Tier 1, description.
+1 unit + close-out, at budget.
+
+| unit | state | where |
+|---|---|---|
+| 0. design, code, tests | **done 2026-12-06**: (c′) with each stratum split at its prompt's median query position (i only); rule R_c″ on self's 8-step summary | `design-B7pcpp.md` |
+| 1. gate, read, compare | **done 2026-12-06: the gate passes** (GP-R 317 rows equal; GP-N self 0.060 against its bar 0.061, prev 0.047 against 0.068; GP-E self ≥ 0.9 at f = 0.2 at every step, prev's cells from 4000 not separable under the plant, as in (c′)); **R_c″: self's excess survives a split by position in the sequence** (8 of 8 beyond position) | `data/b7pcpp/2026-12-06-gate/gate.json`, `-read/read.json`, `-read/compare.json` (main tree) |
+
+**Input:** B7′ (c)'s row tables `data/b7pc/2026-12-05-rows/` (the manifest's sha256 checked by the
+gate and the read); (c′)'s read `data/b7pcp/2026-12-05-read-r2/read.json` (code `8089e041ff28`);
+`b7pcpp_split.code_sha` hashes `b7pcpp_split.py` and `b7pcp_position.py`. The split doubles the
+strata (step 1000: 121 → 223, median 24 → 13 rows; 143000: 449 → 857, 16 → 8) and sets aside ≤ 2.3 %
+more rows as not separable.
+
+**The read** (self; X = kept − positional chance, delete-one-prompt jackknife t₆; C the chance):
+
+| step | (c′) X [CI] | split X [CI] | (c′) C | split C |
+|---|---|---|---|---|
+| 1000 | 0.43 [0.28, 0.58] | 0.43 [0.29, 0.57] | 0.08 | 0.08 |
+| 2000 | 0.26 [0.19, 0.34] | 0.28 [0.18, 0.37] | 0.23 | 0.21 |
+| 4000 | 0.21 [0.13, 0.29] | 0.22 [0.15, 0.29] | 0.40 | 0.39 |
+| 8000 | 0.19 [0.13, 0.24] | 0.19 [0.13, 0.24] | 0.26 | 0.26 |
+| 16000 | 0.19 [0.11, 0.26] | 0.20 [0.14, 0.26] | 0.36 | 0.31 |
+| 32000 | 0.20 [0.16, 0.24] | 0.21 [0.18, 0.25] | 0.29 | 0.26 |
+| 54000 | 0.19 [0.15, 0.24] | 0.20 [0.17, 0.24] | 0.30 | 0.26 |
+| 143000 | 0.25 [0.22, 0.28] | 0.26 [0.22, 0.30] | 0.34 | 0.31 |
+
+Prev reads as in (c′): beyond position at 1000–4000, not separable from 8000 (C ≥ 0.5).
+
+**What it established.** Position along the sequence does not account for self's excess: splitting
+each stratum at the median query position lowers the late chance by 0.03–0.05 and leaves X within
+0.015 of (c′)'s at every step. The fence (c′) named (a head whose offset profile changes along the
+sequence) is not what drives it, at the halves' resolution. GP-N's self rate sat at its bar (0.060
+against 0.061), so the gate passed narrowly.
+
+**Not established.** A profile that changes within a half; content over position (#461 finding 4's
+fence stands: two heads sharing a positional preference on the same queries still read "beyond");
+other prompts, rungs, 410m untied.
+
+**Parked:** none. Self's excess as content or a shared positional preference stays with S4′ (§7a),
+where (c′)'s close carried it. Re-run: the three commands in `b7pcpp_split.py`'s docstring (CPU,
+≈ 10 s).
+
 ## B7′ (c′) on one page (closed 2026-12-05)
 
 **Asked:** B7′ (c) found that from 16000 most kept partners at mid-depth are the token itself or
@@ -268,7 +316,7 @@ positional preference on the same tokens; position within the sequence; other pr
 | thread | at close |
 |---|---|
 | prev from 8000 (chance ≥ 0.5) | **dropped** (#463 finding 3): X is measurable there (0.15–0.18, intervals clear of 0) and the null holds on those cells read without the rule (0.052), but the frozen C ≥ 0.5 rule sets them aside and without it the plant has no positive control. Reading them needs a rule fixed afresh and a plant that does not move C, a new design |
-| position within the sequence (no bin) | **carried** (#463 finding 2) to ROADMAP's B7′ row as (c″), unscheduled: a coarse split (halves or quarters of i, strata hold 14–16 rows) fixed before its output, on the stored rows, CPU seconds; it is the confound that would push self's excess toward positional. 32-position bins (median 2 rows) were too fine; the valid-only E (within 0.04 of X) bounds only the validity part |
+| position within the sequence (no bin) | **done 2026-12-06 as (c″)** ("B7′ (c″) on one page": self's excess survives a median split). Was **carried** (#463 finding 2) to ROADMAP's B7′ row as (c″), unscheduled: a coarse split (halves or quarters of i, strata hold 14–16 rows) fixed before its output, on the stored rows, CPU seconds; it is the confound that would push self's excess toward positional. 32-position bins (median 2 rows) were too fine; the valid-only E (within 0.04 of X) bounds only the validity part |
 | self's excess: content or shared positional preference | **carried** to S4′ (§7a, its row) as a question for toys, where a head's role is known by construction |
 
 ## B7′ (c′) unit 1 (2026-12-05): do the offset-0/1 kept partners persist beyond the next head's profile?
