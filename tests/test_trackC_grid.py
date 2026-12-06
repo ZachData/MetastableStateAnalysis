@@ -19,10 +19,52 @@ def test_the_table_holds_a_value_per_step_and_depth():
     k = {name: v["value"] for name, v in json.loads(n.TABLE.read_text())["keys"].items()}
     assert tuple(k["lxs.steps"]) == n.GRID
     for key, depth in (("lxs.eff_rank", g.STATES), ("lxs.mass", g.STATES), ("lxs.de", g.STATES - 1),
-                       ("lxs.schur", g.BLOCKS)):
+                       ("lxs.schur", g.BLOCKS), ("lxs.schur_sc", g.BLOCKS), ("lxs.frac_rep", g.BLOCKS)):
         assert len(k[key]) == len(n.GRID) and all(len(row) == depth for row in k[key]), key
     assert k["lxs.a5_pass"] and k["lxs.a5_rel"] <= k["lxs.a5_tol"] and k["lxs.a5_V"] == k["s0.V"]
     assert all(0 <= m <= 1 for row in k["lxs.mass"] for m in row)
+    assert all(0 <= f <= 1 and (f * 1024).is_integer() for row in k["lxs.frac_rep"] for f in row)
+
+
+def test_the_size_correction_as_drawn():
+    """Blocked 116 (i) (b), checked against the record's own block sizes (/challenge-pr on #444):
+    the drawn ratio is log₁₀ schur_cond − ½ log₁₀(d₊/d₋); 46 cells flip sign, all within ±0.04;
+    blocks 1–23 at 256–2000 are negative; and the ½ leaves the size ratio in it (r > 0.95)."""
+    import numpy as np
+    rec = json.loads((g.OUT / "grid.json").read_text()) if (g.OUT / "grid.json").is_file() else None
+    if rec is None:
+        pytest.skip("the grid record is in the main tree's data/ only")
+    st = rec["steps"]
+    raw = np.array([rec["log10_schur"][str(s)] for s in st])
+    sc = np.array([rec["schur_size_corrected"][str(s)] for s in st])
+    L = np.log10(np.array([rec["schur_dims"][str(s)]["attract"] for s in st], float)
+                 / np.array([rec["schur_dims"][str(s)]["repulse"] for s in st], float))
+    assert np.allclose(sc, raw - 0.5 * L, rtol=0, atol=1e-12)
+    flips = np.sign(sc) != np.sign(raw)
+    assert flips.sum() == 46 and np.abs(raw[flips]).max() < 0.04
+    rows = [st.index(s) for s in (256, 512, 1000, 2000)]
+    assert np.all(sc[rows][:, 1:24] < 0)
+    assert np.corrcoef(sc.ravel(), L.ravel())[0, 1] > 0.95
+
+
+def test_the_share_of_repulsive_directions_as_drawn():
+    """Blocked 116′ (b): the panel's share is the Schur split's d₋ / (d₊ + d₋); flat at ½ (within
+    0.012) through step 128; above ½ in every block 1–23 at 256–2000; it correlates −0.979 with
+    log₁₀ schur_cond."""
+    import numpy as np
+    rec = json.loads((g.OUT / "grid.json").read_text()) if (g.OUT / "grid.json").is_file() else None
+    if rec is None:
+        pytest.skip("the grid record is in the main tree's data/ only")
+    st = rec["steps"]
+    F = np.array([rec["frac_repulsive"][str(s)] for s in st])
+    da = np.array([rec["schur_dims"][str(s)]["attract"] for s in st], float)
+    dr = np.array([rec["schur_dims"][str(s)]["repulse"] for s in st], float)
+    assert np.allclose(F, dr / (da + dr), rtol=0, atol=1e-12)
+    assert np.abs(F[: st.index(128) + 1] - 0.5).max() < 0.012
+    rows = [st.index(s) for s in (256, 512, 1000, 2000)]
+    assert np.all(F[rows][:, 1:24] > 0.5)
+    raw = np.array([rec["log10_schur"][str(s)] for s in st])
+    assert abs(np.corrcoef(raw.ravel(), F.ravel())[0, 1] + 0.979) < 0.001
 
 
 def _plant(tmp, monkeypatch, bump=0.0, v_known=None):

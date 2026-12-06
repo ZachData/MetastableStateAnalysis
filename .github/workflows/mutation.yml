@@ -1,4 +1,8 @@
-# mutation.yml — mutation testing of the e-value core (core/evalues.py).
+# mutation.yml — mutation testing of the e-value core (core/evalues.py) and its
+# emission layer (core/adjudication.py) and the sampled nulls its p-values come
+# from (core/nulls.py), both added 2026-12-02; and the two guards new runs write
+# through, core/records.py (refuse-on-empty) and core/train_guard.py (a refused
+# run stays refused), added 2026-12-03.
 #
 # The fast tiers say the tests pass; this says whether they would notice the
 # code being wrong. mutmut (pyproject.toml [tool.mutmut]) makes ~400 small
@@ -20,6 +24,14 @@ on:
   pull_request:
     paths:
       - "core/evalues.py"
+      - "core/adjudication.py"
+      - "core/nulls.py"
+      - "tests/test_core_nulls.py"
+      - "tests/test_nulls_tolerant.py"
+      - "core/records.py"
+      - "core/train_guard.py"
+      - "tests/test_core_records.py"
+      - "tests/test_core_train_guard.py"
       - "tests/test_core_evalues*.py"
       - "tests/test_core_adjudication.py"
       - "tools/mutation_check.py"
@@ -31,6 +43,14 @@ on:
     branches: [main]
     paths:
       - "core/evalues.py"
+      - "core/adjudication.py"
+      - "core/nulls.py"
+      - "tests/test_core_nulls.py"
+      - "tests/test_nulls_tolerant.py"
+      - "core/records.py"
+      - "core/train_guard.py"
+      - "tests/test_core_records.py"
+      - "tests/test_core_train_guard.py"
       - "tests/test_core_evalues*.py"
       - "tests/test_core_adjudication.py"
       - "tools/mutation_check.py"
@@ -51,7 +71,7 @@ permissions:
 
 jobs:
   mutation:
-    name: mutation — core/evalues.py
+    name: mutation — core/evalues.py, core/adjudication.py, core/nulls.py, core/records.py, core/train_guard.py
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

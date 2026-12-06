@@ -120,6 +120,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | S1 | `trackS_subspace/lit-S1.md` | Scan 2026-10-20, before S1's design froze (the shared-subspace atlas) |
 | S2 | `trackS_subspace/lit-S2.md` | Scan 2026-10-21, before S2's design froze (what rotation does) |
 | S4 | `trackS_subspace/lit-S4.md` | Scan 2026-11-08, literature and inventory before S4's design |
+| S4′ | `trackS_subspace/lit-S4p.md` | Scan 2026-12-05, before S4′'s design froze (inputs re-checked; circuit-timing and looped-model papers) |
 | Prompt library | `docs/lit-L.md` | Scan 2026-11-07, literature and sources |
 | Track N | `docs/lit-N.md` | Scan 2026-11-08, before N1's design |
 | Track C, C8 | `trackC_writeup/lit-C8.md` | Scan 2026-11-27, every row [S]: 2312.16903, 2309.14322, 2504.02507, 2502.02732, 2508.12837, 2506.13688, 1908.03265, 1910.04209 (§1, loss and grad-norm spikes); 2207.14484 (§2, adaptive EoS); 2402.11004 (§3); 2509.23024, 2602.15997 (§4). Findings and verdicts live there |
