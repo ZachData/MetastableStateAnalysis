@@ -345,7 +345,9 @@ def cmd_read(a) -> int:
     rec = {"code": code_sha(), "rows": str(rows_dir), "gate": str(a.gate), "prompts_hash": prompts_hash(),
            "family": list(FAMILY), "beside": list(BESIDE), "steps": steps, "summary": summaries(steps)}
     rec["rows_per_step"] = {str(x["step"]): x["rows"] for x in steps}
-    write_record(Path(a.out) / "read.json", rec, require=("rows_per_step", "summary"))
+    rec["separable_per_step"] = {str(x["step"]): x["separable"] for x in steps}
+    # summaries are strings and "too few" readings hold null by choice 5, so the counts are required
+    write_record(Path(a.out) / "read.json", rec, require=("rows_per_step", "separable_per_step"))
     print(json.dumps(rec["summary"], indent=1))
     return 0
 
