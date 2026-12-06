@@ -50,3 +50,23 @@ def test_a_numbered_bold_inside_an_item_is_not_a_new_item():
     new, moved, _ = state_slim.split_blocked(lines)
     assert moved == ["169. *(Decided (d).)* Options: (c) tier 1. **D4, order:** (a) or (b)."]
     assert "D4" not in "\n".join(new) and "170. **Open.**" in "\n".join(new)
+
+
+def test_items_chained_after_a_closed_stub_are_split_and_open_ones_stay():
+    """2026-12-03: this line shape moved the open items 208 and 210 out of STATE whole."""
+    lines = ["## Blocked on the user",
+             "205. *(Decided (a); text: `log`.)* 206. *(Decided (a); text: `log`.)* "
+             "208. **P-AB1 counts twice (yours).** Options (a), (b). 210. **What next?** (a) or (b).",
+             "", "## Open PRs and branches"]
+    new, moved, _ = state_slim.split_blocked(lines)
+    assert [m.split(".")[0] for m in moved] == ["205", "206"]
+    body = "\n".join(new)
+    assert "208. **P-AB1" in body and "210. **What next?**" in body
+
+
+def test_a_decided_item_carrying_an_open_one_is_refused():
+    lines = ["## Blocked on the user",
+             "209. *(Decided (b).)* Context. 210. **What next?** (a) or (b).",
+             "", "## Open PRs and branches"]
+    with pytest.raises(SystemExit, match="REFUSE: item 209"):
+        state_slim.split_blocked(lines)
