@@ -297,3 +297,24 @@ search-summary level; B7's, B7′'s and B7′ (c)'s scans (above) are not repeat
 | the absence | the null arm permutes l + 1 offsets within (stratum, bin), the multiset kept |
 
 Not read: all beyond search summaries; cited at that level.
+
+# B7′ (d), the newline sink and M1's β — scan at opening (2026-12-05)
+
+Trigger 1 (B7′ (d) opens; precedes `design-B7pd.md`'s freeze). One web search (2026-12-05),
+search-summary level; the earlier B7 scans (above) are not repeated.
+
+| source | finding | bearing on B7′ (d) |
+|---|---|---|
+| 2410.10781 (When attention sink emerges, ICLR 2025; summary) | sinks act like key biases: they take attention without contributing value; tied to softmax normalisation | why a sink can distort a temperature fit: M1 explains the sink's mass with β and the offset bins, so dropping it is the natural test |
+| 2402.17762 (massive activations; summary) | the first token and the first period or newline can carry massive activations and act as sinks | the newline as the sink on the code and LaTeX prompts is a known pattern, not a quirk of these prompts |
+| 2507.16018 (artifacts and sinks in ViTs; summary) | masking a sink lets other tokens grow into substitutes | a fence: dropping keys post hoc does not show what the model would do without the sink; (d) re-fits the stored rows only |
+| search: masking a sink and renormalising before a fit | none found | the drop-and-renormalise with a random-drop control is ours (math check) |
+
+## What changes in the design
+
+| from | change |
+|---|---|
+| 2410.10781 | the fence "not why M1 reads a large sink as negative β" names the key-bias reading |
+| 2507.16018 | the drop is on stored attention only; no forward pass with the sink removed |
+
+Not read: all beyond search summaries; cited at that level.
