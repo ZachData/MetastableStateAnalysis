@@ -59,6 +59,7 @@ def test_stability_rule():
 def test_ckpt_grid():
     g = tr.ckpt_grid(75000)
     assert g[:27] == list(range(27)) and 14146 in g and 75000 in g and 600 in g and g == sorted(set(g))
+    assert tr.ckpt_grid(40000)[-1] == 40000 and 39900 in tr.ckpt_grid(40000)
 
 
 def test_init_loss_closed_form():

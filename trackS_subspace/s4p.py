@@ -40,6 +40,7 @@ NULL_MAX = 0.05                   # placed: (3) null, D_t on the fresh inits (de
 P_MIN = 0.1                       # placed: "no rise" below this peak (design-S4p.md)
 N_INIT = 3
 DRY_ARM = "R2"
+R2_UNSAVED = (0,)                 # the L-series saves no step-0 checkpoint (S4's grid starts at 1)
 
 
 class S4pRefused(RuntimeError):
@@ -115,14 +116,18 @@ def unit_drops(hs: Sequence[np.ndarray], rng: np.random.Generator) -> dict:
     from trackC_writeup import c2_seeds as cs
     base = cs._drops(hs)["u"]
     b = s4.b_units(hs, DOSES, rng)
-    return {"base": base, "planted": {f"{x:g}": b["plants"][f"{x:g}"] for x in DOSES}}
+    return {"base": base, "planted": {f"{x:g}": b["plants"][f"{x:g}"] for x in DOSES}, "move": b["move"]}
 
 
 def cell_from_units(units: Dict[str, dict], t: int, null_rate: float) -> dict:
     items = sorted(units)
     base = [units[p]["base"][t] for p in items]
     planted = {x: [units[p]["planted"][f"{x:g}"][t] for p in items] for x in DOSES}
-    return gate_cell(base, planted, null_rate)
+    out = gate_cell(base, planted, null_rate)
+    # beside (#466 finding 5): the layer's own displacement, plant B's dose unit, so a read date's
+    # smallest seen dose can be set against how far the layer actually moves the tokens
+    out["move_median"] = float(np.median([units[p]["move"][t] for p in items]))
+    return out
 
 
 # ---------------------------------------------------------------- the dry run on R2
@@ -154,23 +159,34 @@ def dryrun(a) -> int:
     items = _items(r, texts)
     r.texts = {p: texts[p] for p in items}
     L = s4.n_layers(arm)
-    grid = list(s4.grid(arm))
+    if a.grid == "full":                 # the design's grid steps: the run's own checkpoint grid (#466 finding 3)
+        from trackS_subspace.s4p_train import ckpt_grid
+        grid = [x for x in ckpt_grid(75000) if x not in R2_UNSAVED]
+    else:
+        grid = list(s4.grid(arm))        # S4's thinned toy grid (the first dry run's; beside)
     if a.limit:
         grid = grid[:a.limit]
     null_units = [_units_at(r, None, k, 10_000 + k) for k in range(N_INIT)]
     null_rate = [drop_rate([u[p]["base"][t] for u in null_units for p in items]) for t in range(L)]
     null_each = [[drop_rate([u[p]["base"][t] for p in items]) for u in null_units] for t in range(L)]
+    rule = {"open_min": OPEN_MIN, "seen_share": SEEN_SHARE, "doses": list(DOSES), "dose_max": DOSE_MAX,
+            "null_max": NULL_MAX, "p_min": P_MIN, "n_init": N_INIT}
+    key = {"code": code_sha(), "rule": rule, "null_rate": null_rate, "items": items, "library_hash": lhash}
     cells: Dict[int, List[dict]] = {}
     for s in grid:
         f = out / "dry_steps" / f"step{s}.json"
-        if f.exists():
+        if f.exists():                   # reused only if written by this code, rule, null and items (#466 finding 2)
             import json
-            cells[s] = json.loads(f.read_text())["cells"]
+            old = json.loads(f.read_text())
+            bad = [k for k in key if old.get(k) != key[k]]
+            if bad:
+                raise S4pRefused(f"{f} was written under another {bad}: use a fresh --out")
+            cells[s] = old["cells"]
             continue
         u = _units_at(r, s, None, s)
         cells[s] = [cell_from_units(u, t, null_rate[t]) for t in range(L)]
-        write_record(f, {"step": s, "rates": [c["rate"] for c in cells[s]], "cells": cells[s],
-                         "items": items}, require=["rates"],
+        write_record(f, {"step": s, "rates": [c["rate"] for c in cells[s]], "cells": cells[s], **key},
+                     require=["rates"],
                      allow_constant={"rates": "one value per transition; two may be equal"})
         print(f"step {s}: " + "; ".join(f"t{t} D {c['rate']:.2f} open {c['open']} seen {c['dose_seen']} "
                                         f"{'gated' if c['gated'] else 'refused ' + ','.join(c['fails'])}"
@@ -181,13 +197,20 @@ def dryrun(a) -> int:
         reading[t]["gated_steps"] = [s for s in grid if cells[s][t]["gated"]]
         reading[t]["fails_by_condition"] = {c: sum(c in cells[s][t]["fails"] for s in grid)
                                             for c in ("open", "seen", "null")}
+    for t in range(L):
+        for kind in ("rise", "fall"):
+            d = reading[t][kind]
+            if d.get("gated_at") is not None:
+                c = cells[d["gated_at"]][t]
+                d["dose_seen"], d["move_median"] = c["dose_seen"], c["move_median"]
     go = reading[1]["rise"]["status"] == "read"
     res = {"code": code_sha(), "design": "trackS_subspace/design-S4p.md 'Units and budget' U1 (dry run)",
            "post_hoc": "R2's V was read in S4 (U1b, U2): these dates are not findings",
            "arm": arm, "library_hash": lhash, "items": items, "n_items": len(items),
-           "beside_items": [p for p in texts if p not in items], "grid": grid, "rel_tol": REL_TOL,
-           "rule": {"open_min": OPEN_MIN, "seen_share": SEEN_SHARE, "doses": list(DOSES), "dose_max": DOSE_MAX,
-                    "null_max": NULL_MAX, "p_min": P_MIN, "n_init": N_INIT},
+           "beside_items": [p for p in texts if p not in items], "grid": grid, "grid_kind": a.grid,
+           "rel_tol": REL_TOL, "rule": rule,
+           "seen_at_dose1_when_open": {str(t): [cells[s][t]["turned"]["1"] for s in grid if cells[s][t]["open"]]
+                                       for t in range(L)},
            "null_rate": null_rate, "null_rate_each_init": null_each,
            "series": {str(t): [cells[s][t]["rate"] for s in grid] for t in range(L)},
            "reading": {str(t): v for t, v in reading.items()}, "go": go,
@@ -210,6 +233,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("cmd", choices=("dryrun",))
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0, help="first N grid steps only (a QUICK slice)")
+    ap.add_argument("--grid", choices=("full", "toy"), default="full")
     a = ap.parse_args(argv)
     return {"dryrun": dryrun}[a.cmd](a)
 

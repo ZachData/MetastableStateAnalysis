@@ -28,6 +28,8 @@ documents) and the induction probe (`s4.induction_scores`) go to `log.jsonl`. Th
     python -m trackS_subspace.s4p_train train --arm Tu2 --loss plain --seed 0 --steps 75000 --run <dir>
     python -m trackS_subspace.s4p_train share --seed 0             # Hapax's masked share on the stream
     python -m trackS_subspace.s4p_train theta --arm Tu4            # 50 timed steps after 10 discarded
+    python -m trackS_subspace.s4p_train known --arm Tu2 --seed 0 --out <dir>   # known answers (i)–(iii)
+    HF_HOME=… python -m trackS_subspace.s4p_train fwdcheck --out <dir>         # (v): R2 through the training path
 """
 from __future__ import annotations
 
@@ -57,7 +59,7 @@ class TrainArgsRefused(RuntimeError):
 
 
 def ckpt_grid(steps: int) -> List[int]:
-    g = {0} | set(range(1, 27)) | set(s4.LOG_GRID) | set(range(300, steps + 1, 300))
+    g = {0, steps} | set(range(1, 27)) | set(s4.LOG_GRID) | set(range(300, steps + 1, 300))   # the last step too (#466 finding 4)
     return sorted(x for x in g if x <= steps)
 
 
@@ -244,7 +246,7 @@ def train(a) -> int:
             keep = ~random_mask((BATCH, CTX - 1), a.drop, a.seed, s, device)
         logits = fwd_train(expand(params, a.arm), x)
         loss, _ = loss_of(logits, x, keep)
-        lv = float(loss)
+        lv = float(loss.detach())
         if not math.isfinite(lv):
             mark_refused(run, first_bad=s, reason="non-finite loss")
             raise TrainRefused(f"{run}: non-finite loss at step {s}")
@@ -358,6 +360,52 @@ def known(a) -> int:
     return 0
 
 
+FWD_STEPS = (946, 14146, 75000)     # R2: transition 1's rise, induction's date, the end
+FWD_LOSS_TOL, FWD_GRAD_TOL = 1e-5, 1e-4   # placed 2026-12-06 before the first run (#466 finding 1)
+
+
+def fwdcheck(a) -> int:
+    """Known answer (v) (#466 finding 1): the training path on trained weights. At R2's FWD_STEPS,
+    on 4 pool sequences of 1024 tokens (seed 0's first batch), `fwd_train` (SDPA) against
+    `s4.toy_forward`: the loss (relative difference ≤ FWD_LOSS_TOL) and each parameter's gradient
+    (‖g_train − g_ref‖ / ‖g_ref‖ ≤ FWD_GRAD_TOL). R2's loss on our data is recorded beside."""
+    from core.records import write_record
+    torch, device = _setup()
+    x = Stream(0).batch(1, device)[:4]
+    keep = torch.ones(4, CTX - 1, dtype=torch.bool, device=device)
+    rows = {}
+    for st in FWD_STEPS:
+        w0, _ = s4.toy_load("R2", st, device)
+        out = {}
+        for name, f in (("train", fwd_train), ("ref", lambda w, ids: s4.toy_forward(w, ids)[2])):
+            w = {k: v.clone().requires_grad_(True) for k, v in w0.items()}
+            loss, _ = loss_of(f(w, x), x, keep)
+            g = torch.autograd.grad(loss, list(w.values()))
+            out[name] = (float(loss.detach()), dict(zip(w, g)))
+        lt, gt = out["train"]
+        lr_, gr = out["ref"]
+        # b_K's exact gradient is 0 (q_i·b_K is constant over keys j; softmax ignores a row shift:
+        # s4p_shortformer_split fact 2), so its relative difference divides rounding by rounding.
+        # Placed after the first run read 3–17 there: b_K is read as ‖g‖ / ‖g_total‖ ≤ FWD_GRAD_TOL
+        # on both paths; every other tensor by its relative difference.
+        tot = float(torch.sqrt(sum((g ** 2).sum() for g in gr.values())))
+        bk = {k: max(float(gt[k].norm()), float(gr[k].norm())) / tot for k in gr if k.endswith("b_K")}
+        rel = {k: float((gt[k] - gr[k]).norm() / gr[k].norm()) for k in gr if not k.endswith("b_K")}
+        worst = max(rel, key=rel.get)
+        rows[str(st)] = {"loss_train": lt, "loss_ref": lr_, "loss_rel": abs(lt - lr_) / abs(lr_),
+                         "grad_rel_max": rel[worst], "grad_rel_worst": worst, "grad_rel": rel,
+                         "b_K_over_total": bk,
+                         "ok": abs(lt - lr_) / abs(lr_) <= FWD_LOSS_TOL and rel[worst] <= FWD_GRAD_TOL
+                         and max(bk.values()) <= FWD_GRAD_TOL}
+        print(st, {k: v for k, v in rows[str(st)].items() if k != "grad_rel"}, flush=True)
+    rec = {"code": s4.code_sha(), "trainer_sha": _sha(), "steps": list(FWD_STEPS), "tokens": [4, CTX],
+           "tol": {"loss": FWD_LOSS_TOL, "grad": FWD_GRAD_TOL}, "rows": rows,
+           "ok": all(r["ok"] for r in rows.values()), "device": torch.cuda.get_device_name(0)}
+    write_record(Path(a.out) / "fwdcheck.json", rec, require=["rows"])
+    print("ok", rec["ok"])
+    return 0
+
+
 def load_ckpt(run: Path, step: int, device) -> Dict[str, "object"]:
     """A reader's weights at ``step`` (refused unless the run's clean segments cover it)."""
     import torch
@@ -381,7 +429,7 @@ def stability(log_rows: Sequence[dict]) -> dict:
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("cmd", choices=("train", "share", "theta", "known"))
+    ap.add_argument("cmd", choices=("train", "share", "theta", "known", "fwdcheck"))
     ap.add_argument("--arm", choices=tuple(ARMS), default="Tu4")
     ap.add_argument("--loss", choices=LOSSES, default="plain")
     ap.add_argument("--seed", type=int, default=0)
@@ -393,7 +441,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--run")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
-    return {"train": train, "share": share, "theta": theta, "known": known}[a.cmd](a)
+    return {"train": train, "share": share, "theta": theta, "known": known,
+            "fwdcheck": fwdcheck}[a.cmd](a)
 
 
 if __name__ == "__main__":
