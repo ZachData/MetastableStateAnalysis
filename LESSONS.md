@@ -567,6 +567,16 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
+  mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
+  (`mutants/claims/adjudications/T-OK1.json`). From then on the real-ledger test failed for every
+  later mutant it covered, so those mutants read "killed" whatever they changed: 23
+  `load_adjudications` mutants, among them dropping the sort keys its own comments call
+  load-bearing. The tally (609/626) looked clean, and so did `mutation_check`. A fresh-context
+  review found it by noticing an accepted-elsewhere encoding mutant reported killed here. Rule:
+  **a mutation run's harness must not let one mutant change another's tests' inputs. Tests get a
+  scratch default for every shared path a mutant could write to, and the checker fails on stray
+  files there.**
 - 2026-11-27, C8 U2 (`status-C.md` "C8 unit 2"; `design-C8.md` "U2 as frozen"): three parts of the
   design's sharpness instrument did not hold when tried before any λ, and none would have refused.
   (1) The design's power iteration, shifted to find the top *algebraic* eigenvalue, came back 4 %
@@ -1232,6 +1242,15 @@ the user asked why PR CI was so fast. The tests passed once run (770 passed,
 1 skipped, 176 s, CPU torch 2.14, cloud container, 2026-09-29). Fixed: a `deps` job in
 `ci.yml` on every push, the nightly step runs `!cancelled()`, `status.sh`
 falls back to the public API and exits 1 when it cannot see.
+
+2026-12-03: **#426–#436 sat in conflict with `main` after #422 merged, so none of them got a
+pull_request run.** GitHub starts no PR workflow for a conflicting branch. The push-triggered CI
+stayed green and `status.sh` printed only titles, so the Mutation workflow's last run was at
+#434's first commit, and #435's and #436's mutation counts (on the code that computes p-values)
+were local only. Found by `/challenge-pr` on #436, finding 1. STATE's hazards line already said
+to merge `main` into a conflicting branch, but nothing showed the conflict. Fixed: the stack was
+merged up from #426 (all clean after STATE's byte cap), and `status.sh` prints a "not mergeable"
+line. Rule: **after any merge to `main`, start step 2's "not mergeable" line is read as red.**
 
 2026-10-23: **#261 was red in the deps tier from its first push, through `/challenge-pr` and
 CodeRabbit.** Unit 5b added `fig5_count.svg`; `tests/test_trackC_figures.py` (marked `deps`)
@@ -2695,6 +2714,15 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (`core/nulls.py` under mutation testing, #434, `/challenge-pr` finding 1): to kill
+  the two-sided branch's mutants, #434 pinned `p_from_null(..., "two-sided")`'s output on a
+  five-draw null. The function centred on the draws' median, which is not exchangeable with the
+  observation, so it was anti-conservative (P(p ≤ 0.2) = 0.29 at n = 4). The test froze that as
+  correct, and its author saw nothing wrong, because a mutation test asks "does the suite notice a
+  change?", not "is the current output right?". Rule: **before a test pins a statistical
+  function's output, check the guarantee its docstring claims (here, validity under
+  exchangeability) on a case where the answer is known; pin that, not the value it happens to
+  return.** (`tools/math_checks/two_sided_centre.py`; fixed in `claude/nulls-two-sided`.)
 - 2026-12-02 (C8's numbers, #430, `/challenge-pr` finding 1): #428 and #429 described the late
   rise as "more after larger overshoots", from B_K↑ 0.37 > BKM, BKX ≈ 0.17 > BKL 0.06. But BKM,
   BKX and BKL are the same size, so the second step is early against late, not size. Two reviews
