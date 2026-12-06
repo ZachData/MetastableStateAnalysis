@@ -105,16 +105,19 @@ packages = [
 # ---------------------------------------------------------------------------
 # Scope: the e-value core, which carries the Type-I guarantee every registered
 # prediction is scored under, and the emission layer that writes and replays
-# its ledger (core/adjudication.py, added 2026-12-02). A surviving mutant is a change to that code the
+# its ledger (core/adjudication.py) and the sampled nulls its p-values come
+# from (core/nulls.py), both added 2026-12-02. A surviving mutant is a change to that code the
 # tests would not notice.
 [tool.mutmut]
 source_paths = ["core"]
-only_mutate = ["core/evalues.py", "core/adjudication.py"]
+only_mutate = ["core/evalues.py", "core/adjudication.py", "core/nulls.py"]
 pytest_add_cli_args_test_selection = [
     "tests/test_core_evalues.py",
     "tests/test_core_evalues_average.py",
     "tests/test_core_adjudication.py",
     "tests/test_core_evalues_contract.py",
+    "tests/test_core_nulls.py",
+    "tests/test_nulls_tolerant.py",
 ]
 also_copy = ["tests", "tools", "claims", "pytest.ini"]
 # The mutated copy imports mutmut's trampoline at module scope, which the

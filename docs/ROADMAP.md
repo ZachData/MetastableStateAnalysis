@@ -624,7 +624,8 @@ proposed, not decided.
 27. **After C8's numbers: what next?** (`STATE.md` Blocked 201, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: the paragraph made ready for `paper_check`.**
 28. **After C8's paragraph: what next?** (`STATE.md` Blocked 202, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: `c8pn`'s three harness holes closed.**
 29. **After the harness holes: what next?** (`STATE.md` Blocked 203, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: `core/adjudication.py` under mutation testing (the count: STATE's mutation line).**
-30. **After adjudication's mutants: what next?** (`STATE.md` Blocked 204, proposed 2026-12-02.)
+30. **After adjudication's mutants: what next?** (`STATE.md` Blocked 204, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: `core/nulls.py` under mutation testing.**
+31. **After the nulls' mutants: what next?** (`STATE.md` Blocked 205, proposed 2026-12-02.)
 
 ## 11. What each phase gives the plan
 

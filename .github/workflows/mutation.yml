@@ -1,5 +1,6 @@
 # mutation.yml — mutation testing of the e-value core (core/evalues.py) and its
-# emission layer (core/adjudication.py, added 2026-12-02).
+# emission layer (core/adjudication.py) and the sampled nulls its p-values come
+# from (core/nulls.py), both added 2026-12-02.
 #
 # The fast tiers say the tests pass; this says whether they would notice the
 # code being wrong. mutmut (pyproject.toml [tool.mutmut]) makes ~400 small
@@ -22,6 +23,9 @@ on:
     paths:
       - "core/evalues.py"
       - "core/adjudication.py"
+      - "core/nulls.py"
+      - "tests/test_core_nulls.py"
+      - "tests/test_nulls_tolerant.py"
       - "tests/test_core_evalues*.py"
       - "tests/test_core_adjudication.py"
       - "tools/mutation_check.py"
@@ -34,6 +38,9 @@ on:
     paths:
       - "core/evalues.py"
       - "core/adjudication.py"
+      - "core/nulls.py"
+      - "tests/test_core_nulls.py"
+      - "tests/test_nulls_tolerant.py"
       - "tests/test_core_evalues*.py"
       - "tests/test_core_adjudication.py"
       - "tools/mutation_check.py"
@@ -54,7 +61,7 @@ permissions:
 
 jobs:
   mutation:
-    name: mutation — core/evalues.py, core/adjudication.py
+    name: mutation — core/evalues.py, core/adjudication.py, core/nulls.py
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
