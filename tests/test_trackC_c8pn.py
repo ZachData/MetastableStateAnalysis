@@ -161,3 +161,110 @@ def test_readers_call_readable_before_reading(tmp_path, monkeypatch):
         cn.per_item_S(tmp_path / "nowhere", "BKL_R", ["k"], ["0.0001"], {})
     with pytest.raises(tg.TrainRefused):
         co.counts(tmp_path / "nowhere", "code", tmp_path / "BKL_R", "BKL_R", [], ["0.0001"])
+
+
+def test_a_flat_plateau_in_a_96_update_arm_is_a_known_miss():
+    """CodeRabbit on #439: the running-median detector cannot refuse a flat high tail once the tail
+    is half the window, so a 96-update arm can never reach its run of 50. Pinned as a known limit
+    (ROADMAP §8 C8′'s harness list); the three finished arms peak at ≤ 1.28× their first 16
+    updates' median and end near their minimum (`status-C.md` "CodeRabbit across #427–#441")."""
+    from trackC_writeup import c8pn_train as nt
+    assert nt.first_bad([1.0] * 16 + [10.0] * 80, 256) is None
+
+
+def test_records_needs_a_known_answer_under_todays_producers(tmp_path, monkeypatch):
+    """ka.json carries deps(); records refuses one made under other producers (CodeRabbit on #433,
+    #439, #441), and one from before ka recorded deps."""
+    import json
+    import types
+    from trackC_writeup import c8pn as cn
+    args = types.SimpleNamespace(out=str(tmp_path), arms=["BKM"], root=None)
+    (tmp_path / "ka.json").write_text(json.dumps({"code": cn.code_sha()}))
+    with pytest.raises(cn.C8pnRefused, match="producers"):
+        cn.records(args)
+    (tmp_path / "ka.json").write_text(json.dumps({"code": cn.code_sha(),
+                                                  "deps": {**cn.deps(), "core/metrics.py": "older"}}))
+    with pytest.raises(cn.C8pnRefused, match="producers"):
+        cn.records(args)
+
+
+def test_use_root_moves_only_the_new_arms(tmp_path, monkeypatch):
+    from trackC_writeup import c8pn as cn
+    monkeypatch.setattr(cn, "CKPT", dict(cn.CKPT))
+    before = dict(cn.CKPT)
+    cn.use_root(None)
+    assert cn.CKPT == before
+    cn.use_root(str(tmp_path))
+    for a in rn.ARMS_NEW:
+        assert cn.CKPT[a] == tmp_path.resolve() / a
+    for a in ("BKM", "BKX", "BKL"):
+        assert cn.CKPT[a] == before[a]
+
+
+def test_raw_records_are_written_whole(tmp_path):
+    import json
+    from trackC_writeup import c8pn as cn
+    f = tmp_path / "records" / "BKM" / "step320_k.json"
+    cn._write_raw(f, {"e1c": [1.0, 2.0]})
+    assert json.loads(f.read_text()) == {"e1c": [1.0, 2.0]}
+    assert not list(f.parent.glob("*.tmp"))
+
+
+def test_c8po_refuses_records_made_under_other_producers(tmp_path, monkeypatch):
+    """CodeRabbit on #435: a dependency change that kept every six-state S could move the shared-step
+    counts; producers() now refuses when READ_DEPS differ from the pinned producers'."""
+    import hashlib
+    import json
+    from trackC_writeup import c8po as co
+    monkeypatch.setattr(co, "DATA", tmp_path)
+    now = co.read_deps()
+    recs = {}
+    for rel, made in ((rn.U1C, {**now}), (co.N1, {**now, "core/metrics.py": "older"})):
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps({"deps": made}))
+        recs[rel] = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+    monkeypatch.setattr(rn, "U1C_SHA", recs[rn.U1C])
+    monkeypatch.setattr(co, "N1_SHA", recs[co.N1])
+    with pytest.raises(co.C8poRefused, match=r"\(n1\)'s records were made under producers"):
+        co.producers()
+
+
+def test_an_interrupted_raw_write_leaves_no_record(tmp_path, monkeypatch):
+    """A stop between the write and the rename leaves only a ``.tmp``, which the cache check never
+    reads (/challenge-pr on #442, finding 3)."""
+    import os
+    from trackC_writeup import c8pn as cn
+    f = tmp_path / "records" / "BKM" / "step320_k.json"
+
+    def stop(*a):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(os, "replace", stop)
+    with pytest.raises(KeyboardInterrupt):
+        cn._write_raw(f, {"e1c": [1.0]})
+    assert not f.exists() and f.with_suffix(".tmp").exists()
+
+
+def test_c8po_reads_the_new_arms_where_n1_found_them(tmp_path, monkeypatch):
+    """producers() takes each (n1) arm's root from the pinned reading's `ckpt` (#442, finding 1)."""
+    import hashlib
+    import json
+    from trackC_writeup import c8po as co
+    monkeypatch.setattr(co, "DATA", tmp_path)
+    now = co.read_deps()
+    S = {k: [0] for k in rn.TAUS}
+    u = {"deps": now, "S": {a: S for a in rn.ARMS_REUSED}, "inputs": {"library_hash": "h"}, "gated": list(rn.TAUS)}
+    n = {"deps": now, "code": "c", "S": {a: S for a in rn.ARMS_RECORD},
+         "ckpt": {a: str(tmp_path / "elsewhere" / a) for a in rn.ARMS_RECORD}}
+    shas = {}
+    for rel, body in ((rn.U1C, u), (co.N1, n)):
+        p = tmp_path / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(body))
+        shas[rel] = hashlib.sha256(p.read_bytes()).hexdigest()[:12]
+    (tmp_path / rn.U1C).parent.joinpath("inputs.json").write_text(json.dumps({"code": "u"}))
+    monkeypatch.setattr(rn, "U1C_SHA", shas[rn.U1C])
+    monkeypatch.setattr(co, "N1_SHA", shas[co.N1])
+    arms = co.producers()["arms"]
+    for a in rn.ARMS_NEW:
+        assert arms[a][2] == tmp_path / "elsewhere" / a
