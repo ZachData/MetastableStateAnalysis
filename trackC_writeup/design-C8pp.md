@@ -10,7 +10,7 @@ the rules and reader before any (p) record.
 ## What it is for
 
 C8 says a large early movement sets off the transient; C8′ never asked how large. On the third order
-the excess over the twin, summed over +32, +48, +64, +96 (S below), is 0.54 per item at 1.4227 × peak
+the excess over the twin, summed over +32, +48, +64, +96 (S below), is 0.53 per item at 1.4227 × peak
 (BKM_3) and 2.33 at 1.5054 (BKup_3) (`status-C.md` "C8′ (n2) on one page", τ 9.61e-5): a 6 % larger
 step, four times the excess. (p) asks where in that range the rise sits, and whether it continues
 above 1.5054. The answer bears on the paper's "large enough" (C8, P-SCH10) and on whether the M arm,
