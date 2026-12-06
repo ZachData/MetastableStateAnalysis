@@ -63,6 +63,49 @@ where it hits S_q (keys outside S_q).
 `B7_CODE`, the 252 file hashes equal to that gate's, and B7's 18 step records (`B7_READ`) present
 at `B7_CODE` with the same hashes.
 
+**Unit 1b, the reserve (Blocked 115 (b), the user's, 2026-12-04; `design-B7p.md` "Unit 1b"),
+fixed before the re-gate's output:**
+(17) R2's floor: a key qualifies only when it qualifies (R2's share in a head with ≥ SINK_MIN
+condensed rows) in heads of ≥ SINK_LAYERS different layers of the prompt *within one pass*. A key
+held in one layer is recorded under `floored` with its heads and pass, not dropped; it can still
+qualify at a later pass if, after drops, it holds in ≥ 2 layers. Placed after seeing 143000's S_q
+(unit 1's G8), one step, no sink-excluded cell; 2000 not looked at.
+(18) Every prompt carries a sink in G10–G14 (`LIGHT` "sink"): each of the five non-heavy prompts
+has its own key (drawn from KEY_RANGE per prompt) in layers 7–20, every head, membership share
+s_{q,h} ~ U(SINK_S["light"]) per (layer, head), on the same 0.8 membership chain and the same
+hidden / pure split as the heavy prompts. Their non-sink rows in 7–20 are condensed on content
+when u ≥ 1 − LIGHT_COND (the top of the chain, disjoint from u < s since s ≤ ½), else diffuse.
+The heavy prompts are unchanged. The share ¼–½ is placed: "above R2" (¼) and below the heavy
+prompts' 0.5; on a light prompt it puts about 0.77–0.91 of its condensed rows on its key and
+condenses about a third to a half of its rows, so the two heavy prompts carry most rows, as the
+check `check5` saw on real attention (the five carry about 10–25 % of B7's mid-depth joint rows).
+G14's light prompts are G10's (it is "G10, but" for the heavy prompts only).
+(19) The sub-threshold light key is G15's only (`LIGHT` "sub"; its rows drawn as in choice 6 from
+the diffuse rest). G10h (`LIGHT` "none") is the frozen G10 plant without that key: two heavy
+prompts, five with content only; no pass condition (the concentration effect), recorded beside
+with B7's instrument with and without the drop.
+(20) G13 runs B7's instrument without the drop on every plant (full rows) and records the share
+of read cells described other than "rerouting" (its positive control; no pass condition on it).
+(21) G11 and G12 at the minimum entry: every cell read at each sink step, and the cells failing
+the arm's per-cell condition at most G7_MAX of the read cells pooled over the 3 sink steps
+(`cell_ok`: G11 "frozen across depth" with P ≥ 0.99, N1 ≥ 0.99, P − N0 ≥ 0.9; G12 "depth-local
+persistence" with r in G3's minimum-entry band). Loosened after unit 1's failure whose cause is
+not shown (one G12 cell at 512); recorded so. Full rows keep B7's strict conditions. B7's strict
+check at the minimum entry is recorded beside.
+(22) Unit 2's beside columns added before the re-gate (the read refuses on another code hash):
+(i) the frozen rule (no floor, SINK_LAYERS 1) run beside: its S_q, the keys it adds, those held
+in one head, and every cell whose description it changes; (ii) per cell, each prompt's P, N0 and
+joint rows at its entering heads and h* (the sample, row 0), and the count of prompts holding
+joint rows.
+
+**After unit 1b (2026-12-05, unit 2's read crashed at step 512; `design-B7p.md` "Unit 1c"):**
+(23) A cell with ≥ MIN_HEADS entering heads and no distant layer read takes N1 as NaN, as B7's
+`cells` does (`_far` returns None there, and the cell's `N1` indexed it). The description was
+already B7's ("not read", "no distant layer read", unless P − N0 reads it first). Every path that
+ran before is unchanged; the re-gate on this code is compared with unit 1b's `gate.json`.
+The gate's constants record the per-arm light mode as `LIGHT_MODE` and the light share and its
+sub-threshold range as `LIGHT_COND_SUB` (#454's `/challenge-pr`, finding 4: two `LIGHT` keys).
+
 NUMERICS: stored attention (float32) cast to float64 on the GPU; histograms and N0's per-draw
 numerators and denominators in float32 (integer counts below 2^24, TF32 off, so exact); c_i, its
 sums and every statistic in float64. CPU allowed (argmax and counting).
@@ -99,13 +142,15 @@ B7_READ = DATA / "b7/2026-10-25-unit2"
 SINK_FRAC = 0.25                           # design R2 (placed)
 SINK_MIN = MIN_JOINT                       # design R2 (placed; B7's MIN_JOINT)
 SINK_PASSES = 3                            # design R5 (placed)
+SINK_LAYERS = 2                            # Blocked 115 (b): R2's floor, ≥ 2 layers (choice 17)
 NEAR_LO = 0.125                            # design beside 6: the near-miss band [1/8, 1/4)
 FRAC_BESIDE = (0.125, 0.5)                 # design beside 3
 MIDDLE = tuple(range(7, 20))               # cells 7 → 8 … 19 → 20
 KEY_RANGE = (10, 54)                       # design (gate): B7's real sinks at 10–54
 A_LAYERS, B_LAYERS, B2_LAYERS = tuple(range(7, 21)), tuple(range(9, 13)), tuple(range(14, 21))
 LIGHT_LAYERS = A_LAYERS
-SINK_S = {"full": (0.5, 0.95), "sparse": (0.3, 0.6), "leak": (0.10, 0.20)}   # design G10, G14, G15
+SINK_S = {"full": (0.5, 0.95), "sparse": (0.3, 0.6), "leak": (0.10, 0.20),   # design G10, G14, G15
+          "light": (0.25, 0.5)}           # unit 1b: the five non-heavy prompts' own sink (choice 18)
 SPARSE_HEADS = (3, 6)                      # design G14: 3–6 of 16 heads carry the sink
 KEEP = 0.8                                 # design: G3's chain, on sink membership
 HIDDEN = (0.7, 0.2)                        # design: a hidden row's mass on k, on its partner (0.1 uniform)
@@ -115,10 +160,14 @@ G10_L = 0.75                               # design G10 (b)
 G2_MAX, G7_SEEDS, G7_MAX = b7.G2_MAX, b7.G7_SEEDS, b7.G7_MAX
 D_MIN = 0.99                               # design (d)
 BESIDE5 = {"prompts": ("hdbscan_code", "latex_monograph"), "heads": ((6, 4), (15, 7))}
-CONTENT = {"G10": "G2", "G11": "G1d", "G12": "G3d", "G13": "G2", "G14": "G2", "G15": "G2"}
-VARIANT = {"G10": "full", "G11": "full", "G12": "full", "G13": "full", "G14": "sparse", "G15": "leak"}
+CONTENT = {"G10": "G2", "G11": "G1d", "G12": "G3d", "G13": "G2", "G14": "G2", "G15": "G2", "G10h": "G2"}
+VARIANT = {"G10": "full", "G11": "full", "G12": "full", "G13": "full", "G14": "sparse", "G15": "leak",
+           "G10h": "full"}
+LIGHT = {"G10": "sink", "G11": "sink", "G12": "sink", "G13": "sink", "G14": "sink", "G15": "sub",
+         "G10h": "none"}                   # unit 1b (choices 18, 19): the five non-heavy prompts
+MIN_ENTRY_MAX = G7_MAX                     # unit 1b (choice 21): G11, G12 at the minimum entry
 ARMS = ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8", "G9", "G1d", "G3d", "G10", "G11", "G12",
-        "G13", "G14")                      # G15 has no pass condition (recorded)
+        "G13", "G14")                      # G15 and G10h have no pass condition (recorded)
 
 
 def code_sha() -> str:
@@ -159,25 +208,33 @@ def key_shares(part, n: int):
     return cnt / tot.clamp(min=1)[..., None], tot
 
 
-def _hits(part, n: int, frac: float, min_rows: int, have: Sequence[int]) -> Dict[int, List]:
+def _hits(part, n: int, frac: float, min_rows: int, have: Sequence[int],
+          layers: int = SINK_LAYERS) -> Tuple[Dict[int, List], Dict[int, List]]:
+    """R2 with its floor (choice 17): the keys qualifying in heads of ≥ `layers` layers, and those
+    held in fewer (floored), each with its heads [l, h, share]."""
     share, tot = key_shares(part, n)
     hit = (share >= frac) & (tot >= min_rows)[..., None]
     out: Dict[int, List] = {}
     for l, h, k in hit.nonzero().tolist():
         if k not in have:
             out.setdefault(k, []).append([l, h, round(float(share[l, h, k]), 4)])
-    return out
+    keep = {k: v for k, v in out.items() if len({x[0] for x in v}) >= layers}
+    return keep, {k: v for k, v in out.items() if k not in keep}
 
 
-def sink_rule(A, frac: float = SINK_FRAC, min_rows: int = SINK_MIN, passes: int = SINK_PASSES) -> Dict:
+def sink_rule(A, frac: float = SINK_FRAC, min_rows: int = SINK_MIN, passes: int = SINK_PASSES,
+              layers: int = SINK_LAYERS) -> Dict:
     """R1–R5 on one prompt's stack (L, H, n, n), dropping in place: the sink set, and per key the
-    pass and the heads (l, h) where it qualified with its share there (R6, choice 2)."""
+    pass and the heads (l, h) where it qualified with its share there (R6, choice 2); keys under
+    the floor per pass (choice 17)."""
     n = A.shape[-1]
     S: List[int] = []
-    found, unconv = [], []
+    found, unconv, floored = [], [], []
     for p in range(1, passes + 2):
         part, _ = b7.partners(A)
-        new = _hits(part, n, frac, min_rows, S)
+        new, low = _hits(part, n, frac, min_rows, S, layers)
+        if p <= passes:
+            floored += [{"key": k, "pass": p, "heads": v} for k, v in sorted(low.items())]
         if not new:
             break
         recs = [{"key": k, "pass": p, "heads": v} for k, v in sorted(new.items())]
@@ -187,14 +244,14 @@ def sink_rule(A, frac: float = SINK_FRAC, min_rows: int = SINK_MIN, passes: int 
         found += recs
         S += sorted(new)
         drop_(A, sorted(new))
-    return {"keys": sorted(S), "found": found, "unconverged": unconv}
+    return {"keys": sorted(S), "found": found, "unconverged": unconv, "floored": floored}
 
 
-def sink_stage(A, X=None, soft: bool = False, frac: float = SINK_FRAC) -> Dict:
+def sink_stage(A, X=None, soft: bool = False, frac: float = SINK_FRAC, layers: int = SINK_LAYERS) -> Dict:
     """The rule, then B7's stage 1 on the dropped stack (``A`` is changed in place); adds each
     row's w after the drop and each head's near-miss share (beside 6)."""
     torch = _torch()
-    rule = sink_rule(A, frac)
+    rule = sink_rule(A, frac, layers=layers)
     st = b7.prompt_stage(A, X, soft=soft)
     st["w"] = 1 - A[:, :, ROW_FROM:, 0]
     share, tot = key_shares(st["part"], A.shape[-1])
@@ -344,7 +401,10 @@ def matched_p(agree, joint, M, extras: Optional[Dict] = None, min_joint: int = M
     peq = torch.where(~bad & (wq > 0), (M * has * pq).sum(1) / torch.where(wq > 0, wq, 1.0), nan)
     with np.errstate(invalid="ignore", divide="ignore"):
         headP = (Ah[0] / Jh[0]).cpu().numpy()
+    perq = {"agree": aq[0].cpu().numpy(), "joint": jq[0].cpu().numpy(),             # choice 22 (ii)
+            **{k: per_q(v)[0][:, enter].sum(-1).cpu().numpy() for k, v in extras.items()}}
     return {"P": cell(Ah), **{k: cell(take(v)) for k, v in extras.items()}, "P_eq": peq.cpu().numpy(),
+            "per_q": perq,
             "n_enter": int(enter.sum()), "dropped": int(bad[1:].sum()), "enter": enter.cpu().numpy(),
             "head_P": headP, "head_joint": Jh[0].cpu().numpy(), "hstar": hs[0].cpu().numpy(),
             "head_joint_entry": Je.cpu().numpy(), "hstar_entry": he.cpu().numpy(),
@@ -391,6 +451,8 @@ def cells_p(cnt: Dict, M, flat: Optional[Dict] = None) -> List[Dict]:
         m1 = matched_p(ag[l, l + 1], jt[l, l + 1], M, _n0_extras(n0[(l, l + 1)]))
         N0 = _ratio(m1["N0s"], m1["N0r"])
         far, N1 = _far(ag, jt, M, l, L, "all")
+        if N1 is None:                                                    # choice 23: B7's NaN, not None
+            N1 = np.full_like(m1["P"], np.nan)
         desc, why, d0, d1, bad0, bad1 = _describe(m1, N0, N1, far)
         P = m1["P"]
         loo = m1["head_joint"][m1["enter"]]
@@ -405,6 +467,10 @@ def cells_p(cnt: Dict, M, flat: Optional[Dict] = None) -> List[Dict]:
                       "N0_ci": interval(N0), "P_minus_N0_ci": d0, "P_minus_N1_ci": d1,
                       "n0_rows_undefined": c["joint_rows"] * (1 - float(m1["N0r"][0])),
                       "P_eq": float(m1["P_eq"][0]), "P_eq_ci": interval(m1["P_eq"])})
+            pq = m1["per_q"]                                                  # choice 22 (ii)
+            c["per_prompt"] = {"P": _ratio(pq["agree"], pq["joint"]).tolist(),
+                               "N0": _ratio(pq["N0s"], pq["N0r"]).tolist(), "joint": pq["joint"].tolist()}
+            c["prompts_with_joint_rows"] = int((pq["joint"] > 0).sum())
         # beside 2: unit 1b's entry (≥ MIN_JOINT leave-one-out rows), described in full
         mb = matched_p(ag[l, l + 1], jt[l, l + 1], M, _n0_extras(n0[(l, l + 1)]), entry="loo")
         farb, N1b = _far(ag, jt, M, l, L, "loo")
@@ -545,7 +611,7 @@ def _chain(L: int, R: int, rng: np.random.Generator) -> np.ndarray:
 
 def _shares(variant: str, H: int, rng: np.random.Generator) -> np.ndarray:
     lo, hi = SINK_S[variant]
-    if variant == "full":
+    if variant in ("full", "light"):
         return rng.uniform(lo, hi, H)
     s = np.zeros(H)
     on = rng.choice(H, int(rng.integers(SPARSE_HEADS[0], SPARSE_HEADS[1] + 1)), replace=False)
@@ -570,9 +636,13 @@ def heads_differ_stages(kind: str, sinks, ns: Sequence[int], seed: int) -> Tuple
 
 
 def sink_plant(content: str, variant: str, sinks, ns: Sequence[int], seed: int,
-               key_range: Tuple[int, int] = KEY_RANGE) -> Iterator[Tuple]:
-    """The second-sink plant (design G10–G15; choice 6), one prompt at a time: yields the stack
-    (L, H, n, n) and its truth (the prompt's planted keys, hidden and pure sink rows, partners)."""
+               key_range: Tuple[int, int] = KEY_RANGE, light: str = "sink") -> Iterator[Tuple]:
+    """The second-sink plant (design G10–G15; choice 6; unit 1b's choices 18–19), one prompt at a
+    time: yields the stack (L, H, n, n) and its truth (the prompt's planted keys, hidden and pure
+    sink rows, partners). `light`: the five non-heavy prompts carry their own sink ("sink"), a
+    sub-threshold key ("sub", G15) or neither ("none", G10h)."""
+    if light not in ("sink", "sub", "none"):
+        raise B7Error(f"light {light!r}")
     torch = _torch()
     rng = np.random.default_rng(seed)
     Q = len(ns)
@@ -586,8 +656,8 @@ def sink_plant(content: str, variant: str, sinks, ns: Sequence[int], seed: int,
         R = n - ROW_FROM
         pos = np.arange(ROW_FROM, n)
         heavy = q in sched
-        lkey = None if heavy else int(rng.integers(key_range[0], key_range[1] + 1))
-        avoid = sorted(set(sched[q].values())) if heavy else [lkey]
+        lkey = None if heavy or light == "none" else int(rng.integers(key_range[0], key_range[1] + 1))
+        avoid = sorted(set(sched[q].values())) if heavy else ([] if lkey is None else [lkey])
         part = content_maps(content, n, L, H, rng, perms, avoid)
         u = _chain(L, R, rng)
         hidden = rng.random(R) < 0.5
@@ -606,17 +676,26 @@ def sink_plant(content: str, variant: str, sinks, ns: Sequence[int], seed: int,
                 eff[l] = np.where(on[l] & ~hidden[None], -1, part[l])
         else:
             for l in LIGHT_LAYERS:
-                cond = u[l] < LIGHT_COND
-                s = rng.uniform(*LIGHT_S, H)
-                t = s / (1 - s) * LIGHT_COND / (1 - LIGHT_COND)
-                onk = (~cond & (pos > lkey))[None] & (rng.random((H, R)) < t[:, None])
+                cond = u[l] >= 1 - LIGHT_COND                       # choice 18: the chain's top
                 eff[l][:, ~cond] = -1
                 pm[l][:, ~cond] = 0.0
-                key[l][onk] = lkey
-                km[l][onk] = PURE
+                if light == "sink":                                 # choice 18: its own sink
+                    s = _shares("light", H, rng)
+                    on[l] = (u[l][None] < s[:, None]) & (pos > lkey)[None]
+                    key[l][on[l]] = lkey
+                    km[l] = np.where(on[l], np.where(hidden, HIDDEN[0], PURE)[None], 0.0)
+                    pm[l] = np.where(on[l], np.where(hidden, HIDDEN[1], 0.0)[None], pm[l])
+                    eff[l] = np.where(on[l], np.where(hidden[None], part[l], -1), eff[l])
+                elif light == "sub":                                # G15's sub-threshold key
+                    s = rng.uniform(*LIGHT_S, H)
+                    t = s / (1 - s) * LIGHT_COND / (1 - LIGHT_COND)
+                    onk = (~cond & (pos > lkey))[None] & (rng.random((H, R)) < t[:, None])
+                    key[l][onk] = lkey
+                    km[l][onk] = PURE
         T = lambda x: torch.as_tensor(x, device=dev)
         A = plant2(sink, T(eff), T(pm), T(key), T(km), n)
-        truth = {"q": q, "heavy": heavy, "keys": avoid if heavy else [], "light_key": lkey,
+        planted = avoid if heavy or light == "sink" else []
+        truth = {"q": q, "heavy": heavy, "keys": planted, "light_key": lkey,
                  "hidden_on": T(on & hidden[None]), "pure_on": T(on & ~hidden[None]), "partner": T(part)}
         yield A, truth
 
@@ -656,6 +735,29 @@ def check_c(res: Dict) -> Dict:
     return rec
 
 
+def cell_ok(chk: str, c: Dict) -> bool:
+    """Choice 21: one read cell meets G1's ("G1", for G11) or G3's minimum-entry ("G3", for G12)
+    condition, as `b7.arm_check` states them over all cells."""
+    if "P" not in c:
+        return False
+    if chk == "G1":
+        return bool(c["description"] == DESCRIPTIONS[4] and c["P"] >= 0.99 and c["N1"] >= 0.99
+                    and c["P"] - c["N0"] >= 0.9)
+    if chk == "G3":
+        r = (c["P"] - c["N0"]) / (1 - c["N0"])
+        tol = b7.G3_Z * math.sqrt(b7.G3_R * (1 - b7.G3_R) / c["joint_rows"])
+        return bool(c["description"] == DESCRIPTIONS[3] and abs(r - b7.G3_R) <= tol)
+    raise B7Error(chk)
+
+
+def min_entry_cells(chk: str, res: Dict) -> Dict:
+    """Choice 21's counts on one run: cells, read, and read cells failing `cell_ok`, with where."""
+    cs = res["cells"]
+    read = [c for c in cs if "P" in c]
+    bad = [c["l"] for c in read if not cell_ok(chk, c)]
+    return {"cells": len(cs), "read": len(read), "fail": len(bad), "fail_at": bad}
+
+
 def mid_not_rerouting(res: Dict) -> Dict:
     cs = [c for c in res["cells"] if c["l"] in MIDDLE]
     read = [c for c in cs if c["description"] != DESCRIPTIONS[0]]
@@ -673,7 +775,7 @@ def sink_arm(arm: str, sinks, ns: Sequence[int], seed: int, boot: int, thins: Se
     st, b7st, truth_rec = [], [], []
     hid = hid_in = hid_ok = pure = pure_cond = 0
     a_ok = True
-    for A, t in sink_plant(CONTENT[arm], VARIANT[arm], sinks, ns, seed, key_range):
+    for A, t in sink_plant(CONTENT[arm], VARIANT[arm], sinks, ns, seed, key_range, LIGHT[arm]):
         if confound:
             b7st.append(b7.prompt_stage(A))
         s = sink_stage(A)
@@ -700,9 +802,12 @@ def sink_arm(arm: str, sinks, ns: Sequence[int], seed: int, boot: int, thins: Se
         cs = b7.run_step(b7st, boot, n_boot=n_boot)["cells"]
         mid = [c for c in cs if c["l"] in MIDDLE]
         nl = sum(c["description"] == DESCRIPTIONS[3] for c in mid)
+        read = [c for c in cs if c["description"] != DESCRIPTIONS[0]]
         rec["b"] = {"depth_local": nl, "cells": len(mid),
                     "descriptions": {d: [c["description"] for c in mid].count(d) for d in DESCRIPTIONS},
-                    "pass": bool(nl >= G10_L * len(mid))}
+                    "pass": bool(nl >= G10_L * len(mid)),
+                    "all_read": len(read),                                  # choice 20
+                    "all_not_rerouting": sum(c["description"] != DESCRIPTIONS[2] for c in read)}
     rec["runs"] = {}
     for thin in thins:
         rec["runs"]["full" if thin is None else "min_entry"] = run_step_p(st, boot, n_boot=n_boot, thin=thin, n0k=n0k)
@@ -784,6 +889,7 @@ def g8p(device: str, seed: int) -> Dict:
             "S_q_planted": dict(zip(V1, S1)) if not same_S else None,
             "found": {p: s["rule"]["found"] for p, s in zip(V1, real)},
             "unconverged": {p: s["rule"]["unconverged"] for p, s in zip(V1, real)},
+            "floored": {p: s["rule"]["floored"] for p, s in zip(V1, real)},             # choice 17
             "cell": f"{lo} -> {hi}", "description": c["description"],
             "planted_heads_P": hp, "planted_heads_joint": [c["heads"]["joint"][h] for h in b7.G8_HEADS],
             "planted_heads_hstar": hs, "other_cells_max_abs_dP_code_check": max(dP) if dP else 0.0,
@@ -800,8 +906,9 @@ def cmd_gate(a) -> int:
     meta = {"code": code_sha(), "b7_code": b7.code_sha(), "prompts_hash": prompts_hash(), "runs": RUNS,
             "device": a.device, "torch": torch.__version__, "numpy": np.__version__,
             "constants": {"SINK_FRAC": SINK_FRAC, "SINK_MIN": SINK_MIN, "SINK_PASSES": SINK_PASSES,
+                          "SINK_LAYERS": SINK_LAYERS, "LIGHT_MODE": LIGHT, "MIN_ENTRY_MAX": MIN_ENTRY_MAX,
                           "KEY_RANGE": KEY_RANGE, "SINK_S": SINK_S, "SPARSE_HEADS": SPARSE_HEADS, "KEEP": KEEP,
-                          "HIDDEN": HIDDEN, "PURE": PURE, "LIGHT": [LIGHT_COND, LIGHT_S], "G10_L": G10_L,
+                          "HIDDEN": HIDDEN, "PURE": PURE, "LIGHT_COND_SUB": [LIGHT_COND, LIGHT_S], "G10_L": G10_L,
                           "D_MIN": D_MIN, "N_BOOT": N_BOOT, "MIN_JOINT": MIN_JOINT, "SINK_STEPS": SINK_STEPS}}
     gate: Dict = {"meta": meta}
     gate["G0"], real = g0p(a.device)
@@ -855,32 +962,47 @@ def cmd_gate(a) -> int:
             del st
         gate[arm] = {"pass": all(r["pass"] for r in runs.values()), "by_sink_step": runs}
         tick(arm, gate[arm]["pass"])
-    for arm in ("G10", "G11", "G12", "G14", "G15"):
+    for arm in ("G10", "G10h", "G11", "G12", "G14", "G15"):
         runs = {}
+        me = {"cells": 0, "read": 0, "fail": 0}
         for s in SINK_STEPS:
             thins = (None, MIN_JOINT) if arm in ("G11", "G12") else (None,)
             r = sink_arm(arm, sinks[s], ns, seed_for("B7p", arm, s), seed_for("B7p", arm, s, "boot"), thins,
-                         confound=arm in ("G10", "G14"), n0k=True)
+                         confound=arm in ("G10", "G10h", "G14"), n0k=True)
             if arm in ("G10", "G14"):
                 r["c"] = check_c(r["runs"]["full"])
                 r["pass"] = bool(r["a"] and r["c"]["pass"] and r["d"]["pass"] and (arm == "G14" or r["b"]["pass"]))
+            elif arm == "G10h":                                             # choice 19: recorded
+                r["c"] = check_c(r["runs"]["full"])
             elif arm in ("G11", "G12"):
                 chk = "G1" if arm == "G11" else "G3"
                 r["full"] = b7.arm_check(chk, r["runs"]["full"])
-                r["min_entry"] = b7.arm_check(chk, r["runs"]["min_entry"], min_entry=True)
-                r["pass"] = bool(r["a"] and r["d"]["pass"] and r["full"]["pass"] and r["min_entry"]["pass"])
+                r["min_entry_b7_strict"] = b7.arm_check(chk, r["runs"]["min_entry"], min_entry=True)  # beside
+                r["min_entry"] = min_entry_cells(chk, r["runs"]["min_entry"])                       # choice 21
+                for k in me:
+                    me[k] += r["min_entry"][k]
+                r["pass"] = bool(r["a"] and r["d"]["pass"] and r["full"]["pass"]
+                                 and r["min_entry"]["read"] == r["min_entry"]["cells"])
             runs[str(s)] = _strip(r)
         gate[arm] = {"by_sink_step": runs}
-        if arm != "G15":
+        if arm in ("G11", "G12"):
+            me["rate"] = me["fail"] / me["read"] if me["read"] else None
+            me["pass"] = bool(me["read"] and me["rate"] <= MIN_ENTRY_MAX)
+            gate[arm]["min_entry_pooled"] = me
+            gate[arm]["pass"] = all(r["pass"] for r in runs.values()) and me["pass"]
+        elif arm not in ("G15", "G10h"):
             gate[arm]["pass"] = all(r["pass"] for r in runs.values())
         tick(arm, gate[arm].get("pass", "recorded"))
     g13 = {v: {"false": 0, "read": 0, "unread": 0} for v in ("full", "min_entry")}
+    g13_no_drop = {"read": 0, "not_rerouting": 0}                            # choice 20
     a_fail = 0
     for s in SINK_STEPS:
         for k in range(G7_SEEDS):
             r = sink_arm("G13", sinks[s], ns, seed_for("B7p", "G13", s, k), seed_for("B7p", "G13", s, k, "boot"),
-                         (None, MIN_JOINT))
+                         (None, MIN_JOINT), confound=True)
             a_fail += not r["a"]
+            g13_no_drop["read"] += r["b"]["all_read"]
+            g13_no_drop["not_rerouting"] += r["b"]["all_not_rerouting"]
             for v, res in r["runs"].items():
                 for c in res["cells"]:
                     if c["description"] == DESCRIPTIONS[0]:
@@ -891,7 +1013,9 @@ def cmd_gate(a) -> int:
     for v in g13.values():
         v["rate"] = v["false"] / v["read"] if v["read"] else None
         v["pass"] = bool(v["read"] and v["rate"] <= G7_MAX)
-    gate["G13"] = {"pass": all(v["pass"] for v in g13.values()), "plants_with_a_wrong_sink_set": a_fail, **g13}
+    g13_no_drop["rate"] = g13_no_drop["not_rerouting"] / g13_no_drop["read"] if g13_no_drop["read"] else None
+    gate["G13"] = {"pass": all(v["pass"] for v in g13.values()), "plants_with_a_wrong_sink_set": a_fail, **g13,
+                   "no_drop_positive_control": g13_no_drop}
     tick("G13", gate["G13"]["pass"])
     gate["G8"] = g8p(a.device, seed_for("B7p", "G8"))
     tick("G8", gate["G8"]["pass"])
@@ -945,6 +1069,7 @@ def cmd_read(a) -> int:
         t0 = time.time()
         st, ds, hashes, sinks, b5 = [], [], {}, {}, {}
         alt = {f: [] for f in FRAC_BESIDE}
+        alt1: List[Dict] = []
         for p in V1:
             d = run_dir(step, p)
             A = b7.load_attn(d / "attentions.npz", a.device, hashes)
@@ -952,15 +1077,22 @@ def cmd_read(a) -> int:
             part0 = b7.partners(A)[0] if p in BESIDE5["prompts"] else None
             for f in FRAC_BESIDE:
                 alt[f].append(sink_stage(A.clone(), frac=f))
+            alt1.append(sink_stage(A.clone(), layers=1))                     # choice 22 (i)
             s = sink_stage(A, X, soft=True)
             del A, X
             ds.append(s.pop("d"))
             S = s["rule"]["keys"]
             dot, nl = flags[p]
+            r1 = alt1[-1]["rule"]
             sinks[p] = {"keys": [{"key": k, "token": tok.decode(ids[p][k]) if k < len(ids[p]) else None,
                                   "first_dot": k == dot, "first_newline": k == nl} for k in S],
                         "found": s["rule"]["found"], "unconverged": s["rule"]["unconverged"],
-                        "beside_frac": {str(f): alt[f][-1]["rule"]["keys"] for f in FRAC_BESIDE}}
+                        "floored": s["rule"]["floored"],
+                        "beside_frac": {str(f): alt[f][-1]["rule"]["keys"] for f in FRAC_BESIDE},
+                        "beside_frozen_rule": {"keys": r1["keys"], "added": sorted(set(r1["keys"]) - set(S)),
+                                               "single_head": sorted(x["key"] for x in r1["found"]
+                                                                     if len(x["heads"]) == 1),
+                                               "unconverged": r1["unconverged"]}}
             near = s["near"].cpu().numpy()
             sinks[p]["near_miss"] = {"heads_in_band": int(((near >= NEAR_LO) & (near < SINK_FRAC)).sum()),
                                      "share": near.tolist()}
@@ -981,6 +1113,9 @@ def cmd_read(a) -> int:
         for f in FRAC_BESIDE:
             ra = run_step_p(alt[f], seed)
             changed[str(f)] = sum(x["description"] != y["description"] for x, y in zip(res["cells"], ra["cells"]))
+        ra1 = run_step_p(alt1, seed)                                            # choice 22 (i)
+        frozen_changes = [{"l": x["l"], "description": x["description"], "frozen_rule": y["description"]}
+                          for x, y in zip(res["cells"], ra1["cells"]) if x["description"] != y["description"]]
         b7rec = json.loads((B7_READ / f"step{step}.json").read_text())
         if b7rec.get("code") != B7_CODE:
             raise B7Error(f"B7 record step {step}: code {b7rec.get('code')}")
@@ -991,16 +1126,54 @@ def cmd_read(a) -> int:
         rec = {"step": step, "code": code_sha(), "b7_code": b7.code_sha(), "prompts_hash": prompts_hash(),
                "gate": str(a.gate), "runs": {p: str(run_dir(step, p)) for p in V1}, "sha256": hashes,
                "n": [s["n"] for s in st], "sinks": sinks, **res, "D": b7.d_of(ds), "alpha": b7.alpha_beside(step),
-               "beside_frac_changed": changed, "beside_L6H4_L15H7_on_S": b5}
+               "beside_frac_changed": changed, "beside_frozen_rule_changes": frozen_changes,
+               "beside_L6H4_L15H7_on_S": b5}
         dump(out / f"step{step}.json", rec)
         print(f"step {step}: {time.time() - t0:.0f}s", flush=True)
-        del st, alt
+        del st, alt, alt1
+    return 0
+
+
+CHECK5_FROM = 8000                         # Blocked 115 (a)'s first check: "from 8000"
+
+
+def cmd_check5(a) -> int:
+    """Blocked 115 (a)'s first check (unit 1b, before the revised plant is run): B7's instrument,
+    unchanged and without any drop, on the five prompts other than B7's two newline prompts, at
+    every step from CHECK5_FROM. The revised plant assumes those five persisted beyond N0 (their
+    rows were not reshuffled content). B7's own rows and seeds; no sink-excluded row is computed."""
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    five = [p for p in V1 if p not in BESIDE5["prompts"]]
+    rec: Dict = {"code": code_sha(), "b7_code": b7.code_sha(), "prompts_hash": prompts_hash(), "prompts": five,
+                 "steps": {}, "sha256": {}}
+    for step in [s for s in STEPS if s >= CHECK5_FROM]:
+        t0 = time.time()
+        st = []
+        for p in five:
+            A = b7.load_attn(run_dir(step, p) / "attentions.npz", a.device, rec["sha256"])
+            st.append(b7.prompt_stage(A))
+            del A
+        cs = b7.run_step(st, seed_for("B7p", "check5", step))["cells"]
+        mid = [c for c in cs if c["l"] in MIDDLE]
+        above = [c for c in mid if "P" in c and c["P_minus_N0_ci"][0] > 0]
+        rec["steps"][str(step)] = {
+            "mid_cells": len(mid), "mid_P_minus_N0_above_0": len(above),
+            "mid_descriptions": {d: [c["description"] for c in mid].count(d) for d in DESCRIPTIONS},
+            "cells": [{k: c.get(k) for k in ("l", "description", "n_enter", "joint_rows", "P", "N0", "N1",
+                                              "P_minus_N0_ci", "P_minus_N1_ci")} for c in cs]}
+        print(f"step {step}: {len(above)} of {len(mid)} mid cells P - N0 > 0 ({time.time() - t0:.0f}s)", flush=True)
+        del st
+    dump(out / "check5.json", rec)
     return 0
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("check5")
+    p.add_argument("--out", required=True)
+    p.add_argument("--device", default="cuda")
     p = sub.add_parser("gate")
     p.add_argument("--out", required=True)
     p.add_argument("--device", default="cuda")
@@ -1010,7 +1183,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     p.add_argument("--steps", default="")
     p.add_argument("--device", default="cuda")
     a = ap.parse_args(argv)
-    return {"gate": cmd_gate, "read": cmd_read}[a.cmd](a)
+    return {"gate": cmd_gate, "read": cmd_read, "check5": cmd_check5}[a.cmd](a)
 
 
 if __name__ == "__main__":

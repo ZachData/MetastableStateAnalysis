@@ -247,6 +247,11 @@ def required_p_for_rejection(
         raise EValueError(f"alpha must lie in (0, 1); got {alpha!r}")
     if not (0.0 < kappa < 1.0):
         raise EValueError(f"kappa must lie in (0, 1); got {kappa!r}")
+    if math.isnan(log_E_prior):
+        # max(0.0, exp(nan)) is 0.0, which reads as "no attainable p could
+        # settle it": a planning answer from no evidence (parked 2026-10,
+        # fixed 2026-12-03). +-inf are meaningful (settled / unsettleable).
+        raise EValueError("log_E_prior is NaN; refusing to plan from it")
 
     # Need: log_E_prior + log(kappa) + (kappa - 1) log p >= log(1/alpha)
     # (kappa - 1) < 0, so dividing flips the inequality:
@@ -553,7 +558,7 @@ def average(
     EValueError
         On an empty sequence, a negative or NaN e-value, a negative or NaN
         weight, a weight vector of the wrong length, or weights summing to
-        zero. Refusing rather than repairing, for the reason `calibrate`
+        zero or past the float max. Refusing rather than repairing, for the reason `calibrate`
         gives: a repaired input yields a number that looks ordinary in the
         artifact and cannot be told apart later from a real one.
 
@@ -586,7 +591,10 @@ def average(
             if math.isnan(w) or w < 0.0:
                 raise EValueError(f"weights must be non-negative and finite; got {w!r}")
 
-    total = math.fsum(ws)
+    try:
+        total = math.fsum(ws)
+    except OverflowError:                       # weights summing past the float max
+        total = math.inf
     if not (total > 0.0) or not math.isfinite(total):
         raise EValueError(f"weights must sum to a positive finite value; got {total!r}")
 
@@ -595,7 +603,26 @@ def average(
 
     # Zero-weight terms are dropped rather than multiplied: 0.0 * inf is NaN,
     # and a unit the caller excluded should not be able to poison the sum.
-    E = math.fsum(w * e for w, e in zip(ws, es) if w > 0.0) / total
+    try:
+        E = math.fsum(w * e for w, e in zip(ws, es) if w > 0.0) / total
+    except OverflowError:                       # fsum: "intermediate overflow"
+        E = math.inf
+    if math.isinf(E):
+        # Every input is finite here (an infinite one returned above), so the
+        # mean is at most max(es) and finite: the product w * e or the sum
+        # overflowed, not the answer (average([1e308, 1e308]) raised,
+        # average([2.0], weights=[1e308]) returned (inf, True); parked
+        # 2026-10, fixed 2026-12-03). Normalise first. Only this path does, so
+        # every in-range result is unchanged to the bit. No e here is
+        # infinite: that relies on the early return above (w / total can
+        # underflow to 0.0, and 0.0 * inf is NaN; #438's review). The rounded
+        # terms can still sum just past the max (e near it), so the mean is
+        # capped at the largest positive-weight e, which it cannot exceed.
+        top = max(e for w, e in zip(ws, es) if w > 0.0)
+        try:
+            E = min(top, math.fsum((w / total) * e for w, e in zip(ws, es) if w > 0.0))
+        except OverflowError:
+            E = top
     return E, sufficient_evidence(E, alpha)
 
 

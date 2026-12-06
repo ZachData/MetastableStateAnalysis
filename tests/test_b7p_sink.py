@@ -62,15 +62,26 @@ def _sink_stack(n=120, frac=0.3, key=12, seed=0, l=2, h=2, heads=None):
 
 
 def test_rule_per_head_threshold_and_record():
-    A = _sink_stack(frac=0.45, heads=[(1, 1)])
+    A = _sink_stack(frac=0.45, heads=[(0, 0), (1, 1)])
     r = bp.sink_rule(A)
     assert r["keys"] == [12] and r["found"][0]["pass"] == 1
-    assert [x[:2] for x in r["found"][0]["heads"]] == [[1, 1]]
-    assert r["unconverged"] == []
+    assert [x[:2] for x in r["found"][0]["heads"]] == [[0, 0], [1, 1]]
+    assert r["unconverged"] == [] and r["floored"] == []
     assert float(A[..., 12].abs().max()) == 0.0                  # dropped in place
-    assert bp.sink_rule(_sink_stack(frac=0.15, heads=[(1, 1)]))["keys"] == []
-    few = _sink_stack(n=60, frac=0.9, heads=[(0, 0)])            # 44 condensed rows < SINK_MIN
+    assert bp.sink_rule(_sink_stack(frac=0.15, heads=[(0, 0), (1, 1)]))["keys"] == []
+    few = _sink_stack(n=60, frac=0.9, heads=[(0, 0), (1, 0)])    # 44 condensed rows < SINK_MIN
     assert bp.sink_rule(few)["keys"] == []
+
+
+def test_rule_floor_two_layers():
+    """Unit 1b (Blocked 115 (b), choice 17): a key held in one layer is floored, not dropped,
+    however many of that layer's heads hold it; the frozen rule (layers=1) drops it."""
+    A = _sink_stack(frac=0.45, heads=[(1, 0), (1, 1)])
+    r = bp.sink_rule(A.clone())
+    assert r["keys"] == [] and [f["key"] for f in r["floored"]] == [12]
+    assert [x[:2] for x in r["floored"][0]["heads"]] == [[1, 0], [1, 1]]
+    assert bp.sink_rule(A.clone(), layers=1)["keys"] == [12]
+    assert bp.sink_rule(_sink_stack(frac=0.45, heads=[(0, 1), (1, 0)]))["keys"] == [12]
 
 
 def test_rule_passes_and_unconverged():
@@ -87,9 +98,9 @@ def test_rule_passes_and_unconverged():
     on = torch.as_tensor(part[0, 0] == 30)
     A[0, 0, 16:][on, 15] += 0.25
     A[0, 0, 16:][on, 30] -= 0.25
-    r = bp.sink_rule(A.clone(), passes=1)
+    r = bp.sink_rule(A.clone(), passes=1, layers=1)               # one layer: the floor off
     assert r["keys"] == [30] and r["unconverged"] and r["unconverged"][0]["key"] == 15
-    r = bp.sink_rule(A.clone())
+    r = bp.sink_rule(A.clone(), layers=1)
     assert r["keys"] == [15, 30] and [f["pass"] for f in r["found"]] == [1, 2]
 
 
@@ -235,9 +246,8 @@ def test_g10_small_cloud(g10):
     assert bp.check_c(g10["runs"]["full"])["pass"]
 
 
-@pytest.mark.xfail(strict=True, reason="the plant as frozen: 2 heavy prompts of 7, so (5/7)^7 = 9.5 % of draws "
-                   "hold neither and P - N0's 2.5 % bound sits at 0; B7's instrument reads mid cells 'rerouting'")
 def test_g10_b_reproduces_the_confound(g10):
+    """Unit 1b: with a sink in every prompt (choice 18), B7's instrument without the drop reads L."""
     assert g10["b"]["pass"], g10["b"]
 
 
@@ -254,10 +264,8 @@ def test_g11_small_cloud(g11):
         assert min(c["P"] - c["N0"] for c in read) >= 0.9
 
 
-@pytest.mark.xfail(strict=True, reason="the plant as frozen: the light prompts' sub-threshold key in 7-20 over "
-                   "frozen content puts N1 below P (distant pairs reach full-content layers), so cells read "
-                   "'depth-local', not 'frozen'")
 def test_g11_frozen_across_depth(g11):
+    """Unit 1b: the sub-threshold light key is G15's only (choice 19), so G1's condition holds."""
     assert b7.arm_check("G1", g11["runs"]["full"])["pass"]
 
 
@@ -273,3 +281,66 @@ def test_g14_small_cloud(cloud):
     assert r["a"], r["prompts"]
     assert r["d"]["pass"]
     assert bp.check_c(r["runs"]["full"])["pass"]
+
+
+def test_every_prompt_carries_a_sink(g10):
+    """Choice 18: in G10 every prompt's planted set is found, the five light prompts one key each."""
+    light = [p for p in g10["prompts"] if not p["heavy"]]
+    assert len(light) == 5 and all(p["planted"] == [p["light_key"]] == p["S"] for p in light)
+
+
+def test_g10h_and_g15_plants(cloud):
+    """Choice 19: G10h's light prompts carry no key, G15's a sub-threshold one; neither is found."""
+    for arm in ("G10h", "G15"):
+        r = _arm(arm, cloud)
+        assert r["a"] == (arm == "G10h"), (arm, r["prompts"])         # G15's heavy sinks sit below R2
+        light = [p for p in r["prompts"] if not p["heavy"]]
+        assert all(p["S"] == [] and p["planted"] == [] for p in light)
+        if arm == "G15":
+            assert all(p["S"] == [] for p in r["prompts"])
+        assert all((p["light_key"] is None) == (arm == "G10h") for p in light)
+
+
+def test_cell_ok_and_min_entry_cells():
+    c = {"l": 3, "description": b7.DESCRIPTIONS[4], "P": 0.995, "N1": 0.995, "N0": 0.01, "joint_rows": 400}
+    assert bp.cell_ok("G1", c) and not bp.cell_ok("G1", {**c, "N1": 0.98})
+    assert not bp.cell_ok("G1", {**c, "description": b7.DESCRIPTIONS[3]})
+    d = {"l": 4, "description": b7.DESCRIPTIONS[3], "P": 0.8 * 0.99 + 0.01, "N0": 0.01, "joint_rows": 400}
+    assert bp.cell_ok("G3", d) and not bp.cell_ok("G3", {**d, "P": 0.3})
+    assert not bp.cell_ok("G3", {"l": 5, "description": b7.DESCRIPTIONS[0]})
+    m = bp.min_entry_cells("G1", {"cells": [c, {**c, "l": 4, "N1": 0.5}, {"l": 5, "description": b7.DESCRIPTIONS[0]}]})
+    assert m == {"cells": 3, "read": 2, "fail": 1, "fail_at": [4]}
+
+
+def test_per_prompt_values_sum_to_the_cell():
+    """Choice 22 (ii): the per-prompt agree / joint and N0 sums at row 0 recombine to the cell's."""
+    st, *_ = _counts()
+    rp = bp.run_step_p(st, 11, n_boot=40)["cells"]
+    M = b7.draws(len(st), 40, 11, "cpu")
+    cp = bp.pair_counts_p(st, M, seed=11)
+    for c in rp:
+        if "P" not in c:
+            continue
+        m = bp.matched_p(cp["agree"][c["l"], c["l"] + 1], cp["joint"][c["l"], c["l"] + 1], M,
+                         bp._n0_extras(cp["n0"][(c["l"], c["l"] + 1)]))
+        q = m["per_q"]
+        assert abs(q["agree"].sum() / q["joint"].sum() - c["P"]) < 1e-12
+        assert abs(q["N0s"].sum() / q["N0r"].sum() - c["N0"]) < 1e-12
+        assert c["prompts_with_joint_rows"] == int((q["joint"] > 0).sum())
+        assert np.allclose(np.nan_to_num(c["per_prompt"]["joint"]), q["joint"])
+
+
+def test_cell_with_no_distant_layer_read(monkeypatch):
+    """Choice 23 (unit 2's read crashed at 512): entering heads but no distant layer read gives N1
+    NaN and B7's description, not a TypeError."""
+    st, *_ = _counts()
+    want = bp.run_step_p(st, 11, n_boot=40)["cells"]
+    monkeypatch.setattr(bp, "_far", lambda *a, **k: ([], None))
+    got = bp.run_step_p(st, 11, n_boot=40)["cells"]
+    read = [(c, w) for c, w in zip(got, want) if "P" in c]
+    assert read, "no cell entered"
+    for c, w in read:
+        assert np.isnan(c["N1"]) and c["P"] == w["P"] and c["N0"] == w["N0"]
+        assert c["description"] in (b7.DESCRIPTIONS[0], b7.DESCRIPTIONS[1], b7.DESCRIPTIONS[2])
+        if c["description"] == b7.DESCRIPTIONS[0]:
+            assert c["not_read_because"] == "no distant layer read"

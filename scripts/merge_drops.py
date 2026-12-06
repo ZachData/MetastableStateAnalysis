@@ -14,7 +14,7 @@ import sys
 
 
 def git(*a, ok=False):
-    r = subprocess.run(["git", *a], capture_output=True, text=True)
+    r = subprocess.run(["git", *a], capture_output=True, text=True, errors="replace")  # binary files (figures) must not crash it
     if r.returncode and not ok:
         sys.exit(f"git {' '.join(a)}: {r.stderr.strip()}")
     return r.stdout if r.returncode == 0 else None
