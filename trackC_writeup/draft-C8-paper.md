@@ -43,6 +43,26 @@ transient off; whether the same movement later would not, at matched size, is no
 beyond the spread of one reordering, nor from the age at which it is read.
 ```
 
+**If 225 (b)** (drafted 2026-12-06 after (o″), `/challenge-pr` on #468, finding 2; not keyed yet:
+the C8′ (o′)/(o″) numbers have no `numbers.json` keys, so `paper_check` would list them). Replace
+the text from "At steps where" to the end with:
+
+```latex
+Against a twin of each arm, restarted at the same weights and rate with no overshoot, on each of
+the two orders, the late overshoot leaves no more drops than its twin, while the early ones at its
+size leave 0.35--1.1 more per document at the same number of updates after the overshoot. The
+twin's own count rises with the step, by about 0.1 on both orders, so the contrast is not that
+age, provided age adds the same count to every arm, an assumption no set of runs at these steps
+can remove. ``Early'' here means within the first 16 updates after the restart, while the loss
+still spikes from the jump to the peak rate, against 32 updates later, not early in training. So
+where the movement comes matters in sign on both orders, but its size is not shown beyond the
+spread of one reordering (registered; it failed).
+```
+
+Sources: §3.105, §3.106 (`status-C.md` "C8′ (o′) and (q) on one page", "C8′ (o″) on one page").
+"0.35–1.1" spans the four pairs and three τ (M_e, X_e, M_eR, X_eR); "about 0.1" is G 0.09–0.13
+and G_R 0.07–0.12. It drops (a)'s A-fade clause, which (o′)'s +96 re-growth contradicts.
+
 | sentence | source | key in `numbers.json` (2026-12-02; every span over the three gated τ) |
 |---|---|---|
 | every constant rate from init; ramp none on the first order; the replicate's brief one | §3.88, §3.90 ("from the init"); `paper/` §7 "A replicate pair" | no number printed |

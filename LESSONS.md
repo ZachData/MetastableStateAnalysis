@@ -1359,6 +1359,13 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-06, C8′ (o″) (`/challenge-pr` on #468, finding 3): the design spent ≈ 1 GPU-h on a twin
+  and put 30 % on the label "B_K↑'s order only". By the reader's own identity, raw = D − G_R. The
+  raw contrasts on BKR's order were already on record (0.28–0.98 over τ), so that label needed the twin's
+  count to *fall* by ≈ 0.3–0.4 with the step, against +0.13 on the other twin. The run's real
+  information was G_R's sign and size. Rule: **when a label is a known part minus an unknown
+  part, compute in the design how large the unknown part must be to flip it, and set the lean
+  from that**.
 - 2026-12-05, B7′ unit 2 (`trackB_circuit/design-B7p.md` "Unit 1c"): the read crashed at step
   512, in the frozen-rule beside run that unit 1b added. A cell had entering heads but no distant
   layer read, and `cells_p` indexed `_far`'s None. B7's `cells` used a NaN array there; the port
