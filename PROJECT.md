@@ -3165,19 +3165,20 @@ existed, and its prediction failed.
 
 ---
 
-## 3.104 Track B's B7′ (c′) closed: the self pairs 410m keeps at mid-depth persist beyond the next head's offset profile; previous-token pairs late are not separable (2026-12-05)
+## 3.104 Track B's B7′ (c′) closed: the self pairs 410m keeps at mid-depth are kept a little above the next head's offset profile; late previous-token pairs are not read (2026-12-05)
 
 **`trackB_circuit/status-B.md` "B7′ (c′) on one page (closed 2026-12-05)"** holds the readings.
-Tier 1, description, `pythia-410m`, 7 prompts. It corrects §3.103's "positional ones later".
-From 16000, the token's own position kept as its partner persists query by query beyond what
-the next head's offset profile gives (X 0.19–0.25). The previous token cannot be separated:
-its matched next heads put most rows at offset 1. Its excess is not below self's. So, of the
-partners kept across depth at mid-layers, none is shown to be positional in the profile sense.
-Induction partners (§3.103) and self pairs persist beyond it, and prev pairs are undecided.
+Tier 1, description, `pythia-410m`, 7 prompts. It corrects §3.103's "positional ones later",
+where "positional" was N0's cell-wide word. Per class, from 4000 the next head's own offset
+profile accounts for about three fifths of what self pairs keep. They are kept about 0.2 above
+it at every step, and what that excess is remains open. The previous token's matched next heads
+put most rows at offset 1, so by the frozen rule it is not read from 8000. Its printed excess
+is not below self's. Carried: position within the sequence (B7′ (c″)), and self's excess as a
+question for the toys (S4′).
 
 ---
 
-## 3.103 Track B's B7′ (c) closed: the partners 410m keeps from layer to layer at mid-depth are mostly induction partners at first and positional ones later; content partners are switched more, beyond offset 1 only early (post hoc) (2026-12-05)
+## 3.103 Track B's B7′ (c) closed: the partners 410m keeps from layer to layer at mid-depth are mostly induction partners at first and positional ones later; content partners are switched more, beyond offset 1 only early (post hoc) (2026-12-05) (its "positional" later half corrected by §3.104)
 
 **`trackB_circuit/status-B.md` "B7′ (c) on one page (closed 2026-12-05)"** holds the readings.
 This section says why the result is project-wide. Tier 1, description, `pythia-410m`, B7′'s rows

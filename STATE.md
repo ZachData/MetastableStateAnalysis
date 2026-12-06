@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | Nothing open. What opens next: Blocked 222 |
-| Last closed | **B7′ (c′), 2026-12-05** (`status-B.md` "B7′ (c′) on one page"; §3.104): self pairs persist beyond the next head's offset profile; late prev pairs not separable. Before: B7′ (c) (§3.103), B7′ (§3.102) |
+| Last closed | **B7′ (c′), 2026-12-05** (`status-B.md` "B7′ (c′) on one page"; §3.104): self pairs kept ≈ 0.2 above the next head's offset profile; late prev pairs not read. Before: B7′ (c) (§3.103), B7′ (§3.102) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -44,7 +44,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 221. *(Taken (a), B7′ (c′); `docs/state_log.md`.)*
-- 222. **After B7′ (c′): what next?** (ROADMAP §10 item 41.) (a) **B7′ (d)**, newline vs M1 β (stored). (b) S4′'s design (≥ 3-layer toys). (c) C8′ (q). (d) B4's pointer (C6 readers). **Recommend (a)**, then (b).
+- 222. **After B7′ (c′): what next?** (ROADMAP §10 item 41.) (a) **B7′ (d)**, newline vs M1 β (stored). (b) S4′'s design (≥ 3-layer toys). (c) C8′ (q). (d) B4's pointer (C6 readers). **Recommend (a)**, then (b), where (c′)'s open question lives.
 - 220. *(Taken as yes; `docs/state_log.md`.)*
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
