@@ -1,4 +1,5 @@
-# mutation.yml — mutation testing of the e-value core (core/evalues.py).
+# mutation.yml — mutation testing of the e-value core (core/evalues.py) and its
+# emission layer (core/adjudication.py, added 2026-12-02).
 #
 # The fast tiers say the tests pass; this says whether they would notice the
 # code being wrong. mutmut (pyproject.toml [tool.mutmut]) makes ~400 small
@@ -20,6 +21,7 @@ on:
   pull_request:
     paths:
       - "core/evalues.py"
+      - "core/adjudication.py"
       - "tests/test_core_evalues*.py"
       - "tests/test_core_adjudication.py"
       - "tools/mutation_check.py"
@@ -31,6 +33,7 @@ on:
     branches: [main]
     paths:
       - "core/evalues.py"
+      - "core/adjudication.py"
       - "tests/test_core_evalues*.py"
       - "tests/test_core_adjudication.py"
       - "tools/mutation_check.py"
@@ -51,7 +54,7 @@ permissions:
 
 jobs:
   mutation:
-    name: mutation — core/evalues.py
+    name: mutation — core/evalues.py, core/adjudication.py
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

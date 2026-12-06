@@ -227,7 +227,7 @@ def test_the_committed_list_is_complete_and_current():
     assert accepted, "tools/mutation_accepted.json is empty"
     contexts = mc.contexts_for(accepted)
     for name, entry in accepted.items():
-        assert name.startswith("core.evalues."), name
+        assert name.startswith(("core.evalues.", "core.adjudication.")), name   # pyproject's only_mutate
         assert entry["diff"] and entry["why"].strip()
         assert not entry["why"].startswith(("TODO", "RECONFIRM")), name
         # Without mutmut: the code each reason was argued from is unchanged.
@@ -235,3 +235,16 @@ def test_the_committed_list_is_complete_and_current():
         # every tier-1 run, not only the (unrequired) Mutation workflow.
         assert entry["context"] == contexts[name], (
             f"{name}: the code this reason rests on changed. {mc.REMEDY}")
+
+
+def test_stray_ledger_files(tmp_path):
+    """A record written into the mutated copy's ledger during a run is reported (#433, finding 1)."""
+    (tmp_path / "claims" / "adjudications").mkdir(parents=True)
+    (tmp_path / "claims" / "adjudications" / "P-A5.json").write_text("{}")
+    assert mc.stray_ledger_files(tmp_path) == []
+    run = tmp_path / "mutants" / "claims" / "adjudications"
+    run.mkdir(parents=True)
+    (run / "P-A5.json").write_text("{}")
+    assert mc.stray_ledger_files(tmp_path) == []
+    (run / "T-OK1.json").write_text("{}")
+    assert mc.stray_ledger_files(tmp_path) == ["T-OK1.json"]

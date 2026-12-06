@@ -6,6 +6,10 @@ Text moved out of `STATE.md` so the start-of-session hook stays small (`LESSONS.
 
 Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; decided items still carrying an open remnant stayed in STATE.
 
+*Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, STATE "Where things stand", the mutation line), verbatim:*
+
+203. **After the harness holes: what next?** (ROADMAP §10 item 29; proposed 2026-12-02.) (a) Mutation testing's next module, `core/adjudication.py` (STATE "Where things stand": `core/evalues.py` is 397/413 killed; adjudication is the layer that turns its e-values into ledger decisions; CI's `mutation.yml`, one unit). (b) The rest of C8′'s harness list (#392's holes, the divergence hole in the other trainers): only before a C8′ trainer is forked again. (c) (p), the dose curve (≈ 45 GPU-min an arm). (d) Your §10 items 3, 6, 7. **Recommended: (a)**: the e-value core's next layer, standing since 2026-09; (b) waits for a reason to fork.
+
 *Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran, `status-C.md` "`c8pn`'s harness holes closed"), verbatim:*
 
 202. **After C8's paragraph: what next?** (ROADMAP §10 item 28; proposed 2026-12-02.) The C8 thread is ready for your cut (Blocked 199 is the paper's word). (a) The harness holes on C8′'s list (`c8pn_train` resume without the divergence check, cached records skipping `check_readable`, `code_sha` not covering producers): defects, small, in code no unit runs again soon, but forks copy them. (b) Mutation testing's next module, `core/adjudication.py` (STATE "Where things stand"; the e-value core's next layer). (c) (p), the dose curve (≈ 45 GPU-min an arm). (d) Your §10 items 3, 6, 7 (the first registration's rung, P-I5's target). **Recommended: (a), then (b)**: (a) closes holes a future trainer would copy, one short unit; (b) is the standing thread.
