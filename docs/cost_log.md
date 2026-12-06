@@ -778,4 +778,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-05 | B7′ (c) unit 0: design, scan, sympy check, + /challenge-pr on #458 and its answers (cumulative with #457) · subagents: general-purpose opus-5-5 2.7M | 96 | 245k | 15.8M | 75k | #458 |
 - #457 and #458 are one session (the user's "keep working for 5hrs"); rows cumulative.
 | 2026-12-05 | B7′ (c) units 1, 1b: rows, gate (GN failed on the bootstrap; jackknife reserve passed), read, + /challenge-pr on #459 and its answers (post hoc offsets 0-1 set aside) (cumulative with #457, #458) · subagents: general-purpose opus-5-5 4.6M | 142 | 332k | 29.2M | 88k | #459 |
-| 2026-12-05 | B7′ (c) close-out (cumulative with #457-#459) · subagents: general-purpose opus-5-5 4.6M | 149 | 343k | 31.6M | 89k | #460 |
+| 2026-12-05 | B7′ (c) close-out, + /challenge-pr on #460 and its answers (cumulative with #457-#459) · subagents: general-purpose opus-5-5 6.5M | 158 | 355k | 34.7M | 91k | #460 |
