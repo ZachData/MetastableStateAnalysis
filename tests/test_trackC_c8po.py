@@ -75,8 +75,18 @@ def _C(rng, timing, age, k=256, grow=None):
 def cheap(monkeypatch):
     for k, v in (("N_PLANT", 200), ("N_FLIP_PLANT", 999)):
         monkeypatch.setattr(ro, k, v)
-    monkeypatch.setattr(rm, "N_FLIP", 4999)
-    monkeypatch.setattr(rm, "N_BOOT", 500)
+    # sign_cell and boot_ci bind N_FLIP / N_BOOT as defaults at import, so rebinding the constants
+    # does nothing (CodeRabbit on #428, #435, #439): wrap them with cheap defaults, explicit
+    # arguments (the planted null's n_boot=0) passed through
+    sc, bc = ro.sign_cell, rm.boot_ci
+
+    def sign_cell(d, n_flip=4999, seed=rm.SEED_FLIP, n_boot=500):
+        return sc(d, n_flip, seed, n_boot)
+
+    def boot_ci(d, n=500, seed=rm.SEED_BOOT):
+        return bc(d, n, seed)
+    monkeypatch.setattr(ro, "sign_cell", sign_cell)
+    monkeypatch.setattr(rm, "boot_ci", boot_ci)
 
 
 TIMING = {"BKup": 1.5, "BKR": 1.5, "BKD": 1.5}

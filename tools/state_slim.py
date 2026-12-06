@@ -24,8 +24,14 @@ STATE, LOG = ROOT / "STATE.md", ROOT / "docs/state_log.md"
 SECTION = "## Blocked on the user: decided items"
 #: an item starts at a number list ("194. ", "83–85. ", "44, 50. ") followed by *( or ** or ~~,
 #: at a line's start or after the " · " that chains items: never mid-sentence, so "tier 1. **D4"
-#: inside an item is not a new one (#420 review: Blocked 169 was cut there), and "112, 113." is one
-SPLIT = re.compile(r"(?:(?<=· )|^)(?=(?:~~)?\d{1,3}(?:(?:, |–)\d{1,3})*\. (?:\*\(|\*\*|~~))", re.M)
+#: inside an item is not a new one (#420 review: Blocked 169 was cut there), and "112, 113." is one.
+#: Also after a closed stub's ")* ": items chained with a plain space ("… text: log.)* 206. *(Decided")
+#: were one item to the split, and on 2026-12-03 a line opening with a decided stub carried the open
+#: items 208 and 210 out of STATE with it.
+SPLIT = re.compile(r"(?:(?<=· )|(?<=\)\* )|^)(?=(?:~~)?\d{1,3}(?:(?:, |–)\d{1,3})*\. (?:\*\(|\*\*|~~))",
+                   re.M)
+#: An open item's opener inside text about to move ("… fixed. 210. **After"): refused, not moved.
+EMBEDDED_OPEN = re.compile(r"(?<=[.)] )\d{2,3}\. \*\*")
 DEC = re.compile(r"^(?:~~)?([\d,– ]+)\. \*\((?:Decided|Done|Closed|Both decided|All decided|"
                  r"Two decisions|D1 and D2 taken)")
 OPEN = re.compile(r"whether the next unit reads L0|Still yours|\*\*Still|still open|Still open|"
@@ -48,6 +54,9 @@ def split_blocked(lines: list[str]) -> tuple[list[str], list[str], list[str]]:
         for p in parts:
             m = DEC.match(p)
             if m and not OPEN.search(p):
+                if EMBEDDED_OPEN.search(p):
+                    sys.exit(f"REFUSE: item {m.group(1)} would carry an open item with it "
+                             f"({EMBEDDED_OPEN.search(p).group(0)!r}); put ' · ' between them first")
                 moved.append(p.rstrip().rstrip("·").rstrip())
                 continue
             if m:

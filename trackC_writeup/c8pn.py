@@ -83,8 +83,24 @@ def ckpt(arm: str, s: int) -> Path:
     return CKPT[arm] / "ckpt" / f"step{s}"
 
 
+def use_root(root: Optional[str]) -> None:
+    """Read the new arms from the root ``c8pn_train train --root`` wrote them to (default ``nt.ROOT``;
+    CodeRabbit on #428, #439)."""
+    if root is not None:
+        CKPT.update({a: nt.arm_dir(Path(root), a) for a in rn.ARMS_NEW})
+
+
 def rec_path(out: Path, arm: str, s: int, key: str) -> Path:
     return out / "records" / arm / f"step{s}_{key}.json"
+
+
+def _write_raw(f: Path, rec: dict) -> None:
+    """One forward pass's raw record, written whole or not at all: a stop mid-write leaves a ``.tmp``,
+    never a truncated record that the cache check would parse (CodeRabbit on #427, #433)."""
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".tmp")
+    tmp.write_text(json.dumps(rec) + "\n")  # json-writer: one forward pass's raw record, read back by S
+    os.replace(tmp, f)
 
 
 def u1c() -> dict:
@@ -127,13 +143,11 @@ def ka(a) -> int:
             if mine["ids_sha"] != theirs["ids_sha"] or err > cm.KA_RTOL:
                 raise C8pnRefused(f"known answer: BKL {s} {it.key}: ids {mine['ids_sha']} vs "
                                   f"{theirs['ids_sha']}, e1c rel err {err:.2e}")
-            f = rec_path(out / "ka", "BKL", s, it.key)
-            f.parent.mkdir(parents=True, exist_ok=True)
-            f.write_text(json.dumps(mine) + "\n")  # json-writer: one forward pass's raw record, read back by S
+            _write_raw(rec_path(out / "ka", "BKL", s, it.key), mine)
             rows.append({"step": s, "item": it.key, "e1c_rel_err": err})
         del model
         torch.cuda.empty_cache()
-    write_record(out / "ka.json", {"code": code_sha(), "u1c": rn.U1C_SHA, "rtol": cm.KA_RTOL,
+    write_record(out / "ka.json", {"code": code_sha(), "deps": deps(), "u1c": rn.U1C_SHA, "rtol": cm.KA_RTOL,
                                    "rows": rows, "max_rel_err": max(r["e1c_rel_err"] for r in rows)},
                  require=("rows",), allow_constant={"rows": "an exact reproduction gives 0 everywhere"})
     print(json.dumps({"ka": "pass", "max_rel_err": max(r["e1c_rel_err"] for r in rows)}))
@@ -143,9 +157,11 @@ def ka(a) -> int:
 def records(a) -> int:
     from core import library
     out = Path(a.out).resolve()
+    use_root(a.root)
     kaj = out / "ka.json"
-    if not kaj.exists() or json.loads(kaj.read_text())["code"] != code_sha():
-        raise C8pnRefused("no known answer under this code: run `ka` first")
+    k0 = json.loads(kaj.read_text()) if kaj.exists() else {}
+    if k0.get("code") != code_sha() or k0.get("deps") != deps():
+        raise C8pnRefused("no known answer under this code and these producers: run `ka` first")
     bad = set(a.arms) - set(rn.ARMS_RECORD)
     if bad:
         raise C8pnRefused(f"(n1) records only {rn.ARMS_RECORD}; {sorted(bad)} come from U1c")
@@ -169,9 +185,7 @@ def records(a) -> int:
             n_states = model.config.num_hidden_layers + 1
             for it in todo:
                 rec = _record(model, tok, device, it, arm, s, n_states)
-                f = rec_path(out, arm, s, it.key)
-                f.parent.mkdir(parents=True, exist_ok=True)
-                f.write_text(json.dumps(rec) + "\n")  # json-writer: one forward pass's raw record, read back by S
+                _write_raw(rec_path(out, arm, s, it.key), rec)
                 if first:
                     print(f"first record populated: {arm} {s} {it.key} n {rec['n']} "
                           f"e1c[0] {rec['e1c'][0]:.6f}", flush=True)
@@ -228,6 +242,7 @@ def read(a) -> int:
     from core.records import write_record
     from trackC_writeup import c4pdf_read as pr
     out = Path(a.out).resolve()
+    use_root(a.root)
     ref = u1c()
     items = _items()
     if library.library_hash("val", rn.K) != ref["inputs"]["library_hash"]:
@@ -257,11 +272,13 @@ def read(a) -> int:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="c8pn")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("ka", "read"):
-        sub.add_parser(name).add_argument("--out", required=True)
-    q = sub.add_parser("records")
-    q.add_argument("--out", required=True)
-    q.add_argument("--arms", nargs="+", required=True)
+    sub.add_parser("ka").add_argument("--out", required=True)
+    for name in ("records", "read"):
+        q = sub.add_parser(name)
+        q.add_argument("--out", required=True)
+        q.add_argument("--root", default=None, help="the new arms' training root (default c8pn_train.ROOT)")
+        if name == "records":
+            q.add_argument("--arms", nargs="+", required=True)
     a = ap.parse_args(argv)
     return {"ka": ka, "records": records, "read": read}[a.cmd](a)
 
