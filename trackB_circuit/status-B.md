@@ -52,7 +52,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `e936ce61f1`
+- **Reviewed:** 2026-12-05 · body `3e1d628916`
 <!-- /phase-card -->
 
 ## Units
@@ -212,7 +212,7 @@ passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); clos
 
 | unit | state | where |
 |---|---|---|
-| 0. design, scan, math check | **proposed 2026-12-05**: E_r, the share of the other rows' l + 1 offsets in the pair's (cell, head, prompt, position bin) equal to its own offset; X_T = kept − E per class; jackknife with t₆; family 8 steps × 5 classes; gate GP-N (within-bin permutation of l + 1 offsets), GP-E (a share f forced kept), GP-R | `design-B7pcp.md`, `lit-B.md` "B7′ (c′)", `tools/math_checks/b7pcp_class_null.py` (3 checks pass) |
+| 0. design, scan, math check | **revised 2026-12-05 after `/challenge-pr` on #461 (findings 1–4 taken), then frozen by Claude on the delegation (as 220)**: E_r, the share of the other rows' l + 1 offsets in the pair's (cell, head, prompt) equal to its own offset (the 32-position bin dropped: median 2 rows); single-offset strata "not separable" (self 19–27 % from 16000); X_T = kept − E; jackknife with t₆; family self and prev × 8 steps, ind/delim/other beside ("seen in (c)"); gate GP-N (within-stratum permutation), GP-E (per question cell), GP-R | `design-B7pcp.md`, `lit-B.md` "B7′ (c′)", `tools/math_checks/b7pcp_class_null.py` (4 checks pass) |
 
 ## B7′ (c) units 1 and 1b (2026-12-05): what the kept partners are
 
