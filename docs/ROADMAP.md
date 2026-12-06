@@ -623,7 +623,13 @@ proposed, not decided.
 26. **After C8′: what opens next?** (`STATE.md` Blocked 200, proposed 2026-12-02 at C8′'s close.) **Taken (a) 2026-12-02 on the user's "continue on whatever's next": C8's numbers keyed** (`status-C.md` "C8's numbers keyed").
 27. **After C8's numbers: what next?** (`STATE.md` Blocked 201, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: the paragraph made ready for `paper_check`.**
 28. **After C8's paragraph: what next?** (`STATE.md` Blocked 202, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: `c8pn`'s three harness holes closed.**
-29. **After the harness holes: what next?** (`STATE.md` Blocked 203, proposed 2026-12-02.)
+29. **After the harness holes: what next?** (`STATE.md` Blocked 203, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: `core/adjudication.py` under mutation testing (the count: STATE's mutation line).**
+30. **After adjudication's mutants: what next?** (`STATE.md` Blocked 204, proposed 2026-12-02.) **Taken (a) 2026-12-02 on the user's delegation: `core/nulls.py` under mutation testing.**
+31. **After the nulls' mutants: what next?** (`STATE.md` Blocked 205, proposed 2026-12-02.) **Taken (a) 2026-12-03 on the user's delegation: `core/records.py` and `core/train_guard.py` under mutation testing.** (e), routing the p-value copies, was added by `/challenge-pr` on #434.
+32. **After the guards' mutants: what next?** (`STATE.md` Blocked 206, proposed 2026-12-03.) **Taken (a) 2026-12-03 on the user's delegation: the registered p-value copies tested against `core.nulls`, none edited; all agree but P-AB1, which counts its observation twice (`STATE.md` Blocked 208).**
+33. **After the p-value copies: what next?** (`STATE.md` Blocked 207, proposed 2026-12-03.) **Taken (a) 2026-12-03 on the user's delegation: the two parked `core/evalues.py` defects fixed.**
+34. **After the parked `evalues` defects: what next?** (`STATE.md` Blocked 209, proposed 2026-12-03.) **Taken (b) 2026-12-03 on the user's delegation: `core/changepoint_colocation.py` toward mutation testing; its first find, the pairing arm's tie defect, fixed first (`PROJECT.md` §3.99).**
+35. **After the pairing arm's tie fix: what next?** (`STATE.md` Blocked 210, proposed 2026-12-03.)
 
 ## 11. What each phase gives the plan
 
