@@ -781,3 +781,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-05 | B7′ (c) close-out, + /challenge-pr on #460 and its answers (cumulative with #457-#459) · subagents: general-purpose opus-5-5 6.5M | 158 | 355k | 34.7M | 91k | #460 |
 | 2026-12-05 | B7′ (c′) unit 0: design, scan, math check, + /challenge-pr on #461 and its answers (cumulative with #457-#460) · subagents: general-purpose opus-5-5 7.6M | 175 | 366k | 37.5M | 95k | #461 |
 | 2026-12-05 | B7′ (c′) unit 1: code, gate (GP-R caught a defect), read, + /challenge-pr on #462 and its answers (cumulative with #457-#461) · subagents: general-purpose opus-5-5 8.4M | 199 | 366k | 41.1M | 106k | #462 |
+| 2026-12-05 | B7′ (c′) close-out + LESSONS, + /challenge-pr on #463 and its answers (cumulative with #457-#462) · subagents: general-purpose opus-5-5 9.3M | 213 | 366k | 43.7M | 109k | #463 |
