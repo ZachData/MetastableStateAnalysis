@@ -16,8 +16,8 @@ Two stages, each refusing on a mismatch:
 (1) Rows: the persistent mid cells (`b7pc_types.cell_set(..., "persistent")`), queries i ≥ 16
 (`b7_activity.ROW_FROM`'s N0 start is 16; design "E_r"). o = i − k, o′ = i − k2; kept is o′ = o.
 (2) Strata (l, h, q) as `b7pc_types.strata`. E_r = (#{j in s: o′_j = o_r} − kept_r)/(N_s − 1).
-Valid-only (beside): E^v_r = (#{j in s: o′_j = o_r} − kept_r)/(#{j in s: o′_j ≤ i_r} − 1), the −1
-being r itself (o′_r ≤ i_r always); a row whose valid denominator is 0 has E^v undefined and is
+Valid-only (beside): E^v_r = (#{j in s: o′_j = o_r} − kept_r)/(#{j in s: o′_j ≤ i_r} − [o′_r ≤ i_r]),
+r itself left out (on real rows o′_r ≤ i_r always; a planted o′ can exceed i, found by GP-R); a row whose valid denominator is 0 has E^v undefined and is
 left out of the valid-only X only.
 (3) Not separable: a stratum with N_s = 1, or ≥ 2 rows all of one l offset; its rows are set aside
 from every X (counted per class). Separability depends on o only, so plants never change it.
@@ -29,6 +29,8 @@ when C ≥ 0.5 at the sample; "no power" when the class is in the family and GP-
 for that step (below 0.8 of seeds); else "beyond position" (lower edge > 0), "below position"
 (upper edge < 0), "not beyond position". A family cell with 50–199 separable rows has no GP-E and
 is read, flagged "no positive control".
+(6′) A GP-E cell whose every planted draw reads "not separable" (C ≥ 0.5) is recorded so, not as
+"no power": choice 5 reads "not separable" first (found on the first gate, prev from 4000).
 (6) GP-E runs for **every** family (step, class) with ≥ 200 separable rows, not only from 16000
 (the design's "question cells"): a superset, so stricter. The plant: GP-N's permutation, then
 round(f · n) of the class's separable rows chosen at random have o′ := o.
@@ -132,7 +134,8 @@ def chance(o: np.ndarray, o2: np.ndarray, i: np.ndarray, inv: np.ndarray, S: int
     with np.errstate(invalid="ignore", divide="ignore"):
         E = (same - kept) / (n[inv] - 1)
         valid = np.searchsorted(key2, inv.astype(np.int64) * BIG + i, "right") - np.searchsorted(key2, inv.astype(np.int64) * BIG, "left")
-        Ev = np.where(valid - 1 > 0, (same - kept) / (valid - 1), np.nan)
+        own = (o2 <= i).astype(np.int64)          # r itself, if its o′ is valid (a plant can exceed i)
+        Ev = np.where(valid - own > 0, (same - kept) / (valid - own), np.nan)
     return E, Ev
 
 
@@ -267,12 +270,17 @@ def cmd_gate(a) -> int:
             cell = ge.setdefault(str(step), {}).setdefault(name, {"separable_rows": n_sep})
             for f in GE_F:
                 hit = 0
+                tally: Dict[str, int] = {}
                 for sd in range(GE_SEEDS):
                     rng = np.random.default_rng(seed_for("B7pcp", "GE", name, f, step, sd))
                     p = plant_effect(R["o"], permute_within(o2p, R["inv"], rng), R["cls"], sep, t, f, rng)
                     r = [x for x in readings(sums(R, p, sep), M) if x["class"] == name][0]
                     hit += r["reading"] == "beyond position"
+                    tally[r["reading"]] = tally.get(r["reading"], 0) + 1
                 cell[str(f)] = hit / GE_SEEDS
+                cell[f"readings_{f}"] = tally
+            # choice 5's order: a cell whose planted C ≥ 0.5 reads "not separable" before power is asked
+            cell["not_separable_under_plant"] = cell[f"readings_{GE_F[-1]}"].get("not separable", 0) == GE_SEEDS
             cell["pass"] = cell[str(GE_F[-1])] >= GE_PASS
         print(f"gate step {step}: {R['o'].size} rows, {int(sep.sum())} separable, {R['S']} strata", flush=True)
     for name, g in gn.items():
@@ -286,7 +294,8 @@ def cmd_gate(a) -> int:
            "GP_R": gr, "GP_N": gn, "GP_E": ge,
            "GP_N_pass": all(g["pass"] for g in gn.values()), "GP_R_pass": gr["equal"] and gr["checked"] > 0}
     rec["pass"] = bool(rec["GP_N_pass"] and rec["GP_R_pass"])
-    rec["no_power"] = {s: [n for n, c in v.items() if not c["pass"]] for s, v in ge.items()}
+    rec["no_power"] = {s: [n for n, c in v.items() if not c["pass"] and not c["not_separable_under_plant"]]
+                       for s, v in ge.items()}
     write_record(Path(a.out) / "gate.json", rec, require=("GP_N", "GP_E", "GP_R"))
     print(json.dumps({"pass": rec["pass"], "GP_R": gr,
                       "GP_N": {k: (v.get("rate"), v.get("bar"), v["n"]) for k, v in gn.items()},

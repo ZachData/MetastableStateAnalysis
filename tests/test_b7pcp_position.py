@@ -12,12 +12,13 @@ def _random(seed, n=300, S=12):
     inv = rng.integers(0, S, n)
     i = rng.integers(16, 80, n)
     o = np.minimum(rng.integers(0, 4, n), i)
-    o2 = np.minimum(rng.integers(0, 6, n), i)
+    o2 = rng.integers(0, 90, n) if seed == 5 else np.minimum(rng.integers(0, 6, n), i)
     return o, o2, i, inv, S
 
 
-def test_chance_matches_brute_force():
-    o, o2, i, inv, S = _random(0)
+@pytest.mark.parametrize("seed", [0, 5])   # 5: o′ can exceed i, as in a plant (GP-R's catch)
+def test_chance_matches_brute_force(seed):
+    o, o2, i, inv, S = _random(seed)
     E, Ev = m.chance(o, o2, i, inv, S)
     for r in range(o.size):
         e, ev = m.chance_brute(o, o2, i, inv, r)
