@@ -286,3 +286,14 @@ have std 0.8/√d, so the logits have std 0.8 and the expected loss is ln V + σ
 one AdamW group over all 26 parameters with weight decay 0.05 (R2's stored optimizer), eps 1e-8;
 L2's tokenizer equals `georgeyw/TinyStories-tokenizer-5k` (vocab and merges equal; the files
 differ only in an explicit `ignore_merges: false`). The data file's text field is `contents`.
+
+**After `/challenge-pr` on #466 (accept with changes), for 224.** Proposed, not frozen:
+(v) a known answer that exercises the training path before any arm is trained (R2's trained
+weights through `fwd_train` and its backward against `s4.toy_forward`; it passes,
+`status-S.md` "S4′ unit 1a"); the go / no-go is read on the run's own checkpoint grid, as
+"grid steps" are defined above, not on S4's thinned grid; each read date carries its smallest seen
+dose beside the layer's own displacement (plant B's dose unit). **For D1:** on R2's transition 1
+plant B at dose 1 turns 0.79–1.00 of the open units wherever any are open, and on transition 0 at
+most 0.017. So per transition the positive control is either always seen or never, and on a
+turnable transition the gate reduces to "≥ 20 units open" and the null. It does not say whether a
+drop the size of the real rise would have been seen.

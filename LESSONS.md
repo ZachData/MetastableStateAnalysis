@@ -2886,6 +2886,13 @@ a wrong premise, the check inherits it.
   user's, and 12 GPU runs hang on it. Rule, extending the one above: **a design freeze that is a
   Blocked item is not taken on delegation; build what needs no decision (the harness, dry runs,
   known answers) and train nothing on the unfrozen choices.**
+- 2026-12-06 (S4′ U1a, the full-grid dry run): a background chain waited for its first part with
+  `until ! pgrep -f 's4p dryrun --part 0/2'`. The chain's own shell command line contains that
+  string, so `pgrep` always matched itself and the wait never ended. The run finished at 06:53;
+  the reading pass was found unstarted about 2 h later, when the user asked. Rule: **wait on a
+  PID (`wait $pid`, or `pgrep` on a pattern the waiting command cannot contain, e.g. `[s]4p`),
+  and give the waiter a timeout that reports.** STATE's hazards already carry the bracket trick
+  (Blocked 1, 2026-09-24); it was not used.
 - 2026-11-23 (C4′ (e)+(g) U0, #366, `/challenge-pr` findings 1, 2): the design's control for
   ablating induction heads drew "20 random sets of 4, layer-matched, from heads with score < 0.2"
   without opening the head records. Those records were on disk. A0 had one such set, and three of
