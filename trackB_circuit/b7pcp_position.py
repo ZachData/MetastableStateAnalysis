@@ -31,6 +31,10 @@ for that step (below 0.8 of seeds); else "beyond position" (lower edge > 0), "be
 is read, flagged "no positive control".
 (6′) A GP-E cell whose every planted draw reads "not separable" (C ≥ 0.5) is recorded so, not as
 "no power": choice 5 reads "not separable" first (found on the first gate, prev from 4000).
+(6″) After `/challenge-pr` on #462 (before the re-read): a family cell whose GP-E plant reads "not
+separable" is flagged "no positive control" in the read (finding 2); GP-N also records its false
+rate per step, and, beside, on the cells the C ≥ 0.5 rule sets aside, read without the rule
+(findings 3, 4). Readings are unchanged.
 (6) GP-E runs for **every** family (step, class) with ≥ 200 separable rows, not only from 16000
 (the design's "question cells"): a superset, so stricter. The plant: GP-N's permutation, then
 round(f · n) of the class's separable rows chosen at random have o′ := o.
@@ -171,7 +175,7 @@ def sums(R: Dict, o2: np.ndarray, sep: np.ndarray, Q: int = 7) -> Dict[str, np.n
     return out
 
 
-def readings(sm: Dict, M: np.ndarray, no_power: Sequence[str] = ()) -> List[Dict]:
+def readings(sm: Dict, M: np.ndarray, no_power: Sequence[str] = (), cutoff: bool = True) -> List[Dict]:
     with np.errstate(invalid="ignore", divide="ignore"):
         n = M @ sm["n"]
         X = (M @ (sm["kept"] - sm["E"])) / n
@@ -187,7 +191,7 @@ def readings(sm: Dict, M: np.ndarray, no_power: Sequence[str] = ()) -> List[Dict
         iv = pc._iv_jk(X[:, t]) if rows else None
         if rows < MIN_ROWS or iv is None:
             r = "too few"
-        elif C[0, t] >= SEP_MAX_C:
+        elif cutoff and C[0, t] >= SEP_MAX_C:
             r = "not separable"
         elif name in no_power:
             r = "no power"
@@ -227,7 +231,9 @@ def plant_effect(o: np.ndarray, o2p: np.ndarray, cls: np.ndarray, sep: np.ndarra
 def cmd_gate(a) -> int:
     rows_dir = Path(a.rows)
     M = pc.jk_matrix(len(V1))
-    gn = {n: {"n": 0, "false": 0, "per_seed_false": [0] * GN_SEEDS} for n in READ}
+    gn = {n: {"n": 0, "false": 0, "per_seed_false": [0] * GN_SEEDS, "per_step": {}} for n in READ}
+    # beside (#462 findings 3, 4): the false rate of cells the C ≥ 0.5 rule sets aside, read anyway
+    gn_cut = {n: {"n": 0, "false": 0} for n in READ}
     ge: Dict[str, Dict] = {}
     gr = {"checked": 0, "equal": True}
     man = None
@@ -254,7 +260,12 @@ def cmd_gate(a) -> int:
         for sd in range(GN_SEEDS):
             rng = np.random.default_rng(seed_for("B7pcp", "GN", step, sd))
             p = permute_within(o2p, R["inv"], rng)
-            for r in readings(sums(R, p, sep), M):
+            sm = sums(R, p, sep)
+            for r, rc in zip(readings(sm, M), readings(sm, M, cutoff=False)):
+                if r["reading"] == "not separable":
+                    gc = gn_cut[r["class"]]
+                    gc["n"] += 1
+                    gc["false"] += rc["reading"] in ("beyond position", "below position")
                 if r["reading"] in ("too few", "not separable"):
                     continue
                 g = gn[r["class"]]
@@ -262,6 +273,9 @@ def cmd_gate(a) -> int:
                 g["n"] += 1
                 g["false"] += f
                 g["per_seed_false"][sd] += f
+                ps = g["per_step"].setdefault(str(step), {"n": 0, "false": 0})
+                ps["n"] += 1
+                ps["false"] += f
         for name in FAMILY:
             t = pc.CLASSES.index(name)
             n_sep = int((sep & (R["cls"] == t)).sum())
@@ -291,13 +305,13 @@ def cmd_gate(a) -> int:
         g["pass"] = (not g["gated"]) or g["rate"] <= g["bar"]
     rec = {"code": code_sha(), "rows": str(rows_dir),
            "rows_sha256": {s: man["steps"][s]["sha256"] for s in man["steps"]},
-           "GP_R": gr, "GP_N": gn, "GP_E": ge,
+           "GP_R": gr, "GP_N": gn, "GP_N_not_separable_cells": gn_cut, "GP_E": ge,
            "GP_N_pass": all(g["pass"] for g in gn.values()), "GP_R_pass": gr["equal"] and gr["checked"] > 0}
     rec["pass"] = bool(rec["GP_N_pass"] and rec["GP_R_pass"])
     rec["no_power"] = {s: [n for n, c in v.items() if not c["pass"] and not c["not_separable_under_plant"]]
                        for s, v in ge.items()}
     write_record(Path(a.out) / "gate.json", rec, require=("GP_N", "GP_E", "GP_R"))
-    print(json.dumps({"pass": rec["pass"], "GP_R": gr,
+    print(json.dumps({"pass": rec["pass"], "GP_R": gr, "GP_N_cut": gn_cut,
                       "GP_N": {k: (v.get("rate"), v.get("bar"), v["n"]) for k, v in gn.items()},
                       "GP_E": ge}, default=str))
     return 0
@@ -337,10 +351,14 @@ def cmd_read(a) -> int:
         no_power = gate["no_power"].get(str(step), [])
         rd = readings(sums(R, R["o2"], sep), M, no_power)
         for r in rd:
+            ge = gate["GP_E"].get(str(step), {}).get(r["class"])
             if r["class"] in BESIDE:
                 r["flag"] = "seen in (c); beside, not in the family"
-            elif r["class"] not in gate["GP_E"].get(str(step), {}):
+            elif ge is None:
                 r["flag"] = "no positive control (fewer than 200 separable rows)"
+            elif ge["not_separable_under_plant"]:
+                # #462 finding 2: the plant pushes C over 0.5, so GP-E cannot succeed here
+                r["flag"] = "no positive control (the plant reads not separable)"
         steps.append({"step": step, "rows": int(R["o"].size), "separable": int(sep.sum()), "readings": rd})
     rec = {"code": code_sha(), "rows": str(rows_dir), "gate": str(a.gate), "prompts_hash": prompts_hash(),
            "family": list(FAMILY), "beside": list(BESIDE), "steps": steps, "summary": summaries(steps)}
