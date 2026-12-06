@@ -740,3 +740,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #431's row is cumulative with #428–#430's (one session); its own share is the difference from #430's row.
 | 2026-12-02 | c8pn's harness holes (code; /challenge-pr on #432 answered; cumulative over this session, #428-#431 included) · subagents: general-purpose opus-5-5 5.9M | 195 | 389k | 48.4M | 83k | #432 |
 - #432's row is cumulative with #428–#431's (one session); its own share is the difference from #431's row.
+| 2026-12-02 | core/adjudication.py under mutation testing (tests; /challenge-pr on #433 answered; cumulative over this session, #428-#432 included) · subagents: general-purpose opus-5-5 10.2M | 242 | 473k | 68.7M | 105k | #433 |
+- #433's row is cumulative with #428–#432's (one session); its own share is the difference from #432's row.
