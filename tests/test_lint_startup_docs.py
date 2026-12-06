@@ -61,7 +61,14 @@ def test_an_oversized_claude_md_is_refused(tmp_path, monkeypatch):
 def test_a_state_with_few_long_lines_is_refused(tmp_path, monkeypatch):
     """2026-12-02: 150 lines and 212 KB passed the line cap; the byte cap must catch it."""
     msgs = _run(tmp_path, monkeypatch, GOOD + ("x" * 60_000) + "\n")
-    assert any("cap 48000" in m for m in msgs)
+    assert any("cap 8800" in m for m in msgs)
+
+
+def test_state_fits_the_start_hook():
+    """#443: the hook prints STATE whole only under its 10,000-character cap, after ≈ 800 characters
+    of its own header; the real STATE.md must stay under the lint's 8,800 bytes."""
+    from pathlib import Path
+    assert len((Path(__file__).resolve().parent.parent / "STATE.md").read_bytes()) <= 8_800
 
 
 def test_an_oversized_claude_md_by_bytes_is_refused(tmp_path, monkeypatch):
