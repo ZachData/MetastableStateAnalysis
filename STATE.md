@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-05 (B7′, B7′ (c) closed; B7′ (c′) opened, unit 0 (221 (a)); all on your "keep working", yours to overrule. **Overwrite this line.**)
+**Last updated:** 2026-12-05 (B7′, B7′ (c) closed; B7′ (c′) opened and read (221 (a)); all on your "keep working", yours to overrule. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **B7′ (c′), a per-class position null** (221 (a)): unit 0 revised after #461's review and frozen (`design-B7pcp.md`); next unit 1 (CPU, stored rows) |
+| Active | **B7′ (c′), a per-class position null** (221 (a)): gate passes; read: self kept beyond the next head's profile at 8 of 8, prev beyond at 1000–4000, not separable later (`status-B.md` "B7′ (c′) unit 1"). Next: close-out |
 | Last closed | **B7′ (c), 2026-12-05** (`status-B.md` "B7′ (c) on one page"; §3.103): kept partners mostly induction early (kept more; at offset ≥ 2 every step, post hoc), positional later; content switched more. Before: B7′ (§3.102), C8′ (§3.98) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -43,14 +43,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
-- 221. *(Taken (a), 2026-12-05, on your "keep working", yours to overrule: B7′ (c′) opened.)* Its design freezes by Claude after `/challenge-pr` (as 220).
+- 221. *(Taken (a), B7′ (c′); `docs/state_log.md`.)*
 - 220. **Does 219 (a) also hand B7′ (c)'s design freeze to Claude?** (#458 review, 5; B7's, B7′'s were yours; C8′ (h), (m) Claude's.) Taken as yes; overruling re-runs on your design.
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 … #453 (the 12-03 queue: STATE rewrite, figure 13, paper readiness, registry notes, read hook, P-AB1, tie share, P-ST1, ledger, P-T1; titles on GitHub) → #454 (B7′ unit 1b, `claude/b7p-1b-1204`) → #455 (B7′ unit 1c, `claude/b7p-1c-1205`, with `origin/main` merged in; `/challenge-pr` answered) → #456 (B7′ unit 2, `claude/b7p-2-1205`) → #457 (B7′'s close-out, `claude/b7p-close-1205`) → #458 (B7′ (c) unit 0, `claude/b7pc-0-1205`) → #459 (units 1, 1b, `claude/b7pc-1-1205`) → #460 (B7′ (c)'s close-out, `claude/b7pc-close-1205`) → this PR ((c′) unit 0, `claude/b7pcp-0-1205`). **#424–#430 were merged by the user on 2026-12-05**; #431 is the stack's bottom. Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7pcp-0-1205`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 … #453 (the 12-03 queue: STATE rewrite, figure 13, paper readiness, registry notes, read hook, P-AB1, tie share, P-ST1, ledger, P-T1; titles on GitHub) → #454 (B7′ unit 1b, `claude/b7p-1b-1204`) → #455 (B7′ unit 1c, `claude/b7p-1c-1205`, with `origin/main` merged in; `/challenge-pr` answered) → #456 (B7′ unit 2, `claude/b7p-2-1205`) → #457 (B7′'s close-out, `claude/b7p-close-1205`) → #458 (B7′ (c) unit 0, `claude/b7pc-0-1205`) → #459 (units 1, 1b, `claude/b7pc-1-1205`) → #460 (B7′ (c)'s close-out, `claude/b7pc-close-1205`) → #461 ((c′) unit 0, `claude/b7pcp-0-1205`) → this PR ((c′) unit 1, `claude/b7pcp-1-1205`). **#424–#430 were merged by the user on 2026-12-05**; #431 is the stack's bottom. Every `/challenge-pr` answered. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/b7pcp-1-1205`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 
