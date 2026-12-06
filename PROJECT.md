@@ -3165,6 +3165,24 @@ existed, and its prediction failed.
 
 ---
 
+## 3.106 Track C's C8′ (o″) closed: with a no-overshoot twin on each data order, early's excess is above late's at matched offsets on both orders; the age term replicates (2026-12-06)
+
+**`trackC_writeup/status-C.md` "C8′ (o″) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1. BK_R is B_K's recipe on BKR's permutation, so §3.105's excess read now runs on both data
+orders, the bar (n1) and (o) set for "timing".
+- On both orders the late overshoot leaves no excess over its twin. In all four pairs the early
+  overshoots at its size leave one above late's at matched offsets (0.35–1.10 per item, p ≤ 1e-5,
+  every τ; the lean was ≈ 55 %).
+- The twin's count rises with the step on both orders (G_R +0.12, G +0.13). Within each run it is
+  tested over items; it is not tested across runs.
+- The size moves with the order (M: 0.65 against 1.10), so only the sign repeats. The +96
+  re-growth §3.105 described is B_K↑'s order's.
+- Not established: additive age (the age-period-cohort identity), the size against a re-shuffle,
+  `test`. The paper still says "timing or age" (199 (a)); Blocked 225, revised, asks whether it
+  becomes "timing, under additive age".
+
+---
+
 ## 3.105 Track C's C8′ (o′) and (q) closed: against the arms' no-overshoot twin, the late overshoot leaves no extra violations, and early's excess is above late's at matched offsets; age rises with the step (2026-12-06)
 
 **`trackC_writeup/status-C.md` "C8′ (o′) and (q) on one page"** holds the numbers. 70m, `val`'s
