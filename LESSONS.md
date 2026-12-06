@@ -581,6 +581,13 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   unmerged, read STATE from the stack's tip, not `main`**. The hook could print the tip's STATE
   when the newest in-flight branch contains all the others. That is a hook change, so it is the
   user's (proposed in STATE "Hazards").
+- 2026-12-06 (C8′ (o′) U0): (o)'s Parked 1 and Blocked 199 (c), written at (o)'s close, named A0
+  at 320 and 384 as "the late arms' own schedule with no overshoot" and ruled B_K out. Each arm's
+  `meta.json` and `train_log.jsonl` say the reverse: every arm runs flat at the peak like B_K, and A0
+  is on warmup at a fifth of the rate. The claim had been offered to the user as option (c) of a
+  decision. It was caught only because the session opened the logs before writing a reader. Rule: **a
+  design that names a control arm quotes that arm's schedule from its `meta.json` or log**, not
+  from a status file's description.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -2716,6 +2723,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   change. Rule: **rebasing a PR that others stack on means re-merging each upper branch locally
   the same session** (`scripts/merge_drops.py` after each), and STATE says "merge in order, no
   Update branch" while a stack is open.
+- 2026-12-06: 34 PRs (#433–#466) stood stacked, one per unit. `main`'s required checks are
+  *strict* (the branch must be up to date), so each merge meant an update and ≈ 13 min of CI
+  before the next. The user called merging them "nearly intractable". They were folded into #467
+  (the tip plus a merge of `main`), and the reviews stay on each old PR. Rule: **one PR per session
+  (successive units as commits on one branch), never a long stack**; offer to fold any stack that grows.
 
 **The rule now.** Target `main`; one coherent piece of work per PR; verify
 with `git merge-base --is-ancestor`; worktree per task; fetch + recheck HEAD
