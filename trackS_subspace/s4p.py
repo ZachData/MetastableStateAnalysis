@@ -173,8 +173,11 @@ def dryrun(a) -> int:
             "null_max": NULL_MAX, "p_min": P_MIN, "n_init": N_INIT}
     key = {"code": code_sha(), "rule": rule, "null_rate": null_rate, "items": items, "library_hash": lhash}
     cells: Dict[int, List[dict]] = {}
-    for s in grid:
+    k, n = (int(x) for x in a.part.split("/"))
+    for i, s in enumerate(grid):
         f = out / "dry_steps" / f"step{s}.json"
+        if i % n != k and not f.exists():
+            continue                     # another part's step, not written yet
         if f.exists():                   # reused only if written by this code, rule, null and items (#466 finding 2)
             import json
             old = json.loads(f.read_text())
@@ -191,6 +194,9 @@ def dryrun(a) -> int:
         print(f"step {s}: " + "; ".join(f"t{t} D {c['rate']:.2f} open {c['open']} seen {c['dose_seen']} "
                                         f"{'gated' if c['gated'] else 'refused ' + ','.join(c['fails'])}"
                                         for t, c in enumerate(cells[s])), flush=True)
+    if len(cells) < len(grid):
+        print(f"part {a.part}: {len(cells)} of {len(grid)} steps here; re-run with --part 0/1 to read")
+        return 0
     reading = {}
     for t in range(L):
         reading[t] = date_read([cells[s][t]["rate"] for s in grid], grid, [cells[s][t]["gated"] for s in grid])
@@ -234,6 +240,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=0, help="first N grid steps only (a QUICK slice)")
     ap.add_argument("--grid", choices=("full", "toy"), default="full")
+    ap.add_argument("--part", default="0/1", help="k/n: compute every n-th missing step from k (parallel runs)")
     a = ap.parse_args(argv)
     return {"dryrun": dryrun}[a.cmd](a)
 
