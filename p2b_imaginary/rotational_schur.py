@@ -513,8 +513,14 @@ def null_comparison(OV: np.ndarray, statistic: str = "complex_energy_fraction",
     matrix sitting BELOW the null means training has made V more normal).
 
     `statistic` may name any scalar returned by `layer_scalars`.
+
+    Raises ValueError on ``n_draws < 1``, naming the caller's parameter (a summary of no draws is
+    not a number; `sigma_from_null` refuses it too, but later and under another name).
     """
     from core.nulls import sigma_from_null
+
+    if n_draws < 1:
+        raise ValueError(f"null_comparison: n_draws (n_null_draws) must be >= 1, got {n_draws}")
 
     observed = layer_scalars(OV)[statistic]
     null_vals = np.array([

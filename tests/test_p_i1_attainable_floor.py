@@ -246,11 +246,14 @@ class TestTheDenseAxisCannotBeScored:
     def test_the_same_input_on_the_forming_heads_alone_emits(self):
         """
         Which is what makes the refusal a statement about the AXIS rather than
-        about the relay series: the same five heads score fine on their own.
+        about the relay series: the same five heads reach the pairing null on
+        their own. (On this synthetic input the arm then refuses by tie share,
+        Blocked 210 (c): a statement about the pairings, not the axis.)
         """
         _, res = self._scored(self.FORMING, self.FORMING)
-        assert res["p_value"] is not None
         assert res["arms"][0]["n_units"] == len(self.FORMING)
+        assert res["p_value"] is not None or res["arms"][0]["tie_share_refused"]
+        assert "no rise" not in (res["reason"] or "")
 
     def test_the_refusal_names_neither_the_unit_nor_how_many(self):
         """
@@ -301,9 +304,10 @@ class TestTheCommittedRecord:
         """
         The 2026-09-03 rewire: arm A's B side is the real behavioural series
         `tools/run/behavioural.py` writes, not the synthetic located rise it
-        used before. The forming-head axis still emits, and on the RAW count
-        the two curves do not co-locate -- p well above alpha, the per-head
-        change locations ~2 log-steps apart.
+        used before. The forming-head axis still reaches the pairing null, and
+        on the RAW count co-location is not shown: the per-head change
+        locations ~2 log-steps apart, and since Blocked 210 (c) the arm refuses
+        by tie share (most pairings tie the observation) instead of a p.
         """
         from tools.p_i1_attainable_floor import RECORD_PATH
         rec = json.loads(RECORD_PATH.read_text())
@@ -313,9 +317,10 @@ class TestTheCommittedRecord:
             "behavioural_series.json")
         assert rec["inputs"]["behavioural_series_json_sha256"]
         forming = da["rows"][1]
-        assert forming["refused"] is False
-        assert forming["p_value"] > 0.05
-        assert da["the_two_curves_do_not_co_locate_on_the_raw_series"] is True
+        assert forming["reached_the_pairing_null"] is True
+        assert forming["refused_by_tie_share"] is True
+        assert forming["p_value"] is None and forming["tie_share"] > 0.05
+        assert da["co_location_not_shown_on_the_raw_series"] is True
         assert forming["mean_distance_log_step"] > 1.0
 
     def test_the_checker_catches_a_record_reverted_to_a_synthetic_b_side(self, tmp_path):
