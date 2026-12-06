@@ -149,7 +149,6 @@ def train(a) -> int:
     rows = ct.open_rows(ct.ROOT)
     perm = mt.order()
     hook = mt.check_hook(rows, perm)
-    ct._jdump(d / "hook.json", {"code": codes(), "seed": mt.SEED_ORDER, **hook})
     print(json.dumps({"hook": "pass", "arm": arm, **hook}), flush=True)
     model, opt, s0 = cc8._init_state("BKup", device, d)        # A0's 256 + rebuilt moments, step-checked
     cs = codes()
@@ -161,11 +160,18 @@ def train(a) -> int:
         model.load_state_dict(r0["model"])
         opt.load_state_dict(r0["opt"])
         start, losses = int(r0["step"]), list(r0["losses"])
+    # hook.json only once the resume is accepted: a refused resume leaves the run's provenance as it
+    # was (CodeRabbit on #427)
+    ct._jdump(d / "hook.json", {"code": cs, "seed": mt.SEED_ORDER, **hook})
     if finish_if_done(d, arm, losses, s0, start, upto):
         return 0
     meta_p = d / "meta.json"
-    if meta_p.exists():
+    if meta_p.exists() and start > s0:
+        # a resume: resume.pt's code is cs (checked above), and meta.json must name the same code
+        # (CodeRabbit on #433); a restart from s0 rewrites meta.json below, under the code that trains
         m0 = json.loads(meta_p.read_text())
+        if m0.get("code") != cs:
+            raise C8pnTrainRefused(f"{arm}: meta.json names code {m0.get('code')}, resume state {cs}")
         if m0["n_micro"] != a.n_micro or m0["compile"] != a.compile or m0["seed_order"] != mt.SEED_ORDER:
             raise C8pnTrainRefused(f"{arm} began with n_micro {m0['n_micro']}, compile {m0['compile']}, "
                                    f"seed {m0['seed_order']}")
