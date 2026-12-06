@@ -52,7 +52,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `3ef7c7c0a2`
+- **Reviewed:** 2026-12-05 · body `e936ce61f1`
 <!-- /phase-card -->
 
 ## Units
@@ -205,6 +205,14 @@ passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); clos
 | dup and word (no positive control) | **dropped**: at most 2 % of kept pairs at any step, below GE's 200 rows on these prompts |
 | h\*'s variation in the interval | **dropped**: as for B7′ unit 2 (`P_eq` beside); the jackknife is over prompts, the unit the matching leaves out |
 | Which heads keep induction partners, against the circuit | **done at close** (item 4; a count, unweighted): mostly `L5H2`'s C6 readers, not B2's members. **Carried** to B4 as a pointer: B4's nudge targets (`L5H2`'s readers) are where persistence lives |
+
+**B7′ (c′)** (a per-class position null for the kept partners; ROADMAP B7′ (c′); its own budget,
+`design-B7pcp.md` "Exit condition and budget", 1 unit + reserve + close-out; opened on Blocked 221
+(a), taken on the user's "keep working", theirs to overrule):
+
+| unit | state | where |
+|---|---|---|
+| 0. design, scan, math check | **proposed 2026-12-05**: E_r, the share of the other rows' l + 1 offsets in the pair's (cell, head, prompt, position bin) equal to its own offset; X_T = kept − E per class; jackknife with t₆; family 8 steps × 5 classes; gate GP-N (within-bin permutation of l + 1 offsets), GP-E (a share f forced kept), GP-R | `design-B7pcp.md`, `lit-B.md` "B7′ (c′)", `tools/math_checks/b7pcp_class_null.py` (3 checks pass) |
 
 ## B7′ (c) units 1 and 1b (2026-12-05): what the kept partners are
 

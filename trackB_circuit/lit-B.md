@@ -276,3 +276,24 @@ all at search-summary level; B7's and B7′'s scans (above) are not repeated.
 | 2504.03022 | multi-token (concept) partners stay in "other" (fence) |
 
 Not read: all beyond search summaries; cited at that level.
+
+# B7′ (c′), a per-class position null — scan at opening (2026-12-05)
+
+Trigger 1 (B7′ (c′) opens; precedes `design-B7pcp.md`'s freeze). One web search (2026-12-05),
+search-summary level; B7's, B7′'s and B7′ (c)'s scans (above) are not repeated.
+
+| source | finding | bearing on B7′ (c′) |
+|---|---|---|
+| 1906.04341 (What does BERT look at?; summary) | per head and layer, the histogram of query–key offsets; heads attending to the previous or next token concentrate in early layers | the offset profile as a head's positional signature, which E_r uses per head pair and bin |
+| 1906.04284 (structure of attention in GPT-2; summary) | mean attention distance per head and layer | the same profile, as a scalar; not used (a mean hides the offset-1 mass) |
+| LessWrong, "the positional embedding matrix and previous token heads" (summary) | previous-token behaviour is a spectrum: other heads put substantial mass at offset 1 without being the canonical head; random-token inputs as a baseline | why a cell-wide N0 cannot clear offset-1 pairs: the head matched at l + 1 can itself be partly previous-token |
+| search: permutation null for offset agreement across layers | none found; the summary suggests shuffled-position baselines | the within-bin permutation (GP-N) and E_r over the other rows are ours (math check) |
+
+## What changes in the design
+
+| from | change |
+|---|---|
+| 1906.04341, LessWrong | E_r is per head pair and position bin (a head's own l + 1 profile), not cell-wide |
+| the absence | the null arm permutes l + 1 offsets within (stratum, bin), the multiset kept |
+
+Not read: all beyond search summaries; cited at that level.
