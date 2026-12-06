@@ -2448,6 +2448,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   Rule: **before a per-stratum estimator freezes, count the strata it will run on (rows per
   stratum, single-valued strata) with the labels dropped, and make the null plant draw from
   exactly the set the estimator conditions on**.
+- 2026-12-05, again, the same day, B7′ (d) unit 0 (`design-B7pd.md`, `/challenge-pr` on #464): the
+  design's family (do the newline-dropped fits bring the code/LaTeX prompts' negative-head count to
+  the prose range?) was decided by A2's stored β before any fit. Heads that barely attend the sink
+  were already negative, so the unit closed at unit 0. Rule, extending the one above: **before a
+  design freezes, tabulate the already-stored records its family reads (here the per-head β split
+  by sink mass), and ask whether the readings are already fixed by them**.
 
 ## 7. Literature found after the construction was built
 
