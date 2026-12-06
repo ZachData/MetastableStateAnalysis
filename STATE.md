@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **B7′ (c′), a per-class position null** (221 (a)): gate passes; read: self kept beyond the next head's profile at 8 of 8, prev beyond at 1000–4000, not separable later (`status-B.md` "B7′ (c′) unit 1"). Next: close-out |
+| Active | **B7′ (c′), a per-class position null** (221 (a)): gate passes; read: self kept beyond the next head's profile at 8 of 8; prev beyond at 1000–4000, unread later (C ≥ 0.5) (`status-B.md` "B7′ (c′) unit 1"). Next: close-out |
 | Last closed | **B7′ (c), 2026-12-05** (`status-B.md` "B7′ (c) on one page"; §3.103): kept partners mostly induction early (kept more; at offset ≥ 2 every step, post hoc), positional later; content switched more. Before: B7′ (§3.102), C8′ (§3.98) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 

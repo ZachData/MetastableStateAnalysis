@@ -52,7 +52,7 @@
   - From B3 at close, for B4: path patching of L1's 0.54 and the 1.84; the heads that add the partner's response (blocks 6–8, 10–11, 16–23); a block-6 nudge site; a layer-matched same-type control for L1 *(forward pass, GPU minutes at 143000)* — `trackB_circuit/status-B.md` "B3 on one page (closed 2026-10-19)"
   - From B7 at close: B7′, the sink-excluded read with N0 re-estimated per draw, on the stored 7 prompts first, then the long prompts (ROADMAP); for B4, the 5 → 6 two-cycle cells' heads; for S4, B7's instrument on tied and untied arms of ≥ 3 layers *(forward pass, GPU minutes a step, only for the long prompts; the 7-prompt read and the B4 pointer read stored arrays, the S4 arm rides on S4's runs)* — `trackB_circuit/status-B.md` "B7 on one page (closed 2026-10-25)"
   - From B7′ at close: (b) the long prompts (more rows; the 8 thin R cells and `min_entry_cells`' fix ride on it), (c) which tokens the kept partners are, (d) the newline and M1 β's sign flip *(forward pass, GPU minutes a step, for (b) only; (c), (d) read stored arrays)* — `trackB_circuit/status-B.md` "B7′ on one page (closed 2026-12-05)"
-- **Reviewed:** 2026-12-05 · body `3c4a3d5562`
+- **Reviewed:** 2026-12-05 · body `6e0f82dc84`
 <!-- /phase-card -->
 
 ## Units
@@ -213,13 +213,15 @@ passed). Opened and frozen on the user's delegation (Blocked 219 (a), 220); clos
 | unit | state | where |
 |---|---|---|
 | 0. design, scan, math check | **revised 2026-12-05 after `/challenge-pr` on #461 (findings 1–4 taken), then frozen by Claude on the delegation (as 220)**: E_r, the share of the other rows' l + 1 offsets in the pair's (cell, head, prompt) equal to its own offset (the 32-position bin dropped: median 2 rows); single-offset strata "not separable" (self 19–27 % from 16000); X_T = kept − E; jackknife with t₆; family self and prev × 8 steps, ind/delim/other beside ("seen in (c)"); gate GP-N (within-stratum permutation), GP-E (per question cell), GP-R | `design-B7pcp.md`, `lit-B.md` "B7′ (c′)", `tools/math_checks/b7pcp_class_null.py` (4 checks pass) |
-| 1. `b7pcp_position.py`, gate, read | **done 2026-12-05: the gate passes** (GP-R equal on 671 rows; GP-N self 0.044, prev 0.050 against 0.061, 0.068; GP-E self 1.0 at f = 0.2 at every step, prev 0.9 at 2000); **read: self is beyond position at 8 of 8; prev beyond position at 1000–4000, not separable from 8000 (C 0.57–0.68)** | `b7pcp_position.py` `8e415a1af526`; "B7′ (c′) unit 1" below |
+| 1. `b7pcp_position.py`, gate, read | **done 2026-12-05: the gate passes** (GP-R equal on 671 rows; GP-N self 0.044, prev 0.050 against 0.061, 0.068; GP-E self 1.0 at f = 0.2 at every step, prev 0.9 at 2000); **read: self beyond the next head's profile at 8 of 8; prev beyond at 1000–4000 (positive control at 2000 only), not read from 8000 (C 0.57–0.68 ≥ 0.5); prev's late excess is not below self's (#462)** | `b7pcp_position.py` `8e415a1af526`; "B7′ (c′) unit 1" below |
 
 ## B7′ (c′) unit 1 (2026-12-05): do the offset-0/1 kept partners persist beyond the next head's profile?
 
 **Input:** B7′ (c)'s row tables `data/b7pc/2026-12-05-rows/` (sha256 in their manifest), persistent
-mid cells, queries i ≥ 16; `b7pcp_position.py` `8e415a1af526`; gate
-`data/b7pcp/2026-12-05-gate-r3/gate.json`, read `data/b7pcp/2026-12-05-read/read.json` (main tree).
+mid cells, queries i ≥ 16; `b7pcp_position.py` `8e415a1af526`, gate `data/b7pcp/2026-12-05-gate-r3/gate.json`,
+read `data/b7pcp/2026-12-05-read/read.json` (main tree); after #462's review the flags and GP-N's
+per-step counts were added (`4aeef53`): gate `-gate-r4` (GP-N, GP-E counts equal), read `-read-r2`
+(every reading equal, flags added).
 Re-run: `METS_DATA=<main>/data python -m trackB_circuit.b7pcp_position gate --rows <r> --out <g>`,
 then `read --rows <r> --gate <g>/gate.json --out <d>` (CPU, seconds).
 
@@ -236,21 +238,23 @@ equal. GP-N (l + 1 offsets permuted within each stratum, 200 seeds): self 0.044 
 1600), prev 0.050 (bar 0.068, n 600); beside ind 0.056, other 0.053, delim 0.068 (over 0.061,
 recorded, not gated). GP-E (a share f of the class's separable pairs forced kept): self 1.0 at
 f = 0.2 at all 8 steps (0.1–0.8 at f = 0.05); prev 0.9 at 2000; prev 4000–143000 "not separable
-under the plant" (10 of 10 draws).
+under the plant" (10 of 10 draws), so prev has a working positive control only at 2000
+(#462 finding 2). GP-N per step: self 0.020–0.060, prev 0.040–0.065. **Beside:** prev's cells the
+C ≥ 0.5 rule sets aside, read under the null without the rule: 52 of 1000 false (0.052).
 
 **The read** (X = mean(kept − E) over separable pairs; E = the share of the other rows of the
 pair's (cell, head, prompt) whose l + 1 offset equals its l offset; jackknife with t₆):
 
-| step | self: X [interval] | K / C | not separable | prev: X [interval] | K / C | reading |
+| step | self: X [interval] | K / C | not separable | prev: X [interval] | K / C | reading (flags) |
 |---|---|---|---|---|---|---|
-| 1000 | 0.43 [0.28, 0.58] | 0.51 / 0.08 | 0.00 | 0.27 [0.20, 0.35] | 0.35 / 0.07 | both beyond |
+| 1000 | 0.43 [0.28, 0.58] | 0.51 / 0.08 | 0.00 | 0.27 [0.20, 0.35] | 0.35 / 0.07 | both beyond (prev: no positive control, < 200 rows) |
 | 2000 | 0.26 [0.19, 0.34] | 0.49 / 0.23 | 0.09 | 0.36 [0.20, 0.51] | 0.56 / 0.20 | both beyond |
-| 4000 | 0.21 [0.13, 0.28] | 0.60 / 0.40 | 0.06 | 0.18 [0.12, 0.23] | 0.65 / 0.47 | both beyond |
-| 8000 | 0.19 [0.13, 0.24] | 0.44 / 0.26 | 0.13 | 0.18 [0.15, 0.21] | 0.74 / 0.57 | self beyond; prev not separable |
-| 16000 | 0.19 [0.11, 0.26] | 0.55 / 0.36 | 0.27 | 0.16 [0.13, 0.19] | 0.79 / 0.63 | self beyond; prev not separable |
-| 32000 | 0.20 [0.16, 0.24] | 0.49 / 0.29 | 0.26 | 0.16 [0.12, 0.20] | 0.81 / 0.65 | self beyond; prev not separable |
-| 54000 | 0.19 [0.14, 0.23] | 0.49 / 0.30 | 0.24 | 0.15 [0.12, 0.18] | 0.79 / 0.65 | self beyond; prev not separable |
-| 143000 | 0.25 [0.22, 0.28] | 0.59 / 0.34 | 0.19 | 0.16 [0.13, 0.18] | 0.83 / 0.68 | self beyond; prev not separable |
+| 4000 | 0.21 [0.13, 0.28] | 0.60 / 0.40 | 0.06 | 0.18 [0.12, 0.23] | 0.65 / 0.47 | both beyond (prev: no positive control, the plant reads not separable) |
+| 8000 | 0.19 [0.13, 0.24] | 0.44 / 0.26 | 0.13 | 0.18 [0.15, 0.21] | 0.74 / 0.57 | self beyond; prev not separable (C ≥ 0.5), not read |
+| 16000 | 0.19 [0.11, 0.26] | 0.55 / 0.36 | 0.27 | 0.16 [0.13, 0.19] | 0.79 / 0.63 | self beyond; prev not separable (C ≥ 0.5), not read |
+| 32000 | 0.20 [0.16, 0.24] | 0.49 / 0.29 | 0.26 | 0.16 [0.12, 0.20] | 0.81 / 0.65 | self beyond; prev not separable (C ≥ 0.5), not read |
+| 54000 | 0.19 [0.14, 0.23] | 0.49 / 0.30 | 0.24 | 0.15 [0.12, 0.18] | 0.79 / 0.65 | self beyond; prev not separable (C ≥ 0.5), not read |
+| 143000 | 0.25 [0.22, 0.28] | 0.59 / 0.34 | 0.19 | 0.16 [0.13, 0.18] | 0.83 / 0.68 | self beyond; prev not separable (C ≥ 0.5), not read |
 
 "Not separable" (self) is the share of its rows in strata of one l offset, set aside. The valid-only
 X is within 0.04 of X everywhere. prev's X and normalised excess (0.41–0.48) from 8000 are printed,
@@ -259,21 +263,26 @@ beyond, 5 not separable). **Beside ("seen in (c)", not in the family):** ind X 0
 0.34–0.58, other 0.35–0.45, all beyond position at every step (C ≤ 0.09: their chance is near 0,
 so X is their keep rate less a few points, as (c) read).
 
-**What it describes** (tier 1, description, 7 prompts):
-1. **A token kept as its own partner is kept for that query beyond what the next head's offset
-   profile predicts**, at every step (X 0.19–0.43; normalised 0.25–0.47). It is not that the next
-   head self-attends everywhere: chance is 0.08–0.40, the kept share 0.44–0.60. In 13–27 % of
-   self rows from 8000 the stratum is all self at l and cannot be separated.
-2. **The previous token is kept beyond position at 1000–4000** (X 0.18–0.36). **From 8000 it cannot
-   be separated:** the matched next heads put 57–68 % of their rows at offset 1, so most of the
-   0.74–0.83 kept is what their profile gives; the remainder (X 0.15–0.18) is printed, not read.
-3. So the late offset-0/1 share in (c) splits: self pairs persist query by query; previous-token
-   pairs are mostly two previous-token profiles meeting (#461 finding 4's fence: query-specific
-   agreement, not content).
+**What it describes** (tier 1, description, 7 prompts; "beyond position" means beyond the next
+head's offset profile, not beyond the query's place in the sequence, #462 finding 5):
+1. **A token kept as its own partner is kept, query by query, more often than the next head's offset
+   profile predicts, at every step** (X 0.19–0.43; normalised 0.25–0.47; positive control at every
+   step). Chance is 0.08–0.40 of the kept share 0.44–0.60, so from 4000 chance accounts for most of
+   what self keeps, too. In 13–27 % of self rows from 8000 the stratum is all self at l and cannot
+   be separated.
+2. **The previous token is kept beyond the next head's profile at 1000–4000** (X 0.18–0.36), with a
+   working positive control only at 2000. **From 8000 it is not read:** the matched next heads put
+   57–68 % of their rows at offset 1, over the frozen C ≥ 0.5 rule. Its printed X there (0.15–0.18)
+   equals its X at 4000, and its normalised excess (0.41–0.48) is **above self's** (0.27–0.38) from
+   16000, so **nothing here says prev's late persistence is more positional than self's**; the
+   4000 → 8000 change is the chance share crossing 0.5, not the excess (#462 finding 1).
+3. So (c)'s late offset-0/1 share is not settled for prev; for self it persists beyond the next
+   head's profile. Neither is a content relation (#461's fence).
 
-**Not established:** prev from 8000 (not separable by the rule); whether self's excess is a content
-relation or two heads' shared positional preference on the same tokens (the fence); position
-within the sequence (no bin); other prompts and rungs; 410m untied.
+**Not established:** prev from 8000 (not read by the rule; no positive control at 1000 or from 4000;
+the null holds on those cells read without the rule, 0.052, beside); whether self's excess is a
+content relation or two heads' shared preference on the same tokens; position within the sequence
+(no bin); other prompts and rungs; 410m untied.
 
 ## B7′ (c) units 1 and 1b (2026-12-05): what the kept partners are
 
