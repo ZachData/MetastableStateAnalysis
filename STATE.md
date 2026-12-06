@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-05 (S4′'s design proposed on your "keep working" (223 (a), yours to overrule); its freeze is 224. **Overwrite this line.**)
+**Last updated:** 2026-12-06 (S4′ U1's harness, on your "continue": R2's dry run goes, (i)–(iii) pass; nothing trained, 224 is yours. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ (toys): design proposed** (`trackS_subspace/status-S.md` "S4′ unit 0"); freeze: 224 |
+| Active | **S4′ (toys): design proposed; U1's harness ready** (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224 |
 | Last closed | **B7′ (d), 2026-12-05, at unit 0** (`design-B7pd.md`): the newline sink cannot account for the code/LaTeX prompts' negative M1 β as a whole. Before: B7′ (c′) (§3.104), (c) (§3.103) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -44,13 +44,13 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
-- 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 GPU runs; #465 reviewed). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).**
+- 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 GPU runs; #465 reviewed). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).** Since (#466): R2's go / no-go goes; runs 40,000 steps (θ), ≈ 16 GPU-h, ≈ 60 GB; **(i)'s bar 8.84, not 8.52** (ln V + σ²/2), yours too.
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424 (the hook digest) was merged 2026-12-05. On this STATE (8.7k characters, under its 9.5k budget) it still prints only Now, Blocked and PRs, dropping Direction check, Where things stand, Machine, Hazards and Map. **Recommend:** print STATE whole when it fits the budget (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #441 → **#442** (CodeRabbit across the stack; merge it with #441, or `main` keeps the uncorrected ranges) → #443 … #453 (the 12-03 queue: STATE rewrite, figure 13, paper readiness, registry notes, read hook, P-AB1, tie share, P-ST1, ledger, P-T1; titles on GitHub) → #454 (B7′ unit 1b, `claude/b7p-1b-1204`) → #455 (B7′ unit 1c, `claude/b7p-1c-1205`, with `origin/main` merged in; `/challenge-pr` answered) → #456 (B7′ unit 2, `claude/b7p-2-1205`) → #457 (B7′'s close-out, `claude/b7p-close-1205`) → #458 (B7′ (c) unit 0, `claude/b7pc-0-1205`) → #459 (units 1, 1b, `claude/b7pc-1-1205`) → #460 (B7′ (c)'s close-out, `claude/b7pc-close-1205`) → #461 ((c′) unit 0) → #462 ((c′) unit 1) → #463 ((c′) close-out) → #464 ((d) unit 0, `claude/b7pd-0-1205`) → this PR (S4′ U0, `claude/s4p-0-1205`). #432 is in it but for two `main` merges: close it by hand if left open. **#424–#431 were merged by the user on 2026-12-05**; the next open PR is the stack's bottom. Per-PR notes: the pre-rewrite copy, "Open PRs". `../Mets-work` is on `claude/s4p-0-1205`, `../Mets-docs` on `claude/fig13-frac-1204`, and the main tree at `43b48f6` (only untracked `data/`). `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+A stack; merge in order (one merge of a tip merges everything under it): #426 → … → #465 (S4′ U0) → this PR (#466, S4′ U1's harness, `claude/s4p-1-1206`). Merge #442 with #441. #432 is in it but for two `main` merges: close it by hand if left open. Branch per PR: `docs/state_log.md` "Open PRs line, moved from STATE 2026-12-06". `../Mets-work` is on `claude/s4p-1-1206`, the main tree at `43b48f6`. `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
 
 ## Where things stand (one line each)
 

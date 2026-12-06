@@ -180,7 +180,7 @@ rise", or its peak P_ind stays below twice the fresh inits' largest head), that 
 | unit | what | done when |
 |---|---|---|
 | **U0** (this) | scan, design, math check | Blocked 224 decided |
-| **U1**, the harness | the trainer (`trackS_subspace/s4p_train.py`, through `core/train_guard.py`); data streamed and tokenized, token count recorded; θ on Tu4 (50 timed steps after 10 discarded); **the harness's known answer** (data-independent since #465, finding 6): (i) a fresh init's step-0 loss within 2 % of ln 5000 = 8.52; (ii) the init law matches `s4.toy_init` (per-tensor std within 5 %); (iii) 100 steps re-run from the same seed reproduce the losses to 1e-5; (iv) Tu2's induction rises within a factor 2 of R2's 14146. Tu2's held-out loss against R2's is **beside**, not a stop, since the data differ; **the gate's dry run on R2** at every grid step (post hoc: R2's V was read in S4; labelled so, dates not quoted as findings), **a go / no-go** (#465, finding 4): go iff R2's transition-1 rise is *read*, i.e. its gate passes at the step before the rise. Otherwise the per-transition instrument has not worked end to end on any toy, and training does not start | (i)–(iv) pass and the dry run goes; or the miss is reported and the trained arms stop |
+| **U1**, the harness | the trainer (`trackS_subspace/s4p_train.py`, through `core/train_guard.py`); data streamed and tokenized, token count recorded; θ on Tu4 (50 timed steps after 10 discarded); **the harness's known answer** (data-independent since #465, finding 6): (i) a fresh init's step-0 loss within 2 % of ln 5000 + 0.8²/2 = 8.84 (corrected 2026-12-06, before the freeze: the init's logits have std 0.8, `tools/math_checks/s4p_init_loss.py`); (ii) the init law matches `s4.toy_init` (per-tensor std within 5 %); (iii) 100 steps re-run from the same seed reproduce the losses to 1e-5; (iv) Tu2's induction rises within a factor 2 of R2's 14146. Tu2's held-out loss against R2's is **beside**, not a stop, since the data differ; **the gate's dry run on R2** at every grid step (post hoc: R2's V was read in S4; labelled so, dates not quoted as findings), **a go / no-go** (#465, finding 4): go iff R2's transition-1 rise is *read*, i.e. its gate passes at the step before the rise. Otherwise the per-transition instrument has not worked end to end on any toy, and training does not start | (i)–(iv) pass and the dry run goes; or the miss is reported and the trained arms stop |
 | **U2**, the arms | Tu4 (plain, Hapax, random mask) × 3 seeds, Tt4 × 2; Q1′, Q2′, Q5′ read; the previous-token / self / induction order on the dense grid beside (`lit-S4p.md` Parked 1) | each arm and transition carries a read date or a refusal |
 | **U3**, Qc′ | the sink check, B7's read on Tu4, the positional split and its gate | Qc′'s reading per class and step, or its gate's refusal |
 | close-out | writing | one page |
@@ -268,3 +268,21 @@ reason none can on toys") is met by Q1′ alone.
 Open questions answered in the text: Q2′'s askable transitions are at most 1–3 (transition 0 is
 expected to refuse), and none askable is a recorded "not asked". A class with mostly "both" reads
 "not separable on this toy". If U3 runs over, D5's atlas goes first.
+
+## Before the freeze: U1's harness built, one correction (2026-12-06)
+
+Still **not frozen**: Blocked 224 is the user's. On "continue from state, work for 3hrs" Claude
+built U1's harness pieces that train nothing (`s4p.py` the per-transition gate and R2's dry run,
+`s4p_data.py` the token pool, `s4p_train.py` the trainer), so that the go / no-go and the
+known answers (i)–(iii) can be read before the decision; no arm is trained until 224 is decided.
+
+**One correction proposed for the freeze, measured, no trained toy read.** U1's (i) said a fresh init's
+loss is within 2 % of ln 5000 = 8.52. `s4.toy_init` reads 8.82–8.83 (seeds 0–2, depths 2 and 4),
+and R2's own step-1 checkpoint 8.833: the final LN gives unit mean-square rows and W_U's columns
+have std 0.8/√d, so the logits have std 0.8 and the expected loss is ln V + σ²/2 = 8.84
+(`tools/math_checks/s4p_init_loss.py`). Proposed: (i) reads against 8.84 (edited in U1's row above), the 2 % band unchanged; the user's to reject at 224.
+
+**Read from R2's files** (fixing what "L2's recipe" means in code, `s4p_train.py`):
+one AdamW group over all 26 parameters with weight decay 0.05 (R2's stored optimizer), eps 1e-8;
+L2's tokenizer equals `georgeyw/TinyStories-tokenizer-5k` (vocab and merges equal; the files
+differ only in an explicit `ignore_merges: false`). The data file's text field is `contents`.

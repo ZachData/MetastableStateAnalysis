@@ -2468,6 +2468,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   any toy. Roles are now relative: the top head per layer, above the fresh inits' largest. This is
   the rule above applied to a threshold: **before a threshold freezes, read its quantity's stored
   range on the nearest model already measured**.
+- 2026-12-06, S4′ U1 (`design-S4p.md` "Before the freeze", caught before any training): known
+  answer (i) said a fresh init's loss is within 2 % of ln 5000 = 8.52, the uniform-logit value.
+  `s4.toy_init` reads 8.82–8.83, and R2's own step-1 checkpoint reads 8.833: the logits have
+  std 0.8 at init, so the expectation is ln V + σ²/2 = 8.84 (`tools/math_checks/s4p_init_loss.py`).
+  The check would have stopped the harness for a reason that is not a harness fault. Same rule,
+  applied to a known answer: **a known answer's value is measured on the reference (here R2's
+  earliest checkpoint and the init function) before it is written as a bar**.
 
 ## 7. Literature found after the construction was built
 
@@ -2873,6 +2880,12 @@ a wrong premise, the check inherits it.
   delegation ("continue", "keep working") covers what to work on next, never a choice the item
   itself reserves for the user; such a remnant stays open in Blocked, and the work proceeds
   worded as the recommendation, with the alternative written beside it.**
+- 2026-12-06 (S4′ U1): on "continue from state, work for 3hrs", Claude began marking S4′'s
+  design frozen on Blocked 224 as recommended. #461 had frozen a design that way, which made it
+  look routine. The auto-mode classifier refused the edit. Blocked 224 is the freeze itself, the
+  user's, and 12 GPU runs hang on it. Rule, extending the one above: **a design freeze that is a
+  Blocked item is not taken on delegation; build what needs no decision (the harness, dry runs,
+  known answers) and train nothing on the unfrozen choices.**
 - 2026-11-23 (C4′ (e)+(g) U0, #366, `/challenge-pr` findings 1, 2): the design's control for
   ablating induction heads drew "20 random sets of 4, layer-matched, from heads with score < 0.2"
   without opening the head records. Those records were on disk. A0 had one such set, and three of

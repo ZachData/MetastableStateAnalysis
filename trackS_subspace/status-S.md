@@ -7,6 +7,7 @@
 - **Question:** Do the 384 heads of `pythia-410m` share directions of the residual stream, per subspace family (OV write / read, QK query / key, OV's negative / positive / complex invariant subspaces), beyond a random arrangement of the same subspaces, how does that change over training, and what do the attention layers do inside the shared space (push, rotate, collapse)?
 - **Inputs:** `pythia-410m` weights at steps 0, 128, 256, 512, 1000, 2000, 4000, 143000 (and 8000 off the grid for the preflight and the gate); tokens only for unit 3's residual check (v1's 7 scored prompts, `trackB_circuit/b0_gate.py` `V1_SCORED`); code `trackS_subspace/s1.py`; records `data/trackS/s1/` (main tree) — `trackS_subspace/design-S1.md` "Objects, fixed here". S2: the same weights at 0, 256, 512, 1000, 2000, 4000, 143000 (8000 for the preflight) under a per-head OV hook, v1's 7 prompts for V and 7d's 16 repeated-random-token sequences for G; code `trackS_subspace/s2.py`; records `data/trackS/s2/` (main tree) — `trackS_subspace/design-S2.md` "Steps and readouts"
 - **Results:**
+  - S4′ U1's harness, before the freeze (2026-12-06, on the user's "continue"; nothing trained): the per-transition gate's dry run on R2 goes (transition 1's rise read at 946, post hoc; transition 0 refuses on "seen" at every step, as S4 found); known answers (i)–(iii) pass, (i) against 8.84 = ln V + σ²/2, since the drafted 8.52 rested on a wrong premise; runs set to 40,000 steps by θ; the freeze is still Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 1a, U1's harness before the freeze (2026-12-06)"
   - S4′ opened 2026-12-05 (Blocked 223 (a), on the user's "keep working"): a scan, a `sympy` check (the Shortformer score splits exactly into content, cross and an input-free positional part) and a proposed design: a per-transition drop rate gated at the cells its dates rest on, trained toys (Tu2 against R2; Tu4 plain, Hapax and random mask, 3 seeds each; Tt4, 2 seeds) and B7′ (c′)'s question by a positional / content split; nothing read; the freeze is Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 0, the scan and the design (2026-12-05)"
   - S4 closed 2026-11-09 before its exit, by the frozen rule of Blocked 150 (c), on Blocked 151 (a), the user's (3 units + close-out): on HAPAX's 1B pair the energy counts rise alike with and without the paper's induction transition (one seed a side, description, no noise floor); no released toy carries a gated date; on the one healthy toy (R2) the uncentred count cannot be gated at V's plateau (layer 0 never turnable, layer 1 saturated), and V there is a count of layer 1's drops. The toys go to the ROADMAP's new S4′ row — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
   - S4 unit 2 (Blocked 150 (a), the user's): the toy instrument's calibration fails its opening check, so S4 closes as Blocked 150 (c) under the frozen rule. On 64 library `val` items (116 units a step) plant B is seen by the uncentred count at R2's step 6876 at 0.03 at dose 1 (0.4 needed; 0.05 at dose 2), though at 29101 it passes at dose 1 (0.44) and the null holds. The limit is neither the unit count nor the dose ceiling: plant B at dose ≤ 1 never turns layer 0 (embedding → layer 0 rises steeply from init on), and layer 1 already drops on 56 of 58 units at V's plateau, so the check could not pass at any plateau step (corrected after `/challenge-pr` on #334). Whether S4 closes or is extended with a per-transition count is Blocked 151 — `trackS_subspace/status-S.md` "S4 unit 2, the toy instrument's calibration: the opening check fails (2026-11-09)"
@@ -29,13 +30,13 @@
 - **Depends on:** none
 - **Feeds:** C
 - **Open threads:**
-  - The toys (a per-transition count gated at its own unsaturated steps; Tu, Tt and Q5; deeper healthy toys), carried to the ROADMAP's S4′ row, opened 2026-12-05 (design proposed, Blocked 224); H's description carried to C2's rewrite — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
+  - The toys (a per-transition count gated at its own unsaturated steps; Tu, Tt and Q5; deeper healthy toys), carried to the ROADMAP's S4′ row, opened 2026-12-05 (design proposed, Blocked 224; U1's harness ready 2026-12-06); H's description carried to C2's rewrite — `trackS_subspace/status-S.md` "S4 on one page (closed 2026-11-09)"
   - Arm a's displacement at 143000 (11.9 against 1.0–1.1) and the selected pairs' at 143000 (about 1.5×), both carried to S3 — `trackS_subspace/status-S.md` "S2 on one page (closed 2026-10-22)"
   - Whether any OV-only edit undoes the break, and the gradient-flow statement's exact hypotheses (`lit-S2.md` Parked 1), both carried to C2's draft — `trackS_subspace/status-S.md` "S2 on one page (closed 2026-10-22)"
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-05 · body `2687e22d25`
+- **Reviewed:** 2026-12-06 · body `3e4e160f37`
 <!-- /phase-card -->
 
 ## Units
@@ -59,6 +60,7 @@
 | S4 2. the toy instrument's calibration (Blocked 150 (a)) | **opening check fails: plant B unseen at R2's 6876 at doses ≤ 1 on 116 units (0.03); S4 closes as 150 (c); close-out next, U3 not run** | "S4 unit 2" below; `s4.py calib` |
 | S4 close-out (Blocked 151 (a), the user's) | **done 2026-11-09** (writing only; closed before its exit as 150 (c)) | "S4 on one page" below |
 | S4′ 0. scan, design, `sympy` check (Blocked 223 (a), on the user's delegation) | **done 2026-12-05: proposed; the freeze is Blocked 224 (D1–D7)** | `lit-S4p.md`, `design-S4p.md`, `tools/math_checks/s4p_shortformer_split.py`; "S4′ unit 0" below |
+| S4′ 1a. U1's harness before the freeze (on "continue from state"; nothing trained) | **done 2026-12-06: R2's dry run goes (transition 1's rise read at 946, gated at 864; post hoc); (i) corrected to 8.84 (proposed); pool built; known answers (i)–(iii) and θ below; (iv) waits for 224** | "S4′ unit 1a" below; `s4p.py dryrun`, `s4p_data.py`, `s4p_train.py known`, `theta` |
 
 ## Corrections received
 
@@ -70,6 +72,41 @@
   measured: on a leave-the-layer-out S they read as before from 512, so the bias moves none of
   S1's readings there; before 512 `ov_neg`'s and `ov_pos`'s outside-Haar `share` layers (up to 11)
   were the bias (0–2 on S₋ₗ). "S2 unit 3" below.
+
+## S4′ unit 1a, U1's harness before the freeze (2026-12-06)
+
+Done on the user's "continue from state, work for 3hrs". **The design is not frozen** (Blocked 224,
+the user's; the classifier refused Claude's attempt to freeze it on delegation, `LESSONS.md` 11).
+So this unit trains no arm. It builds and checks the parts of U1 that need no decision.
+
+| piece | result | input |
+|---|---|---|
+| **R2 dry run** (go / no-go; post hoc, R2's V was read in S4) | **GO.** Transition 1: D₁ rises from 0 (≤ 659) to 0.98 by 2129, the rise is **read** at 946 (gated at 864: 39 open, plant B seen at dose 0.5, null 0); the fall at 14146 is read (31 open). The gate refuses 29 of 117 steps on **open** (the plateau 1035–~12000, ≤ 16 units open) and none on seen alone; 88 of 117 steps are gated. Transition 0: D₀ = 0 at every step, plant B unseen at every step (117 of 117 refuse on **seen**), as S4 U2 found. Null (3 inits): 0.00 on both transitions | library `val` k = 64, 58 items in (6 beside: ¼ share or > 1024 tokens), S4's toy grid (117 steps), `REL_TOL` 1e-3; `data/trackS/s4p/dryrun_2026-12-06/R2/dryrun.json` |
+| **Known answer (i)** | 8.745 held-out at step 0 against **8.84** (−1.0 %; passes). As drafted (8.52) it would have failed at +2.7 %: the init's logits have std 0.8, so the expected loss is ln V + σ²/2 (`tools/math_checks/s4p_init_loss.py`; `s4.toy_init` on random tokens 8.82–8.83; R2's step 1, 8.833). The 8.84 bar is proposed in the design, the user's at 224 | Tu2, seed 0; S4's 16 held-out documents (sha `9a25ae9a9192`) |
+| **(ii)** init law | every weight's std within 5 % of 0.8/√256; LN (1, 0), biases 0 | Tu2 seed 0 |
+| **(iii)** reproducibility | two 100-step runs from seed 0: train losses equal to **4.8e-7** at every checkpoint ≤ 99 (bar 1e-5); loss at 99, 5.13 | `Mets_hdd_storage/s4p/known_2026-12-06/known.json` |
+| **(iv)** Tu2's induction | **not run**: it trains Tu2 (D2, D3), which waits for 224 | |
+| **θ** (50 steps after 10) | Tu4 0.124 s, Tt4 0.124 s, Tu2 0.079 s (3080, fp32, TF32 off; SDPA; peak 3.4 GB). **75k steps would take 2.59 h a run (> 2.5), so the design's rule sets 40,000 steps** (≥ 2.8 × 14146). Checkpoint probes add to this, unmeasured. 12 runs ≈ 16 GPU-h plus probes | |
+| **Data** | `dsir-pile-10m` streamed whole (10 M documents, 24.8 min), 5.50 M kept (`keep` 0.55, `POOL_SEED`), **2.92 B tokens** (2.86 M chunks of 1024; a 40k run reads 1.28 M); uint16 pool 5.8 GB, sha256 `f409ee2f…`; L2's tokenizer = `georgeyw/TinyStories-tokenizer-5k` (vocab, merges equal) | `Mets_hdd_storage/s4p/data/pool.json` |
+| **Hapax's share** | 26.7 % of targets masked on seeds 0, 1, 2 (200 batches each; per batch 23.8–31.1 %); the paper reports 31.7 %. The random mask's drop is therefore 0.267 | |
+| **Storage** | `Mets_hdd_storage` 163 GB of 250. A 40k run keeps 322 checkpoints (Tu2 12.8 MB each); 12 runs ≈ 60 GB, so about 223 GB in all | |
+
+**R2's recipe as read from its files** (`s4p_train.py`): one AdamW group over all 26 parameters,
+weight decay 0.05, eps 1e-8. The training forward uses SDPA; `tests/test_s4p.py` checks it equals
+`s4.toy_forward` to 1e-5.
+
+**Not established.** Nothing about any trained arm. The dry run's dates are post hoc on R2. The
+fall's coincidence with induction's 14146 is an observation, not a reading.
+
+**How to re-run.** `HF_HOME=<HDD_1TB>/mets_data/hf HF_HUB_OFFLINE=1 python -m trackS_subspace.s4p
+dryrun --out <dir>` (~1 h with the CPU shared; per-step records resume);
+`python -m trackS_subspace.s4p_data build --keep 0.55 --out <dir>` (25 min, network);
+`python -m trackS_subspace.s4p_train known --arm Tu2 --seed 0 --out <dir>`, `theta --arm Tu4`,
+`share --seed 0`.
+
+**Parked:** (1) the R2 dry run used the CPU for E₁ (≈ 1 h with the pool build running); a torch
+E₁ would cut U2's reads (cost only; it changes no decision). (2) The checkpoint probes' cost is
+not in θ; U2's first run measures it.
 
 ## S4′ unit 0, the scan and the design (2026-12-05)
 
