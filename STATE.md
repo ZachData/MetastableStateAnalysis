@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (on your "Continue working on state for 5hrs": B7′ (c″) closed (self's excess survives a position split); C8′ (n2), a third data order, training. Earlier today: the 34-PR stack folded into #467; (o′)+(q), (o″). **Overwrite this line.**)
+**Last updated:** 2026-12-06 (on your "Continue working on state for 5hrs": B7′ (c″) closed; C8′ (n2) training. Earlier today: the stack folded into #467; (o′)+(q), (o″). **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (n2), a third data order with its own twin** (`design-C8pn2.md`; four arms training on the GPU, ≈ 3.3 h, then records and the read). **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224 |
-| Last closed | **B7′ (c″), 2026-12-06** (`status-B.md` "B7′ (c″) on one page"): split at the median query position, self's excess stays beyond position at all 8 steps (X within 0.015 of (c′)'s). **C8′ (o″), 2026-12-06** (`status-C.md` "C8′ (o″) on one page"; §3.106): with a no-overshoot twin on each order, early's excess is above late's at matched offsets on both data orders (sign; the size moves with the order); the age term replicates. Before: (o′)+(q) (12-06, §3.105) |
+| Active | **C8′ (n2), a third data order with its own twin** (`design-C8pn2.md`; four arms training, then records, the read). **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224 |
+| Last closed | **B7′ (c″), 2026-12-06** (`status-B.md` "B7′ (c″) on one page"): split at the median query position, self's excess stays beyond position at all 8 steps (X within 0.015 of (c′)'s). Before: C8′ (o″), (o′)+(q) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
