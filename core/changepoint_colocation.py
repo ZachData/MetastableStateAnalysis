@@ -285,7 +285,7 @@ exists and the artifacts do not. `claims/adjudications/` is empty.
 
 from __future__ import annotations
 
-from math import erf, lgamma, log
+from math import erf, fsum, lgamma, log
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -1106,6 +1106,35 @@ EXHAUSTIVE_PAIRING_LIMIT = 5040
 
 _SEED = 20260824
 
+#: THE TIE-SHARE REFUSAL (the user's, Blocked 210 (c), 2026-12-03; PLACED AFTER
+#: SEEING P-I1's REAL RUN, where 1,910 of 2,001 pairings tie the observation
+#: exactly and none exceed it, so the arm reported p 0.9545 / 1.0).
+#:
+#: `paired_colocation_arm` returns its full record with `p_value` and
+#: `p_reciprocal` None, `tie_share_refused` True and a `reason`, rather than
+#: raising, when the share of pairings whose statistic equals the observation
+#: exceeds alpha. Not a raise, so the record (centroids, floor, tie count)
+#: stays and the gate reads INSUFFICIENT from it.
+#:
+#: WHY IT CANNOT CHANGE A VERDICT. Both p's count the observation's ties:
+#: p_greater = #{stats >= obs} / n and p_less = #{stats <= obs} / n (in the
+#: sampled regime too, because stats[0] is the identity pairing), so
+#: tie_share = #{stats == obs} / n <= min(p_greater, p_less). tie_share > alpha
+#: therefore implies both p's > alpha, which `gate_verdict` already reads as
+#: INSUFFICIENT; and under `combine_arms`' max, so is every conjunction holding
+#: the arm. The refusal only relabels an INSUFFICIENT; it never removes a
+#: rejection in either direction. Strict `>`: at tie_share == alpha a p can
+#: still equal alpha and reject.
+#:
+#: How it differs from the two existing tie checks: the invariance check
+#: refuses when EVERY pairing ties (one side constant), and
+#: `pairing_floor_report`'s tie floor is the smallest share a perfect input
+#: could reach, decidable from the locations alone. This is the realised share
+#: at the observation, which on P-I1's axis is 0.95 against a floor of 0.0005.
+TIE_SHARE_RULE = ("tie_share = #{pairings whose statistic == observed} / "
+                  "n_pairings; > alpha: INSUFFICIENT, no p (Blocked 210 (c), "
+                  "placed 2026-12-03 after seeing P-I1's real run)")
+
 
 def _factorial_capped(n: int, cap: int) -> int:
     """n! , stopped as soon as it exceeds `cap`. Avoids building 24!."""
@@ -1131,6 +1160,47 @@ def _pairing_permutations(n_units: int, seed: int) -> Tuple[List[np.ndarray], bo
     return ([np.arange(n_units)]
             + [rng.permutation(n_units) for _ in range(N_PAIRING_PERMUTATIONS)],
             False)
+
+
+#: Centroids equal to this many decimals are one LOCATION: the classes the
+#: tie floor counts (`pairing_floor_report`), the structural invariance check
+#: reads, and the statistic is computed on, so the three cannot disagree. The
+#: rounding `tools/run/curve.py` counts distinct centroids at; two centroids of
+#: the same change shape at different scales can differ in the last ulps.
+LOCATION_DECIMALS = 9
+
+
+def _pairing_statistic(ca: np.ndarray, cb_paired: np.ndarray) -> float:
+    """
+    -mean|ca - cb_paired|, rounded ONCE from its exact value.
+
+    Two pairings that tie as real numbers must tie as doubles, or rounding
+    breaks the tie and p depends on the order the units are listed in.
+    `-np.mean(np.abs(ca - cb[p]))` does not guarantee that: it rounds every
+    difference and then sums in the permuted order, so a pairing that only
+    swaps units sharing a location, or crosses two pairs whose gaps add to the
+    same total, can land an ulp either side of the observation. Measured
+    2026-12-03 on tied centroids at 7 units (exhaustive): one input listed in
+    40 orders gave p 0.524, 0.533 or 0.857; the exact count is 0.857. The old p
+    was still a valid permutation p (any fixed function of the pairing is), so
+    this is a defect of reproducibility, not of size: counting every tie only
+    raises p.
+
+    Each term is written as signed inputs, |a - b| = (a - b) or (b - a), with
+    the sign taken from the float difference (exact in IEEE arithmetic), and
+    `math.fsum` returns the correctly rounded sum of those 2n doubles. Equal
+    real sums of the same inputs therefore give the same double, and rounding
+    is monotone, so a pairing whose real statistic is >= the observation is
+    always counted. Callers pass centroids already rounded to
+    `LOCATION_DECIMALS`, so "the same location" is one double.
+    """
+    terms = []
+    for x, y in zip(ca.tolist(), cb_paired.tolist()):
+        if x >= y:
+            terms.extend((x, -y))
+        else:
+            terms.extend((y, -x))
+    return -fsum(terms) / len(ca)
 
 
 def _rank(v: np.ndarray) -> np.ndarray:
@@ -1242,7 +1312,7 @@ def pairing_floor_report(ca: np.ndarray, cb: np.ndarray, n_draws: int,
         # is the rounding `tools/run/curve.py` counts distinct centroids at:
         # two locations differing in the last ulp are one class for the purpose
         # of a tie, because the statistic sums them.
-        _, counts = np.unique(np.round(c, 9), return_counts=True)
+        _, counts = np.unique(np.round(c, LOCATION_DECIMALS), return_counts=True)
         return float(sum(lgamma(int(m) + 1) for m in counts))
 
     log_ties = max(_log_subgroup(ca), _log_subgroup(cb))
@@ -1255,8 +1325,8 @@ def pairing_floor_report(ca: np.ndarray, cb: np.ndarray, n_draws: int,
         "alpha": a,
         "n_draws": int(n_draws),
         "null_exhaustive": bool(exhaustive),
-        "n_distinct_locations_a": int(np.unique(np.round(ca, 9)).size),
-        "n_distinct_locations_b": int(np.unique(np.round(cb, 9)).size),
+        "n_distinct_locations_a": int(np.unique(np.round(ca, LOCATION_DECIMALS)).size),
+        "n_distinct_locations_b": int(np.unique(np.round(cb, LOCATION_DECIMALS)).size),
         "log10_tying_subgroup_order": float(log_ties / log(10.0)),
         "log10_n_factorial": float(log_n_fact / log(10.0)),
         "tie_floor": tie_floor,
@@ -1354,6 +1424,10 @@ def paired_colocation_arm(steps: Sequence[float],
 
     ca = np.array([p["centroid_log_step"] for p in a], dtype=np.float64)
     cb = np.array([p["centroid_log_step"] for p in b], dtype=np.float64)
+    # The locations the null permutes: centroids equal to LOCATION_DECIMALS are
+    # one class for the invariance check, the floor and the statistic alike.
+    la = np.round(ca, LOCATION_DECIMALS)
+    lb = np.round(cb, LOCATION_DECIMALS)
 
     # A null that leaves the statistic invariant is not a weak null; it is a
     # floor of 1.000 (EVALUABILITY.md, twenty-first lesson). This arm has an
@@ -1371,7 +1445,7 @@ def paired_colocation_arm(steps: Sequence[float],
     # centroid is 3.8664179398591134 because the series is zero at 11 of 12
     # checkpoints: the statistic spanned 4.4e-16 across 2001 pairings, took
     # exactly two distinct values, and p ran 0.764 - 0.786 over six seeds.
-    for side, c, direction in (("A", ca, direction_a), ("B", cb, direction_b)):
+    for side, c, direction in (("A", la, direction_a), ("B", lb, direction_b)):
         if float(np.ptp(c)) == 0.0:
             raise ColocationRefused(
                 f"arm {arm_name!r}: every unit on the {side} side puts its "
@@ -1403,7 +1477,7 @@ def paired_colocation_arm(steps: Sequence[float],
     # returns the TIE floor, 200x the draw-count one at nine of ten units and
     # above alpha where the arm still emitted a p-value. `pairing_floor_report`
     # owns both halves and says which binds.
-    fl = pairing_floor_report(ca, cb, n_draws, alpha, exhaustive)
+    fl = pairing_floor_report(la, lb, n_draws, alpha, exhaustive)
     floor = fl["attainable_floor"]
     _skip_clause = (f" ({n_skipped_no_rise} unit(s) already dropped for no "
                     f"rise on either side)" if n_skipped_no_rise else "")
@@ -1429,18 +1503,20 @@ def paired_colocation_arm(steps: Sequence[float],
             f"of DISTINCT locations does, and that is set by how many of the "
             f"sweep's intervals the series' change mass falls across.")
 
-    stats = np.array([-np.mean(np.abs(ca - cb[p])) for p in perms],
+    # Exact-then-rounded on the location classes, so ties stay ties and p does
+    # not depend on the order the units are listed in (`_pairing_statistic`).
+    stats = np.array([_pairing_statistic(la, lb[p]) for p in perms],
                      dtype=np.float64)
     observed = float(stats[0])          # the identity pairing IS the observation
     if not np.isfinite(observed) or not np.all(np.isfinite(stats)):
         raise ColocationRefused(f"arm {arm_name!r}: a non-finite statistic")
-    # Backstop for invariance the structural check above cannot name, and
-    # deliberately a TOLERANCE rather than exact equality: the exact test
-    # cannot distinguish "constant" from "constant plus summation-order
-    # noise", and it is the second that reaches production. The width is the
-    # floating-point scale of a mean over n_units terms, ~1e-13 at this arm's
-    # magnitudes, which is smaller than any effect the statistic can carry by
-    # ten orders of magnitude.
+    # Backstop for invariance the structural check above cannot name. Written
+    # as a TOLERANCE when the statistic summed in permuted order and a
+    # constant null came out as "constant plus summation-order noise"; since
+    # 2026-12-03 the statistic is exact on the location classes, so such a
+    # null is exactly constant and the tolerance only has to be >= 0. Kept at
+    # the floating-point scale of a mean over n_units terms (~1e-13 here, ten
+    # orders below any effect the statistic can carry) rather than re-argued.
     spread = float(stats.max() - stats.min())
     noise = 16.0 * n_units * float(np.spacing(max(float(np.abs(stats).max()), 1.0)))
     if spread <= noise:
@@ -1457,6 +1533,25 @@ def paired_colocation_arm(steps: Sequence[float],
     p_less = float(np.sum(stats <= observed) / n_draws) if exhaustive else \
         float((np.sum(stats[1:] <= observed) + 1) / (n_draws))
 
+    # The tie share (TIE_SHARE_RULE). stats[0] is the identity, so this counts
+    # it in both regimes, as both p's do; tie_share <= min(p_greater, p_less).
+    n_tying = int(np.sum(stats == observed))
+    tie_share = n_tying / n_draws
+    tie_refused = bool(tie_share > float(alpha))
+    reason = None
+    if tie_refused:
+        reason = (
+            f"arm {arm_name!r}: {n_tying} of {n_draws} pairings "
+            f"({tie_share:.4f}) give exactly the observed statistic, above "
+            f"alpha={alpha}. Both p's are at least the tie share, so neither "
+            f"direction can reject on these locations. The statistic is "
+            f"unsigned: when one side's locations mostly lie on one side of "
+            f"the other's, most pairings give the same sum, so it cannot tell "
+            f"this pairing from the others. A lead or lag shared by most units "
+            f"can be real; this arm does not test it. INSUFFICIENT with no p "
+            f"(TIE_SHARE_RULE; it only relabels an INSUFFICIENT).")
+        p_greater = p_less = None
+
     return {
         "arm": arm_name,
         "kind": "paired-unit-permutation",
@@ -1469,6 +1564,11 @@ def paired_colocation_arm(steps: Sequence[float],
         "p_value": p_greater,
         "p_reciprocal": p_less,
         "n_pairings": int(n_draws),
+        "n_pairings_tying_observation": n_tying,
+        "tie_share": float(tie_share),
+        "tie_share_refused": tie_refused,
+        "tie_share_rule": TIE_SHARE_RULE,
+        "reason": reason,
         "null_exhaustive": bool(exhaustive),
         "attainable_floor": floor,
         "floor": fl,
@@ -1673,22 +1773,43 @@ def combine_arms(arms: Sequence[dict]) -> dict:
     Both directions are combined the same way, so "co-locates" needs every arm
     to clear and "re-anchors" needs every arm to show the separation. Anything
     mixed is INSUFFICIENT.
+
+    An arm refused by its tie share (`TIE_SHARE_RULE`) has both p's above
+    alpha, so the max over any set holding it is above alpha in both
+    directions: the conjunction is INSUFFICIENT whatever the other arms say.
+    The combined record then carries no p, that arm as `binding_arm`, its
+    `reason`, and every arm. Any other arm without a p still refuses.
     """
     if not arms:
         raise ColocationRefused("no arms to combine")
+    tied = [a for a in arms if a.get("tie_share_refused") is True]
     for a in arms:
+        if any(a is t for t in tied):
+            continue
         if a.get("p_value") is None or a.get("p_reciprocal") is None:
             raise ColocationRefused(
                 f"arm {a.get('arm')!r} carries no p-value; a max over a set with "
                 f"an undefined member is undefined, and reporting the rest would "
                 f"silently drop whichever arm was hardest to satisfy")
+    rule = "intersection-union max (unanimity in both directions)"
+    if tied:
+        return {
+            "p_value": None,
+            "p_reciprocal": None,
+            "n_arms": len(arms),
+            "binding_arm": tied[0]["arm"],
+            "rule": rule,
+            "arms": list(arms),
+            "reason": tied[0]["reason"],
+        }
     return {
         "p_value": max(float(a["p_value"]) for a in arms),
         "p_reciprocal": max(float(a["p_reciprocal"]) for a in arms),
         "n_arms": len(arms),
         "binding_arm": max(arms, key=lambda a: float(a["p_value"]))["arm"],
-        "rule": "intersection-union max (unanimity in both directions)",
+        "rule": rule,
         "arms": list(arms),
+        "reason": None,
     }
 
 
@@ -1943,7 +2064,8 @@ def p_value_claim_b(steps: Sequence[float],
         return out
 
     out.update({k: comb[k] for k in
-                ("p_value", "p_reciprocal", "n_arms", "binding_arm", "rule", "arms")})
+                ("p_value", "p_reciprocal", "n_arms", "binding_arm", "rule", "arms",
+                 "reason")})
     out.update(gate_verdict(comb["p_value"], comb["p_reciprocal"], a))
     return out
 
