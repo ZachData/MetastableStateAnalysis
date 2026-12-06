@@ -7,7 +7,7 @@
 - **Question:** Is a named mechinterp phenomenon, induction, the same object as a motif in the particles' typed interaction graph (a two-stage relay of attention forces, split into the value operator's sign channels), and does that motif form on the checkpoint axis when the behaviour does?
 - **Inputs:** `pythia-410m`, the registered 19 checkpoints (step 0 to 143000), the v1 8-prompt battery (`camus_letranger+hdbscan_code+homer_iliad+latex_monograph+paper_excerpt+repeated_tokens+sullivan_ballou+wiki_paragraph`), `schur` sign channel, top 16 edges per target, rotational channel absent: `data/phase7/step*/interaction_table.npz` (generated 2026-09-01, 17 of 19 recompressed 2026-09-03: `archive/docs/results_provenance_audit_2026-09-05.md`). `P-I1` scored on `data/analysis/relay_null_series.json` and `data/analysis/behavioural_series.json`, hashed in `claims/audits/p_i1_real_run.json`. `P-I5` ran on `pythia-70m` step 143000, `L3H6`, `mean` ablation, 8 prompts (`claims/calibration/p_i5_real_ablation.json`)
 - **Results:**
-  - `P-I1` on the real 19-step sweep: INSUFFICIENT, 116 forming heads, mean distance about 2 log-steps, floor 0.0005; its p moves with the replicate count and is not quotable — `claims/audits/p_i1_real_run.json`, §3.7
+  - `P-I1` on the real 19-step sweep: INSUFFICIENT, 116 forming heads, mean distance about 2 log-steps, floor 0.0005; its p moves with the replicate count and is not quotable; at K = 100 1,910 of 2,001 pairings tie the observation exactly (2026-12-03) — `claims/audits/p_i1_real_run.json`, §3.7, §3.99
   - The raw relay count is almost entirely the prompt's own induction-pair supply, so the gate scores an above-null excess from a relay-count null built for it — §3
   - `P-I5` built, calibrated and run, then parked: the control does not tell `L3H6` from other heads, and a single-head diagnostic explains the readout — §3.33, §3.34
   - The build, oracle tier through the driver: artifact contract, typed-edge primitive, motif alphabet, statistics, IO, events, producer, `run_7.py` — `p7_motifs/status-7.md` "Build order"
@@ -17,11 +17,13 @@
 - **Superseded / wrong:**
   - This file said nothing had run against a model and listed `P-I1` as "not run"; all 19 tables were written by 2026-09-03 and `P-I1` scored 2026-09-04 — `p7_motifs/status-7.md` "Corrections received"
   - "p = 0.1414" was quoted as `P-I1`'s result in four documents; it is 0.14 at K = 50 and 0.89 at K = 100 — §3.45
+  - `P-I1`'s 0.89355 at K = 100 (and the forming axis's 0.420 against the measured B side) came from a pairing count that broke ties by rounding (order-dependent); exact: 0.9545 both; K = 50 not re-run — §3.99
+  - `P-AB1`'s arm counted the observation twice: floor 2/(2^n+1), six units, until 2026-12-04; now 2^-k, five (unscored) — `p7_motifs/status-7.md` "Corrections received"
   - `P-I5`'s min-rank statistic controlled only the complete null; replaced by intersection-union, `L3H6` 0.0234 → 0.0312, five overclaims withdrawn — §3.38
   - `design-7.md` carries "cone collapse is universal" from a 1b result that 1b says not to cite — `p1b_hemisphere/status-1b.md`
   - `P-I5`'s target `L3H6` was chosen as 70m's `L7H8` analogue, but 70m has no relay-fed matcher (its matcher is `L0H3`, layer 0) — `p8_scale_ladder/status-8.md` "The self-repair chain at 70m"
 - **Registry:** nine `H-BRIDGE` rows, all `active`, none adjudicated. `P-I1` e-value, real run recorded, INSUFFICIENT; `P-ST1`, `P-AB1`, `P-I3` e-value, built, calibrated, unrun (`P-AB1` and `P-I3` have no known-answer dry run); `P-I5` needs-null with a gate and a real-run record, parked; since 2026-09-29 every P-I5 loop reads its calibrated 8 prompts (`p_i5_gate.p_i5_battery`, hash `e77b5528f536`, refuses on a change), not the live battery, and `run_7.py` refuses a live text that does not reproduce the run's `tokens.txt` (finding 9); `P-I2`, `P-I4`, `P-I7` nothing built; `P-SA1` instrument frozen — `claims/EXPERIMENTS.md`
-- **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 8@8cc3fb223c
+- **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 8@433fbe92e5
 - **Feeds:** none
 - **Open threads:**
   - The rotational channel is not wired: `U_S`/`U_A` absent and `real_frac`/`imag_frac` NaN in every table — `p7_motifs/status-7.md` "Build order"
@@ -30,9 +32,9 @@
   - `P-ST1`, `P-AB1`, `P-I3` each need a sweep meeting its own pre-computed requirement — `claims/EVALUABILITY.md`
 - **After Phase 10:**
   - `P-ST1`'s informative rate on a synthetic cloud with the real spectrum, and its ratio on the long passages *(free)*
-  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29)
+  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29). Decided 2026-12-03: re-register on `L0H3`; drafted 2026-12-04 with three problems for the user (the statement's "induction head", a pair set `L0H3` does not couple, and a control smaller than the real arm by construction for any head, `tools/math_checks/p_i5_control_differential.py`) — `p7_motifs/draft-P-I5-L0H3.md`
   - Wire the rotational channel from 2b's Schur blocks and rebuild the tables (forward pass: `run_7.py`, about 16 min per checkpoint × 19)
-- **Reviewed:** 2026-10-13 · body `f97266d75f`
+- **Reviewed:** 2026-12-04 · body `0923c4d12c`
 <!-- /phase-card -->
 
 **Registered predictions (9):** e-value — `P-ST1` (`steering_gate.py`),
@@ -69,6 +71,8 @@ step 2; `docs/phase_card.md`). Backfilled 2026-09-24.
 - 2026-09-19 · `P-I5` iterates the live battery, so since v2 it gates on 20 prompts, not the 8 it was calibrated on · `LESSONS.md`
 - 2026-09-23 · `design-7.md`'s "cone collapse is universal" rests on a 1b result 1b says not to cite · `p1b_hemisphere/status-1b.md`
 - 2026-09-24 · `P-I5`'s target, 70m `L3H6`, was picked as "the `L7H8` analogue" (§3.32, 2026-09-16), but Phase 8 had found on 2026-09-13 that 70m has no relay-fed matcher: no head above +1.0 has induction score over 0.024, and the only strong matcher is `L0H3`, in layer 0. `L3H6`'s induction score is 0.009 at both 16000 and 143000, `P-I5`'s own step (`wide`, `data/analysis/prev_token_profile_pythia-70m.json`); `P-I5` says "ablating an induction head". Found by the Phase 8 card review; recorded, not acted on · `p8_scale_ladder/status-8.md` "The self-repair chain at 70m"
+- 2026-12-03 · the pairing arm (`core/changepoint_colocation.py`) broke ties by rounding, so its p depended on the units' listing order (valid, not reproducible): `P-I1`'s real-run p at K = 100 is 0.9545 (reciprocal 1.0), not 0.89355, and the forming axis against the measured B side is 0.9545, not 0.420; verdict and mean distance unchanged; K = 50 not re-run · `PROJECT.md` §3.99
+- 2026-12-04 · `P-AB1`'s sign-flip arm counted the observation twice (identity in the pattern list and +1), so its floor was 2/(2^n+1) and six units the minimum; now `#{stats ≥ obs}/n_patterns`, floor 2^-k, five units; calibration re-run (H0 0.018 → 0.021, power at 0.15 0.503 → 0.620); the two-sided window-sensitivity diagnostic keeps 2/2^k (six units); the design stays at six prompts (power at five unmeasured); unscored, so no verdict moves · STATE Blocked 208 (a); registry `P-AB1` notes; `tests/test_pvalue_copies.py`. **Parked** (#448's `/challenge-pr`, finding 4): CLAIM-C's exhaustive branch (`p1_mstate_tracking/replication_gate.py`) and P-ST1's label-permutation diagnostic (`steering_gate.py`) pass a pattern list holding the identity to a +1 formula, the same double count / conservative only; CLAIM-C withdrawn, P-ST1's scored path unaffected / would change P-ST1's diagnostic only; `tests/test_pvalue_copies.py` counts "calls `p_from_null`" as safe and misses it
 
 ## B-pre (2026-10-13): on 410m none of `P-ST1`, `P-AB1`, `P-I3` can be an adjudication; for the reserved rung, `P-ST1` is the one candidate cheaper than B0
 

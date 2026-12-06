@@ -380,8 +380,11 @@ itself (LESSONS.md lesson 9, 2026-12-02); history goes to docs/state_log.md."""
 
 #: (file, max lines, max bytes, must carry a "Last updated" line). Bytes, placed, not calibrated:
 #: ≈ 12k tokens for STATE.md, about a fifth of what it had grown to; CLAUDE.md is ≈ 7 KB today.
+#: 2026-12-03 (#443, /challenge-pr finding 1): STATE.md 8_800, so the start hook's output (its
+#: [session_state] header, ≈ 800 characters, plus STATE) stays under the 10,000-character hook cap
+#: (from the docs, not measured; Blocked 196 (i)), and the whole file reaches each session.
 DOC_CAPS = (
-    ("STATE.md",  150, 48_000, True),
+    ("STATE.md",  150, 8_800, True),
     ("CLAUDE.md", 120, 10_000, False),
 )
 

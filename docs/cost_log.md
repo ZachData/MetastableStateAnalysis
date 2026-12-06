@@ -740,3 +740,26 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #431's row is cumulative with #428–#430's (one session); its own share is the difference from #430's row.
 | 2026-12-02 | c8pn's harness holes (code; /challenge-pr on #432 answered; cumulative over this session, #428-#431 included) · subagents: general-purpose opus-5-5 5.9M | 195 | 389k | 48.4M | 83k | #432 |
 - #432's row is cumulative with #428–#431's (one session); its own share is the difference from #431's row.
+| 2026-12-02 | core/adjudication.py under mutation testing (tests; /challenge-pr on #433 answered; cumulative over this session, #428-#432 included) · subagents: general-purpose opus-5-5 10.2M | 242 | 473k | 68.7M | 105k | #433 |
+- #433's row is cumulative with #428–#432's (one session); its own share is the difference from #432's row.
+| 2026-12-02 | core/nulls.py under mutation testing (tests; cumulative over this session, #428-#433 included) · subagents: general-purpose opus-5-5 10.2M | 259 | 506k | 77.0M | 113k | #434 |
+- #434's row is cumulative with #428–#433's (one session); its own share is the difference from #433's row.
+| 2026-12-03 | #434 /challenge-pr answered + two-sided centre fix (incl. #435's /challenge-pr) · subagents: general-purpose opus-5-5 3.2M | 86 | 166k | 10.0M | 40k | #435 |
+| 2026-12-03 | core/records.py + core/train_guard.py under mutation testing (incl. #436's /challenge-pr: stack merged up, records.py fixes; cumulative with #435's row) · subagents: general-purpose opus-5-5 4.7M | 148 | 251k | 23.7M | 61k | #436 |
+- #436's row is over 2× the median: cumulative with #435's (one session), plus two `/challenge-pr` fix rounds, the 11-branch merge of `main` up the stack and four `mutmut` runs.
+| 2026-12-03 | Registered p-value copies traced against core.nulls (incl. #437's /challenge-pr; cumulative with #436's row) · subagents: general-purpose opus-5-5 6.7M | 200 | 325k | 38.4M | 79k | #437 |
+| 2026-12-03 | Parked core/evalues.py defects fixed (incl. #438's /challenge-pr; cumulative with #437's row) · subagents: general-purpose opus-5-5 7.5M | 226 | 360k | 47.4M | 85k | #438 |
+| 2026-12-03 | Pairing arm's rounding tie-break fixed; P-I1's p re-read (incl. #439's /challenge-pr; first mutmut run of changepoint_colocation inside) · subagents: general-purpose opus-5-5 1.4M | 145 | 268k | 25.2M | 66k | #439 |
+- #439's row is over 2× the median (25.2M against 8.8M): the session opened with a 43 kB STATE read and a first `mutmut` run of a 2,000-line module (three restarts for the copy's imports and record hashes), then the defect's probes, two producer re-runs, and the `/challenge-pr` round that reframed it and restored two Blocked items.
+| 2026-12-03 | changepoint_colocation record schemas pinned, 551 mutants left (incl. #440's /challenge-pr; cumulative with #439's row) · subagents: general-purpose opus-5-5 4.1M | 183 | 316k | 36.4M | 74k | #440 |
+- #440's row is cumulative with #439's (one session, the user's "keep working for ~3hrs"); its own share is about 11M over 38 calls, three `mutmut` runs and a `/challenge-pr` round.
+| 2026-12-03 | The user's answers to 19 Blocked questions recorded (incl. #441's /challenge-pr; cumulative with #440's row) · subagents: general-purpose opus-5-5 6.9M | 215 | 363k | 47.3M | 83k | #441 |
+- #441's row is cumulative with #439's and #440's (one session); its own share is the Q&A (five question batches), the STATE surgery and one `/challenge-pr` round.
+| 2026-12-03 | CodeRabbit across #427–#441 + STATE rewrite and direction check · subagents: general-purpose opus-5-5 2.3M | 118 | 290k | 22.3M | 88k | #442, #443 |
+- One session, two units (the user's "fix prs, then … rewrite state"); the CodeRabbit unit is about two thirds of the calls. Peak 290k: the start hook's saved STATE (43 kB) and the 46 findings' text were read whole, which the rewrite to ≈ 9 kB is meant to stop.
+| 2026-12-03 | Figure 13 (116) + the paper's readiness (cumulative with #442/#443's row) · subagents: general-purpose opus-5-5 5.7M | 194 | 380k | 47.9M | 123k | #444, #445 |
+- #444/#445's row is cumulative with #442/#443's (one session, the user's "continue … for about 3 hours"); their own share is about the calls past #443's 118, two `/challenge-pr` rounds included.
+| 2026-12-04 | 212 (3), (5): P6-R2/R4 notes; P-I5 on L0H3 drafted, + /challenge-pr on #446 · subagents: general-purpose opus-5-5 1.7M | 66 | 180k | 8.7M | 50k | #446 |
+| 2026-12-04 | 212 (4): the read hook wired, + /challenge-pr on #447 (cumulative with #446's row) · subagents: general-purpose opus-5-5 2.4M | 87 | 203k | 12.7M | 56k | #447 |
+| 2026-12-04 | 212 (7): P-AB1 counts the observation once (Blocked 208 (a)); calibration re-run twice, + /challenge-pr on #448 (cumulative with #446-#447) · subagents: general-purpose opus-5-5 4.4M | 127 | 261k | 22.1M | 74k | #448 |
+- #446–#448 are one session (the user's "keep working for ~3hrs"), three units with their `/challenge-pr` rounds; each row is cumulative. Over 2× the median: the session length, not any one read.
