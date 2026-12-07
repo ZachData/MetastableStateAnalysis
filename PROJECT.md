@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.109 Track C's C8′ (p″) closed: a late overshoot up to 1.70× peak leaves no excess above one run's noise, where early at 1.58× leaves 5.00 per item; late steps move the loss ≈ 7× less (2026-12-07)
+## 3.109 Track C's C8′ (p″) closed: late overshoots at 1.5054, 1.58 and 1.70× peak leave no excess above one run's noise, where early at 1.58× leaves 5.00 per item; late steps move the loss ≈ 7× less (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p″) on one page"** holds the numbers. 70m, `val`'s 256 items,
 tier 1, the third data order, one run per dose. Two late arms (1.58 and 1.70 × peak over 289–304)

@@ -153,11 +153,12 @@ def twins(arms) -> dict:
             raise C8ppppRefused(f"{arm}: init {meta.get('init')}, seed {meta.get('seed_order')}, order "
                                 f"{meta['perm_sha256']} (BK_3's {bk_perm})")
         lg = n2._log(root)
-        last = tq.until(arm) if not refused(arm) else max(lg)
+        # a run refused at its first update logs none (CodeRabbit on #470): it reaches the refusal
+        last = tq.until(arm) if not refused(arm) else max(lg, default=256)
         if sorted(lg) != list(range(257, last + 1)):
             raise C8ppppRefused(f"{arm}: log does not cover 257–{last}")
-        d0 = abs(lg[257]["loss"] - bk[257]["loss"])
-        if d0 > tw.LOSS0_TOL:
+        d0 = abs(lg[257]["loss"] - bk[257]["loss"]) if 257 in lg else None
+        if d0 is not None and d0 > tw.LOSS0_TOL:
             raise C8ppppRefused(f"{arm}: loss at 257 differs from BK_3's by {d0:.2e}")
         want = {s: tq.rate(arm, s) * cp.PEAK for s in lg}
         bad = [s for s in lg if not np.isclose(lg[s]["lr"], want[s], rtol=1e-9, atol=0)]
@@ -237,7 +238,9 @@ def read(a) -> int:
             "twins": tw, "refused": ref, "dose_bumps_289_304": bumps,
             "S": {arm: {k: rq4.s_of(E, arm, k).tolist() for k in taus} for arm in E},
             **res, "q_losses": _loss_excess(read_new)}
-    write_record(out / "reading.json", body, require=(("presence",), ("S",)),
+    # ``S`` always holds BKL_3's and BKd158_3's numbers; ``presence`` holds none when both new arms are
+    # refused, a valid reading (CodeRabbit on #470)
+    write_record(out / "reading.json", body, require=(("S",),),
                  allow_constant={"twins": "identical starts give 0 at 257"})
     print(json.dumps({"pass": res["pass"], "R_pp": res["R_pp"], "R_match": res["R_match"],
                       "checks": res["checks"]["checks"], "known": res["checks"]["known"],

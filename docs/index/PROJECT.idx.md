@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 20 | 388 | 3.109 Track C's C8′ (p″) closed: a late overshoot up to 1.70× peak leaves no excess above one run's noise, where early at 1.58× leaves 5.00… |
+| 3168 | 20 | 391 | 3.109 Track C's C8′ (p″) closed: late overshoots at 1.5054, 1.58 and 1.70× peak leave no excess above one run's noise, where early at 1.58×… |
 | 3188 | 22 | 411 | 3.108 Track C's C8′ (p) closed: the transient is present at every early overshoot from 1.42× to 1.58× peak, its size rising steeply without… |
 | 3210 | 19 | 351 | 3.107 Track C's C8′ (n2) closed: on a third data order, unseen when the rule was written, early's excess over its twin is again above late'… |
 | 3229 | 18 | 300 | 3.106 Track C's C8′ (o″) closed: with a no-overshoot twin on each data order, early's excess is above late's at matched offsets on both ord… |

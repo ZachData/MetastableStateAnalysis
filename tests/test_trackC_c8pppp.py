@@ -105,3 +105,33 @@ def test_ladder_matches_trainer():
     assert [c for _, c in r.LADDER] == sorted(c for _, c in r.LADDER)
     from trackC_writeup import c8pp_train as tp
     assert tp.FACTOR[r.EARLY_MATCH] == tq.FACTOR["BKLd158_3"]
+
+
+def test_twins_reaches_a_refusal_at_the_first_update(tmp_path, monkeypatch):
+    """CodeRabbit on #470: a run refused at 257 logs no update; twins must still describe it."""
+    import json as _json
+    from core import train_guard as tg
+    from trackC_writeup import c8pppp as q
+    from trackC_writeup import c8pppp_train as tq
+    roots = {}
+    for arm in ("BK_3",) + tq.ARMS:
+        d = tmp_path / arm
+        d.mkdir()
+        meta = {"init": ["A0", 256, "x"], "seed_order": tq.SEED_ORDER3, "perm_sha256": "abc"}
+        (d / "meta.json").write_text(_json.dumps(meta))
+        (d / "hook.json").write_text(_json.dumps({"perm_sha256": "abc"}))
+        roots[arm] = d
+    peak = 1e-3
+    rows = [{"segment": {}}]
+    (roots["BK_3"] / "train_log.jsonl").write_text(
+        "\n".join(_json.dumps(r) for r in rows + [{"step": s, "lr": peak, "loss": 5.0} for s in range(257, 385)]))
+    ok = tq.ARMS[0]
+    (roots[ok] / "train_log.jsonl").write_text("\n".join(_json.dumps(r) for r in rows + [
+        {"step": s, "lr": tq.rate(ok, s) * peak, "loss": 5.0} for s in range(257, 385)]))
+    bad = tq.ARMS[1]
+    (roots[bad] / "train_log.jsonl").write_text(_json.dumps(rows[0]))
+    tg.mark_refused(roots[bad], first_bad=257, reason="non-finite loss")
+    monkeypatch.setattr(q, "arm_root", lambda arm: roots[arm])
+    out = q.twins(tq.ARMS)
+    assert out[bad]["refused"] and out[bad]["loss257_diff"] is None and out[bad]["last_logged"] == 256
+    assert not out[ok]["refused"] and out[ok]["loss257_diff"] == 0.0

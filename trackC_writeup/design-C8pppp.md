@@ -111,6 +111,14 @@ GPU-min, the read in CPU seconds, the one page). Closes at budget whatever it re
   289–304 is beside and a check; matching on movement is the scale question (p) left open.
 - **D4 The third order only, one run per dose, (p)'s bar.** As (p)'s D1, D3.
 - **D5 No literature scan.** No new method; the arms reuse (n2)'s trainer loop and producer.
+- **D6 No `tools.design_preflight` report** (added after the read, retrospective; CodeRabbit on
+  #470). `CLAUDE.md` asks a design to cite one before it freezes; this design did not, nor did (p)
+  or (n2). The tool asks whether a per-unit statistic can reject against a null population (step
+  0, random weights) with planted doses; this rule decides by an item sign-flip test plus a fixed
+  run-noise bar, with no null population on this order to feed it. The calibration it stands for
+  was the known-answer pair run through the reader before the rules were pushed (BKL_3 "absent",
+  BKd158_3 "present"; "Seen before"). What that does not give is the tool's floor and power
+  check; the missing late-step null is (p‴) (`status-C.md` "C8′ (p″) on one page").
 
 ## Worth challenging (for the PR)
 

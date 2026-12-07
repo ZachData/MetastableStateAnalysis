@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: design proposed, the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (p″), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p″) on one page"; §3.109): late overshoots up to 1.70× leave no excess above one run's noise (early at 1.58×: 5.00 per item); late steps move the loss ≈ 7× less, as at matched weight step: a candidate mechanism, not a confound (#470 review). Before: (p), (n2) |
+| Last closed | **C8′ (p″), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p″) on one page"; §3.109): late overshoots at 1.5054, 1.58, 1.70× leave no excess above one run's noise (early at 1.58×: 5.00 per item); late steps move the loss ≈ 7× less, as at matched weight step: a candidate mechanism, not a confound (#470 review). Before: (p), (n2) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
