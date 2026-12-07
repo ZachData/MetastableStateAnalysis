@@ -68,7 +68,9 @@ overshoot).
 
 **Seen before this design.** Every late arm's S; b_L 0.066 and N_L; the twin pair's loss gaps
 (0.014–0.027) and the late arms' against the twin (0.019–0.053). Not seen: any BKLd170_3b checkpoint,
-loss or count. **Calibration:** the null is this unit's product; the planted effect is BKd158_3
+loss or count. **Before the rules were pushed** (U0, the re-run training, only its `meta.json` read,
+equal to BKLd170_3's in every field), the reader's checked path: (p‴)'s pinned reading re-derived
+exactly (S 0.176, 0.133, 5.00 for BKLd170_3, BKL_3, BKd158_3; b_L 0.066). **Calibration:** the null is this unit's product; the planted effect is BKd158_3
 (S 5.00), read through the same code. `tools.design_preflight` is not run (as (p‴)).
 
 ## Lean (before any BKLd170_3b checkpoint)
