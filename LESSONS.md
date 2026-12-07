@@ -2683,6 +2683,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   only the count "1 error(s)", the diagnostic itself was cut off (CodeRabbit on #471); fixed in `17c5133`. A rule written in three places did not hold; a mechanical guard would (a
   `PreToolUse` hook refusing a Bash command that pipes `check.sh` and then commits). Proposed in STATE,
   the user's (it changes `.claude/settings.json`).
+- 2026-12-07 (C8′ (s1) U0): the fifth, in a fresh session with this entry and STATE's Hazards both
+  printed at its start: `check.sh 2>&1 | tail -2 && git add … && git commit … && git push` pushed
+  `e2b3f2c` with a `json-writer` lint error (a multi-line `write_text` whose marker sat on its last
+  line); fixed in `525ac84`; nothing ran on the red code (the `ka` was re-made after). Five instances
+  under the written rule; the hook in STATE's Blocked list is still the user's.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /
