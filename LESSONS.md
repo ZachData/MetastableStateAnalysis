@@ -2633,6 +2633,15 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   sides, runs `merge_drops.py`, reads it and pushes before the user merges (finding 2). Not
   done, the user's: a CI check that fails only when a merge drops `docs/cost_log.md` rows
   (finding 3; it would have caught both, without tripping on STATE's intended rewrites).
+- 2026-12-06, a third web-editor resolution (`5d1574f` on #468): the user merged #434 alone,
+  #468 showed as conflicting, and "accept all incoming" took main's side in every conflict. That
+  reverted 9 files (STATE, ROADMAP, the cost log, the state log, `mutation.yml`, `pyproject.toml`,
+  `tools/mutation_accepted.json`, two tests) to pre-stack versions, so CI failed. #434 was already
+  inside #468, and a local merge of #468's tip with main was clean, its tree identical to the tip's.
+  Restored by `7e1272f`, a commit with that tree on top of the editor merge (no force-push). The
+  rule above held only for PRs Claude was told about. What prevents it: **the newest PR is the
+  single merge point, its title says so, and no other PR is merged before it.** Merging an older
+  PR on its own makes GitHub report conflicts that are not real.
 - 2026-11-02 (#305): `./scripts/check.sh | tail -2 && git commit … && git push` committed and
   pushed `aaac0f8` with 2 tests red, because the chain took `tail`'s exit status, not check's.
   Fixed in the next commit (`16e400e`). Rule: run check.sh on its own, or redirect it to a file,
