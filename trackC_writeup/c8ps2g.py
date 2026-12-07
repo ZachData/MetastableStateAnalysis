@@ -135,6 +135,8 @@ def lam272(a) -> int:
 def read(a) -> int:
     from core.records import write_record
     out = Path(a.out)
+    for r in UNTIL:                                  # #472 review 2, finding 4: the guard readers call
+        tg.check_readable(ROOT / r, UNTIL[r])
     lg = {r: {x["step"]: x for x in map(json.loads, (ROOT / r / "train_log.jsonl").read_text().splitlines())}
           for r in UNTIL}
     res = {}

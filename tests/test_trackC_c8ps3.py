@@ -31,3 +31,4 @@ def test_r_saddle_order():
     assert s3.r_saddle(True, {272: 0.05, 288: 0.1}, T) == s3.LESS
     assert s3.r_saddle(True, {272: 0.2, 288: 0.1}, T) == s3.COMPARABLE
     assert s3.r_saddle(False, {272: 0.2, 288: 0.4}, T) == s3.CHECK_FAILED
+    assert s3.r_saddle(True, {272: float("nan"), 288: 0.4}, T) == s3.CHECK_FAILED

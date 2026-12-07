@@ -2521,6 +2521,11 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   the arm's is likely the larger part (the one overshoot pair measured parts by 0.13, the twin pair
   by 0.016). The close-out then wrote "(p″)'s flat was the bar's" on that bar. Rule: **a null for a
   difference re-runs the noisier side of it, or both; name which side's spread the bar holds**.
+- 2026-12-07 (C8′ (s2″), `/challenge-pr` on #472 round 2, finding 1): R_saddle compared a one-probe
+  SLQ share ν₋ beyond a placed cutoff δ = 1 % of λ_top; 68–92 % of each negative mass sat on the one
+  Ritz value nearest −δ, so ν₋ flipped the 272 comparison at δ = 0.5 % and read "less" at 5 %. The
+  close-out still cited it as "if anything, less". Rule: **a placed cutoff on a statistic with one
+  draw gets its sensitivity (two other cutoffs) computed before the reading is worded**.
 
 ## 7. Literature found after the construction was built
 

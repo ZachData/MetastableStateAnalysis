@@ -33,6 +33,10 @@ LAM_RTOL = 0.03
 MORE, LESS, COMPARABLE = ("the early arm's state is more saddle-like", "the early arm's state is less saddle-like",
                           "comparable")
 CHECK_FAILED = s1.CHECK_FAILED
+# The hybrid records and ka.json were written by this file at 4ec118d; ``read`` checks them against
+# that pinned hash, so a later edit to the reader does not orphan them (#472 review 2, finding 4).
+RECORDS_CODE = "5240dfb217b0"
+DELTAS_BESIDE = (0.005, 0.01, 0.05)
 
 
 class C8ps3Refused(RuntimeError):
@@ -69,9 +73,9 @@ def slq_stats(alpha: Sequence[float], beta: Sequence[float], delta: float = DELT
 
 
 def r_saddle(ok: bool, nuE: Mapping[int, float], nuT: Mapping[int, float]) -> str:
-    if not ok:
-        return CHECK_FAILED
     steps = (272, 288)
+    if not ok or not all(np.isfinite(d[s]) for d in (nuE, nuT) for s in steps):
+        return CHECK_FAILED
     if all(nuE[s] >= 2 * nuT[s] for s in steps):
         return MORE
     if all(nuE[s] <= 0.5 * nuT[s] for s in steps):
@@ -190,7 +194,7 @@ def _counts(out: Path, d: str, g: str, items) -> dict:
     v = np.zeros((len(items), 6), int)
     for i, s in enumerate(s1.STATES):
         r = json.loads(path(out, d, g, s).read_text())
-        if r["code"] != code_sha():
+        if r["code"] != RECORDS_CODE:
             raise C8ps3Refused(f"{d}_{g} {s}: other code")
         for j, it in enumerate(items):
             if r["item_sha"][it.key] != it.sha256:
@@ -248,7 +252,7 @@ def read(a) -> int:
     pinned = co._pinned(str((s1.P_OUT / "reading.json").relative_to(s1.DATA)), s1.P_READING_SHA)
     S_A = {k: (cA[k] - cB[k]).sum(axis=1).astype(float) for k in s1.TAUS}
     s_ok = all(np.array_equal(S_A[k], np.asarray(pinned["S"][s1.ARM][k], float)) for k in s1.TAUS)
-    ok = bool(s_ok and k0["code"] == code_sha() and k0["max_rel_err"] <= 1e-5)
+    ok = bool(s_ok and k0["code"] == RECORDS_CODE and k0["max_rel_err"] <= 1e-5)
     groups = [f"M{b}" for b in range(6)]
     S_in, S_out, trans = {k: {} for k in s1.TAUS}, {k: {} for k in s1.TAUS}, {}
     for g in groups:
@@ -262,12 +266,21 @@ def read(a) -> int:
             "checks": {"S_A_equals_p": s_ok, "ka": k0}, "P_MLP": {**res, "per_transition": {
                 "A": (base[s1.ARM]["vio"] - base[s1.TWIN]["vio"]).mean(axis=0).tolist(), **trans}}}
     if a.slq:
-        rows = {(r["run"], r["step"]): r for r in map(json.loads, (Path(a.slq) / "slq.jsonl").read_text().splitlines())}
+        fs = Path(a.slq) / "slq.jsonl"
+        raw_rows = [json.loads(x) for x in fs.read_text().splitlines() if x.strip()]
+        rows = {(r["run"], r["step"]): r for r in raw_rows}
+        if len(rows) != len(raw_rows) or set(rows) != set(SLQ_JOBS):
+            raise C8ps3Refused(f"{fs}: duplicate or missing states")
         chk = {f"{r}{s}": abs(rows[(r, s)]["top"] - lam) <= LAM_RTOL * lam for (r, s), lam in LAM_KNOWN.items()}
         sok = all(chk.values())
         nuE = {s: rows[("E", s)]["nu_neg"] for s in (272, 288)}
         nuT = {s: rows[("T", s)]["nu_neg"] for s in (272, 288)}
-        body["slq"] = {"checks": chk, "pass": sok, "R_saddle": r_saddle(sok, nuE, nuT),
+        beside = {f"{r}{s}": {"bottom_over_top": v["bottom"] / v["top"],
+                              "nu_neg_by_delta": {str(dd): slq_stats(v["alpha"], v["beta"], dd)["nu_neg"]
+                                                  for dd in DELTAS_BESIDE}} for (r, s), v in rows.items()}
+        body["slq"] = {"input": {"path": str(fs), "sha256": hashlib.sha256(fs.read_bytes()).hexdigest()[:12],
+                                 "codes": sorted({r["code"] for r in raw_rows})},
+                       "beside": beside, "checks": chk, "pass": sok, "R_saddle": r_saddle(sok, nuE, nuT),
                        "per_state": {f"{r}{s}": {k: v[k] for k in ("top", "bottom", "N_neg", "N_pos", "nu_neg", "m")}
                                      for (r, s), v in rows.items()}}
     write_record(out / "reading.json", body, require=(("P_MLP",),),

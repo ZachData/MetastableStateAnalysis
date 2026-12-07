@@ -3165,15 +3165,17 @@ existed, and its prediction failed.
 
 ---
 
-## 3.117 Track C's C8′ (s1′a), (s2″) closed: the MLP excess needs the arm's early MLPs; the early state is not more saddle-like than the twin's (2026-12-07)
+## 3.117 Track C's C8′ (s1′a), (s2″) closed: the MLP excess needs the arm's early MLPs; the early state's negative curvature is smaller, its shape unread (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′a) and (s2″) on one page"** holds the numbers. 70m, the third
 order, the 1.58 early arm. Tier 1; design and code pushed before any output.
-- By MLP, "jointly needed": the arm's MLPs of blocks 0 and 1 are each needed for half of the excess,
-  none is sufficient (together 0.80, summed alone 0.10); the late MLPs write their own transitions.
-- The Hessian's extremes and negative share (one SLQ probe): every state read has negative curvature;
-  the early arm's is smaller than the twin's at 272 and 288 ("comparable" by the rule). The bulk is
-  not resolved by one probe.
+- By MLP, "jointly needed": the arm's MLPs of blocks 0 and 1 are each needed for half of the excess
+  (block 1's marginal, ν 0.51, CI [0.48, 0.55]); none is sufficient (together 0.80, summed alone
+  0.10); the late MLPs write their transitions (block 3's only part of its own).
+- The Hessian's extremes (one SLQ probe): every state read has negative curvature; the early arm's is
+  smaller than the twin's at 272 and 288, mostly because the twin is sharper overall (scaled by
+  λ_top, 0.72× and 0.63×). R_saddle read "comparable", but its share ν₋ moves with the cutoff and is
+  not informative at one probe; the curvature's shape is not answered.
 
 ---
 
