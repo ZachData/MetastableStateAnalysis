@@ -62,3 +62,11 @@ and no planted null or planted effect was run through (s1′a)'s and (s2″)'s r
 #470). The rule's labels are tier 1 descriptions; the checks (builder, known answer, reproduction)
 are the only gates. Retrospective, not a calibration: what the rule can reject is not shown.
 R_saddle's δ is the case #472 round 2's finding 1 met (`LESSONS.md` 6).
+
+## (s2‴) added before its output: ν₋'s probe-to-probe spread at 272 (#472 review 2, finding 1)
+
+Descriptive, no rule. Three more Rademacher probes (seeds 1, 2, 3; `c8ps3s.py slq --seeds 1 2 3 --jobs
+T272 E272`, else as (s2″)) on T 272 and E 272, into `slq_probes.jsonl` beside `slq.jsonl`. Per probe:
+ν₋ at δ = 1 % of λ_top (as (s2″)) and at an **absolute δ = 0.1** (the same cut for both states, ≈ 0.5 %
+and 0.9 % of their λ_top); λ_bottom. Reported: the four probes' values side by side and whether E's ν₋
+is below T's in all four at each δ. 6 × ≈ 4 min. Exit: the table in `status-C.md`; 0.25 unit.
