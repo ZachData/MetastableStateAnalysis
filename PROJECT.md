@@ -3165,6 +3165,21 @@ existed, and its prediction failed.
 
 ---
 
+## 3.111 Track C's C8′ (p⁗) closed: a late overshoot at 1.70× leaves a small excess that replicates in a second run of the arm (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p⁗) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third order. BKLd170_3 was re-run with its own trainer; the rule was pushed before any
+record.
+- The two runs' excess over the twin is 0.176 and 0.184 per item, each above both runs' spread
+  (the arm pair differs by 0.008 [−0.043, 0.059], the twin pair by 0.016 [−0.035, 0.066]). So late
+  at 1.70× is small (2–4 % of early's at 1.58×) but not zero, and §3.109's "flat" is withdrawn there.
+- An overshoot does not make a run part from its re-run more than an unperturbed run does, here; so
+  the 0.19 bar's pair (B_K↑, BKD, 0.13) differs for another reason (a save-and-resume, or the order).
+- Not established: whether late's excess grows with the factor (1.58 reads 0.09, absent); whether it
+  is the same thing as early's transient; other orders; 410m.
+
+---
+
 ## 3.110 Track C's C8′ (p‴) closed: a same-code re-run of the twin moves the late statistic by 0.016 per item; against that bar late overshoots at 1.5054 and 1.70× carry a small excess (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p‴) on one page"** holds the numbers. 70m, `val`'s 256 items,
