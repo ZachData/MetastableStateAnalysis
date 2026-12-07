@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-07 (on your "continue from state as if it was pushed, 3hrs": C8′ (p‴) opened and closed, on top of #470's (p″). **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue … 3hrs" and "keep working … at least 3hrs": C8′ (p‴), (p⁗), (r) opened and closed, all in #471. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (p⁗)** (`design-C8parm.md`, Claude's pick): BKLd170_3 re-run training 12-07 09:10, records follow; then the read. S4′ (toys) waits for 224 |
-| Last closed | **C8′ (p‴), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p‴) on one page"; §3.110): a same-code re-run of the twin moves late S by 0.016 per item (bar 0.066; (p″) used 0.19); against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18; early at 1.58: 5.00), 1.58 none; the arms' own re-run noise is unmeasured (#471 review). Before: (p″) (late steps move the loss ≈ 7× less), (p) |
+| Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
+| Last closed | **C8′ (r), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md` "C8′ (r) on one page"; §3.110–2): every early overshoot lands on a state ≈ 8× sharper (raw λ 100 at 256, 12.7 at 288) and moves the weights ≈ 1.5× farther: a candidate mechanism of "early", untested ((r′)). Before: (p⁗)+(p‴): late at 1.70× leaves a small excess (0.18 per item; early at 1.58: 5.00) that replicates in a re-run of the arm; (p″)'s "flat" withdrawn |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,7 +45,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), (p″), (p‴), (p⁗) done; (d) B7′ (d′); (p′) below 1.4227 (ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
+- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p)–(p⁗), (r) done; (d) B7′ (d′); (p′) below 1.4227, (r′) a causal test of (r) (ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.

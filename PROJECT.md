@@ -3165,6 +3165,24 @@ existed, and its prediction failed.
 
 ---
 
+## 3.112 Track C's C8′ (r) closed: the state every early overshoot lands on is ≈ 8× sharper than the late ones', and the same factor moves the weights ≈ 1.5× farther early (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (r) on one page"** holds the numbers. 70m, the third order, raw
+λ on U2's fixed batch by U2's instrument (its known answer reproduced), weight distances on saved
+states. Tier 1, description; the rule was pushed before any number.
+- Raw λ is 100.4 at 256 (A0's state, trained at its warmup rate; every early arm starts there),
+  20.2 at 280 and 12.7 at 288 and 304: the peak rate flattens the state fivefold in 24 updates, then
+  it holds. Early overshoots land on a state ≈ 8× sharper than late ones.
+- At the same factor the arm ends ≈ 1.5–1.65× farther from its twin in weights early than late
+  (the rule's cell 1.52, at its 1.5 threshold); a same-code re-run's distance is far smaller early
+  (0.1–0.4) than late (3–6).
+- Both terms of a quadratic loss response are larger early; ½ λ d² is 18× larger, an upper bound
+  beside the observed 7× in the loss. A candidate mechanism of "early" (the restart lands on a state
+  tuned to a lower rate), consistent with (o″)'s "early relative to the restart"; not tested causally
+  (ROADMAP §8 C8′ (r′)).
+
+---
+
 ## 3.111 Track C's C8′ (p⁗) closed: a late overshoot at 1.70× leaves a small excess that replicates in a second run of the arm (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p⁗) on one page"** holds the numbers. 70m, `val`'s 256 items,
