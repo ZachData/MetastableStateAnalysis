@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-07 (on your "continue … 3hrs" and "keep working … at least 3hrs": C8′ (p‴), (p⁗), (r), (r″), (p⁵) opened and closed, all in #471; (s) proposed on your questions. **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue from state for five hours": C8′ (s1) and (s2) opened and closed, one PR. **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (p⁵), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.110–4): an early overshoot's pair parts more than the twin's (spread ≈ 2×, drift by 352); its excess replicates. **(r), (r″)**: the onset state at 256 is ≈ 8× sharper than at 288 and costs more loss for a fixed step (random directions too); the step term not separated. **(p⁗), (p‴)**: late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
+| Last closed | **C8′ (s1), (s2), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.115–6): the early transient's excess is carried by the MLPs (σ 0.80, ν 1.01), jointly across blocks, not by attention; the twin already alternates at the peak (both onsets past Adam's threshold) and an overshoot calms the run, the early one inside its window. Before: (p⁵), (r), (r″), (p⁗), (p‴) (§3.110–4) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,14 +45,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (n2):** (a) (n3), registered, on 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) done; (d) B7′ (d′); (p′), (r′) (ROADMAP §8 C8′); (e) C8′ (s), the mechanism: weight patching, λ_P, optimizer swaps, LLC (§10 45, your question). **Recommend (e) (s1)**, else (b).
+- 226. **After (s1), (s2):** (a) (n3), registered, on 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′) MLPs by block + BKM_3 (≈ 1.3 GPU-h), (s2′) a rule on calming, another order (≈ 1.5 GPU-h), (s3), (s4). **Recommend (e) (s1′)**, else (b).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#469, #470 merged 12-07. Open: #471 (`claude/c8p3-1207`, C8′ (p‴)). `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#471 merged 12-07. Open: the C8′ (s1)–(s2) PR (`claude/c8s1-1207`). `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

@@ -2884,6 +2884,11 @@ the split knew only " · " and line starts, and the dry run's 100-character prev
 Committed so (`e39e900`); restored after `/challenge-pr` on #439. Fixed: split after a closed
 stub's ")* " too, and refuse a move whose text holds a 2–3 digit "NN. **" opener. Rule: **a tool
 that moves text out of the handoff refuses an item it cannot bound, rather than moving too much.**
+2026-12-07 (C8′ (s1)–(s2), #472): the cost row was first taken on the transcript named by the
+background tasks' directory (`78d6c3a8…`), a 12-05 session, and returned #470's row to the digit
+(subagents this session never spawned). This session's transcript was another id (the newest
+`.jsonl` modified in the last minutes). Caught by the subagent line, not by a check. Rule: **take
+the row from the newest-modified transcript and check its first timestamp is this session's start.**
 
 ## 10. Tangents: interesting findings that hijack the plan
 

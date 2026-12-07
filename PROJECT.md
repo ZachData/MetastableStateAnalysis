@@ -3165,6 +3165,34 @@ existed, and its prediction failed.
 
 ---
 
+## 3.116 Track C's C8′ (s2) closed: the twin already alternates at the peak; an overshoot calms the run, the early one inside its window (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s2) on one page"** holds the numbers. 70m, the third order;
+re-runs of the twin and the 1.58 arms logging every update's gradient statistics. Tier 1; the
+design and the logging code (the update bit-identical to the trainer's) were pushed before any update.
+- The edge-of-stability picture with a stable twin and a bouncing overshoot does not hold: the twin
+  itself alternates (successive gradients at cos −0.33), as Adam's threshold says it should (λ_P
+  7.6× and 2.5× 38/η at 256 and 288), so that threshold cannot give "early".
+- An overshoot calms the run (described): smaller, non-alternating, noise-dominated gradients;
+  the early one from its sixth update, the late one only after its window. A candidate mechanism of
+  "early", not tested; ROADMAP §10 45 (s2′).
+
+---
+
+## 3.115 Track C's C8′ (s1) closed: the early transient's excess is carried by the MLPs, jointly across depth, not by attention (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s1) on one page"** holds the numbers. 70m, the third order,
+the 1.58 early arm and its twin; weights patched by group at matched steps, the energy excess re-read
+on `val`'s first 256. Tier 1; the design and the rule were pushed before any hybrid.
+- The arm's MLPs alone put 80 % of the excess into the twin, and the twin's MLPs remove all of it
+  from the arm; the arm's attention (QK or OV) is neither sufficient nor needed. The particle
+  picture ties the energy to attention; the transient's violations are written by the MLPs.
+- No block carries it alone: each of blocks 3–5 writes the violation at its own transition, on an
+  upstream stream that needs the arm's blocks 0–1 and embeddings. The weights moved alike by kind,
+  so this is not where they moved most. One arm, one order; ROADMAP §10 45 (s1′).
+
+---
+
 ## 3.114 Track C's C8′ (p⁵) closed: an early overshoot's pair parts more than the twin's (spread ≈ 2×, a late drift); its excess replicates (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p⁵) on one page"** holds the numbers. 70m, the third order;
