@@ -212,7 +212,11 @@ def read(a) -> int:
     p_pinned = co._pinned(str((q4.P_OUT / "reading.json").relative_to(DATA)), q4.P_READING_SHA)
     sa_ok = Sa == p_pinned["S"][ARM]
     Cb = counts_b(out, items, taus)
-    Sb = {k: rp.excess({"BKM": Cb}, cb, "BKM", k).sum(axis=1).tolist() for k in taus}
+    Eb = {k: rp.excess({"BKM": Cb}, cb, "BKM", k) for k in taus}
+    Ea = {k: rp.excess({"BKM": C3[ARM]}, cb, "BKM", k) for k in taus}
+    Sb = {k: Eb[k].sum(axis=1).tolist() for k in taus}
+    # the designed beside, missing from the first reading (`/challenge-pr` on #471, round 4, finding 2)
+    m_off = {k: dict(zip(map(str, rp.OFFSETS), (Eb[k] - Ea[k]).mean(axis=0).tolist())) for k in taus}
     ok = bool(pnull_ok and sa_ok)
     res = read_rules(Sa, Sb, b_E, ok, taus)
     SL = S0["BKL_3"]
@@ -222,7 +226,7 @@ def read(a) -> int:
             "producer": {"c8pn2": n2.code_sha(), "deps": n2.deps()}, "pnull_reading": pa_.PNULL_READING_SHA,
             "p_reading": q4.P_READING_SHA, "checks": {"pnull_reread": bool(pnull_ok), "S_a_equals_p": bool(sa_ok)},
             "pass": ok, "split": "val", "k": rn.K, "gated": taus, "root": str(b_root()), "rerun": rerun,
-            "S": {ARM: Sa, RERUN: Sb}, **res, "beside": {"D3_M_pair": d3}}
+            "S": {ARM: Sa, RERUN: Sb}, **res, "beside": {"D3_M_pair": d3, "M_E_per_offset": m_off}}
     write_record(out / "reading.json", body, require=(("S",),),
                  allow_constant={"rerun": "identical starts give 0 at 257"})
     print(json.dumps({"pass": ok, "R_spreadE": res["R_spreadE"], "R_repM": res["R_repM"], "b_E": b_E,

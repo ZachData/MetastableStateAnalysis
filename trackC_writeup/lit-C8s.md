@@ -2,7 +2,7 @@
 
 **2026-12-07**, on the user's question (#471's session): is "early" the optimizer's, and can the
 transient be tied causally to loss-landscape (or weight-space) structure, e.g. through the LLC?
-Search summaries only, **no full text read**; **all but 2501.17745 were already scanned** (`docs/lit_ledger.md`): the optimizer papers in `lit-C4pdf.md`, `lit-C4pc.md`, `lit-C8.md` (C8 U2's λ_P against 38/η came from them; P-SCH9 failed), the LLC papers in `lit-T.md`, `lit-C2*.md`; this scan only re-reads them against C8′'s dose curves and onset states; every claim below is a pointer to check before a
+Search summaries only, **no full text read**; **all but 2501.17745 were already scanned** (`docs/lit_ledger.md`): the optimizer papers in `lit-C4pdf.md`, `lit-C4pc.md`, `lit-C8.md` (C8 U2's λ_P against 38/η came from them; P-SCH9 failed), the LLC papers in `lit-T.md`, `lit-C2*.md`; this scan only re-reads them against C8′'s dose curves and onset states (the gradient and Hessian statistics' papers, added on the user's follow-up, are new: table below); every claim below is a pointer to check before a
 design freezes. No result in the repo changes.
 
 | paper | what it says (summary) | what it could change here |
@@ -26,3 +26,16 @@ trusted exactly here (off-minimum). The causal handles are interventions: patch 
 into the twin by layer or module (where the transient lives), swap Adam's moments between the 256 and
 288 states (optimizer state against landscape position), and β₁ = 0 (the threshold's prediction).
 The LLC per layer then asks whether the layers that carry it changed degeneracy.
+
+## Added on the user's follow-up (gradient and Hessian statistics; titles from memory, **none in the ledger before, none read**)
+
+| id | what it is for here |
+|---|---|
+| 1812.06162 (McCandlish et al., gradient noise scale) | the noise scale from the micro-batches' spread |
+| 2103.00065 (Cohen et al., edge of stability) | successive-gradient cosines, the bouncing signature |
+| 1812.04754 (Gur-Ari et al., a tiny subspace) | the gradient's share in the top Hessian directions |
+| 1706.04454 (Sagun et al.), 1901.10159 (Ghorbani et al.), 1912.07145 (PyHessian) | the Hessian's spectral density by stochastic Lanczos; negative mass |
+| 1406.2572 (Dauphin et al., saddle points) | saddle-like against minimum-like curvature |
+| 1705.07774 (Balles & Hennig), 2304.13960 (Kunstner et al.) | Adam as sign descent: per-coordinate sign flips |
+
+To be checked against their abstracts before (s2)'s design freezes.

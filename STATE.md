@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (p⁵), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.110–4): an early overshoot parts runs ≈ 5× more than the twin (bar 0.148 against 0.031); its excess replicates. **(r), (r″)**: the onset state at 256 is ≈ 8× sharper than at 288 and costs more loss for a fixed step (random directions too); the step term not separated. **(p⁗), (p‴)**: late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
+| Last closed | **C8′ (p⁵), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.110–4): an early overshoot's pair parts more than the twin's (spread ≈ 2×, drift by 352); its excess replicates. **(r), (r″)**: the onset state at 256 is ≈ 8× sharper than at 288 and costs more loss for a fixed step (random directions too); the step term not separated. **(p⁗), (p‴)**: late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
