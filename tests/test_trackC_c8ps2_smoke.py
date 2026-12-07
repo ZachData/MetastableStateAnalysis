@@ -74,3 +74,14 @@ def test_group_stats_match_whole_for_one_group():
     assert r["group"]["blocks"]["c_g"] == pytest.approx(r["c_g"]) and r["group"]["blocks"]["f"] == pytest.approx(r["f"])
     assert r["group"]["B0"]["c_g"] == pytest.approx((-1 + 4) / (math.sqrt(5) * math.sqrt(5)))
     assert r["group"]["B1"]["c_g"] == pytest.approx(1.0) and math.isnan(r["group"]["E"]["c_g"])
+
+
+def test_slq_lanczos_recovers_a_planted_spectrum():
+    from trackC_writeup import c8ps3 as s3
+    eig = torch.tensor([50.0, 20.0, 5.0, 1.0, 0.0, -0.6, -4.0, -12.0])   # δ = 0.5: -0.6 counts, 0 does not
+    op = lambda v: [eig * v[0]]
+    al, be = s3.lanczos(op, [torch.zeros(8)], m=8)
+    st = s3.slq_stats(al, be)
+    assert st["top"] == pytest.approx(50.0, rel=1e-6) and st["bottom"] == pytest.approx(-12.0, rel=1e-6)
+    # a Rademacher probe over 8 coordinates gives weight 1/8 to each eigenvalue
+    assert st["N_neg"] == pytest.approx(3 / 8, abs=1e-6) and st["N_pos"] == pytest.approx(4 / 8, abs=1e-6)
