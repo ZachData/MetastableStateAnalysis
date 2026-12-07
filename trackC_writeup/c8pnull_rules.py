@@ -108,10 +108,9 @@ def r_ppp(ok: bool, ident: bool, cls: Mapping[str, str]) -> str:
 
 
 def r_bar(ok: bool, ident: bool, bar: float) -> str:
+    """Binary, as the design writes it (an identical re-run has bar 0: "does not exceed"; CodeRabbit on #471)."""
     if not ok:
         return CHECK_FAILED
-    if ident:
-        return IDENT
     return BAR_UP if bar > BAR0 else BAR_NOT
 
 

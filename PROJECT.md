@@ -3191,8 +3191,11 @@ record.
 - The two runs' excess over the twin is 0.176 and 0.184 per item, each above both runs' spread
   (the arm pair differs by 0.008 [−0.043, 0.059], the twin pair by 0.016 [−0.035, 0.066]). So late
   at 1.70× is small (2–4 % of early's at 1.58×) but not zero, and §3.109's "flat" is withdrawn there.
-- An overshoot does not make a run part from its re-run more than an unperturbed run does, here; so
-  the 0.19 bar's pair (B_K↑, BKD, 0.13) differs for another reason (a save-and-resume, or the order).
+- A **late** overshoot leaves a run parting from its re-run comparably to an unperturbed run (0.008
+  against 0.016; both bars mostly the item CI's width). An **early** overshoot may not: B_K↑ − BKD
+  (0.13) sits far above the twin's early-step difference (0.000), so the overshoot stays among the
+  explanations of the 0.19 bar's size, with the save-and-resume and the order (`/challenge-pr` on
+  #471, round 2).
 - Not established: whether late's excess grows with the factor (1.58 reads 0.09, absent); whether it
   is the same thing as early's transient; other orders; 410m.
 
@@ -3212,8 +3215,8 @@ from 256 to 384 by its own module unchanged; the rule was pushed before any reco
   So §3.109's "late flat through 1.70" does not hold against the twin's spread; the arms' own
   re-run spread, likely larger after an overshoot, is unmeasured (`status-C.md` Corrections,
   2026-12-07; `/challenge-pr` on #471). The bar is mostly the item CI's width.
-- Described: late's excess is 2–4 % of early's at 1.58 and does not rise with the factor across
-  1.5054–1.70, where early's rises ≈ 9× from 1.4227 to 1.58. Early − late at 1.58 (4.91) stands.
+- Described: late's excess is 2–4 % of early's at 1.58 (0.13, 0.09, 0.18 at 1.5054, 1.58, 1.70;
+  overlapping CIs, so its trend in the factor is open), where early's rises ≈ 9× from 1.4227 to 1.58. Early − late at 1.58 (4.91) stands.
 - Not established: whether an overshoot arm parts from its own re-run by more (a BKLd170_3 re-run is
   ROADMAP §8 C8′ (p⁗)); whether late's small excess is the same thing as early's transient; other
   orders; 410m.

@@ -24,3 +24,6 @@ def test_disp_rows():
     assert rr.r_disp({rr.EARLY_D: 1.0, rr.LATE_D: 3.0}, null)["R_disp"] == rr.MORE_LATE
     assert rr.r_disp({rr.EARLY_D: 1.2, rr.LATE_D: 1.0}, null)["R_disp"] == rr.DISP_SAME
     assert rr.r_disp({rr.EARLY_D: 3.0, rr.LATE_D: 0.4}, null)["R_disp"] == rr.NOISE
+    # at exactly the threshold (#471 round 2): ≥ 1.5 reads "more early", 1/1.5 reads "more late"
+    assert rr.r_disp({rr.EARLY_D: 1.5, rr.LATE_D: 1.0}, null)["R_disp"] == rr.MORE_EARLY
+    assert rr.r_disp({rr.EARLY_D: 1.0, rr.LATE_D: 1.5}, null)["R_disp"] == rr.MORE_LATE

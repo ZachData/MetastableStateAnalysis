@@ -32,7 +32,7 @@ from trackC_writeup import c8pppp_train as tq
 DATA = n2.DATA
 ROOT = Path("/run/media/system/WDS_500/Mets_hdd_storage/c8p/parm")
 PNULL_OUT = DATA / "trackC/c8p/2026-12-07-pnull"
-PNULL_READING_SHA = "3492af02098a"
+PNULL_READING_SHA = "760ff4bdcc95"
 
 
 class C8parmRefused(RuntimeError):

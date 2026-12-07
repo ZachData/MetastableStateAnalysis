@@ -197,7 +197,8 @@ def read(a) -> int:
             "rerun": rerun, "S": S,
             "N_L": {k: rz.null_sum(Cb, CB3, k, rz.LATE_STEPS).tolist() for k in taus}, **res}
     write_record(out / "reading.json", body, require=(("S",), ("N_L",)),
-                 allow_constant={"rerun": "identical starts give 0 at 257"})
+                 allow_constant={"rerun": "identical starts give 0 at 257",
+                                 "N_L": "an identical re-run gives 0 at every item (R_ppp's IDENT row; CodeRabbit on #471)"})
     print(json.dumps({"pass": res["pass"], "R_ppp": res["R_ppp"], "R_bar": res["R_bar"], "b_L": res["b_L"],
                       "identical": res["identical"], "checks": res["checks"]["checks"],
                       "known": res["checks"]["known"],

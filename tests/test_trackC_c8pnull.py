@@ -70,7 +70,7 @@ def test_identical_rerun_row():
     C3 = _counts(1)
     res = rz.read(_S_all(), C3, {k: v.copy() for k, v in C3.items()}, True, True, TAUS, S_early=EARLY)
     assert res["identical"] and res["b_L"] == 0.0
-    assert res["R_ppp"] == rz.IDENT and res["R_bar"] == rz.IDENT
+    assert res["R_ppp"] == rz.IDENT and res["R_bar"] == rz.BAR_NOT
 
 
 def test_flat_and_bar_rows():
