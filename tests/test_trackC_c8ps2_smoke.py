@@ -85,3 +85,18 @@ def test_slq_lanczos_recovers_a_planted_spectrum():
     assert st["top"] == pytest.approx(50.0, rel=1e-6) and st["bottom"] == pytest.approx(-12.0, rel=1e-6)
     # a Rademacher probe over 8 coordinates gives weight 1/8 to each eigenvalue
     assert st["N_neg"] == pytest.approx(3 / 8, abs=1e-6) and st["N_pos"] == pytest.approx(4 / 8, abs=1e-6)
+
+
+def test_slq_fast_lanczos_matches_the_slow_one():
+    from trackC_writeup import c8ps3 as s3
+    from trackC_writeup import c8ps3s as s3s
+    torch.manual_seed(1)
+    Q, _ = torch.linalg.qr(torch.randn(12, 12))
+    eig = torch.tensor([30.0, 9, 4, 2, 1, 0.5, 0, 0, -0.3, -1, -3, -7])
+    A = Q @ torch.diag(eig) @ Q.T
+    op = lambda v: [(A @ v[0].reshape(-1)).reshape(3, 4)]
+    a1, b1 = s3.lanczos(op, [torch.zeros(3, 4)], m=12)
+    a2, b2 = s3s.lanczos(op, [torch.zeros(3, 4)], m=12)
+    st1, st2 = s3.slq_stats(a1, b1), s3.slq_stats(a2, b2)
+    assert st2["top"] == pytest.approx(30.0, rel=1e-4) and st2["bottom"] == pytest.approx(-7.0, rel=1e-4)
+    assert st2["nu_neg"] == pytest.approx(st1["nu_neg"], abs=1e-4)
