@@ -1359,6 +1359,14 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-06, C8′ (p) (`/challenge-pr` on #469, finding 1): the dose curve's rule read "graded"
+  when the new midpoint dose's S fell between the two bracketing doses' S plus or minus the bar. Those
+  two were already on record (0.53, 2.33), so "graded" covered about 79 % of the possible midpoints,
+  and the label "no threshold" was close to fixed before the run. The transient was present at all
+  four doses, so whether it switches on was not testable on that ladder at all. The write-up said "a
+  size, not a switch" and was reworded. Rule: **when a rule's labels are written with some of its
+  inputs on record, state the share of outcomes each label covers given them, and put the new runs
+  where the open question sits (here, below the lowest dose).**
 - 2026-12-06, C8′ (o″) (`/challenge-pr` on #468, finding 3): the design spent ≈ 1 GPU-h on a twin
   and put 30 % on the label "B_K↑'s order only". By the reader's own identity, raw = D − G_R. The
   raw contrasts on BKR's order were already on record (0.28–0.98 over τ), so that label needed the twin's

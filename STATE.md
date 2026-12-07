@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224. Next: 226 (a), (b) or (d) |
-| Last closed | **C8′ (p), 2026-12-06** (226 (c); `status-C.md` "C8′ (p) on one page"; §3.108): the transient's size is **graded** in the early overshoot's, no threshold in 1.42–1.58× peak. Before: (n2), B7′ (c″), (o″), (o′)+(q) |
+| Last closed | **C8′ (p), 2026-12-06** (226 (c); `status-C.md` "C8′ (p) on one page"; §3.108): the transient is present at every early overshoot read, its size rising steeply without a jump in 1.42–1.58× peak (a switch-on, if any, below 1.42; #469 review). Before: (n2), B7′ (c″), (o″) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
