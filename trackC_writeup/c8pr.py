@@ -122,7 +122,8 @@ def disp(a) -> int:
     norm = {str(s): float(np.sqrt(sum(float((v.astype(np.float64) ** 2).sum()) for v in twin[s].values())))
             for s in steps}
     write_record(out / "disp.json", {"design": "trackC_writeup/design-C8pr.md", "code": code_sha(),
-                                     "d": d, "d_null": dn, "twin_norm": norm})
+                                     "d": d, "d_null": dn, "twin_norm": norm},
+                 require=(("d",), ("d_null",)))
     print(json.dumps({"d": d, "d_null": dn}))
     return 0
 
@@ -153,7 +154,7 @@ def read(a) -> int:
             **rc, **rd, "beside": {"kappa": kap, "d": dj["d"], "d_null": dj["d_null"],
                                    "quad_early": qe, "quad_late": ql, "quad_ratio": qe / ql,
                                    "observed_loss_ratio_p2": 0.85 / 0.12}}
-    write_record(out / "reading.json", body)
+    write_record(out / "reading.json", body, require=(("lam",), ("beside", "d")))
     print(json.dumps({k: body[k] for k in ("lam", "rho", "R_curv", "kappa", "R_disp")}))
     return 0
 
