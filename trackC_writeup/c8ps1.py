@@ -429,10 +429,9 @@ def records(a) -> int:
                         e1c[it.key], _ = e1c_of(model, tok, device, it.text)
                     f.parent.mkdir(parents=True, exist_ok=True)
                     tmp = f.with_suffix(".tmp")
-                    tmp.write_text(json.dumps({"code": code_sha(), "partition": p, "dir": d, "group": g,
-                                               "step": s, "b_star": b, "arm": ARM, "twin": TWIN,
-                                               "item_sha": {it.key: it.sha256 for it in items},
-                                               "e1c": e1c}) + "\n")  # json-writer: one hybrid's raw e1c, read back by read
+                    raw = {"code": code_sha(), "partition": p, "dir": d, "group": g, "step": s, "b_star": b,
+                           "arm": ARM, "twin": TWIN, "item_sha": {it.key: it.sha256 for it in items}, "e1c": e1c}
+                    tmp.write_text(json.dumps(raw) + "\n")  # json-writer: one hybrid's raw e1c, read back by read
                     os.replace(tmp, f)
                     if first:
                         k0 = items[0].key
