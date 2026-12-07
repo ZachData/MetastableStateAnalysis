@@ -4,6 +4,8 @@ import pytest
 
 from trackC_writeup import c8pnull_rules as rz
 
+pytestmark = pytest.mark.deps  # imports trackA_force.a1a for REPO
+
 TAUS = list(rz.TAUS)
 N = 64
 LADDER = [a for a, _ in rz.LADDER]
