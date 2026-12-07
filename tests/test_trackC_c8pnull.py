@@ -37,6 +37,9 @@ def _S_all(late=(0.0, 0.0, 0.0), early=5.0):
     return S
 
 
+EARLY = {"BKM_3": _S(0.5, seed=21)}
+
+
 def test_null_sum_is_late_steps_only():
     C3 = _counts(1)
     Cb = {k: v.copy() for k, v in C3.items()}
@@ -65,7 +68,7 @@ def test_shape_refused():
 
 def test_identical_rerun_row():
     C3 = _counts(1)
-    res = rz.read(_S_all(), C3, {k: v.copy() for k, v in C3.items()}, True, True, TAUS)
+    res = rz.read(_S_all(), C3, {k: v.copy() for k, v in C3.items()}, True, True, TAUS, S_early=EARLY)
     assert res["identical"] and res["b_L"] == 0.0
     assert res["R_ppp"] == rz.IDENT and res["R_bar"] == rz.IDENT
 
@@ -73,7 +76,7 @@ def test_identical_rerun_row():
 def test_flat_and_bar_rows():
     C3 = _counts(1)
     Cb = _counts(2)                       # an independent draw: a nonzero, roughly centred null
-    res = rz.read(_S_all(late=(0.0, 0.0, 0.0)), Cb, C3, True, True, TAUS)
+    res = rz.read(_S_all(late=(0.0, 0.0, 0.0)), Cb, C3, True, True, TAUS, S_early=EARLY)
     assert not res["identical"] and res["b_L"] > 0
     assert res["pass"] and res["R_ppp"] == rz.FLAT
     assert res["R_bar"] == (rz.BAR_UP if res["b_L"] > rz.BAR0 else rz.BAR_NOT)
@@ -101,7 +104,7 @@ def test_presence_uses_the_late_bar():
 def test_planted_effect_through_read():
     C3 = _counts(1)
     Cb = _counts(2)
-    res = rz.read(_S_all(late=(0.0, 0.0, 3.0)), Cb, C3, True, True, TAUS)
+    res = rz.read(_S_all(late=(0.0, 0.0, 3.0)), Cb, C3, True, True, TAUS, S_early=EARLY)
     assert res["presence"]["BKLd170_3"]["class"] == rz.PRESENT
     assert res["R_ppp"] == rz.ONLY170
     # the other-twin beside is S − N_L
@@ -112,29 +115,31 @@ def test_planted_effect_through_read():
 
 def test_failed_checks_make_it_descriptive():
     C3, Cb = _counts(1), _counts(2)
-    assert rz.read(_S_all(), Cb, C3, False, True, TAUS)["R_ppp"] == rz.CHECK_FAILED
+    assert rz.read(_S_all(), Cb, C3, False, True, TAUS, S_early=EARLY)["R_ppp"] == rz.CHECK_FAILED
     # the positive control failing (early not present) fails the read
-    res = rz.read(_S_all(early=0.0), Cb, C3, True, True, TAUS)
+    res = rz.read(_S_all(early=0.0), Cb, C3, True, True, TAUS, S_early=EARLY)
     assert not res["pass"] and res["R_ppp"] == rz.CHECK_FAILED
     # BKL_3 present against 0.19 fails the known answer
-    res = rz.read(_S_all(late=(1.0, 0.0, 0.0)), Cb, C3, True, True, TAUS)
+    res = rz.read(_S_all(late=(1.0, 0.0, 0.0)), Cb, C3, True, True, TAUS, S_early=EARLY)
     assert not res["pass"]
 
 
 def test_read_refuses_wrong_inputs():
     C3, Cb = _counts(1), _counts(2)
     with pytest.raises(rz.C8pnullRuleRefused):
-        rz.read(_S_all(), Cb, C3, True, True, TAUS[:2])
+        rz.read(_S_all(), Cb, C3, True, True, TAUS[:2], S_early=EARLY)
     S = _S_all()
     S.pop("BKLd158_3")
     with pytest.raises(rz.C8pnullRuleRefused):
-        rz.read(S, Cb, C3, True, True, TAUS)
+        rz.read(S, Cb, C3, True, True, TAUS, S_early=EARLY)
     with pytest.raises(rz.C8pnullRuleRefused):
-        rz.read(_S_all(), _counts(2, n=N - 1), C3, True, True, TAUS)
+        rz.read(_S_all(), _counts(2, n=N - 1), C3, True, True, TAUS, S_early=EARLY)
 
 
 def test_early_arms_beside():
     C3, Cb = _counts(1), _counts(2)
     res = rz.read(_S_all(), Cb, C3, True, True, TAUS, S_early={"X": _S(5.0), "Y": _S(0.0)})
+    with pytest.raises(rz.C8pnullRuleRefused):
+        rz.read(_S_all(), Cb, C3, True, True, TAUS)
     e = res["beside"]["early_arms_vs_b_E"]
     assert e["X"]["class"] == rz.PRESENT and e["Y"]["class"] == rz.ABSENT

@@ -2515,6 +2515,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   already shows it downstream of timing (a mediator, not a confound). Rule: **before a design
   freezes, write what each outcome would mean against every quantity already read on the same
   arms; an outcome that the seen numbers already explain is not a test**.
+- 2026-12-07 (C8′ (p‴), `/challenge-pr` on #471, finding 1): the null re-ran the **twin** (an
+  unperturbed run) to set a bar for **arms** that went through an overshoot, and D2 rejected an arm
+  re-run because "every late S subtracts the twin". But S = arm − twin carries both runs' noise, and
+  the arm's is likely the larger part (the one overshoot pair measured parts by 0.13, the twin pair
+  by 0.016). The close-out then wrote "(p″)'s flat was the bar's" on that bar. Rule: **a null for a
+  difference re-runs the noisier side of it, or both; name which side's spread the bar holds**.
 
 ## 7. Literature found after the construction was built
 

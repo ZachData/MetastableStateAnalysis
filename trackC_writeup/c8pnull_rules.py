@@ -122,6 +122,8 @@ def read(S: Mapping[str, Mapping[str, Sequence[float]]], Cb, C3, pp_ok: bool, re
     early arms' S, classed beside against the early bar b_E."""
     if tuple(taus) != TAUS:
         raise C8pnullRuleRefused(f"τ {tuple(taus)}, not {TAUS}")
+    if not S_early:            # a beside row the design names; refuse rather than leave it empty (#471 review, 4)
+        raise C8pnullRuleRefused("no early arms for the early-bar beside row")
     need = {a for a, _ in LADDER} | {EARLY_MATCH}
     if set(S) != need:
         raise C8pnullRuleRefused(f"S for {sorted(S)}, not {sorted(need)}")
@@ -164,4 +166,4 @@ def read(S: Mapping[str, Mapping[str, Sequence[float]]], Cb, C3, pp_ok: bool, re
                                   for a, p in other.items()},
                 "early_arms_vs_b_E": {a: {"class": (p := presence(s, eb, taus))["class"],
                                           "mean_at_bar": p["mean_at_bar"]}
-                                      for a, s in (S_early or {}).items()}}}
+                                      for a, s in S_early.items()}}}
