@@ -116,6 +116,7 @@ the same runs); c_g, f and B_simple on other orders (only ‖g‖ is logged); on
    (larger in the arms) into the calm.
 3. **τ's floor ln 1.25** is placed; the bar 2b is the re-run pairs' largest, not a quantile.
 4. **The family excludes (s2)'s runs** (the rule's source) and BKup_c1.4658 (a placement trial
-   without records).
+   without records). *(After the read, `/challenge-pr` on #473: the operative reason is that its log
+   stops at 272, so it has no W_after, though its W_in is covered.)*
 5. **No `tools.design_preflight` report**: the null here is the re-run pairs and the planted effect is
    (s2)'s own pair, both computed and gated in U0; there is no dose series of a planted effect.

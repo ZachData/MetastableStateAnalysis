@@ -237,6 +237,9 @@ def read_body(logs: Mapping[str, Mapping[int, Mapping]], cal: Mapping) -> dict:
                    "kappa_spike": kappa(g[n], g[tw], w_spike(win)),
                    "kappa_after": kappa(g[n], g[tw], w_after(win)),
                    "loss_lnratio_in": loss_in,
+                   # absolute levels (beside; `/challenge-pr` on #473, finding 1): κ is a contrast with a
+                   # twin whose own ‖g‖ falls ≈ 3× between the early and the late window
+                   "g_geomean_in": _geomean(g[n], w_in(win)), "twin_g_geomean_in": _geomean(g[tw], w_in(win)),
                    "per_update_lnratio": {str(t): math.log(g[n][t] / g[tw][t]) for t in range(win[0], win[1] + 17)}}
     n_e = sum(arms[n]["label"] == CALM for n in FAMILY_E)
     n_l = sum(arms[n]["label"] == CALM for n in FAMILY_L)
@@ -248,6 +251,10 @@ def read_body(logs: Mapping[str, Mapping[int, Mapping]], cal: Mapping) -> dict:
 
 def _incl(w) -> tuple:
     return (w[0], w[1] + 1)
+
+
+def _geomean(g: Mapping[int, float], w) -> float:
+    return float(math.exp(np.mean([math.log(g[t]) for t in range(*_incl(w))])))
 
 
 def read(a) -> int:

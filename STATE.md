@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s2′), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md`; §3.118; CPU): a rule on calming fixed before reading, on every stored arm: **all 10 early arms calm (‖g‖ 0.59–0.72× the twin's) inside their window, all 5 late arms are louder in theirs** (three orders, 1.3962–1.70, 8 re-run pairs for the bar); all calm after; the dose order on order 3 is under the bar. Before: (s1), (s2): the excess in the MLPs, by no single block; (s1′a), (s2″) (§3.115–7) |
+| Last closed | **C8′ (s2′), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md`; §3.118; CPU): a rule fixed before reading, on every stored arm: **10 of 10 early arms' ‖g‖ below a twin still in its restart bounce (0.59–0.72×), 5 of 5 late arms above a twin already quiet** (three orders, 1.3962–1.70); in absolute ‖g‖ early is the louder (#473). Before: (s1), (s2): the excess in the MLPs, by no single block; (s1′a), (s2″) (§3.115–7) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user

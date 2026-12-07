@@ -3165,17 +3165,22 @@ existed, and its prediction failed.
 
 ---
 
-## 3.118 Track C's C8′ (s2′) closed: on every stored arm, an early overshoot calms the gradient inside its window, a late one only after (2026-12-07)
+## 3.118 Track C's C8′ (s2′) closed: on three data orders, an early overshoot cuts the restart's gradient bounce short; a late one raises the gradient above a twin already quiet (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s2′) on one page"** holds the numbers. 70m, three data orders,
 factors 1.3962–1.70. Tier 1; the rule fixed and pushed before any arm's gradient norm was read; CPU.
 - A rule on calming, κ = the window mean of ln(‖g‖_arm / ‖g‖_twin) over its last 11 updates, read on
-  10 early and 5 late stored arms against a bar from 8 same-recipe re-run pairs (τ 0.27): **every
-  early arm calms in its window (κ −0.33 to −0.53), every late arm is louder (+0.33 to +0.59)**; all
-  calm after their windows. (s2)'s description holds on every order and factor read.
-- The calm deepens with the dose on the third order in rank (four of four) but not beyond the bar.
-  It is a co-occurring signature, not shown to cause the transient; it is present at 1.3962, where
-  rule T read no transient on the first order.
+  10 early and 5 late stored arms (three twins, so three orders, not 15 independent runs) against a
+  bar from 8 same-recipe re-run pairs (τ 0.27): **every early arm is below its twin in its window
+  (κ −0.33 to −0.53), every late arm above (+0.33 to +0.59)**; all are below after their windows.
+  (s2)'s ‖g‖ description holds on every order and factor read; its c_g and B_simple were not read.
+- κ is a contrast with a twin whose own ‖g‖ is still in the restart's bounce at 262–272 (≈ 2.5) and
+  3–4× lower by 294–304: in absolute terms the early arms are *louder* in their window than the late
+  arms in theirs. The reading is "a raised rate during the bounce cuts it short", early relative to
+  the restart (`/challenge-pr` on #473).
+- The calm deepens with the dose on the third order in rank (four of four) but not beyond the bar,
+  and moves little while the transient grows ≈ 10×. It is a co-occurring signature, not shown to
+  cause the transient; it is present at 1.3962, where rule T read no transient on the first order.
 
 ---
 
