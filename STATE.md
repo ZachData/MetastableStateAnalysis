@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-07 (on your "continue … 3hrs" and "keep working … at least 3hrs": C8′ (p‴), (p⁗), (r), (r″) opened and closed, all in #471. **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue … 3hrs" and "keep working … at least 3hrs": C8′ (p‴), (p⁗), (r), (r″), (p⁵) opened and closed, all in #471; (s) proposed on your questions. **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (r), (r″), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md` "C8′ (r″) on one page"; §3.110–3): early overshoots land on a state ≈ 8× sharper (raw λ 100 at 256, 12.7 at 288) and move the weights ≈ 1.5× farther; with the step fixed the early state still costs more loss (random directions too, 4–9×); the step term not separated; static; causal test (r′) open. Before: (p⁗), (p‴): late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
+| Last closed | **C8′ (p⁵), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.110–4): an early overshoot parts runs ≈ 5× more than the twin (bar 0.148 against 0.031); its excess replicates. **(r), (r″)**: the onset state at 256 is ≈ 8× sharper than at 288 and costs more loss for a fixed step (random directions too); the step term not separated. **(p⁗), (p‴)**: late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user

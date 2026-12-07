@@ -2618,6 +2618,12 @@ branches' loss peaks, the session relayed them to the user, and the first commit
 D2 (b) choice now is (`/challenge-pr` on #373, finding 1). Rule: when a reading is ordered
 before a unit's outputs, the runner's brief says which logged numbers to leave out of its report
 (here: losses past the first step), and the status file records only run health.
+- 2026-12-07 (#471's session, answering the user's "have we considered the optimizer?"): Claude
+  told the user the literature ledger had none of the warmup/Adam papers, from a grep of
+  `docs/lit_ledger.md` for author names; the ledger keys on arXiv ids, and 2406.09405, 2207.14484,
+  2410.23922, 2606.22389 were in four earlier scans (`check.sh`'s ledger check showed it). Corrected
+  to the user the same hour. Rule: **"we have not read X" is checked by its arXiv id in
+  `docs/lit_ledger.md`, never by a name**.
 
 **The rule now.** Scan when a phase opens (before `design-N.md` freezes) and
 before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate it).

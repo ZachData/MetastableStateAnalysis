@@ -3165,6 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
+## 3.114 Track C's C8′ (p⁵) closed: an early overshoot parts runs ≈ 5× more than the twin; its excess replicates (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p⁵) on one page"** holds the numbers. 70m, the third order;
+BKM_3 (1.4227 early) re-run with the same code. Tier 1; rules pushed before any record.
+- The early arm and its re-run part by a bar of 0.148 per item (mean 0.078), against 0.031 for the
+  twin at the same steps and 0.059 for a late arm's pair: the early overshoot's effect is itself
+  noisier. BKM_3's excess replicates (0.53, 0.61), so (n2)'s D3 holds with either run.
+- B_K↑ − BKD's 0.19 bar is plausibly mostly this early-overshoot run noise. A dose below 1.4227
+  must clear ≈ 0.15, not 0.031.
+
+---
+
 ## 3.113 Track C's C8′ (r″) closed: with the step held fixed the early state still costs more loss, for the arms' displacements and for random ones; the step term is not separated (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (r″) on one page"** holds the numbers. 70m, the third order,
