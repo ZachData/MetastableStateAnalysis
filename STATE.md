@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: design proposed, the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (p″), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p″) on one page"; §3.109): late overshoots up to 1.70× leave no excess above one run's noise (early at 1.58×: 5.00 per item); post hoc the same factor moves the loss ≈ 7× less late, so timing and the loss's response are not separated. Before: (p), (n2) |
+| Last closed | **C8′ (p″), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p″) on one page"; §3.109): late overshoots up to 1.70× leave no excess above one run's noise (early at 1.58×: 5.00 per item); late steps move the loss ≈ 7× less, as at matched weight step: a candidate mechanism, not a confound (#470 review). Before: (p), (n2) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,8 +45,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
-- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**. (p″), §3.109: (b) should name the loss's response.
-- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), (p″) done; (d) B7′ (d′); new: (p′) re-aimed, a loss-matched early arm (ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
+- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
+- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), (p″) done; (d) B7′ (d′); new: (p‴), a late-step null (≈ 1 GPU-h; ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 

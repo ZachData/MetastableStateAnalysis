@@ -93,10 +93,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, so timing and the loss's response are not separated ("C8′ (p″) on one page"); (p′) re-aimed at a loss-matched early arm, unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-07 · body `91776b5f91`
+- **Reviewed:** 2026-12-07 · body `376ce59355`
 <!-- /phase-card -->
 
 ## Units
@@ -203,7 +203,7 @@
 | C8′ (o″), the twin on BKR's order (Blocked 225 (c), Claude's on the user's "work on state"; 2 units with the close-out; GPU 57 min + 9 min) | **done 2026-12-06: R_o″ "early's excess over its twin above late's at matched offsets on both data orders"** (all four pairs, p ≤ 1e-5, every τ); checks pass on both orders; BK_R's count rises with step as B_K's (G_R +0.11, G +0.13); the late arm's excess ≈ 0 on both orders | "C8′ (o″) on one page" below |
 | C8′ (n2), a third data order with its own twin (Claude's pick on the user's "Continue working on state"; 2 units with the close-out; GPU 3.3 h + records) | **done 2026-12-06: R_n2 "early's excess over its twin above late's at matched offsets on a third data order"** (D3 0.40 [0.28, 0.52] per item, p ≤ 2e-5, every τ); checks pass; so on three orders in sign (one fresh, a replication, not a test across runs); the size differs between runs (0.40, 0.64, 1.10), order and run noise confounded; G_3 +0.09 | "C8′ (n2) on one page" below |
 | C8′ (p), the dose curve at early timing (Claude's pick on the user's "continue from state, work for 3hrs"; 2 units with the close-out; GPU 88 min + 16 min records) | **done 2026-12-06: R_onset "graded through 1.4227–1.5054", R_top "still rising at 1.58"**: S 0.53, 0.99, 2.33, 5.00 per item at 1.4227, 1.4640, 1.5054, 1.58; every step above the 0.19 bar; checks pass; no jump inside the range, but the rule could barely have read otherwise, and a switch can only sit below 1.4227 (`/challenge-pr` on #469) | "C8′ (p) on one page" below |
-| C8′ (p″), the dose curve at late timing (Claude's pick on the user's "continue on state for 5hrs"; 2 units with the close-out; GPU 116 min + 12 min records) | **done 2026-12-07: R_pp "late flat through 1.70", R_match "early above late at the same factor 1.58"**: late S 0.13, 0.09, 0.18 per item at 1.5054, 1.58, 1.70 (each under the 0.19 bar; 1.70 by 0.014), against early's 5.00 at 1.58; checks pass; post hoc, the same factor moves the loss about 7× less late than early (0.12 against 0.85 over +1–16), so "timing" and "the loss's response to the step" are not separated | "C8′ (p″) on one page" below |
+| C8′ (p″), the dose curve at late timing (Claude's pick on the user's "continue on state for 5hrs"; 2 units with the close-out; GPU 116 min + 12 min records) | **done 2026-12-07: R_pp "late flat through 1.70", R_match "early above late at the same factor 1.58"**: late S 0.13, 0.09, 0.18 per item at 1.5054, 1.58, 1.70 (each under the 0.19 bar; 1.70 by 0.014), against early's 5.00 at 1.58; checks pass; the same factor moves the loss ≈ 7× less late (0.12 against 0.85), a gap already present at matched weight step, so a candidate mechanism of "early", not a confound (`/challenge-pr` on #470) | "C8′ (p″) on one page" below |
 
 ## C8′ (p″) on one page, the dose curve at late timing (closed 2026-12-07)
 
@@ -238,36 +238,46 @@ same factor 1.58".** The checks pass: (n2) and (p) re-derived; the dose landed (
 
 R_match: early − late at 1.58 is 4.91 [4.47, 5.35] per item, "A above" at every τ.
 
-**What it established (tier 1, one run per dose, the third order):**
+**What it established (tier 1, one run per dose, the third order;** revised after `/challenge-pr` on
+#470, findings 1–5**):**
 1. **A late overshoot up to 1.70× peak leaves no excess above one re-run's noise**, where the same
    factor early (1.58) leaves 5.00 per item. The late ladder does not rise steadily (0.13, 0.09,
-   0.18), but at 1.70 the excess is separated from zero within the run at every τ (p ≤ 1e-5 at
-   9.61e-5) and sits 0.014 under the bar, mostly at +32 (0.11). So "flat" is a statement against
-   one run's noise, not "zero"; a small late transient at 1.70 is not excluded.
-2. **At the same factor, early's excess is ≈ 58× late's** (5.00 against 0.09), and ≈ 28× late's at
-   a factor 8 % larger (1.70).
-3. **Post hoc, from the logged losses (beside, not the rule): the same factor disturbs the loss
-   about 7× less late than early** (0.12 against 0.85 over +1–16 at 1.58), and late at 1.70 (0.15)
-   disturbs it a quarter as much as early's smallest dose read (1.4227, 0.60). On this scale every
-   late arm sits below every early arm, so no early and late pair read is matched on the loss's
-   response. "Timing" (when the step comes) and "how far the step moves the loss" are not
-   separated by this ladder. The factor (D3) and the weight-movement scale ((h), (j)) were matched;
-   the loss's response was not.
+   0.18), but all three are positive and 1.70's is separated from zero within the run at every τ
+   (p ≤ 1e-5 at 9.61e-5), 0.014 under the bar, mostly at +32 (0.11). The bar comes from two early
+   arms on another order, not from a re-run of the twin at the late steps, so "flat" is a statement
+   against that bar, not "zero"; a small late transient at 1.70 is not excluded (finding 5).
+2. **At the same factor, early's excess exceeds late's by 4.91 [4.47, 5.35] per item** (a ratio
+   would divide by a value read as absent; finding 4).
+3. **The step's effect on the loss differs by timing, and was known to before this unit** (beside,
+   not the rule; findings 1–2). Late steps move the loss ≈ 7× less than early ones at the same
+   factor (0.12 against 0.85 over +1–16 at 1.58), and every late arm sits below every early arm on
+   that scale. The same gap holds at matched **weight** step, which (h)–(n2) already matched:
+   BKM_3 0.60 against BKL_3 0.10, and at 1.5054 BKup_3 0.74 against BKL_3 0.10 ((n2)'s logged
+   losses, and BKL_3's 0.097 in this design's "Seen before"). So the larger loss response is
+   downstream of timing at a matched step: a candidate **mechanism** of "early", not a confound of
+   the matched-step contrast. Matching early and late on the loss's response would condition on
+   it and ask a different question from the paper's. Because the gap was known, "late flat" could
+   not have separated timing from it; this unit's new information is that late stays flat while
+   its own loss response rises 0.10 → 0.15 (`LESSONS.md` 6, 2026-12-07).
 
-**Not established.** Whether late switches on above 1.70, or at a late dose that moves the loss as
-much as early's do (it may need a factor that diverges). Whether the early transient tracks the
-loss's response rather than the timing: an early arm with a loss bump as small as late's (≈
-0.10–0.15, a factor well under 1.42; (p′)'s range) would say. Other orders, `test`, 410m.
+**Not established.** Whether late switches on above 1.70; whether 1.70's 0.18 exceeds a late-step
+re-run of the twin; why the state at 256 responds more to a matched step than the state at 288 (a
+sharpness or optimizer-moment question; ROADMAP §8 C8′ (c) is nearest). Other orders, `test`, 410m.
 
 **Parked, each carried or dropped:**
-1. **The loss-response match** (post hoc finding 3): early arms at small factors (for example
-   1.10, 1.20; ≈ 45 GPU-min each) whose +1–16 loss bump lands in late's 0.10–0.15, read beside late
-   at matched bump. It turns (p′) into a test of "timing" against "the loss's response". **Carried
-   to ROADMAP §8 C8′ as (p′) re-aimed**, unscheduled; it bears on Blocked 225.
-2. **Late above 1.70** (for example 2.0): **dropped**, unless (p′) re-aimed reads "matched bump,
-   alike": a larger late factor without a loss-matched early arm repeats this unit's question.
+1. **A late-step null for the bar** (finding 5): BK_3 re-run to 384 and read at the late steps
+   (≈ 1 GPU-h with records); it gives the right noise for late arms and says whether 1.70's 0.18 is
+   real. **Carried to ROADMAP §8 C8′ as (p‴)**, unscheduled; beyond this unit's budget.
+2. **What makes the early state respond more** (finding 1): the loss's and the curvature's
+   response to a matched step at 256 against 288, a mechanism read. **Carried to ROADMAP §8 C8′,
+   beside (c)**, unscheduled.
+3. **A loss-matched early arm** (the first close-out's (p′) re-aim, 1.10–1.20): **dropped** (finding
+   3): it conditions on a mediator, loses the step match, and would read under the bar. (p′) stays
+   as (p) left it.
+4. **Late above 1.70** (for example 2.0): **dropped**; without a late-step null it repeats this
+   unit's reading at the bar.
 
-**Blocked:** none new; 225 gains finding 3 (STATE).
+**Blocked:** none new.
 
 ## C8′ (p) on one page, the dose curve at early timing (closed 2026-12-06)
 
