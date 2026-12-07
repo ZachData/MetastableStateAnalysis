@@ -7,21 +7,24 @@
 - **Question:** Is a named mechinterp phenomenon, induction, the same object as a motif in the particles' typed interaction graph (a two-stage relay of attention forces, split into the value operator's sign channels), and does that motif form on the checkpoint axis when the behaviour does?
 - **Inputs:** `pythia-410m`, the registered 19 checkpoints (step 0 to 143000), the v1 8-prompt battery (`camus_letranger+hdbscan_code+homer_iliad+latex_monograph+paper_excerpt+repeated_tokens+sullivan_ballou+wiki_paragraph`), `schur` sign channel, top 16 edges per target, rotational channel absent: `data/phase7/step*/interaction_table.npz` (generated 2026-09-01, 17 of 19 recompressed 2026-09-03: `archive/docs/results_provenance_audit_2026-09-05.md`). `P-I1` scored on `data/analysis/relay_null_series.json` and `data/analysis/behavioural_series.json`, hashed in `claims/audits/p_i1_real_run.json`. `P-I5` ran on `pythia-70m` step 143000, `L3H6`, `mean` ablation, 8 prompts (`claims/calibration/p_i5_real_ablation.json`)
 - **Results:**
-  - `P-I1` on the real 19-step sweep: INSUFFICIENT, 116 forming heads, mean distance about 2 log-steps, floor 0.0005; its p moves with the replicate count and is not quotable — `claims/audits/p_i1_real_run.json`, §3.7
+  - `P-I1` on the real 19-step sweep: INSUFFICIENT, 116 forming heads, mean distance about 2 log-steps, floor 0.0005; at K = 100 1,910 of 2,001 pairings tie the observation exactly, so since 2026-12-04 the arm emits no p (the tie-share refusal, Blocked 210 (c)); K = 50 not re-run — `claims/audits/p_i1_real_run.json`, §3.7, §3.99, §3.100
   - The raw relay count is almost entirely the prompt's own induction-pair supply, so the gate scores an above-null excess from a relay-count null built for it — §3
   - `P-I5` built, calibrated and run, then parked: the control does not tell `L3H6` from other heads, and a single-head diagnostic explains the readout — §3.33, §3.34
   - The build, oracle tier through the driver: artifact contract, typed-edge primitive, motif alphabet, statistics, IO, events, producer, `run_7.py` — `p7_motifs/status-7.md` "Build order"
   - `P-I3`'s registered null permutes a label that is a function of the correlated score; replaced by a matched-control null that enumerates — `p7_motifs/status-7.md` "Findings from implementation"
   - A mean+kσ hub rule cannot find a hub at n ≤ 4; an absent projector is not a zero channel; a missing null is not a cleared one — `p7_motifs/status-7.md` "Findings from implementation"
-  - B-pre (2026-10-13): on 410m none of `P-ST1`, `P-AB1`, `P-I3` can be an adjudication (the rung, and `P-I1` already read the per-head relay series). `P-AB1` has no producer; `P-I3` meets its requirement only with weak members; `P-ST1` is built and is the one candidate cheaper than B0 for the reserved rung, its readability open — `p7_motifs/status-7.md` "B-pre (2026-10-13)"
+  - B-pre (2026-10-13): on 410m none of `P-ST1`, `P-AB1`, `P-I3` can be an adjudication (the rung, and `P-I1` already read the per-head relay series). `P-AB1` has no producer; `P-I3` meets its requirement only with weak members; `P-ST1` is built and is the one candidate cheaper than B0 for the reserved rung — `p7_motifs/status-7.md` "B-pre (2026-10-13)"
+  - `P-ST1`'s readability (2026-12-04, synthetic placements of the real spectra): at the gate's α it reads only cells with raw ER under exp(h(q)/q) = 69.3 (23 of 1,080, none at ratio ≤ 4, none on the long passages' low ratios); neither B-pre's ratio table nor the α plateau transfers — `p7_motifs/status-7.md` "`P-ST1`'s readability from the real spectra"
 - **Superseded / wrong:**
   - This file said nothing had run against a model and listed `P-I1` as "not run"; all 19 tables were written by 2026-09-03 and `P-I1` scored 2026-09-04 — `p7_motifs/status-7.md` "Corrections received"
   - "p = 0.1414" was quoted as `P-I1`'s result in four documents; it is 0.14 at K = 50 and 0.89 at K = 100 — §3.45
+  - `P-I1`'s 0.89355 at K = 100 (and the forming axis's 0.420 against the measured B side) came from a pairing count that broke ties by rounding (order-dependent); exact: 0.9545 both; K = 50 not re-run — §3.99. Since 2026-12-04 both are no p (tie-share refusal) — §3.100
+  - `P-AB1`'s arm counted the observation twice: floor 2/(2^n+1), six units, until 2026-12-04; now 2^-k, five (unscored) — `p7_motifs/status-7.md` "Corrections received"
   - `P-I5`'s min-rank statistic controlled only the complete null; replaced by intersection-union, `L3H6` 0.0234 → 0.0312, five overclaims withdrawn — §3.38
   - `design-7.md` carries "cone collapse is universal" from a 1b result that 1b says not to cite — `p1b_hemisphere/status-1b.md`
   - `P-I5`'s target `L3H6` was chosen as 70m's `L7H8` analogue, but 70m has no relay-fed matcher (its matcher is `L0H3`, layer 0) — `p8_scale_ladder/status-8.md` "The self-repair chain at 70m"
 - **Registry:** nine `H-BRIDGE` rows, all `active`, none adjudicated. `P-I1` e-value, real run recorded, INSUFFICIENT; `P-ST1`, `P-AB1`, `P-I3` e-value, built, calibrated, unrun (`P-AB1` and `P-I3` have no known-answer dry run); `P-I5` needs-null with a gate and a real-run record, parked; since 2026-09-29 every P-I5 loop reads its calibrated 8 prompts (`p_i5_gate.p_i5_battery`, hash `e77b5528f536`, refuses on a change), not the live battery, and `run_7.py` refuses a live text that does not reproduce the run's `tokens.txt` (finding 9); `P-I2`, `P-I4`, `P-I7` nothing built; `P-SA1` instrument frozen — `claims/EXPERIMENTS.md`
-- **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 8@8cc3fb223c
+- **Depends on:** 1@30c0d54cc5, 2@5e9fc59e62, 8@433fbe92e5
 - **Feeds:** none
 - **Open threads:**
   - The rotational channel is not wired: `U_S`/`U_A` absent and `real_frac`/`imag_frac` NaN in every table — `p7_motifs/status-7.md` "Build order"
@@ -29,10 +32,10 @@
   - `P-I5`'s problem moved from the control to the readout; no construction found yet — §3.34
   - `P-ST1`, `P-AB1`, `P-I3` each need a sweep meeting its own pre-computed requirement — `claims/EVALUABILITY.md`
 - **After Phase 10:**
-  - `P-ST1`'s informative rate on a synthetic cloud with the real spectrum, and its ratio on the long passages *(free)*
-  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29)
+  - `P-ST1`'s real placement on 410m (projectors from the weights, then D on the clouds' own directions; tier 1) *(free: no forward pass; ≈ 1 h CPU + 1.5 h GPU)* — `p7_motifs/status-7.md` "`P-ST1`'s readability from the real spectra" Parked
+  - Decide `P-I5`'s target (`L3H6` is not an induction head by attention score; 70m's matcher is `L0H3`): a new registration on `L0H3` on a named battery version, or withdraw (free, the user's decision). Its battery is pinned (2026-09-29). Decided 2026-12-03: re-register on `L0H3`; drafted 2026-12-04 with three problems for the user (the statement's "induction head", a pair set `L0H3` does not couple, and a control smaller than the real arm by construction for any head, `tools/math_checks/p_i5_control_differential.py`) — `p7_motifs/draft-P-I5-L0H3.md`
   - Wire the rotational channel from 2b's Schur blocks and rebuild the tables (forward pass: `run_7.py`, about 16 min per checkpoint × 19)
-- **Reviewed:** 2026-10-13 · body `f97266d75f`
+- **Reviewed:** 2026-12-04 · body `ed16082c18`
 <!-- /phase-card -->
 
 **Registered predictions (9):** e-value — `P-ST1` (`steering_gate.py`),
@@ -69,6 +72,10 @@ step 2; `docs/phase_card.md`). Backfilled 2026-09-24.
 - 2026-09-19 · `P-I5` iterates the live battery, so since v2 it gates on 20 prompts, not the 8 it was calibrated on · `LESSONS.md`
 - 2026-09-23 · `design-7.md`'s "cone collapse is universal" rests on a 1b result 1b says not to cite · `p1b_hemisphere/status-1b.md`
 - 2026-09-24 · `P-I5`'s target, 70m `L3H6`, was picked as "the `L7H8` analogue" (§3.32, 2026-09-16), but Phase 8 had found on 2026-09-13 that 70m has no relay-fed matcher: no head above +1.0 has induction score over 0.024, and the only strong matcher is `L0H3`, in layer 0. `L3H6`'s induction score is 0.009 at both 16000 and 143000, `P-I5`'s own step (`wide`, `data/analysis/prev_token_profile_pythia-70m.json`); `P-I5` says "ablating an induction head". Found by the Phase 8 card review; recorded, not acted on · `p8_scale_ladder/status-8.md` "The self-repair chain at 70m"
+- 2026-12-03 · the pairing arm (`core/changepoint_colocation.py`) broke ties by rounding, so its p depended on the units' listing order (valid, not reproducible): `P-I1`'s real-run p at K = 100 is 0.9545 (reciprocal 1.0), not 0.89355, and the forming axis against the measured B side is 0.9545, not 0.420; verdict and mean distance unchanged; K = 50 not re-run · `PROJECT.md` §3.99
+- 2026-12-04 · `P-AB1`'s sign-flip arm counted the observation twice (identity in the pattern list and +1), so its floor was 2/(2^n+1) and six units the minimum; now `#{stats ≥ obs}/n_patterns`, floor 2^-k, five units; calibration re-run (H0 0.018 → 0.021, power at 0.15 0.503 → 0.620); the two-sided window-sensitivity diagnostic keeps 2/2^k (six units); the design stays at six prompts (power at five unmeasured); unscored, so no verdict moves · STATE Blocked 208 (a); registry `P-AB1` notes; `tests/test_pvalue_copies.py`. **Parked** (#448's `/challenge-pr`, finding 4): CLAIM-C's exhaustive branch (`p1_mstate_tracking/replication_gate.py`) and P-ST1's label-permutation diagnostic (`steering_gate.py`) pass a pattern list holding the identity to a +1 formula, the same double count / conservative only; CLAIM-C withdrawn, P-ST1's scored path unaffected / would change P-ST1's diagnostic only; `tests/test_pvalue_copies.py` counts "calls `p_from_null`" as safe and misses it
+- 2026-12-04 · B-pre's ratio-to-rate table (0.71 / 0.32 / 0.03 at 1.5 / 2 / 3) does not hold on the real spectra (0 at every ratio ≤ 4), and its "a low rate costs pairs, not readability" fails where the rate is 0; the gate's α plateau (0.17–0.24 × spread, `steering_gate.py`, the registry's `null_construction`) does not hold either: on real spectra each cell reads in a window ≈ 0.01–0.03 wide set by its ER (the registry is untouched); its re-run line fails since the 2026-11-01 cleanup deleted the projectors · "`P-ST1`'s readability from the real spectra"
+- 2026-12-04 · the pairing arm refuses (INSUFFICIENT, no p, record kept) when more than α of pairings tie the observation (Blocked 210 (c), placed after seeing the real run): `P-I1`'s real-run p 0.9545 / 1.0 and the forming axis's 0.9545 are now no p (1,910 of 2,001 tie); verdict, distance, floor unchanged; the calibration record, stale since `73f566c`, re-run: §3.99's "rates identical" holds for the rejection column only (8 units' reciprocal column moved by #439's fix) · `PROJECT.md` §3.100
 
 ## B-pre (2026-10-13): on 410m none of `P-ST1`, `P-AB1`, `P-I3` can be an adjudication; for the reserved rung, `P-ST1` is the one candidate cheaper than B0
 
@@ -109,15 +116,112 @@ first-registration decision (`docs/ROADMAP.md` §10.7).
 by cell (their traces sit nearer 512 at the cells printed during the check, so the ratio there is
 no better). Steps other than 0, 1000 and 143000. 70m and 1.4b projectors (none on disk).
 
-**Parked** (why / cost / the decision it could change):
+**Parked** (why / cost / the decision it could change): *both done 2026-12-04, below.*
 - `P-ST1`'s informative rate on a synthetic cloud with the real clouds' spectrum, token count and
   `dim U_pos` / free, synthetic only, reads nothing a row is scored on / whether the
   extrapolated ratio-to-rate table holds, and so whether `P-ST1` is worth the reserved rung.
+  **Done: it does not hold** ("`P-ST1`'s readability from the real spectra").
 - `P-ST1`'s ratio on the 8 long passages (1,032–2,041 tokens; `p1e_energy_field/status-1e.md`) / free,
   the same producer on the stored long-passage activations / whether more tokens lift the rank
-  cap, the same decision.
+  cap, the same decision. **Done: they lower the ratio, and no pair becomes informative** (same section).
 
 **How to re-run:** `python tools/run/b_pre_check.py --data <main>/data --out <json>` (~2 min).
+*Fails since 2026-11-01:* its OV projector files (`data/phase12/p2_eigenspectra_*/ov_projectors_pythia-410m-step{0,1000,143000}.npz`)
+were deleted in that day's cleanup; the record keeps their traces per (step, layer), which is all the readability check
+below needed. A re-run recomputes them from the weights (CPU; `LESSONS.md` lesson 12, 2026-12-04).
+
+## `P-ST1`'s readability from the real spectra (2026-12-04): the ratio does not predict it; the gate's α reads only cells with raw ER just under 69.3
+
+Blocked 41 (a) (the user's, 2026-12-03) sends `P-ST1` to the first-registration decision after this check
+(STATE 212 (6)). **Tier 1, synthetic placements:** no vector is injected into a real activation and
+no gate statistic is computed on a real cloud's own directions; nothing is scored.
+
+**What is computed.** The gate's per-pair D = sign(ΔER_neg) − sign(ΔER_pos) (`steering_gate.pair_statistic`;
+α = 0.2 × spread) depends on a cloud only through its centred singular values, n, d and `dim U_pos`,
+once U_pos and U_neg are placed synthetically (the statistic is invariant under one rotation of cloud and
+subspaces together). Each real cell's singular values, with its `dim U_pos` / `dim U_neg` from B-pre's record,
+get two placements: **aligned** (the cloud's largest directions inside U_pos, the calibration's H1 family,
+the most favourable case for the predicted sign) and **random** (an H0 reference); 40 pairs per cell per
+placement. The rate is computed by an exact rank-one eigen-update, checked against `pair_statistic` on explicit
+clouds before every run (200 of 200 pairs agree, 50 informative; `tests/test_p_st1_readability.py`).
+
+**Inputs.** v1: the 7 scored prompts (`b_pre_check.V1_SCORED`) at steps 0, 1000, 143000, all 24 layers
+(504 cells; runs in the record); long: the 8 long passages (`HDD_1TB/mets_data/p1e_long8/2026-10-06`,
+1,032–2,041 tokens), same steps and layers (576 cells). `dim U` from `data/phase7/b_pre_2026-10-13.json`
+(sha256 `d94d5977bdb9`). The ratios reproduce B-pre's at all 504 v1 cells.
+
+| set | cells | ratio ≤ 2 | aligned: informative pairs (all predicted) | random: informative pairs |
+|---|---|---|---|---|
+| v1 | 504 | 5 | 675 of 20,160, in 19 cells, all with ratio ≥ 5.12 and raw ER ≤ 69 | 11 of 20,160 (5 predicted, 6 inverted), 3 cells |
+| long | 576 | 75 (19 ≤ 1.5, all at 143000) | 116 of 23,040, in 4 cells (ratio ≥ 7.49, ER ≤ 68, step 143000) | 0 of 23,040 |
+
+| ratio bin (v1) | cells | aligned rate | random rate | B-pre's extrapolated table |
+|---|---|---|---|---|
+| (1.5, 2] | 5 | 0 | 0 | 0.71 at 1.5, 0.32 at 2 |
+| (2, 3] | 50 | 0 | 0 | 0.03 at 3 |
+| (3, 4] | 132 | 0 | 0 | |
+| (4, 6] | 224 | 0.013 | 0.0008 | |
+| (6, ∞) | 93 | 0.149 | 0.001 | |
+
+**The mechanism** (`/challenge-pr` on #450, finding 1; `tools/math_checks/p_st1_er_threshold.py`). The gate does not
+re-centre after the shift, so an arm orthogonal to the cloud adds one eigenvalue carrying a share q = f²/(1 + f²) of
+the variance (α = f × spread), and ER rises iff raw ER < ER\*(f) = exp(h(q)/q), h the binary entropy: **69.3 at the
+gate's f = 0.2**, 162 at 0.13, 95 at 0.17, 48.5 at 0.24. In the aligned placement with `dim U_pos` ≥ rank (most v1
+cells) the repulsive arm is that orthogonal arm, so ER < ER\*(f) is necessary for a pair to read; the attractive arm
+must also lower ER, so each cell reads only in a narrow window of f just above where ER\*(f) crosses its ER.
+
+**α sweep** (diagnostic; every 7th v1 cell, 72 cells, f = 0.08–0.24 in 13 steps, 40 pairs; `data/phase7/p_st1_alpha_sweep_2026-12-04.json`):
+
+| f | 0.10 | 0.12 | 0.14 | 0.15 | 0.16 | 0.17 | 0.18 | **0.20** | 0.22 | 0.24 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ER\*(f) | 273 | 190 | 140 | 122 | 108 | 95 | 85 | **69** | 58 | 49 |
+| cells read (aligned rate ≥ 0.5) | 2 | 5 | 14 | 19 | 19 | 14 | 8 | **4** | 1 | 0 |
+
+63 of 72 cells read at some f, each in 1–3 adjacent steps (32 in one, 29 in two, 2 in three, 9 in none); every read
+has ER < ER\*(f) (96 of 96); the random placement never reaches 0.5 (25 nonzero cell-steps). No single f reads more
+than 19 of 72.
+
+**Reading.**
+- **The ratio table does not transfer, and the direction reverses:** on the small flat clouds it was measured on, the
+  rate fell as the ratio rose; on the real spectra at the gate's α it is 0 in every v1 cell with ratio ≤ 4 (0 of 187;
+  long passages 0 of 455) and rises only above 5. The informative cells (23 of 1,080, raw ER 62–69, 10 (prompt, step)
+  pairs, every step) are the ones under ER\*(0.2) = 69.3; per cell the rate is near 0 or 1, so cells, not pairs, are the
+  unit (0 of 187, not "0 of 7,480 pairs").
+- **The α plateau does not transfer either.** The gate's α (`ALPHA_SPREAD_FRACTION`, placed at the centre of a rate-1.0
+  plateau at 0.17–0.24 × spread on the calibration clouds) sits on no plateau here: each real cell reads in a window
+  ≈ 0.01–0.03 wide that moves with its ER, and 0.2 reads 4 of 72 sampled cells.
+- **More tokens do not help.** The long passages lower the ratio (75 cells ≤ 2 against v1's 5) by raising the
+  effective rank, which moves them further above ER\*(0.2): 0 of 75 cells at ratio ≤ 2 read.
+- **B-pre's "a low informative rate costs pairs, not readability" does not survive** where the rate is 0: no pair
+  count reaches a result in a cell above ER\*(α).
+- **What the statistic is.** `P-ST1` reads ER at the injection layer itself (the registered "at that layer"); nothing
+  propagates through the model. So its outcome in a cell is fixed by the cloud's ER against ER\*(α) and by where the
+  cloud sits relative to U_pos / U_neg: computable from stored activations and projectors, with no steering.
+- **For the first-registration decision (Blocked 7):** at the registered α, `P-ST1` reads only cells with raw ER just
+  under 69.3, and there the sign follows from the geometry. Re-placing α per cell from the spectrum would make
+  informativeness a consequence of the entropy identity rather than of the attractive/repulsive split, and changes a
+  registered module constant after seeing data.
+
+**Not established.** The real placement (the cloud's own directions against the real U_pos): the projectors would
+have to be recomputed from the weights, and computing D on the real directions reads the row's statistic on 410m
+(exploration, tier 1; parked below). Placements other than these two (e.g. the cloud's largest directions in U_neg).
+α beyond the 72-cell sweep (v1 only; long passages at 0.2 only). Pair counts above 40 per cell. Whether the
+reserved rung's cells sit under ER\*(0.2) (no 1.4b projectors or clouds read).
+
+**Parked** (why / cost / the decision it could change):
+- The real placement on 410m: OV projectors from the weights at 0, 1000, 143000, then D on the real clouds / about
+  an hour CPU plus this sweep, and it computes the gate's statistic on an exploration rung / whether 410m's real
+  geometry is aligned (readable at the compact cells) or not, the same Blocked 7 decision.
+
+**How to re-run** (GPU, float64; v1 27.6 min, long 57.5 min, α sweep 25.5 min on the RTX 3080; producer
+`tools/run/p_st1_readability.py`; the v1 record made at `61919f2`, the long one at `61919f2` + `--sets`, the sweep at
+`10e7525` (its `+dirty` flag records edits made during the run, fixed since); inputs hashed in
+`data/phase7/p_st1_readability_inputs_2026-12-04.json` (45 activation files, sha256 `3c00545f30f0`); conda `mets`,
+numpy 2.2.6, torch 2.10.0+cu130):
+`python tools/run/p_st1_readability.py --data <main>/data --long <HDD_1TB>/mets_data/p1e_long8/2026-10-06 --out <main>/data/phase7/p_st1_readability_2026-12-04.json`;
+add `--sets long --rate-sets long --out .../p_st1_readability_long_2026-12-04.json` for the long record;
+`--sets v1 --alpha-sweep 0.08,0.1,0.11,0.12,0.13,0.14,0.15,0.16,0.17,0.18,0.2,0.22,0.24 --every 7` for the sweep.
+`--check-only` runs the fast-path check alone; `--inputs-manifest` hashes the inputs.
 
 ## E-value audit, Phase 7 (2026-09-19)
 

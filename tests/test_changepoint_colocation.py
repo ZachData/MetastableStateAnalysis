@@ -262,6 +262,92 @@ class TestPairingNull:
         assert res["p_reciprocal"] == pytest.approx(
             sum(s <= obs + 1e-15 for s in stats) / len(stats), abs=1e-12)
 
+    @pytest.mark.parametrize("a_j, b_j", [
+        # Shipped before 2026-12-03 as p 0.548 against the exact 0.857.
+        ([5, 5, 6, 6, 8, 8, 8], [6, 11, 11, 11, 9, 5, 11]),
+        ([6, 6, 7, 7, 8, 9, 10], [5, 9, 5, 5, 5, 5, 6]),
+        ([5, 6, 7, 8, 8, 8, 10], [7, 11, 10, 6, 5, 9, 10]),
+    ])
+    def test_tied_locations_count_every_tying_pairing(self, a_j, b_j):
+        """
+        Pairings that tie the observation as real numbers count toward p.
+        Reference: the statistic in exact rationals over the same doubles, so
+        no rounding at all. Summing rounded differences in the permuted order
+        split such ties across adjacent doubles, so whether they counted in
+        `>=` depended on the order the units were listed in.
+        """
+        from fractions import Fraction
+        res = _paired(a_j, b_j, alpha=0.5)
+        assert res["null_exhaustive"] is True
+        x = C.interval_midpoints(SWEEP)
+        ca = [Fraction(float(x[j])) for j in a_j]
+        cb = [Fraction(float(x[j])) for j in b_j]
+        n = len(a_j)
+        st = [-sum(abs(ca[i] - cb[p[i]]) for i in range(n))
+              for p in permutations(range(n))]
+        assert res["p_value"] == sum(s >= st[0] for s in st) / len(st)
+        assert res["p_reciprocal"] == sum(s <= st[0] for s in st) / len(st)
+
+    def test_the_pairing_statistic_is_the_exact_mean_rounded_once(self):
+        from fractions import Fraction
+        rng = np.random.default_rng(7)
+        for _ in range(50):
+            ca = rng.uniform(0.0, 5.2, 9)
+            cb = rng.uniform(0.0, 5.2, 9)
+            exact = -sum(abs(Fraction(float(a)) - Fraction(float(b)))
+                         for a, b in zip(ca, cb)) / 9
+            got = C._pairing_statistic(ca, cb)
+            # The exact sum rounded once (fsum), then divided by n (rounded
+            # once more): equality, so summing in another order fails it.
+            assert got == -(float(-exact * 9) / 9)
+
+    @staticmethod
+    def _two_interval(j, frac, scale):
+        """Change mass split frac : 1 - frac over intervals j and j+1. The
+        same shape at another scale can move the centroid by an ulp."""
+        v = np.zeros(len(SWEEP), dtype=float)
+        v[j + 1:] = frac * scale
+        v[j + 2:] = scale
+        return v
+
+    def test_centroids_an_ulp_apart_are_one_location(self):
+        """`pairing_floor_report` counts locations to LOCATION_DECIMALS; the
+        statistic and the invariance check read the same classes, so the same
+        input in any unit order gives one p, equal to the exact count over the
+        classes (/challenge-pr on #439, finding 2)."""
+        from fractions import Fraction
+        tw = self._two_interval
+        a = [tw(5, 0.3, 1.0), tw(5, 0.3, 3.0), tw(8, 0.3, 1.0), tw(8, 0.3, 3.0),
+             tw(11, 0.3, 1.0), tw(11, 0.3, 3.0), _step_curve(SWEEP, 14)]
+        b = [_step_curve(SWEEP, j) for j in (6, 9, 12, 12, 5, 15, 9)]
+        cent = [C.change_profile(SWEEP, v, "rise")["centroid_log_step"] for v in a]
+        assert cent[0] != cent[1] and round(cent[0], 9) == round(cent[1], 9)
+        rng = np.random.default_rng(0)
+        ps = set()
+        for _ in range(12):
+            o = rng.permutation(7)
+            r = C.paired_colocation_arm(SWEEP, [a[i] for i in o], "rise",
+                                        [b[i] for i in o], "rise", alpha=0.5,
+                                        unit_name="layer", arm_name="mutual")
+            ps.add(r["p_value"])
+        la = [Fraction(float(np.round(c, C.LOCATION_DECIMALS))) for c in cent]
+        lb = [Fraction(float(np.round(C.change_profile(SWEEP, v, "rise")
+                                      ["centroid_log_step"], C.LOCATION_DECIMALS)))
+              for v in b]
+        st = [-sum(abs(la[i] - lb[p[i]]) for i in range(7))
+              for p in permutations(range(7))]
+        assert ps == {sum(s >= st[0] for s in st) / len(st)}
+
+    def test_a_side_an_ulp_apart_is_refused_as_one_location(self):
+        tw = self._two_interval
+        a = [tw(5, 0.3, s) for s in (1.0, 3.0, 7.0, 1.0, 3.0, 7.0, 0.1)]
+        cent = {C.change_profile(SWEEP, v, "rise")["centroid_log_step"] for v in a}
+        assert len(cent) > 1, "the premise: the floats differ"
+        b = [_step_curve(SWEEP, j) for j in (2, 4, 6, 8, 10, 12, 14)]
+        with pytest.raises(C.ColocationRefused, match="the same location"):
+            C.paired_colocation_arm(SWEEP, a, "rise", b, "rise", alpha=0.5,
+                                    unit_name="layer", arm_name="mutual")
+
     def test_identity_pairing_is_in_the_null_so_p_is_never_zero(self):
         res = _paired([1, 5, 11, 17, 21], [1, 5, 11, 17, 21])
         assert res["p_value"] >= 1.0 / res["n_pairings"] - 1e-15
@@ -334,7 +420,9 @@ class TestPairingNull:
         the shape of the finished step-54000 relay sweep: every head's change
         centroid identical because the series is zero at 11 of 12
         checkpoints, and enough units for the pairing group to be SAMPLED
-        rather than enumerated, which is what introduces the jitter."""
+        rather than enumerated, which is what introduces the jitter. (Since
+        2026-12-03 the arm's own statistic is exact on the location classes,
+        so it no longer jitters; the premise below rebuilds the old sum.)"""
         n = 12                      # 12! is past the exhaustive limit
         a = [7] * n                 # constant -> statistic is invariant
         b = list(range(1, 2 * n, 2))
@@ -387,6 +475,103 @@ class TestPairingNull:
         d2 = _paired(shuffled, shuffled)["shared_unit_factor_diagnostic"]
         assert abs(d2["centroid_rank_corr_a_vs_unit_index"]) < 0.6
         assert d2["centroid_rank_corr_a_vs_b"] == pytest.approx(1.0)
+
+
+#: 7 units, exhaustive: the A side mostly below the B side, so |a - b| = b - a
+#: for most pairings and 4,320 of 5,040 tie the observation (found by a search
+#: over random jump indices, 2026-12-04). Its tie floor is 0.0008.
+_TIED_A = [7, 2, 5, 17, 0, 6, 8]
+_TIED_B = [23, 22, 11, 19, 23, 19, 17]
+
+
+class TestTieShareRefusal:
+    """Blocked 210 (c): tie share > alpha -> INSUFFICIENT, no p, record kept."""
+
+    def test_a_tie_heavy_input_returns_its_record_with_no_p(self):
+        r = _paired(_TIED_A, _TIED_B)
+        assert r["n_pairings"] == 5040 and r["null_exhaustive"]
+        assert r["n_pairings_tying_observation"] == 4320
+        assert r["tie_share"] == pytest.approx(4320 / 5040)
+        assert r["floor"]["attainable_floor"] < 0.05     # not the floor's refusal
+        assert r["tie_share_refused"] is True
+        assert r["p_value"] is None and r["p_reciprocal"] is None
+        assert "4320 of 5040" in r["reason"] and "TIE_SHARE_RULE" in r["reason"]
+        assert "1,910" not in r["reason"]      # P-I1's own counts live in the rule
+        assert r["tie_share_rule"] == C.TIE_SHARE_RULE
+        # the rest of the record stays
+        assert len(r["centroids_a_step"]) == 7 and r["mean_distance_log_step"] > 0
+
+    def test_an_ordinary_input_is_unchanged(self):
+        r = _paired([1, 5, 11, 17, 21], [2, 6, 10, 18, 20])
+        assert r["tie_share_refused"] is False and r["reason"] is None
+        assert r["n_pairings_tying_observation"] >= 1        # the identity
+        assert r["p_value"] is not None
+
+    @pytest.mark.parametrize("n_units", [6, 8])          # exhaustive, sampled
+    def test_never_relabels_a_rejection(self, n_units):
+        """tie_share <= min(p, p_reciprocal) on every input, so the refusal at
+        alpha fires only where both p's exceed alpha. Read at alpha = 1.0,
+        where it cannot fire, then compared at every alpha."""
+        rng = np.random.default_rng(n_units)
+        checked = 0
+        for _ in range(150):
+            a = rng.integers(0, len(SWEEP) - 1, n_units).tolist()
+            b = rng.integers(0, len(SWEEP) - 1, n_units).tolist()
+            try:
+                r = _paired(a, b, alpha=1.0)
+            except C.ColocationRefused:
+                continue
+            checked += 1
+            share = r["n_pairings_tying_observation"] / r["n_pairings"]
+            assert share == r["tie_share"]
+            assert share <= min(r["p_value"], r["p_reciprocal"])
+            for alpha in (0.01, 0.05, 0.1, 0.2, 0.5):
+                if share > alpha:
+                    assert r["p_value"] > alpha and r["p_reciprocal"] > alpha
+        assert checked >= 100
+
+    def test_refused_exactly_when_the_share_exceeds_alpha(self):
+        share = 4320 / 5040
+        assert _paired(_TIED_A, _TIED_B, alpha=0.9)["tie_share_refused"] is False
+        assert _paired(_TIED_A, _TIED_B, alpha=0.85)["tie_share_refused"] is True
+        # at alpha == share: strict ">", so the p is emitted (it is >= share)
+        r = _paired(_TIED_A, _TIED_B, alpha=share)
+        assert r["tie_share_refused"] is False and r["p_value"] >= share
+
+    def test_a_perfect_input_is_not_refused_when_its_floor_clears(self):
+        """A perfect input's ties are its floor's coset, so its share is the
+        attainable floor (exhaustive), below alpha whenever the floor check
+        passes."""
+        r = _paired([1, 5, 11, 17, 21, 3, 9], [1, 5, 11, 17, 21, 3, 9])
+        assert r["tie_share"] == pytest.approx(r["attainable_floor"])
+        assert r["tie_share_refused"] is False and r["p_value"] <= 0.05
+
+    def test_combine_keeps_every_arm_and_gives_no_p(self):
+        tied = _paired(_TIED_A, _TIED_B)
+        other = {"arm": "anchor", "p_value": 0.01, "p_reciprocal": 0.99}
+        out = C.combine_arms([other, tied])
+        assert out["p_value"] is None and out["p_reciprocal"] is None
+        assert out["binding_arm"] == "mutual" and out["reason"] == tied["reason"]
+        assert out["arms"] == [other, tied] and out["n_arms"] == 2
+        assert C.gate_verdict(out["p_value"], out["p_reciprocal"],
+                              0.05)["verdict"] == "INSUFFICIENT"
+
+    def test_combine_still_refuses_an_arm_without_p_for_another_reason(self):
+        bad = {"arm": "x", "p_value": None, "p_reciprocal": None}
+        with pytest.raises(C.ColocationRefused, match="carries no p-value"):
+            C.combine_arms([bad, _paired(_TIED_A, _TIED_B)])
+        # a flag that is truthy but not True does not count as the refusal
+        with pytest.raises(C.ColocationRefused, match="carries no p-value"):
+            C.combine_arms([dict(bad, tie_share_refused=1)])
+
+    def test_p_i1_gate_reads_insufficient_and_keeps_the_arm(self):
+        from p7_motifs.formation_gate import p_value_p_i1
+        rs = [_step_curve(SWEEP, j) for j in _TIED_A]
+        bs = [2.0 * _step_curve(SWEEP, j) for j in _TIED_B]
+        res = p_value_p_i1(SWEEP, rs, bs, alpha=0.05)
+        assert res["verdict"] == "INSUFFICIENT" and res["p_value"] is None
+        assert res["reason"] == res["arms"][0]["reason"]
+        assert res["arms"][0]["tie_share_refused"] is True
 
 
 def _flat(steps):

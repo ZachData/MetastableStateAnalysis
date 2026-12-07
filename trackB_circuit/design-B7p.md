@@ -191,6 +191,108 @@ count on #278 (at 2000 `homer_iliad`'s key the modal partner of 63 of the 224 he
 **Not computed on real attention:** any R2 share, near-miss share or S_q, any sink-excluded
 partner, P, N0, N0k, cell or count. G8 will compute S_q at 143000 in unit 1, before unit 2.
 
+## Unit 1b, the reserve (Blocked 115 (b), the user's, 2026-12-04)
+
+Written before the re-gate's output; the code's choices 17–22 (`b7p_sink.py` docstring, commit
+`09c8573`, code `17f3de174b94`) are the operational text. Unit 1's failures were the plant's (G10
+(b), G11) and unexplained (G12 at 512); the rule found every planted set (`status-B.md` "B7′
+unit 1").
+
+| change | what | why |
+|---|---|---|
+| first check (`check5`) | B7's instrument, unchanged and without any drop, on the five prompts other than the two newline prompts, at 8000–143000 | the revised plant assumes those five persisted beyond N0 (unit 1's "Why each fails" 1: implied, not checked) |
+| R2's floor | a key qualifies only in heads of **≥ 2 different layers** of the prompt within a pass; under it, recorded as `floored` | a key one head of 384 attends is that head's focus, not a sink, and dropping it prompt-wide removes content partners from every head; persistence across layers is what B7′ reads. **Placed after seeing 143000's S_q** (unit 1's G8: 89 of 101 keys in one head, 81 in layers 20–23), one step, no sink-excluded cell, 2000 not looked at. G14 plants ≥ 4 layers, so the floor does not bite it |
+| a sink in every prompt (G10–G14) | each of the five non-heavy prompts carries its own key in layers 7–20, every head, s ~ U(¼, ½) on the 0.8 membership chain, hidden / pure as the heavy prompts; the heavy two unchanged | B7's 2000 picture: an early `.` or `\n` in every prompt; unit 1's G10 (b) could not pass when (5/7)^7 of draws held no persisting prompt |
+| G10h, beside | the frozen G10 plant without the sub-threshold key: two heavy prompts, five with content only; no pass condition | the concentration effect: what B7's instrument reads when two prompts carry the persistence |
+| the sub-threshold key | G15 only | in G11 it put N1 below P (unit 1's failure 2) |
+| G13's positive control | B7's instrument without the drop on every G13 plant; its non-"rerouting" rate recorded | G13 passed in unit 1 with no evidence the instrument would have failed without the drop (#279's /challenge-pr, finding 1) |
+| G11, G12 at the minimum entry | every cell read at each sink step, and ≤ 5 % (G7's rate) of read cells pooled over the 3 sink steps failing the arm's per-cell condition; full rows keep B7's strict conditions; B7's strict check recorded beside | **loosened after a failure whose cause is not shown** (one G12 cell at 512), recorded so |
+| unit 2's beside | the frozen rule (no floor) run beside: its S_q, the keys it adds, those in one head, and every cell whose description it changes; per cell, each prompt's P, N0 and joint rows, and the count of prompts holding rows | 115 (a)'s unit-2 items; added before the re-gate because the read refuses on another code hash |
+
+**Seen before this revision:** unit 1's gate and G8's S_q at 143000 (above), and `check5`'s
+output (run first, as 115 (a) asks; `data/b7p/2026-12-04-unit1b/check5.json`): on the five
+prompts, 8 / 8 / 8 / 8 / 9 of 13 mid cells have `P − N0`'s interval above 0 at 8000 / 16000 /
+32000 / 54000 / 143000, on 5–25 % of B7's mid-depth joint rows. So the five are not reshuffled
+content at most mid cells, which the revised plant assumes; 13 → 14, 14 → 15, 17 → 18 and
+18 → 20 mostly are not read or not beyond N0 there. The light sink's share U(¼, ½) was placed
+after this output (choice 18).
+
+**Budget:** this is the reserve, unit 1b of 3 + close-out. If an arm fails again, B7′ is at its
+budget: it closes at what it knows (115 (c)) unless the user extends it on the record.
+
+## Unit 1c, recorded arms for the real case (Blocked 217 (a), the user's, 2026-12-05)
+
+**Why.** `/challenge-pr` on #454 (findings 1–3): no arm plants what unit 2 will meet from 8000.
+There, R2 drops two newline sinks (`hdbscan_code`, `latex_monograph`), and the five prose prompts
+hold no key in layers 7–20 (G8's S_q at 143000) yet persist beyond N0 at 8–9 of 13 mid cells
+(`check5`). G10 plants a sink in every prompt (B7's 2000), and G10h five reshuffled prompts. The
+reviewer also found that a kept sub-R2 key over frozen content, unit 1's G11 failure, is no longer
+planted anywhere (G15's content is reshuffled).
+
+**Budget.** B7′'s budget was 3 units and a close-out, and the reserve (1b) is spent. The user's
+217 (a) adds this unit on the record (2026-12-05). Unit 2 follows it, then the close-out.
+
+**The module.** `trackB_circuit/b7p_arms.py` imports `b7p_sink` unchanged and refuses unless it is
+at `17f3de174b94` and the unit-1b gate (`data/b7p/2026-12-04-unit1b/gate.json`) passed at that code.
+So the gate's reference and the read's code hash stay as they are. Its own record names each arm's
+light mode (finding 4: `gate.json` lost that map).
+
+**The arms.** Every arm is recorded, with no pass condition, so none can fail the gate. Each runs
+at the 3 sink steps × 5 seeds (`seed_for("B7p1c", arm, step, k)`), full rows, with the drop, and
+with B7's instrument without the drop beside it. The plant is unit 1b's `sink_plant` (choice 6,
+choices 18–19, the frozen constants). The one change is that the content kind may differ between
+the two heavy prompts and the five light ones. Copying `sink_plant` to allow that is pinned by a
+test: with one kind for both, the copy equals `sink_plant` exactly.
+
+| arm | plant | stands for |
+|---|---|---|
+| G16 | heavy two as G10 (full sinks over G2 content); five light, no key (`none`), their rows in 7–20 condensed at the chain's top (`LIGHT_COND`) on G3d content (drift, heads differ) | finding 1: two dropped sinks over content that persists in the five and is not a sink |
+| G16f | as G16, the five on G1d (frozen) | the same, with frozen content |
+| G16r | as G16, the five on G2 (reshuffled) | G10h's plant from this generator, the paired control (same seeds) |
+| G17 | G11 with `LIGHT` "sub" (each light prompt a sub-threshold key, choice 6, over G1d content in all seven) | finding 2: unit 1's G11 stimulus under unit 1b's rule |
+| G17n | G15's heavy "leak" (3–6 heads a layer at 0.10–0.20, on the chain, below R2, kept) over G1d content in all seven, lights "sub" | a kept near-threshold key over frozen content |
+
+**Recorded per run.** S_q against the planted keys. For the mid cells (7 → 8 … 19 → 20), with the
+drop and without: the descriptions, P, N0, P_eq and its interval, and the N0k flags. From the
+per-prompt columns (row 0): the five light prompts' pooled P − N0, the heavy two's, and the light
+prompts' share of joint rows.
+
+**How unit 2 uses them (fixed before either output).**
+- **G16 / G16f** say whether the pooled cell carries the five's persistence when two heavy
+  prompts dilute it with reshuffled rows. Suppose B7′ reads ≥ ½ of G16's read mid cells "rerouting"
+  while the five's pooled P − N0 is > 0 there. Then the pooled cell hides the five (G10h's
+  concentration effect run backwards). In that case, every real mid cell unit 2 reads "rerouting"
+  is printed with the five's per-prompt P − N0 beside it. The status says pooled "rerouting" there
+  does not establish rerouting in the five. If G16 instead reads ≥ ¾ of its read mid cells
+  "depth-local", as G12 does, the pooled cell carries the five. A result between these is stated as
+  it is. The family and the description rule stay B7's.
+- **G16r** is the reshuffled control: the same counts where the five carry nothing.
+- **G17 / G17n** give the rate at which a kept sub-R2 key turns frozen content into some reading
+  other than "frozen across depth" (and how often into "depth-local"). Unit 2 prints each real
+  prompt's near-miss heads and floored keys beside it. A real "depth-local" cell carries this rate
+  as its caveat.
+
+**Unit 2's added beside column (finding 3).** Unit 1b's floor keeps 8 late keys at 143000 (2–4
+heads in layers 18–23). Each is dropped as key and as query at every layer. The column `mid_keys`
+works per step. It restricts S_q to the keys found in a head of layers 7–20 (from the rule's
+`found`) and drops only those on a fresh stack. It runs B7's instrument with B7's read seed, and
+counts and lists the mid cells whose description changes against the read. It runs after the read,
+in `b7p_arms.py`. It changes no description.
+
+**Order.** Unit 2's read (`b7p_sink read`, unchanged, on the unit-1b gate) is launched first, for
+GPU time. Its output is not opened until the arms' record is written. Each record carries its
+start and end times.
+
+**The read crashed at step 512 (2026-12-05), a defect.** In the frozen-rule beside run (choice 22
+(i)), a cell had entering heads but no distant layer read. `_far` returns None there, and
+`cells_p` indexed it; B7's `cells` uses a NaN array. Steps 0–256 had been written and were not
+opened. The fix is `b7p_sink` choice 23, together with finding 4's `LIGHT` key rename. It changes
+the module's hash, so the read refuses until the gate passes again on the new code. **The re-gate
+is the full gate on the same seeds.** Every arm that ran before is untouched by choice 23 (none
+crashed), so it must reproduce unit 1b's `gate.json` in every arm's result. Any difference is a
+finding, and no real cell is read until it is explained. The arms (G16–G17n) ran on unit 1b's
+code before the fix. They are not re-run: choice 23 only touches a path that would have crashed.
+
 ## Units
 
 | unit | what | done when |
@@ -198,6 +300,7 @@ partner, P, N0, N0k, cell or count. G8 will compute S_q at 143000 in unit 1, bef
 | 0 | this design, the scan, the `sympy` check | frozen (Blocked 114) |
 | 1 | `trackB_circuit/b7p_sink.py` (imports `b7_activity`, unchanged): R1–R6, N0 per draw, the beside columns, G0–G15, code tests | every arm with a pass condition passes, or a recorded change; G15 recorded |
 | 1b | reserve: a failed arm's revision, re-gated (only if unit 1 fails) | every arm passes |
+| 1c | recorded arms G16–G17n and the `mid_keys` column (`b7p_arms.py`; Blocked 217 (a), outside the original budget) | the arms' record is written before unit 2's output is opened |
 | 2 | the 18 steps × 23 layer pairs, S_q per prompt and step, the transition table, the beside columns, with the input named | the table is written with its input |
 
 ## Fences

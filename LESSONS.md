@@ -20,6 +20,21 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
+  `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
+  zero-ish catalogue, and under `mean` (the mode §3.15 requires at 70m, and P-I5's) it is
+  +2.744. The same docs called `L0H3` "the matcher", and Blocked 2 offered "a new
+  registration on `L0H3`" from that word: nobody had compared it with P-I5's text ("an
+  induction head") or its pair set (`ids[key−1] == ids[query−1]`, not `L0H3`'s same-token
+  pattern). The user decided on the option as written. Rule: **an ablation number names its
+  mode; an option that retargets a registered test quotes the test's statement and pair set
+  beside the new target.**
+- 2026-12-03 (the user's Q&A, Blocked 13): STATE had said since 2026-10-04 that 2412.09080 was
+  "still needed", and I asked the user for it; the PDF and the LaTeX source had been in the main
+  tree's `docs/readings/` all along. Sessions work in `../Mets-work`, and a worktree holds no
+  untracked file (PDFs, arXiv sources, `data/`), so any check run there says "missing". Rule:
+  **an "absent" claim about an untracked file is checked in the main tree**
+  (`/run/media/system/WDS_500/Mets`), never in the worktree.
 - 2026-11-27 (the literature ledger): `docs/LITERATURE.md` §1, the one map of the scan files,
   lacked 25 of 44: 20 track and thread scans (added in C8 U0, `cc7f14d`) and, found only when a
   script read the tree, `lit-1d.md`, `lit-1e.md`, `literature-8.md` and the two
@@ -551,6 +566,28 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   `PROJECT.md` §3.87). The option was written from the row's candidate list, not its status
   line. Fixed at (n1)'s close-out. Rule: **an option that names a ROADMAP item quotes that row's
   current status (open, closed, dropped) before pricing it.**
+- 2026-12-05 (B7′'s close-out): ROADMAP's B7′ row still read "Opened 2026-10-25 … not frozen,
+  Blocked 114" after the freeze, a failed gate, a reserve, recorded arms and the read (units
+  1–2, five PRs). Each unit updated `status-B.md` and STATE but not the ROADMAP row. Nothing
+  acted on the stale row. Fixed at the close. Rule: **a unit that changes a ROADMAP item's status
+  (frozen, gated, read, closed) updates its row's status line in the same commit.** (The first fix left the row's opening
+  "not frozen, Blocked 114"; `/challenge-pr` on #457, finding 3. `CLAUDE.md` Stop 6 asks for a
+  ROADMAP edit only when a phase closes; widening it is the user's, proposed on #457.)
+- 2026-12-05 (S4′ U0's session start): the start hook printed `origin/main`'s STATE (last updated
+  12-02, 33 PRs behind), because the live STATE sits on the stack's tip (#464) and the user has
+  not merged the stack. Its `[session_state]` lines did list the branches in flight, but the
+  printed body offered 202 as "what next", which was decided days ago. The session read the tip's
+  STATE by hand (`git show origin/<tip>:STATE.md`) before acting. Rule: **while work stacks
+  unmerged, read STATE from the stack's tip, not `main`**. The hook could print the tip's STATE
+  when the newest in-flight branch contains all the others. That is a hook change, so it is the
+  user's (proposed in STATE "Hazards").
+- 2026-12-06 (C8′ (o′) U0): (o)'s Parked 1 and Blocked 199 (c), written at (o)'s close, named A0
+  at 320 and 384 as "the late arms' own schedule with no overshoot" and ruled B_K out. Each arm's
+  `meta.json` and `train_log.jsonl` say the reverse: every arm runs flat at the peak like B_K, and A0
+  is on warmup at a fifth of the rate. The claim had been offered to the user as option (c) of a
+  decision. It was caught only because the session opened the logs before writing a reader. Rule: **a
+  design that names a control arm quotes that arm's schedule from its `meta.json` or log**, not
+  from a status file's description.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -567,6 +604,7 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
 - 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
   mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
   (`mutants/claims/adjudications/T-OK1.json`). From then on the real-ledger test failed for every
@@ -908,9 +946,26 @@ runners and `core/train_guard.py`, written the same day as the writer, got throu
 a call split over lines, and passed any file that *mentioned* `core.records`. Its tests covered
 the forms the regex already knew, not the claim "a module that writes JSON": test the claim.
 
+- 2026-12-05, B7′ (c) and (c′) (`b7pc_types.py`, `b7pcp_position.py`): `write_record` refused the
+  read twice in one session, each time after the full computation, because the required paths
+  were string summaries (and nullable readings). Both times the output was printed only in the
+  traceback or not at all, and the fix changed the code hash, so the gate was re-run. Rule:
+  **a new runner's `require=` names numeric counts (rows, kept, separable per step), chosen
+  when the record's shape is written, before the first run**.
+
 ## 3. The input changes underneath code that assumed it was fixed
 
 **Instances.**
+- 2026-12-03, figure 13 (Blocked 116): `numbers produce` refused on `repo:core/evalues.py`,
+  changed by #438 after the table was last written. No check had flagged it, because CI's `numbers
+  check` reads the table, not the records' hashes. Separately, the main tree's `.venv`, which wrote
+  `numbers.json` on 12-02, is now Python 3.15 without matplotlib, so the figures were drawn under
+  conda `mets`, and one unrelated PDF (`fig12_ridge`) moved in its last digits and was restored.
+  Also, the 10-29 write-up's "every negative cell stays negative" under the size correction was
+  wrong: 46 near-zero cells flip. Cost: minutes; no number in the paper moved. Rule: **a PR that
+  edits a file listed in `numbers.RECORDS` runs `numbers produce` (with `--reread`) in the same
+  PR**, and **a figure is redrawn only with the interpreter its PDFs were drawn with, keeping only
+  the figure meant to change.**
 - 2026-11-24, C4′ (d)+(f) U3b: the batch script assumed the environment of earlier runs. It set
   `HF_HUB_OFFLINE=1` without `HF_HOME` (the cache is on `HDD_1TB/mets_data/hf`, as `c4_train`'s
   docstring says), so the first launch died loading `pythia-70m`; and it ran two 70m trainings
@@ -1243,6 +1298,15 @@ the user asked why PR CI was so fast. The tests passed once run (770 passed,
 `ci.yml` on every push, the nightly step runs `!cancelled()`, `status.sh`
 falls back to the public API and exits 1 when it cannot see.
 
+2026-12-03: **#426–#436 sat in conflict with `main` after #422 merged, so none of them got a
+pull_request run.** GitHub starts no PR workflow for a conflicting branch. The push-triggered CI
+stayed green and `status.sh` printed only titles, so the Mutation workflow's last run was at
+#434's first commit, and #435's and #436's mutation counts (on the code that computes p-values)
+were local only. Found by `/challenge-pr` on #436, finding 1. STATE's hazards line already said
+to merge `main` into a conflicting branch, but nothing showed the conflict. Fixed: the stack was
+merged up from #426 (all clean after STATE's byte cap), and `status.sh` prints a "not mergeable"
+line. Rule: **after any merge to `main`, start step 2's "not mergeable" line is read as red.**
+
 2026-10-23: **#261 was red in the deps tier from its first push, through `/challenge-pr` and
 CodeRabbit.** Unit 5b added `fig5_count.svg`; `tests/test_trackC_figures.py` (marked `deps`)
 still listed four figures. `./scripts/check.sh` deselects `deps`, so it passed locally, and the
@@ -1274,7 +1338,7 @@ the three renderers in the same commit; a mid-unit progress commit runs `check.s
 2026-12-02: `546def0` (#431) was pushed with `check.sh` red (a new test file had no tier marker).
 The command ran `check.sh; …; git commit … && git push`, so the check's exit status gated
 nothing. It was found from the printed output after the push and fixed in `92c5d55`. Rule: **the
-commit is chained on the check's own exit status (`check.sh && git commit`), never after `;`.**
+commit is chained on the check's own exit status (`./scripts/check.sh && git commit`), never after `;`.**
 2026-11-18, again: `P-SCH2`–`6`'s registration (`87e996b`) was committed after only
 `tools/check_registry.py`, so the renderers went stale once more; caught by the next commit's
 `check.sh lint`, before any merge. A registration commit runs `./scripts/check.sh lint`, not the
@@ -1284,7 +1348,7 @@ registry check alone.
 comment said "do not merge before then"), as the top of an 11-PR stack merged in one go; the
 predicate gap it left on `main` (JSONL writers passing rule 11) was fixed after the fact in #422.
 The same session committed `eddd412` with a red `check.sh lint` (phase-card stale): the commit was
-chained after the lint with `;`, not `&&`. Rule: chain `check.sh && git commit`; a PR whose review
+chained after the lint with `;`, not `&&`. Rule: chain `./scripts/check.sh && git commit`; a PR whose review
 is accepted but unanswered says so in its title (`[review unanswered]`), so a batch merge can see it.
 
 **The rule now.** At session start, `./scripts/status.sh` for `main` and the
@@ -1295,6 +1359,44 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-06, C8′ (o″) (`/challenge-pr` on #468, finding 3): the design spent ≈ 1 GPU-h on a twin
+  and put 30 % on the label "B_K↑'s order only". By the reader's own identity, raw = D − G_R. The
+  raw contrasts on BKR's order were already on record (0.28–0.98 over τ), so that label needed the twin's
+  count to *fall* by ≈ 0.3–0.4 with the step, against +0.13 on the other twin. The run's real
+  information was G_R's sign and size. Rule: **when a label is a known part minus an unknown
+  part, compute in the design how large the unknown part must be to flip it, and set the lean
+  from that**.
+- 2026-12-05, B7′ unit 2 (`trackB_circuit/design-B7p.md` "Unit 1c"): the read crashed at step
+  512, in the frozen-rule beside run that unit 1b added. A cell had entering heads but no distant
+  layer read, and `cells_p` indexed `_far`'s None. B7's `cells` used a NaN array there; the port
+  dropped it. The gate runs `run_step_p` on planted stacks, where every cell has distant layers,
+  so it never reached that path, and the beside run exists only in the read. It refused loudly,
+  with no wrong number. Cost: a fix that changes the module's hash, and a 2 h re-gate before any
+  real cell. Rule: **when porting a function, carry over every fallback the original has for an
+  empty input (None, [], NaN), and give a code test each case the gate cannot reach.** The test
+  `test_cell_with_no_distant_layer_read` now does.
+- 2026-12-05, B7′ unit 1c (#455's `/challenge-pr`, findings 1 and 5):
+  - **A measure that could not tell.** The pre-stated "hides" share counted R cells whose five's
+    P − N0 point estimate was > 0. That is a sign test on noise of ±0.003, so its own null arm
+    (G16r) scored 0.405 against the ½ threshold.
+  - **An arm planted at the wrong size.** G16, the arm the "carries" reading rests on, planted
+    the five at P − N0 0.79. The real five are at a median of 0.24 (`check5`, already on record).
+  - Cost: two more arms (G16w, G16v) before the read. Rules: **a pre-stated measure on a row-0
+    point estimate gets a null arm, and is read as a size**; **an arm meant to stand for the real
+    case takes its effect size from the real record when one exists**.
+- 2026-12-04, `P-ST1`'s readability (`p7_motifs/status-7.md` "`P-ST1`'s readability from the
+  real spectra"): two calibrations measured on small flat synthetic clouds (d 160, n 64, 16
+  occupied dimensions) were carried to 410m's cells. B-pre (2026-10-13) read the ratio-to-rate
+  table there, and the gate's α plateau (rate 1.0 over 0.17–0.24 × spread, `steering_gate.py`) was
+  assumed to travel with the data because α scales with the spread. Placed on the real spectra, the gate
+  gives 0 informative pairs at every ratio the table called readable (≤ 4), the rate's dependence
+  on the ratio reverses, and the α window is narrow and moves with each cell's effective rank (an
+  injection orthogonal to the cloud raises ER only below exp(h(q)/q), 69.3 at 0.2). The first extrapolation was flagged as one in B-pre's own table and
+  parked for seven weeks while the row stayed "the registered row that can genuinely lose"; the
+  second was found by `/challenge-pr` on #450, not by the author. Rule: **a calibration
+  quoted for a real design point is re-measured on that point's own spectrum (or the nearest
+  stored stand-in) before a decision leans on it; an extrapolated table is a caveat, not a
+  reading.**
 - 2026-12-02, C8′ (o) (`status-C.md` "C8′ (o) on one page"; `design-C8po.md` D3): the label's
   word ("timing") rested on A-fade, an assumption the design called untestable here: "within an
   arm, offset and age move together". The word also rested on a second assumption the design never
@@ -1974,6 +2076,14 @@ needs the user to enable it on GitHub.
   already put the doubling β inside the measured range. Rule: **a sign or bound shown on one
   planted case is that case's; before it goes into a reading, check it on the data it will be
   read beside (here one line: `T_proj_c > T_proj`).**
+- 2026-12-05 (B7′ (c) unit 1): B7's prompt bootstrap (2000 percentile draws over the 7 prompts),
+  carried to a new statistic, a stratified class contrast, read a difference in 0.11–0.14 of
+  readings under type-blind planted labels, against a nominal 0.05. The gate's GN arm caught it
+  before the read. The design's pre-named reserve, a delete-one-prompt jackknife with t₆, gave
+  0.039–0.051. B7's and B7′'s own cell intervals use the same bootstrap, but their gates measured
+  those statistics' false rates (G7, G13: 0 of 1380), so no reading moves. Rule: **an interval
+  over the 7 prompts is gated on the statistic it bounds; with 7 clusters, a percentile bootstrap
+  is not assumed to hold its level.**
 
 **The rule now.** Compute the **attainable floor** (best possible p / max e)
 of a design before running it, and print it on every record
@@ -2352,6 +2462,43 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   records get a control of their own**. The same review found the "the order's shift" bar (R) was
   set by the high-count recipe, not the read arms' (finding 1).
 
+- 2026-12-05, B7′ (c′) unit 0 (`design-B7pcp.md`, `/challenge-pr` on #461, findings 1–2): the
+  design estimated each pair's positional chance within (cell, head, prompt, 32-position bin),
+  copying B7's N0 bin. Label-free counts taken only after the review showed a median of 2 rows a
+  bin. That left E undefined or 0 by construction for about half of the late self and prev
+  rows. The null arm also permuted without the validity limit E used, so E was biased under it.
+  Rule: **before a per-stratum estimator freezes, count the strata it will run on (rows per
+  stratum, single-valued strata) with the labels dropped, and make the null plant draw from
+  exactly the set the estimator conditions on**.
+- 2026-12-05, again, the same day, B7′ (d) unit 0 (`design-B7pd.md`, `/challenge-pr` on #464): the
+  design's family (do the newline-dropped fits bring the code/LaTeX prompts' negative-head count to
+  the prose range?) was decided by A2's stored β before any fit. Heads that barely attend the sink
+  were already negative, so the unit closed at unit 0. Rule, extending the one above: **before a
+  design freezes, tabulate the already-stored records its family reads (here the per-head β split
+  by sink mass), and ask whether the readings are already fixed by them**.
+- 2026-12-05, S4′ U0 (`design-S4p.md`, caught before commit): the first draft named heads'
+  roles at an absolute score of 0.5 (previous-token, induction, self). The stored probe on R2
+  reads 0.08 at its last step on random tokens, so the rule would have named no induction head on
+  any toy. Roles are now relative: the top head per layer, above the fresh inits' largest. This is
+  the rule above applied to a threshold: **before a threshold freezes, read its quantity's stored
+  range on the nearest model already measured**.
+- 2026-12-06, S4′ U1 (`design-S4p.md` "Before the freeze", caught before any training): known
+  answer (i) said a fresh init's loss is within 2 % of ln 5000 = 8.52, the uniform-logit value.
+  `s4.toy_init` reads 8.82–8.83, and R2's own step-1 checkpoint reads 8.833: the logits have
+  std 0.8 at init, so the expectation is ln V + σ²/2 = 8.84 (`tools/math_checks/s4p_init_loss.py`).
+  The check would have stopped the harness for a reason that is not a harness fault. Same rule,
+  applied to a known answer: **a known answer's value is measured on the reference (here R2's
+  earliest checkpoint and the init function) before it is written as a bar**.
+- 2026-12-06, C8′ (n2)'s close-out (`/challenge-pr` on #468 at `b5b1eaa`, findings 1–2): the close
+  carried (n3) as "two more orders give 5 of 5, a sign test p 0.031 across runs", counting B_K↑'s
+  order (where the hypothesis came from) and BKR's (its sign fixed by a raw contrast already read).
+  Only orders trained after the rule are draws from the null, so (n3) as costed could reach 0.125,
+  and the honest cost is ≈ 10.8 GPU-h, not 5.4. The same close called the size's spread across
+  orders "beyond item noise" with per-item CIs, on a harness known not to be deterministic, and
+  compared a mean |difference| with a mean. Rules: **a cross-run test counts only runs made after
+  the rule; a run that produced or nearly fixed the hypothesis is not a draw**, and **a spread
+  across runs is attributed to the varied factor only against a re-run that holds it fixed**.
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
@@ -2490,6 +2637,9 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   pushed `aaac0f8` with 2 tests red, because the chain took `tail`'s exit status, not check's.
   Fixed in the next commit (`16e400e`). Rule: run check.sh on its own, or redirect it to a file,
   and test its exit status before any commit.
+- 2026-12-06 (B7′ (c″), on #468's branch): the same pipe again, `check.sh | tail -1 && git commit`,
+  pushed `bca6a3f` with STATE.md over its 8800-byte cap; fixed in `d65f9eb`. Third instance: the
+  rule lives here and in STATE's Hazards, and was still not followed in a long session.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /
@@ -2592,6 +2742,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   change. Rule: **rebasing a PR that others stack on means re-merging each upper branch locally
   the same session** (`scripts/merge_drops.py` after each), and STATE says "merge in order, no
   Update branch" while a stack is open.
+- 2026-12-06: 34 PRs (#433–#466) stood stacked, one per unit. `main`'s required checks are
+  *strict* (the branch must be up to date), so each merge meant an update and ≈ 13 min of CI
+  before the next. The user called merging them "nearly intractable". They were folded into #467
+  (the tip plus a merge of `main`), and the reviews stay on each old PR. Rule: **one PR per session
+  (successive units as commits on one branch), never a long stack**; offer to fold any stack that grows.
 
 **The rule now.** Target `main`; one coherent piece of work per PR; verify
 with `git merge-base --is-ancestor`; worktree per task; fetch + recheck HEAD
@@ -2614,8 +2769,12 @@ of work. Every unit's cost goes in `docs/cost_log.md` (`tools/session_cost.py`);
 saying why.** Status: 📋 + ✅ cap.
 2026-09-22: `docs/index/` gives `PROJECT.md` and `POPPER_PLAN.md` a line-range
 index (✅ `--check` in `check.sh`). `scripts/hooks/guard_large_read.py` refuses an
-unbounded `Read` of any doc over 40 KB (⚠️ not yet registered in
-`.claude/settings.json`; that needs the user). Basis: `archive/docs/agent_context_scan_2026-09-22.md`.
+unbounded `Read` of any doc over 40 KB (✅ registered in `.claude/settings.json`,
+PreToolUse matcher `Read`, 2026-12-04 on the user's decision of 2026-12-03, STATE Blocked 4;
+observed live in a headless session in the worktree: an unbounded `Read` of `docs/ROADMAP.md` was
+denied with the hook's message). #447's `/challenge-pr`: a 400-line cap is not a byte cap (400
+lines of `docs/state_log.md` were 211 KB), so the requested window is now capped at 40 KB too, and
+a test checks the wiring. Basis: `archive/docs/agent_context_scan_2026-09-22.md`.
 2026-10-01 (#122, #123): `STATE.md` is within its 150-line cap but 31 kB, because
 the "Current stage" cell is one ~10 kB line. The startup hook's output goes over
 the harness's inline limit, gets persisted to a file, and the session reads it
@@ -2671,6 +2830,12 @@ on #415): after the fixed context (21 % of the session's total), the top item wa
 Bash output limit that printed 29 kB of filler (≈ 30k tokens, re-read by 73 calls, ≈ 2.2M of the
 session's context), 2.2× the next item, a doc read. Rule: **probe a size limit with output you
 discard** (`| wc -c`, or a file), never by printing the payload.
+2026-12-03 (`claude/coloc-ties`, #439): `state_slim blocked --apply` moved a STATE line that
+opened with the decided stub 205 and, chained by plain spaces, carried the open items 208 and 210;
+the split knew only " · " and line starts, and the dry run's 100-character preview hid the tail.
+Committed so (`e39e900`); restored after `/challenge-pr` on #439. Fixed: split after a closed
+stub's ")* " too, and refuse a move whose text holds a 2–3 digit "NN. **" opener. Rule: **a tool
+that moves text out of the handoff refuses an item it cannot bound, rather than moving too much.**
 
 ## 10. Tangents: interesting findings that hijack the plan
 
@@ -2705,6 +2870,33 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-03 (CLAIM-B's and P-I1's pairing arm, `PROJECT.md` §3.99): #437 checked the arm's p
+  against `p_from_null` over a statistic it rebuilt with the arm's own expression,
+  `-np.mean(np.abs(...))`, so both dropped the same float-split ties and agreed. The module's
+  comments had met summation-order noise once (step 54000) and fixed only its all-constant case.
+  `P-I1`'s recorded p moved 0.8936 → 0.9545. Rule: **a reference for a statistic over
+  permutations is computed in exact arithmetic (`fractions`) on tied inputs, not in the code's
+  own floats; a copy that shares the arithmetic shares its defects.** Then the fixing session
+  called the old p "anti-conservative" from its disagreement with the exact count, and used that
+  to fix a registered gate's code without asking; `/challenge-pr` on #439 showed a permutation p
+  is valid for any fixed function of the pairing (H0 rejection 0.030 both ways): the defect was
+  order-dependence, and the fix only raises p, the same direction as Blocked 208. Rule: **"anti-
+  conservative" is a claim about P(p ≤ α) under H0; measure that, not the gap to another p.**
+- 2026-12-03 (the p-value copies, #437, `/challenge-pr` finding 1): #437 tested "the registered
+  p-values outside `core.nulls`" from the list #434's review gave, which was a list of examples,
+  and concluded "all four agree". The registry had two more (P-AB1, P-I3), and P-AB1 does not
+  agree: it counts its observation twice. P-ST1's listed copy was a diagnostic its gate does not
+  use. Rule: **a coverage claim ("every X") traces X from its source (here, `claims/registry.json`'s
+  active entries to each adjudicated line), not from a reviewer's or a doc's examples.**
+- 2026-12-03 (`core/nulls.py` under mutation testing, #434, `/challenge-pr` finding 1): to kill
+  the two-sided branch's mutants, #434 pinned `p_from_null(..., "two-sided")`'s output on a
+  five-draw null. The function centred on the draws' median, which is not exchangeable with the
+  observation, so it was anti-conservative (P(p ≤ 0.2) = 0.29 at n = 4). The test froze that as
+  correct, and its author saw nothing wrong, because a mutation test asks "does the suite notice a
+  change?", not "is the current output right?". Rule: **before a test pins a statistical
+  function's output, check the guarantee its docstring claims (here, validity under
+  exchangeability) on a case where the answer is known; pin that, not the value it happens to
+  return.** (`tools/math_checks/two_sided_centre.py`; fixed in `claude/nulls-two-sided`.)
 - 2026-12-02 (C8's numbers, #430, `/challenge-pr` finding 1): #428 and #429 described the late
   rise as "more after larger overshoots", from B_K↑ 0.37 > BKM, BKX ≈ 0.17 > BKL 0.06. But BKM,
   BKX and BKL are the same size, so the second step is early against late, not size. Two reviews
@@ -2719,6 +2911,19 @@ a wrong premise, the check inherits it.
   delegation ("continue", "keep working") covers what to work on next, never a choice the item
   itself reserves for the user; such a remnant stays open in Blocked, and the work proceeds
   worded as the recommendation, with the alternative written beside it.**
+- 2026-12-06 (S4′ U1): on "continue from state, work for 3hrs", Claude began marking S4′'s
+  design frozen on Blocked 224 as recommended. #461 had frozen a design that way, which made it
+  look routine. The auto-mode classifier refused the edit. Blocked 224 is the freeze itself, the
+  user's, and 12 GPU runs hang on it. Rule, extending the one above: **a design freeze that is a
+  Blocked item is not taken on delegation; build what needs no decision (the harness, dry runs,
+  known answers) and train nothing on the unfrozen choices.**
+- 2026-12-06 (S4′ U1a, the full-grid dry run): a background chain waited for its first part with
+  `until ! pgrep -f 's4p dryrun --part 0/2'`. The chain's own shell command line contains that
+  string, so `pgrep` always matched itself and the wait never ended. The run finished at 06:53;
+  the reading pass was found unstarted about 2 h later, when the user asked. Rule: **wait on a
+  PID (`wait $pid`, or `pgrep` on a pattern the waiting command cannot contain, e.g. `[s]4p`),
+  and give the waiter a timeout that reports.** STATE's hazards already carry the bracket trick
+  (Blocked 1, 2026-09-24); it was not used.
 - 2026-11-23 (C4′ (e)+(g) U0, #366, `/challenge-pr` findings 1, 2): the design's control for
   ablating induction heads drew "20 random sets of 4, layer-matched, from heads with score < 0.2"
   without opening the head records. Those records were on disk. A0 had one such set, and three of
@@ -3361,6 +3566,29 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   had no reply. CodeRabbit flagged the sentence; the close-out fixed it and answered the ten.
   Rule: **a reply that says "replaced X" greps the pushed tree for X first, and "none open"
   counts every reviewer's threads, not only the one being answered.**
+- 2026-12-04 (the tie-share refusal, Blocked 212 (8)). §3.99 (#439) said the pairing arm's
+  calibration rates were "identical" after its fix, but `claims/calibration/changepoint_colocation.json`
+  had not been rewritten since `73f566c`. Re-running it with `--write` for this unit moved the
+  8-unit reciprocal column (0.0433 → 0.0367) and `mean_p`, and disabling the new refusal gave the
+  same numbers back, so #439 was the cause. The comparison had read the printed `reject=` column
+  only. Rule: **"the record is unchanged" means the producer re-wrote it and `git diff` on the
+  record is empty, not that one printed column matched by eye.**
+- 2026-12-04, B7′ unit 1b (#454, `/challenge-pr` finding 1). The reserve planted "a sink in every
+  prompt" (mid layers, every head) on B7's 2000 picture, and the write-up said real data was
+  "nearer G10's plant" and the plant held "for 6 of 7 prompts". B7's own status says the five prose
+  prompts leave their key from 8000, and the gate's G8 shows none of them holds a key in 7–20 at
+  143000. check5 showed the five *persist*; I read that as "they carry a sink". Rule: **a plant
+  claimed to model the data is checked against the data at the steps it will be read on (here the
+  sink set per prompt and layer band at 512, 8000, 143000), not against the step that motivated it.**
+
+- 2026-12-05, B7′ (c)'s close-out and (c′) unit 1 (#460 finding 1, #462 finding 1): twice in a
+  day, a write-up read a result from a label instead of the numbers. First, "induction partners
+  persist from 1000" was dated to B3's light cone, but 1000 is the first step the read can
+  see. Second, "self persists query by query, prev is profiles meeting" came from prev's cells
+  crossing the C ≥ 0.5 "not separable" rule. Prev's own excess was unchanged across that
+  step, and its normalised excess was above self's. Rule: **a contrast between two cells or
+  classes is stated from their numbers side by side (the excess and its room), never from
+  which side of a rule's threshold each fell; a first readable step is not an onset**.
 
 ## 12. Deleted, then needed
 
@@ -3374,6 +3602,14 @@ it taught. When the only copy of that is inside the deleted thing, it goes too.
 it, and what was recovered.
 
 **Instances.**
+- 2026-12-04, found not needed: B-pre's inputs, the 410m OV projectors
+  (`data/phase12/p2_eigenspectra_*/ov_projectors_pythia-410m-step{0,1000,143000}.npz`),
+  are on no drive under that path (directories last modified 2026-11-01 14:22, the
+  2026-11-01 cleanup; an older 2026-08-13 run sits in `HDD_1TB/Mets_archive`). The
+  record and `status-7.md` still named them, and `b_pre_check.py`'s re-run line now
+  fails. P-ST1's readability check needed only their traces (per step and layer),
+  which B-pre's record carries. A real `P-ST1` run would recompute them from the
+  weights (CPU). Noted under `status-7.md` "B-pre" ("How to re-run").
 - 2026-09-25, the same Phase 1d, **code needed after all**: the user put
   Phase 10 on hold to settle what a cluster is. The tag still held all 5 069
   lines, so restoring took three small drift fixes and the gate stayed intact.

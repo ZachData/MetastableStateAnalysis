@@ -254,3 +254,67 @@ delimiters) are not repeated.
 | 2602.05228 | the plant's sink share is per (prompt, head) |
 
 Not read: all five beyond search summaries; cited at that level.
+
+# B7′ (c), which tokens the kept partners are — scan at opening (2026-12-05)
+
+Trigger 1 (B7′ (c) opens; precedes `design-B7pc.md`'s freeze). Three web searches (2026-12-05),
+all at search-summary level; B7's and B7′'s scans (above) are not repeated.
+
+| source | finding | bearing on B7′ (c) |
+|---|---|---|
+| 2405.00208 (a primer on transformer LM internals; summary) | names duplicate-token heads (attend to earlier copies of the same token) and subword-joiner heads (attend to earlier pieces of the same word) | the **dup** and **word** classes |
+| 2410.02984 (refined LLC, head specialisation; summary) | classifies heads by what they attend to: previous-token, multigram, induction, Dyck (paired punctuation and brackets) | the **prev**, **ind** and **delim** classes; multigram is not a single-key relation and is left in "other" |
+| 2404.07129, 2504.03022 (induction circuits; token vs concept induction; summaries) | induction attends to the token after an earlier occurrence of the current one; concept induction copies whole multi-token words | **ind** as t[k − 1] = t[i]; concept induction is not typed (multi-token) |
+| 2408.01890, 2110.06821, 2409.14595 (cross-layer attention sharing; summaries) | adjacent layers' attention maps are similar once heads are matched; the first and last layers differ most | the map-level fact B7's persistence reads per row; none types the kept partners |
+| search: which tokens stay attended across adjacent layers | no per-token or per-class study found; the nearest compute map similarity per token (ViT, 2207.03006) | the class contrast is ours; the Mantel–Haenszel stratification is standard (no source needed beyond the math check) |
+
+## What changes in the design
+
+| from | change |
+|---|---|
+| 2405.00208, 2410.02984 | the classes and their order (prev, dup, ind, word, delim, other; **self** put first after `/challenge-pr` on #458) |
+| 2504.03022 | multi-token (concept) partners stay in "other" (fence) |
+
+Not read: all beyond search summaries; cited at that level.
+
+# B7′ (c′), a per-class position null — scan at opening (2026-12-05)
+
+Trigger 1 (B7′ (c′) opens; precedes `design-B7pcp.md`'s freeze). One web search (2026-12-05),
+search-summary level; B7's, B7′'s and B7′ (c)'s scans (above) are not repeated.
+
+| source | finding | bearing on B7′ (c′) |
+|---|---|---|
+| 1906.04341 (What does BERT look at?; summary) | per head and layer, the histogram of query–key offsets; heads attending to the previous or next token concentrate in early layers | the offset profile as a head's positional signature, which E_r uses per head pair and bin |
+| 1906.04284 (structure of attention in GPT-2; summary) | mean attention distance per head and layer | the same profile, as a scalar; not used (a mean hides the offset-1 mass) |
+| LessWrong, "the positional embedding matrix and previous token heads" (summary) | previous-token behaviour is a spectrum: other heads put substantial mass at offset 1 without being the canonical head; random-token inputs as a baseline | why a cell-wide N0 cannot clear offset-1 pairs: the head matched at l + 1 can itself be partly previous-token |
+| search: permutation null for offset agreement across layers | none found; the summary suggests shuffled-position baselines | the within-bin permutation (GP-N) and E_r over the other rows are ours (math check) |
+
+## What changes in the design
+
+| from | change |
+|---|---|
+| 1906.04341, LessWrong | E_r is per head pair and position bin (a head's own l + 1 profile), not cell-wide |
+| the absence | the null arm permutes l + 1 offsets within (stratum, bin), the multiset kept |
+
+Not read: all beyond search summaries; cited at that level.
+
+# B7′ (d), the newline sink and M1's β — scan at opening (2026-12-05)
+
+Trigger 1 (B7′ (d) opens; precedes `design-B7pd.md`'s freeze). One web search (2026-12-05),
+search-summary level; the earlier B7 scans (above) are not repeated.
+
+| source | finding | bearing on B7′ (d) |
+|---|---|---|
+| 2410.10781 (When attention sink emerges, ICLR 2025; summary) | sinks act like key biases: they take attention without contributing value; tied to softmax normalisation | why a sink can distort a temperature fit: M1 explains the sink's mass with β and the offset bins, so dropping it is the natural test |
+| 2402.17762 (massive activations; summary) | the first token and the first period or newline can carry massive activations and act as sinks | the newline as the sink on the code and LaTeX prompts is a known pattern, not a quirk of these prompts |
+| 2507.16018 (artifacts and sinks in ViTs; summary) | masking a sink lets other tokens grow into substitutes | a fence: dropping keys post hoc does not show what the model would do without the sink; (d) re-fits the stored rows only |
+| search: masking a sink and renormalising before a fit | none found | the drop-and-renormalise with a random-drop control is ours (math check) |
+
+## What changes in the design
+
+| from | change |
+|---|---|
+| 2410.10781 | the fence "not why M1 reads a large sink as negative β" names the key-bias reading |
+| 2507.16018 | the drop is on stored attention only; no forward pass with the sink removed |
+
+Not read: all beyond search summaries; cited at that level.

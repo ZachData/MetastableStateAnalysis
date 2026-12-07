@@ -72,7 +72,9 @@ from core.checkpoint_frames import step_x
 ROOT = Path(__file__).resolve().parent.parent
 OUT_PATH = ROOT / "claims" / "calibration" / "changepoint_colocation.json"
 
-SCHEMA_VERSION = 1
+#: 2 (2026-12-04): rows carry `n_tie_share_refused`; `mean_p` / `median_p`
+#: are over emitted p's (Blocked 210 (c)'s tie-share refusal emits none).
+SCHEMA_VERSION = 2
 
 #: A plausible 20-30 checkpoint cheap-tier Pythia sweep: the log-spaced releases
 #: to 512, then the every-1000 releases thinned. CLAIM-B's instrument field says
@@ -131,20 +133,28 @@ def _one(kind, n_units, rng, steps):
 def measure(kind, n_units, replicates, seed, steps):
     rng = np.random.default_rng(seed)
     ps, pr = [], []
+    n_tied = 0
     for _ in range(replicates):
         r = _one(kind, n_units, rng, steps)
+        if r["p_value"] is None:     # tie-share refusal: both p's > alpha
+            n_tied += 1
+            continue
         ps.append(r["p_value"])
         pr.append(r["p_reciprocal"])
-    ps = np.asarray(ps)
-    pr = np.asarray(pr)
+    ps = np.asarray(ps, dtype=float)
+    pr = np.asarray(pr, dtype=float)
     return {
         "family": kind,
         "n_units": int(n_units),
         "replicates": int(replicates),
-        "rejection_rate": float(np.mean(ps <= ALPHA)),
-        "reciprocal_rejection_rate": float(np.mean(pr <= ALPHA)),
-        "mean_p": float(np.mean(ps)),
-        "median_p": float(np.median(ps)),
+        # Over ALL replicates: a tie-share refusal is a non-rejection in both
+        # directions (TIE_SHARE_RULE), so these rates are what the verdicts say.
+        "rejection_rate": float(np.sum(ps <= ALPHA) / replicates),
+        "reciprocal_rejection_rate": float(np.sum(pr <= ALPHA) / replicates),
+        "n_tie_share_refused": int(n_tied),
+        # Over the emitted p's only (schema 2).
+        "mean_p": float(np.mean(ps)) if ps.size else None,
+        "median_p": float(np.median(ps)) if ps.size else None,
     }
 
 

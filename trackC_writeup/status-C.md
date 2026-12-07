@@ -26,7 +26,7 @@
   - C2p unit 2 (107 (a), 108 (a), the user's; writing only): the draft's source is now `trackC_writeup/paper/` (the Overleaf folder; `paper_check` lists any number no record renders to, CI-checked); M2's results in the draft's section 4.1, level first; §8 and F9 meet 2510.06477, whose Pythia grid reads no step between 1 and 1000, so its "around 1k" bounds rather than dates (a correction to C5); m15, m19, m25 done; pdfLaTeX compiles (26 pages); a second fresh read (major revision, 6 major, 20 minor) answered in `referee-C2p.md`, its framing points Blocked 109 — `trackC_writeup/status-C.md` "C2p unit 2"
   - **C2p closed 2026-10-24 at its exit** (2 units + close-out; Blocked 109 (a), the user's; writing only): `paper/` is an Overleaf-ready draft (pdfLaTeX, 28 pages, `paper_check` 0), cut to seven figures in the main text and three in appendices (the illustration out), with the second read's framing points made: the title and abstract lead with the count, its drops at β = 1 being falls of the mean (one direction), §4 leads with a per-seed table and p and E follow it, out of the abstract, §5 states the alignments' base rate (anchored at the break too), a glossary and per-row definitions; revised after `/challenge-pr` on #269 (findings 1–5 taken); no number moved; no Parked items; m11, m12, M3 (iii), a code and data statement and posting are the user's — `trackC_writeup/status-C.md` "C2p on one page (closed 2026-10-24)"
   - After C2p (2026-10-24, the user's; writing only): `paper/` cites 2609.28448 in §6 (Sec. V B: a head's negative eigenvalues do not establish negative feedback) and §8, and §5 says the OV phase is named for E2's share; 28 pages, `paper_check` 0. 2026-10-25 (the user's): appendix D takes the timeline's rows one by one, each with its panel and its floor numbers; 34 pages. 2026-10-28 (the user's): figure 12, the energy ridgeline with the identity-weight reference, drawn from a new record, not yet in `paper/` — `trackC_writeup/status-C.md` "Units"
-  - Figure 13 (2026-10-29, the user's; tier 1, description, no forward pass): effective rank, mass near 1, energy change and the Schur ratio by depth and step on seed 0, from `data/phase12`, drawn only after those runs reproduced A5's seed-0 energies (max relative difference 1.5e-6, tokens and V equal); `fig/paper/fig13_grid.pdf`, not yet in `paper/` — `trackC_writeup/status-C.md` "Figure 13, the layer × step small multiples (2026-10-29)"
+  - Figure 13 (2026-10-29, the user's; tier 1, description, no forward pass): effective rank, mass near 1, energy change and (since 2026-12-04, Blocked 116′ (b)) the share of repulsive OV directions by depth and step on seed 0, from `data/phase12`, drawn only after those runs reproduced A5's seed-0 energies (max relative difference 1.5e-6, tokens and V equal); `fig/paper/fig13_grid.pdf`, not yet in `paper/` — `trackC_writeup/status-C.md` "Figure 13, the layer × step small multiples (2026-10-29)"
   - C2p readings audit (2026-10-30, the user's; writing only): every claim `paper/` attributes to a paper checked against its source in `docs/readings/`; 6 corrected (Pendharkar's section 10 is about orthogonal subspaces, its Theorem 17 conditional; 2604.01978 proves ‖m‖² rises in depth under per-layer random attention weights, so the draft's "no result" is narrowed; Razzhigaev's anisotropy is centred; Ethayarajh's non-input layers; Gao's circle), 9 missed items, 8 added to the text; a released `pythia-70m` with a ten-times warmup (M1), on which the n-gram KL minima come 1–2 octaves later (M2), opens C6 — `trackC_writeup/status-C.md` "C2p readings audit (2026-10-30)"
   - C6 unit 0, the design (2026-10-31; tier 1, description; no energy on the run): `pythia-70m-warmup01` read off its weights is Pythia-70m's init and first batch (76 of 76 tensors bit-equal at step 0), its in-warmup rate a tenth of Pythia's (W 14 300 at peak 1e-3, H0 confirmed), its peak Pythia's within ~10 %; 70m's dates over `pythia-70m` and PolyPythias seeds 1–9: V 256 or 512 (5 and 5), the centred date 512–1000 (1000–2000 at 4.78e-3); bands per schedule and arm frozen into `c6_warmup.REF70`, with the reading revised after it was calibrated on the seeds' own profiles (planted truth survives 10, 9, 9 of 10; alone 7, 4, 9; the instantaneous truth only 2–4 of 10 if 70m's late states are planted less literally, all on V's count: Blocked 127); the gate fixed for U1 — `trackC_writeup/status-C.md` "C6 unit 0, the design (2026-10-31)"
   - C6 unit 1 (2026-11-01; Blocked 127 (a), the user's: V not read under instantaneous, frozen before output): seed 0's known answer exact, but **the run's gate refuses**. On the run, V sees plant B at 0.38 (7000; 13 of 34 units, 14 needed) and 0.33 (20 000) against the bar of 0.4 (`pythia-70m` at 7000, its own plant draws: 0.45, 13 of 29). The frozen gate takes the centred arms' dose from V's rule, so no arm is gated, though three would pass at the top dose (beside). Nothing on the run's grid was computed; the exit is met as "refused by its gate"; whether to read the centred count alone is Blocked 128 — `trackC_writeup/status-C.md` "C6 unit 1, Blocked 127 (a) and the run's gate (2026-11-01)"
@@ -83,7 +83,7 @@
 - **Depends on:** A@2db9b14ba1, S@a1fb89438b
 - **Feeds:** none
 - **Open threads:**
-  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, in size not shown to exceed one re-shuffle, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); (o) the read at shared steps (Blocked 197 (b), closed 2026-12-02, tier 1, post hoc): **"early above late at shared steps on both data orders"** (0.20–0.62 per item, sign only), so "timing" by the rule, but its two assumptions (an overshoot's count does not grow after it ends; age adds alike to every arm) are jointly contradicted on B_K↑'s order by the read's own per-state counts (post hoc), so the recommended wording stays "timing or age"; **C8′ closed 2026-12-02** (on the user's "continue on whatever's next"): early above late in every run read, not shown beyond one re-shuffle; the paper's word ("timing or age" against "timing" with provisos) is Blocked 199, the user's; its candidates stay unscheduled in ROADMAP §8 C8′ — `trackC_writeup/status-C.md` "C8′ on one page", "C8′ (o) on one page", "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
+  - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, in size not shown to exceed one re-shuffle, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); (o) the read at shared steps (Blocked 197 (b), closed 2026-12-02, tier 1, post hoc): **"early above late at shared steps on both data orders"** (0.10–0.62 per item, `c8po.shared`, sign only), so "timing" by the rule, but its two assumptions (an overshoot's count does not grow after it ends; age adds alike to every arm) are jointly contradicted on B_K↑'s order by the read's own per-state counts (post hoc), so the recommended wording stays "timing or age"; **C8′ closed 2026-12-02** (on the user's "continue on whatever's next"): early above late in every run read, not shown beyond one re-shuffle; the paper's word ("timing or age" against "timing" with provisos) is Blocked 199, the user's; its candidates stay unscheduled in ROADMAP §8 C8′ — `trackC_writeup/status-C.md` "C8′ on one page", "C8′ (o) on one page", "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
   - Whether the dates are fixed in steps (or tokens) or wait for a cumulative LR dose (F1, standing by Blocked 101 (a) for 410m; narrowed by C6 for 70m's centred date only, where a fixed count of updates is excluded); 3b could not separate them on Pythia's grid; 3c, on GPT-2 small, reads step for E₁'s larger stage, a first stage in the dose's band, no centred date, and a frozen label that turns on the window and one re-init unit (description only); ROADMAP C4, the schedule intervention (with 3c's Parked 0), separates them on 70m only, 410m by inference (C4 trains `pythia-70m`; corrected 2026-11-08, `/challenge-pr` on #330, finding 3); V on 70m's long-warmup run is unread (its gate refused), a reopen candidate in ROADMAP C6 — `trackC_writeup/status-C.md` "C6 on one page (closed 2026-11-01)"
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
@@ -93,10 +93,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1), (n2) and (o) the age read unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), and (p) unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-02 · body `d8b1eb8422`
+- **Reviewed:** 2026-12-06 · body `693bd4cf2a`
 <!-- /phase-card -->
 
 ## Units
@@ -124,7 +124,7 @@
 | after C2p: one citation (the user's, 2026-10-24) | **done 2026-10-24: writing only; 2609.28448 (Gao, Yang, Chen) cited in `paper/` §6 (its Sec. V B: negative eigenvalues of one head's map do not establish negative feedback, beside E2's fall) and §8 (the repulsive case as a discrete map that need not settle); `refs.bib` `gao2026`; after `/challenge-pr` on #270, §5 says the OV phase is named for E2's share, not a shown negative feedback (so §6's sentence and §5 agree); still 28 pages, no undefined reference, `paper_check` 0; no number added** | `paper/main.tex`, `paper/refs.bib` |
 | after C2p: appendix D, the rows one by one (the user's, 2026-10-25) | **done 2026-10-25: writing only, on records already read; appendix D rewritten as one entry per row of table 2 with its own panel of figure 5: what it measures, why it is on the timeline, how it is dated, and whether its change clears the locator's floor (reference, σ, ref / σ, the null arm's no-change share, all from A3's `a3_rows.json`); a new table 3 of those numbers; table 2's row names and figure 5's caption link to the entries; `numbers.py` new keys `a3.x0`, `a3.ref`, `a3.ref_step`, `a3.x_ref`, `a3.sigma`, `a3.ref_sigma`, `a3.n_units`, `a3.own_floor`, `a3.null_no_change`, `a3.low_power`, `a3.low_power_9`, `a3.x_last`, `a3.E8_peak_ref`, `a3.E8_peak_step` and `row_panels` (`fig/paper/figD_<row>.pdf`, copied into `paper/fig/`; no half-line on the n-gram rows, dated at their minimum); 93 slots + one literal (the gate's 95 %) in `paper_slots.json`; 34 pages, no undefined reference, `paper_check` 0; the page republished. After `/challenge-pr` on #275 (accept with changes): E8's peak step (256, from the right key), the n-gram panels' half-line, the registration's wording (intermediate checkpoints downloaded) and E1's reason for no σ corrected, panels renamed `figD_`; whether to generate table 3 into `paper/` left to the user (Blocked 108 keeps `paper/` hand-edited)** | `paper/main.tex` appendix D; re-run: `python -m trackC_writeup.numbers produce && python -m trackC_writeup.numbers paper-figures`, then copy `fig/paper/figD_*.pdf` into `paper/fig/` |
 | after C2p: figure 12, the energy ridgeline (the user's, 2026-10-28) | **drawn 2026-10-28, not yet in `paper/` (yours to include): tier 1, description, no forward pass; from the page https://claude.ai/artifact/TBed9FFnPDLDWKAeN1duSQ, its identity prototype ported to a tracked producer** | `c2_ridge.py`, `numbers.py` `ridge_figure`, `fig/paper/fig12_ridge.pdf`; "Figure 12, the energy ridgeline" below |
-| after C2p: figure 13, the layer × step small multiples (the user's, 2026-10-29) | **done 2026-10-29: tier 1, description; no forward pass; `data/phase12` checked against A5's seed 0 first (passes); `fig/paper/fig13_grid.pdf`, not in `paper/main.tex`; after `/challenge-pr` on #281 (accept with changes): the input hash covers the gate and A3's rows, the check has refusing tests, and the energy-change and Schur panels' limits are stated; which quantity those two panels draw is Blocked 116** | `c2_grid.py`, `numbers.py` `grid_figure`; "Figure 13" below |
+| after C2p: figure 13, the layer × step small multiples (the user's, 2026-10-29) | **done 2026-10-29: tier 1, description; no forward pass; `data/phase12` checked against A5's seed 0 first (passes); `fig/paper/fig13_grid.pdf`, not in `paper/main.tex`; after `/challenge-pr` on #281 (accept with changes): the input hash covers the gate and A3's rows, the check has refusing tests, and the energy-change and Schur panels' limits are stated; which quantity those two panels draw is Blocked 116; **the Schur panel draws the share of repulsive OV directions since 2026-12-04 (Blocked 116′ (b), the user's)** | `c2_grid.py`, `numbers.py` `grid_figure`; "Figure 13" below |
 | after C2p: the readings audit (the user's, 2026-10-30) | **done 2026-10-30: writing only; the draft's citations against the full texts; W1–W6 fixed, M1–M8 in the text (M9 not), C6 opened; 34 pages, `paper_check` 0** | `lit-C2p-fulltext.md`, `paper/`, `tools/math_checks/c2p_mean_cosine.py`; "C2p readings audit" below |
 | C6 0. the design (opened 2026-10-30, the user's; budget 3 units) | **done 2026-10-31: the run's schedule, init and first batch from its weights (H0); 70m's dates on seeds 0–9; `REF70` and the bands frozen, the reading calibrated on the seeds' profiles and revised before freezing; the gate fixed; no energy on the run** | `design-C6.md`, `c6_schedule.py`, `c6_warmup.py`, `tools/math_checks/c6_bands.py`; "C6 unit 0" below |
 | C6 1. Blocked 127 (a), the gate | **done 2026-11-01: 127 (a) frozen before output (`98d3f38`); seed 0's known answer exact; the run's gate refuses (no plant-B dose for the uncentred count at 7000 or 20 000, so no arm gated); no record on the run's grid; the exit met ("refused by its gate"); Blocked 128** | `c6_warmup.py`; "C6 unit 1" below |
@@ -193,11 +193,339 @@
 | C8′ (n1) 0. design, rules, trainer and reader (Blocked 195 (b), the user's) | **done 2026-12-02: pushed (`9c696cd`) before any checkpoint or record; nothing computed** | "C8′ (n1) unit 0" below |
 | C8′ (n1) 1. BKM_R, BKX_R, BKL_R trained on BKR's order; records on `val`; the read (GPU 2 h 41 min; the read CPU 7 s) | **done 2026-12-02: checks pass (on U1c's reused arms only; BKR − BKL_R 5.63 described after review); R_n "early above late on both data orders"; all four pairs "A above, within re-run spread" (0.86–1.93 per item at τ = 1e-4 against R 2.32; control 4.07); across the two orders t on 1 df gives p ≈ 0.16 (M), 0.06 (X), post hoc; lean matched (≈ 60 %); tier 1; `/challenge-pr` on #426, findings 1–4 taken** | "C8′ (n1) unit 1" below |
 | C8′ (n1) close-out (writing only; the user's "Run C8′ (n1)'s close-out") | **done 2026-12-02: closed at its exit and budget (2 units + close-out); two findings; of 5 Parked items, 1 carried to ROADMAP §8 C8′ (o) (the age read at shared steps), 1 to C8′'s harness list (CodeRabbit on #426), 1 already homed ((n2)), 2 dropped; Blocked 197 revised, the user's; `PROJECT.md` §3.96** | "C8′ (n1) on one page" below |
-| C8′ (o) the read at shared steps 320–352, its close-out included (Blocked 197 (b), the user's; CPU 10 s) | **done 2026-12-02: rule pushed (`5669f2c`) before the read; checks pass; R_o "early above late at shared steps on both data orders" (0.20–0.62 per item, sign only; control 1.50), so "timing" by the rule, under A-fade; the per-state counts rise late in every arm, and after `/challenge-pr` on #428 a post hoc bound shows A-fade ∧ additive age contradicted on B_K↑'s order, so the recommended wording stays "timing or age"; Blocked 199, the user's; `PROJECT.md` §3.97** | "C8′ (o) on one page" below |
+| C8′ (o) the read at shared steps 320–352, its close-out included (Blocked 197 (b), the user's; CPU 10 s) | **done 2026-12-02: rule pushed (`5669f2c`) before the read; checks pass; R_o "early above late at shared steps on both data orders" (0.10–0.62 per item, `c8po.shared`, sign only; control 0.90–1.51), so "timing" by the rule, under A-fade; the per-state counts rise late in every arm, and after `/challenge-pr` on #428 a post hoc bound shows A-fade ∧ additive age contradicted on B_K↑'s order, so the recommended wording stays "timing or age"; Blocked 199, the user's; `PROJECT.md` §3.97** | "C8′ (o) on one page" below |
 | C8′'s close-out (writing only; on the user's "continue on whatever's next") | **done 2026-12-02: C8′ closed after seven sub-items; the C8 paper draft updated (worded as Blocked 199 (a); (a) against (b) stays the user's); every remaining candidate carried unscheduled, two added from Blocked 197 ((p) dose curve, (q) loss read); `PROJECT.md` §3.98; Blocked 200** | "C8′ on one page" below |
 | C8's numbers keyed (Blocked 200 (a), on the user's "continue on whatever's next"; tooling and writing, no forward pass) | **done 2026-12-02: 19 `c8pm.*`, `c8pn.*`, `c8po.*`, `c8pob.*` keys from four records, five claims in `numbers.py` (after `/challenge-pr` on #430); `numbers.json` produced under `.venv` py3.14 (no existing key moved; the registry's re-hash named); the draft's source table maps each number to its key, and the "0.9–1.9" convention restored; drafts of C4′ (e)'s sentence and a ROADMAP §1 row; table 2 needs no C8 row** | "C8's numbers keyed" below |
 | C8's paragraph ready for `paper_check` (Blocked 201 (a), on the user's "continue on whatever's next"; tooling) | **done 2026-12-02: `c8pj.bkx_below_bkl_pct` (1.79, the 1.8 % band, from (j)'s record; renamed after `/challenge-pr` on #431, with the flip pair's gap `c8pj.bkx_bkm_gap_pct` 1.67 and a claim on the sentence's verdicts) and a `range1` format; four `paper_slots.json` entries drafted in `draft-C8-paper.md`; on a scratch copy of `paper/` with the paragraph pasted, `paper_check` lists 7 unaccounted numbers without them and none with them** | "C8's numbers keyed" below |
 | `c8pn`'s three harness holes (Blocked 202 (a), on the user's "continue on whatever's next"; code, no run) | **done 2026-12-02: a resume past the last step runs the divergence check; cached records pass `check_readable`; records carry `deps`, and (n1)'s are accepted only under their pinned code and producers; (n1)'s read re-run in scratch reproduces `reading.json` but for code and deps; 3 tests** | "`c8pn`'s harness holes closed" below |
+| CodeRabbit across #427–#441 (the user's "fix prs", 2026-12-03; code and docs, no run) | **done 2026-12-03: 46 inline findings, ≈ 30 distinct, checked one by one at the stack's tip** | "CodeRabbit across #427–#441" below |
+| C8′ (o′) and (q) (the user's "work on state", 2026-12-06; 2 units with the close-out; ≈ 7 GPU-min) | **done 2026-12-06: B_K, not A0, is the arms' twin (a correction); no late-overshoot excess detected over its twin; early's excess above late's at matched offsets in both pairs (B_K↑'s order, additive age); B_K's count higher at the late steps in this run** | "C8′ (o′) and (q) on one page" below |
+| C8′ (o″), the twin on BKR's order (Blocked 225 (c), Claude's on the user's "work on state"; 2 units with the close-out; GPU 57 min + 9 min) | **done 2026-12-06: R_o″ "early's excess over its twin above late's at matched offsets on both data orders"** (all four pairs, p ≤ 1e-5, every τ); checks pass on both orders; BK_R's count rises with step as B_K's (G_R +0.11, G +0.13); the late arm's excess ≈ 0 on both orders | "C8′ (o″) on one page" below |
+| C8′ (n2), a third data order with its own twin (Claude's pick on the user's "Continue working on state"; 2 units with the close-out; GPU 3.3 h + records) | **done 2026-12-06: R_n2 "early's excess over its twin above late's at matched offsets on a third data order"** (D3 0.40 [0.28, 0.52] per item, p ≤ 2e-5, every τ); checks pass; so on three orders in sign (one fresh, a replication, not a test across runs); the size differs between runs (0.40, 0.64, 1.10), order and run noise confounded; G_3 +0.09 | "C8′ (n2) on one page" below |
+
+## C8′ (n2) on one page, a third data order with its own twin (closed 2026-12-06)
+
+**Opened and closed 2026-12-06**, on the user's "Continue working on state for 5hrs" (opened) and
+"continue from state" (closed). Claude's pick, the user's to overrule. Design `design-C8pn2.md`,
+trainer `c8pn2_train.py` (pushed `baa7813` before any checkpoint), rules `c8pn2_rules.py`, reader
+`c8pn2.py`, tests `tests/test_trackC_c8pn2*.py` (pushed `94615b0` before any record). Tier 1. 2 units
+with the close-out, at budget. The lean ("A above" ≈ 65 %) matched.
+
+**Input.** A third permutation of the same 128 × 1024 rows (`c8pm_train.order(2)`, `perm_sha256`
+`f35f66d80f48`, not BKR's), four arms from A0's 256 (`Mets_hdd_storage/c8p/n2/`, each `done.json`, no
+refusal): BK_3 (twin, peak flat 257–384, 3418 s), BKM_3 (1.4227 × peak over 257–272, 2583 s), BKL_3
+(1.5054 over 289–304, 3430 s), BKup_3 (1.5054 over 257–272, 2635 s). The twin check refuses on failure;
+here it passes, #468's two gaps closed: each arm's loss at 257 equals BK_3's exactly, lr is the peak
+outside one window, BK_3 is the peak at every update, and all four `perm_sha256` are equal and differ
+from BKR's. BKL_3 stays within 2.4e-3 of BK_3 through 288.
+
+Library `val`'s first 256 (U1c's hash `318722c373cb`). Records 2304 (BK_3, 9 states) + 3 × 1536
+(`data/trackC/c8p/2026-12-06-n2/records/`). Known answer: U1c's BKL reproduced (`ka.json`,
+`3e32d775ff6b`). (o″)'s pinned reading re-derived exactly through its own path (all four cells
+"A above"). Reading `data/trackC/c8p/2026-12-06-n2/reading.json` (sha256 `e9296bdfe37b`; code
+`a149f57d4a98`, rules `f7806020a39f`). Re-run: `python -m trackC_writeup.c8pn2 read --out <that dir>`
+(CPU, 20 s).
+
+**R_n2: "early's excess over its twin above late's at matched offsets on a third data order".**
+**R_age_3: the twin's count rises with step.** The checks pass:
+- the positive control, BKup_3's excess at +32, is 1.08 [0.96, 1.19] per item (B_K↑ 1.25, BKR 1.43);
+- the planted null separates in 0.025–0.065, ≤ 0.10;
+- the identity raw = D − G_3 is exact.
+
+| per item, τ 9.61e-05 (τ 3e-4) | B_K↑'s order | BKR's | **the third** |
+|---|---|---|---|
+| D of the M pair (BKM − BKL over the twin) | 0.64 (0.43) | 1.10 (0.72) | **0.40 [0.28, 0.52] (0.24 [0.13, 0.35])** |
+| G, the twin at late's steps − early's | +0.13 (+0.09) | +0.12 (+0.07) | +0.09 [0.04, 0.16] (+0.07) |
+
+Sign-flip p ≤ 2e-5 for D3 at every τ; G_3's p 0.002 (9.61e-05), 0.013 (3e-4). Across the three
+orders D_M has range 0.70, sd 0.35 (τ 9.61e-05). Per item, the order differences: D_M − D_M3 0.25
+[0.11, 0.39], D_MR − D_M3 0.70 [0.53, 0.88].
+
+| mean excess over BK_3 at offset (τ 9.61e-05) | +32 | +48 | +64 | +96 |
+|---|---|---|---|---|
+| BKup_3 (288, 304, 320, 352) | 1.08 | 0.47 | 0.42 | 0.36 |
+| BKM_3 | 0.31 | 0.03 | 0.08 | 0.12 |
+| BKL_3 (320, 336, 352, 384) | 0.04 | 0.03 | 0.00 | 0.06 |
+
+BK_3's own mean count, 280 → 384: 0.023, 0.027, 0.051, 0.043, 0.043, 0.066, 0.090, 0.105, 0.105.
+
+**What it established (tier 1, under additive age; "early" relative to the restart):**
+1. **On a third data order, whose arms did not exist when the rule was written, early's excess over
+   its twin is above late's at matched offsets.** With (o″), the M pair reads so on three orders; the
+   late overshoot's excess is ≈ 0 on all three (per offset ≤ 0.06 here).
+2. **The size differs between the three runs; order and run noise are confounded** (corrected after
+   `/challenge-pr` on #468 at `b5b1eaa`, finding 2). D_M is 0.40, 0.64, 1.10, and the per-item
+   differences exclude 0 (0.25 [0.11, 0.39], 0.70 [0.53, 0.88]), but those CIs cover item sampling
+   only. The harness is not deterministic (BK_3 and BKL_3, identical through 288, split in loss at
+   258), so each "order" is one draw of order and run noise together. On D's own scale one same-order,
+   same-recipe re-run differs by 0.13 [0.06, 0.19] per item (B_K↑ − BKD summed excess, (o′)'s table;
+   on six-state S, 0.43); two arms re-run would differ by about √2 × that if independent. So 0.25 is
+   within reach of run noise and 0.70 probably is not, on one noise sample. Only the sign repeats.
+3. **The age term replicates on a third twin**: G_3 +0.09 against +0.13 and +0.12.
+4. **B_K↑'s recipe across the three runs, signed** (corrected at finding 2: the first wording quoted
+   mean |difference|, which item noise alone keeps above 0). Per-item six-state S: B_K↑ − BKR −1.62
+   [−1.88, −1.36] ((m)'s R pair), B_K↑ − BKup_3 +0.46 [0.27, 0.65], BKR − BKup_3 +2.08 [1.82, 2.34].
+   B_K↑ − BKup_3 sits at the same-order re-run's 0.43, so BKR is the run that stands out; whether
+   (m)'s R ≈ 2 is typical of a reordering stays open.
+5. **(q) on the third order, described only.** The loss excess over BK_3 falls in both early arms
+   (BKup_3 +0.74, +0.21, +0.13, +0.09; BKM_3 +0.60, +0.13, +0.10, +0.08 over +1–16, +17–32, +33–64,
+   +65–96); BKL_3's is +0.10 at +1–16 and ≈ 0 (+0.01, +0.01, −0.02) after, as on BKR's order.
+
+**Not established.** A test across runs. Three orders are three runs per arm, and only this one is a
+fresh draw: B_K↑'s order produced the hypothesis, and BKR's sign was all but fixed once (n1) had read
+its raw contrast (D = raw + G; #468, finding 1). So "on three orders" is a replication count, not a
+test (design, "Worth challenging" 1). The size against run noise (finding 2). Additive age (the
+age-period-cohort identity, as (o′), (o″)). Timing from the start of training. One pair (M) on the
+third order, not X (D1). Anything on `test` or 410m.
+
+**Parked, each carried or dropped:**
+1. **A cross-run test, registered first** (re-costed after #468, finding 1; the first wording counted
+   the two earlier orders toward "5 of 5, p 0.031"). Only orders trained after the rule count (this one
+   and later): a one-sided sign test reaches 0.0625 with four fresh orders and 0.031 with five, i.e.
+   four more beyond (n2), the M pair and its twin only (≈ 2.7 GPU-h each with records, ≈ 10.8 GPU-h);
+   or a random-effects mean of D over fresh orders, with a same-order re-run as its noise arm. A sign
+   test cannot answer P-SCH12's failure, which was on size against re-run spread. **Carried to
+   ROADMAP §8 C8′ as (n3)**, unscheduled.
+2. **What makes the size differ between runs**: dropped. At three runs order cannot be told from run
+   noise, and no label rests on the size. The 1.5 GPU-min check #468's review proposed (BKL_3 at 288
+   against BK_3 at 288) was not run: 31 updates after the branch, at counts ≈ 0.03 per item, it bounds
+   run noise only where it cannot yet be large, so it could not support an order reading, and the
+   wording above no longer makes one.
+
+**Blocked:** 225, revised: (n2) adds a third order in sign. See STATE.
+
+## C8′ (o″) on one page, the twin on BKR's order (closed 2026-12-06)
+
+**Opened and closed 2026-12-06**, on the user's "work on state for the next 5 hrs". This is Blocked 225 (c), Claude's
+pick, the user's to overrule. Design `design-C8popp.md`, trainer `c8popp_train.py` (pushed `9ac3b1b`
+before any checkpoint), rules `c8popp_rules.py`, reader `c8popp.py`, tests
+`tests/test_trackC_c8popp.py` (pushed `75e401f` before any record). Tier 1. 2 units with the
+close-out, at budget. The lean (both orders ≈ 55 %) matched. Blocked 199 stays (a); 225 is revised.
+
+**Input.** **BK_R** is B_K's recipe (A0's 256, B_K's moments, the peak rate flat 257–384, no window)
+on BKR's permutation (`c8pm_train.order()`, seed 1). It trained 2026-12-06 in 3425 s with no
+refusal; it is saved at 280, 288, 304, 312, 320, 336, 352, 368 and 384
+(`Mets_hdd_storage/c8p/opp/BK_R/`, `done.json` 384). The twin check refuses on failure, and here it passes:
+- the four BKR-order arms' loss at 257 equals BK_R's exactly;
+- their lr is the peak outside one window.
+
+Recorded, not a refusing check: BKL_R stays within 2.4e-3 of BK_R through 288 (BKL: 2.8e-3 of B_K).
+The check compares neither `perm_sha256` nor the twin's own lr. The reviewer checked both on disk (#468, finding 4).
+
+Library `val`'s first 256 (U1c's hash). Records: 2304, 9 states × 256
+(`data/trackC/c8p/2026-12-06-opp/records/BK_R/`, 8.5 GPU-min). Known answer: U1c's BKL reproduced, max e1c
+rel err 0.0. (o′)'s B_K records are accepted under (o′)'s code. Reading
+`data/trackC/c8p/2026-12-06-opp/reading.json` (sha256 `2f9c56a91189`; code `e25b92e2c10a`, rules
+`cad8a9d7ab5d`). Re-run: `python -m trackC_writeup.c8popp read --out <that dir>` (CPU, 14 s).
+
+**R_o″: "early's excess over its twin above late's at matched offsets on both data orders".**
+**R_age_R: "the twin's count rises with step"** (the same as (o′)'s R_age on B_K). The checks pass on both
+orders:
+- the positive controls, at +32, are B_K↑ 1.25 per item and BKR 1.43;
+- the planted null separates in 0.035–0.065 (B_K↑'s order) and 0.03–0.06 (BKR's), both ≤ 0.10;
+- the identity is exact.
+
+| D per item, offsets 32/48/64/96 summed | τ 9.61e-05 | τ 1e-4 | τ 3e-4 |
+|---|---|---|---|
+| M_e = BKM − BKL over B_K (= (o′)) | 0.65 [0.48, 0.82] | 0.65 | 0.43 [0.29, 0.58] |
+| X_e = BKX − BKL over B_K (= (o′)) | 0.63 [0.49, 0.79] | 0.62 | 0.43 [0.31, 0.55] |
+| **M_eR = BKM_R − BKL_R over BK_R** | 1.10 [0.89, 1.32] | 1.09 | 0.72 [0.55, 0.90] |
+| **X_eR = BKX_R − BKL_R over BK_R** | 0.55 [0.40, 0.70] | 0.54 | 0.35 [0.23, 0.48] |
+| beside: order-pooled (D + D_R)/2, M / X | 0.87 / 0.59 | 0.87 / 0.58 | 0.58 / 0.39 |
+| beside: six offsets 24–96, BKR's order, M_eR / X_eR | 2.08 / 1.18 | 2.06 / 1.16 | 1.58 / 0.96 |
+| G_R, BK_R at late's steps − early's | +0.12 [0.06, 0.18] | +0.11 | +0.07 [0.02, 0.13] |
+| G, B_K (= (o′)) | +0.13 | +0.13 | +0.09 |
+
+Sign-flip p ≤ 1e-5 for every D. For G_R, p is 6e-5 (9.61e-05, 1e-4) and 6e-3 (3e-4).
+
+| mean excess over BK_R at offset (τ 9.61e-05) | +32 | +48 | +64 | +96 |
+|---|---|---|---|---|
+| BKR (288, 304, 320, 352) | 1.43 | 1.31 | 0.49 | 0.65 |
+| BKM_R | 0.56 | 0.21 | 0.14 | 0.16 |
+| BKX_R | 0.38 | 0.03 | 0.07 | 0.03 |
+| BKL_R (320, 336, 352, 384) | 0.01 | −0.02 | −0.05 | 0.03 |
+
+BK_R's own mean count, 280 → 384: 0.039, 0.023, 0.047, 0.051, 0.062, 0.074, 0.133, 0.090, 0.113
+(B_K: 0.03 at 280–304, rising to 0.121 at 384).
+
+**What it established (tier 1, under additive age):**
+1. **On both data orders the late overshoot leaves no excess over its twin** (per offset |mean| ≤
+   0.05 on BKR's order, ≤ 0.02 on B_K↑'s). **The early overshoots at the late one's size leave one**,
+   so at matched offsets early's excess is above late's in all four pairs (0.35–1.10 per item). This is
+   (n1)'s bar, "both orders", for the timing reading, with A-fade not needed.
+   **"Early" is relative to the branch, not to training** (#468, finding 1). At 257 the twin jumps
+   from A0's warmup rate (1.8e-4 at 256) to the peak, and its loss spikes (B_K 5.99 at 257 → 7.42
+   at 259). The early windows (257–272) sit on that spike; the late one (289–304) comes after it settles.
+   So the read shows an overshoot during the restart's aftermath against one after it.
+2. **The age term replicates across the two twins**: G_R +0.12 against G +0.13, each tested over
+   items within one run. (o′) left "the count rises with the step" a property of one run (#468,
+   finding 2); it is now seen in two twin runs on two orders. That is still not a test across runs.
+3. **The size is not pinned.** M's D is 0.65 on one order and 1.10 on the other, and X's is 0.63 and
+   0.55. The order-to-order gap (0.45 for M) is as large as X's D on BKR's order, so the size
+   varies with the data order. Only the sign repeats.
+4. **(o′)'s re-growth by +96 does not carry over** (its Parked 2). On BKR's order BKR rises from +64 to +96,
+   0.49 → 0.65, but BKM_R stays flat (0.14 → 0.16) and BKX_R falls (0.07 → 0.03). In the size-matched arms
+   the re-growth is B_K↑'s order's.
+5. **(q) on BKR's order, now over its twin, described only.** The loss excess over BK_R falls
+   steadily in every early arm:
+
+   | loss excess over BK_R | +1–16 | +17–32 | +33–64 | +65–96 |
+   |---|---|---|---|---|
+   | BKR | +0.79 | +0.25 | +0.16 | +0.10 |
+   | BKM_R | +0.65 | +0.16 | +0.087 | +0.067 |
+   | BKX_R | +0.61 | +0.14 | +0.084 | +0.042 |
+   | BKL_R | +0.15 | +0.071 | +0.010 | +0.028 |
+
+   Read against the twin, the late arm's loss excess is ≈ 0.01–0.03 from +33.
+
+**What (o″) added, and what it could not** (#468, finding 3). By the identity raw = D − G_R, the
+label could flip only if BK_R's count fell by ≈ 0.3–0.4 with the step, since the raw contrasts on
+BKR's order were already in hand. The new information is G_R's sign and size. The design's 30 % on
+"B_K↑'s order only" was miscalibrated (`LESSONS.md` 6, 2026-12-06).
+
+**Not established.** Additive age: the age-period-cohort identity, (o′)'s bound, carries over
+unchanged. Timing measured from the start of training (finding 1). Each twin can show an age term only within its own run, and cannot test an age × overshoot
+interaction. That early's excess exceeds a data-order re-shuffle: two orders are two runs per arm,
+so "both orders" is (n1)'s bar, not a test across runs (finding 3 shows the size moving). Anything on
+`test` or 410m.
+
+**Parked, each carried or dropped:**
+1. **A third order** for the spread of D across orders (n2's permutation plus its own twin, ≈ 3 GPU-h).
+   **Carried to ROADMAP §8 C8′ (n2)**, which it extends; still unscheduled. Of the open questions, only this one
+   puts a number on finding 3.
+2. **The twin check's two gaps** (`perm_sha256`, the twin's own lr; #468, finding 4): carried to
+   C8′'s harness list. `c8pop_twin.py` is in `c8popp`'s deps, so a fix now would stale BK_R's records.
+3. **Why B_K↑'s order alone re-grows by +96**: dropped. It moves no label (A-fade is no longer used),
+   and at two orders its cause cannot be told from the order.
+
+**Blocked:** 225, revised. Does the paper's "timing or age" move to "timing" on both orders, under
+additive age named? See STATE.
+
+## C8′ (o′) and (q) on one page, the arms' no-overshoot twin (closed 2026-12-06)
+
+**Opened and closed 2026-12-06** on the user's "work on state for the next 5 hrs" (Claude's pick of
+two unscheduled §8 C8′ candidates). Design `design-C8pop.md` (rule pushed `18d0ad5` before any B_K
+record), rules `c8pop_rules.py`, reader `c8pop.py`, tests `tests/test_trackC_c8pop.py`. Tier 1,
+post hoc on the arms' read records; B_K's are new. 2 units with the close-out, at budget.
+Blocked 199 stays decided (a) ("timing or age"); whether this changes the sentence is Blocked 225.
+
+**The correction it starts from** (`## Corrections received`, 2026-12-06): (o)'s Parked 1 and Blocked
+199 (c) named A0 as "the late arms' schedule with no overshoot". Every C8′ arm runs flat at the peak
+rate from A0's 256 outside its 16-update window, as **B_K** does; A0 is on its warmup (lr ≈ 2e-4).
+B_K is the arms' twin on B_K↑'s order. Each arm's loss at 257 (one pass on the 256 weights) equals
+B_K's exactly, and BKL's stays within 2.8e-3 of B_K's through 288 (`twins.json` `25757294593d`,
+`c8pop_twin.py`, refusing; added after `/challenge-pr` on #468, finding 4).
+
+**Input.** Library `val`'s first 256 (hash as U1c's); B_K (`HDD_1TB/mets_data/c4pdf/BK`) at 280,
+288, 304, 320, 336, 352, 384 (1792 records, `data/trackC/c8p/2026-12-06-op/records/BK/`, GPU fp32,
+TF32 off, 6 min 50 s); the arms' counts through `c8po` (six-state S re-derived = stored, every arm).
+Known answer: this forward path reproduces U1c's BKL records (48), max e1c rel err 0.0.
+Reading `data/trackC/c8p/2026-12-06-op/reading.json` (sha256 `71ff858f0daf`; code `85baf378a0da`,
+rules `d202921e2bce`). Re-run: `python -m trackC_writeup.c8pop read --out <that dir>` (CPU, 8 s).
+
+**R_op: "early's excess over B_K above late's at matched offsets in both pairs (B_K↑'s order)".**
+**R_age: "B_K's count rises with step: age works against early above late".** Checks pass
+(positive control 1.25 per item at +32; planted null 0.035–0.065 ≤ 0.10; identity exact).
+
+| per item, offsets 32/48/64/96 summed | τ 9.61e-05 | τ 1e-4 | τ 3e-4 |
+|---|---|---|---|
+| D, M_e = BKM − BKL (excess over B_K) | 0.65 [0.48, 0.82] | 0.65 | 0.43 [0.29, 0.58] |
+| D, X_e = BKX − BKL | 0.63 [0.49, 0.79] | 0.62 | 0.43 [0.31, 0.55] |
+| raw matched-offset contrast (no twin), M_e / X_e | 0.52 / 0.50 | 0.52 / 0.49 | 0.34 / 0.34 |
+| G, B_K's count at late's steps − early's | +0.13 [0.07, 0.20] | +0.13 | +0.09 |
+| beside: same-recipe re-run D (B_K↑ − BKD) | 0.13 [0.06, 0.19] | 0.13 | 0.07 |
+
+Sign-flip p ≤ 1e-5 for every D. Raw = D − G item for item.
+
+| mean excess over B_K at offset (τ 9.61e-05) | +32 | +48 | +64 | +96 |
+|---|---|---|---|---|
+| B_K↑ (288, 304, 320, 352) | 1.25 | 0.43 | 0.31 | 0.64 |
+| BKD | 1.24 | 0.43 | 0.32 | 0.52 |
+| BKM | 0.32 | 0.09 | 0.07 | 0.20 |
+| BKX | 0.30 | 0.04 | 0.09 | 0.24 |
+| BKL (320, 336, 352, 384) | −0.01 | 0.02 | 0.01 | 0.02 |
+
+B_K's own mean count: 0.03 (280–304), 0.047 (320), 0.07, 0.086, 0.121 (384).
+
+**What it established (tier 1, B_K↑'s order, under additive age):**
+1. **No excess detected for the late overshoot over its twin**: per offset |mean| ≤ 0.02, summed over
+   the four 0.035 [−0.03, 0.10], not separated (p 0.27–0.58). The late arm's rise 320 → 384
+   (0.04 → 0.14) has B_K's size (0.047 → 0.121). For the late arm this is what (o)'s Parked 1 asked,
+   "what drives the late rise": in this pair of runs, the step.
+2. **Early overshoots at the late one's size leave an excess** (0.3 at +32, ≈ 0.2 at +96), so at
+   matched offsets early's excess is above late's by 0.43–0.65 per item: timing, with A-fade not
+   needed. On these four `val` offsets, B_K's count is higher at the late arm's steps (G +0.13), so
+   the raw matched-offset contrast there (0.52) is below D (0.65). G is tested over items in **one
+   B_K run**. Its size equals the same-recipe re-run's D (0.13), so "the count rises with the step"
+   is a property of this run, not shown across runs (`/challenge-pr` on #468, finding 2). It is not
+   carried to the six-state reads of (m)–(o) or to `test`.
+3. **The early arms' excess dips at +48–64 and grows again by +96** (B_K↑ 0.31 → 0.64, BKM 0.07 →
+   0.20): A-fade fails there, as (o)'s post hoc bound flagged. Under additive age it is in the
+   excess, not in B_K.
+4. **(q), losses, described only. Only the ordering matches the count, not the shape** (`/challenge-pr`
+   on #468, finding 1). Over B_K at the same updates, the early arms' loss excess *falls* steadily
+   (B_K↑ +0.175 at +17–32, +0.112, +0.084, +0.067 at +97–128) while their count excess regrows. The
+   late arm's is ≈ 0 from +33 (+0.003; −0.002 at +65–96). At +65–96: B_K↑ +0.084, BKD +0.094, BKM
+   +0.070, BKX +0.045, BKL −0.002. The loss peaks at the window's 5th update in the early arms (261: B_K↑ 9.09, BKM 8.74, BKX
+   8.62) and at its 3rd in the late ones (291: BKL 5.76, BKL_R 5.91). BKR's order: raw only, the same ordering (`reading.json` `q_losses`).
+
+**Not established.** Additive age. Window step, read step and time since the window fix one another
+(the age-period-cohort problem), so some assumption is unavoidable, and one twin cannot test an
+age × overshoot interaction. **What a no-timing story would need** (#468, finding 3): at equal read
+steps (320, 352; §3.97) early's count is still above late's. At equal time since the window, the
+excess would have to fall from ≈ 0.3 (early, +32, read at 288) to ≈ 0 (late, +32, read at 320) only
+because it is read 32 updates later. A multiplicative age (counts scaling with B_K's rising level)
+would make the true contrast larger than D, not smaller. BKR's order (no twin there; (n1)/(o) asked for both orders before "timing"). That the
+excess exceeds a data-order re-shuffle (the same-recipe re-run's D is 0.13, a fifth of D; R for D
+is not defined). Anything at 312 or 368, or on 410m.
+
+**Parked, each carried or dropped:**
+1. **A twin on BKR's order** (B_K on BKR's permutation, ≈ 45 GPU-min, `c8pm_train` with no window),
+   which would let D be read on both orders, the bar (n1)/(o) used. **Carried to ROADMAP §8 C8′
+   (o″)**, unscheduled; it is the one run that could move the paper's word by (n1)'s standard.
+2. **Why the early excess grows again at +96** (finding 3): the loss excess does not regrow, so it
+   is not the loss's slower settle. **Carried to §8 C8′ (o″)** beside 1, as a description to read on the twin.
+3. **Re-training B_K with 312 and 368** (all six offsets): dropped. It moves no label, and a re-run's
+   match to the saved B_K is itself a question (D2).
+
+**Blocked:** 225 (new): does this change the paper's sentence? See STATE.
+
+## CodeRabbit across #427–#441 (2026-12-03)
+
+Checked at `claude/decisions-1203`'s tip; each answered on its PR. **Already fixed by a later PR in
+the stack** (no change): cached records skipping `check_readable` (#432), the done-path divergence
+check (#432), ROADMAP item 29 repeating the mutation total (it points to STATE), the "390-record
+bound" in `status-10.md`, the LESSONS 6 A0 / A-fade wording (rewritten at #428's close).
+**Fixed here:** the shared-step range is 0.1–0.6 (`c8po.shared` 0.098–0.621; X3_R at τ 3e-4 is
+the minimum), not 0.2–0.6, and "a third or less of the control" is dropped (0.62 against 1.51 is
+0.41), in this file, `PROJECT.md` §3.97 and ROADMAP; `val` both orders is 0.6–1.9, not 0.9–1.9;
+(n1)'s per-recipe multiple is 1.3× and 2.2× for M and M_R against BKM's shift, and none for X (BKX's shift is within noise; `/challenge-pr` on #442) (the 9×
+set M_R against BKX's); the card's open thread no longer lists (o) as unscheduled; (n1)'s re-run
+command reads into a scratch copy, since a re-read in place overwrites `c8po`'s pinned input;
+`c8pn` writes raw records atomically, `ka.json` carries `deps()` and `records` refuses on a change,
+and `records`/`read` take `--root`; `c8pn_train` writes `hook.json` only after the resume check
+and refuses a resume whose `meta.json` names other code (a restart from 256 rewrites it);
+`c8po` hashes and parses the same bytes and refuses records whose `READ_DEPS` (c2_dose,
+core/metrics, c8pk_rules) differ from both producers'; the c8po tests' `cheap` fixture now reaches
+`sign_cell` and `boot_ci` (their defaults bind at import); `mutation_check --write` refuses a
+contaminated run before rewriting; `null_comparison` refuses `n_draws < 1` by its caller's name;
+`status.sh`'s API fallback reports mergeability (one call per open PR, ≈ 22 of the 60 an hour
+unauthenticated); STATE Blocked 4 and 12 say "**Still open:**", so `blocked --apply` keeps them.
+**Not fixed:** (1) `populated` does not copy a parent's `allow_constant` reason onto its children
+(#439): real, but any edit to `core/records.py` re-opens the accepted mutants' reasons (their
+context hash covers `populated`), so it waits for the next mutmut run on that module. (2) A flat
+high-loss plateau cannot trip the running-median detector in a 96-update arm (#439; a run of 50
+needs the plateau under half the window): pinned as a known miss by a test, and added to ROADMAP
+§8 C8′'s harness list for the shared done-path detector; the three (n1) arms peak at ≤ 1.28× their
+first 16 updates' median and end near their minimum, so it did not bite. (3) Item 199 (b)'s
+endpoint rule (#428): moot, the user chose (a). (4) The draft's source table keeps values beside
+their keys: they are labelled copies for the reader, and `numbers check` covers the keys.
+**After `/challenge-pr` on #442:** `c8po` takes each (n1) arm's root from the pinned reading's
+`ckpt` and checks readability there; X gets no per-recipe multiple; an interrupted raw write is
+tested. `c8po read` re-run into scratch on today's code reproduces the pinned (o) `reading.json`
+but for `code` and the new `deps`. `c8pn_train`'s `hook.json` order and `meta.json` refusal are not
+tested (`train` needs CUDA and the A0 checkpoints), and `READ_DEPS` stays a strict hash: a comment
+edit to a producer refuses until re-pinned, as `c8pn.producers_ok` does.
 
 ## `c8pn`'s harness holes closed (2026-12-02)
 
@@ -222,6 +550,31 @@ Nothing resumes them: all three arms are done. **Still on C8′'s list:** #392's
 divergence hole in the other trainers. The next trainer forked from these should take the done-path
 check into `core/train_guard`, not copy it (finding 3): this one cannot run on the finished arms,
 whose `resume.pt` now refuses the changed code.
+
+## The paper's readiness (2026-12-03)
+
+Blocked 212 (2), after the direction check; tooling and reading, no run, `paper/` not edited.
+
+| item | state |
+|---|---|
+| **Two copies** | Your rewrite (2026-11-09) is in Overleaf and was never committed (line 93 of this file: "its `paper/` commit pending"). Since then the repo's `paper/` grew from 16,421 to 19,830 words (11-14 → 11-26; 9 hunks, 6 of them rewriting existing text, the abstract and §1 included): C4's label in §7 and §1, C4′'s (b) paragraph, C4′ (c), C9's table 2 and §5 "On other models", 6 references. **So the port is a merge of two edited texts, not a patch** (`/challenge-pr` on #445, finding 2). **Nothing can be posted until the two meet, and one copy must be canonical after**, or a third copy follows (as at Blocked 158 and 169 (a)). The repo's additions since your base, as a patch: `git diff b73bb8e HEAD -- trackC_writeup/paper/` (b73bb8e, 11-01, is the last `paper/` commit before your rewrite). Blocked 215 |
+| Build | pdfLaTeX + BibTeX in a scratch copy: 40 pages, no undefined reference or citation, one overfull line (9.2 pt, `main.tex` line 114, the glossary's "Plateau, half-rise, break") |
+| Numbers | `paper_check`: 0 unaccounted (the repo copy; your Overleaf copy is unchecked) |
+| Drafted, not in the text | C8/C8′'s §7 paragraph (`draft-C8-paper.md`, "timing or age"; its four slots are drafted there, not yet in `paper_slots.json`, and its `\citep{?library}` has no entry, so pasting it as is breaks the build's "no undefined citation"). It was **not** put on a branch, as 212 (2) had said: pasting into the repo's copy would widen the two copies' gap; it goes in after 215. Figure 13 (`fig/paper/fig13_grid.pdf`, caption in "Figure 13"; its fourth panel is the share of repulsive directions, 116′ (b), 2026-12-04) |
+| Missing | the author block is empty (`\author{}`, m11); no code-and-data statement (draft below); no limitations or conclusion section (§8 is related work, then the appendices; whether one is needed depends on the venue) |
+| Yours, from Blocked 103 (a) and 158 | m11 (anonymity, the timestamp narrative), m12 (the abstract's density), M3 (iii), the venue, the records' release, posting; whether §7's second C4 paragraph stays |
+
+**Code and data statement, drafted for your cut** (placeholders in ⟨⟩ because anonymity is m11):
+"All code, the pre-registration history and the derived records are at ⟨repository⟩. The numbers
+in this paper were computed from hashed records by `trackC_writeup/numbers.py` and checked
+against them with `paper_check`, which lists any number in the text that no record supports (a
+check against stray numbers, not a proofread). The public checkpoints read are Pythia
+(EleutherAI), its PolyPythias seeds, and Mistral's GPT-2 small runs (Stanford CRFM); the
+`pythia-70m` retrainings (§7) are ours ⟨and are released at ⟨archive⟩ / available on request⟩.
+The forward passes and retraining ran on one consumer GPU (RTX 3080) and a CPU."
+(Corrected after `/challenge-pr` on #445, finding 1: the first draft said every number is
+"rendered from a hashed record", but nothing generated writes into `paper/`, and it called every
+model a public checkpoint.)
 
 ## C8's numbers keyed (2026-12-02)
 
@@ -292,8 +645,8 @@ both falsified.
 
 **What C8′ established.** A large early movement of the weights is enough to set off the transient
 (C8). At the late overshoot's size, an early overshoot leaves more energy violations than a late
-one in every run read, on two data orders (0.8–1.3 per item on `test`, B_K↑'s order; 0.9–1.9 on
-`val`, both orders). That excess is a quarter to a third of the
+one in every run read, on two data orders (0.8–1.3 per item on `test`, B_K↑'s order; 0.6–1.9 on
+`val`, both orders: `c8pn.order1` 0.62–1.14, `c8pn.order2` 0.86–1.93). That excess is a quarter to a third of the
 full overshoot's, and it is not shown to exceed what one re-shuffle of the data order does to the
 count. At equally old steps early is still above on both orders; whether that rules out age rests on two
 assumptions that the read's own counts contradict, post hoc, on B_K↑'s order (§3.97). Which of
@@ -408,8 +761,9 @@ with a larger overshoot, so it shows the read can detect an effect, not that the
 The planted null checks only the sign-flip test's arithmetic. Neither could have caught the above.
 
 **For the row's question.** Timing against age: at steps where early and late are equally old,
-early is still above late on both data orders and both scales, by 0.2–0.6 violations per item
-(a third or less of the full overshoot's control, and under one re-shuffle's three-step range).
+early is still above late on both data orders and both scales, by 0.1–0.6 violations per item
+(`c8po.shared` 0.098–0.621 over both orders, both pairs and the three τ; below the full
+overshoot's control, `c8po.control` 0.90–1.51, and under one re-shuffle's three-step range).
 By the rule fixed before the read, the paper would keep "timing". **The read's own per-state
 counts contradict the assumptions that word rests on, on B_K↑'s order** (above), **so the
 recommended wording stays "timing or age"**, with the shared-step result stated as what it is. A
@@ -471,7 +825,10 @@ contrasts are 0.4–0.8 of R, but R is an interval's end, not a shift: the two r
 shifts are 1.61 (B_K↑ − BKR) and 2.04 (BKD − BKR), and M_R's 1.93 [1.65, 2.23] sits between them.
 So "within" means *not shown to exceed one re-shuffle, and on BKR's order comparable to one*, not
 "less than one". The read arms' own order shifts are smaller (0.05–0.86), and against those the
-contrast is 1–9×; that bar is post hoc, one draw per recipe, and below the same-order re-run
+contrast is 1.3× (M) and 2.2× (M_R) its own early recipe's shift (BKM's 0.86, τ 1e-4). X gets no
+multiple: BKX's shift, 0.22 [0.09, 0.35], is within re-run noise, so the ratio spans ≈ 3–11× over
+its interval (`/challenge-pr` on #442, finding 2). BKL's 0.05, the shared late arm's, is not a
+divisor. The earlier "1–9×" set M_R against BKX's shift (CodeRabbit on #427). That bar is post hoc, one draw per recipe, and below the same-order re-run
 spread for BKX and BKL (finding 2), so it is described only. Across runs: with each order
 one replicate of the contrast, M t = 3.8 and X t = 11 on 1 df (p ≈ 0.16, 0.06; post hoc), so two
 orders do not show "early beats late across runs" at a conventional level, and M and X share BKL,
@@ -570,7 +927,7 @@ interaction (an association; nothing here separates it from other order effects)
 **Which bar "within" means** (`/challenge-pr` on #426, finding 1). R is the order shift of the
 B_K↑ recipe, whose arms count 4–6 per item. The read arms count 0.5–2.5, and each now has its own
 other-order twin: BKM 0.86, BKX 0.22, BKL 0.05. Against those per-recipe shifts, early − late is
-1–9× the shift, not 0.4–0.8 R. The shifts grow with the count, so a multiplicative order effect
+1.3× (M) and 2.2× (M_R) BKM's shift, and no multiple for X (paired as in "C8′ (n1) on one page"), not 0.4–0.8 R. The shifts grow with the count, so a multiplicative order effect
 also accounts for the interaction, with or without the floor. R_n stays as read (R fixed before
 records). The per-recipe shift is a post hoc bar from one draw per recipe, so it is described only.
 
@@ -589,9 +946,10 @@ the close-out). The early-vs-late contrast is 0.2–0.5 of the control's mean. M
 `val` are a first look (D2). The reused S come from c8pm's records, checked on BKL only (8 items).
 
 **Re-run.** Training: `bash Mets_hdd_storage/c8p/n1_u1.sh` (≈ 2.7 GPU-h; checkpoints in
-`Mets_hdd_storage/c8p/n1/`). The read only (export first, so `--out` expands to the data
-directory): `export METS_DATA=<main>/data; python -m trackC_writeup.c8pn read --out
-"$METS_DATA/trackC/c8p/2026-12-02-n1"` (conda `mets` env; CPU, seconds).
+`Mets_hdd_storage/c8p/n1/`). The read only, into a scratch copy (the pinned `2026-12-02-n1/reading.json` is `c8po`'s input
+by hash, and today's code writes a different `code`/`deps`, so never re-read in place):
+`export METS_DATA=<main>/data; S=$(mktemp -d); cp -r "$METS_DATA/trackC/c8p/2026-12-02-n1/." "$S";
+python -m trackC_writeup.c8pn read --out "$S"` (conda `mets` env; CPU, seconds).
 
 ## C8′ (n1) unit 0, the design and code (2026-12-02)
 
@@ -4896,7 +5254,8 @@ finding 4); record `data/trackC/c2grid/2026-10-29/grid.json` (sha256 `815063581c
 | effective rank of the unit tokens (paper E5's quantity) | 25 states | `geometry.json` `effective_rank_normed` | log, one hue |
 | mass near 1, the share of pairs with cosine > 0.9 | 25 states | `ip_mass_near_1` | log, one hue |
 | energy change (E₁(t) − E₁(t−1)) / E₁(t−1) | 24 transitions | `energies.json`, β = 1 | symmetric log, linear inside ±1e-3 (A5's REL_TOL) |
-| Schur ratio log₁₀ ‖T₊₊‖ / ‖T₋₋‖ | 24 blocks | `ov_summary` `schur_cond` | diverging at 0 |
+| Schur ratio log₁₀ ‖T₊₊‖ / ‖T₋₋‖ (drawn to 2026-12-03; in the record) | 24 blocks | `ov_summary` `schur_cond` | diverging at 0 |
+| share of repulsive directions (drawn since 2026-12-04, Blocked 116′ (b)) | 24 blocks | `ov_summary` `frac_repulsive` = d₋ / (d₊ + d₋) | diverging at ½ |
 
 **What it shows (description, read after drawing; leans, not readings):**
 
@@ -4915,10 +5274,69 @@ finding 4); record `data/trackC/c2grid/2026-10-29/grid.json` (sha256 `815063581c
   at 143000. `math-2.md` §3.2: a degeneracy flag, not a condition number, and blind to the blocks'
   coupling. **About half of it is the blocks' sizes** (finding 1, re-computed here): the Frobenius
   norms grow with block dimension, so over the 432 cells log₁₀ `schur_cond` correlates 0.982 with
-  ½ log₁₀(`schur_dim_attract` / `schur_dim_repulse`); with that subtracted, every negative cell
-  stays negative, the range narrows from [−1.10, 0.58] to [−0.79, 0.38] and 47 % of the variance
-  remains. "The repulsive block is larger" is therefore partly a count of repulsive directions.
-- Which quantity each of these two panels should draw is Blocked 116, the user's.
+  ½ log₁₀(`schur_dim_attract` / `schur_dim_repulse`); with that subtracted, every cell beyond
+  ±0.05 keeps its sign (*corrected 2026-12-03*: "every negative cell stays negative" was wrong; 46
+  of 432 cells flip, all within ±0.04: 39 at steps ≤ 128, 7 negative ones at 16000–143000; every
+  block 1–23 at 256–2000 stays negative), the range narrows from [−1.10, 0.58] to [−0.79, 0.38]
+  and 47 % of the variance remains. "The repulsive block is larger" is therefore partly a count of
+  repulsive directions.
+- **Blocked 116 decided 2026-12-03, the user's: (i) (b), (ii) (a); drawn the same day.** The Schur
+  panel now draws the size-corrected ratio (`c2_grid` writes `schur_size_corrected` into a new
+  record, `data/trackC/c2grid/2026-12-03/grid.json`, the 10-29 one untouched; key `lxs.schur_sc`;
+  every other `lxs` value equal, re-read with `--reread`). The energy panel keeps the prompt mean,
+  titled so. `numbers produce` also re-read `repo:core/evalues.py`, changed by #438 since the table
+  was written; no key moved. `.venv` is now Python 3.15 without matplotlib, so the figures are drawn
+  under conda `mets`; only `fig13_grid.pdf` is kept (`fig12_ridge.pdf` differs there in its last
+  digits and is restored), and two draws are byte-equal. **Caption, drafted for the user:** "By
+  depth (rows) and training step (columns, grid order; dashed, the end of warmup) on seed 0, means
+  over the 7 prompts: the unit tokens' effective rank and mass near 1 at the 25 states; the
+  relative change of E₁ at the 24 transitions (symmetric log, linear inside ±10⁻³); and each
+  block's OV Schur ratio, log₁₀ ‖T₊₊‖/‖T₋₋‖ − ½ log₁₀(d₊/d₋) (weights only), only partly
+  corrected for the blocks' sizes: most of its variation still follows the share of repulsive
+  directions. The energy panel is a prompt mean: at step 256 one prompt's drops average out
+  against the others' rises, so the break's first step (V = 19, figure~\ref{fig:fig5_count}) does
+  not show here."
+- **The ½ under-corrects** (`/challenge-pr` on #444, recomputed here from the record's stored
+  block sizes): the drawn ratio still correlates 0.961 with log₁₀(d₊/d₋) (92 % of its variance;
+  the raw's 0.982); the raw's fitted slope on it is 1.52; a coefficient of 1, the i.i.d. full
+  triangle's (`tools/math_checks/schur_size_scaling.py`; ½ is the diagonal-only scaling), still
+  leaves 76 %; `frac_repulsive` (dims) correlates −0.979 with the raw. The panel mostly counts
+  repulsive directions. **What survives every correction:** blocks 1–23 at 256–2000 are negative
+  (100 % at ½ and at 1, 90 % on the fitted residual). So the 10-29 "about half of it is the blocks'
+  sizes" was the ½'s reading, not a measurement, and (b)'s premises ("every sign kept", "removes a
+  known artefact") hold only in part: **Blocked 116 is reopened for the user** (STATE).
+- **Blocked 116′ decided (b) 2026-12-04, the user's: the panel draws `frac_repulsive`; drawn the
+  same day.** The share of each block's 1024 OV eigenvalues with negative real part, which is the
+  Schur split's d₋ / (d₊ + d₋) (`c2_grid` refuses unless equal to 1e-12; equal at all 432 cells).
+  New record `data/trackC/c2grid/2026-12-04/grid.json` (12-03's untouched; code `df4042b4f47d`),
+  key `lxs.frac_rep`; `numbers produce` under `.venv` moved no other key (under conda four keys
+  moved by ≤ 4.4e-16, the known interpreter noise, so the table was written under `.venv`); drawn
+  under conda, two draws byte-equal, `fig12_ridge.pdf` restored. **What it shows** (description):
+  through step 128 every block within 0.012 of ½; at 256, 512, 1000 and 2000 every block 1–23
+  above ½ (the maximum 0.807, block 14 at 2000; block 0 is below ½ at every step from 256); after
+  2000 blocks fall below ½ again: 23 at 4000, 22 and 23 at 8000, and at 143000 ten blocks, mid-depth
+  as well as late (0, 10–12, 15, 16, 19, 21–23; the minimum 0.268, block 22). It correlates −0.979
+  with log₁₀ `schur_cond` (387 of the 423 cells not at exactly ½ agree in sign; 9 at ½).
+  *Corrected 2026-12-04 by `/challenge-pr` on #453 (findings 2, 3): "391 of 432" counted cells at ½
+  as agreeing, and "the late blocks fall" missed block 0 and the mid-depth blocks at 143000.*
+  **Not E2** (finding 1): this is an unweighted count over the eigenvalues of each block's summed
+  OV map; the paper's E2 (appendix D) is, per head, the share of squared eigenvalue mass on positive
+  real parts, median over 384 heads. They disagree in the record: at 1000 E2's median head is
+  wholly repulsive while the median block's count is 0.67; at 512 E2 is half-way down while the
+  count is 0.558; at 143000 the count's median is 0.503 while E2 is back to 0.39 attractive. The
+  repo's own notes call the count the weaker statistic (`p2b_imaginary/head_circuits.py`, citing
+  `MATH_SPECTRAL_OT.md` §3); whether the panel should draw E2's quantity instead is Blocked 116″. **Caption, drafted for the
+  user:** "By depth (rows) and training step (columns, grid order; dashed, the end of warmup) on
+  seed 0: the unit tokens' effective rank and mass near 1 at the 25 states and the relative change
+  of E₁ at the 24 transitions, means over the 7 prompts (the energy change in symmetric log,
+  linear inside ±10⁻³); and, from the weights alone, the share of each block's summed OV map's
+  eigenvalues with negative real part (repulsive directions), an unweighted count unlike E2's
+  mass-weighted per-head share, centred at ½, what a sign-symmetric map such as the initial one
+  gives. The energy panel is a prompt mean: at
+  step 256 one prompt's drops average out against the others' rises, so the break's first step
+  (V = 19, figure~\ref{fig:fig5_count}) does not show here." The Schur ratio's norms (the 12-03
+  caption) are no longer drawn; whether the repulsive block is also *stronger* per direction is
+  not shown by this panel.
 
 **Not established:** anything per prompt (means only); other seeds; that the Schur ratio's swing
 and E₁'s break are related (beside each other on one grid, no test); the figure's place in
@@ -6069,6 +6487,7 @@ ROADMAP row carried it. Inputs read: the one-page closes of A3, A5, S1 and S2 an
 
 ## Corrections received
 
+- 2026-12-06 (C8′ (o′)): "C8′ (o) on one page", Parked 1, and STATE Blocked 199 (c) named A0 at 320 and 384 as "the late arms' own schedule with no overshoot" and said B_K is not. Reversed: every C8′ arm (`meta.json` "rate: peak; c × peak for the window") runs flat at the peak rate from A0's 256 outside its window, as B_K does ("peak flat"); A0 is on its warmup (lr 1.8e-4 at 257). B_K is the twin. 199 was decided (a) before anything ran on A0, so no label moved. Pointer: "C8′ (o′) and (q) on one page".
 - 2026-11-30 (C8′ (j) close-out; scale named after `/challenge-pr` on #402, finding 1): C8′ (h)'s finding 1 and `PROJECT.md` §3.92 ("position matters beyond the step's size", R_size "timing") are weakened, not refuted. BKX, an overshoot at BKL's step on the ratio scale (0.982 × BKL's absolute step, 0.983 × BKM's) right after the branch, reads "none" by rule T on B_K↑'s grid, matched by offset to BKL's, as BKL did. On (h)'s absolute scale BKM (0.999 ×) still reads "timing"; on the ratio scale BKX (1.001 ×) reads "none". So rule T's early/late label flips inside a 1.8 % step band around BKL's size, by one prompt at 304, and whether an early arm *at* BKL's size has a transient depends on the scale. Stales (h)'s card line and §3.92. Pointer: "C8′ (j) on one page", "C8′ (j) unit 1".
 - 2026-11-30 (C8′ (j) U0, `/challenge-pr` on #400, finding 4): C8′ (h)'s close-out kept BKM and BKD (`Mets_hdd_storage/c8p/h/`, 14 GB) because "(j) can branch from them". They hold weights only, with one optimizer state at 384, so nothing branches from them exactly; (j)'s BKX starts from A0's 256 and does not read them. Kept only as (h)'s records' sources; deleting them is the user's call. Pointer: `design-C8pj.md` "Exit condition and budget".
 - 2026-11-15 (training-symmetry §8.4; rewritten after `/challenge-pr` on #354, finding 1): `c6_schedule.lr`, and its restatements in `c4_train.lr_pythia`, `c6_warmup.py` and `tools/math_checks/c6_bands.py`, decay by a cosine *to* `min_lr` over T − W, which is today's NeoX; the released weights' zero-gradient embedding rows read the schedule these runs trained under as max(`min_lr`, peak/2 · (1 + cos(π(i − W)/T))) at λ = 0.0995–0.1001 on every checkpoint from 512 (`pythia-70m`, `pythia-410m`) and 0.0998–0.1007 on `pythia-70m-warmup01` (W 14 300). The two forms agree in the summed rate within 0.01 % to 8000 and 0.11 % to 20 000, and differ by 1.4 % at 64 000 and 6.2 % at 143 000. **What moves:** C6 U0's schedule check reads intervals to 143 000, and its H0 statistic goes from 0.156 to 0.197 against the threshold 0.223, so H0 is still confirmed, with a third of its margin (`python tools/ts_weights.py c6-h0`). **What does not:** C6's, C4's and C4′'s bands and labels, all read at steps ≤ 20 000, and C4's A0 arm to 4000 (the rate differs by under 0.01 % there). The code is left as frozen under its hashes. Pointer: `MATH_TRAINING_SYMMETRY.md` §8.4, `tools/ts_weights.py`.

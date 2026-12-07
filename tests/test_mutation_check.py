@@ -5,6 +5,7 @@ output (the real run needs mutmut and ~40 s; .github/workflows/mutation.yml).
 The check must fail on each thing it exists for, not only pass on the
 committed list (LESSONS.md lesson 2).
 """
+import fnmatch
 import sys
 from pathlib import Path
 
@@ -221,13 +222,25 @@ def test_simulation_helpers_have_no_caller_outside_tests():
                            f"mutants in tools/mutation_accepted.json need a new reason")
 
 
+def _mutated_prefixes():
+    """`core/records.py` -> `core.records.`, from pyproject's only_mutate (read as text: tomllib
+    is 3.11+, and the pure tier also runs on 3.10)."""
+    import re
+    text = (mc.ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    line = re.search(r"^only_mutate\s*=\s*\[(.*)\]\s*$", text, re.M)
+    assert line, "pyproject.toml has no one-line only_mutate"
+    paths = re.findall(r'"([^"]+)\.py"', line.group(1))
+    assert paths, "only_mutate is empty"
+    return tuple(p.replace("/", ".") + "." for p in paths)
+
+
 def test_the_committed_list_is_complete_and_current():
     import json
     accepted = json.loads(mc.ACCEPTED.read_text(encoding="utf-8"))
     assert accepted, "tools/mutation_accepted.json is empty"
     contexts = mc.contexts_for(accepted)
     for name, entry in accepted.items():
-        assert name.startswith(("core.evalues.", "core.adjudication.", "core.nulls.")), name   # pyproject's only_mutate
+        assert name.startswith(_mutated_prefixes()), name           # pyproject's only_mutate
         assert entry["diff"] and entry["why"].strip()
         assert not entry["why"].startswith(("TODO", "RECONFIRM")), name
         # Without mutmut: the code each reason was argued from is unchanged.
@@ -248,3 +261,34 @@ def test_stray_ledger_files(tmp_path):
     assert mc.stray_ledger_files(tmp_path) == []
     (run / "T-OK1.json").write_text("{}")
     assert mc.stray_ledger_files(tmp_path) == ["T-OK1.json"]
+
+
+def test_the_workflow_runs_when_a_mutated_module_or_its_tests_change():
+    """#436 finding 5: mutation.yml's path triggers are kept by hand; a module added to only_mutate
+    but not to them would change without a run. Both trigger lists must cover every mutated file
+    and every selected test file (text read: no yaml dependency in the pure tier)."""
+    import re
+    text = (mc.ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    sel = re.search(r"^pytest_add_cli_args_test_selection\s*=\s*\[(.*?)\]", text, re.M | re.S)
+    assert sel, "pyproject.toml has no pytest_add_cli_args_test_selection"
+    tests = re.findall(r'"([^"]+)"', sel.group(1))
+    modules = [p.replace(".", "/")[:-1] + ".py" for p in _mutated_prefixes()]
+    wf = (mc.ROOT / ".github" / "workflows" / "mutation.yml").read_text(encoding="utf-8")
+    for event in ("pull_request", "push"):
+        block = re.search(rf"^  {event}:\n(.*?)(?=^  \w|\Z)", wf, re.M | re.S)
+        assert block, event
+        globs = re.findall(r'^\s+- "([^"]+)"', block.group(1), re.M)
+        for f in modules + tests:
+            assert any(fnmatch.fnmatch(f, g) for g in globs), f"{event} does not trigger on {f}"
+
+
+def test_write_refuses_a_contaminated_run_before_rewriting(tmp_path, monkeypatch):
+    """CodeRabbit on #435, #441: a stray ledger file can make an accepted survivor read as killed;
+    --write must refuse before it drops that survivor's reason."""
+    listed = tmp_path / "accepted.json"
+    listed.write_text('{"%s": {"diff": [], "context": "", "why": "kept"}}' % M1)
+    monkeypatch.setattr(mc, "ACCEPTED", listed)
+    monkeypatch.setattr(mc, "_mutmut", lambda *a: f"    {M1}: killed\n" if a[0] == "results" else "")
+    monkeypatch.setattr(mc, "stray_ledger_files", lambda *a: ["T-OK1.json"])
+    assert mc.main(["--write"]) == 1
+    assert '"kept"' in listed.read_text()
