@@ -1,0 +1,72 @@
+# Track C — design: C8′ (s1′a) the six MLPs, and (s2″) the Hessian's spectral density
+
+**Opened 2026-12-07** on the user's "continue from state for five hours", after (s1) and (s2) closed
+on #472 (same session, same PR). Claude's pick, the user's to overrule. Tier 1, description with
+placed rules. Two small units carried at (s1)'s and (s2)'s close (ROADMAP §10 45). Code `c8ps3.py`
+(rules in it, tested in `tests/test_trackC_c8ps3.py`). **This design is pushed before any output.**
+
+## (s1′a) the six MLPs as their own partition
+
+(s1) read "concentrated in MLP" by kind and "mixed" by block. Which MLPs? Partition **P_MLP**: groups
+M0 … M5, `gpt_neox.layers.b.mlp.*` (the rest of the model held as each hybrid's base). Same arm,
+twin, states, items, forward path, in/out construction, σ, ν, CIs and **R_loc** as (s1)
+(`c8ps1.read_rules` unchanged). 12 hybrids × 4 states × 256 items (≈ 35 GPU-min).
+
+Checks (a failure makes the read descriptive): the builder (M0 … M5 disjoint, covering every MLP
+parameter once; in(all six) equals (s1)'s in(MLP) state dict exactly); (s1)'s known answer re-run
+through this file (A at 288, 8 items, exact); S_A equal to (p)'s pinned S.
+
+Beside: per-transition excess per hybrid; Σσ against (s1)'s σ_MLP 0.80 (additivity within the MLPs).
+
+**Lean:** "mixed" ≈ 45 % (as by block: each late MLP writes its own transition on an upstream
+stream), "jointly needed" ≈ 35 %, "concentrated" ≈ 10 %.
+
+## (s2″) the Hessian's spectral density at the onsets (the user's saddle-vs-minimum question)
+
+Stochastic Lanczos quadrature on U2's fixed batch (`c8_sharp.hvp_fn`, raw H, float32): one
+Rademacher probe (seed 0), **m = 40 steps with full reorthogonalisation** (vectors kept on the CPU),
+Ritz values θ_i and weights τ_i = (first component of the i-th eigenvector of T)². States: 256; T
+272, 288, 304; E 272, 288; L 304 ((s2)'s saved weights). ≈ 2 GPU-min a state.
+
+Per state: λ_top, λ_bottom; with δ = 0.01 λ_top, **N₋ = Σ τ_i [θ_i < −δ]**, N₊ = Σ τ_i [θ_i > δ],
+and the **negative share ν₋ = N₋ / (N₋ + N₊)** (the non-flat mass that is negative).
+
+**R_saddle** (fixed here), at 272 and at 288: ν₋(E) ≥ 2 ν₋(T) at both → **"the early arm's state is
+more saddle-like"**; ν₋(E) ≤ ½ ν₋(T) at both → **"less saddle-like"**; else **"comparable"**. A
+check failed → descriptive.
+
+Checks: λ_top within 3 % of (s2)'s `power` λ at the same state (100.4, 22.1, 12.8, 11.5, 10.8, 10.6;
+T 304 has none and is not checked); on a planted symmetric matrix of known spectrum (unit test) the
+same code's ν₋ and λ's are recovered.
+
+Beside: every state's Ritz values and weights; ν₋ of the twin from 256 to 304 (does the twin itself
+move from saddle-like to minimum-like?); L's at 304 against T's.
+
+**Lean:** R_saddle "comparable" ≈ 50 %, "less" ≈ 30 % (the early arm is flatter at 272), "more" ≈ 20 %.
+
+**Not established by design:** one probe, 40 steps (the bulk near 0 is not resolved, so δ cuts it;
+a density over the bulk is not read); one batch; one order.
+
+**Exit and budget:** R_loc on P_MLP and R_saddle read; 1 unit for both, with the close-out.
+
+## Worth challenging
+
+1. δ = 1 % of λ_top as the "flat" line, placed; with one probe the weights below it are noise.
+2. One probe: SLQ's weights have variance ∝ 1/probes; ν₋ may move by tens of percent with another.
+3. P_MLP holds attention at the base's: the in(M_b) hybrids test one MLP on the twin's attention.
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #472)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not,
+and no planted null or planted effect was run through (s1′a)'s and (s2″)'s rule before it was fixed (as (p⁗)'s D6,
+#470). The rule's labels are tier 1 descriptions; the checks (builder, known answer, reproduction)
+are the only gates. Retrospective, not a calibration: what the rule can reject is not shown.
+R_saddle's δ is the case #472 round 2's finding 1 met (`LESSONS.md` 6).
+
+## (s2‴) added before its output: ν₋'s probe-to-probe spread at 272 (#472 review 2, finding 1)
+
+Descriptive, no rule. Three more Rademacher probes (seeds 1, 2, 3; `c8ps3s.py slq --seeds 1 2 3 --jobs
+T272 E272`, else as (s2″)) on T 272 and E 272, into `slq_probes.jsonl` beside `slq.jsonl`. Per probe:
+ν₋ at δ = 1 % of λ_top (as (s2″)) and at an **absolute δ = 0.1** (the same cut for both states, ≈ 0.5 %
+and 0.9 % of their λ_top); λ_bottom. Reported: the four probes' values side by side and whether E's ν₋
+is below T's in all four at each δ. 6 × ≈ 4 min. Exit: the table in `status-C.md`; 0.25 unit.

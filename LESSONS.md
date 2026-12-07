@@ -2521,6 +2521,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   the arm's is likely the larger part (the one overshoot pair measured parts by 0.13, the twin pair
   by 0.016). The close-out then wrote "(p″)'s flat was the bar's" on that bar. Rule: **a null for a
   difference re-runs the noisier side of it, or both; name which side's spread the bar holds**.
+- 2026-12-07 (C8′ (s2″), `/challenge-pr` on #472 round 2, finding 1): R_saddle compared a one-probe
+  SLQ share ν₋ beyond a placed cutoff δ = 1 % of λ_top; 68–92 % of each negative mass sat on the one
+  Ritz value nearest −δ, so ν₋ flipped the 272 comparison at δ = 0.5 % and read "less" at 5 %. The
+  close-out still cited it as "if anything, less". Rule: **a placed cutoff on a statistic with one
+  draw gets its sensitivity (two other cutoffs) computed before the reading is worded**. The same
+  three designs cited no `tools.design_preflight` report, the second time after #470 (CodeRabbit).
 
 ## 7. Literature found after the construction was built
 
@@ -2683,6 +2689,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   only the count "1 error(s)", the diagnostic itself was cut off (CodeRabbit on #471); fixed in `17c5133`. A rule written in three places did not hold; a mechanical guard would (a
   `PreToolUse` hook refusing a Bash command that pipes `check.sh` and then commits). Proposed in STATE,
   the user's (it changes `.claude/settings.json`).
+- 2026-12-07 (C8′ (s1) U0): the fifth, in a fresh session with this entry and STATE's Hazards both
+  printed at its start: `check.sh 2>&1 | tail -2 && git add … && git commit … && git push` pushed
+  `e2b3f2c` with a `json-writer` lint error (a multi-line `write_text` whose marker sat on its last
+  line); fixed in `525ac84`; nothing ran on the red code (the `ka` was re-made after). Five instances
+  under the written rule; the hook in STATE's Blocked list is still the user's.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /
@@ -2879,6 +2890,13 @@ the split knew only " · " and line starts, and the dry run's 100-character prev
 Committed so (`e39e900`); restored after `/challenge-pr` on #439. Fixed: split after a closed
 stub's ")* " too, and refuse a move whose text holds a 2–3 digit "NN. **" opener. Rule: **a tool
 that moves text out of the handoff refuses an item it cannot bound, rather than moving too much.**
+2026-12-07 (C8′ (s1)–(s2), #472): the cost row was first taken on the transcript named by the
+background tasks' directory (`78d6c3a8…`), a 12-05 session, and returned #470's row to the digit
+(subagents this session never spawned). This session's transcript was another id (the newest
+`.jsonl` modified in the last minutes). Caught by the subagent line, not by a check. Rule: **take
+the row from the newest-modified transcript and check its first timestamp is this session's start.**
+If another session wrote last (CodeRabbit on #472), pick the transcript that holds a commit hash this
+session just made: `grep -l <hash> ~/.claude/projects/<project>/*.jsonl`.
 
 ## 10. Tangents: interesting findings that hijack the plan
 

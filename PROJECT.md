@@ -3165,6 +3165,51 @@ existed, and its prediction failed.
 
 ---
 
+## 3.117 Track C's C8′ (s1′a), (s2″) closed: the MLP excess needs the arm's early MLPs; the early state's negative curvature is smaller, its shape unread (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s1′a) and (s2″) on one page"** holds the numbers. 70m, the third
+order, the 1.58 early arm. Tier 1; design and code pushed before any output.
+- By MLP, "jointly needed": the arm's MLPs of blocks 0 and 1 are each needed for half of the excess
+  (block 1's marginal, ν 0.51, CI [0.48, 0.55]); none is sufficient (together 0.80, summed alone
+  0.10); the late MLPs write their transitions (block 3's only part of its own).
+- The Hessian's extremes (one SLQ probe): every state read has negative curvature; the early arm's is
+  smaller than the twin's at 272 and 288, mostly because the twin is sharper overall (scaled by
+  λ_top, 0.72× and 0.63×). R_saddle read "comparable", but its share ν₋ moves with the cutoff and is
+  not informative at one probe. Four probes at 272 ((s2‴)) show why: stably over probes, E has less
+  negative share than the twin beyond |θ| 0.1 and more between 0.05 and 0.1; the answer depends on
+  the scale.
+
+---
+
+## 3.116 Track C's C8′ (s2) closed: the twin already alternates at the peak; the early overshoot calms the run during its window, the late one only after (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s2) on one page"** holds the numbers. 70m, the third order;
+re-runs of the twin and the 1.58 arms logging every update's gradient statistics. Tier 1; the
+design and the logging code (the update bit-identical to the trainer's) were pushed before any update.
+- The edge-of-stability picture with a stable twin and a bouncing overshoot does not hold: the twin
+  itself alternates (successive gradients at cos −0.33). Both onsets are past Adam's threshold (λ_P
+  7.6× and 2.5× 38/η), so it cannot give "early"; nor does distance past it predict alternation.
+- Described: the early arm calms (smaller, non-alternating, noise-dominated gradients) while still
+  at 1.58×; the late arm only once its rate drops back. A candidate for "early", not tested; ROADMAP
+  §10 45 (s2′).
+
+---
+
+## 3.115 Track C's C8′ (s1) closed: the early transient's excess is carried by the MLPs, not by attention, and by no single block (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s1) on one page"** holds the numbers. 70m, the third order,
+the 1.58 early arm and its twin; weights patched by group at matched steps, the energy excess re-read
+on `val`'s first 256. Tier 1; the design and the rule were pushed before any hybrid.
+- The arm's MLPs alone put 80 % of the excess into the twin, and the twin's MLPs remove all of it
+  from the arm; the arm's attention (QK or OV) is neither sufficient nor needed. The particle
+  picture ties the energy to attention; the transient's violations are written by the MLPs.
+- No block carries it alone: each of blocks 3–5 writes the violation at its own transition, on an
+  upstream stream that needs the arm's blocks 0–1 and embeddings ("mixed" by the rule). By 352 the
+  arm's OV works against the excess. The MLPs hold 4× the parameters and moved most in absolute
+  terms, so no size-matched control. One arm, one order; ROADMAP §10 45 (s1′).
+
+---
+
 ## 3.114 Track C's C8′ (p⁵) closed: an early overshoot's pair parts more than the twin's (spread ≈ 2×, a late drift); its excess replicates (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p⁵) on one page"** holds the numbers. 70m, the third order;
