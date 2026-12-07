@@ -1359,6 +1359,14 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-06, C8′ (p) (`/challenge-pr` on #469, finding 1): the dose curve's rule read "graded"
+  when the new midpoint dose's S fell between the two bracketing doses' S plus or minus the bar. Those
+  two were already on record (0.53, 2.33), so "graded" covered about 79 % of the possible midpoints,
+  and the label "no threshold" was close to fixed before the run. The transient was present at all
+  four doses, so whether it switches on was not testable on that ladder at all. The write-up said "a
+  size, not a switch" and was reworded. Rule: **when a rule's labels are written with some of its
+  inputs on record, state the share of outcomes each label covers given them, and put the new runs
+  where the open question sits (here, below the lowest dose).**
 - 2026-12-06, C8′ (o″) (`/challenge-pr` on #468, finding 3): the design spent ≈ 1 GPU-h on a twin
   and put 30 % on the label "B_K↑'s order only". By the reader's own identity, raw = D − G_R. The
   raw contrasts on BKR's order were already on record (0.28–0.98 over τ), so that label needed the twin's
@@ -2633,6 +2641,15 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   sides, runs `merge_drops.py`, reads it and pushes before the user merges (finding 2). Not
   done, the user's: a CI check that fails only when a merge drops `docs/cost_log.md` rows
   (finding 3; it would have caught both, without tripping on STATE's intended rewrites).
+- 2026-12-06, a third web-editor resolution (`5d1574f` on #468): the user merged #434 alone,
+  #468 showed as conflicting, and "accept all incoming" took main's side in every conflict. That
+  reverted 9 files (STATE, ROADMAP, the cost log, the state log, `mutation.yml`, `pyproject.toml`,
+  `tools/mutation_accepted.json`, two tests) to pre-stack versions, so CI failed. #434 was already
+  inside #468, and a local merge of #468's tip with main was clean, its tree identical to the tip's.
+  Restored by `7e1272f`, a commit with that tree on top of the editor merge (no force-push). The
+  rule above held only for PRs Claude was told about. What prevents it: **the newest PR is the
+  single merge point, its title says so, and no other PR is merged before it.** Merging an older
+  PR on its own makes GitHub report conflicts that are not real.
 - 2026-11-02 (#305): `./scripts/check.sh | tail -2 && git commit … && git push` committed and
   pushed `aaac0f8` with 2 tests red, because the chain took `tail`'s exit status, not check's.
   Fixed in the next commit (`16e400e`). Rule: run check.sh on its own, or redirect it to a file,

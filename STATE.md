@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (on your "continue from state": C8′ (n2) closed. Earlier today: B7′ (c″); stack → #467; (o′)+(q), (o″). **Overwrite this line.**)
+**Last updated:** 2026-12-06 (on your "continue from state, work for 3hrs": C8′ (p) closed, the dose curve; #468 merged and every merged branch deleted; an overview page. Earlier today: (n2), B7′ (c″), (o′)+(q), (o″). **Overwrite this line.**)
 
 ## What this is
 
@@ -14,15 +14,15 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Holds up | The energy break (128–512) and OV's repulsive turn (1000–2000) on every model read; per-cluster, per-head effects are small (ROADMAP §1) |
 | The product | The paper (`trackC_writeup/paper/`; two copies, 215); venue, posting yours (103 (a)) |
-| Process | Each unit = PR + CodeRabbit; `/challenge-pr` only on substantive PRs (213 (a), 2026-12-05, `CLAUDE.md` Stop 9); **one PR per session, not a stack**: `main`'s checks are strict, so each stacked merge cost an update + ≈ 13 min CI (2026-12-06; the 34-PR stack became #467) |
+| Process | Each unit = PR + CodeRabbit; `/challenge-pr` only on substantive PRs (213 (a), 2026-12-05, `CLAUDE.md` Stop 9); **one PR per session, not a stack**: `main`'s checks are strict, so each stacked merge cost an update + ≈ 13 min CI (2026-12-06); **merge only the newest PR** (`LESSONS.md` 8, 2026-12-06) |
 | Decided 2026-12-05 | No paper focus: research continues, the paper later (214 (c), the user's); the repo's `paper/` is canonical (215 (a)) |
 
 ## Now
 
 | | |
 |---|---|
-| Active | **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (n2), 2026-12-06** (`status-C.md` "C8′ (n2) on one page"; §3.107): on a third data order early's excess over its twin is again above late's (D3 0.40 per item); three orders in sign, size 0.40–1.10. Before: B7′ (c″), C8′ (o″), (o′)+(q) |
+| Active | **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224. Next: 226 (a), (b) or (d) |
+| Last closed | **C8′ (p), 2026-12-06** (226 (c); `status-C.md` "C8′ (p) on one page"; §3.108): the transient is present at every early overshoot read, its size rising steeply without a jump in 1.42–1.58× peak (a switch-on, if any, below 1.42; #469 review). Before: (n2), B7′ (c″), (o″) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -44,19 +44,20 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
-- 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 GPU runs; #465 reviewed). **Recommend D1–D4 (a), D5 (b) (S1's atlas on the toy), D6–D7 (a).** Since (#466, reviewed, findings 1–5 taken): R2's go / no-go goes on the run's own grid; runs 40,000 steps (θ), ≈ 16 GPU-h, ≈ 60 GB; **(i) passes only at 8.84, not the drafted 8.52**, yours; on a turnable transition the gate is open ≥ 20 plus the null ("seen" never binds).
+- 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p); (d) B7′ (d′). **Recommend (b)**, else (a) (ROADMAP §10 44).
+- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), done 12-06; (d) B7′ (d′); new: (p′), (p″) (ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-**#467** is the whole old stack (#433–#466, each reviewed on its own PR) plus a merge of `main`; merging it should mark all 34 merged. **#468** (`claude/c8pop-1206`, stacked on #467: C8′ (o′)+(q), (o″), B7′ (c″), (n2)); merge #467 first, then re-ask CodeRabbit (it skips > 100 files). `../Mets-work` is on `claude/c8pop-1206`, the main tree at `43b48f6`. `./scripts/status.sh` prints CI, smoke, PRs and mergeability.
+#468 merged 2026-12-06 (with it #429–#467); merged branches deleted, GitHub holds only `main`. Open: #469 (`claude/c8pp-1206`, C8′ (p)'s read and close-out). `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
 - Roadmap: `docs/ROADMAP.md` (Tracks A / B / C, §8 Track C candidates, §10 decisions); C2's December target dropped 2026-12-03 (yours).
+- Overview page (2026-12-06; what, why, the warmup thread, what next): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
 - Registry: 52 entries; one adjudication (P-A5, 2026-10-20); P-SCH1–12 are `measurement` rows scored in their notes (5 held, 7 failed); 16 of 52 can carry an e-value (`claims/EVALUABILITY.md`); CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: `core/evalues.py` 427/444, `adjudication.py` 623/640, `nulls.py` 355/367, `records.py` 247/249, `train_guard.py` 205/205; reasons in `tools/mutation_accepted.json`; history in `docs/state_log.md` "Mutation testing, per module". Parked: `populated`'s parent reason (#442).
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
@@ -69,7 +70,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- Stack unmerged: the hook prints `main`'s stale STATE; read the tip's (`LESSONS.md` 1; hook fix yours).
+- While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
 - `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
 - PRs target `main`; confirm a merge with `git merge-base --is-ancestor <tip> origin/main`; after merging main into a branch run `python scripts/merge_drops.py`; resolve conflicts locally, never in GitHub's editor.

@@ -3165,6 +3165,28 @@ existed, and its prediction failed.
 
 ---
 
+## 3.108 Track C's C8′ (p) closed: the transient is present at every early overshoot from 1.42× to 1.58× peak, its size rising steeply without a jump (2026-12-06)
+
+**`trackC_writeup/status-C.md` "C8′ (p) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third data order, one run per dose. Two early arms (1.4640 and 1.58 × peak over
+257–272) were added to (n2)'s ladder, and the rule was pushed before any record.
+- The summed excess over the no-overshoot twin is 0.53, 0.99, 2.33 and 5.00 per item at 1.4227,
+  1.4640, 1.5054 and 1.58 (9.4×, about as (c − 1)^7). Every step clears one re-run's noise (0.19) by
+  2.4× to 14×. The rule reads "graded" and "still rising". The sign-flip p values (≤ 1e-5) cover
+  item sampling within runs only.
+- The rule could barely have read otherwise: its labels were written knowing the two bracketing
+  doses, so "graded" was the outcome for 79 % of the possible midpoints. The transient is present
+  at all four doses, so whether it switches on at some dose is untested; a switch can only sit
+  below 1.4227. The tail grows in proportion to the transient (its share of S is flat).
+- Near the M arm, the early side of every early-versus-late pair since (h), S changes by about 11
+  per unit of factor, so the 1.8 % between the two matching scales (M, X) moves S by about 0.2–0.3
+  against D3 = 0.40. The matching scale matters for Blocked 225 and for (n3).
+(Revised after `/challenge-pr` on #469, findings 1–4.)
+- Not established: the curve below 1.4227, where it must reach 0 (ROADMAP §8 C8′ (p′)); a curve at
+  late timing ((p″)); other orders; 410m.
+
+---
+
 ## 3.107 Track C's C8′ (n2) closed: on a third data order, unseen when the rule was written, early's excess over its twin is again above late's; the size differs between runs (2026-12-06)
 
 **`trackC_writeup/status-C.md` "C8′ (n2) on one page"** holds the numbers. 70m, `val`'s 256 items,
