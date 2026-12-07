@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (r), (r″), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md` "C8′ (r″) on one page"; §3.110–3): early overshoots land on a state ≈ 8× sharper (raw λ 100 at 256, 12.7 at 288) and move the weights ≈ 1.5× farther; with the step fixed the early state still costs 2–11× more loss, with the state fixed the early step costs more: both terms, static; causal test (r′) open. Before: (p⁗), (p‴): late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
+| Last closed | **C8′ (r), (r″), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md` "C8′ (r″) on one page"; §3.110–3): early overshoots land on a state ≈ 8× sharper (raw λ 100 at 256, 12.7 at 288) and move the weights ≈ 1.5× farther; with the step fixed the early state still costs more loss (random directions too, 4–9×); the step term not separated; static; causal test (r′) open. Before: (p⁗), (p‴): late at 1.70× leaves a small excess that replicates (0.18 per item; early 5.00) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user

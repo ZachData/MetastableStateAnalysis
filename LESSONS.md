@@ -3626,6 +3626,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   step, and its normalised excess was above self's. Rule: **a contrast between two cells or
   classes is stated from their numbers side by side (the excess and its room), never from
   which side of a rule's threshold each fell; a first readable step is not an onset**.
+- 2026-12-07 (C8′ (r″), `/challenge-pr` on #471, round 3): the close-out headlined "both state and
+  step contribute" from a beside row the unit's own 2× rule would have read "neither", and two of
+  its ratios divided by one cell (0.040) that a post hoc control later put below a re-run noise
+  step's cost (0.078). The same session had already narrowed two other conclusions after rounds 1
+  and 2. Rule: **a headline comes from the rule's cells; a ratio's denominator is compared with a
+  noise step of the same kind before the ratio is quoted**.
 
 ## 12. Deleted, then needed
 

@@ -3165,15 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
-## 3.113 Track C's C8′ (r″) closed: with the step held fixed the early state still costs 2–11× more loss; with the state fixed the early step costs more too (2026-12-07)
+## 3.113 Track C's C8′ (r″) closed: with the step held fixed the early state still costs more loss, for the arms' displacements and for random ones; the step term is not separated (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (r″) on one page"** holds the numbers. 70m, the third order,
 1.58, U2's fixed batch; each arm's displacement from its twin at +24 applied at both onset states.
 Tier 1; the rule was pushed before any number.
 - The same displacement costs 2.1× (early's) and 10.7× (late's) more loss at 256 than at 288, and the
-  curvature along it is 28× and 4.1× higher: the state term of §3.112 holds with the step fixed.
-- At a fixed state the early displacement costs more than the late one (1.8× at 256, 9× at 288):
-  the step term holds too. Both contribute; this is static, so it names, not tests, a mechanism of
+  curvature along it is 28× and 4.1× higher; post hoc, random directions of the same lengths cost
+  4.4× and 9.0× more at 256. The state term of §3.112 holds with the step fixed, for generic
+  directions too.
+- The step term is not separated: at a fixed state the early displacement costs more only as
+  description, not per unit of squared length at 256, and the late one's cost at 288 sits below a
+  re-run noise step's (`/challenge-pr` on #471, round 3). Static: it names, not tests, a mechanism of
   "early" (the dynamic half of ROADMAP §8 C8′ (r′) stays open).
 
 ---
