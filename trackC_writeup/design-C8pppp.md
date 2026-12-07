@@ -53,6 +53,7 @@ difference on S: B_K↑ − BKD, 0.13 [0.06, 0.19]): **present** = "A above" and
 |---|---|
 | a check failed | descriptive: a check failed, nothing is worded |
 | 1.58 present | late rises with the overshoot's size: present from 1.58 |
+| 1.58 refused | late at 1.58 diverged: not read (R_match the same) |
 | 1.58 not present, 1.70 present | late switches on between 1.58 and 1.70 |
 | 1.58 absent, 1.70 absent | late flat through 1.70 (no excess above one run's noise) |
 | 1.58 absent, 1.70 refused | late flat at 1.58; 1.70 diverged |
@@ -78,7 +79,11 @@ logged loss minus BK_3's over +1–16 and +65–96 from each overshoot's onset, 
 late arms' count at 288 + 24 (= 312, inside no other ladder).
 
 **Seen before this design.** BKL_3's S_L ≈ 0.13 (from (n2)'s D3 and (p)'s S_M); the early curve. The
-bar is (p)'s. The new information is S_L at 1.58 and 1.70.
+bar is (p)'s. The new information is S_L at 1.58 and 1.70. **Before the rules were pushed** (U0, no
+(p″) record or new loss read), the reader's checked path on the seen arms: (n2) and (p) re-derived
+exactly; BKL_3 0.133 per item, "A above" (inside the run) but under the bar, so "absent"; BKd158_3
+5.00, "present"; BKL_3's loss over BK_3's at 289–304 0.097. So "absent" can hold a within-run excess
+smaller than one re-run's noise, as BKL_3's does.
 
 ## Lean (before any (p″) checkpoint)
 
