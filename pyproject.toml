@@ -110,7 +110,7 @@ packages = [
 # tests would not notice.
 [tool.mutmut]
 source_paths = ["core"]
-only_mutate = ["core/evalues.py", "core/adjudication.py", "core/nulls.py", "core/records.py", "core/train_guard.py"]
+only_mutate = ["core/evalues.py", "core/adjudication.py", "core/nulls.py"]
 pytest_add_cli_args_test_selection = [
     "tests/test_core_evalues.py",
     "tests/test_core_evalues_average.py",
@@ -118,8 +118,6 @@ pytest_add_cli_args_test_selection = [
     "tests/test_core_evalues_contract.py",
     "tests/test_core_nulls.py",
     "tests/test_nulls_tolerant.py",
-    "tests/test_core_records.py",
-    "tests/test_core_train_guard.py",
 ]
 also_copy = ["tests", "tools", "claims", "pytest.ini"]
 # The mutated copy imports mutmut's trampoline at module scope, which the

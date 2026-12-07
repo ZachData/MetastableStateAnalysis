@@ -269,6 +269,14 @@
       "-out = np.empty(n_permutations, dtype=np.float64)",
       "+out = np.empty(n_permutations, )"
     ],
+    "context": "d59b58daec0a",
+    "why": "Equivalent for the return value: EProcess uses claim only in summary() and in the message of the duplicate-id error. verify_ledger reads neither: on a duplicate both versions raise, with different text."
+  },
+  "core.nulls.x_label_permutation_null__mutmut_11": {
+    "diff": [
+      "-out = np.empty(n_permutations, dtype=np.float64)",
+      "+out = np.empty(n_permutations, )"
+    ],
     "context": "958420741174",
     "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
   },
@@ -301,32 +309,32 @@
       "-z_str = \"nan\" if np.isnan(z) else f\"{z:.1f}\"",
       "+z_str = \"nan\" if (np.isnan(z)) and False else f\"{z:.1f}\""
     ],
-    "context": "6613a05295e1",
-    "why": "Equivalent: when z is nan the mutant formats it with :.1f, and f'{nan:.1f}' is 'nan', the string the original writes (probed; test_nsigma_verdict pins the nan verdict). Re-read 2026-12-03 after sigma_from_null's refusal and nan percentile: z is still nan on the same inputs, and f'{nan:.1f}' is 'nan' (probed)."
+    "context": "d5f1218c5dfe",
+    "why": "Equivalent: when z is nan the mutant formats it with :.1f, and f'{nan:.1f}' is 'nan', the string the original writes (probed; test_nsigma_verdict pins the nan verdict)."
   },
-  "core.nulls.x_p_from_null__mutmut_95": {
+  "core.nulls.x_p_from_null__mutmut_91": {
     "diff": [
       "-\"at_resolution_floor\": bool(p_value <= resolution + 1e-12),",
       "+\"at_resolution_floor\": bool(p_value < resolution + 1e-12),"
     ],
-    "context": "7ebeccbe4ba6",
-    "why": "Equivalent for every null under 10^12 draws (was mutmut_91 before the 2026-12-03 two-sided centre renumbered it): p and the resolution are (k+1)/(n+1) and 1/(n+1), so either p == resolution (both versions True) or p - resolution >= 1/(n+1) > 1e-12 (both False); `<` and `<=` differ only at p == resolution + 1e-12 exactly (probed at n = 10 and 10^6: p - resolution 0.0909 and 1.0e-6, False both; at the floor True both)."
+    "context": "ba6e4769b3ff",
+    "why": "Equivalent for every null under 10^12 draws: p and the resolution are (k+1)/(n+1) and 1/(n+1), so either p == resolution (both versions True) or p - resolution >= 1/(n+1) > 1e-12 (both False); `<` and `<=` differ only at p == resolution + 1e-12 exactly (probed at n = 10^6)."
   },
   "core.nulls.x_p_from_null_tolerant__mutmut_43": {
     "diff": [
       "-snapped = draws.astype(np.float64, copy=True)",
       "+snapped = draws.astype(None, copy=True)"
     ],
-    "context": "5b6aefedd546",
-    "why": "Equivalent: ndarray.astype(None) converts to float64, the dtype named (probed, from float and int arrays). Re-read 2026-12-03: only p_from_null (the two-sided centre) changed below it; the astype line is unchanged (probed again)."
+    "context": "2c53b8176b4a",
+    "why": "Equivalent: ndarray.astype(None) converts to float64, the dtype named (probed, from float and int arrays)."
   },
   "core.nulls.x_p_from_null_tolerant__mutmut_46": {
     "diff": [
       "-snapped = draws.astype(np.float64, copy=True)",
       "+snapped = draws.astype(np.float64, )"
     ],
-    "context": "5b6aefedd546",
-    "why": "Equivalent: astype's default is copy=True, the value the mutant drops (probed: the result is a new array). test_p_from_null_tolerant_leaves_the_callers_array_alone kills copy=False and copy=None. Re-read 2026-12-03: only p_from_null (the two-sided centre) changed below it; the astype line is unchanged (probed again)."
+    "context": "2c53b8176b4a",
+    "why": "Equivalent: astype's default is copy=True, the value the mutant drops (probed: the result is a new array). test_p_from_null_tolerant_leaves_the_callers_array_alone kills copy=False and copy=None."
   },
   "core.nulls.x_shuffled_dimension_null__mutmut_13": {
     "diff": [
@@ -344,44 +352,12 @@
     "context": "061884fc08e0",
     "why": "Equivalent: np.empty's default dtype is float64, the dtype the mutant drops (probed)."
   },
-  "core.nulls.x_sigma_from_null__mutmut_27": {
+  "core.nulls.x_sigma_from_null__mutmut_22": {
     "diff": [
       "-z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"nan\")",
       "+z_score = float((observed - null_mean) / null_std) if null_std > 1e-9 else float(\"NAN\")"
     ],
-    "context": "4305941232cc",
-    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed; was mutmut_22 before the 2026-12-03 edit renumbered it)."
-  },
-  "core.nulls.x_sigma_from_null__mutmut_42": {
-    "diff": [
-      "-else float(\"nan\"))",
-      "+else float(\"NAN\"))"
-    ],
-    "context": "4305941232cc",
-    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed; was mutmut_40 before the nan-observation guard renumbered it); the percentile's nan when a draw is nan (2026-12-03), pinned by test_sigma_from_null_refuses_empty_and_nan_poisons_the_percentile."
-  },
-  "core.records.x__check__mutmut_41": {
-    "diff": [
-      "-raise RecordRefused(f\"{name!r}: all {len(nums)} values equal {nums[0]!r} (constant); \"",
-      "+raise RecordRefused(f\"{name!r}: all {len(nums)} values equal {nums[1]!r} (constant); \""
-    ],
-    "context": "2b1f5f029d55",
-    "why": "Accepted, not equivalent: the refusal is the same; only the representative value printed differs when equal values have different reprs (probed: [0, 0.0] prints 0 in the original, 0.0 in the mutant; [1, True] counts True as 1, both print 1). Killing it would pin which of the equal values is named. (Was x__check__mutmut_40 before #436's review fixes renumbered it.)"
-  },
-  "core.records.x_write_record__mutmut_62": {
-    "diff": [
-      "-f.write(json.dumps({**obj, \"_populated\": counts}, indent=indent, allow_nan=False,",
-      "+f.write(json.dumps({**obj, \"_populated\": counts}, indent=indent, allow_nan=None,"
-    ],
-    "context": "d8f89b2e93bd",
-    "why": "Equivalent: json treats allow_nan=None as False (probed: json.dumps({nan: 1}, allow_nan=None) raises 'Out of range float values are not JSON compliant'); test_a_nan_key_is_not_written kills allow_nan=True and the dropped argument. (Was x_write_record__mutmut_61 before #436's review fixes renumbered it.)"
-  },
-  "core.evalues.x_average__mutmut_48": {
-    "diff": [
-      "-if any(math.isinf(e) and w > 0.0 for e, w in zip(es, ws)):",
-      "+if any(math.isinf(e) and w > 1.0 for e, w in zip(es, ws)):"
-    ],
-    "context": "83ec7967815e",
-    "why": "Equivalent since #438's cap: the early return for an infinite positive-weight e is a shortcut. Without it (weight in (0, 1] under the mutant) the first sum is inf, `top` is inf, and E = min(inf, second sum) = inf even when the second sum is NaN (w / total underflowing to 0.0 times inf; min returns its first argument when the comparison with NaN is False), so (inf, True), the early return's answer. Probed: average([inf, 1.0], weights=[1e-300, 1e300]) is (inf, True) on both, and 100,000 random inputs give 0 differences. Before the cap this input told them apart (#438's review, finding 2); test_an_infinite_e_with_a_vanishing_weight_still_returns_inf pins the answer."
+    "context": "aae898214060",
+    "why": "Equivalent: float('NAN') is nan, as float('nan') is (probed)."
   }
 }

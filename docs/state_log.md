@@ -44,58 +44,6 @@ Moved earlier (2026-12-02 and 2026-12-03 before the Q&A):
 
 Each item verbatim as it stood in `STATE.md` at `5e8aebf`, in STATE's order; decided items still carrying an open remnant stayed in STATE.
 
-*Moved 2026-12-03, verbatim from `STATE.md` at `9cbf5b3`:*
-
-3. *(Decided 2026-12-03, the user's, in one Q&A: declined, branch protection stays off. Text: `docs/state_log.md`.)*
-
-13. *(Closed 2026-12-03: 2412.09080 is in the main tree's `docs/readings/` (PDF and `arXiv-2412.09080v3` source); this item had been checked only in the worktree. Text: `docs/state_log.md`.)*
-
-39. *(Decided (a), 2026-10-11, the user's: 10.5 ran, Phase 10 is closed (`status-10.md` "The phase on one page (10.5, closed 2026-10-11)"). Closed with it: 26 (left: (d) Stage 2 out of the exit by 37 (c), F13 ran; (e′) ALBERT carried to B0′; (f)'s two R7 items carried to C1), 27 (decided (a), c3x led every re-read row; of `attention-10.md`'s rows A1–A2 dropped as moot, A6 done by F12, A5 carried to Track A (A2), A9 done as F13), 30 (the centred well as a Phase 10 unit: dropped, Phase 10 is closed; 1e's card keeps whether the agreement is more than two proximity groupings agreeing); 34 closed 2026-10-10. Homes: `handoff-10.md` "At close (10.5)".)* *(Remnant closed 2026-12-03, the user's: either reading; both stay stated, §1.44 and §1.45.)*
-
-41. *(Decided (a) 2026-12-03, the user's, in one Q&A: `P-ST1` goes into the first-registration decision (Blocked 7) after its free readability check; `P-AB1` waits for B0, `P-I3` for a dry run and your classification. Text: `docs/state_log.md`.)*
-
-80. *(Decided (a) 2026-12-03, the user's, in one Q&A: the preflight line is in `CLAUDE.md` "Phases and tests". Text: `docs/state_log.md`.)*
-
-115. *(Decided (b) 2026-12-03, the user's, in one Q&A: revise the plant (a sink in every prompt, the two-heavy-prompt arm beside) and add R2's floor of ≥ 2 layers, recorded as placed on seen data; re-gate ≈ 2 h (Claude's, queued). Text: `docs/state_log.md`.)*
-
-116. *(Decided (i) (b), (ii) (a) 2026-12-03, the user's, in one Q&A: the size-corrected Schur ratio; the prompt mean with step 256's caption (Claude's, queued). Text: `docs/state_log.md`.)*
-
-196. *(Decided (ii) (b), 2026-12-02, the user's: the hook prints a digest, #424 (`claude/hook-sections`; CLAUDE.md Start 1 and Stop 1 reworded). **Remnant decided 2026-12-03, the user's: move the old rows out (Claude's, queued).** Was: `/challenge-pr` on #424 found the hooks cap is 10,000 characters (from the docs, not measured), so the digest cuts every long line to a common length (≈ 266 characters today); alternatives: move the 1d / 1e / phase-review rows out ((ii) (a)), a headline-only digest, or several start hooks (a `settings.json` edit). Text: `docs/state_log.md`.)*
-
-199. *(Decided (a) 2026-12-03, the user's, in one Q&A: the paper says "timing or age"; `draft-C8-paper.md` already is. Text: `docs/state_log.md`.)*
-
-208. *(Decided (a) 2026-12-03, the user's, in one Q&A: fix P-AB1's count before it scores (Claude's, queued first). Text: `docs/state_log.md`.)*
-
-*Moved 2026-12-03, verbatim from `STATE.md` at `1b59c2f`:*
-
-179. *(Closed: decided D7 (a), D8 (a), 2026-11-26, the user's; U2b ran. Text: `docs/state_log.md`.)*
-
-187. *(Closed 2026-12-02: P-SCH11's scoring sentence is on `origin/main`, `1045321` (#407). Text: `docs/state_log.md`.)*
-
-185. *(Closed 2026-12-02: (i) P-SCH10's scoring sentence on `origin/main`, `1045321` (#407); (ii) decided 2026-11-30. Text: `docs/state_log.md`.)*
-
-189. *(Closed: decided (a) 2026-11-30, C8′ (j) ran and closed; its remnant, the 5.0 GB `stopped_BKD_c1.5054_pre397review/`, was deleted 2026-11-30 on the user's "Delete it (Recommended)" (`7ed1468`), and 189 was not updated then. Text: `docs/state_log.md`.)*
-
-194. *(Closed 2026-12-02: decided (a), the user's; appended on `claude/registry-psch12-score`, #423, with two digits corrected after its `/challenge-pr` (1.641, 1.422; yours to revert); the reviewer's optional "lower bounds 0.56–1.00" clause is yours. Text: `docs/state_log.md`.)*
-
-195. *(Decided (b), 2026-12-02, the user's: C8′ (n1) opened, row "Now". Text: `docs/state_log.md`.)*
-
-197. *(Decided (b), 2026-12-02, the user's: C8′ (o) ran and closed; what follows is 199. Text: `docs/state_log.md`.)*
-
-205. *(Decided (a) 2026-12-03 on the user's delegation ("continue from state"); text: `docs/state_log.md`.)* 206. *(Decided (a) 2026-12-03 on the user's delegation; text: `docs/state_log.md`.)* 207. *(Decided (a) 2026-12-03 on the user's delegation; text: `docs/state_log.md`.)* 209. *(Decided (b) 2026-12-03 on the user's delegation; text: `docs/state_log.md`. Its first find, a defect, was fixed first: `PROJECT.md` §3.99.)*
-
-*Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran: the two `evalues` fixes, STATE's mutation line), verbatim:*
-
-207. **After the p-value copies: what next?** (ROADMAP §10 item 33; proposed 2026-12-03.) The copies agree with `core.nulls` except P-AB1's (Blocked 208); 206 (b), routing them, has no further finding behind it. (a) **The parked `core/evalues.py` defects** (`average`'s overflow: `w / total` first; `required_p_for_rejection(nan)` refuses), with your two `evalues` items ("Where things stand") answered first or left as they are. (b) Run `tests/test_pvalue_copies.py` inside mutation testing (needs `p7_motifs` copied into `mutants/`), so a mutant of `core/nulls.py` is also judged by the registered gates' identities. (c) Your §10 items 3, 6, 7, and Blocked 199 (the paper's word), and 208. **Recommended: (c)'s 199 and 208 first** (the paper is two weeks out; 208 before P-AB1 is scored), **then (a)** for Claude: two known defects in the module every e-value goes through, each a one-line fix with a test.
-
-*Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran: `tests/test_pvalue_copies.py`, STATE's mutation line), verbatim:*
-
-206. **After the guards' mutants: what next?** (ROADMAP §10 item 32; proposed 2026-12-03.) (a) **Test each p-value copy against `core.nulls`, editing none** (205 (e) without moving a registered gate's code hash): for P-I5 (`p_i5_gate.py`), P-ST1 (`steering_gate.p_from_distribution`), CLAIM-B / P-I1 (`changepoint_colocation`) and CLAIM-C's calibration, a pure test that each returns `p_from_null`'s p on shared inputs, or names where it differs and why. (b) 205 (e) as written: route the copies through `core/nulls.py` (moves pinned hashes; each needs unchanged outputs shown). (c) The parked `core/evalues.py` defects (`average`'s overflow, `required_p_for_rejection(nan)`), with your two `evalues` items ("Where things stand"). (d) Your §10 items 3, 6, 7, and Blocked 199 (the paper's word). **Recommended: (d)'s 199 first** (the paper is two weeks out), **then (a)** for Claude: it finds out whether the registry's p-values agree with the tested module without touching a registered gate; (b) only if (a) finds a disagreement.
-
-*Moved 2026-12-03 (taken (a) on the user's "continue from state"; ran (the guards), STATE "Where things stand", the mutation line), verbatim:*
-
-205. **After the nulls' mutants: what next?** (ROADMAP §10 item 31; proposed 2026-12-02.) `core/evalues.py`, `core/adjudication.py` and `core/nulls.py` are now under mutation testing; **that is not every registered p-value** (`/challenge-pr` on #434, finding 2): P-I5 (`p7_motifs/p_i5_gate.py`), P-ST1 (`p7_motifs/steering_gate.py` `p_from_distribution`), CLAIM-B and P-I1 (`core/changepoint_colocation.py`) and `tools/calibrate_claim_c_homogeneity.py` compute theirs with their own copies, and P-A5's recorded adjudication is an exact binomial. (a) `core/records.py` (the refuse-on-empty writer every new runner uses; LESSONS 2) and `core/train_guard.py` (a refused run stays refused) under mutation testing: the two guards the last month added. (b) The two `core/evalues.py` items still yours ("Where things stand"). (c) (p), the dose curve. (d) Your §10 items 3, 6, 7, and Blocked 199 (the paper's word). (e) Route those copies through `core/nulls.py` (or test each against it), so mutation testing covers the p-values the registry actually uses (#434's reviewer's lean). **Recommended: (d)'s 199 first** (the paper is two weeks out and its C8 paragraph waits on it), **then (a)** for Claude: (a) guards every new run; (e) touches registered gates, each needing unchanged outputs shown.
-
 *Moved 2026-12-02 (taken (a) on the user's "continue on whatever's next"; ran (the nulls), STATE "Where things stand", the mutation line), verbatim:*
 
 204. **After adjudication's mutants: what next?** (ROADMAP §10 item 30; proposed 2026-12-02.) (a) `core/nulls.py` under mutation testing (the next module on the line; the nulls every registered p-value rests on). (b) The two `core/evalues.py` items still yours ("Where things stand": `EProcess.from_record` without a production caller; `verify_ledger` never comparing a record's alpha with the registry's), now that adjudication's tests are tight enough to pin either change. (c) (p), the dose curve. (d) Your §10 items 3, 6, 7. **Recommended: (a)**; (b) needs your call on each before code.
@@ -620,25 +568,7 @@ plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree; 315 GB free (2026-1
 
 ## Last updated, entries overwritten in STATE (newest first)
 
-**Last updated:** 2026-12-04 (B7′ unit 1b's gate passes every arm; #454's review: 217. **Overwrite this line.**)
-
-**Last updated:** 2026-12-04 (212 (10): `p_value_p_t1` refuses unscanned heads, naming them. **Overwrite this line.**)
-
-**Last updated:** 2026-12-04 (212 (9): the ledger replays through `EProcess.from_record`; `verify_ledger` checks each record's alpha. **Overwrite this line.**)
-
-**Last updated:** 2026-12-04 (212 (6): P-ST1's readability (`PROJECT.md` §3.101); Blocked 7. **Overwrite this line.**)
-
-**Last updated:** 2026-12-04 (212 (8): tie-share refusal; P-I1 INSUFFICIENT, no p (`PROJECT.md` §3.100). **Overwrite this line.**)
-
-**Last updated:** 2026-12-03 (**Figure 13 redrawn** (Blocked 116 (i) (b), (ii) (a); `claude/fig13-1203`, stacked on #443): the size-corrected Schur ratio, the energy panel titled a prompt mean, a caption drafted (`status-C.md` "Figure 13"). **Overwrite this line.**)
-
-**Last updated:** 2026-12-03 (**STATE rewritten**, `claude/state-1203`, #443: 39.5 → < 9 kB, capped by lint so the start hook prints it whole once merged; old text verbatim in `docs/state_log.md`; a direction check; 212 reordered; 213, 214 proposed. **Overwrite this line.**)
-
-**Last updated:** 2026-12-03 (**Your answers to 19 Blocked questions recorded** (`claude/decisions-1203`, stacked on #440): 2, 3, 4, 5, 6, 12, 13, 41, 80, 115, 116, 199, 208, 211 decided (verbatim texts to `docs/state_log.md`), remnants of 39, 40, 196, 210 (c) and the two `evalues` items; the preflight rule is in `CLAUDE.md`; Claude's queue is Blocked 212. Before it: #440 (record schemas, 551 mutants left), #439 (the pairing arm's ties, §3.99). **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
-
 **Last updated:** 2026-12-02 (**`core/nulls.py` under mutation testing** (`claude/mutation-nulls`, stacked on #433; Blocked 204 (a); 205 new). Before it, **`core/adjudication.py` under mutation testing** (#433, stacked on #432; Blocked 203 (a); count on the mutation line below; 204 new). Before it, **`c8pn`'s harness holes closed** (#432, stacked on #431; Blocked 202 (a); 203 new). Before it, **C8's paragraph ready for `paper_check`** (#431, stacked on #430; Blocked 201 (a): the 1.8 % band keyed, four `paper_slots.json` entries drafted; 202 new). Before it, **C8's numbers keyed** (#430, stacked on #429; Blocked 200 (a), on your "continue on whatever's next"): 19 C8′ keys and 5 claims in `trackC_writeup/numbers.py`, `numbers.json` produced (py3.14; no key moved); `draft-C8-paper.md`'s numbers mapped to keys, "0.9–1.9" restored; Blocked 201 new. Earlier today: C8′ closed (#429), C8′ (o) (#428), (n1) (#426, #427), #422–#425. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
-
-**Last updated:** 2026-12-02 (**C8′ (n1) closed** (`claude/c8pn-close`, #427, stacked on #426; writing only; `/challenge-pr` accept with changes, findings 1–5 taken): two findings and five Parked items in `status-C.md` "C8′ (n1) on one page"; `PROJECT.md` §3.96; Blocked 197 revised (its (a) had proposed C4′ (e), closed 2026-11-23); #426's CodeRabbit findings answered (docs fixed here, code holes to C8′'s harness list). Earlier today: (n1) U0 + U1 (#426), #422–#425. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
 **Last updated:** 2026-12-02 (**C8′ (n1) U1 read** (`claude/c8pn-u0`): BKM, BKX, BKL re-trained on BKR's data order, read on `val`: **"early above late on both data orders"**, every pair within R (0.86–1.93 per item against 2.32; control 4.07); the lean (≈ 60 %) said so; close-out next. Also this session: #422 rule 11 tightened (#421's findings), #423 P-SCH12's scoring sentence (194 (a)), #424 the hook's digest (196 (ii) (b)); review page https://claude.ai/artifact/VUeb8UFjdwipUEowkLQ5tN; Blocked 197 new. **Overwrite this line; do not prepend** (`LESSONS.md` 9). Older entries: `docs/state_log.md`.)
 
