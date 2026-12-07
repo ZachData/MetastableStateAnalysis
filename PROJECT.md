@@ -3165,6 +3165,93 @@ existed, and its prediction failed.
 
 ---
 
+## 3.114 Track C's C8′ (p⁵) closed: an early overshoot's pair parts more than the twin's (spread ≈ 2×, a late drift); its excess replicates (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p⁵) on one page"** holds the numbers. 70m, the third order;
+BKM_3 (1.4227 early) re-run with the same code. Tier 1; rules pushed before any record.
+- The early arm and its re-run part by a bar of 0.148 per item against the twin's 0.031 at the same
+  steps: a spread ≈ 2.2× the twin's plus a mean shift (0.078, one pair) that sits at the last
+  offset (step 352) only; the loss logs part from 289, not at the overshoot. BKM_3's excess
+  replicates (0.53, 0.61), so (n2)'s D3 holds with either run.
+- B_K↑ − BKD's 0.19 bar is plausibly mostly this early-overshoot run noise. A dose below 1.4227 has
+  its own spread, between 0.031 and 0.148; (p′) should measure it (`/challenge-pr` on #471, round 4).
+
+---
+
+## 3.113 Track C's C8′ (r″) closed: with the step held fixed the early state still costs more loss, for the arms' displacements and for random ones; the step term is not separated (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (r″) on one page"** holds the numbers. 70m, the third order,
+1.58, U2's fixed batch; each arm's displacement from its twin at +24 applied at both onset states.
+Tier 1; the rule was pushed before any number.
+- The same displacement costs 2.1× (early's) and 10.7× (late's) more loss at 256 than at 288, and the
+  curvature along it is 28× and 4.1× higher; post hoc, random directions of the same lengths cost
+  4.4× and 9.0× more at 256. The state term of §3.112 holds with the step fixed, for generic
+  directions too.
+- The step term is not separated: at a fixed state the early displacement costs more only as
+  description, not per unit of squared length at 256, and the late one's cost at 288 sits below a
+  re-run noise step's (`/challenge-pr` on #471, round 3). Static: it names, not tests, a mechanism of
+  "early" (the dynamic half of ROADMAP §8 C8′ (r′) stays open).
+
+---
+
+## 3.112 Track C's C8′ (r) closed: the state every early overshoot lands on is ≈ 8× sharper than the late ones', and the same factor moves the weights ≈ 1.5× farther early (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (r) on one page"** holds the numbers. 70m, the third order, raw
+λ on U2's fixed batch by U2's instrument (its known answer reproduced), weight distances on saved
+states. Tier 1, description; the rule was pushed before any number.
+- Raw λ is 100.4 at 256 (A0's state, trained at its warmup rate; every early arm starts there),
+  20.2 at 280 and 12.7 at 288 and 304: the peak rate flattens the state fivefold in 24 updates, then
+  it holds. Early overshoots land on a state ≈ 8× sharper than late ones.
+- At the same factor the arm ends ≈ 1.5–1.65× farther from its twin in weights early than late
+  (the rule's cell 1.52, at its 1.5 threshold); a same-code re-run's distance is far smaller early
+  (0.1–0.4) than late (3–6).
+- Both terms of a quadratic loss response are larger early; ½ λ d² is 18× larger, an upper bound
+  beside the observed 7× in the loss. A candidate mechanism of "early" (the restart lands on a state
+  tuned to a lower rate), consistent with (o″)'s "early relative to the restart"; not tested causally
+  (ROADMAP §8 C8′ (r′)).
+
+---
+
+## 3.111 Track C's C8′ (p⁗) closed: a late overshoot at 1.70× leaves a small excess that replicates in a second run of the arm (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p⁗) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third order. BKLd170_3 was re-run with its own trainer; the rule was pushed before any
+record.
+- The two runs' excess over the twin is 0.176 and 0.184 per item, each above both runs' spread
+  (the arm pair differs by 0.008 [−0.043, 0.059], the twin pair by 0.016 [−0.035, 0.066]). So late
+  at 1.70× is small (2–4 % of early's at 1.58×) but not zero, and §3.109's "flat" is withdrawn there.
+- A **late** overshoot leaves a run parting from its re-run comparably to an unperturbed run (0.008
+  against 0.016; both bars mostly the item CI's width). An **early** overshoot may not: B_K↑ − BKD
+  (0.13) sits far above the twin's early-step difference (0.000), so the overshoot stays among the
+  explanations of the 0.19 bar's size, with the save-and-resume and the order (`/challenge-pr` on
+  #471, round 2).
+- Not established: whether late's excess grows with the factor (1.58 reads 0.09, absent); whether it
+  is the same thing as early's transient; other orders; 410m.
+
+---
+
+## 3.110 Track C's C8′ (p‴) closed: a same-code re-run of the twin moves the late statistic by 0.016 per item; against that bar late overshoots at 1.5054 and 1.70× carry a small excess (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p‴) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third data order, one re-run. BK_3, the twin every late arm is read against, was re-run
+from 256 to 384 by its own module unchanged; the rule was pushed before any record.
+- The re-run differs from BK_3 by 0.016 [−0.035, 0.066] per item at the late steps and 0.000 at the
+  early ones, though its loss parts from 258. The bar (p) and (p″) used, 0.19, came from B_K↑ − BKD,
+  an overshoot pair with a save-and-resume at 272; which of those (or the order) makes it larger is
+  not separated.
+- Against the twin's late-step bar (0.066) late at 1.5054 (0.13) and 1.70 (0.18) carries a small
+  excess and 1.58 (0.09) does not; the frozen rule's "otherwise" row applies, a list, not a sentence.
+  So §3.109's "late flat through 1.70" does not hold against the twin's spread; the arms' own
+  re-run spread, likely larger after an overshoot, is unmeasured (`status-C.md` Corrections,
+  2026-12-07; `/challenge-pr` on #471). The bar is mostly the item CI's width.
+- Described: late's excess is 2–4 % of early's at 1.58 (0.13, 0.09, 0.18 at 1.5054, 1.58, 1.70;
+  overlapping CIs, so its trend in the factor is open), where early's rises ≈ 9× from 1.4227 to 1.58. Early − late at 1.58 (4.91) stands.
+- Not established: whether an overshoot arm parts from its own re-run by more (a BKLd170_3 re-run is
+  ROADMAP §8 C8′ (p⁗)); whether late's small excess is the same thing as early's transient; other
+  orders; 410m.
+
+---
+
 ## 3.109 Track C's C8′ (p″) closed: late overshoots at 1.5054, 1.58 and 1.70× peak leave no excess above one run's noise, where early at 1.58× leaves 5.00 per item; late steps move the loss ≈ 7× less (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p″) on one page"** holds the numbers. 70m, `val`'s 256 items,

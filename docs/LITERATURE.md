@@ -125,6 +125,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | Track N | `docs/lit-N.md` | Scan 2026-11-08, before N1's design |
 | Track C, C8 | `trackC_writeup/lit-C8.md` | Scan 2026-11-27, every row [S]: 2312.16903, 2309.14322, 2504.02507, 2502.02732, 2508.12837, 2506.13688, 1908.03265, 1910.04209 (§1, loss and grad-norm spikes); 2207.14484 (§2, adaptive EoS); 2402.11004 (§3); 2509.23024, 2602.15997 (§4). Findings and verdicts live there |
 | Track C, C8′ | `trackC_writeup/lit-C8p.md` | Scan 2026-11-30, before C8′ (a)+(b)'s design froze, snippets only: 2506.04805, 2606.00888, 2304.09871 (the overshoot's timing); 2509.26643, 2510.24963, 2511.16893 (the unigram stage's depth). Addendum before C8′ (h)'s design froze: 2406.09405, 2110.04369, 2308.04014, 2403.08763, 2511.16893 (timing against size). Addendum before C8′ (j)'s design froze: 2308.04014, 2606.00888, 2503.02844 (re-warming), 2601.07524 (a detector against its threshold) |
+| Track C, C8′ (s) | `trackC_writeup/lit-C8s.md` | Scan 2026-12-07, snippets only, nothing frozen on it: 2406.09405, 2207.14484, 2003.02218, 2410.23922 (the optimizer and the threshold); 2402.02364, 2410.02984, 2507.21449, 2606.22389, 2402.03698 (the LLC): all scanned before (lit-C4pdf, lit-C4pc, lit-C8, lit-T, lit-C2), re-read against C8′'s dose curves; new: 2501.17745 |
 
 Each file has the same shape: what the phase rests on → finding-by-finding verdicts →
 what survives → directions to grow → a verification queue → the search log.

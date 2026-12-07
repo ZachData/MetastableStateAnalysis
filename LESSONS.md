@@ -2515,6 +2515,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   already shows it downstream of timing (a mediator, not a confound). Rule: **before a design
   freezes, write what each outcome would mean against every quantity already read on the same
   arms; an outcome that the seen numbers already explain is not a test**.
+- 2026-12-07 (C8′ (p‴), `/challenge-pr` on #471, finding 1): the null re-ran the **twin** (an
+  unperturbed run) to set a bar for **arms** that went through an overshoot, and D2 rejected an arm
+  re-run because "every late S subtracts the twin". But S = arm − twin carries both runs' noise, and
+  the arm's is likely the larger part (the one overshoot pair measured parts by 0.13, the twin pair
+  by 0.016). The close-out then wrote "(p″)'s flat was the bar's" on that bar. Rule: **a null for a
+  difference re-runs the noisier side of it, or both; name which side's spread the bar holds**.
 
 ## 7. Literature found after the construction was built
 
@@ -2612,6 +2618,12 @@ branches' loss peaks, the session relayed them to the user, and the first commit
 D2 (b) choice now is (`/challenge-pr` on #373, finding 1). Rule: when a reading is ordered
 before a unit's outputs, the runner's brief says which logged numbers to leave out of its report
 (here: losses past the first step), and the status file records only run health.
+- 2026-12-07 (#471's session, answering the user's "have we considered the optimizer?"): Claude
+  told the user the literature ledger had none of the warmup/Adam papers, from a grep of
+  `docs/lit_ledger.md` for author names; the ledger keys on arXiv ids, and 2406.09405, 2207.14484,
+  2410.23922, 2606.22389 were in four earlier scans (`check.sh`'s ledger check showed it). Corrected
+  to the user the same hour. Rule: **"we have not read X" is checked by its arXiv id in
+  `docs/lit_ledger.md`, never by a name**.
 
 **The rule now.** Scan when a phase opens (before `design-N.md` freezes) and
 before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate it).
@@ -2666,6 +2678,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
 - 2026-12-06 (B7′ (c″), on #468's branch): the same pipe again, `check.sh | tail -1 && git commit`,
   pushed `bca6a3f` with STATE.md over its 8800-byte cap; fixed in `d65f9eb`. Third instance: the
   rule lives here and in STATE's Hazards, and was still not followed in a long session.
+- 2026-12-07 (C8′ (p‴) U0): the fourth instance, early in a fresh session: `check.sh 2>&1 | tail -3
+  && … git commit` pushed `2f11653` with a new test file lacking its tier marker; the tail showed
+  only the count "1 error(s)", the diagnostic itself was cut off (CodeRabbit on #471); fixed in `17c5133`. A rule written in three places did not hold; a mechanical guard would (a
+  `PreToolUse` hook refusing a Bash command that pipes `check.sh` and then commits). Proposed in STATE,
+  the user's (it changes `.claude/settings.json`).
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /
@@ -3615,6 +3632,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   step, and its normalised excess was above self's. Rule: **a contrast between two cells or
   classes is stated from their numbers side by side (the excess and its room), never from
   which side of a rule's threshold each fell; a first readable step is not an onset**.
+- 2026-12-07 (C8′ (r″), `/challenge-pr` on #471, round 3): the close-out headlined "both state and
+  step contribute" from a beside row the unit's own 2× rule would have read "neither", and two of
+  its ratios divided by one cell (0.040) that a post hoc control later put below a re-run noise
+  step's cost (0.078). The same session had already narrowed two other conclusions after rounds 1
+  and 2. Rule: **a headline comes from the rule's cells; a ratio's denominator is compared with a
+  noise step of the same kind before the ratio is quoted**.
 
 ## 12. Deleted, then needed
 
