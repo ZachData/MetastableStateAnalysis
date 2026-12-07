@@ -3165,6 +3165,23 @@ existed, and its prediction failed.
 
 ---
 
+## 3.109 Track C's C8′ (p″) closed: a late overshoot up to 1.70× peak leaves no excess above one run's noise, where early at 1.58× leaves 5.00 per item; the same factor moves the loss ≈ 7× less late (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p″) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third data order, one run per dose. Two late arms (1.58 and 1.70 × peak over 289–304)
+were added beside BKL_3 (1.5054); the rule was pushed before any record.
+- The late excess over the twin is 0.13, 0.09 and 0.18 per item at 1.5054, 1.58 and 1.70, each under
+  one re-run's noise (0.19), so the rule reads "late flat through 1.70". At 1.70 it is 0.014 under
+  the bar and separated from 0 within the run, so a small late transient is not excluded.
+- At the same factor (1.58) early's excess is 5.00 and late's 0.09 (early − late 4.91 per item).
+- Post hoc, from the logged losses: the same factor disturbs the loss about 7× less late (0.12
+  against 0.85 over +1–16), and every late arm sits below every early arm on that scale. So
+  "timing" and "how much the step moves the loss" are not separated; the paper's word stays Blocked
+  225.
+- Not established: a loss-matched early arm (ROADMAP §8 C8′ (p′), re-aimed); other orders; 410m.
+
+---
+
 ## 3.108 Track C's C8′ (p) closed: the transient is present at every early overshoot from 1.42× to 1.58× peak, its size rising steeply without a jump (2026-12-06)
 
 **`trackC_writeup/status-C.md` "C8′ (p) on one page"** holds the numbers. 70m, `val`'s 256 items,
