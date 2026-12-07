@@ -293,16 +293,53 @@ def read(a) -> int:
     return 0
 
 
+def split_probs(a) -> int:
+    """(s1)'s design check 3 as written: block 0's attention *probabilities* for one item at 288.
+    (s1)'s `ka` compared the fused qkv projection outputs instead (CodeRabbit on #472): its equalities
+    imply these, its "in(QK) differs" does not (a joint sign flip of q and k leaves q·kᵀ). Beside (s1)."""
+    import torch
+    from trackC_writeup import c8pm as cm
+    torch_, device, tok, cr = cm._setup()
+    A, B = s1._sd(s1.A_ROOT, s1.KA_STATE), s1._sd(s1.B_ROOT, s1.KA_STATE)
+    keys = [k for k in A if s1.where_safe(k)]
+    spM = s1.spec("M", keys)
+    model = s1._model(device)
+    model.config._attn_implementation = "eager"
+    for blk in model.gpt_neox.layers:
+        blk.attention.config._attn_implementation = "eager"
+    enc = tok(s1._items()[0].text, return_tensors="pt", truncation=True, max_length=512)
+    pr = {}
+    for name, sd in (("B", B), ("A", A), ("in_OV", s1.hybrid(B, A, spM["OV"])), ("in_QK", s1.hybrid(B, A, spM["QK"])),
+                     ("out_OV", s1.hybrid(A, B, spM["OV"]))):
+        s1._load(model, sd)
+        with torch.no_grad():
+            o = model(**{k: v.to(device) for k, v in enc.items()}, output_attentions=True)
+        if o.attentions is None or o.attentions[0] is None:
+            raise C8ps3Refused("no attention probabilities returned")
+        pr[name] = o.attentions[0][0].float().cpu()
+    d = lambda x, y: float((pr[x] - pr[y]).abs().max())
+    res = {"in_OV_equals_B": d("in_OV", "B") == 0.0, "in_QK_differs_B": d("in_QK", "B") > 1e-4,
+           "out_OV_equals_A": d("out_OV", "A") == 0.0,
+           "max_abs": {"in_OV_B": d("in_OV", "B"), "in_QK_B": d("in_QK", "B"), "out_OV_A": d("out_OV", "A"),
+                       "A_B": d("A", "B")}}
+    rec = {"code": code_sha(), "state": s1.KA_STATE, "item": s1._items()[0].key, "block": 0, **res,
+           "pass": res["in_OV_equals_B"] and res["in_QK_differs_B"] and res["out_OV_equals_A"]}
+    out = Path(a.out)
+    (out / "split_probs.json").write_text(json.dumps(rec) + "\n")  # json-writer: one check, read by the status line
+    print(json.dumps(rec))
+    return 0
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(prog="c8ps3")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for n in ("records", "slq", "read"):
+    for n in ("records", "slq", "read", "split_probs"):
         q = sub.add_parser(n)
         q.add_argument("--out", required=True)
         if n == "read":
             q.add_argument("--slq")
     a = ap.parse_args(argv)
-    return {"records": records, "slq": slq, "read": read}[a.cmd](a)
+    return {"records": records, "slq": slq, "read": read, "split_probs": split_probs}[a.cmd](a)
 
 
 if __name__ == "__main__":

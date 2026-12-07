@@ -98,3 +98,10 @@ it is carried at s, not how it got there); other arms, doses, orders; interactio
    path; a group can look "needed" because its partner groups were co-adapted to it (out(G) is then
    off-distribution). The in/out pair is the usual guard; neither direction alone is read.
 5. **LayerNorm gains as their own group** in P_M, rather than with the block's attention or MLP.
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #472)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not,
+and no planted null or planted effect was run through (s1)'s rule before it was fixed (as (p⁗)'s D6,
+#470). The rule's labels are tier 1 descriptions; the checks (builder, known answer, reproduction)
+are the only gates. Retrospective, not a calibration: what the rule can reject is not shown.

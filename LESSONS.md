@@ -2525,7 +2525,8 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   SLQ share ν₋ beyond a placed cutoff δ = 1 % of λ_top; 68–92 % of each negative mass sat on the one
   Ritz value nearest −δ, so ν₋ flipped the 272 comparison at δ = 0.5 % and read "less" at 5 %. The
   close-out still cited it as "if anything, less". Rule: **a placed cutoff on a statistic with one
-  draw gets its sensitivity (two other cutoffs) computed before the reading is worded**.
+  draw gets its sensitivity (two other cutoffs) computed before the reading is worded**. The same
+  three designs cited no `tools.design_preflight` report, the second time after #470 (CodeRabbit).
 
 ## 7. Literature found after the construction was built
 
@@ -2894,6 +2895,8 @@ background tasks' directory (`78d6c3a8…`), a 12-05 session, and returned #470'
 (subagents this session never spawned). This session's transcript was another id (the newest
 `.jsonl` modified in the last minutes). Caught by the subagent line, not by a check. Rule: **take
 the row from the newest-modified transcript and check its first timestamp is this session's start.**
+If another session wrote last (CodeRabbit on #472), pick the transcript that holds a commit hash this
+session just made: `grep -l <hash> ~/.claude/projects/<project>/*.jsonl`.
 
 ## 10. Tangents: interesting findings that hijack the plan
 

@@ -99,4 +99,13 @@ values of `power`, not stochastic Lanczos quadrature: left for a later unit if t
    `core/train_guard`" is not done here; this file imports `c8pn_train.first_bad` and
    `finish_if_done` unchanged, as `c8pn2_train` does.
 5. **The bottom Ritz value as the "saddle" reading:** `power`'s bottom value after ≈ 10–15 Lanczos
-   steps is a rough lower bound on λ_min, not converged; it is described only.
+   steps is a rough lower bound on λ_min, not converged; it is described only. *(Corrected after the read,
+   CodeRabbit on #472: the smallest Ritz value is an **upper** bound on λ_min; unconverged, it cannot
+   exclude a more negative eigenvalue outside the subspace explored.)*
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #472)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not,
+and no planted null or planted effect was run through (s2)'s rule before it was fixed (as (p⁗)'s D6,
+#470). The rule's labels are tier 1 descriptions; the checks (builder, known answer, reproduction)
+are the only gates. Retrospective, not a calibration: what the rule can reject is not shown.

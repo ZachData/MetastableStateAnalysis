@@ -54,3 +54,11 @@ a density over the bulk is not read); one batch; one order.
 1. δ = 1 % of λ_top as the "flat" line, placed; with one probe the weights below it are noise.
 2. One probe: SLQ's weights have variance ∝ 1/probes; ν₋ may move by tens of percent with another.
 3. P_MLP holds attention at the base's: the in(M_b) hybrids test one MLP on the twin's attention.
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #472)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not,
+and no planted null or planted effect was run through (s1′a)'s and (s2″)'s rule before it was fixed (as (p⁗)'s D6,
+#470). The rule's labels are tier 1 descriptions; the checks (builder, known answer, reproduction)
+are the only gates. Retrospective, not a calibration: what the rule can reject is not shown.
+R_saddle's δ is the case #472 round 2's finding 1 met (`LESSONS.md` 6).

@@ -322,10 +322,12 @@ def lam(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     f = out / "lam.jsonl"
-    done = {(r["run"], r["step"], r["what"]) for r in (json.loads(x) for x in f.read_text().splitlines())} \
-        if f.exists() else set()
     torch, device = ct._torch()
     x, xh = sh.held_batch(device)
+    old = [json.loads(z) for z in f.read_text().splitlines() if z.strip()] if f.exists() else []
+    if any(r["code"] != code_sha() or r["batch_sha256"] != xh for r in old):   # #472, CodeRabbit
+        raise C8ps2Refused(f"{f}: rows from other code or another batch; move it aside to recompute")
+    done = {(r["run"], r["step"], r["what"]) for r in old}
     with f.open("a") as fh:
         for run, s in LAM_JOBS:
             d = run_dir(run)
@@ -385,7 +387,16 @@ def read(a) -> int:
     from core.records import write_record
     out = Path(a.out)
     c = checks()
-    lam_rows = [json.loads(x) for x in (out / "lam.jsonl").read_text().splitlines()]
+    fl = out / "lam.jsonl"
+    lam_rows = [json.loads(x) for x in fl.read_text().splitlines() if x.strip()]
+    keys = [(r["run"], r["step"], r["what"]) for r in lam_rows]
+    want = {(r, s, w) for r, s in LAM_JOBS for w in ("raw", "pre")}
+    if len(set(keys)) != len(keys) or set(keys) != want:          # #472, CodeRabbit: every job, once
+        raise C8ps2Refused(f"{fl}: duplicate or missing λ jobs")
+    codes, batches = sorted({r["code"] for r in lam_rows}), sorted({r["batch_sha256"] for r in lam_rows})
+    if len(codes) != 1 or len(batches) != 1:
+        raise C8ps2Refused(f"{fl}: rows from {len(codes)} codes and {len(batches)} batches")
+    lam_input = {"sha256": hashlib.sha256(fl.read_bytes()).hexdigest()[:12], "code": codes[0], "batch": batches[0]}
     l256 = [r["mu"] for r in lam_rows if r["run"] == "T" and r["step"] == FROM and r["what"] == "raw"]
     c["checks"]["lam256"] = bool(l256) and abs(l256[0] - R_LAM256) <= LAM_RTOL * R_LAM256
     ok = all(c["checks"].values())
@@ -397,7 +408,8 @@ def read(a) -> int:
                                                           if r["what"] == "pre" else {})} for r in lam_rows}
     per_update = {r: {str(s): {k: v for k, v in row.items() if k != "step"} for s, row in lg.items()}
                   for r, lg in c["logs"].items()}
-    body = {"design": "trackC_writeup/design-C8ps2.md", "code": code_sha(), "checks": c["checks"], "pass": ok,
+    body = {"design": "trackC_writeup/design-C8ps2.md", "code": code_sha(), "lam_input": lam_input,
+            "checks": c["checks"], "pass": ok,
             "loss_gap": c["loss_gap"], "bar_BK_3b_257_288": c["bar_BK_3b_257_288"], **res, "lam": lam_tab,
             "beside": {"per_update": per_update}}
     write_record(out / "reading.json", body, require=(("stats",),),
