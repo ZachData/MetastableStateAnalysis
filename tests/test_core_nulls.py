@@ -222,13 +222,37 @@ class TestMutationGaps:
         assert one["p_value"] == 0.5 and one["n_null_finite"] == 1
 
     def test_p_from_null_two_sided_resolution_floor_and_keys(self):
-        f = [0.0, 1.0, 2.0, 3.0, 10.0]                               # median 2
-        r = nl.p_from_null(4.0, f, alternative="two-sided")          # |f-2| >= 2: 0 and 10
-        assert r["p_value"] == 0.5 and r["resolution"] == 1.0 / 6.0
+        f = [0.0, 1.0, 2.0, 3.0, 10.0]                               # draws' median 2; with 4.0, 2.5
+        r = nl.p_from_null(4.0, f, alternative="two-sided")          # |f-2.5| >= 1.5: 0, 1 and 10
+        assert r["p_value"] == 4.0 / 6.0 and r["resolution"] == 1.0 / 6.0   # draws-only centre gave 0.5
         assert r["alternative"] == "two-sided" and r["at_resolution_floor"] is False
         top = nl.p_from_null(11.0, f)                                # above every draw: p = 1/6
         assert top["p_value"] == top["resolution"] and top["at_resolution_floor"] is True
         assert top["_resolution_note"] == self.NOTE
+
+    def test_p_from_null_two_sided_is_valid_given_the_pooled_sample(self):
+        """Under H0 each pooled value is the observation with probability 1/(n+1); a valid p has
+        #{j: p_j <= k/(n+1)} <= k for every k (tools/math_checks/two_sided_centre.py). With the
+        draws-only centre the pool [729, -212] gives p = 1/2 for both choices (2 > 1)."""
+        rng = np.random.default_rng(7)
+        for n in (1, 2, 4, 7):
+            for _ in range(25):
+                pool = rng.permutation(1000)[: n + 1].astype(float)
+                ps = [nl.p_from_null(pool[j], np.delete(pool, j), alternative="two-sided")["p_value"]
+                      for j in range(n + 1)]
+                for k in range(1, n + 2):
+                    assert sum(p <= k / (n + 1) + 1e-12 for p in ps) <= k
+        ps = [nl.p_from_null(a, [b], alternative="two-sided")["p_value"] for a, b in ((729.0, -212.0), (-212.0, 729.0))]
+        assert ps == [1.0, 1.0]
+
+    def test_sigma_from_null_refuses_empty_and_nan_poisons_the_percentile(self):
+        with pytest.raises(ValueError, match="^null_values is empty; a summary needs a sampled null$"):
+            nl.sigma_from_null(1.0, [])
+        s = nl.sigma_from_null(5.0, [1.0, 2.0, np.nan])               # was 66.7: nan in the denominator
+        assert np.isnan(s["percentile"]) and np.isnan(s["null_mean"]) and s["n_null"] == 3
+        assert np.isnan(nl.sigma_from_null(np.nan, [1.0, 2.0])["percentile"])    # was 0.0
+        with np.errstate(invalid="ignore"):                         # inf - inf in the std
+            assert nl.sigma_from_null(5.0, [1.0, np.inf])["percentile"] == 50.0   # inf is a value, not missing
 
     def test_p_from_null_tolerant_passthrough_and_tolerance(self):
         with pytest.raises(ValueError, match="^null_values contains no finite draws$"):
