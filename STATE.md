@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (on your "continue from state, work for 3hrs": C8′ (p) closed, the dose curve; #468 merged and every merged branch deleted; an overview page. Earlier today: (n2), B7′ (c″), (o′)+(q), (o″). **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue on state for 5hrs": C8′ (p″) opened, the dose curve at late timing; U0 pushed, U1 training. #469 merged 12-07. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224. Next: 226 (a), (b) or (d) |
+| Active | **C8′ (p″)** (Claude's pick on your "continue on state for 5hrs", yours to overrule; `design-C8pppp.md`): late overshoots at 1.58 and 1.70 on the third order, U1 training. **S4′ (toys)**: design proposed, the 12 runs wait for 224 |
 | Last closed | **C8′ (p), 2026-12-06** (226 (c); `status-C.md` "C8′ (p) on one page"; §3.108): the transient is present at every early overshoot read, its size rising steeply without a jump in 1.42–1.58× peak (a switch-on, if any, below 1.42; #469 review). Before: (n2), B7′ (c″), (o″) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -52,7 +52,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#468 merged 2026-12-06 (with it #429–#467); merged branches deleted, GitHub holds only `main`. Open: #469 (`claude/c8pp-1206`, C8′ (p)'s read and close-out). `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#469 merged 2026-12-07 (C8′ (p)). Branch `claude/next-1207` (C8′ (p″)), its PR opened at the unit's close; `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
