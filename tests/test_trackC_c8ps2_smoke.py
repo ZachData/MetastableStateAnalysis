@@ -1,0 +1,63 @@
+"""C8′ (s2)'s statistics on real torch: closed forms on planted vectors, and the update unchanged
+against `c4_train.step_once` on a tiny GPT-NeoX. Needs ``SMOKE_REAL_DEPS=1 pytest -m smoke``."""
+import math
+
+import numpy as np
+import pytest
+
+from trackC_writeup import c8ps2 as s2
+
+pytestmark = pytest.mark.smoke
+
+torch = pytest.importorskip("torch")
+
+
+def test_stats_closed_forms():
+    st = s2.Stats(["gpt_neox.layers.0.mlp.dense_h_to_4h.weight", "gpt_neox.embed_in.weight"])
+    g1 = [torch.tensor([1.0, -2.0, 0.0]), torch.tensor([3.0])]
+    st.take(g1, [x / 2 for x in g1], [torch.tensor([1.0, 0.0, 0.0]), torch.tensor([0.0])], 8)
+    g2 = [torch.tensor([-1.0, -2.0, 5.0]), torch.tensor([3.0])]
+    half = [torch.tensor([0.0, -1.0, 2.0]), torch.tensor([1.0])]
+    u2 = [torch.tensor([-1.0, 0.0, 0.0]), torch.tensor([0.0])]
+    r = st.take(g2, half, u2, 8)
+    a, b = np.array([-1, -2, 5, 3.0]), np.array([1, -2, 0, 3.0])
+    assert r["c_g"] == pytest.approx(a @ b / np.linalg.norm(a) / np.linalg.norm(b))
+    assert r["f"] == pytest.approx(1 / 3)            # coords nonzero in both: 0, 1, 3; flipped: 0
+    assert r["c_u"] == pytest.approx(-1.0)
+    assert r["g_norm"] == pytest.approx(np.linalg.norm(a))
+    assert r["g_norm_group"]["B0"] == pytest.approx(math.sqrt(30)) and r["g_norm_group"]["E"] == pytest.approx(3)
+    G1 = 2 * np.array([0, -1, 2, 1.0])
+    G2 = 2 * (a - np.array([0, -1, 2, 1.0]))
+    Gb2 = 0.5 * (G1 @ G1 + G2 @ G2)
+    GB2 = a @ a
+    G2e = (8 * GB2 - 4 * Gb2) / 4
+    S = (Gb2 - GB2) / (1 / 4 - 1 / 8)
+    assert r["G2_est"] == pytest.approx(G2e) and r["trS_est"] == pytest.approx(S)
+    assert r["B_simple"] == pytest.approx(S / G2e)
+
+
+def _tiny():
+    from transformers import GPTNeoXConfig, GPTNeoXForCausalLM
+    torch.manual_seed(0)
+    cfg = GPTNeoXConfig(vocab_size=50, hidden_size=16, num_hidden_layers=2, num_attention_heads=2,
+                        intermediate_size=32, max_position_embeddings=32)
+    return GPTNeoXForCausalLM(cfg)
+
+
+def test_step_unchanged():
+    from trackC_writeup import c4_train as ct
+    m1, m2 = _tiny(), _tiny()
+    m2.load_state_dict(m1.state_dict())
+    o1, o2 = ct.make_opt(m1), ct.make_opt(m2)
+    rows = torch.randint(0, 50, (4, 9))
+    st = s2.Stats([n for n, _ in m2.named_parameters()])
+    for _ in range(2):
+        r1 = ct.step_once(m1, o1, rows, 1e-3, 4, amp=False)
+        r2 = s2.step_stats(m2, m2, o2, rows, 1e-3, 4, st, amp=False)
+        assert r1["loss"] == r2["loss"] and r1["grad_norm"] == r2["grad_norm"]
+        assert r2["g_norm"] == pytest.approx(r2["grad_norm"], rel=1e-5)
+    for (n, p1), (_, p2) in zip(m1.named_parameters(), m2.named_parameters()):
+        assert torch.equal(p1, p2), n
+    assert 0.5 < r2["c_g"] < 1.0                       # the same rows twice, after one update: close, not equal
+
+
