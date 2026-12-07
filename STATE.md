@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-06 (on your "continue from state, work for 3hrs": C8′ (p) closed, the dose curve; #468 merged and every merged branch deleted; an overview page. Earlier today: (n2), B7′ (c″), (o′)+(q), (o″). **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue on state for 5hrs": C8′ (p″) opened and closed, the dose curve at late timing. #469 merged 12-07. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ (toys)**: design proposed, U1's harness ready (`status-S.md` "S4′ unit 1a"); the 12 runs wait for 224. Next: 226 (a), (b) or (d) |
-| Last closed | **C8′ (p), 2026-12-06** (226 (c); `status-C.md` "C8′ (p) on one page"; §3.108): the transient is present at every early overshoot read, its size rising steeply without a jump in 1.42–1.58× peak (a switch-on, if any, below 1.42; #469 review). Before: (n2), B7′ (c″), (o″) |
+| Active | **S4′ (toys)**: design proposed, the 12 runs wait for 224. Next: 226 |
+| Last closed | **C8′ (p″), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p″) on one page"; §3.109): late overshoots at 1.5054, 1.58, 1.70× leave no excess above one run's noise (early at 1.58×: 5.00 per item); late steps move the loss ≈ 7× less, as at matched weight step: a candidate mechanism, not a confound (#470 review). Before: (p), (n2) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -46,13 +46,13 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), done 12-06; (d) B7′ (d′); new: (p′), (p″) (ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
+- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), (p″) done; (d) B7′ (d′); new: (p‴), a late-step null (≈ 1 GPU-h; ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#468 merged 2026-12-06 (with it #429–#467); merged branches deleted, GitHub holds only `main`. Open: #469 (`claude/c8pp-1206`, C8′ (p)'s read and close-out). `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#469 merged 2026-12-07 (C8′ (p)). Branch `claude/next-1207` (C8′ (p″)), its PR opened at the unit's close; `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

@@ -3165,6 +3165,26 @@ existed, and its prediction failed.
 
 ---
 
+## 3.109 Track C's C8′ (p″) closed: late overshoots at 1.5054, 1.58 and 1.70× peak leave no excess above one run's noise, where early at 1.58× leaves 5.00 per item; late steps move the loss ≈ 7× less (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p″) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third data order, one run per dose. Two late arms (1.58 and 1.70 × peak over 289–304)
+were added beside BKL_3 (1.5054); the rule was pushed before any record.
+- The late excess over the twin is 0.13, 0.09 and 0.18 per item at 1.5054, 1.58 and 1.70, each under
+  one re-run's noise (0.19), so the rule reads "late flat through 1.70". At 1.70 it is 0.014 under
+  the bar and separated from 0 within the run, so a small late transient is not excluded.
+- At the same factor (1.58) early's excess is 5.00 and late's 0.09 (early − late 4.91 per item).
+- From the logged losses (beside): the same factor disturbs the loss about 7× less late (0.12
+  against 0.85 over +1–16). The same gap holds at matched weight step (BKM_3 0.60, BKL_3 0.10), and
+  it was in (n2)'s losses before this unit, so it is a candidate mechanism of "early" (the state
+  right after the restart responds more to a step), not a confound of the matched-step contrast.
+  (Revised after `/challenge-pr` on #470, findings 1–5.)
+- The bar is from early arms on another order; a late-step re-run of the twin (ROADMAP §8 C8′
+  (p‴)) would say whether 1.70's 0.18 is real.
+- Not established: why the early state responds more; other orders; 410m.
+
+---
+
 ## 3.108 Track C's C8′ (p) closed: the transient is present at every early overshoot from 1.42× to 1.58× peak, its size rising steeply without a jump (2026-12-06)
 
 **`trackC_writeup/status-C.md` "C8′ (p) on one page"** holds the numbers. 70m, `val`'s 256 items,

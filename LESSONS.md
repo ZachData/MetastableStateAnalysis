@@ -2506,6 +2506,15 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   compared a mean |difference| with a mean. Rules: **a cross-run test counts only runs made after
   the rule; a run that produced or nearly fixed the hypothesis is not a draw**, and **a spread
   across runs is attributed to the varied factor only against a re-run that holds it fixed**.
+- 2026-12-07, C8′ (p″) (`/challenge-pr` on #470, findings 1–2): the design asked whether late
+  stays flat at larger factors, so that "flat" would support "timing". Its own "Seen before"
+  section held BKL_3's loss bump (0.10), and (n2)'s logged losses held BKup_3's at the same factor
+  (0.74): a 7× gap in the step's effect on the loss was known before any arm trained, so "flat"
+  could not separate timing from that gap, and only "present" could have said something new. The
+  close-out then called the gap a confound, though the step-matched pair (BKM_3 0.60, BKL_3 0.10)
+  already shows it downstream of timing (a mediator, not a confound). Rule: **before a design
+  freezes, write what each outcome would mean against every quantity already read on the same
+  arms; an outcome that the seen numbers already explain is not a test**.
 
 ## 7. Literature found after the construction was built
 
