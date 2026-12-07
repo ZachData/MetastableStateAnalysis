@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ (toys)**: design proposed, the 12 runs wait for 224. Next: 226 |
+| Active | **C8′ (p⁗)** (`design-C8parm.md`, Claude's pick): BKLd170_3 re-run training 12-07 09:10, records follow; then the read. S4′ (toys) waits for 224 |
 | Last closed | **C8′ (p‴), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p‴) on one page"; §3.110): a same-code re-run of the twin moves late S by 0.016 per item (bar 0.066; (p″) used 0.19); against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18; early at 1.58: 5.00), 1.58 none; the arms' own re-run noise is unmeasured (#471 review). Before: (p″) (late steps move the loss ≈ 7× less), (p) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
