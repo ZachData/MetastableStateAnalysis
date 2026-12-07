@@ -61,3 +61,16 @@ def test_step_unchanged():
     assert 0.5 < r2["c_g"] < 1.0                       # the same rows twice, after one update: close, not equal
 
 
+
+
+def test_group_stats_match_whole_for_one_group():
+    from trackC_writeup import c8ps2g as sg
+    names = ["gpt_neox.layers.0.mlp.dense_h_to_4h.weight", "gpt_neox.layers.1.mlp.dense_h_to_4h.weight"]
+    st = sg.GStats(names)
+    g1 = [torch.tensor([1.0, -2.0]), torch.tensor([3.0])]
+    st.take(g1, [x / 2 for x in g1], g1, 8)
+    g2 = [torch.tensor([-1.0, -2.0]), torch.tensor([1.0])]
+    r = st.take(g2, [x / 2 for x in g2], g2, 8)
+    assert r["group"]["blocks"]["c_g"] == pytest.approx(r["c_g"]) and r["group"]["blocks"]["f"] == pytest.approx(r["f"])
+    assert r["group"]["B0"]["c_g"] == pytest.approx((-1 + 4) / (math.sqrt(5) * math.sqrt(5)))
+    assert r["group"]["B1"]["c_g"] == pytest.approx(1.0) and math.isnan(r["group"]["E"]["c_g"])
