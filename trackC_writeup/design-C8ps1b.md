@@ -20,7 +20,8 @@ BKM_3 (1.4227 over 257–272, the same order and twin; S 0.53, ten times smaller
 | | (s1) | (s1′b) |
 |---|---|---|
 | A (arm) | BKd158_3, `c8p/p/BKd158_3` | **BKM_3, `c8p/n2/BKM_3`** |
-| A's stored records and pinned S | (p) `2026-12-06-p`, sha `39d72f9dc72f` | the same file (it holds BKM_3's records and S) |
+| A's stored records | (p) `2026-12-06-p/records` | **(n2) `2026-12-06-n2/records/BKM_3`** (the wrapper's `stored`) |
+| A's pinned S | (p)'s reading, sha `39d72f9dc72f` | the same file (it pins BKM_3's S) |
 | B (twin), states, items, τ, forward path, builder, rules, thresholds, bootstrap | | unchanged (`c8ps1`'s constants and functions) |
 | partitions | P_L, P_M, P_b\* | **P_M, P (the six MLPs, M0 … M5, (s1′a)'s), P_L**; no P_b\* |
 
@@ -30,8 +31,10 @@ localisation ended. Order of runs: `ka`, then P_M and P, then P_L (the GPU time 
 rate, 18 groups × 2 directions × 4 states; all three are run and read whatever P_M reads).
 
 The wrapper sets `c8ps1.ARM = "BKM_3"`, `c8ps1.A_ROOT` to its run, and `c8ps1.code_sha` to the hash
-of `c8ps1.py` and `c8ps1b.py` together (so (s1)'s records never mix with these), and adds the
-partition "P" to `c8ps1.spec`. Records go to a new directory `data/trackC/c8p/2026-12-07-s1b`.
+of `c8ps1.py` and `c8ps1b.py` together (so (s1)'s records never mix with these), adds the
+partition "P" to `c8ps1.spec`, and points `c8ps1.stored` at (n2)'s records for both A and B.
+*(Added before any hybrid: the first `ka` stopped at its first comparison, BKM_3's records being
+(n2)'s, not (p)'s as this table first said.)* Records go to a new directory `data/trackC/c8p/2026-12-07-s1b`.
 
 ## The read (fixed here; (s1)'s, verbatim)
 

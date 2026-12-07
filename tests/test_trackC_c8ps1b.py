@@ -14,7 +14,7 @@ KEYS += ["gpt_neox.embed_in.weight", "gpt_neox.final_layer_norm.weight", "embed_
 
 @pytest.fixture
 def installed(monkeypatch):
-    for name in ("ARM", "A_ROOT", "code_sha", "spec", "PARTITIONS"):
+    for name in ("ARM", "A_ROOT", "code_sha", "spec", "stored", "PARTITIONS"):
         monkeypatch.setattr(s1, name, getattr(s1, name))     # restored after the test
     orig_sha = s1.code_sha()
     sb.install()
@@ -24,9 +24,12 @@ def installed(monkeypatch):
 def test_install_swaps_only_the_arm(installed):
     assert s1.ARM == "BKM_3" and s1.A_ROOT.parts[-2:] == ("n2", "BKM_3")
     assert s1.TWIN == "BK_3" and s1.STATES == (288, 304, 320, 352) and s1.THRESH == 0.5
-    assert s1.P_READING_SHA == "39d72f9dc72f"                # BKM_3's records and S live in (p) too
+    assert s1.P_READING_SHA == "39d72f9dc72f"                # BKM_3's S is pinned in (p); its records are (n2)'s
     assert s1.code_sha() == sb.code_sha() != installed       # (s1)'s records never pass these checks
     assert s1.PARTITIONS == ("L", "M", "P")
+    assert s1.stored is sb.stored
+    with pytest.raises(s1.C8ps1Refused):
+        s1.stored("BKd158_3", 288, "val_0000")
 
 
 def test_spec_p_and_the_others(installed):

@@ -42,12 +42,21 @@ def spec(partition: str, keys: Sequence[str], b: Optional[int] = None):
     return _spec_s1(partition, keys, b)
 
 
+def stored(arm: str, s: int, key: str) -> dict:
+    """BKM_3's and BK_3's stored records are both (n2)'s; (p)'s reading only pins BKM_3's S."""
+    from trackC_writeup import c8pn2 as n2
+    if arm not in (ARM, s1.TWIN):
+        raise s1.C8ps1Refused(f"stored records for {arm}")
+    return json.loads(n2.rec_path(s1.N2_OUT, arm, s, key).read_text())
+
+
 def install() -> None:
     """Point `c8ps1` at BKM_3. Idempotent; every `c8ps1` function reads these globals at call time."""
     s1.ARM = ARM
     s1.A_ROOT = A_ROOT
     s1.code_sha = code_sha
     s1.spec = spec
+    s1.stored = stored
     s1.PARTITIONS = PARTITIONS
 
 
