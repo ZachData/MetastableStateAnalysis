@@ -3175,7 +3175,9 @@ order, the 1.58 early arm. Tier 1; design and code pushed before any output.
 - The Hessian's extremes (one SLQ probe): every state read has negative curvature; the early arm's is
   smaller than the twin's at 272 and 288, mostly because the twin is sharper overall (scaled by
   λ_top, 0.72× and 0.63×). R_saddle read "comparable", but its share ν₋ moves with the cutoff and is
-  not informative at one probe; the curvature's shape is not answered.
+  not informative at one probe. Four probes at 272 ((s2‴)) show why: stably over probes, E has less
+  negative share than the twin beyond |θ| 0.1 and more between 0.05 and 0.1; the answer depends on
+  the scale.
 
 ---
 

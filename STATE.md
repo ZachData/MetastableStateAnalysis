@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-07 (on your "continue from state for five hours": C8′ (s1), (s2), (s1′a), (s2″) opened and closed, one PR (#472). **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue from state for five hours": C8′ (s1)–(s2‴) closed, #472, its reviews answered. **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s1), (s2), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.115–6): the early transient's excess is carried by the MLPs (σ 0.80, ν 1.01), not by attention, and by no single block ("mixed"); the twin already alternates at the peak (both onsets past Adam's threshold); the early overshoot calms the run at 1.58×, the late one after. **(s1′a), (s2″)** (§3.117): MLPs "jointly needed" (blocks 0–1, 1 marginal); saddle shape unread at one probe. Before: §3.110–4 |
+| Last closed | **C8′ (s1), (s2), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.115–6): the early transient's excess is carried by the MLPs (σ 0.80, ν 1.01), not by attention, and by no single block ("mixed"); the twin already alternates at the peak (both onsets past Adam's threshold); the early overshoot calms the run at 1.58×, the late one after. **(s1′a), (s2″)** (§3.117): MLPs "jointly needed" (blocks 0–1, 1 marginal); saddle answer depends on scale (4 probes). Before: §3.110–4 |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -52,7 +52,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#471 merged 12-07. Open: #472 (`claude/c8s1-1207`, C8′ (s1)–(s2″)). `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#471 merged 12-07. Open: #472 (`claude/c8s1-1207`, C8′ (s1)–(s2‴)). `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

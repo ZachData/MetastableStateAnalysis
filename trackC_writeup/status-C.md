@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s1′b), (s2′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-07 · body `0a02410c9c`
+- **Reviewed:** 2026-12-07 · body `7ec5737e46`
 <!-- /phase-card -->
 
 ## Units
@@ -265,6 +265,20 @@ nearest −δ, so ν₋ moves with δ (beside, in the reading):
 At 0.5 % the 272 comparison reverses; at 5 % the rule would read "less". δ is relative, so E is cut
 at half T's absolute curvature.
 
+**(s2‴), the probe spread at 272** (added before its output, `147314d`; three more probes, seeds 1–3;
+`slq/slq_probes.jsonl` sha256 `eb2ac816fb6b`; `c8ps3s.py slq --seeds 1 2 3 --jobs T272 E272`):
+
+| ν₋ at 272, four probes (seeds 0–3) | cut \|θ\| > 0.05 | cut > 0.1 | cut > 1 % of λ_top |
+|---|---|---|---|
+| T (λ_top 22.1, λ_bottom −2.30 … −2.32) | 0.57, 0.48, 0.51, 0.32 | 0.57, 0.48, 0.51, 0.32 | 0.41, 0.37, 0.39, 0.31 |
+| E (λ_top 11.5, λ_bottom −0.87) | **0.69, 0.68, 0.69, 0.70** | **0.16, 0.16, 0.17, 0.17** | 0.16, 0.16, 0.17, 0.17 |
+
+**The reversal is in the spectrum, not the probe.** E's ν₋ moves by ≤ 0.02 across the four probes
+(T's by ≤ 0.25). In all four, E has a smaller negative share than T beyond |θ| 0.1, and a larger
+one between 0.05 and 0.1. So E's negative curvature is small: little of it is beyond 0.1, most of
+it lies between −0.1 and −0.05. Whether that is "less saddle-like" depends on the scale asked about;
+the rule's "comparable" stands.
+
 **What it established (tier 1, one arm, one order, one probe):**
 1. **The MLP excess needs the early MLPs.** No single MLP carries any of it (Σσ 0.10, against 0.80 for
    the six together); the arm's MLPs of blocks 0 and 1 are each needed for half of it, and each late
@@ -278,14 +292,14 @@ at half T's absolute curvature.
    minimum, as expected 16–48 updates into a restart. The late arm at its window's end has the
    largest negative share (0.50).
 
-**Not established.** The *shape* of the curvature (the user's saddle question, if it is about shape):
-ν₋ needs more probes and a δ not tied to λ_top. The bulk: with one probe over 70M directions nearly all of the spectral weight
+**Not established.** Which scale the user's saddle question means (above: the answer reverses
+between a cut of 0.05 and 0.1 at 272, stably over four probes); 288 and L 304 at one probe only. The bulk: with one probe over 70M directions nearly all of the spectral weight
 lies within δ of 0 (N₋ + N₊ ≈ 4e-5 to 5e-4), so ν₋ is a ratio of small masses whose probe-to-probe
 spread is unmeasured; which weights inside block 3 carry T3's remainder; BKM_3 (the second half of
 (s1′), not run).
 
 **Parked:** 1. **(s1′b), the same patching on BKM_3** (≈ 1 GPU-h): **carried** (ROADMAP §10 45).
-2. **More SLQ probes** (≈ 4 min a state a probe) and an absolute δ, for ν₋'s spread, before any SLQ number is leaned on:
+2. **More SLQ probes** (≈ 4 min a state a probe) and an absolute δ: **done at 272 as (s2‴)** (above); 288 and 304 still one probe,
    **carried to (s2″)'s cell**. **Blocked:** none new.
 
 ## C8′ (s1) on one page, weight patching: where the early transient lives (closed 2026-12-07)
