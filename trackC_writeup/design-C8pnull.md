@@ -81,7 +81,10 @@ max |loss difference| between BK_3b's and BK_3's logs over 257–384 and where i
 (p)'s early arms (S 0.53, 0.99, 2.33, 5.00) against the third order's early bar (from N_E).
 
 **Seen before this design.** Every late arm's S and the early arms'; (p)'s and (p″)'s bars; BK_3's
-counts. Not seen: any BK_3b checkpoint, loss or count. **Calibration** (`CLAUDE.md` "Calibration
+counts. Not seen: any BK_3b checkpoint, loss or count. **Before the rules were pushed** (U0, BK_3b
+training, no BK_3b loss or record read; only its `meta.json`, equal to BK_3's in every field), the
+reader's checked path on the seen arms: (n2), (p) and (p″) re-derived exactly; S 0.133, 0.086, 0.176
+(late) and 5.00 (early 1.58); BKL_3 "absent" against 0.19. **Calibration** (`CLAUDE.md` "Calibration
 gate"): the null arm is this unit's product, so there is no separate planted null; the planted effect
 is BKd158_3, read through the same code as the positive control. `tools.design_preflight` is not run
 (as (p″)'s D6): its null population is what this unit makes.
