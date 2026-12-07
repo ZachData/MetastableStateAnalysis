@@ -93,10 +93,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs jointly across depth, not attention; the twin alternates at the peak and an overshoot calms the run ("C8′ (s1) on one page", "C8′ (s2) on one page"), (s1′), (s2′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"), (s1′), (s2′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-07 · body `4de6b3abf9`
+- **Reviewed:** 2026-12-07 · body `058d5199ad`
 <!-- /phase-card -->
 
 ## Units
@@ -247,17 +247,23 @@ out(E) too (0.53, 1.55, 1.02); out(B2) raises T3 to 2.05. Inside block 4, out(ML
 in(block) gives more than 0.12 at any transition.
 
 **Beside:** σ_MLP per state 0.70, 0.57, 0.69, **1.51** (288 → 352; at 352 the arm's MLPs in the twin
-give more than the arm), ν_MLP 1.01 at every state; ν_B0 rises 0.43 → 0.73. The weights moved alike
-by kind (‖A_G − B_G‖ / ‖B_G‖ at 288: MLP 0.133, QK 0.138, OV 0.153, E 0.130, LN 0.004) and by block
-(0.10–0.12), so the excess does not sit where the weights moved most.
+give more than the arm), ν_MLP 1.01 at every state; ν_B0 rises 0.43 → 0.73. **ν_OV per state 0.05, −0.04, −0.17, −0.90**:
+removing the arm's OV adds −0.08, +0.05, +0.20, **+0.74** per item to the excess (288 → 352), so by 352
+the arm's attention works against it (`/challenge-pr` on #472, finding 5). The weights moved alike
+by kind in relative terms (‖A_G − B_G‖ / ‖B_G‖ at 288: MLP 0.133, QK 0.138, OV 0.153, E 0.130, LN
+0.004; by block 0.10–0.12), but the MLPs most in absolute terms (10.7 against QK 7.0, OV 6.1; they
+hold 4× the parameters of either): no size-matched control separates "the MLPs" from "the most
+moved weights" (finding 7).
 
 **What it established (tier 1, one arm, one order, one dose):**
 1. **The early transient's excess is carried by the MLPs, not by attention.** The arm's MLP weights
    alone put 80 % of it into the twin, and the twin's MLP weights in the arm remove all of it; the
-   arm's attention (QK or OV) is neither sufficient nor needed (removing it slightly *raises* the
-   excess). In the particle picture, which ties the energy to attention, the energy violations of
+   arm's attention (QK or OV) is neither sufficient nor needed, and by 352 its OV opposes the excess
+   (removing it adds 0.74 per item). In the particle picture, which ties the energy to attention, the energy violations of
    the transient are written by the MLPs.
-2. **It is carried jointly across depth, not by one block.** Each of blocks 3–5 makes the violation
+2. **By block the rule reads "mixed": no block carries it alone** (the wording "jointly across
+   depth" names a class the rule did not return; withdrawn, `/challenge-pr` on #472, finding 4).
+   Each of blocks 3–5 makes the violation
    at its own transition, but only on the arm's upstream stream: no single block's weights produce
    it (Σσ 0.06), while the arm's block 0 (0.57), block 1, embeddings and final norm (0.40) are each
    needed for a large part. Block 2's arm weights work against it.
@@ -290,7 +296,7 @@ branched from T's full state at 288. λ and λ_P by U2's instrument (`c8_sharp`,
 at T 256, 288; E 272, 288; L 304. Reading `data/trackC/c8p/2026-12-07-s2/reading.json` (sha256
 `330999d82f99`; code `c8ps2.py` at `01a3fb0`). Checks all pass: lr as each recipe; logged ‖g‖ equals
 `step_once`'s pre-clip norm; loss at 257 equal to BK_3's and BKd158_3's; the mean |loss gap| to the
-original over 257–288 is 0.00034 (T) and 0.00004 (E), under 3 × BK_3b's 0.00098; raw λ at 256 100.41
+original over 257–288 is 0.00034 (T) and 0.00004 (E), under 3 × BK_3b's 0.00098; L's against BKLd158_3 over 289–304 is 0.0032, 3.3× that bar (not gated: L starts from T's 288, not BK_3's, so it carries one re-run's divergence; `/challenge-pr` on #472, finding 7); raw λ at 256 100.41
 against (r)'s 100.4, and λ_P at 256 equals U2's B_K value to the digit (2.899e5: the same state and
 moments). Re-run: `python -m trackC_writeup.c8ps2 {train --run T|E|L, lam, read}` (≈ 30 + 30 + 15
 GPU-min, then 7 min).
@@ -326,16 +332,34 @@ flips more"** (Δ_E −0.045; the rule has no "fewer" class).
 The restart spike is larger in E (loss 8.2–9.4 over 258–261 against 7.3–7.4). E's calm is not
 steady: c_g ranges −0.8 to +0.8 after its window, with bouts of alternation (288–294, 312–316).
 
+**Per group (post hoc, `/challenge-pr` on #472, finding 2: is the calm the gradient moving into the
+embeddings?).** Short re-runs with (s2)'s step unchanged (`c8ps2g.py`, `Mets_hdd_storage/c8p/s2g`; T
+257–304, E 257–288, L 289–304; `data/trackC/c8p/2026-12-07-s2/groups.json` sha256 `97c90f4f6ce9`) log
+c_g within each group. Their whole-model c_g matches (s2)'s runs to a mean |Δ| of 0.0002–0.0006 over
+the windows (one same-code re-run's spread):
+
+| window mean c_g (E / T, Δ_E; Δ_L) | B0 | B1 | B2 | B3 | B4 | B5 | E (embeddings, final norm) | blocks 0–5 |
+|---|---|---|---|---|---|---|---|---|
+| 258–272 | −0.07 / −0.38, **+0.31** | +0.25 | +0.21 | +0.19 | +0.18 | +0.14 | +0.09 / −0.14, **+0.23** | −0.09 / −0.35, **+0.26** |
+| Δ_L, 290–304 | −0.04 | −0.05 | −0.07 | −0.07 | −0.06 | −0.04 | −0.08 | −0.05 |
+
+The squared gradient's share does move into the embeddings in E's window (0.36 against T's 0.11; B0
+0.23 against 0.43), but **the calm is in every block on its own**, most in the earliest; blocks 3–5,
+where (s1) finds the excess, hold 0.19 of E's squared gradient (T 0.18) and calm by +0.14 to +0.19.
+
 **What it established (tier 1, one order, one factor, one run each):**
 1. **"The twin stable, the overshoot bouncing" is wrong here: the twin itself bounces at the peak
-   rate** (successive gradients at cos ≈ −0.33 over both windows), as Adam's threshold says it
-   should (λ_P 7.6× and 2.5× 38/η at 256 and 288; c* 0.13 and 0.40, below every factor read, as U2
-   found on B_K↑'s order). A threshold reading cannot give "early" here: both onset states are
-   already past it.
-2. **An overshoot calms the run** (description): the gradients shrink, stop alternating and turn
-   noise-dominated (B_simple up ≈ 3–4× in median); the early one within its window (from its sixth
-   update), the late one only after its window ends. A catapult-like move to a quieter region: on the early side
-   raw λ is 11.5 by 272 (the twin's is 20.2 at 280 in (r)), while λ_P rises (3.3e5 at 272) because
+   rate** (successive gradients at cos ≈ −0.33 over both windows). Both onset states are past
+   Adam's threshold (λ_P 7.6× and 2.5× 38/η at 256 and 288; c* 0.13 and 0.40, below every factor
+   read, as U2 found on B_K↑'s order), so the threshold cannot give "early". It does not predict
+   alternation either: E at 272 is 8.7× past it at the peak's η (≈ 13.8× at its own 1.58 rate) and
+   does not alternate (c_g +0.15) (the first wording, "as Adam's threshold says it should", is
+   withdrawn: `/challenge-pr` on #472, finding 1).
+2. **Two calms, not one** (description; finding 3): the gradients shrink, stop alternating and
+   turn noise-dominated (B_simple up ≈ 3–4× in median). **The early arm calms while still at 1.58×**
+   (from its sixth window update); **the late arm calms only once its rate drops back** to the peak
+   (306+). That difference in *when*, post hoc, is the candidate. A catapult-like move to a quieter region: on the early side
+   raw λ is 11.5 at 272 against the twin's 22.1 at the same step (`data/trackC/c8p/2026-12-07-s2/lam272.json`, `c8ps2g lam272`; the first wording compared with another run's 280, `/challenge-pr` on #472, finding 7), while λ_P rises (3.3e5 at 272) because
    Adam's v shrinks with the gradients.
 3. The transient's excess is read 16–80 updates *after* the window; what this unit adds is that the
    early arm spends most of its window and what follows in that calmer, noise-dominated regime, and
@@ -349,7 +373,11 @@ read); other orders and factors; a re-run's spread of c_g (one run each).
 
 **Parked:** 1. **A rule on calming** (R_bounce and R_flip were written for a bounce that did not
 come): Δ of ‖g‖ or B_simple over the window, fixed before a run on another order or factor, with a
-re-run for its spread: **carried to ROADMAP §10 45 as (s2′)**, unscheduled. **Blocked:** none new.
+re-run for its spread: **carried to ROADMAP §10 45 as (s2′)**, unscheduled. 2. **The Hessian's
+spectral density, the user's saddle-vs-minimum question**: §10 45 (s2) named stochastic Lanczos at
+five states; this design cut it to `power`'s extreme Ritz values for time and said so only under "Not
+established by design", not as a drop (`/challenge-pr` on #472, finding 6): **carried to §10 45 as
+(s2″)**, unscheduled. **Blocked:** none new.
 
 ## C8′ (p⁵) on one page, the early arm's own re-run noise (closed 2026-12-07)
 

@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s1), (s2), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.115–6): the early transient's excess is carried by the MLPs (σ 0.80, ν 1.01), jointly across blocks, not by attention; the twin already alternates at the peak (both onsets past Adam's threshold) and an overshoot calms the run, the early one inside its window. Before: (p⁵), (r), (r″), (p⁗), (p‴) (§3.110–4) |
+| Last closed | **C8′ (s1), (s2), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.115–6): the early transient's excess is carried by the MLPs (σ 0.80, ν 1.01), not by attention, and by no single block ("mixed"); the twin already alternates at the peak (both onsets past Adam's threshold); the early overshoot calms the run while still at 1.58×, the late one only after its window. Before: (p⁵), (r), (r″), (p⁗), (p‴) (§3.110–4) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
