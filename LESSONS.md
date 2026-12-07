@@ -56,6 +56,11 @@ world moves, nobody updates the line, and the next session acts on it.
   GPU-hour pair reads none of C4's dates. The design caught both before anything ran. Rule:
   **a cost or feasibility line in a Blocked option is checked against the data and the rule it
   relies on before the option is offered** (the same rule as the 164 instance below, for costs).
+- 2026-12-07 (C8′ (s2′)'s design): §10 45 and Blocked 226 (e) costed (s2′) as "a run on another
+  order or factor, with a re-run for its spread (≈ 1.5 GPU-h)". Every stored arm's `train_log.jsonl`
+  already held the statistic named (pre-clip ‖g‖, `step_once`'s `grad_norm`): 15 arms on three
+  orders and 8 re-run pairs, read on the CPU in seconds. Caught when the design listed the stored
+  runs; nothing ran. The same rule: **before costing a run, list what the stored logs already hold.**
 - 2026-11-17 (C4′'s close-out): `lit-C4p.md` Parked 1 said "read before U2's code is written"
   (2509.26643's full text, as a seed scale for (b)). U2 wrote its code and ran without reading
   it, and nothing said so. U2's own seed pass made the reading moot, so nothing was lost, but the

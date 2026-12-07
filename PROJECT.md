@@ -3165,6 +3165,20 @@ existed, and its prediction failed.
 
 ---
 
+## 3.118 Track C's C8′ (s2′) closed: on every stored arm, an early overshoot calms the gradient inside its window, a late one only after (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s2′) on one page"** holds the numbers. 70m, three data orders,
+factors 1.3962–1.70. Tier 1; the rule fixed and pushed before any arm's gradient norm was read; CPU.
+- A rule on calming, κ = the window mean of ln(‖g‖_arm / ‖g‖_twin) over its last 11 updates, read on
+  10 early and 5 late stored arms against a bar from 8 same-recipe re-run pairs (τ 0.27): **every
+  early arm calms in its window (κ −0.33 to −0.53), every late arm is louder (+0.33 to +0.59)**; all
+  calm after their windows. (s2)'s description holds on every order and factor read.
+- The calm deepens with the dose on the third order in rank (four of four) but not beyond the bar.
+  It is a co-occurring signature, not shown to cause the transient; it is present at 1.3962, where
+  rule T read no transient on the first order.
+
+---
+
 ## 3.117 Track C's C8′ (s1′a), (s2″) closed: the MLP excess needs the arm's early MLPs; the early state's negative curvature is smaller, its shape unread (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′a) and (s2″) on one page"** holds the numbers. 70m, the third
