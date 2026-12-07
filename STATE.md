@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-07 (on your "continue on state for 5hrs": C8′ (p″) opened and closed, the dose curve at late timing. #469 merged 12-07. **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue from state as if it was pushed, 3hrs": C8′ (p‴) opened and closed, on top of #470's (p″). **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: design proposed, the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (p″), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p″) on one page"; §3.109): late overshoots at 1.5054, 1.58, 1.70× leave no excess above one run's noise (early at 1.58×: 5.00 per item); late steps move the loss ≈ 7× less, as at matched weight step: a candidate mechanism, not a confound (#470 review). Before: (p), (n2) |
+| Last closed | **C8′ (p‴), 2026-12-07** (Claude's pick, yours to overrule; `status-C.md` "C8′ (p‴) on one page"; §3.110): a same-code re-run of the twin moves late S by 0.016 per item, so the late bar is 0.066, not 0.19 (that pair had different trainers); against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18; early at 1.58: 5.00), 1.58 none: (p″)'s "flat" was the bar's. Before: (p″) (late steps move the loss ≈ 7× less), (p) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -41,18 +41,18 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
 - 215. *(Decided (a), 2026-12-05, the user's: the repo's `paper/` is canonical.)* **Still yours:** put the Overleaf zip in the main tree; Claude then merges your 11-09 rewrite into `paper/` (`status-C.md` "The paper's readiness").
 - 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first).
-- 212. **Claude's queue (2026-12-03):** (1)–(12) done by 2026-12-05 (#444–#456; the C8 paste waits on 215); empty after 218. **Dropped:** 210 (a)'s mutation slices (reopen if the module changes).
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), (p″) done; (d) B7′ (d′); new: (p‴), a late-step null (≈ 1 GPU-h; ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
+- 226. **After (n2):** (a) (n3), a registered sign test on four more fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (c) (p), (p″), (p‴) done; (d) B7′ (d′); new: (p⁗), a second same-code re-run (≈ 1 GPU-h; ROADMAP §8 C8′). **Recommend (b)**, else (a) (ROADMAP §10 44).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
+- **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#469 merged 2026-12-07 (C8′ (p)). Branch `claude/next-1207` (C8′ (p″)), its PR opened at the unit's close; `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#469 merged 12-07. #470 (`claude/next-1207`, (p″)) is contained in the PR of `claude/c8p3-1207` ((p‴) on top): merge that one alone. `claude/c8pp-1206` (merged) is deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

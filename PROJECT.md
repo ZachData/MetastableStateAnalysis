@@ -3165,6 +3165,24 @@ existed, and its prediction failed.
 
 ---
 
+## 3.110 Track C's C8′ (p‴) closed: a same-code re-run of the twin sets the late bar at 0.066, not 0.19; against it late overshoots at 1.5054 and 1.70× carry a small excess (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (p‴) on one page"** holds the numbers. 70m, `val`'s 256 items,
+tier 1, the third data order, one re-run. BK_3, the twin every late arm is read against, was re-run
+from 256 to 384 by its own module unchanged; the rule was pushed before any record.
+- The re-run differs from BK_3 by 0.016 [−0.035, 0.066] per item at the late steps and 0.000 at the
+  early ones, though its loss parts from 258. The bar (p) and (p″) used, 0.19, came from B_K↑ − BKD,
+  a pair trained by different modules, so it measured more than GPU noise.
+- Against the late-step bar (0.066) late at 1.5054 (0.13) and 1.70 (0.18) carries a small excess and
+  1.58 (0.09) does not; the frozen rule's "otherwise" row applies, a list, not a sentence. §3.109's
+  "late flat through 1.70" was the bar's (`status-C.md` Corrections, 2026-12-07).
+- Described: late's excess is 2–4 % of early's at 1.58 and does not rise with the factor across
+  1.5054–1.70, where early's rises ≈ 9× from 1.4227 to 1.58. Early − late at 1.58 (4.91) stands.
+- Not established: whether 0.016 is the typical re-run spread (one draw; a second re-run is ROADMAP
+  §8 C8′ (p⁗)); whether late's small excess is the same thing as early's transient; other orders; 410m.
+
+---
+
 ## 3.109 Track C's C8′ (p″) closed: late overshoots at 1.5054, 1.58 and 1.70× peak leave no excess above one run's noise, where early at 1.58× leaves 5.00 per item; late steps move the loss ≈ 7× less (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (p″) on one page"** holds the numbers. 70m, `val`'s 256 items,

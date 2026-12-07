@@ -2666,6 +2666,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
 - 2026-12-06 (B7′ (c″), on #468's branch): the same pipe again, `check.sh | tail -1 && git commit`,
   pushed `bca6a3f` with STATE.md over its 8800-byte cap; fixed in `d65f9eb`. Third instance: the
   rule lives here and in STATE's Hazards, and was still not followed in a long session.
+- 2026-12-07 (C8′ (p‴) U0): the fourth instance, early in a fresh session: `check.sh 2>&1 | tail -3
+  && … git commit` pushed `2f11653` with a new test file lacking its tier marker; seen in the printed
+  tail, fixed in `17c5133`. A rule written in three places did not hold; a mechanical guard would (a
+  `PreToolUse` hook refusing a Bash command that pipes `check.sh` and then commits). Proposed in STATE,
+  the user's (it changes `.claude/settings.json`).
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /
