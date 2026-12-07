@@ -41,6 +41,14 @@ LAM_JOBS = (("T", 256), ("T", 288), ("E", 272), ("E", 288), ("L", 304))
 ETA = 1e-3
 R_LAM256 = 100.4                                 # (r)'s raw λ at 256, same state and batch
 LAM_RTOL = 0.01
+# The λ rows read are pinned (CodeRabbit on #472): the writer's hash when 2026-12-07-s2/lam.jsonl was
+# made, and U2's held batch. A new lam run records c8_sharp.py's hash too and must match it on resume.
+LAM_CODES_APPROVED = ("73b1ad4662a8",)
+HELD_BATCH = "2617595f45392fb7dddc7ec1f2a2499306bf390c63afea07d06c603e37679f1a"
+
+
+def sharp_sha() -> str:
+    return hashlib.sha256((REPO / "trackC_writeup/c8_sharp.py").read_bytes()).hexdigest()[:12]
 GN_RTOL = 1e-5
 GAP_X = 3.0
 
@@ -325,7 +333,7 @@ def lam(a) -> int:
     torch, device = ct._torch()
     x, xh = sh.held_batch(device)
     old = [json.loads(z) for z in f.read_text().splitlines() if z.strip()] if f.exists() else []
-    if any(r["code"] != code_sha() or r["batch_sha256"] != xh for r in old):   # #472, CodeRabbit
+    if any(r["code"] != code_sha() or r["batch_sha256"] != xh or r.get("sharp") != sharp_sha() for r in old):
         raise C8ps2Refused(f"{f}: rows from other code or another batch; move it aside to recompute")
     done = {(r["run"], r["step"], r["what"]) for r in old}
     with f.open("a") as fh:
@@ -342,7 +350,8 @@ def lam(a) -> int:
                 for p in m.parameters():
                     p.requires_grad_(True)
                 op, params = sh.hvp_fn(m, x)
-                rec = {"run": run, "step": s, "what": what, "ckpt": str(ck), "batch_sha256": xh, "code": code_sha()}
+                rec = {"run": run, "step": s, "what": what, "ckpt": str(ck), "batch_sha256": xh, "code": code_sha(),
+                       "sharp": sharp_sha()}
                 if what == "pre":
                     dd, k, masked = sh.precond_d(m, vf)
                     op = sh.precond_op(op, dd)
@@ -394,8 +403,11 @@ def read(a) -> int:
     if len(set(keys)) != len(keys) or set(keys) != want:          # #472, CodeRabbit: every job, once
         raise C8ps2Refused(f"{fl}: duplicate or missing λ jobs")
     codes, batches = sorted({r["code"] for r in lam_rows}), sorted({r["batch_sha256"] for r in lam_rows})
-    if len(codes) != 1 or len(batches) != 1:
-        raise C8ps2Refused(f"{fl}: rows from {len(codes)} codes and {len(batches)} batches")
+    if len(codes) != 1 or batches != [HELD_BATCH]:
+        raise C8ps2Refused(f"{fl}: rows from {len(codes)} codes or another batch")
+    sharps = sorted({r.get("sharp") or "" for r in lam_rows})
+    if not (codes[0] in LAM_CODES_APPROVED or (codes[0] == code_sha() and sharps == [sharp_sha()])):
+        raise C8ps2Refused(f"{fl}: code {codes[0]} is neither approved nor this code with this c8_sharp.py")
     lam_input = {"sha256": hashlib.sha256(fl.read_bytes()).hexdigest()[:12], "code": codes[0], "batch": batches[0]}
     l256 = [r["mu"] for r in lam_rows if r["run"] == "T" and r["step"] == FROM and r["what"] == "raw"]
     c["checks"]["lam256"] = bool(l256) and abs(l256[0] - R_LAM256) <= LAM_RTOL * R_LAM256
