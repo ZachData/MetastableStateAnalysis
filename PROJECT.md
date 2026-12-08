@@ -3165,6 +3165,20 @@ existed, and its prediction failed.
 
 ---
 
+## 3.119 Track C's C8′ (s2′b) closed: on a second data order, the early overshoot's lower gradient norm comes with a less alternating, noisier gradient (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s2′b) on one page"** holds the numbers. 70m, the first data
+order, the twin and the early 1.5054 arm re-run with (s2)'s statistics logged. Tier 1; design and
+wrapper pushed before any update; ≈ 1 GPU-h.
+- R_co "c_g and B_simple go with ‖g‖": over 262–272 the arm's ‖g‖ is below the twin's (κ −0.47,
+  reproducing (s2′)'s stored run to 0.002), its successive-gradient cosine higher (Δ +0.15) and its
+  noise scale larger (β +0.45), as (s2) read on order 3; the c_g gap is about a third of order 3's.
+- The order-1 twin alternates at the late peak too (c_g ≈ −0.35 over 290–304), so (s2)'s "the twin
+  itself alternates" is not one order's.
+- One run each, and no re-run bar for c_g or B_simple; the late arm's signatures stay order 3's only.
+
+---
+
 ## 3.118 Track C's C8′ (s2′) closed: on three data orders, an early overshoot cuts the restart's gradient bounce short; a late one raises the gradient above a twin already quiet (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s2′) on one page"** holds the numbers. 70m, three data orders,
