@@ -51,6 +51,18 @@ the same `cm._setup`, float32 weights, the same tokenizer and `val` prefix); BKO
 **Not established by design:** anything causal; one run; one order; a lower rate than the twin's is
 not "no overshoot at the twin's rate".
 
+## (warm′), added 2026-12-08 after `/challenge-pr` on #474 (findings 2 and 4), before its output
+
+**Why.** BKO's count is flat at ≈ 0.13 while B_K's climbs from 0.03 to 0.09. Either the restart starts
+near 0.13 and B_K drops below it after its jump to the peak, then recovers (the twin's "age" rise
+would then be partly recovery, which bears on Blocked 225's draft), or BKO rose to 0.13.
+**What.** The restart's start state, `c4pdf/BK/ckpt/step256` (byte-identical to BKO's step256, sha256
+`9e627abee864…`; `a0r/A0/ckpt/step256` is another file and is not read), on the same 256 items by the
+same producer (`c8pop._record`), labelled `S256`, to `2026-12-08-warm/records/S256/`; its count per
+item at the three τ, beside BKO's and B_K's at 288–352. **Descriptive, no rule.** Lean: ≈ 0.13 (the
+restart starts at BKO's level), 60 %. Code `c8pwarm_anchor.py` (a separate module, so `c8pwarm`'s
+hash and its `ka.json` stay valid); the known answer is (warm)'s `ka.json` (same producer, same code).
+
 ## Worth challenging
 
 1. **The twin is B_K, flat at the peak**, while BKO runs at ≈ 0.2–0.27 of it: BKO − B_K mixes "no
