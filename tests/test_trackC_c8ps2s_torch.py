@@ -24,3 +24,18 @@ def test_plain_lanczos_recovers_a_small_spectrum():
     th, w = ls.ritz(al, be)
     assert np.allclose(sorted(th), eig, atol=2e-3)          # float32, no reorthogonalisation
     assert w.sum() == pytest.approx(1.0, abs=1e-5)
+
+
+def test_plain_lanczos_past_convergence_keeps_the_moments():
+    """`/challenge-pr` on #473, round 3: m = 5× the distinct eigenvalues, the regime where orthogonality
+    is lost and ghosts appear; the quadrature's low moments vᵀHᵏv must still hold."""
+    import torch
+    eig = [-0.5, -0.05, 0.02, 0.3, 1.0, 4.0, 9.0]
+    op, like = _op_of(eig)
+    al, be = ls.lanczos_plain(op, like, m=35)
+    th, w = ls.ritz(al, be)
+    g = torch.Generator().manual_seed(ls.SEED)
+    v = (torch.randint(0, 2, (7,), generator=g).float() * 2 - 1).numpy()
+    v = v / np.linalg.norm(v)
+    for k in (1, 2, 3, 4):
+        assert float(np.sum(w * th ** k)) == pytest.approx(float(np.sum(v ** 2 * np.asarray(eig) ** k)), rel=2e-3, abs=1e-4)

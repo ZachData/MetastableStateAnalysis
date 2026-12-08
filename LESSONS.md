@@ -2952,6 +2952,13 @@ never ran. Rule: a phase or thread opens with an exit condition and a unit budge
 (card, summary, every Parked item carried or dropped) before the next opens, and a mid-phase
 idea goes into `docs/ROADMAP.md` (`CLAUDE.md` "Phases and tests"). Status: 📋.
 
+- 2026-12-07, #473, C8′ (s2⁵), (s2⁶): each was parked at the previous unit's close as worth running
+  "only if the saddle question is pursued", whose reading was by then the user's open question, and
+  each was opened 3–5 minutes later; (s2⁶)'s gate was unreachable by a computation from stored numbers
+  (expected Lanczos nodes in the window, 1.3–3.7 against a gate of 10). `/challenge-pr` round 3.
+  Rule: **a Parked item conditioned on the user's open question stays parked until the user answers;
+  a gate on a count is computed from what is already stored before the run is costed.**
+
 ## 11. The author's own review cannot see what the author believes
 
 **What happens.** A design is checked by the session that built it, which
