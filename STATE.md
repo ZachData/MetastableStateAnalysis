@@ -45,7 +45,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (s1), (s2):** (a) (n3), registered, on 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′c) BKM_3's re-run patched (≈ 2 GPU-h), (s3′) is the calm a cause, more SLQ probes, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e) (s1′c).
+- 226. **After (s1), (s2):** (a) (n3), registered, on 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′c) BKM_3's re-run patched (≈ 3 GPU-h), (s3′) is the calm a cause, more SLQ probes, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e) (s1′c).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.

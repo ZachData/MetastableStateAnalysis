@@ -113,3 +113,33 @@ string-valued "pairs", which `populated` does not count. Fixed by requiring "sta
 (the numbers the counts are made from); no computation changed. The runner's report had printed
 each new probe's ν₋ at 1 % and at 0.1 before the fixed read ran; the read's counts are the code's,
 pushed with the fix and a test that runs `main` end to end.)*
+
+## (s2⁵) added before its output: a cut-free negative share on the stored tridiagonals (carried at (s2⁗)'s close)
+
+**Opened 2026-12-07** on the user's "continue on state for 5hrs" (STATE Blocked 226 (e), (s2⁵) carried
+at (s2⁗)'s close; (s1′c) was the recommendation, but BKM_3's re-run saved only its 256 state, so it
+needs a re-run with saves first, ≈ 3 GPU-h in all, more than the session has left). Claude's pick, the
+user's to overrule. Tier 1, descriptive; CPU seconds. **Pushed before η₋ is computed on any state.**
+
+**Why.** At four probes ν₋'s arm/twin sign turns on the cut at every state ((s2⁗)): a hard cut lets
+one Ritz value near it decide. Weighting each Ritz value by its size removes the cut.
+
+**The statistic** (`c8ps2r.py`, tested in `tests/test_trackC_c8ps2r.py`): per probe,
+**η₋ = Σ_{θ<0} τ|θ| / Σ τ|θ|** over the 40 Ritz values θ and their weights τ (the probe's estimate of
+the share of tr|H| that lies in negative directions). Per state the four probes' values, mean and
+spread; per pair (E272/T272, E288/T288, L304/T304) `c8ps2q`'s sign count over the four probes.
+Input: the same 28 stored probes as (s2⁗) (`slq.jsonl`, `slq_probes.jsonl`, hashed in the record).
+
+**The read (fixed here, descriptive):** a pair whose count is "below" or "above in all four" reads that
+way on η₋; "mixed" reads "not separated at four probes". No threshold on the size.
+
+**Seen before.** Every ν₋ at three cuts and every λ_bottom, λ_top ((s2⁗)); η₋ on no state.
+
+**Lean:** E272 and E288 "below in all four" ≈ 60 % (λ_bottom smaller raw and scaled); L304 "above in
+all four" ≈ 50 % (its λ_bottom/λ_top is 1.15× the twin's).
+
+**Exit and budget:** the counts in `status-C.md`; 0.25 unit; no GPU.
+
+**Not established by design:** η₋ is dominated by the largest |θ| on each side, so it weighs the
+extremes the Lanczos run resolves, not the bulk near 0; it is a share of tr|H|, not "saddle-likeness".
+
