@@ -2545,6 +2545,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   draw gets its sensitivity (two other cutoffs) computed before the reading is worded**. The same
   three designs cited no `tools.design_preflight` report, the second time after #470 (CodeRabbit).
 
+- 2026-12-07, C8′ (s2⁶) (`c8ps2s.py`): a check that the new Lanczos code's first 10 coefficients equal
+  the stored run's to 1e-3 was placed without running it; the batch (35 GPU-min) then failed it at
+  every state (0.5–0.8 %), making the read descriptive. A 2-minute dry run of 10 steps on one state
+  before launching would have measured the agreement first. Rule: **a check that compares new code
+  with a stored run is dry-run on one item before the batch, and its tolerance is set from that.**
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
