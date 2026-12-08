@@ -3674,6 +3674,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   and 2. Rule: **a headline comes from the rule's cells; a ratio's denominator is compared with a
   noise step of the same kind before the ratio is quoted**.
 
+- 2026-12-07, `/challenge-pr` on #473, round 2: the answer on the PR replied to "your three questions"
+  from the skill's one-paragraph summary, without reading the comment's own questions, and answered
+  three other ones; a correction followed. Rule: **open the review comment itself and quote each
+  finding and question before answering it on the PR.**
+
 ## 12. Deleted, then needed
 
 **What happens.** Something is deleted (a branch, a file, a run directory) and

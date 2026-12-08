@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s2′), (s2′b), (s1′b), (s2⁗), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.118–20): **10 of 10 early arms' ‖g‖ below a twin still in its restart bounce, 5 of 5 late arms above a twin already quiet** (three orders; CPU; #473); on order 1 the lower ‖g‖ comes with c_g and B_simple up, as on order 3 (one pair); BKM_3's excess is the MLPs' too, its blocks not 1.58's; SLQ: only λ_bottom stable. Before: §3.115–7 |
+| Last closed | **C8′ (s2′), (s2′b), (s1′b), (s2⁗), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.118–20): **10 of 10 early arms' ‖g‖ below a twin still in its restart bounce, 5 of 5 late arms above a twin already quiet** (three orders; CPU; #473); on order 1 c_g and B_simple rise with the lower ‖g‖ clearly only after the window (one pair); BKM_3's excess is the MLPs' too, its blocks not 1.58's; SLQ: only λ_bottom stable. Before: §3.115–7 |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
