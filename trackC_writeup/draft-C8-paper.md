@@ -65,6 +65,25 @@ Sources: §3.105–§3.107 (`status-C.md` "C8′ (o′) and (q) on one page", "C
 the low end is M_e3 at 3e-4, updated after `/challenge-pr` on #468 at `b5b1eaa`, finding 3);
 "about 0.1" is G 0.09–0.13, G_R 0.07–0.12 and G_3 0.07–0.10. It drops (a)'s A-fade clause, which (o′)'s +96 re-growth contradicts.
 
+**If 225 (b), revised** (drafted 2026-12-08 after (warm′), §3.121; a proposal for the user, not keyed,
+not in `paper/`). The sentence "The twin's own count rises with the step … can remove." is wrong as
+an account: the rise is mostly the twin recovering from its own jump to peak. Replace it with:
+
+```latex
+The twin's own count is no flat baseline: restarted at the peak rate, it falls within 32 updates to
+about a fifth of the count at the restart, on all three orders, and climbs back over the next 96,
+while a run continued at the ordinary warmup rate from the same weights stays near the restart's
+count and so sits above the twin by about a third of a drop per document on the one order read. The
+contrast is therefore against a twin that is itself disturbed by its jump, and an early overshoot's
+excess counts its own drops together with the twin's dip.
+```
+
+Sources: (warm) and (warm′), `status-C.md` "C8′ (warm) on one page"; twins' per-state means as there
+("a fifth": 0.023–0.027 at 288 against 0.141; "the next 96": 0.086–0.133 at 352, 0.105–0.121 at 384;
+"a third": S_warm 0.31, order 1 only, one run). Not settled by it: whether an early arm's own drops
+exceed what a no-jump run gives (BKM's S 0.68 against BKO's 0.31 on order 1 says yes there, by one
+run each); keying needs `numbers.json` entries for the (warm) numbers.
+
 | sentence | source | key in `numbers.json` (2026-12-02; every span over the three gated τ) |
 |---|---|---|
 | every constant rate from init; ramp none on the first order; the replicate's brief one | §3.88, §3.90 ("from the init"); `paper/` §7 "A replicate pair" | no number printed |
