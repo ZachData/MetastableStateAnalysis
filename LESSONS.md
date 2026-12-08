@@ -1290,6 +1290,11 @@ not fixed).
 across kernels (`OPENBLAS_CORETYPE=Prescott|Haswell|Zen`) and written next to
 it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
+- 2026-12-07, #473 (`tests/test_trackC_c8ps2s_torch.py`): a planted test asserted float32 Lanczos's
+  *interior* Ritz values to 2e-3, passing here (6e-4) and failing on CI's runner (5e-3). Only the
+  extremes converge without reorthogonalisation; the test now asserts those and the weights. Rule as
+  above: **assert what the method guarantees, not what this machine's arithmetic happened to give.**
+
 ## 5. Nobody watches CI, and nothing stops a red merge
 
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
