@@ -958,6 +958,13 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   **a new runner's `require=` names numeric counts (rows, kept, separable per step), chosen
   when the record's shape is written, before the first run**.
 
+- 2026-12-07, C8′ (s1′b) (`c8ps1b.py`): a wrapper added a partition "P" to (s1)'s code by patching
+  `spec` and `PARTITIONS`, but (s1)'s `builder_check` loops over its own literal `("L", "M", "b")`,
+  so the record's check 1 covered L and M (and "b", not run) and never P; the record says "pass".
+  Found reading the record's `checks`, after the run; P's builder was run by hand (passes). Rule:
+  **a wrapper that extends what the wrapped code iterates over greps the wrapped file for every
+  literal of the old set, and its test asserts the record's checks name each new member.**
+
 ## 3. The input changes underneath code that assumed it was fixed
 
 **Instances.**

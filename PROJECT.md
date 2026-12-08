@@ -3165,6 +3165,21 @@ existed, and its prediction failed.
 
 ---
 
+## 3.120 Track C's C8′ (s1′b) closed: at the smaller early dose the excess is again the MLPs' as a set; which blocks matter moves with the transitions it sits on (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s1′b) on one page"** holds the numbers. 70m, the third order,
+the 1.4227 early arm BKM_3 (S 0.53, a tenth of BKd158_3's). Tier 1; design and wrapper pushed before
+any hybrid; ≈ 2.3 GPU-h of forward passes.
+- By kind, "concentrated in MLP" as at 1.58: swapping the arm's MLPs into the twin gives the excess
+  (σ 0.97), swapping them out removes it (ν 1.04); attention and the norms carry none.
+- By block "jointly needed" (blocks 1 and 5) and by MLP "mixed" (MLP 1; MLPs 2 and 5 at the line),
+  where 1.58 read "mixed" (block 0) and "jointly needed" (MLPs 0 and 1); the differences lie beyond
+  the CIs. BKM_3's excess is ≈ 80 % at the last transition, BKd158_3's spread over the last three,
+  which fits block 5's larger role here.
+- One arm per dose: whether the different blocks are the dose's or the arm's is not separated.
+
+---
+
 ## 3.119 Track C's C8′ (s2′b) closed: on a second data order, the early overshoot's lower gradient norm comes with a less alternating, noisier gradient (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s2′b) on one page"** holds the numbers. 70m, the first data

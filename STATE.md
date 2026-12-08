@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-07 (on your "continue on state for 5hrs", started 17:25: C8′ (s2′), (s2′b) closed; (s1′b) running. **Overwrite this line.**)
+**Last updated:** 2026-12-07 (on your "continue on state for 5hrs", started 17:25: C8′ (s2′), (s2′b), (s1′b) closed; (s2⁗) running. **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s2′), (s2′b), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.118–9): **10 of 10 early arms' ‖g‖ below a twin still in its restart bounce, 5 of 5 late arms above a twin already quiet** (three orders; CPU; #473); on order 1 the lower ‖g‖ comes with c_g and B_simple up, as on order 3 (one pair). Before: (s1), (s2), (s1′a), (s2″) (§3.115–7) |
+| Last closed | **C8′ (s2′), (s2′b), (s1′b), 2026-12-07** (Claude's picks, yours to overrule; `status-C.md`; §3.118–20): **10 of 10 early arms' ‖g‖ below a twin still in its restart bounce, 5 of 5 late arms above a twin already quiet** (three orders; CPU; #473); on order 1 the lower ‖g‖ comes with c_g and B_simple up, as on order 3 (one pair); BKM_3's excess is the MLPs' too, its blocks not 1.58's. Before: (s1), (s2), (s1′a), (s2″) (§3.115–7) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,14 +45,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (s1), (s2):** (a) (n3), registered, on 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′b) BKM_3 patched (running), (s3′) is the calm a cause, more SLQ probes, (s3), (s4). **Recommend (e) (s1′b)** (running), then (b).
+- 226. **After (s1), (s2):** (a) (n3), registered, on 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′c) BKM_3's re-run patched (≈ 2 GPU-h), (s3′) is the calm a cause, more SLQ probes, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e) (s1′c).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#472 merged 12-07. Open: #473 (`claude/c8s2p-1207`, C8′ (s2′), (s2′b)). `claude/c8pp-1206`, `claude/c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#472 merged 12-07. Open: #473 (`claude/c8s2p-1207`, C8′ (s2′), (s2′b), (s1′b), (s2⁗)). `claude/c8pp-1206`, `claude/c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
