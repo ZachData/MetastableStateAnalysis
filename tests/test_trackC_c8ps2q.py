@@ -83,3 +83,16 @@ def test_load_refuses_gaps_and_duplicates(tmp_path):
         q.load(tmp_path)
     (tmp_path / "slq_probes.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rest))
     assert len(q.load(tmp_path)) == len(q.STATES) * len(q.SEEDS)
+
+
+def test_main_writes_the_record(tmp_path):
+    """The first version's `require=` named the string-valued "pairs" and was refused after the probes
+    ran: run `main` end to end on planted rows."""
+    rows = _rows(0.48)
+    seed0 = [r for k, r in rows.items() if k[2] == 0]
+    rest = [r for k, r in rows.items() if k[2] != 0]
+    (tmp_path / "slq.jsonl").write_text("".join(json.dumps(r) + "\n" for r in seed0))
+    (tmp_path / "slq_probes.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rest))
+    assert q.main(["read", "--slq", str(tmp_path), "--out", str(tmp_path)]) == 0
+    rec = json.loads((tmp_path / "probes_reading.json").read_text())
+    assert rec["pass"] and rec["pairs"]["E288/T288"]["abs0.1"] == q.BELOW and "_populated" in rec

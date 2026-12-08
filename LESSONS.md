@@ -964,6 +964,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   Found reading the record's `checks`, after the run; P's builder was run by hand (passes). Rule:
   **a wrapper that extends what the wrapped code iterates over greps the wrapped file for every
   literal of the old set, and its test asserts the record's checks name each new member.**
+- 2026-12-07, C8′ (s2⁗) (`c8ps2q.py`): the same session, the rule above (2026-12-05) broken again:
+  `require=` named "pairs", a mapping of strings, and the read was refused after 58 GPU-min of probes
+  (the probes were kept; the read is seconds). The tests called `read_body`, never `main`. Rule as
+  above, plus: **a new runner's test calls `main` end to end on planted input**, which is where
+  `write_record` runs.
 
 ## 3. The input changes underneath code that assumed it was fixed
 

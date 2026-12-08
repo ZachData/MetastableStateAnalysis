@@ -111,8 +111,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         raise C8ps2qRefused(f"probes on different batches: {batches}")
     rec = {"design": "trackC_writeup/design-C8ps3.md (s2⁗)", "code": code_sha(), "c8ps3": s3.code_sha(),
            "inputs": inputs, "batch_sha256": batches.pop(), "seeds": list(SEEDS), "cuts": list(CUTS), **body}
-    write_record(Path(a.out) / "probes_reading.json", rec, require=["states", "spread", "pairs"],
-                 allow_constant={"pairs": "nine sign counts over three labels may all be one label"})
+    # "pairs" holds strings, which `populated` does not count: require the numbers they are made from
+    # (the first version required "pairs" and was refused after the probes ran; LESSONS 2)
+    write_record(Path(a.out) / "probes_reading.json", rec, require=["states", "spread"])
     print(json.dumps({"pairs": body["pairs"]}, ensure_ascii=False))
     return 0
 

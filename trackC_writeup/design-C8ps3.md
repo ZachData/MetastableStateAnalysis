@@ -107,3 +107,9 @@ reproduces (s2‴)'s table to the second decimal, verified on the stored rows be
 
 **Not established by design:** which cut the user's saddle question means; the bulk's mass
 (N₋ + N₊ ≪ 1 at 40 steps) beyond four probes; one arm per timing, one order.
+
+*(After the probes: the first `read` was refused by `write_record`, its `require=` naming the
+string-valued "pairs", which `populated` does not count. Fixed by requiring "states" and "spread"
+(the numbers the counts are made from); no computation changed. The runner's report had printed
+each new probe's ν₋ at 1 % and at 0.1 before the fixed read ran; the read's counts are the code's,
+pushed with the fix and a test that runs `main` end to end.)*
