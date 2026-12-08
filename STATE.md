@@ -52,7 +52,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#473 merged 12-07. Open: #PRNUM (`claude/c8-1208`, C8′ (s1′c), (s1′d), (warm)). `claude/c8s2p-1207`, `claude/c8pp-1206`, `claude/c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#473 merged 12-07. Open: #474 (`claude/c8-1208`, C8′ (s1′c), (s1′d), (warm)). `claude/c8s2p-1207`, `claude/c8pp-1206`, `claude/c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
