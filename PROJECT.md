@@ -3165,6 +3165,22 @@ existed, and its prediction failed.
 
 ---
 
+## 3.121 Track C's C8′ (s1′c), (s1′d) and (warm) closed: the two doses' homes survive a re-run at each; the normal-warmup run sits above the twin (2026-12-08)
+
+**`trackC_writeup/status-C.md` "C8′ (s1′c) on one page", "C8′ (s1′d) on one page", "C8′ (warm) on one
+page"** hold the numbers. 70m, tier 1; designs pushed before any output.
+- (s1′c), (s1′d): a same-recipe re-run of each early arm (1.4227 and 1.58, third order), patched into the
+  twin as (s1) did. Every R_loc label repeats except one at the 0.5 line, and all eleven per-group
+  differences between the doses' homes repeat at each dose ("the dose's" twice). The re-runs share
+  256 and differ by GPU nondeterminism only: 0.25–0.4 % of the arm's step at 288, 15–29 % at 352, so
+  this is stability under nondeterminism, not across starts or orders.
+- (warm), post hoc on order 1: BKO, A0's 256 continued at A0's own warmup rate (no kick), has more
+  energy falls than the flat-peak twin B_K (0.105 per item at +32 down to 0.039 at +96, S 0.31, p 6e-5):
+  an excess over B_K is not specific to a kick. Whether that is BKO's starting level or the twin
+  dropping below it is not read.
+
+---
+
 ## 3.120 Track C's C8′ (s1′b) closed: at the smaller early dose the excess is again the MLPs' as a set; which blocks matter moves with the transitions it sits on (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′b) on one page"** holds the numbers. 70m, the third order,
