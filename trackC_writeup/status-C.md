@@ -219,6 +219,54 @@
 | C8′ (s2⁵), a cut-free negative share η₋ on the stored tridiagonals (carried at (s2⁗)'s close; same session; 0.25 unit; CPU seconds) | **done 2026-12-07, descriptive:** η₋ is stable across four probes (spread ≤ 0.05) but reads E272 *above* T272, E288 below T288, L304/T304 mixed, and **it is carried by 1–3 near-zero Ritz values that lump the unresolved bulk** (≥ 80 % of Σ τ\|θ\| below \|θ\| 0.1 in 4 of 5 states checked): a statistic of 40-step Lanczos's lumping, not of shape. The saddle question needs the bulk resolved (more Lanczos steps), not another statistic on these | "C8′ (s2⁵) on one page" below |
 | C8′ (s2⁶), a 150-step Lanczos run to resolve the bulk (carried at (s2⁵)'s close; same session; 0.5 unit; GPU 35 min) | **done 2026-12-07, descriptive (its check failed): the bulk is not resolved at 150 steps either** (3–6 Ritz values in [−0.1, 0.1] against the gate's 10, a gate the node spacing made unreachable below m ≈ 400–1100); at most 2.1 %, 0.34 %, 0.88 %, 0.27 % of the probe's mass lies beyond |λ| > 0.1 at T272, E272, T288, E288 (Chebyshev, from E[λ²] = α₀² + β₀²); the extremes reproduce. The first-steps check failed: each code reproduces its own coefficients bit for bit, the two differ deterministically by 0.3 % in β₀ (float32 order on an H·v of norm ≈ 6e-4 λ_top) (`/challenge-pr` on #473, round 3) | "C8′ (s2⁶) on one page" below |
 | C8′ (s1′c), (s1′b)'s patching on BKM_3's re-run (Blocked 226 (e), Claude's pick on the user's "continue from state for at least 5hrs"; 1 unit; ≈ 2 h 52 min of forward passes, half of it beside (s1′d)'s jobs) | **done 2026-12-08: R_home "the dose's"** (11 of 11 groups where BKM_3 differed from BKd158_3 differ the same way in BKM_3b); every label as BKM_3's (P_M "concentrated in MLP", σ 0.88, ν 1.06; P_L "jointly needed", B1 0.56 marginal, B5 0.62; P "mixed", M1 0.65). **But the re-run is nearly the same model at the read states** (post hoc: ‖BKM_3 − BKM_3b‖ is 0.4 % of ‖BKM_3 − BK_3‖ at 288, 29 % at 352), so "the arm" it rules out is GPU nondeterminism, not another arm | "C8′ (s1′c) on one page" below |
+| C8′ (warm), the normal-warmup continuation BKO against the twin B_K on order 1 (the user's request, 2026-12-08; post hoc, descriptive; 0.5 unit; GPU 17 min of forward passes) | **done 2026-12-08: BKO sits above B_K** (excess 0.105 / 0.094 / 0.074 / 0.039 per item at +32 … +96, S_warm 0.31, sign-flip p 6e-5; +96 alone p 0.19), against the lean "≈ B_K or below": BKO's count is flat ≈ 0.13 while B_K climbs from 0.03 to 0.09. Known answer exact (B_K at 288, 256 items, max rel err 0.0) | "C8′ (warm) on one page" below |
+
+## C8′ (warm) on one page, the normal-warmup continuation BKO against the twin (closed 2026-12-08)
+
+**Opened and closed 2026-12-08** on the user's request. Tier 1, **post hoc, descriptive only** (no rule,
+no label). Design `design-C8pwarm.md` pushed before any record (`289b720`), code `c8pwarm.py` (tests
+`tests/test_trackC_c8pwarm.py`, `da3387b`) before any record. Forward passes only (GPU 17 min, by the
+`runner` agent, beside (s1′d)'s hybrids). Lean: BKO ≈ B_K or below.
+
+**Input.** BKO (`HDD_1TB/mets_data/c4pdf/BKO`, `c4pdf_bk.py`): A0's saved 256 weights, the rebuilt Adam
+moments of `a0r/A0/resume.pt` (B_K's the same), A0's own warmup rate `lr_pythia` (logged 1.79e-4 at 257
+to 2.68e-4 at 384, linear), 256 → 384, order 1; checkpoints 288, 304, 320, 352 checked populated. B_K:
+(o′)'s records `data/trackC/c8p/2026-12-06-op/records/BK/` (producer `c8pop` `85baf378a0da`, unchanged
+since; reading `71ff858f0daf`). Library `val`, first 256 items (hash as (o′)'s). BKO's records by the same
+producer (`c8pop._record`, `c8pm._setup`, float32 on cuda, TF32 matmul and cuDNN off), to
+`data/trackC/c8p/2026-12-08-warm/records/BKO/` (1024 files). Record `reading.json` (sha256
+`2e6dbbb85a10`; `ka.json` `903f1c34f7d3`, code `c8pwarm` as committed at `da3387b`). Re-run:
+`bash Mets_hdd_storage/c8p/warm_batch.sh` (ka, records), then
+`python -m trackC_writeup.c8pwarm read --out $METS_DATA/trackC/c8p/2026-12-08-warm`.
+
+**Checks** pass: known answer, B_K at 288 re-made on all 256 items equals the stored records exactly
+(ids, max rel err 0.0); the B_K counts read from (o′)'s records equal (o′)'s stored per-state means.
+
+| τ 9.61e-05, mean per item | +32 (288) | +48 (304) | +64 (320) | +96 (352) |
+|---|---|---|---|---|
+| BKO count | 0.133 | 0.129 | 0.121 | 0.125 |
+| B_K count | 0.027 | 0.035 | 0.047 | 0.086 |
+| **BKO − B_K** (sign-flip p) | **0.105** (1e-5) | **0.094** (3e-5) | **0.074** (7e-4) | 0.039 (0.19) |
+| beside, from (o′): B_K↑ / BKM / BKL − B_K | 1.25 / 0.32 / −0.01 | 0.43 / 0.09 / 0.02 | 0.31 / 0.07 / 0.01 | 0.64 / 0.20 / 0.02 |
+
+**S_warm** = 0.31 per item (95 % CI [0.16, 0.47], p 6e-5; 46 of 256 items nonzero). τ 1e-4: the same to
+0.004. τ 3e-4: excess 0.070 / 0.062 / 0.051 / 0.012, S_warm 0.20 (p 0.006). BKL's offsets are from its own
+window (steps 320, 336, 352, 384).
+
+**What it shows (described, tier 1, one run, one order).** The run that keeps the normal warmup, with no
+kick and a rate 0.18–0.27 of the twin's, has more energy falls than the twin at +32 to +64, comparable
+to BKM's excess at +48 and +64 (a twelfth of B_K↑'s at +32, a third of BKM's). Its count is flat (≈ 0.13) where the twin's
+starts low and climbs. So an excess over B_K is not specific to a kick: the twin's count right after
+the jump to peak is itself low against a run that does not jump. Whether BKO's level is A0's own at 256
+carried forward, or the twin's jump lowering the count, is not separated here (no record of A0's 256 on
+these items was read).
+
+**Not established.** Anything causal; one run, one order; how the arms' excess would read against a
+twin that does not jump to peak; BKO beyond 352.
+
+**Parked:** 1. A0's own 256 state on the same 256 items (one forward pass a item, ≈ 3 GPU-min) would say
+whether BKO's ≈ 0.13 is where the restart starts and B_K drops below it: *carried to ROADMAP §10 45 as
+(warm′)*, unscheduled.
 
 ## C8′ (s1′c) on one page, (s1′b)'s patching on BKM_3's re-run (closed 2026-12-08)
 
