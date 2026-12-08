@@ -56,6 +56,11 @@ world moves, nobody updates the line, and the next session acts on it.
   GPU-hour pair reads none of C4's dates. The design caught both before anything ran. Rule:
   **a cost or feasibility line in a Blocked option is checked against the data and the rule it
   relies on before the option is offered** (the same rule as the 164 instance below, for costs).
+- 2026-12-07 (C8′ (s2′)'s design): §10 45 and Blocked 226 (e) costed (s2′) as "a run on another
+  order or factor, with a re-run for its spread (≈ 1.5 GPU-h)". Every stored arm's `train_log.jsonl`
+  already held the statistic named (pre-clip ‖g‖, `step_once`'s `grad_norm`): 15 arms on three
+  orders and 8 re-run pairs, read on the CPU in seconds. Caught when the design listed the stored
+  runs; nothing ran. The same rule: **before costing a run, list what the stored logs already hold.**
 - 2026-11-17 (C4′'s close-out): `lit-C4p.md` Parked 1 said "read before U2's code is written"
   (2509.26643's full text, as a seed scale for (b)). U2 wrote its code and ran without reading
   it, and nothing said so. U2's own seed pass made the reading moot, so nothing was lost, but the
@@ -953,6 +958,18 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   **a new runner's `require=` names numeric counts (rows, kept, separable per step), chosen
   when the record's shape is written, before the first run**.
 
+- 2026-12-07, C8′ (s1′b) (`c8ps1b.py`): a wrapper added a partition "P" to (s1)'s code by patching
+  `spec` and `PARTITIONS`, but (s1)'s `builder_check` loops over its own literal `("L", "M", "b")`,
+  so the record's check 1 covered L and M (and "b", not run) and never P; the record says "pass".
+  Found reading the record's `checks`, after the run; P's builder was run by hand (passes). Rule:
+  **a wrapper that extends what the wrapped code iterates over greps the wrapped file for every
+  literal of the old set, and its test asserts the record's checks name each new member.**
+- 2026-12-07, C8′ (s2⁗) (`c8ps2q.py`): the same session, the rule above (2026-12-05) broken again:
+  `require=` named "pairs", a mapping of strings, and the read was refused after 58 GPU-min of probes
+  (the probes were kept; the read is seconds). The tests called `read_body`, never `main`. Rule as
+  above, plus: **a new runner's test calls `main` end to end on planted input**, which is where
+  `write_record` runs.
+
 ## 3. The input changes underneath code that assumed it was fixed
 
 **Instances.**
@@ -1272,6 +1289,11 @@ not fixed).
 **The rule now.** A numerical threshold in a test gets its margin measured
 across kernels (`OPENBLAS_CORETYPE=Prescott|Haswell|Zen`) and written next to
 it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
+
+- 2026-12-07, #473 (`tests/test_trackC_c8ps2s_torch.py`): a planted test asserted float32 Lanczos's
+  *interior* Ritz values to 2e-3, passing here (6e-4) and failing on CI's runner (5e-3). Only the
+  extremes converge without reorthogonalisation; the test now asserts those and the weights. Rule as
+  above: **assert what the method guarantees, not what this machine's arithmetic happened to give.**
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
@@ -2528,6 +2550,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   draw gets its sensitivity (two other cutoffs) computed before the reading is worded**. The same
   three designs cited no `tools.design_preflight` report, the second time after #470 (CodeRabbit).
 
+- 2026-12-07, C8′ (s2⁶) (`c8ps2s.py`): a check that the new Lanczos code's first 10 coefficients equal
+  the stored run's to 1e-3 was placed without running it; the batch (35 GPU-min) then failed it at
+  every state (0.5–0.8 %), making the read descriptive. A 2-minute dry run of 10 steps on one state
+  before launching would have measured the agreement first. Rule: **a check that compares new code
+  with a stored run is dry-run on one item before the batch, and its tolerance is set from that.**
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
@@ -2807,6 +2835,11 @@ with `git merge-base --is-ancestor`; worktree per task; fetch + recheck HEAD
 before commit. After `git worktree add`, verify the very next file operation
 actually landed under the worktree path before doing any more. Status: 📋 `CLAUDE.md`.
 
+- 2026-12-07, #473 (`4399621`): `./scripts/check.sh > log; echo exit $?; …; git commit` committed and
+  pushed a red check (STATE 2 bytes over its cap), the 5th time: redirecting check.sh's output to a log
+  and echoing its exit code hides that `;` does not stop on failure. Fixed in the next commit. The
+  `PreToolUse` hook (STATE Blocked, yours) would have refused it.
+
 ## 9. Token cost: reading to orient instead of working
 
 **What happens.** Orienting meant reading `CLAUDE.md` → `PROJECT.md`'s resume
@@ -2923,6 +2956,13 @@ Phase 10 re-read its definition; 1e opened and paused; each left Blocked and Par
 never ran. Rule: a phase or thread opens with an exit condition and a unit budget, closes out
 (card, summary, every Parked item carried or dropped) before the next opens, and a mid-phase
 idea goes into `docs/ROADMAP.md` (`CLAUDE.md` "Phases and tests"). Status: 📋.
+
+- 2026-12-07, #473, C8′ (s2⁵), (s2⁶): each was parked at the previous unit's close as worth running
+  "only if the saddle question is pursued", whose reading was by then the user's open question, and
+  each was opened 3–5 minutes later; (s2⁶)'s gate was unreachable by a computation from stored numbers
+  (expected Lanczos nodes in the window, 1.3–3.7 against a gate of 10). `/challenge-pr` round 3.
+  Rule: **a Parked item conditioned on the user's open question stays parked until the user answers;
+  a gate on a count is computed from what is already stored before the run is costed.**
 
 ## 11. The author's own review cannot see what the author believes
 
@@ -3656,6 +3696,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   step's cost (0.078). The same session had already narrowed two other conclusions after rounds 1
   and 2. Rule: **a headline comes from the rule's cells; a ratio's denominator is compared with a
   noise step of the same kind before the ratio is quoted**.
+
+- 2026-12-07, `/challenge-pr` on #473, round 2: the answer on the PR replied to "your three questions"
+  from the skill's one-paragraph summary, without reading the comment's own questions, and answered
+  three other ones; a correction followed. Rule: **open the review comment itself and quote each
+  finding and question before answering it on the PR.**
 
 ## 12. Deleted, then needed
 

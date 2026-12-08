@@ -3165,6 +3165,59 @@ existed, and its prediction failed.
 
 ---
 
+## 3.120 Track C's C8′ (s1′b) closed: at the smaller early dose the excess is again the MLPs' as a set; which blocks matter moves with the transitions it sits on (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s1′b) on one page"** holds the numbers. 70m, the third order,
+the 1.4227 early arm BKM_3 (S 0.53, a tenth of BKd158_3's). Tier 1; design and wrapper pushed before
+any hybrid; ≈ 2.3 GPU-h of forward passes.
+- By kind, "concentrated in MLP" as at 1.58: swapping the arm's MLPs into the twin gives the excess
+  (σ 0.97), swapping them out removes it (ν 1.04); attention and the norms carry none.
+- By block "jointly needed" (blocks 1 and 5) and by MLP "mixed" (MLP 1; MLPs 2 and 5 at the line),
+  where 1.58 read "mixed" (block 0) and "jointly needed" (MLPs 0 and 1); the differences lie beyond
+  the CIs. BKM_3's excess is ≈ 80 % at the last transition, BKd158_3's spread over the last three,
+  which fits block 5's larger role here.
+- One arm per dose: whether the different blocks are the dose's or the arm's is not separated.
+
+---
+
+## 3.119 Track C's C8′ (s2′b) closed: on a second data order, the early overshoot's lower gradient norm comes with a less alternating gradient and a higher noise-to-signal ratio, clearly only after its window (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s2′b) on one page"** holds the numbers. 70m, the first data
+order, the twin and the early 1.5054 arm re-run with (s2)'s statistics logged. Tier 1; design and
+wrapper pushed before any update; ≈ 1 GPU-h.
+- R_co "c_g and B_simple go with ‖g‖": over 262–272 the arm's ‖g‖ is below the twin's (κ −0.47,
+  reproducing (s2′)'s stored run to 0.002), its successive-gradient cosine higher (Δ +0.15) and its
+  noise-to-signal ratio B_simple larger (β +0.45, both terms smaller: noise 0.40×, signal 0.31×), as
+  (s2) read on order 3; the c_g gap is about a third of order 3's. Update by update the two are weak
+  inside the window (5 and 6 of 11 updates; order 3: 8, 10) and clear after it (14, 12 of 16), and
+  B_simple's rise largely restates the smaller ‖g‖ (`/challenge-pr` on #473).
+- The order-1 twin alternates at the late peak too (c_g ≈ −0.35 over 290–304), so (s2)'s "the twin
+  itself alternates" is not one order's.
+- One run each, and no re-run bar for c_g or B_simple; the late arm's signatures stay order 3's only.
+
+---
+
+## 3.118 Track C's C8′ (s2′) closed: on three data orders, an early overshoot cuts the restart's gradient bounce short; a late one raises the gradient above a twin already quiet (2026-12-07)
+
+**`trackC_writeup/status-C.md` "C8′ (s2′) on one page"** holds the numbers. 70m, three data orders,
+factors 1.3962–1.70. Tier 1; the rule fixed and pushed before any family arm's gradient norm in
+its read windows was read ((s2)'s E medians, known, placed the windows); CPU.
+- A rule on calming, κ = the window mean of ln(‖g‖_arm / ‖g‖_twin) over its last 11 updates, read on
+  10 early and 5 late stored arms (three twins, so three orders, not 15 independent runs) against a
+  bar from 8 same-recipe re-run pairs (τ 0.27): **every early arm is below its twin in its window
+  (κ −0.33 to −0.53), every late arm above (+0.33 to +0.59)**; all are below after their windows.
+  (s2)'s ‖g‖ description holds on every order and factor read; its c_g and B_simple were not read.
+- κ is a contrast with a twin whose own ‖g‖ is still in the restart's bounce at 262–272 (≈ 2.5) and
+  3–4× lower by 294–304: in absolute terms the early arms are *louder* in their window than the late
+  arms in theirs. The reading is "a raised rate during the bounce cuts it short", early relative to
+  the restart (`/challenge-pr` on #473).
+- The calm deepens with the dose on the third order in rank (four of four) but not beyond the bar,
+  and moves little while the transient grows ≈ 10×. It is a co-occurring signature, not shown to
+  cause the transient; it is present at 1.3962, where rule T read no transient on the first order
+  on the offset-matched grid (a run on the finer grid, by one prompt).
+
+---
+
 ## 3.117 Track C's C8′ (s1′a), (s2″) closed: the MLP excess needs the arm's early MLPs; the early state's negative curvature is smaller, its shape unread (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′a) and (s2″) on one page"** holds the numbers. 70m, the third
