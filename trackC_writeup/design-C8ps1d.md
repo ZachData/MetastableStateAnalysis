@@ -39,6 +39,13 @@ the session ends before U2, U1's run and records stay and U2 is carried.
 
 **Not established by design:** one re-run at each dose; two doses; homes at s, not how they arose.
 
+**Added 2026-12-08, after (s1′c)'s read and before any read of this unit's hybrids** (58 of 144 made,
+none opened): ‖BKd158_3 − BKd158_3b‖ is 0.08 at 288 against ‖BKd158_3 − BK_3‖ 31.8 (0.25 %), and 8.9
+against 58.9 at 352 (15 %); the two runs share 256 and differ by GPU nondeterminism only. So R_home′
+tests the homes against nondeterminism, mostly at 352, not against another arm, and the lean on "the
+dose's" is too low (written without this number; `LESSONS.md` 6, 2026-12-08). The rule and the labels
+are unchanged; the joint label's "differ by dose" is read as "stable under nondeterminism at each dose".
+
 ## Worth challenging
 
 1. **Mirrored replication against BKM_3's point**, not against BKd158_3's own: the question is

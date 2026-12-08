@@ -2562,6 +2562,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   every state (0.5–0.8 %), making the read descriptive. A 2-minute dry run of 10 steps on one state
   before launching would have measured the agreement first. Rule: **a check that compares new code
   with a stored run is dry-run on one item before the batch, and its tolerance is set from that.**
+- 2026-12-08, C8′ (s1′c) and (s1′d): both designs used a same-recipe re-run as "another arm at the same
+  dose", with leans of 20 % and 15 % on "the arm's". After the read, a CPU minute showed the re-runs
+  are 0.25–0.4 % of the arm's step from the originals at 288 (they share 256 and differ only by GPU
+  nondeterminism), 15–29 % at 352: replication at 288–320 was close to forced. (s1′d)'s re-run was
+  trained before the check. Rule: **a re-run used as a noise control has its distance from the original,
+  at the read states and against the effect's distance, measured before its design's lean is written**;
+  "the arm" it can rule out is named (nondeterminism, seed, order).
 
 ## 7. Literature found after the construction was built
 

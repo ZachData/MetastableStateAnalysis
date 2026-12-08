@@ -218,6 +218,68 @@
 | C8′ (s2⁗), the SLQ probe spread at 256, 288, 304 (carried at (s2‴)'s close; same session; 0.5 unit; GPU 58 min) | **done 2026-12-07, descriptive:** the E/T sign of ν₋ depends on the cut at every pair (272: E above at 0.05, below at 0.1 and 1 %; 288: below at 0.1 and 1 %, mixed at 0.05; L304: above at 0.05 and 1 %, below at 0.1), because ν₋ turns on single Ritz values near the cut; **λ_bottom is stable to ≤ 0.06 across four probes** (E's less negative than T's at 272 and 288, raw and scaled by λ_top; L's equal to T's raw at 304, 1.15× scaled) | "C8′ (s2⁗) on one page" below |
 | C8′ (s2⁵), a cut-free negative share η₋ on the stored tridiagonals (carried at (s2⁗)'s close; same session; 0.25 unit; CPU seconds) | **done 2026-12-07, descriptive:** η₋ is stable across four probes (spread ≤ 0.05) but reads E272 *above* T272, E288 below T288, L304/T304 mixed, and **it is carried by 1–3 near-zero Ritz values that lump the unresolved bulk** (≥ 80 % of Σ τ\|θ\| below \|θ\| 0.1 in 4 of 5 states checked): a statistic of 40-step Lanczos's lumping, not of shape. The saddle question needs the bulk resolved (more Lanczos steps), not another statistic on these | "C8′ (s2⁵) on one page" below |
 | C8′ (s2⁶), a 150-step Lanczos run to resolve the bulk (carried at (s2⁵)'s close; same session; 0.5 unit; GPU 35 min) | **done 2026-12-07, descriptive (its check failed): the bulk is not resolved at 150 steps either** (3–6 Ritz values in [−0.1, 0.1] against the gate's 10, a gate the node spacing made unreachable below m ≈ 400–1100); at most 2.1 %, 0.34 %, 0.88 %, 0.27 % of the probe's mass lies beyond |λ| > 0.1 at T272, E272, T288, E288 (Chebyshev, from E[λ²] = α₀² + β₀²); the extremes reproduce. The first-steps check failed: each code reproduces its own coefficients bit for bit, the two differ deterministically by 0.3 % in β₀ (float32 order on an H·v of norm ≈ 6e-4 λ_top) (`/challenge-pr` on #473, round 3) | "C8′ (s2⁶) on one page" below |
+| C8′ (s1′c), (s1′b)'s patching on BKM_3's re-run (Blocked 226 (e), Claude's pick on the user's "continue from state for at least 5hrs"; 1 unit; ≈ 2 h 52 min of forward passes, half of it beside (s1′d)'s jobs) | **done 2026-12-08: R_home "the dose's"** (11 of 11 groups where BKM_3 differed from BKd158_3 differ the same way in BKM_3b); every label as BKM_3's (P_M "concentrated in MLP", σ 0.88, ν 1.06; P_L "jointly needed", B1 0.56 marginal, B5 0.62; P "mixed", M1 0.65). **But the re-run is nearly the same model at the read states** (post hoc: ‖BKM_3 − BKM_3b‖ is 0.4 % of ‖BKM_3 − BK_3‖ at 288, 29 % at 352), so "the arm" it rules out is GPU nondeterminism, not another arm | "C8′ (s1′c) on one page" below |
+
+## C8′ (s1′c) on one page, (s1′b)'s patching on BKM_3's re-run (closed 2026-12-08)
+
+**Opened and closed 2026-12-08** on the user's "continue from state for at least 5hrs" (STATE Blocked 226,
+recommended (e) (s1′c) while 224 is unfrozen). Claude's pick, the user's to overrule. Design
+`design-C8ps1c.md` and the wrapper `c8ps1c.py` (tests `tests/test_trackC_c8ps1c.py`) pushed before any
+hybrid (`645af22`). Tier 1. 1 unit; ≈ 2 h 52 min of CPU-bound forward passes (P_M and P 79 min, P_L 93 min,
+the latter beside (s1′d)'s training, records and hybrids). Lean: "the dose's" ≈ 40 %, "partly" ≈ 40 %.
+
+**Found at the design (a stale doc):** BKM_3's re-run had saved every state 256–352, not "only 256"
+as ROADMAP §10 45 and `design-C8ps3.md` said; no re-run was needed (`LESSONS.md` 1, 2026-12-08). And
+(s1′b)'s page under-listed the groups whose CIs exclude BKd158_3's points (six named, eleven true;
+corrected there).
+
+**Input.** (s1)'s `c8ps1.py` through (s1′b)'s `c8ps1b.py` and `c8ps1c.py`: A = BKM_3b (`c8p/pearly/BKM_3`,
+(p⁵)'s re-run of BKM_3, 1.4227 over 257–272, order 3), B = BK_3; states 288, 304, 320, 352; 256 `val`
+items; (s1)'s rule and τ; P_M, P (M0 … M5), P_L; 144 hybrids. Record
+`data/trackC/c8p/2026-12-08-s1c/reading.json` (code `7308e46786b0`), hybrids under `records/{M,P,L}`.
+Re-run: `bash Mets_hdd_storage/c8p/s1c_batch.sh ka`, then `… rec`, then
+`python -m trackC_writeup.c8ps1c read --out <dir>`.
+
+**Checks** pass: known answer (max rel err 0.0), the qkv split, S_A re-derived equal to (p⁵)'s pinned
+S for BKM_3b (mean 0.61 per item at τ 9.61e-05), the builder for P_L, P_M **and P** (now inside check 1,
+24 of 24 MLP parameters, at every state).
+
+**R_loc at τ 9.61e-05** (95 % CIs on ν; BKM_3's from (s1′b) beside):
+
+| group | σ | ν (CI) | BKM_3: σ, ν |
+|---|---|---|---|
+| P_M: **MLP** | 0.88 | **1.06** [0.98, 1.14] | 0.97, 1.04 |
+| P_M: E / OV / QK / LN | −0.03 / 0.05 / 0.00 / −0.01 | 0.40 / −0.15 / −0.37 / −0.01 | −0.04 / 0.07 / 0.03 / −0.01, 0.40 / −0.26 / −0.43 / −0.02 |
+| P_L: B0 / **B1** / B2 / B3 / B4 / **B5** | −0.04 / 0.09 / 0.00 / 0.02 / 0.03 / 0.17 | 0.40 / **0.56** [0.47, 0.69] / −0.05 / −0.21 / −0.21 / **0.62** [0.53, 0.75] | ν 0.36 / 0.60 / 0.10 / −0.22 / −0.35 / 0.64 |
+| P: M0 / **M1** / M2 / M3 / M4 / M5 | −0.08 / 0.08 / 0.03 / 0.00 / 0.05 / 0.06 | 0.44 / **0.65** [0.55, 0.80] / 0.37 / 0.08 / 0.00 / 0.48 | ν 0.40 / 0.66 / 0.49 / −0.01 / −0.12 / 0.49 |
+
+**P_M "concentrated in MLP"; P_L "jointly needed"** (B1 marginal, B5); **P "mixed"** (M1; M0, M5
+marginal): every label as BKM_3's.
+
+**R_home: "the dose's"**: D = B0 … B5, M0, M1, M2, M4, M5 (eleven groups, computed from the pinned
+readings as the design counted by hand); BKM_3b's CI excludes BKd158_3's point on BKM_3's side in all
+eleven (k 11, f 1.0).
+
+**Beside (described).** (i) Per-transition excess, per item over the four states: BKM_3b −0.09, 0, 0,
+0.10, 0.20, **0.40** (≈ 65 % at T5; BKM_3's ≈ 80 %, BKd158_3's spread over T3–T5): the re-run sits
+between, nearer BKM_3. (ii) ‖A_G − B_G‖ against the twin is 1.00× BKM_3's in every group at 288 and
+0.99–1.00× at 352. (iii) **Post hoc, after the read: how far apart the two BKM_3 runs are.** ‖BKM_3 −
+BKM_3b‖ over all parameters is 0.10 at 288 against ‖BKM_3 − BK_3‖ 24.9 (0.4 %) and 13.7 against 46.5
+at 352 (29 %; MLP 31 %, OV 40 %, QK 25 %); the doses (BKM_3 − BKd158_3) are 18.3 and 34.7 apart. So at
+288–320 the re-run is nearly the same model, and the replication is close to forced there. Per state at
+352, where the runs part, the per-group ν of the two runs agree within ≈ 0.2 (B1 0.41 / 0.53, B5 0.14 /
+−0.03, M4 0.43 / 0.27, the largest), unread against any CI (a per-state S is small).
+
+**What it established (tier 1; one re-run, by GPU nondeterminism from a shared 256):** BKM_3's homes
+(B1 and B5 needed, M1 alone at 0.5, B0 and M0 below BKd158_3's) are not GPU-nondeterminism noise: a
+same-recipe re-run reproduces every label and every one of the eleven differences from BKd158_3.
+
+**Not established.** That they are the dose's against an arm on another data order or start (the
+re-run differs from BKM_3 by 0.4 % of the arm's step at 288; "the arm" here is nondeterminism only);
+that BKd158_3's homes are stable ((s1′d)); that per-state homes at 352 replicate (no per-state CI).
+
+**Parked:** 1. The doses' homes on another data order (an early arm pair at 1.4227 and 1.58 on order
+1 or R, each patched; ≈ 5 GPU-h): *carried to ROADMAP §10 45 as (s1′e)*, unscheduled.
 
 ## C8′ (s2⁶) on one page, a 150-step Lanczos run to resolve the bulk (closed 2026-12-07)
 
