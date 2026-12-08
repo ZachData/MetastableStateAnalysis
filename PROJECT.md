@@ -3178,7 +3178,8 @@ page"** hold the numbers. 70m, tier 1; designs pushed before any output.
   energy falls than the flat-peak twin B_K (0.105 per item at +32 down to 0.039 at +96, S 0.31, p 6e-5):
   an excess over B_K is not specific to a kick. The restart's own 256 state reads 0.141: BKO stays near
   its start, and B_K drops to 0.027 by 288 and recovers, so the twin's rise read as age in (o′)–(n2) is
-  largely recovery from its jump to the peak.
+  largely recovery from its jump to the peak; the stored twins of the other two orders, which share
+  that start, drop and recover the same way.
 
 ---
 
