@@ -2566,7 +2566,8 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   dose", with leans of 20 % and 15 % on "the arm's". After the read, a CPU minute showed the re-runs
   are 0.25–0.4 % of the arm's step from the originals at 288 (they share 256 and differ only by GPU
   nondeterminism), 15–29 % at 352: replication at 288–320 was close to forced. (s1′d)'s re-run was
-  trained before the check. Rule: **a re-run used as a noise control has its distance from the original,
+  trained before the check, and (s1′c)'s own design already said "the same code, seed and order"
+  without drawing the consequence (`/challenge-pr` on #474, finding 3). Rule: **a re-run used as a noise control has its distance from the original,
   at the read states and against the effect's distance, measured before its design's lean is written**;
   "the arm" it can rule out is named (nondeterminism, seed, order).
 
