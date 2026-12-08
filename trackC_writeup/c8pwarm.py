@@ -215,8 +215,8 @@ def read(a) -> int:
             "checks": {"bk_means_equal_op": bool(bk_same)}, "family": fam,
             "beside": {"op_excess_per_offset": {a: pinned["beside"]["excess_per_offset"][a] for a in ("BKup", "BKM", "BKL")},
                        "lr": lr_curves()},
-            "rerun": "python -m trackC_writeup.c8pwarm {ka,records,read} --out "
-                     "$METS_DATA/trackC/c8p/2026-12-08-warm"}
+            "rerun": [f"python -m trackC_writeup.c8pwarm {c} --out $METS_DATA/trackC/c8p/2026-12-08-warm"
+                      for c in ("ka", "records", "read")]}   # three runs, in order (CodeRabbit on #474)
     write_record(out / "reading.json", body, require=(("family",),),
                  allow_constant={"ka": "an exact reproduction gives 0", "checks": "True when it passes"})
     t = TAUS[0]
