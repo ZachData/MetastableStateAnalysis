@@ -65,6 +65,20 @@ hash and its `ka.json` stay valid); the known answer is (warm)'s `ka.json` (same
 (post hoc, descriptive):* a per-item sign-flip cell for B_K − start and BKO − start at each offset, and for BK_R and BK_3 (the
 other orders' twins, same start file, stored records) − start.
 
+## (warm″), added 2026-12-08 after (warm′)'s read, before its output
+
+**Why.** Every twin dips below the shared start for 64 updates and every arm is scored against a twin,
+so an excess over the twin mixes the arm's own drops with the twin's dip. Blocked 225's revised text
+needs the arms against the start itself. **Inputs.** All twelve arms (order 1: BKup, BKD, BKM, BKX,
+BKL; order R: BKR, BKM_R, BKX_R, BKL_R; order 3: BKup_3, BKM_3, BKL_3) saved a byte-identical
+`step256` (sha256 `9e627abee864…`, checked per arm in code), so (warm′)'s S256 counts are each arm's
+start. Arm counts by the readers' own paths (`c8po.producers`/`c8po.counts` with the stored six-state
+S re-derived, as (o′) and (o″) do; `c8pn2.counts3` for order 3). **Family (descriptive, no rule):**
+per arm, per read state, the per-item arm − start, its mean and sign-flip cell (`c8po_rules.sign_cell`),
+at the three τ; headline τ 9.61e-05. **Lean (60 %):** the large early arms (BKup, BKD, BKR, BKup_3)
+above the start at their first two states; BKM, BKX, BKM_R, BKX_R, BKM_3 not told from the start
+after their first state; the late arms not above it. Code `c8pwarm_arms.py` (new module).
+
 ## Worth challenging
 
 1. **The twin is B_K, flat at the peak**, while BKO runs at ≈ 0.2–0.27 of it: BKO − B_K mixes "no
