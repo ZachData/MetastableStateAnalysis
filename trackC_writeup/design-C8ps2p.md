@@ -90,6 +90,10 @@ strict order has probability 1/24; four points, one order.
 **Beside (described, no label):** κ over W_spike and W_after per arm; per-arm per-update ln ratios;
 order 1's and R's three early doses' order; the loss ratio over the same windows (whether the calm
 in ‖g‖ is the loss's); κ against S on order 3's seven arms ((p), (p‴)'s S), Spearman.
+*(Where each is, after the read, CodeRabbit on #473: κ over W_spike, W_after and the per-update ln
+ratios, `reading.json` `arms`; the loss ratio over W_in, W_spike, W_after, `arms` (`loss_lnratio_*`,
+the last two added at the third making); each order's dose order, `dose_by_order`; the Spearman,
+`status-C.md` "C8′ (s2′) on one page" (iv) only, from the record's κ and the status's S.)*
 
 **Seen before.** (s2)'s T, E, L per-span medians (the rule's source); BK_3's g at 257–259 (1.04,
 11.1, 9.0, printed while locating the logs for this design; outside every W_in); the arms' losses

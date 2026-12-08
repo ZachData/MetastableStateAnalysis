@@ -89,6 +89,29 @@ def test_pipeline_planted_effect_and_null():
     assert res0["R_calm"] == sp.CHECK_FAILED and res0["n_E"] == 0
 
 
+RERUNS = ("BK2", "BK_3b", "s2T", "BKD", "BKM_3b", "s2E", "BKL_u1", "BKLd170_3b")
+
+
+def test_pipeline_through_the_calibration_record(tmp_path):
+    """CodeRabbit on #473: the planted pipeline through `write_calibration` and back, with re-runs that
+    part by a little (as real ones do); identical re-runs are refused by the writer."""
+    import json
+    from core.records import RecordRefused
+    logs = _planted(0.5, 1.0)
+    with pytest.raises(RecordRefused):
+        sp.write_calibration(tmp_path, logs, {})            # zero spread: b = 0 is not a measured bar
+    for k, n in enumerate(RERUNS):
+        for t in range(262, 305):
+            logs[n][t]["grad_norm"] *= 1.0 + 0.01 * (k + 1)
+    body = sp.write_calibration(tmp_path, logs, {"x": "abc"})
+    cal = json.loads((tmp_path / "calibration.json").read_text())
+    assert cal["b"] == body["b"] == pytest.approx(math.log(1.08)) and cal["inputs"] == {"x": "abc"}
+    assert cal["positive"]["pass"]                           # s2E at 0.5 × 1.06 against s2T at 1.03
+    res = sp.read_body(logs, cal)
+    assert res["pass"] and res["R_calm"] == sp.EVERY and set(res["dose_by_order"]) == {"1", "R", "3"}
+    assert [x[0] for x in res["dose_by_order"]["3"]] == list(sp.DOSE_3)
+
+
 def test_pipeline_start_check():
     logs = _planted(0.5, 1.0)
     logs["BKR"][257]["grad_norm"] = 1.01                      # not the twin's gradient at the shared start

@@ -193,15 +193,23 @@ def _logs(names) -> Dict[str, Dict[int, dict]]:
     return {n: load(n) for n in names}
 
 
-def calibrate(a) -> int:
+CAL_NAMES = tuple(sorted({x for p in NULL_PAIRS for x in p} | set(POSITIVE)))
+
+
+def write_calibration(out: Path, logs: Mapping[str, Mapping[int, Mapping]], inputs: Mapping[str, str]) -> dict:
+    """The U0 record. ``null_pairs`` is required non-constant: identical re-run pairs would set b to 0
+    without measuring a spread, and the writer refuses that (CodeRabbit on #473)."""
     from core.records import write_record
-    names = sorted({x for p in NULL_PAIRS for x in p} | set(POSITIVE))
-    logs = _logs(names)
     body = calibrate_body(logs)
     rec = {"design": "trackC_writeup/design-C8ps2p.md", "unit": "U0", "code": code_sha(),
-           "inputs": inputs_sha(names), **body}
-    write_record(Path(a.out) / "calibration.json", rec, require=(("null_pairs",),),
+           "inputs": dict(inputs), **body}
+    write_record(Path(out) / "calibration.json", rec, require=(("null_pairs",),),
                  allow_constant={"lr_ok": "every log is its recipe when it passes"})
+    return body
+
+
+def calibrate(a) -> int:
+    body = write_calibration(Path(a.out), _logs(CAL_NAMES), inputs_sha(CAL_NAMES))
     print(json.dumps({k: body[k] for k in ("b", "tau", "b_under_floor", "positive")}))
     print(json.dumps({"lr_ok": all(body["lr_ok"].values())}))
     return 0
@@ -231,12 +239,14 @@ def read_body(logs: Mapping[str, Mapping[int, Mapping]], cal: Mapping) -> dict:
         tw = TWIN[order]
         k_in = kappa(g[n], g[tw], w_in(win))
         lg_n, lg_t = logs[n], logs[tw]
-        loss_in = float(np.mean([math.log(lg_n[t]["loss"] / lg_t[t]["loss"]) for t in range(*_incl(w_in(win)))]))
+        loss_in = _loss_lnratio(lg_n, lg_t, w_in(win))
         arms[n] = {"order": order, "factor": factor, "timing": "early" if win == EARLY else "late",
                    "kappa_in": k_in, "label": label(k_in, tau),
                    "kappa_spike": kappa(g[n], g[tw], w_spike(win)),
                    "kappa_after": kappa(g[n], g[tw], w_after(win)),
                    "loss_lnratio_in": loss_in,
+                   "loss_lnratio_spike": _loss_lnratio(lg_n, lg_t, w_spike(win)),
+                   "loss_lnratio_after": _loss_lnratio(lg_n, lg_t, w_after(win)),
                    # absolute levels (beside; `/challenge-pr` on #473, finding 1): κ is a contrast with a
                    # twin whose own ‖g‖ falls ≈ 3× between the early and the late window
                    "g_geomean_in": _geomean(g[n], w_in(win)), "twin_g_geomean_in": _geomean(g[tw], w_in(win)),
@@ -244,13 +254,21 @@ def read_body(logs: Mapping[str, Mapping[int, Mapping]], cal: Mapping) -> dict:
     n_e = sum(arms[n]["label"] == CALM for n in FAMILY_E)
     n_l = sum(arms[n]["label"] == CALM for n in FAMILY_L)
     ks = [arms[n]["kappa_in"] for n in DOSE_3]
+    # beside (design "Beside"; CodeRabbit on #473): each order's early arms in rising factor, κ_in
+    dose_by_order = {o: [[n, arms[n]["factor"], arms[n]["kappa_in"]] for n in
+                         sorted((m for m in FAMILY_E if RUNS[m][1] == o), key=lambda m: RUNS[m][2])]
+                     for o in ("1", "R", "3")}
     return {"checks": checks, "pass": ok, "start": start, "tau": tau, "b": bar, "n_E": n_e, "n_L": n_l,
             "R_calm": r_calm(ok, n_e, n_l), "R_dose": r_dose(ok, ks, bar),
-            "dose_3": {n: arms[n]["kappa_in"] for n in DOSE_3}, "arms": arms}
+            "dose_3": {n: arms[n]["kappa_in"] for n in DOSE_3}, "dose_by_order": dose_by_order, "arms": arms}
 
 
 def _incl(w) -> tuple:
     return (w[0], w[1] + 1)
+
+
+def _loss_lnratio(a: Mapping[int, Mapping], b: Mapping[int, Mapping], w) -> float:
+    return float(np.mean([math.log(a[t]["loss"] / b[t]["loss"]) for t in range(*_incl(w))]))
 
 
 def _geomean(g: Mapping[int, float], w) -> float:
@@ -264,6 +282,10 @@ def read(a) -> int:
     cal = json.loads(cf.read_text())
     if cal.get("code") != code_sha():
         raise C8ps2pRefused(f"{cf}: made by code {cal.get('code')}, not {code_sha()}; re-run calibrate")
+    now = inputs_sha(CAL_NAMES)                     # CodeRabbit on #473: the bar's logs are the ones read now
+    if cal.get("inputs") != now:
+        changed = sorted(n for n in now if (cal.get("inputs") or {}).get(n) != now[n])
+        raise C8ps2pRefused(f"{cf}: its input logs changed since calibrate ({changed}); re-run calibrate")
     names = sorted(set(FAMILY_E + FAMILY_L) | set(TWIN.values()))
     logs = _logs(names)
     body = read_body(logs, cal)

@@ -3168,7 +3168,8 @@ existed, and its prediction failed.
 ## 3.118 Track C's C8′ (s2′) closed: on three data orders, an early overshoot cuts the restart's gradient bounce short; a late one raises the gradient above a twin already quiet (2026-12-07)
 
 **`trackC_writeup/status-C.md` "C8′ (s2′) on one page"** holds the numbers. 70m, three data orders,
-factors 1.3962–1.70. Tier 1; the rule fixed and pushed before any arm's gradient norm was read; CPU.
+factors 1.3962–1.70. Tier 1; the rule fixed and pushed before any family arm's gradient norm in
+its read windows was read ((s2)'s E medians, known, placed the windows); CPU.
 - A rule on calming, κ = the window mean of ln(‖g‖_arm / ‖g‖_twin) over its last 11 updates, read on
   10 early and 5 late stored arms (three twins, so three orders, not 15 independent runs) against a
   bar from 8 same-recipe re-run pairs (τ 0.27): **every early arm is below its twin in its window
@@ -3180,7 +3181,8 @@ factors 1.3962–1.70. Tier 1; the rule fixed and pushed before any arm's gradie
   the restart (`/challenge-pr` on #473).
 - The calm deepens with the dose on the third order in rank (four of four) but not beyond the bar,
   and moves little while the transient grows ≈ 10×. It is a co-occurring signature, not shown to
-  cause the transient; it is present at 1.3962, where rule T read no transient on the first order.
+  cause the transient; it is present at 1.3962, where rule T read no transient on the first order
+  on the offset-matched grid (a run on the finer grid, by one prompt).
 
 ---
 
