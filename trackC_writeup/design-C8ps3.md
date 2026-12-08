@@ -70,3 +70,40 @@ T272 E272`, else as (s2″)) on T 272 and E 272, into `slq_probes.jsonl` beside 
 ν₋ at δ = 1 % of λ_top (as (s2″)) and at an **absolute δ = 0.1** (the same cut for both states, ≈ 0.5 %
 and 0.9 % of their λ_top); λ_bottom. Reported: the four probes' values side by side and whether E's ν₋
 is below T's in all four at each δ. 6 × ≈ 4 min. Exit: the table in `status-C.md`; 0.25 unit.
+
+## (s2⁗) added before its output: the same spread at 256, 288 and 304 (carried at (s2‴)'s close)
+
+**Opened 2026-12-07** on the user's "continue on state for 5hrs" (STATE Blocked 226 (e), "more SLQ
+probes"). Claude's pick, the user's to overrule. Tier 1, descriptive. **Pushed before any new probe.**
+
+**Why.** At 272 the E/T comparison of ν₋ reverses between a cut of 0.05 and 0.1, stably over four
+probes ((s2‴)); 288 and the late pair at 304 rest on one probe, and 256 (the shared start) too. The
+question is whether the reversal is 272's alone, and whether the late arm's larger negative share at
+304 (0.50 against 0.20 at one probe) holds across probes.
+
+**Runs.** `c8ps3s.py slq --seeds 1 2 3 --jobs T256 T288 E288 T304 L304 --out <s2>/slq` (unchanged; it
+appends to `slq_probes.jsonl` and skips what is there): 15 probes × ≈ 4 min.
+
+**The read** (`c8ps2q.py`, tested in `tests/test_trackC_c8ps2q.py`; fixed here): from each stored
+tridiagonal, ν₋ at three cuts, |θ| > 0.05, |θ| > 0.1 (absolute, the same for both states) and
+|θ| > 1 % of λ_top ((s2″)'s); per pair (E272/T272, E288/T288, L304/T304) and cut, a sign count over
+the four probes: **"arm below in all four"**, **"arm above in all four"** or **"mixed"**; per state
+and cut the probe range of ν₋. The 272 pair is (s2‴)'s, re-read by the same code as a check (it
+reproduces (s2‴)'s table to the second decimal, verified on the stored rows before this push;
+`probes_reading.json` holds all three pairs). No rule label beyond the counts.
+
+**Check.** All four probes of a state on the one batch (`batch_sha256`), no duplicate or missing probe
+(the reader refuses); every λ_top across a state's probes within 3 % (as (s2″)'s check against
+`power`).
+
+**Seen before.** Every seed-0 value ((s2″)'s table) and the 272 probes. Not seen: seeds 1–3 at 256,
+288, 304.
+
+**Lean:** E288/T288 "below in all four" at 0.1 and 1 % (seed 0: 0.22 against 0.32) ≈ 60 %, and at
+0.05 the reversal recurs ("above" or "mixed") ≈ 50 %; L304/T304 "above in all four" at every cut
+≈ 55 %.
+
+**Exit and budget:** the counts and the table in `status-C.md`; 0.5 unit; ≈ 1 GPU-h.
+
+**Not established by design:** which cut the user's saddle question means; the bulk's mass
+(N₋ + N₊ ≪ 1 at 40 steps) beyond four probes; one arm per timing, one order.
