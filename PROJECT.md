@@ -3180,7 +3180,9 @@ page"** hold the numbers. 70m, tier 1; designs pushed before any output.
   its start, and B_K drops to 0.027 by 288 and recovers, so the twin's rise read as age in (o′)–(n2) is
   largely recovery from its jump to the peak; the stored twins of the other two orders, which share
   that start, drop and recover the same way (per item, all three below the start at 288–320,
-  p ≤ 3e-4, and not separated from it by 352).
+  p ≤ 3e-4, and not separated from it by 352). Against that start itself, the early arms at the late
+  one's size sit above it at every read state on all three orders (p ≤ 3e-5), and the late arms never
+  do: the sign of early against late is not made by the twin's dip ((warm″)).
 
 ---
 

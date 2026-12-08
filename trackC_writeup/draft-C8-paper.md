@@ -82,7 +82,9 @@ Sources: (warm) and (warm′), `status-C.md` "C8′ (warm) on one page"; twins' 
 ("a fifth": 0.023–0.027 at 288 against 0.141; "the next 96": 0.086–0.133 at 352, 0.105–0.121 at 384;
 "a third": S_warm 0.31, order 1 only, one run). Not settled by it: whether an early arm's own drops
 exceed what a no-jump run gives (BKM's S 0.68 against BKO's 0.31 on order 1 says yes there, by one
-run each); keying needs `numbers.json` entries for the (warm) numbers.
+run each); keying needs `numbers.json` entries for the (warm) numbers. (warm″) adds the sentence the text can
+now carry: against the arms' own start, the early ones at the late one's size sit above it at every
+read state on all three orders and the late ones never do (`status-C.md` "(warm″)").
 
 | sentence | source | key in `numbers.json` (2026-12-02; every span over the three gated τ) |
 |---|---|---|
