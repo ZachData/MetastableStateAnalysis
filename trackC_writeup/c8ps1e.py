@@ -12,7 +12,7 @@ U3: R_home_e, against order 3's difference. The rule ``r_home_e`` is pure (teste
     O="$METS_DATA/trackC/c8p/2026-12-08-s1e"
     python -m trackC_writeup.c8ps1e check                                   # CPU
     python -m trackC_writeup.c8ps1e arm-records --out "$O/arm"              # ≈ 5 GPU-min
-    python -m trackC_writeup.c8ps1e s --out "$O/s"                          # CPU → s/reading.json
+    python -m trackC_writeup.c8ps1e s --arm BKM_R --out "$O/s/BKM_R"        # CPU → its reading.json, pinned
     python -m trackC_writeup.c8ps1e --arm BKM_R ka --out "$O/BKM_R"         # then records --partition M P, L; read
     python -m trackC_writeup.c8ps1e home --out "$O"                         # CPU, after both arms' reads
 """
@@ -39,7 +39,8 @@ OUT = "trackC/c8p/2026-12-08-s1e"
 #: whose stored records (c8pn2.rec_path layout) each arm's are
 RECS = {"BKM_R": "trackC/c8p/2026-12-02-n1", "BKd158_R": OUT + "/arm", "BK_R": "trackC/c8p/2026-12-06-opp"}
 S_OUT = OUT + "/s"
-S_SHA: Optional[str] = None                        # U1 S's reading, set after U1 S and before any hybrid
+#: each arm's U1 S reading, set after its U1 S and before any of its hybrids
+S_SHA: Dict[str, Optional[str]] = {"BKM_R": None, "BKd158_R": None}
 P_S = ("trackC/c8p/2026-12-06-p/reading.json", "39d72f9dc72f")       # (p): BKd158_3's pinned S
 OPP = ("trackC/c8p/2026-12-06-opp/reading.json", "2f9c56a91189")     # (o″): BKM_R's excess over BK_R
 DESIGN = "trackC_writeup/design-C8ps1e.md"
@@ -216,12 +217,16 @@ def counts(base: Path, arm: str, items, taus=s1.TAUS) -> dict:
 
 
 def s_read(a) -> int:
-    """U1 S: each arm's S against BK_R, by `c8ps1`'s count; the same count must reproduce (p)'s pinned
-    S for BKd158_3 against BK_3, and BKM_R's per-state mean excess must equal (o″)'s."""
+    """U1 S: one arm's S against BK_R, by `c8ps1`'s count; the same count must reproduce (p)'s pinned
+    S for BKd158_3 against BK_3, and BKM_R's per-state mean excess must equal (o″)'s (BKM_R's run; for
+    BKd158_R the arm's `check` must pass instead)."""
     from core.records import write_record
     from trackC_writeup import c8po as co
+    arm = a.arm
+    if arm not in ARMS:
+        raise C8ps1eRefused(f"arm {arm}")
     out = Path(a.out).resolve()
-    chk = check()
+    chk = check() if arm == NEW else None
     items = s1._items()
     taus = list(s1.TAUS)
     pinned_p, opp = co._pinned(*P_S), co._pinned(*OPP)
@@ -230,23 +235,22 @@ def s_read(a) -> int:
     p_ok = all((c3["BKd158_3"][k] - c3["BK_3"][k]).sum(axis=1).tolist() == pinned_p["S"]["BKd158_3"][k]
                for k in taus)
     cb = counts(s1.DATA / RECS[TWIN], TWIN, items)
-    S, per_state = {}, {}
-    for arm in ARMS:
-        ca = counts(s1.DATA / RECS[arm], arm, items)
-        e = {k: ca[k] - cb[k] for k in taus}
-        S[arm] = {k: e[k].sum(axis=1).tolist() for k in taus}
-        per_state[arm] = {k: e[k].mean(axis=0).tolist() for k in taus}
-    want = opp["beside"]["excess_per_offset_R"]["BKM_R"]
-    o_ok = want["steps"] == list(s1.STATES) and all(
-        np.allclose(per_state["BKM_R"][k], want["mean_excess"][k], rtol=0, atol=1e-12) for k in taus)
-    ok = bool(p_ok and o_ok)
-    body = {"design": DESIGN, "code": code_sha(), "what": "U1 S: BKM_R's and BKd158_R's S over BK_R",
-            "check": chk, "checks": {"S_BKd158_3_equals_p": bool(p_ok), "BKM_R_equals_opp": bool(o_ok)},
-            "pass": ok, "split": "val", "k": len(items), "gated": taus, "states": list(s1.STATES),
-            "S": S, "S_mean": {arm: {k: float(np.mean(S[arm][k])) for k in taus} for arm in S},
+    ca = counts(s1.DATA / RECS[arm], arm, items)
+    e = {k: ca[k] - cb[k] for k in taus}
+    S = {arm: {k: e[k].sum(axis=1).tolist() for k in taus}}
+    per_state = {arm: {k: e[k].mean(axis=0).tolist() for k in taus}}
+    checks = {"S_BKd158_3_equals_p": bool(p_ok)}
+    if arm == "BKM_R":
+        want = opp["beside"]["excess_per_offset_R"]["BKM_R"]
+        checks["BKM_R_equals_opp"] = bool(want["steps"] == list(s1.STATES) and all(
+            np.allclose(per_state["BKM_R"][k], want["mean_excess"][k], rtol=0, atol=1e-12) for k in taus))
+    ok = bool(all(checks.values()))
+    body = {"design": DESIGN, "code": code_sha(), "what": f"U1 S: {arm}'s S over BK_R", "arm": arm,
+            "check": chk, "checks": checks, "pass": ok, "split": "val", "k": len(items), "gated": taus,
+            "states": list(s1.STATES), "S": S, "S_mean": {arm: {k: float(np.mean(S[arm][k])) for k in taus}},
             "per_state_mean": per_state}
     write_record(out / "reading.json", body, require=(("S",),),
-                 allow_constant={"check": "identical starts give 0 at 257"})
+                 allow_constant={"check": "identical starts give 0 at 257", "checks": "True when they pass"})
     print(json.dumps({"pass": ok, "checks": body["checks"],
                       "S_mean": {a: round(v[s1.BAR_TAU], 3) for a, v in body["S_mean"].items()}}))
     return 0 if ok else 1
@@ -265,13 +269,13 @@ def install(arm: str) -> None:
     """(s1′c)'s install (P, P's builder check), then A = ``arm``, B = BK_R. Idempotent."""
     if arm not in ARMS:
         raise C8ps1eRefused(f"arm {arm}")
-    if S_SHA is None:
-        raise C8ps1eRefused("U1 S's reading is not pinned yet (S_SHA)")
+    if S_SHA.get(arm) is None:
+        raise C8ps1eRefused(f"{arm}'s U1 S reading is not pinned yet (S_SHA)")
     sc.install()
     s1.ARM, s1.TWIN = arm, TWIN
     s1.A_ROOT, s1.B_ROOT = ROOTS[arm], ROOTS[TWIN]
-    s1.P_OUT = s1.DATA / S_OUT
-    s1.P_READING_SHA = S_SHA
+    s1.P_OUT = s1.DATA / S_OUT / arm
+    s1.P_READING_SHA = S_SHA[arm]
     s1.code_sha = code_sha
     s1.stored = stored
 
@@ -289,7 +293,8 @@ def home(a) -> int:
     t = s1.BAR_TAU
     rd = {arm: json.loads((out / arm / "reading.json").read_text()) for arm in ARMS}
     for arm, r in rd.items():
-        if r.get("arm") != arm or r.get("twin") != TWIN or r.get("code") != code_sha() or r.get("pinned_S") != S_SHA:
+        if r.get("arm") != arm or r.get("twin") != TWIN or r.get("code") != code_sha() \
+                or r.get("pinned_S") != S_SHA[arm]:
             raise C8ps1eRefused(f"{arm}'s reading: arm {r.get('arm')}, twin {r.get('twin')}, code {r.get('code')}")
     nu_r = {arm: {**_nu(r["partitions"]["L"]["shares"][t]), **_nu(r["partitions"]["P"]["shares"][t])}
             for arm, r in rd.items()}
@@ -324,6 +329,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         ap = argparse.ArgumentParser(prog="c8ps1e")
         ap.add_argument("cmd")
         ap.add_argument("--out")
+        ap.add_argument("--arm")
         a = ap.parse_args(args)
         if a.cmd == "check":
             check()
@@ -339,7 +345,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         out = Path(rest[rest.index("--out") + 1]).resolve()
         f = out / "reading.json"
         body = {k: v for k, v in json.loads(f.read_text()).items() if k != "_populated"}
-        body.update(design=DESIGN, s1_design=body.get("design"), arm=arm, twin=TWIN, pinned_S=S_SHA)
+        body.update(design=DESIGN, s1_design=body.get("design"), arm=arm, twin=TWIN, pinned_S=S_SHA[arm])
         write_record(f, body, require=(("partitions",),),
                      allow_constant={"checks": "every check is True when it passes"})
     return rc

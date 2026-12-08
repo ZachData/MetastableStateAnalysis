@@ -66,17 +66,21 @@ def test_r_home_e_check_failed_empty_and_mismatch():
 def test_install_refuses_before_u1_s_and_points_at_order_r(monkeypatch):
     for name in NAMES:
         monkeypatch.setattr(s1, name, getattr(s1, name))
-    monkeypatch.setattr(se, "S_SHA", None)
+    monkeypatch.setattr(se, "S_SHA", {"BKM_R": None, "BKd158_R": None})
     with pytest.raises(se.C8ps1eRefused):
         se.install("BKM_R")
-    monkeypatch.setattr(se, "S_SHA", "0" * 12)
+    monkeypatch.setattr(se, "S_SHA", {"BKM_R": "0" * 12, "BKd158_R": None})
+    se.install("BKM_R")
+    with pytest.raises(se.C8ps1eRefused):
+        se.install("BKd158_R")
+    monkeypatch.setattr(se, "S_SHA", {"BKM_R": "0" * 12, "BKd158_R": "1" * 12})
     with pytest.raises(se.C8ps1eRefused):
         se.install("BKM_3")
     for arm in se.ARMS:
         se.install(arm)
         assert s1.ARM == arm and s1.TWIN == "BK_R" and s1.B_ROOT.parts[-2:] == ("opp", "BK_R")
         assert s1.A_ROOT == se.ROOTS[arm] and s1.builder_check is sc.builder_check and s1.stored is se.stored
-        assert s1.P_READING_SHA == "0" * 12 and s1.code_sha() == se.code_sha() != sc.code_sha()
+        assert s1.P_READING_SHA == se.S_SHA[arm] and s1.P_OUT.name == arm and s1.code_sha() == se.code_sha() != sc.code_sha()
         other = [a for a in se.ARMS if a != arm][0]
         with pytest.raises(s1.C8ps1Refused):
             s1.stored(other, 288, "val_0000")
