@@ -593,6 +593,13 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   decision. It was caught only because the session opened the logs before writing a reader. Rule: **a
   design that names a control arm quotes that arm's schedule from its `meta.json` or log**, not
   from a status file's description.
+- 2026-12-08 (C8′ (s1′c) U0): ROADMAP §10 45 and `design-C8ps3.md` said BKM_3's re-run
+  (`c8p/pearly/BKM_3`) "saved only its 256 state", so (s1′c) needed a 45-min re-run first and was
+  passed over for (s2⁵) on 2026-12-07 as too long for the session. Its `ckpt/` holds all eight
+  states 256–352 (2.1 GB, 288 differs from BKM_3's); `c8pn2_train`'s `SAVES` gives them to every
+  BKM_3 run. The claim was a costing written without a `ls`, and it moved a choice. Rule:
+  **a cost that turns on what exists on disk lists the directory in the same commit** (and the
+  pick it moved is named when the claim is corrected).
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -2555,6 +2562,14 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   every state (0.5–0.8 %), making the read descriptive. A 2-minute dry run of 10 steps on one state
   before launching would have measured the agreement first. Rule: **a check that compares new code
   with a stored run is dry-run on one item before the batch, and its tolerance is set from that.**
+- 2026-12-08, C8′ (s1′c) and (s1′d): both designs used a same-recipe re-run as "another arm at the same
+  dose", with leans of 20 % and 15 % on "the arm's". After the read, a CPU minute showed the re-runs
+  are 0.25–0.4 % of the arm's step from the originals at 288 (they share 256 and differ only by GPU
+  nondeterminism), 15–29 % at 352: replication at 288–320 was close to forced. (s1′d)'s re-run was
+  trained before the check, and (s1′c)'s own design already said "the same code, seed and order"
+  without drawing the consequence (`/challenge-pr` on #474, finding 3). Rule: **a re-run used as a noise control has its distance from the original,
+  at the read states and against the effect's distance, measured before its design's lean is written**;
+  "the arm" it can rule out is named (nondeterminism, seed, order).
 
 ## 7. Literature found after the construction was built
 

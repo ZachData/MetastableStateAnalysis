@@ -93,10 +93,10 @@
   - The draft's rewrite and posting (anonymity and the timestamp narrative, m11; the abstract's density, m12; M3 (iii); a code and data statement; the venue; the records' release): the user's, Blocked 103 (a); the rewrite done (the user, 2026-11-09; its `paper/` commit pending), F1 still open (posting before F1 is the user's); C7 (i) closed with a §8 sentence for the user to carry; C4's design next (Blocked 153, revised 2026-11-09) — `trackC_writeup/referee-C2p.md`
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
-  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c), (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
+  - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c) and (s1′d) 2026-12-08: a same-recipe re-run of each early arm, patched, repeats every difference between the doses' homes ("the dose's" twice; the re-runs differ by GPU nondeterminism only) ("C8′ (s1′c) on one page", "C8′ (s1′d) on one page"); (warm) 2026-12-08: BKO, the normal-warmup continuation, sits above the twin B_K, so an excess over B_K is not specific to a kick ("C8′ (warm) on one page"); (warm′), (s1′e), (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-07 · body `5366cf7ed2`
+- **Reviewed:** 2026-12-08 · body `129f239fbe`
 <!-- /phase-card -->
 
 ## Units
@@ -218,6 +218,214 @@
 | C8′ (s2⁗), the SLQ probe spread at 256, 288, 304 (carried at (s2‴)'s close; same session; 0.5 unit; GPU 58 min) | **done 2026-12-07, descriptive:** the E/T sign of ν₋ depends on the cut at every pair (272: E above at 0.05, below at 0.1 and 1 %; 288: below at 0.1 and 1 %, mixed at 0.05; L304: above at 0.05 and 1 %, below at 0.1), because ν₋ turns on single Ritz values near the cut; **λ_bottom is stable to ≤ 0.06 across four probes** (E's less negative than T's at 272 and 288, raw and scaled by λ_top; L's equal to T's raw at 304, 1.15× scaled) | "C8′ (s2⁗) on one page" below |
 | C8′ (s2⁵), a cut-free negative share η₋ on the stored tridiagonals (carried at (s2⁗)'s close; same session; 0.25 unit; CPU seconds) | **done 2026-12-07, descriptive:** η₋ is stable across four probes (spread ≤ 0.05) but reads E272 *above* T272, E288 below T288, L304/T304 mixed, and **it is carried by 1–3 near-zero Ritz values that lump the unresolved bulk** (≥ 80 % of Σ τ\|θ\| below \|θ\| 0.1 in 4 of 5 states checked): a statistic of 40-step Lanczos's lumping, not of shape. The saddle question needs the bulk resolved (more Lanczos steps), not another statistic on these | "C8′ (s2⁵) on one page" below |
 | C8′ (s2⁶), a 150-step Lanczos run to resolve the bulk (carried at (s2⁵)'s close; same session; 0.5 unit; GPU 35 min) | **done 2026-12-07, descriptive (its check failed): the bulk is not resolved at 150 steps either** (3–6 Ritz values in [−0.1, 0.1] against the gate's 10, a gate the node spacing made unreachable below m ≈ 400–1100); at most 2.1 %, 0.34 %, 0.88 %, 0.27 % of the probe's mass lies beyond |λ| > 0.1 at T272, E272, T288, E288 (Chebyshev, from E[λ²] = α₀² + β₀²); the extremes reproduce. The first-steps check failed: each code reproduces its own coefficients bit for bit, the two differ deterministically by 0.3 % in β₀ (float32 order on an H·v of norm ≈ 6e-4 λ_top) (`/challenge-pr` on #473, round 3) | "C8′ (s2⁶) on one page" below |
+| C8′ (s1′c), (s1′b)'s patching on BKM_3's re-run (Blocked 226 (e), Claude's pick on the user's "continue from state for at least 5hrs"; 1 unit; ≈ 2 h 52 min of forward passes, half of it beside (s1′d)'s jobs) | **done 2026-12-08: R_home "the dose's"** (11 of 11 groups where BKM_3 differed from BKd158_3 differ the same way in BKM_3b); every label as BKM_3's (P_M "concentrated in MLP", σ 0.88, ν 1.06; P_L "jointly needed", B1 0.56 marginal, B5 0.62; P "mixed", M1 0.65). **But the re-run is nearly the same model at the read states** (post hoc: ‖BKM_3 − BKM_3b‖ is 0.4 % of ‖BKM_3 − BK_3‖ at 288, 29 % at 352), so "the arm" it rules out is GPU nondeterminism, not another arm | "C8′ (s1′c) on one page" below |
+| C8′ (warm), the normal-warmup continuation BKO against the twin B_K on order 1 (the user's request, 2026-12-08; post hoc, descriptive; 0.5 unit; GPU 17 min of forward passes) | **done 2026-12-08: BKO sits above B_K** (excess 0.105 / 0.094 / 0.074 / 0.039 per item at +32 … +96, S_warm 0.31, sign-flip p 6e-5; +96 alone p 0.19), against the lean "≈ B_K or below": BKO's count is flat ≈ 0.13 while B_K climbs from 0.03 to 0.09. Known answer exact (B_K at 288, 256 items, max rel err 0.0). **The anchor (warm′, after `/challenge-pr` on #474): the restart starts at 0.141**, so BKO stays near its start and B_K drops to 0.027 by 288, then recovers: the twin's "age" rise is largely recovery | "C8′ (warm) on one page" below |
+| C8′ (s1′d), a re-run of BKd158_3, patched (same session, Claude's pick beside (s1′c); 1 unit; GPU 45 min training + 20 min records; ≈ 2 h 40 min of forward passes, mostly beside other jobs) | **done 2026-12-08: R_home′ "the dose's"** (11 of 11), **joint "the homes differ by dose (one re-run at each dose)"**; P_M "concentrated in MLP" (σ 0.79, ν 1.01), P_L "mixed" (B0 0.53), P "mixed" (M0 0.56; M1 0.48 marginal, where (s1′a) read 0.51 and "jointly needed"); S 5.47 (5.00). As in (s1′c), the re-run is 0.25 % of the arm's step from BKd158_3 at 288 (15 % at 352): stable under GPU nondeterminism | "C8′ (s1′d) on one page" below |
+
+## C8′ (s1′d) on one page, a re-run of BKd158_3, patched (closed 2026-12-08)
+
+**Opened and closed 2026-12-08** in (s1′c)'s session (Claude's pick, the user's to overrule), to give
+the 1.58 dose a re-run too. Design `design-C8ps1d.md` pushed before the re-run's first update
+(`cfff62d`); code `c8ps1d.py` (tests `tests/test_trackC_c8ps1d.py`) before any record (`6c7bd59`,
+`ef586c7`: U1's command renamed, it shadowed U2's); U1 S pinned before any hybrid (`3ea6d8a`). Its
+design records, before any hybrid was read, that the re-run is nearly the same model at 288 (0.25 %
+of the arm's step). Tier 1. Lean: "the dose's" ≈ 50 % (written before that number).
+
+**Input.** BKd158_3 re-run by `c8pp_train` unchanged into `Mets_hdd_storage/c8p/s1d/BKd158_3` (45 GPU-min;
+`s1d_train.sh`), labelled BKd158_3b; check: `meta.json` equal in all 24 fields, log 257–352, lr 1.58 ×
+peak over 257–272, loss at 257 equal (0.0), 256 byte-identical, 288 differs. Records by (n2)'s producer
+at 280–352 (1536, `2026-12-08-s1d/rerun/records`); S by (p)'s path, which reproduces (p)'s pinned S
+for BKd158_3 exactly (`rerun/reading.json` `6047d5c1cc97`; S 5.47 per item at τ 9.61e-05, BKd158_3's
+5.00). Then (s1′c)'s wrapper with A = BKd158_3b, B = BK_3; 144 hybrids; `2026-12-08-s1d/reading.json`
+(sha256 `01fb26bb23ea`). Re-run: `bash Mets_hdd_storage/c8p/s1d_batch.sh u1`, then `… u2`, then
+`python -m trackC_writeup.c8ps1d read --out <dir>` **after (s1′c)'s read** (the joint label reads
+(s1′c)'s `reading.json` and is written as null without it), with `--out PATH`, not `--out=PATH`, in both
+wrappers (CodeRabbit on #474; not fixed in code, since editing either wrapper changes the hash every
+hybrid carries).
+
+**Checks** pass: the known answer (0.0), the qkv split, S_A equal to U1's pinned S, the builder for
+P_L, P_M and P.
+
+| group (ν, 95 % CI) | BKd158_3b | BKd158_3 ((s1), (s1′a)) |
+|---|---|---|
+| P_M: MLP | **1.01** [1.00, 1.02] (σ 0.79) | 1.01 (σ 0.80) |
+| P_M: E / OV / QK / LN | 0.36 / −0.15 / −0.05 / 0.00 | 0.40 / −0.18 / −0.04 / 0.00 |
+| P_L: B0 / B1 / B2 / B3 / B4 / B5 | **0.53** [0.50, 0.57] / 0.38 / −0.14 / 0.16 / 0.40 / 0.26 | 0.57 / 0.39 / −0.22 / 0.12 / 0.39 / 0.28 |
+| P: M0 / M1 / M2 / M3 / M4 / M5 | **0.56** [0.53, 0.59] / 0.48 [0.45, 0.52] / 0.18 / 0.07 / 0.38 / 0.19 | 0.60 / 0.51 / 0.17 / 0.04 / 0.37 / 0.20 |
+
+**R_loc:** P_M "concentrated in MLP"; P_L "mixed" (B0 marginal), as (s1); P "mixed" (M0; M1 0.48,
+marginal), where (s1′a) read "jointly needed" (M0 0.60, M1 0.51): M1 sits on the 0.5 line in both runs.
+**R_home′: "the dose's"**: BKd158_3b's CI excludes BKM_3's point on BKd158_3's side in all eleven D
+groups. **Joint (with (s1′c)'s R_home): "the homes differ by dose (one re-run at each dose)".**
+
+**Beside.** Per-transition excess (per item, four states): −0.09, 0, 0, 1.53, 2.52, 1.52 (BKd158_3's
+1.34, 2.30, 1.45): spread over T3–T5 as before. ‖A_G − B_G‖ 1.00× BKd158_3's in every group at 288
+and 352. ‖BKd158_3 − BKd158_3b‖ 0.08 at 288 against 31.8 to the twin (0.25 %), 8.9 against 58.9 at 352 (15 %).
+
+**What it established (tier 1; restated after `/challenge-pr` on #474, finding 1):** with (s1′c), the
+difference between the two doses' homes (blocks 1 and 5 needed at 1.4227, block 0 at 1.58; the six-MLP
+shares likewise) repeats under a same-recipe re-run at each dose, a test of GPU nondeterminism only and
+close to forced: 73 % of BKd158_3b's S sits at 288–320 (BKd158_3's 84 %), where the runs are 0.25 % of
+the arm's step apart; at 352 (15 % apart) S differs (1.47 against 0.82). `scope.json` (sha256
+`5c25e23caec1`). The labels "the dose's" in both readings mean this, no more.
+
+**Not established.** The homes on another start or data order ((s1′e)); whether M1's place at the 0.5 line
+at 1.58 is run noise or the rule's edge (its CI [0.45, 0.52] straddles it).
+
+**Parked:** none new ((s1′e) carried at (s1′c)'s close).
+
+## C8′ (warm) on one page, the normal-warmup continuation BKO against the twin (closed 2026-12-08)
+
+**Opened and closed 2026-12-08** on the user's request. Tier 1, **post hoc, descriptive only** (no rule,
+no label). Design `design-C8pwarm.md` pushed before any record (`289b720`), code `c8pwarm.py` (tests
+`tests/test_trackC_c8pwarm.py`, `da3387b`) before any record. Forward passes only (GPU 17 min, by the
+`runner` agent, beside (s1′d)'s hybrids). Lean: BKO ≈ B_K or below.
+
+**Input.** BKO (`HDD_1TB/mets_data/c4pdf/BKO`, `c4pdf_bk.py`): A0's saved 256 weights, the rebuilt Adam
+moments of `a0r/A0/resume.pt` (B_K's the same), A0's own warmup rate `lr_pythia` (logged 1.79e-4 at 257
+to 2.68e-4 at 384, linear), 256 → 384, order 1; checkpoints 288, 304, 320, 352 checked populated. B_K:
+(o′)'s records `data/trackC/c8p/2026-12-06-op/records/BK/` (producer `c8pop` `85baf378a0da`, unchanged
+since; reading `71ff858f0daf`). Library `val`, first 256 items (hash as (o′)'s). BKO's records by the same
+producer (`c8pop._record`, `c8pm._setup`, float32 on cuda, TF32 matmul and cuDNN off), to
+`data/trackC/c8p/2026-12-08-warm/records/BKO/` (1024 files). Record `reading.json` (sha256
+`ffa6ee581271`; `ka.json` `f602ca4ec5bd`; re-made after CodeRabbit on #474 fixed the stored re-run
+command, the known answer passing exactly again and every family value unchanged; first made as
+`2e6dbbb85a10` / `903f1c34f7d3` at `da3387b`). Re-run:
+`bash Mets_hdd_storage/c8p/warm_batch.sh` (ka, records), then
+`python -m trackC_writeup.c8pwarm read --out $METS_DATA/trackC/c8p/2026-12-08-warm`.
+
+**Checks** pass: known answer, B_K at 288 re-made on all 256 items equals the stored records exactly
+(ids, max rel err 0.0); the B_K counts read from (o′)'s records equal (o′)'s stored per-state means.
+
+| τ 9.61e-05, mean per item | +32 (288) | +48 (304) | +64 (320) | +96 (352) |
+|---|---|---|---|---|
+| BKO count | 0.133 | 0.129 | 0.121 | 0.125 |
+| B_K count | 0.027 | 0.035 | 0.047 | 0.086 |
+| **BKO − B_K** (sign-flip p) | **0.105** (1e-5) | **0.094** (3e-5) | **0.074** (7e-4) | 0.039 (0.19) |
+| beside, from (o′): B_K↑ / BKM / BKL − B_K | 1.25 / 0.32 / −0.01 | 0.43 / 0.09 / 0.02 | 0.31 / 0.07 / 0.01 | 0.64 / 0.20 / 0.02 |
+
+**S_warm** = 0.31 per item (95 % CI [0.16, 0.47], p 6e-5; 46 of 256 items nonzero). τ 1e-4: the same to
+0.004. τ 3e-4: excess 0.070 / 0.062 / 0.051 / 0.012, S_warm 0.20 (p 0.006). BKL's offsets are from its own
+window (steps 320, 336, 352, 384).
+
+**What it shows (described, tier 1, one run, one order).** The run that keeps the normal warmup, with no
+kick and a rate 0.18–0.27 of the twin's, has more energy falls than the twin at +32 to +64, comparable
+to BKM's excess at +48 and +64 (a twelfth of B_K↑'s at +32, a third of BKM's). Its count is flat (≈ 0.13) where the twin's
+starts low and climbs. So an excess over B_K is not specific to a kick: the twin's count right after
+the jump to peak is itself low against a run that does not jump. Whether BKO's level is A0's own at 256
+carried forward, or the twin's jump lowering the count, is not separated here (no record of A0's 256 on
+these items was read).
+
+**Not established.** Anything causal; one run, one order; how the arms' excess would read against a
+twin that does not jump to peak; BKO beyond 352.
+
+**(warm′), the anchor, run the same session after `/challenge-pr` on #474 (findings 2, 4).** Design
+addendum and `c8pwarm_anchor.py` pushed before its output (`2902c42`). The restart's start state (B_K's
+and BKO's shared `step256`, sha256 `9e627abee864…`) on the same 256 items, same producer: **0.141 per
+item** at τ 9.61e-05 (0.141 at 1e-4, 0.109 at 3e-4); lean ≈ 0.13, 60 %. So BKO stays near the start
+(0.133 → 0.125), and **B_K drops to 0.027 by 288 after its jump to the peak and climbs back** (0.031 at
+280, 0.086 at 352, 0.121 at 384, from (o′)). The twin's rise over 288–384, read in (o′)–(n2) as age
+(G ≈ 0.1), is at least largely recovery from that drop, and an arm's excess over B_K at a step is
+measured against a twin below its own start. **Paired per item, added after the first read (post hoc, descriptive; sign-flip as c8pop):** B_K − start
+−0.113 / −0.105 / −0.094 / −0.055 at 288 / 304 / 320 / 352, p 1e-5 / 1e-5 / 8e-5 / 0.08 (352's CI
+[−0.109, 0.004]); BKO − start −0.008 / −0.012 / −0.020 / −0.016, every p ≥ 0.2; at 3e-4 the same (B_K below
+at 288–320, p ≤ 0.002; BKO p ≥ 0.06). The other two orders' twins, read from their stored records (items equal;
+producers known-answered on U1c at 0.0): BK_R − start −0.117 / −0.094 / −0.078 / −0.008, p 1e-5 / 4e-5 /
+3e-4 / 0.9; BK_3 −0.113 / −0.090 / −0.098 / −0.051, p 1e-5 / 4e-5 / 6e-5 / 0.1 (3e-4 alike, p ≤ 0.01 at
+288–320). So on all three orders the twin's dip is per item and clear for 64 updates, gone from the
+test by 96; BKO is not told from its start. `anchor.json` sha256 `4b698db8147e` (first `28d574b0f233`,
+then `137ebda384d6`, `2a6cfe6cfa97`). Re-run:
+`python -m trackC_writeup.c8pwarm_anchor records --out <dir>`, then `… read --out <dir>`.
+This bears on Blocked 225's draft ("the twin's own count rises with the step … age"), noted there.
+**Beside, post hoc, no new computation:** BK_R and BK_3 restart from the same file (sha256
+`9e627abee864…`), so 0.141 is their start too; their stored per-state means ((o″) `beside.bk_r_per_state`,
+(n2) `beside.bk_3_per_state`, τ 9.61e-05, the same 256 items, (n2)'s producer) drop and recover the same
+way: BK_R 0.039 (280), 0.023 (288), 0.133 (352), 0.113 (384); BK_3 0.023, 0.027, 0.090, 0.105; B_K
+0.031, 0.027, 0.086, 0.121. On all three orders the twin falls to a fifth of its start within 32
+updates of the jump to peak, and by 384 has climbed back to 0.75–0.86 of it.
+
+**(warm″), each arm against the start, same session** (design `fbc3282`, reader `c8pwarm_arms.py`, both
+before output; CPU on stored records by the readers' own count paths, six-state S re-derived equal).
+All twelve arms saved the same `step256` (`9e627abee864…`). Arm − start per item, τ 9.61e-05:
+
+| arm (order) | states | arm − start, mean per item |
+|---|---|---|
+| BKup (1), BKD (1), BKR (R), BKup_3 (3): early, 1.5054 | 280 … 352 | +1.02…+1.32 at 280; +0.47…+0.64 at 352 (BKup_3 +0.31); **every state p ≤ 3e-5** |
+| BKM (1), BKX (1), BKM_R, BKX_R, BKM_3: early, smaller | 280 … 352 | +0.27…+0.72 at 280, +0.19…+0.44 at 288 (p ≤ 8e-5); 304–320 mostly not told (BKM_R +0.11 at 304, p 0.01; BKX −0.07, p 0.01); 352: BKM +0.15, BKX +0.18, BKM_R +0.15 (p ≤ 1e-3), BKX_R, BKM_3 not |
+| BKL (1), BKL_R, BKL_3: late, 1.5054 | 312 … 384 | **never above**: down to −0.10 (BKL at 320, p 3e-5), −0.09 (BKL_R at 336, p 9e-4), −0.07 (BKL_3 at 312, p 0.02); 0 by 384 |
+
+τ 3e-4 alike. **Lean** (60 %): held for the large early and the late arms; the smaller early arms are
+above the start for two states, not one, and three rise again at 352. **What it says:** the sign of
+early against late at the late one's size holds against the arms' own start on all three orders, not
+only against a twin that dips; the late arms dip like the twin. `arms.json` sha256 `1214c567f2fd`.
+Re-run: `python -m trackC_writeup.c8pwarm_arms --out $METS_DATA/trackC/c8p/2026-12-08-warm`.
+
+**Parked:** none.
+
+## C8′ (s1′c) on one page, (s1′b)'s patching on BKM_3's re-run (closed 2026-12-08)
+
+**Opened and closed 2026-12-08** on the user's "continue from state for at least 5hrs" (STATE Blocked 226,
+recommended (e) (s1′c) while 224 is unfrozen). Claude's pick, the user's to overrule. Design
+`design-C8ps1c.md` and the wrapper `c8ps1c.py` (tests `tests/test_trackC_c8ps1c.py`) pushed before any
+hybrid (`645af22`). Tier 1. 1 unit; ≈ 2 h 52 min of CPU-bound forward passes (P_M and P 79 min, P_L 93 min,
+the latter beside (s1′d)'s training, records and hybrids). Lean: "the dose's" ≈ 40 %, "partly" ≈ 40 %.
+
+**Found at the design (a stale doc):** BKM_3's re-run had saved every state 256–352, not "only 256"
+as ROADMAP §10 45 and `design-C8ps3.md` said; no re-run was needed (`LESSONS.md` 1, 2026-12-08). And
+(s1′b)'s page under-listed the groups whose CIs exclude BKd158_3's points (six named, eleven true;
+corrected there).
+
+**Input.** (s1)'s `c8ps1.py` through (s1′b)'s `c8ps1b.py` and `c8ps1c.py`: A = BKM_3b (`c8p/pearly/BKM_3`,
+(p⁵)'s re-run of BKM_3, 1.4227 over 257–272, order 3), B = BK_3; states 288, 304, 320, 352; 256 `val`
+items; (s1)'s rule and τ; P_M, P (M0 … M5), P_L; 144 hybrids. Record
+`data/trackC/c8p/2026-12-08-s1c/reading.json` (code `7308e46786b0`), hybrids under `records/{M,P,L}`.
+Re-run: `bash Mets_hdd_storage/c8p/s1c_batch.sh ka`, then `… rec`, then
+`python -m trackC_writeup.c8ps1c read --out <dir>`.
+
+**Checks** pass: known answer (max rel err 0.0), the qkv split, S_A re-derived equal to (p⁵)'s pinned
+S for BKM_3b (mean 0.61 per item at τ 9.61e-05), the builder for P_L, P_M **and P** (now inside check 1,
+24 of 24 MLP parameters, at every state).
+
+**R_loc at τ 9.61e-05** (95 % CIs on ν; BKM_3's from (s1′b) beside):
+
+| group | σ | ν (CI) | BKM_3: σ, ν |
+|---|---|---|---|
+| P_M: **MLP** | 0.88 | **1.06** [0.98, 1.14] | 0.97, 1.04 |
+| P_M: E / OV / QK / LN | −0.03 / 0.05 / 0.00 / −0.01 | 0.40 / −0.15 / −0.37 / −0.01 | −0.04 / 0.07 / 0.03 / −0.01, 0.40 / −0.26 / −0.43 / −0.02 |
+| P_L: B0 / **B1** / B2 / B3 / B4 / **B5** | −0.04 / 0.09 / 0.00 / 0.02 / 0.03 / 0.17 | 0.40 / **0.56** [0.47, 0.69] / −0.05 / −0.21 / −0.21 / **0.62** [0.53, 0.75] | ν 0.36 / 0.60 / 0.10 / −0.22 / −0.35 / 0.64 |
+| P: M0 / **M1** / M2 / M3 / M4 / M5 | −0.08 / 0.08 / 0.03 / 0.00 / 0.05 / 0.06 | 0.44 / **0.65** [0.55, 0.80] / 0.37 / 0.08 / 0.00 / 0.48 | ν 0.40 / 0.66 / 0.49 / −0.01 / −0.12 / 0.49 |
+
+**P_M "concentrated in MLP"; P_L "jointly needed"** (B1 marginal, B5); **P "mixed"** (M1; M0, M5
+marginal): every label as BKM_3's.
+
+**R_home: "the dose's"**: D = B0 … B5, M0, M1, M2, M4, M5 (eleven groups, computed from the pinned
+readings as the design counted by hand); BKM_3b's CI excludes BKd158_3's point on BKM_3's side in all
+eleven (k 11, f 1.0).
+
+**Beside (described).** (i) Per-transition excess, per item over the four states: BKM_3b −0.09, 0, 0,
+0.10, 0.20, **0.40** (≈ 65 % at T5; BKM_3's ≈ 80 %, BKd158_3's spread over T3–T5): the re-run sits
+between, nearer BKM_3. (ii) ‖A_G − B_G‖ against the twin is 1.00× BKM_3's in every group at 288 and
+0.99–1.00× at 352. (iii) **Post hoc, after the read: how far apart the two BKM_3 runs are.** ‖BKM_3 −
+BKM_3b‖ over all parameters is 0.10 at 288 against ‖BKM_3 − BK_3‖ 24.9 (0.4 %) and 13.7 against 46.5
+at 352 (29 %; MLP 31 %, OV 40 %, QK 25 %); the doses (BKM_3 − BKd158_3) are 18.3 and 34.7 apart. So at
+288–320 the re-run is nearly the same model, and the replication is close to forced there. Per state at
+352, where the runs part, the per-group ν of the two runs agree within ≈ 0.2 (B1 0.41 / 0.53, B5 0.14 /
+−0.03, M4 0.43 / 0.27, the largest), unread against any CI (a per-state S is small).
+
+**What it established (tier 1; one re-run, by GPU nondeterminism from a shared 256; restated after
+`/challenge-pr` on #474, finding 1):** a same-recipe re-run reproduces every label and every one of the
+eleven differences from BKd158_3, but the test was close to forced: 64 % of BKM_3b's S sits at 288–320
+(BKM_3's 78 %), where the two runs are 0.4 % of the arm's step apart. Only at 352 do they part (29 %),
+and there S differs (0.22 against 0.12 per item) and B5's per-state ν reads 0.14 against −0.03 (no CI).
+So: the homes are stable under nondeterminism at the states that carry most of S; whether they hold
+where the runs differ is unread (`scope.json`, sha256 `e556e6b6a45f`, `c8ps1cd_scope.py`).
+
+**Not established.** That they are the dose's against an arm on another data order or start (the
+re-run differs from BKM_3 by 0.4 % of the arm's step at 288; "the arm" here is nondeterminism only);
+that BKd158_3's homes are stable ((s1′d)); that per-state homes at 352 replicate (no per-state CI).
+
+**Parked:** 1. The doses' homes on another data order (an early arm pair at 1.4227 and 1.58 on order
+1 or R, each patched; ≈ 5 GPU-h): *carried to ROADMAP §10 45 as (s1′e)*, unscheduled.
 
 ## C8′ (s2⁶) on one page, a 150-step Lanczos run to resolve the bulk (closed 2026-12-07)
 
@@ -440,7 +648,8 @@ transition, while BKd158_3's is spread over T3–T5 (1.34, 2.30, 1.45). Block 5 
 here (B5 ν 0.64, M5 0.49) and less there (0.28, 0.20), which fits a smaller dose whose excess is mostly
 T5; B0's and M0's lower ν here (0.36, 0.40 against 0.57, 0.60) is not explained by that. (ii) **The
 differences are beyond the CIs:** BKM_3's CIs exclude BKd158_3's points for B0, B1, B5, M0, M2 and M5
-(the design's bar for "a different home", against points, not against BKd158_3's own CIs). (iii) The
+*(incomplete, corrected 2026-12-08 at (s1′c)'s design: also B2, B3, B4, M1 and M4, eleven groups of
+thirteen, all but E and M3; `c8ps1c.differing`, tested on the two pinned readings)* (the design's bar for "a different home", against points, not against BKd158_3's own CIs). (iii) The
 MLP swap alone carries all of it (σ 0.97), while each single block or single MLP carries ≤ 0.17.
 (iv) **The weight step is uniformly smaller, not reshaped:** ‖A_G − B_G‖ for BKM_3 is 0.72–0.80× BKd158_3's
 in every group (B0 … B5, E, MLP, OV, QK, LN) at 288 and at 352 (`reading.json` `beside.norms` of
