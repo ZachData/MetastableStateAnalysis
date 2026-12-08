@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s1′c), (s1′d), (warm), 2026-12-08** (§3.121): the doses' homes repeat under a re-run at each dose (GPU nondeterminism only, 0.25–0.4 % of the step at 288); **BKO, the normal-warmup run, sits above the twin B_K** (S 0.31): an excess over B_K is not a kick's alone. Before: §3.118–20 |
+| Last closed | **C8′ (s1′c), (s1′d), (warm), 2026-12-08** (§3.121): the doses' homes repeat under a re-run at each dose (a test of nondeterminism only); **BKO, the normal-warmup run, sits above the twin B_K** (S 0.31): its excess over B_K is no kick's. Before: §3.118–20 |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -44,8 +44,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
-- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **Recommend (b)**.
-- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: **(warm′)** A0's 256 on the same items (≈ 3 GPU-min), (s1′e) (≈ 5 GPU-h), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e) (warm′): it bears on every excess over B_K.
+- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **New 12-08 ((warm′), §3.121):** the twin's rise read as age is largely recovery from its jump to peak; (b)'s age sentence needs rewriting. **Recommend (b), revised.**
+- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′e) (≈ 5 GPU-h), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.

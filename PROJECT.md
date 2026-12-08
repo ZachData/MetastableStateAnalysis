@@ -3170,14 +3170,15 @@ existed, and its prediction failed.
 **`trackC_writeup/status-C.md` "C8′ (s1′c) on one page", "C8′ (s1′d) on one page", "C8′ (warm) on one
 page"** hold the numbers. 70m, tier 1; designs pushed before any output.
 - (s1′c), (s1′d): a same-recipe re-run of each early arm (1.4227 and 1.58, third order), patched into the
-  twin as (s1) did. Every R_loc label repeats except one at the 0.5 line, and all eleven per-group
+  twin as (s1) did; 64–73 % of each re-run's S sits at 288–320, where the runs nearly coincide. Every R_loc label repeats except one at the 0.5 line, and all eleven per-group
   differences between the doses' homes repeat at each dose ("the dose's" twice). The re-runs share
   256 and differ by GPU nondeterminism only: 0.25–0.4 % of the arm's step at 288, 15–29 % at 352, so
   this is stability under nondeterminism, not across starts or orders.
 - (warm), post hoc on order 1: BKO, A0's 256 continued at A0's own warmup rate (no kick), has more
   energy falls than the flat-peak twin B_K (0.105 per item at +32 down to 0.039 at +96, S 0.31, p 6e-5):
-  an excess over B_K is not specific to a kick. Whether that is BKO's starting level or the twin
-  dropping below it is not read.
+  an excess over B_K is not specific to a kick. The restart's own 256 state reads 0.141: BKO stays near
+  its start, and B_K drops to 0.027 by 288 and recovers, so the twin's rise read as age in (o′)–(n2) is
+  largely recovery from its jump to the peak.
 
 ---
 
