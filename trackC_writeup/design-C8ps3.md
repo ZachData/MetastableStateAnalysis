@@ -118,7 +118,8 @@ pushed with the fix and a test that runs `main` end to end.)*
 
 **Opened 2026-12-07** on the user's "continue on state for 5hrs" (STATE Blocked 226 (e), (s2⁵) carried
 at (s2⁗)'s close; (s1′c) was the recommendation, but BKM_3's re-run saved only its 256 state, so it
-needs a re-run with saves first, ≈ 3 GPU-h in all, more than the session has left). Claude's pick, the
+needs a re-run with saves first, ≈ 3 GPU-h in all, more than the session has left; *wrong, found
+2026-12-08: the re-run saved every state 256–352, `design-C8ps1c.md`*). Claude's pick, the
 user's to overrule. Tier 1, descriptive; CPU seconds. **Pushed before η₋ is computed on any state.**
 
 **Why.** At four probes ν₋'s arm/twin sign turns on the cut at every state ((s2⁗)): a hard cut lets

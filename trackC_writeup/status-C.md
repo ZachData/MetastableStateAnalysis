@@ -440,7 +440,8 @@ transition, while BKd158_3's is spread over T3–T5 (1.34, 2.30, 1.45). Block 5 
 here (B5 ν 0.64, M5 0.49) and less there (0.28, 0.20), which fits a smaller dose whose excess is mostly
 T5; B0's and M0's lower ν here (0.36, 0.40 against 0.57, 0.60) is not explained by that. (ii) **The
 differences are beyond the CIs:** BKM_3's CIs exclude BKd158_3's points for B0, B1, B5, M0, M2 and M5
-(the design's bar for "a different home", against points, not against BKd158_3's own CIs). (iii) The
+*(incomplete, corrected 2026-12-08 at (s1′c)'s design: also B2, B3, B4, M1 and M4, eleven groups of
+thirteen, all but E and M3; `c8ps1c.differing`, tested on the two pinned readings)* (the design's bar for "a different home", against points, not against BKd158_3's own CIs). (iii) The
 MLP swap alone carries all of it (σ 0.97), while each single block or single MLP carries ≤ 0.17.
 (iv) **The weight step is uniformly smaller, not reshaped:** ‖A_G − B_G‖ for BKM_3 is 0.72–0.80× BKd158_3's
 in every group (B0 … B5, E, MLP, OV, QK, LN) at 288 and at 352 (`reading.json` `beside.norms` of

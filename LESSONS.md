@@ -593,6 +593,13 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   decision. It was caught only because the session opened the logs before writing a reader. Rule: **a
   design that names a control arm quotes that arm's schedule from its `meta.json` or log**, not
   from a status file's description.
+- 2026-12-08 (C8′ (s1′c) U0): ROADMAP §10 45 and `design-C8ps3.md` said BKM_3's re-run
+  (`c8p/pearly/BKM_3`) "saved only its 256 state", so (s1′c) needed a 45-min re-run first and was
+  passed over for (s2⁵) on 2026-12-07 as too long for the session. Its `ckpt/` holds all eight
+  states 256–352 (2.1 GB, 288 differs from BKM_3's); `c8pn2_train`'s `SAVES` gives them to every
+  BKM_3 run. The claim was a costing written without a `ls`, and it moved a choice. Rule:
+  **a cost that turns on what exists on disk lists the directory in the same commit** (and the
+  pick it moved is named when the claim is corrected).
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
