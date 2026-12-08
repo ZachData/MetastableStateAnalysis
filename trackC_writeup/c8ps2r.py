@@ -58,7 +58,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
            "code": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12], "c8ps3": s3.code_sha(),
            "inputs": {n: hashlib.sha256((d / n).read_bytes()).hexdigest()[:12] for n in ("slq.jsonl", "slq_probes.jsonl")},
            **body}
-    write_record(Path(a.out) / "eta_reading.json", rec, require=["states", "mean", "spread"])
+    write_record(Path(a.out) / "eta_reading.json", rec, require=["states", "mean", "spread"],
+                 allow_constant={"spread": "four probes agreeing exactly is a valid zero spread"})
     print(json.dumps({"mean": body["mean"], "pairs": body["pairs"]}, ensure_ascii=False))
     return 0
 

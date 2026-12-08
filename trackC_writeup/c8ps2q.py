@@ -113,7 +113,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
            "inputs": inputs, "batch_sha256": batches.pop(), "seeds": list(SEEDS), "cuts": list(CUTS), **body}
     # "pairs" holds strings, which `populated` does not count: require the numbers they are made from
     # (the first version required "pairs" and was refused after the probes ran; LESSONS 2)
-    write_record(Path(a.out) / "probes_reading.json", rec, require=["states", "spread"])
+    write_record(Path(a.out) / "probes_reading.json", rec, require=["states", "spread"],
+                 allow_constant={"spread": "four probes agreeing exactly (e.g. no negative mass beyond a cut) is a valid zero spread"})
     print(json.dumps({"pairs": body["pairs"]}, ensure_ascii=False))
     return 0
 

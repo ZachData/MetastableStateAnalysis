@@ -96,3 +96,15 @@ def test_main_writes_the_record(tmp_path):
     assert q.main(["read", "--slq", str(tmp_path), "--out", str(tmp_path)]) == 0
     rec = json.loads((tmp_path / "probes_reading.json").read_text())
     assert rec["pass"] and rec["pairs"]["E288/T288"]["abs0.1"] == q.BELOW and "_populated" in rec
+
+
+def test_main_accepts_a_zero_spread(tmp_path):
+    """CodeRabbit on #473: four identical probes give spread 0 everywhere, a valid record."""
+    rows = {(r, s, sd): {**_rows(0.48)[(r, s, 0)], "seed": sd} for r, s in q.STATES for sd in q.SEEDS}
+    seed0 = [x for k, x in rows.items() if k[2] == 0]
+    rest = [x for k, x in rows.items() if k[2] != 0]
+    (tmp_path / "slq.jsonl").write_text("".join(json.dumps(x) + "\n" for x in seed0))
+    (tmp_path / "slq_probes.jsonl").write_text("".join(json.dumps(x) + "\n" for x in rest))
+    assert q.main(["read", "--slq", str(tmp_path), "--out", str(tmp_path)]) == 0
+    rec = json.loads((tmp_path / "probes_reading.json").read_text())
+    assert all(v == 0.0 for s in rec["spread"].values() for v in s.values())
