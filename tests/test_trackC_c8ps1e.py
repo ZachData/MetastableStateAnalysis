@@ -66,21 +66,22 @@ def test_r_home_e_check_failed_empty_and_mismatch():
 def test_install_refuses_before_u1_s_and_points_at_order_r(monkeypatch):
     for name in NAMES:
         monkeypatch.setattr(s1, name, getattr(s1, name))
-    monkeypatch.setattr(se, "S_SHA", {"BKM_R": None, "BKd158_R": None})
+    pins = {}
+    monkeypatch.setattr(se, "s_sha", lambda: dict(pins))
     with pytest.raises(se.C8ps1eRefused):
         se.install("BKM_R")
-    monkeypatch.setattr(se, "S_SHA", {"BKM_R": "0" * 12, "BKd158_R": None})
+    pins.update(BKM_R="0" * 12, BKd158_R=None)
     se.install("BKM_R")
     with pytest.raises(se.C8ps1eRefused):
         se.install("BKd158_R")
-    monkeypatch.setattr(se, "S_SHA", {"BKM_R": "0" * 12, "BKd158_R": "1" * 12})
+    pins.update(BKd158_R="1" * 12)
     with pytest.raises(se.C8ps1eRefused):
         se.install("BKM_3")
     for arm in se.ARMS:
         se.install(arm)
         assert s1.ARM == arm and s1.TWIN == "BK_R" and s1.B_ROOT.parts[-2:] == ("opp", "BK_R")
         assert s1.A_ROOT == se.ROOTS[arm] and s1.builder_check is sc.builder_check and s1.stored is se.stored
-        assert s1.P_READING_SHA == se.S_SHA[arm] and s1.P_OUT.name == arm and s1.code_sha() == se.code_sha() != sc.code_sha()
+        assert s1.P_READING_SHA == pins[arm] and s1.P_OUT.name == arm and s1.code_sha() == se.code_sha() != sc.code_sha()
         other = [a for a in se.ARMS if a != arm][0]
         with pytest.raises(s1.C8ps1Refused):
             s1.stored(other, 288, "val_0000")
@@ -131,3 +132,10 @@ def test_check_recipe_copies_bkm_r_and_refuses_another(tmp_path):
     for bad in ({"seed_order": 2}, {"factor": 1.58}, {"saves": [288]}, {"window": [257, 288]}):
         with pytest.raises(te.C8ps1eTrainRefused):
             te.check_recipe("BKd158_R", _meta(tmp_path, **bad))
+
+
+def test_pins_file_is_outside_the_code_hash():
+    """Pinning the second arm's S must not change the hash the first arm's hybrids carry."""
+    assert se.PINS.name == "c8ps1e_pins.py" and se.PINS.exists() and set(se.s_sha()) == set(se.ARMS)
+    import inspect
+    assert "c8ps1e_pins" not in inspect.getsource(se.code_sha)

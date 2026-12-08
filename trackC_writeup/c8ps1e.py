@@ -39,8 +39,15 @@ OUT = "trackC/c8p/2026-12-08-s1e"
 #: whose stored records (c8pn2.rec_path layout) each arm's are
 RECS = {"BKM_R": "trackC/c8p/2026-12-02-n1", "BKd158_R": OUT + "/arm", "BK_R": "trackC/c8p/2026-12-06-opp"}
 S_OUT = OUT + "/s"
-#: each arm's U1 S reading, set after its U1 S and before any of its hybrids
-S_SHA: Dict[str, Optional[str]] = {"BKM_R": None, "BKd158_R": None}
+#: each arm's U1 S reading, set in `c8ps1e_pins.py` after its U1 S and before any of its hybrids; a
+#: module outside ``code_sha``, so pinning the second arm leaves the first arm's hybrids' hash unchanged
+PINS = REPO / "trackC_writeup/c8ps1e_pins.py"
+
+
+def s_sha() -> Dict[str, Optional[str]]:
+    import importlib
+    from trackC_writeup import c8ps1e_pins as pins
+    return {arm: importlib.reload(pins).S_SHA.get(arm) for arm in ARMS}
 P_S = ("trackC/c8p/2026-12-06-p/reading.json", "39d72f9dc72f")       # (p): BKd158_3's pinned S
 OPP = ("trackC/c8p/2026-12-06-opp/reading.json", "2f9c56a91189")     # (o″): BKM_R's excess over BK_R
 DESIGN = "trackC_writeup/design-C8ps1e.md"
@@ -269,13 +276,14 @@ def install(arm: str) -> None:
     """(s1′c)'s install (P, P's builder check), then A = ``arm``, B = BK_R. Idempotent."""
     if arm not in ARMS:
         raise C8ps1eRefused(f"arm {arm}")
-    if S_SHA.get(arm) is None:
-        raise C8ps1eRefused(f"{arm}'s U1 S reading is not pinned yet (S_SHA)")
+    pin = s_sha().get(arm)
+    if pin is None:
+        raise C8ps1eRefused(f"{arm}'s U1 S reading is not pinned yet ({PINS.name})")
     sc.install()
     s1.ARM, s1.TWIN = arm, TWIN
     s1.A_ROOT, s1.B_ROOT = ROOTS[arm], ROOTS[TWIN]
     s1.P_OUT = s1.DATA / S_OUT / arm
-    s1.P_READING_SHA = S_SHA[arm]
+    s1.P_READING_SHA = pin
     s1.code_sha = code_sha
     s1.stored = stored
 
@@ -294,7 +302,7 @@ def home(a) -> int:
     rd = {arm: json.loads((out / arm / "reading.json").read_text()) for arm in ARMS}
     for arm, r in rd.items():
         if r.get("arm") != arm or r.get("twin") != TWIN or r.get("code") != code_sha() \
-                or r.get("pinned_S") != S_SHA[arm]:
+                or r.get("pinned_S") != s_sha()[arm]:
             raise C8ps1eRefused(f"{arm}'s reading: arm {r.get('arm')}, twin {r.get('twin')}, code {r.get('code')}")
     nu_r = {arm: {**_nu(r["partitions"]["L"]["shares"][t]), **_nu(r["partitions"]["P"]["shares"][t])}
             for arm, r in rd.items()}
@@ -345,7 +353,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         out = Path(rest[rest.index("--out") + 1]).resolve()
         f = out / "reading.json"
         body = {k: v for k, v in json.loads(f.read_text()).items() if k != "_populated"}
-        body.update(design=DESIGN, s1_design=body.get("design"), arm=arm, twin=TWIN, pinned_S=S_SHA[arm])
+        body.update(design=DESIGN, s1_design=body.get("design"), arm=arm, twin=TWIN, pinned_S=s_sha()[arm])
         write_record(f, body, require=(("partitions",),),
                      allow_constant={"checks": "every check is True when it passes"})
     return rc
