@@ -2830,6 +2830,11 @@ with `git merge-base --is-ancestor`; worktree per task; fetch + recheck HEAD
 before commit. After `git worktree add`, verify the very next file operation
 actually landed under the worktree path before doing any more. Status: 📋 `CLAUDE.md`.
 
+- 2026-12-07, #473 (`4399621`): `./scripts/check.sh > log; echo exit $?; …; git commit` committed and
+  pushed a red check (STATE 2 bytes over its cap), the 5th time: redirecting check.sh's output to a log
+  and echoing its exit code hides that `;` does not stop on failure. Fixed in the next commit. The
+  `PreToolUse` hook (STATE Blocked, yours) would have refused it.
+
 ## 9. Token cost: reading to orient instead of working
 
 **What happens.** Orienting meant reading `CLAUDE.md` → `PROJECT.md`'s resume
