@@ -12,7 +12,7 @@ before (s1′c)'s read, whatever it reads: either way the 1.58 side's run noise 
 |---|---|---|---|
 | U1 train | BKd158_3 re-run: `c8pp_train train --arm BKd158_3 --root c8p/s1d`, **unchanged** (as (p⁵) re-ran BKM_3 with `c8pn2_train`) | `c8pp_train.py` | ≈ 45 GPU-min (96 updates), alongside (s1′c)'s CPU-bound hybrids |
 | U1 check | the re-run's `meta.json` equal to BKd158_3's in every field; its log covers 257–352; lr = 1.58 × peak over 257–272 and the peak after; loss at 257 equal to BKd158_3's within `c8pop_twin.LOSS0_TOL` (both start from A0's 256) | `c8ps1d.py check` | CPU |
-| U1 records | (n2)'s producer `c8pn2._record` on 256 `val` items at the six states 280–352 (`EARLY6`), labelled **BKd158_3b** | `c8ps1d.py records` | ≈ 5 GPU-min |
+| U1 rerun-records | (n2)'s producer `c8pn2._record` on 256 `val` items at the six states 280–352 (`EARLY6`), labelled **BKd158_3b** | `c8ps1d.py rerun-records` | ≈ 5 GPU-min |
 | U1 S | S per item for BKd158_3b by (p)'s path (`c8pp.counts_new`'s count, `c8pop_rules.excess` against (n2)'s BK_3 through `c8pp.n2_reread`, `c8pp_rules.s_of`); **the same path on (p)'s BKd158_3 records must reproduce (p)'s pinned S** (sha `39d72f9dc72f`) or it refuses | `c8ps1d.py s` → `rerun/reading.json` | CPU |
 | U2 patch | (s1′c)'s wrapper with A = BKd158_3b (`c8p/s1d/BKd158_3`), its records and the U1 S pinned by sha (a constant set in `c8ps1d.py` after U1 S, before any hybrid); P_M, P, P_L; P's builder inside check 1 | `c8ps1d.py ka / records / read` | ≈ 1 h 40 min |
 

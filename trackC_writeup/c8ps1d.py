@@ -7,7 +7,7 @@ in `tests/test_trackC_c8ps1d.py`).
     export METS_DATA=/run/media/system/WDS_500/Mets/data
     O="$METS_DATA/trackC/c8p/2026-12-08-s1d"
     python -m trackC_writeup.c8ps1d check                     # CPU
-    python -m trackC_writeup.c8ps1d records --out "$O/rerun"  # ≈ 5 GPU-min
+    python -m trackC_writeup.c8ps1d rerun-records --out "$O/rerun"  # ≈ 5 GPU-min
     python -m trackC_writeup.c8ps1d s --out "$O/rerun"        # CPU → rerun/reading.json
     python -m trackC_writeup.c8ps1d ka --out "$O"             # then records --partition M P, L; read
 """
@@ -267,7 +267,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     import argparse
     import sys
     args = list(argv) if argv is not None else sys.argv[1:]
-    if args and args[0] in ("check", "records", "s"):
+    if args and args[0] in ("check", "rerun-records", "s"):
         ap = argparse.ArgumentParser(prog="c8ps1d")
         ap.add_argument("cmd")
         ap.add_argument("--out")
@@ -275,7 +275,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if a.cmd == "check":
             check()
             return 0
-        return {"records": records, "s": s_read}[a.cmd](a)
+        return {"rerun-records": records, "s": s_read}[a.cmd](a)
     install()
     rc = s1.main(args)
     if rc == 0 and args and args[0] == "read":

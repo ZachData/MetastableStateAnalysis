@@ -73,3 +73,14 @@ def test_install_refuses_before_u1_s(monkeypatch):
     assert s1.code_sha() == sd.code_sha() != sc.code_sha()
     with pytest.raises(s1.C8ps1Refused):
         s1.stored("BKd158_3", 288, "val_0000")
+
+
+def test_cli_keeps_u1_and_u2_records_apart(monkeypatch):
+    """U1's `rerun-records` and U2's `records --partition` must not share a name."""
+    seen = []
+    monkeypatch.setattr(sd, "records", lambda a: seen.append(("u1", a.out)) or 0)
+    monkeypatch.setattr(sd, "install", lambda: seen.append(("u2-install",)))
+    monkeypatch.setattr(s1, "main", lambda argv: seen.append(("u2", tuple(argv))) or 0)
+    assert sd.main(["rerun-records", "--out", "x"]) == 0
+    assert sd.main(["records", "--out", "y", "--partition", "M"]) == 0
+    assert seen == [("u1", "x"), ("u2-install",), ("u2", ("records", "--out", "y", "--partition", "M"))]
