@@ -76,6 +76,9 @@ def read(a) -> int:
     _shared_start()
     items = op._items()
     warm = json.loads((out / "reading.json").read_text())
+    from trackC_writeup import c8po_rules as ro
+    CO = w.counts(out, w.ARM, w.BKO_ROOT, items, w.TAUS, w._check_rec)
+    CB = w.counts(w.OP_OUT, "BK", op.BK_ROOT, items, w.TAUS, op._check_rec)
     res = {}
     for k in w.TAUS:
         c = np.zeros(len(items), int)
@@ -89,7 +92,10 @@ def read(a) -> int:
             c[j] = int(pk.outside_count(vio)[0])
         fam = warm["family"][k]
         res[k] = {"S256_mean": float(c.mean()), "S256_n_nonzero": int((c != 0).sum()),
-                  "BKO_mean": fam["BKO_mean"], "BK_mean": fam["BK_mean"], "states": warm["states"]}
+                  "BKO_mean": fam["BKO_mean"], "BK_mean": fam["BK_mean"], "states": warm["states"],
+                  # added after the first read (post hoc, descriptive): per item, each run minus the start
+                  "paired_minus_start": {a: [ro.sign_cell(C[k][:, i] - c) for i in range(len(w.STATES))]
+                                         for a, C in (("BK", CB), ("BKO", CO))}}
     body = {"design": "trackC_writeup/design-C8pwarm.md (warm′)", "code": code_sha(), "producer": op.code_sha(),
             "deps": op.deps(), "start": str(CK), "start_sha16": SHA16,
             "warm_reading": hashlib.sha256((out / "reading.json").read_bytes()).hexdigest()[:12], "anchor": res}

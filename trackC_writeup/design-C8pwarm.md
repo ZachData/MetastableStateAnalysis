@@ -61,7 +61,8 @@ would then be partly recovery, which bears on Blocked 225's draft), or BKO rose 
 same producer (`c8pop._record`), labelled `S256`, to `2026-12-08-warm/records/S256/`; its count per
 item at the three τ, beside BKO's and B_K's at 288–352. **Descriptive, no rule.** Lean: ≈ 0.13 (the
 restart starts at BKO's level), 60 %. Code `c8pwarm_anchor.py` (a separate module, so `c8pwarm`'s
-hash and its `ka.json` stay valid); the known answer is (warm)'s `ka.json` (same producer, same code).
+hash and its `ka.json` stay valid); the known answer is (warm)'s `ka.json` (same producer, same code). *Added after its first read
+(post hoc, descriptive):* a per-item sign-flip cell for B_K − start and BKO − start at each offset.
 
 ## Worth challenging
 
