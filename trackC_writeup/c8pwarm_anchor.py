@@ -22,6 +22,8 @@ from trackC_writeup import c8pop as op
 from trackC_writeup import c8pwarm as w
 
 ARM, STEP = "S256", 256
+# the other orders' twins, same start file and items; their producers' known answers reproduced U1c exactly
+OTHERS = {"BK_R": "trackC/c8p/2026-12-06-opp", "BK_3": "trackC/c8p/2026-12-06-n2"}
 CK = op.BK_ROOT / "ckpt" / f"step{STEP}"
 SHA16 = "9e627abee86458f9"                           # BK's and BKO's step256 model.safetensors
 
@@ -91,12 +93,27 @@ def read(a) -> int:
                 vio[0, layer - 1] = 1
             c[j] = int(pk.outside_count(vio)[0])
         fam = warm["family"][k]
-        res[k] = {"S256_mean": float(c.mean()), "S256_n_nonzero": int((c != 0).sum()),
+        res[k] = {"_start": c.tolist(), "S256_mean": float(c.mean()), "S256_n_nonzero": int((c != 0).sum()),
                   "BKO_mean": fam["BKO_mean"], "BK_mean": fam["BK_mean"], "states": warm["states"],
                   # added after the first read (post hoc, descriptive): per item, each run minus the start
                   "paired_minus_start": {a: [ro.sign_cell(C[k][:, i] - c) for i in range(len(w.STATES))]
                                          for a, C in (("BK", CB), ("BKO", CO))}}
-    body = {"design": "trackC_writeup/design-C8pwarm.md (warm′)", "code": code_sha(), "producer": op.code_sha(),
+    others = {}
+    for arm, rel in OTHERS.items():
+        d = w.DATA / rel
+        ka_code = json.loads((d / "ka.json").read_text())["code"]
+
+        def chk(r, s, item_sha, f, arm=arm, ka_code=ka_code):
+            if r.get("arm") != arm or r.get("step") != s or r.get("item_sha") != item_sha or r.get("code") != ka_code:
+                raise C8pwarmAnchorRefused(f"{f}: not {arm} at {s} on this item under its known-answered producer")
+        others[arm] = {"dir": rel, "producer": ka_code, "cells": {}}
+        CT = w.counts(d, arm, None, items, w.TAUS, chk)
+        for k in w.TAUS:
+            c = np.asarray([res[k]["_start"][j] for j in range(len(items))])
+            others[arm]["cells"][k] = [ro.sign_cell(CT[k][:, i] - c) for i in range(len(w.STATES))]
+    for k in res:
+        res[k].pop("_start")
+    body = {"design": "trackC_writeup/design-C8pwarm.md (warm′)", "others_minus_start": others, "code": code_sha(), "producer": op.code_sha(),
             "deps": op.deps(), "start": str(CK), "start_sha16": SHA16,
             "warm_reading": hashlib.sha256((out / "reading.json").read_bytes()).hexdigest()[:12], "anchor": res}
     write_record(out / "anchor.json", body, require=(("anchor",),))

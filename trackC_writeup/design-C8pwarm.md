@@ -62,7 +62,8 @@ same producer (`c8pop._record`), labelled `S256`, to `2026-12-08-warm/records/S2
 item at the three τ, beside BKO's and B_K's at 288–352. **Descriptive, no rule.** Lean: ≈ 0.13 (the
 restart starts at BKO's level), 60 %. Code `c8pwarm_anchor.py` (a separate module, so `c8pwarm`'s
 hash and its `ka.json` stay valid); the known answer is (warm)'s `ka.json` (same producer, same code). *Added after its first read
-(post hoc, descriptive):* a per-item sign-flip cell for B_K − start and BKO − start at each offset.
+(post hoc, descriptive):* a per-item sign-flip cell for B_K − start and BKO − start at each offset, and for BK_R and BK_3 (the
+other orders' twins, same start file, stored records) − start.
 
 ## Worth challenging
 
