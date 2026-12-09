@@ -3173,7 +3173,9 @@ existed, and its prediction failed.
   over windows of 4, 5, 6 and 8 updates, aiming at BKM_R's excess (S 1.06 per item); the 16-update arm
   is (s1′e)'s BKd158_R, the reference. S over the twin BK_R: 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8,
   against 5.61 at 16. None landed in the gate [0.80, 1.59]
-  (6 updates misses by 2 %), so no homes were read: dose against size stays open (STATE Blocked 228).
+  (6 updates misses by 2 %); a same-recipe re-run of the 6-update arm gave 1.45 (paired −0.18 [−0.25,
+  −0.10], GPU nondeterminism alone), inside it. No homes were read: dose against size stays open, a
+  matched arm ready (STATE Blocked 228).
 - **The excess switches on between the 5th and 6th update** (× 5 in one update); three smooth models
   of S(window) predicted 0.8–1.6 at 4. Arm X at 8 updates had less total extra step than BKM_R and
   2.3× its excess: the factor counts beyond the total step.

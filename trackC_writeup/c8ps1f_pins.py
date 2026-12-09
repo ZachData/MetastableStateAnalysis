@@ -8,5 +8,5 @@ S_SHA = {
     "BKd158w6_R": "8e50be9309ea",  # 2026-12-09: S 1.63, gate missed by 2 %; never patched
     "BKd158w7_R": None,            # not run (the bisection went to 5)
     "BKd158sk_R": "411b899e0e6c",  # 2026-12-09: S 0.78 ((s2⁸)); never patched
-    "BKd158w6b_R": None,
+    "BKd158w6b_R": "6fbd9008e2e3", # 2026-12-09: S 1.45, in the gate (w6's re-run); pinned before any hybrid; patching is Blocked 228
 }
