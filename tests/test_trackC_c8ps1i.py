@@ -101,3 +101,27 @@ def test_wiring():
     src = inspect.getsource(ri.s_read)
     assert "S_BKd158_3_equals_p" in src and "_check_rec" in src
     assert "pins" not in inspect.getsource(ri.code_sha)                  # pinning moves no hash
+
+
+def test_a_null_read_is_written(tmp_path):
+    """Two null arms: R_sw "not on by 6" with a point CI [0, 0], and read.json is still written."""
+    from core.records import write_record
+    sw = ri.r_sw(True, [0.0] * 64, [0.0] * 64, S16_3)
+    assert sw["R_sw"] == ri.OFF6 and sw["ci_S6_minus_S5"] == [0.0, 0.0]
+    body = {"design": ri.DESIGN, "inputs": {"a": "x"}, "pass": True, "next": ["BKd158w8_3"], "sw": sw,
+            "beside_logs_258_264": {"a": {"258": {"lr": 0.00158}}}}
+    write_record(tmp_path / "read.json", body, require=(("sw", "ci_S6_minus_S5"),), allow_constant=ri.READ_ALLOW)
+    assert (tmp_path / "read.json").exists()
+
+
+def test_s_read_refuses_any_arms_pinned_reading(tmp_path, monkeypatch):
+    """`s --arm A --out <B's dir>` must not overwrite B's pinned reading (CodeRabbit on #477)."""
+    import hashlib
+    import types
+    f = tmp_path / "reading.json"
+    f.write_text('{"arm": "BKd158w6_3"}')
+    h = hashlib.sha256(f.read_bytes()).hexdigest()[:12]
+    monkeypatch.setattr(ri, "s_sha", lambda: {a: (h if a == "BKd158w6_3" else None) for a in ri.ARMS})
+    with pytest.raises(ri.C8ps1iRefused, match="BKd158w6_3's pinned"):
+        ri.s_read(types.SimpleNamespace(arm="BKd158q_3", out=str(tmp_path)))
+    assert f.read_text() == '{"arm": "BKd158w6_3"}'

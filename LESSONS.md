@@ -2971,7 +2971,8 @@ session just made: `grep -l <hash> ~/.claude/projects/<project>/*.jsonl`.
 **Instance, 2026-12-09 ((s1′i), #477): one ROADMAP line read whole to anchor an edit.** `docs/ROADMAP.md`
 §10 item 45 is a single line of ≈ 9k words; appending (s1′i)'s close to it, Claude read that line with
 the Read tool (the Edit tool needs a prior Read) and paid for all of it. Rule: **find the anchor with
-`grep -o '.\{60\}<anchor>.\{20\}'`, Read a short neighbouring line to satisfy the Edit tool, then Edit
+`grep -o '.\{0,60\}<anchor>.\{0,20\}'` (bounded optional context, so an anchor near a line's end is
+found; CodeRabbit on #477), Read a short neighbouring line to satisfy the Edit tool, then Edit
 on the anchor**; never Read a line longer than the edit needs.
 
 ## 10. Tangents: interesting findings that hijack the plan

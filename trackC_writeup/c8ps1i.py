@@ -46,6 +46,11 @@ ON5_F, OFF6_F, RATIO = 0.15, 0.10, 2.5
 ON5, SWITCH, OFF6, GRADED = "on by 5", "switch at 5→6", "not on by 6", "graded at 5→6"
 NEXT = {SWITCH: (Q, SK), ON5: (Q,), OFF6: (W8,), GRADED: (Q, W8)}
 SUPER, SUB, ADD = "superadditive", "subadditive", "additive"
+#: read.json's constant-allowed paths (`core.records.write_record`)
+READ_ALLOW = {"inputs": "hashes", "pass": "one boolean", "next": "names",
+              "sw/ci_S6_minus_S5": "a point CI when the paired difference is constant (two null arms); "
+                                   "CodeRabbit on #477",
+              "beside_logs_258_264": "lr is constant in a window by design"}
 
 
 class C8ps1iRefused(RuntimeError):
@@ -253,8 +258,11 @@ def s_read(a) -> int:
         raise C8ps1iRefused(f"arm {arm}")
     out = Path(a.out).resolve()
     f0 = out / "reading.json"
-    if f0.exists() and hashlib.sha256(f0.read_bytes()).hexdigest()[:12] == s_sha().get(arm):
-        raise C8ps1iRefused(f"{f0} is {arm}'s pinned S reading: write a re-run to another --out")
+    if f0.exists():                          # any arm's pinned reading, not only this arm's (CodeRabbit on #477)
+        h0 = hashlib.sha256(f0.read_bytes()).hexdigest()[:12]
+        held = [x for x, h in s_sha().items() if h == h0]
+        if held:
+            raise C8ps1iRefused(f"{f0} is {held[0]}'s pinned S reading: write a re-run to another --out")
     chk = check(arm)
     items = s1._items()
     for s in s1.STATES:
@@ -338,8 +346,7 @@ def read(a) -> int:
     body["beside_logs_258_264"] = _logs_beside(sorted(allr) + [TWIN])
     name = "read.json"
     write_record(out / name, body, require=(("sw", "ci_S6_minus_S5"),),
-                 allow_constant={"inputs": "hashes", "pass": "one boolean", "next": "names",
-                                 "beside_logs_258_264": "lr is constant in a window by design"})
+                 allow_constant=READ_ALLOW)
     print(json.dumps({"R_sw": sw["R_sw"], "S5": sw["S5"], "S6": sw["S6"], "ratio": sw["ratio"],
                       "ci_d": sw["ci_S6_minus_S5"], "next": nxt,
                       "R_2x2": body.get("two_by_two", {}).get("R_2x2"), "I": body.get("two_by_two", {}).get("I")}))
