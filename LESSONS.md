@@ -2578,6 +2578,20 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   without drawing the consequence (`/challenge-pr` on #474, finding 3). Rule: **a re-run used as a noise control has its distance from the original,
   at the read states and against the effect's distance, measured before its design's lean is written**;
   "the arm" it can rule out is named (nondeterminism, seed, order).
+- 2026-12-09, C8′ (s1′f): the design's fallback (one second arm, its span from ln S linear in span
+  through (8, S_X) and (16, 5.61), aimed at 1.06) could not aim at 1 update or more once S_X ≳ 2.38 (CodeRabbit on #476: at 2.2 it aims at 1.77, so 2), and ln S
+  linear in span cannot pass through S(0) = 0. S_X came out 2.41, so the unit closed "not size-matched"
+  with its fallback unusable; (s1′g) then re-asked the question with a span chosen after seeing S.
+  Two lines of arithmetic over plausible S_X before the freeze would have shown the dead region.
+  Rule: **a design's fallback rule has the range of first outcomes it can serve computed before the
+  freeze, and its model of the knob is checked against the knob's known end points (here S(0) = 0)**.
+- 2026-12-09, C8′ (s2⁸) (`/challenge-pr` on #476 round 2, finding 1): R_skip split two hypotheses at the
+  arithmetic midpoint of two S values and had no "between" cell; its boundary test let a half-and-half mix
+  take any label. The arm landed between (paired CIs excluded both pure readings) and the rule printed "the
+  count", which the close-out first reported as the finding; on ln S (the scale the unit's other rules
+  used) the same rule prints "update 262". The design's own Worth challenging 2 had named the midpoint as a
+  convention. Rule: **a rule choosing between two point hypotheses has a "between" outcome when the CI
+  excludes both, and its midpoint's scale is the one the rest of the design uses**.
 
 ## 7. Literature found after the construction was built
 
