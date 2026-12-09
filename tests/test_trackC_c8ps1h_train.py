@@ -22,7 +22,8 @@ def test_rate_is_158_over_the_arms_window_only(arm, span):
 
 
 def test_table_and_root():
-    assert th.ARMS == ("BKd158w5_R", "BKd158w6_R", "BKd158w7_R") and th.ROOT.name == "s1h"
+    assert th.ARMS == ("BKd158w5_R", "BKd158w6_R", "BKd158w7_R", "BKd158w6b_R") and th.ROOT.name == "s1h"
+    assert th.SPAN["BKd158w6b_R"] == th.SPAN["BKd158w6_R"] and th.FACTOR["BKd158w6b_R"] == th.FACTOR["BKd158w6_R"]
     with pytest.raises(th.C8ps1hTrainRefused):
         th.rate("BKd158q_R", 258)
     assert th.EARLY6 == tg.EARLY6

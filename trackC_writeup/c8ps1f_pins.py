@@ -7,5 +7,6 @@ S_SHA = {
     "BKd158w5_R": "ada91c38dd48",  # 2026-12-09: S 0.32, gate missed; never patched
     "BKd158w6_R": "8e50be9309ea",  # 2026-12-09: S 1.63, gate missed by 2 %; never patched
     "BKd158w7_R": None,            # not run (the bisection went to 5)
-    "BKd158sk_R": None,
+    "BKd158sk_R": "411b899e0e6c",  # 2026-12-09: S 0.78 ((s2⁸)); never patched
+    "BKd158w6b_R": None,
 }

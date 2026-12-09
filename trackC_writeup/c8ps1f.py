@@ -39,7 +39,7 @@ from trackC_writeup import c8ps1e as se
 #: X = BKd158h_R ((s1′f)); X′ = BKd158q_R ((s1′g), `design-C8ps1g.md`, 1.58 over 257–260), each with its
 #: own trainer, records directory and design; only X's gate may name a further span
 #: (s1′h)'s BKd158w5_R, w6, w7 (`design-C8ps1h.md`, 1.58 over 5, 6, 7 updates; its bisection names which run)
-H3 = ("BKd158w5_R", "BKd158w6_R", "BKd158w7_R")
+H3 = ("BKd158w5_R", "BKd158w6_R", "BKd158w7_R", "BKd158w6b_R")   # w6b: w6 re-run (#476 review 2)
 #: (s2⁸)'s BKd158sk_R (`design-C8ps2h.md`: 1.58 at 257–260 and 262), read by `c8ps2h.py`, never patched
 SK = "BKd158sk_R"
 ARMS = ("BKd158h_R", "BKd158q_R") + H3 + (SK,)

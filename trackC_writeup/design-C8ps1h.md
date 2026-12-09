@@ -60,3 +60,13 @@ gate's width; unmeasured); one order; one factor.
    fixed rule on whichever arm lands, named as such.
 2. **Bisection over a grid.** Spans 5, 6, 7 together (≈ 1.8 GPU-h) would give the full curve; the
    bisection spends at most two arms and keeps a patching inside the session.
+
+## Added 2026-12-09 (08:55), before its first update: a re-run of BKd158w6_R
+
+`/challenge-pr` on #476 (round 2, finding 2): one run per span, at a switch. **BKd158w6b_R**, a
+same-recipe re-run of BKd158w6_R (`c8ps1h_train`, its table; the same order, init and code path, so it
+differs by GPU nondeterminism only, as (s1′c), (s1′d)'s re-runs did), then (s1′f)'s check, records and S
+(out `2026-12-09-s1h`). **Read (descriptive, no label):** S_w6b with its bootstrap CI, and the paired
+per-item difference w6b − w6 with its bootstrap CI (5000 draws, seed 0). If S_w6b falls in the gate
+[0.797, 1.594] it is a size-matched arm under (s1′f)'s gate as written; whether to patch it, or w6, stays
+Blocked 228 (the user's). ≈ 43 GPU-min + 6 min records; no patching here.

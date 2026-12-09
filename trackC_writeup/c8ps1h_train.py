@@ -9,6 +9,7 @@ root and strings changed and nothing else. Pushed, with its tests, before any of
 | BKd158w6_R | 1.58 over 257–262, then 1 | 352 | 256, 272, 280–352 | first |
 | BKd158w5_R | 1.58 over 257–261 | 352 | as above | if S(6) > 1.594 |
 | BKd158w7_R | 1.58 over 257–263 | 352 | as above | if S(6) < 0.797 |
+| BKd158w6b_R | as BKd158w6_R (a re-run, added after w5, w6 had run) | 352 | as above | added 2026-12-09 |
 
     python -m trackC_writeup.c8ps1h_train train --arm BKd158w6_R      # ≈ 36 GPU-min
 """
@@ -43,8 +44,9 @@ BASE = ("BKM_R", "c8p/n1/BKM_R", 1.4227)
 BASE_SPAN = 16
 #: each arm's factor and window length (updates 257 .. 256 + span); a second arm is added here, with a
 #: span set by the design's interpolation, only if the first arm's S misses the gate
-FACTOR = {"BKd158w5_R": 1.58, "BKd158w6_R": 1.58, "BKd158w7_R": 1.58}
-SPAN = {"BKd158w5_R": 5, "BKd158w6_R": 6, "BKd158w7_R": 7}
+FACTOR = {"BKd158w5_R": 1.58, "BKd158w6_R": 1.58, "BKd158w7_R": 1.58, "BKd158w6b_R": 1.58}
+SPAN = {"BKd158w5_R": 5, "BKd158w6_R": 6, "BKd158w7_R": 7,
+        "BKd158w6b_R": 6}   # a same-recipe re-run of w6 (/challenge-pr on #476 round 2, finding 2)
 ARMS = tuple(FACTOR)
 SAVES = {a: (rh.UP_AT,) + EARLY6 for a in ARMS}
 
