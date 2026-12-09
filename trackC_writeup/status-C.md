@@ -222,7 +222,48 @@
 | C8′ (warm), the normal-warmup continuation BKO against the twin B_K on order 1 (the user's request, 2026-12-08; post hoc, descriptive; 0.5 unit; GPU 17 min of forward passes) | **done 2026-12-08: BKO sits above B_K** (excess 0.105 / 0.094 / 0.074 / 0.039 per item at +32 … +96, S_warm 0.31, sign-flip p 6e-5; +96 alone p 0.19), against the lean "≈ B_K or below": BKO's count is flat ≈ 0.13 while B_K climbs from 0.03 to 0.09. Known answer exact (B_K at 288, 256 items, max rel err 0.0). **The anchor (warm′, after `/challenge-pr` on #474): the restart starts at 0.141**, so BKO stays near its start and B_K drops to 0.027 by 288, then recovers: the twin's "age" rise is largely recovery | "C8′ (warm) on one page" below |
 | C8′ (s1′d), a re-run of BKd158_3, patched (same session, Claude's pick beside (s1′c); 1 unit; GPU 45 min training + 20 min records; ≈ 2 h 40 min of forward passes, mostly beside other jobs) | **done 2026-12-08: R_home′ "the dose's"** (11 of 11), **joint "the homes differ by dose (one re-run at each dose)"**; P_M "concentrated in MLP" (σ 0.79, ν 1.01), P_L "mixed" (B0 0.53), P "mixed" (M0 0.56; M1 0.48 marginal, where (s1′a) read 0.51 and "jointly needed"); S 5.47 (5.00). As in (s1′c), the re-run is 0.25 % of the arm's step from BKd158_3 at 288 (15 % at 352): stable under GPU nondeterminism | "C8′ (s1′d) on one page" below |
 | C8′ (s1′e), the doses' homes on order R (Blocked 226 (e), Claude's pick on the user's "continue working from state for 5 hours"; 1 unit; GPU 45 min training + 5 min records; ≈ 3 h 25 min of patching for the two arms, BKM_R's beside the training) | **done 2026-12-08: R_home_e "the dose's on both orders"** (10 of 11 order-3 groups differ the same way on order R; M1 not, BKM_R's CI [0.49, 0.67] holding BKd158_R's 0.51; none reversed; M3 new; mirrored 11 of 11). **Fragile and shrunk** (`/challenge-pr` on #475): 11 of 11 in sign, but the median gap is 0.45 of order 3's (8 of 11 smaller), four replicates clear the bar by ≤ 0.012 (B0, B2, M0, M4), and BKM_R sits nearer BKd158_3's shares than BKM_3 did in all 11 groups. BKd158_R's per-group ν within 0.15 of BKd158_3's; P_M "concentrated in MLP" on both; S 1.06 and 5.61 (order 3: 0.53, 5.00). One run per dose on order R; two orders | "C8′ (s1′e) on one page" below |
-| C8′ (s1′f), dose against excess size in the homes (Blocked 226 (e) / 227's "(s1′f) first", Claude's pick on the user's "continue from state for 1hr"; 2 units; ≈ 4 GPU-h) | **U0 done 2026-12-08**: design `design-C8ps1f.md` (R_size fixed: X = BKd158h_R, 1.58 over 257–264, placed on order R's 11 D_R groups as "with the dose" (at BKd158_R's ν) / "with the size" (at ν interpolated in ln S) / between / neither; gate S_X ∈ [0.797, 1.593]; at most one second arm; gate and size point revised after `/challenge-pr` on #476, before any of X's records; lean "not separated" ≈ 50 %) and trainer `c8ps1f_train.py` pushed (`af5eeba`) before the first update. **U1 training launched 2026-12-08 20:23** (detached; log `Mets_hdd_storage/c8p/s1f_logs/train.log`, arm `c8p/s1f/BKd158h_R`; resumes if cut). Next: `c8ps1f.py` (check, records, S, the gate, the cache guard, `r_size`) before any record; then patching | design |
+| C8′ (s1′f), dose against excess size in the homes (Blocked 226 (e) / 227's "(s1′f) first", Claude's pick on the user's "continue from state for 1hr"; 2 units; ≈ 4 GPU-h) | **U0 done 2026-12-08**: design `design-C8ps1f.md` (R_size fixed: X = BKd158h_R, 1.58 over 257–264, placed on order R's 11 D_R groups as "with the dose" (at BKd158_R's ν) / "with the size" (at ν interpolated in ln S) / between / neither; gate S_X ∈ [0.797, 1.593]; at most one second arm; gate and size point revised after `/challenge-pr` on #476, before any of X's records; lean "not separated" ≈ 50 %) and trainer `c8ps1f_train.py` pushed (`af5eeba`) before the first update. **U1 training launched 2026-12-08 20:23** (detached; log `Mets_hdd_storage/c8p/s1f_logs/train.log`, arm `c8p/s1f/BKd158h_R`; resumes if cut). **Closed 2026-12-09 at U1: "not size-matched"** (the design's exit): S_X 2.41 per item against the gate [0.797, 1.594]; the rule's second-arm span (ln S linear in span through (8, 2.41), (16, 5.61)) is 0.24, outside 1–15, so no second arm and no patching. Halving the window at 1.58 cut S by 0.43×, to 2.3× BKM_R's | "C8′ (s1′f) on one page" below |
+
+## C8′ (s1′f) on one page, dose against excess size (closed 2026-12-09 at its gate)
+
+**Opened 2026-12-08, closed 2026-12-09** (Claude's pick, Blocked 227's "(s1′f) first"). Design
+`design-C8ps1f.md` (U0, `af5eeba`, `3fd22f1`); wrapper `c8ps1f.py`, its pins and tests (with the planted
+dose/size calibration) pushed at `93eb35d` before any of X's records. Tier 1. Lean "not separated" ≈ 50 %.
+
+**Input.** X = BKd158h_R: BKM_R's recipe on order R, factor 1.58 over 257–264 (8 updates), trained by
+`c8ps1f_train` into `Mets_hdd_storage/c8p/s1f/BKd158h_R`. **The box slept 7.9 h between updates 343 and
+344** (wall_s 2353 → 30843; resumed by itself, no restart; the loss and lr logs continuous). Check
+(`c8ps1f check`): 13 recipe fields equal to BKM_R's (the window differs by design), window [257, 264],
+96 updates, lr 1.58 × peak inside and the peak outside, loss at 257 equal (0.0), 256 byte-identical, 288
+differs. Records by (n2)'s producer at 280–352 (`data/trackC/c8p/2026-12-09-s1f/arm`, 1536). U1 S
+(`2026-12-09-s1f/s/BKd158h_R/reading.json`, sha256 `ccaa4e7b727a`; code `4f331e6722f9`): its three
+self-checks pass ((p)'s S for BKd158_3, (s1′e)'s pinned S for BKM_R and BKd158_R, each reproduced).
+Re-run: `bash trackC_writeup/c8ps1f_batch.sh arm` (refuses unless `c8ps1f.code_sha()` is `4f331e6722f9`).
+
+| arm (order R, onset 257) | factor × updates | S per item (τ 9.61e-05) | per state (288, 304, 320, 352) | items > 0 |
+|---|---|---|---|---|
+| BKM_R | 1.4227 × 16 | 1.06 | 0.56, 0.21, 0.14, 0.16 | 51 % |
+| **BKd158h_R (X)** | 1.58 × 8 | **2.41** (sd 2.60) | 0.84, 0.54, 0.17, 0.86 | 70 % |
+| BKd158_R | 1.58 × 16 | 5.61 | 1.88, 1.30, 1.28, 1.15 | 89 % |
+
+**The gate.** S_X ∈ [0.75, 1.5] × 1.0625 = [0.797, 1.594]: **missed** (2.41). The second arm's span by the
+design's rule, ln S linear in span through (8, 2.41) and (16, 5.61), aimed at 1.0625: 0.24, rounded 0,
+outside 1–15. **R_size: "not size-matched"**, no patching; X's homes were never computed.
+
+**What it established (tier 1, one run):** at 1.58 on order R, half the window gives 0.43× the excess;
+X, with less total extra step than BKM_R (0.58 × 8 = 4.6 against 0.42 × 16 = 6.8, in units of the peak
+rate × updates), has 2.3× BKM_R's excess. *Post hoc:* the excess is not set by the total extra step;
+the factor counts beyond it, as (p)'s steep dose curve through 1.4227–1.58 suggested.
+
+**Not established.** Dose against size in the homes (the unit's question, open). Whether S is linear in
+the window (two points; S(0) is 0 by construction, which ln S linear in span cannot reach, so the
+design's interpolation could not aim below S_X once S_X ≳ 2.2: computable before the run, not computed,
+`LESSONS.md` 6).
+
+**Parked → carried to ROADMAP §10 45 as (s1′g):** an arm at 1.58 over a span from S linear in span
+through (8, 2.41) and (16, 5.61) (span 4.6 → 5, expected S ≈ 1.2): why, it is (s1′f)'s question with a
+knob that reaches the gate / cost ≈ 45 GPU-min + 2.3 h patching / could separate dose from size in the
+homes. Opened 2026-12-09 as Claude's pick (`design-C8ps1g.md`), the user's to overrule.
 
 ## C8′ (s1′e) on one page, the doses' homes on another data order (closed 2026-12-08)
 
