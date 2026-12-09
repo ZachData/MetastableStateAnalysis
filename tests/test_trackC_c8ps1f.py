@@ -217,7 +217,7 @@ def test_second_arm_tables():
     """(s1′g)'s X′ has its own trainer, root, records, S directory and design; X's stay as they were."""
     from trackC_writeup import c8ps1f_train as tf
     from trackC_writeup import c8ps1g_train as tg
-    assert sf.ARMS == ("BKd158h_R", "BKd158q_R")
+    assert sf.ARMS[:2] == ("BKd158h_R", "BKd158q_R")
     assert sf._trainer("BKd158h_R") is tf and sf._trainer("BKd158q_R") is tg
     assert sf.ROOTS["BKd158q_R"] == tg.ROOT / "BKd158q_R" and sf.ROOTS["BKd158h_R"] == tf.ROOT / "BKd158h_R"
     assert sf.RECS["BKd158h_R"] == "trackC/c8p/2026-12-09-s1f/arm" and sf.RECS["BKd158q_R"].endswith("s1g/arm")
@@ -234,3 +234,11 @@ def test_install_second_arm(monkeypatch):
     sf.install("BKd158q_R")
     assert s1.ARM == "BKd158q_R" and s1.A_ROOT.parts[-2:] == ("s1g", "BKd158q_R")
     assert s1.P_OUT.parts[-3:] == ("2026-12-09-s1g", "s", "BKd158q_R") and s1.P_READING_SHA == "b" * 12
+
+
+def test_s1h_arms_tables():
+    from trackC_writeup import c8ps1h_train as th
+    assert sf.H3 == th.ARMS and all(sf._trainer(a) is th for a in sf.H3)
+    for a in sf.H3:
+        assert sf.ROOTS[a] == th.ROOT / a and sf.s_out(a) == f"trackC/c8p/2026-12-09-s1h/s/{a}"
+        assert sf.RECS[a] == "trackC/c8p/2026-12-09-s1h/arm" and sf.DESIGNS[a].endswith("design-C8ps1h.md")

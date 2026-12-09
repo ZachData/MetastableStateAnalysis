@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# C8′ (s1′f), (s1′g) (design-C8ps1f.md, design-C8ps1g.md): an arm's U1 (check, records, S and the gate);
+# C8′ (s1′f), (s1′g), (s1′h) (design-C8ps1f.md, design-C8ps1g.md, design-C8ps1h.md): an arm's U1 (check, records, S and the gate);
 # its patching against BK_R; R_size.   arm <A> | patch <A> (ka, M P, L) | read <A> | size <A>
 # A = BKd158h_R ((s1′f), out 2026-12-09-s1f; its S reading was made at 93eb35d, code 4f331e6722f9)
-#   | BKd158q_R ((s1′g), out 2026-12-09-s1g). Training: `python -m trackC_writeup.c8ps1{f,g}_train train --arm <A>`.
+#   | BKd158q_R ((s1′g), out 2026-12-09-s1g; its S reading at code 8b291f40989e) | BKd158w5_R, w6, w7 ((s1′h), out 2026-12-09-s1h). Training: `python -m trackC_writeup.c8ps1{f,g,h}_train train --arm <A>`.
 set -euo pipefail
 cd "$(dirname "$0")/.."   # the repo root of any checkout; the hash guard below pins the code
 export METS_DATA=/run/media/system/WDS_500/Mets/data HF_HUB_OFFLINE=1 HF_HOME=${HF_HOME:-/run/media/system/HDD_1TB/mets_data/hf}
@@ -12,10 +12,11 @@ step=${1:?step}; A=${2:?arm}
 case "$A" in
   BKd158h_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s1f; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s1f_logs ;;
   BKd158q_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s1g; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s1g_logs ;;
+  BKd158w5_R|BKd158w6_R|BKd158w7_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s1h; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s1h_logs ;;
   *) echo "unknown arm $A"; exit 2 ;;
 esac
 mkdir -p "$L" "$O"
-H=8b291f40989e   # c8ps1f.code_sha() with (s1′g)'s arm added, before any of BKd158q_R's records
+H=2a265c7035ce   # c8ps1f.code_sha() with (s1′h)'s arms added, before any of their records
 $PY -c "from trackC_writeup.c8ps1f import code_sha as c; import sys; sys.exit(c() != \"$H\")" || { echo "code hash differs from $H"; exit 3; }
 case "$step" in
   arm) echo "== check, records $A $(date -Is)"; $PY -m trackC_writeup.c8ps1f arm-records --arm "$A" --out "$O/arm" > "$L/arm_records.log" 2>&1
