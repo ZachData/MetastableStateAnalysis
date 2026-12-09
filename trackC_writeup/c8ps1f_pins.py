@@ -3,5 +3,5 @@
 leaves the hash the hybrids carry unchanged."""
 S_SHA = {
     "BKd158h_R": "ccaa4e7b727a",   # 2026-12-09: S 2.41, gate missed ("not size-matched"); never patched
-    "BKd158q_R": None,
+    "BKd158q_R": "ca3ac03d7b20",   # 2026-12-09: S 0.18, gate missed ("not size-matched"); never patched
 }
