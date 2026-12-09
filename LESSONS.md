@@ -2579,7 +2579,7 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   at the read states and against the effect's distance, measured before its design's lean is written**;
   "the arm" it can rule out is named (nondeterminism, seed, order).
 - 2026-12-09, C8′ (s1′f): the design's fallback (one second arm, its span from ln S linear in span
-  through (8, S_X) and (16, 5.61), aimed at 1.06) could not aim below 1 update once S_X ≳ 2.2, and ln S
+  through (8, S_X) and (16, 5.61), aimed at 1.06) could not aim at 1 update or more once S_X ≳ 2.38 (CodeRabbit on #476: at 2.2 it aims at 1.77, so 2), and ln S
   linear in span cannot pass through S(0) = 0. S_X came out 2.41, so the unit closed "not size-matched"
   with its fallback unusable; (s1′g) then re-asked the question with a span chosen after seeing S.
   Two lines of arithmetic over plausible S_X before the freeze would have shown the dead region.

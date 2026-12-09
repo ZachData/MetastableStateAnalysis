@@ -300,8 +300,17 @@ def s_read(a) -> int:
     if arm not in ARMS:
         raise C8ps1fRefused(f"arm {arm}")
     out = Path(a.out).resolve()
+    f0 = out / "reading.json"
+    if f0.exists() and hashlib.sha256(f0.read_bytes()).hexdigest()[:12] == s_sha().get(arm):
+        raise C8ps1fRefused(f"{f0} is {arm}'s pinned S reading: write a re-run to another --out "
+                            "(CodeRabbit on #476)")
     chk = check(arm)
     items = s1._items()
+    from trackC_writeup import c8pn2 as n2
+    for s in s1.STATES:                       # the arm's raw records: its code, producers, checkpoint, item
+        for it in items:
+            f = n2.rec_path(s1.DATA / RECS[arm], arm, s, it.key)
+            _check_rec(json.loads(f.read_text()), arm, s, it.sha256, f)
     taus = list(s1.TAUS)
     pinned_p = co._pinned(*se.P_S)
     c3 = {x: se.counts(s1.DATA / ("trackC/c8p/2026-12-06-p" if x == "BKd158_3" else "trackC/c8p/2026-12-06-n2"),
@@ -332,8 +341,12 @@ def s_read(a) -> int:
             "gated": taus, "states": list(s1.STATES), "S": {arm: S[arm]}, "S_mean": S_mean,
             "gate": {**g, "tau": t, "second_arm": nxt},
             "S_sd": {k: float(e[k].std(ddof=1)) for k in taus}}
+    if any(len(v) != len(items) for v in S[arm].values()):
+        raise C8ps1fRefused(f"{arm}'s S: not one value per item")
     write_record(out / "reading.json", body, require=(("S",),),
-                 allow_constant={"check": "identical starts give 0 at 257", "checks": "True when they pass"})
+                 allow_constant={"check": "identical starts give 0 at 257", "checks": "True when they pass",
+                                 "S": "an arm with no excess at every item is a result (lengths checked)",
+                                 "S_sd": "0 when S is constant"})
     print(json.dumps({"pass": ok, "checks": checks, "S_mean": {x: round(v[t], 4) for x, v in S_mean.items()},
                       "gate": body["gate"]}))
     return 0 if ok else 1
@@ -363,6 +376,12 @@ def guard_cache(out: Path, arm: str) -> int:
         if r.get("arm") != arm or r.get("twin") != TWIN:
             raise C8ps1fRefused(f"{f}: a hybrid of arm {r.get('arm')}, twin {r.get('twin')} under {arm}'s --out")
         n += 1
+    ka = out / "ka.json"
+    if ka.exists():
+        arms = {r.get("arm") for r in json.loads(ka.read_text()).get("rows", [])}
+        if arms != {arm, TWIN}:
+            raise C8ps1fRefused(f"{ka} is the known answer of {sorted(map(str, arms))}, not {arm} and {TWIN}: "
+                                "run ka again here (CodeRabbit on #476)")
     return n
 
 
@@ -399,7 +418,8 @@ def size(a) -> int:
     arm = a.arm
     if arm not in ARMS:
         raise C8ps1fRefused(f"size needs --arm {'|'.join(ARMS)}")
-    rx = json.loads((out / arm / "reading.json").read_text())
+    rx_raw = (out / arm / "reading.json").read_bytes()      # hashed and parsed from the same bytes
+    rx = json.loads(rx_raw)
     if rx.get("arm") != arm or rx.get("twin") != TWIN or rx.get("code") != code_sha() \
             or rx.get("pinned_S") != s_sha()[arm]:
         raise C8ps1fRefused(f"{arm}'s reading: arm {rx.get('arm')}, twin {rx.get('twin')}, code {rx.get('code')}")
@@ -416,7 +436,7 @@ def size(a) -> int:
     body = {"design": DESIGNS[arm], "code": code_sha(), "tau": t, "pass": ok, "arm": arm,
             "inputs": {**{f"s1e_{x}": S1E_READ[x][1] for x in S1E_READ}, "s1e_home": S1E_HOME[1],
                        "S": s_sha()[arm],
-                       arm: hashlib.sha256((out / arm / "reading.json").read_bytes()).hexdigest()[:12]},
+                       arm: hashlib.sha256(rx_raw).hexdigest()[:12]},
             "S_mean": Sm, **res,
             "nu": {x: {g: v[0] for g, v in sorted(n.items())} for x, n in nu.items()},
             "nu_ci_x": {g: v[1] for g, v in sorted(nu[arm].items())},
@@ -449,8 +469,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     install(arm)
     if not gate_passed(arm):
         raise C8ps1fRefused(f"{arm} did not pass the size gate: no patching (design-C8ps1f.md)")
-    if "--out" not in rest:
-        raise C8ps1fRefused("U2 needs --out")
+    if rest.count("--out") != 1 or any(x.startswith("--out=") for x in rest):
+        raise C8ps1fRefused("U2 needs exactly one --out (as a separate argument)")
     guard_cache(Path(rest[rest.index("--out") + 1]), arm)
     rc = s1.main(rest)
     if rc == 0 and rest and rest[0] == "read":

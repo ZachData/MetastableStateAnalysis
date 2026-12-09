@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | none running. **S4′**: waits for 224. Next: Blocked 228 or 226 |
-| Last closed | **C8′ (s1′f)–(s2⁸), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on; (s2⁸) between count and position (`status-C.md`). Before: (s1′e) |
+| Last closed | **C8′ (s1′f)–(s2⁸), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on needing 1.58 at both 261 and 262 (`status-C.md`). Before: (s1′e) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user

@@ -79,7 +79,8 @@ def read(a) -> int:
     out = Path(a.out).resolve()
     t = s1.BAR_TAU
     pins = sf.s_sha()
-    rs = json.loads((out / "s" / ARM / "reading.json").read_text())
+    raw = (out / "s" / ARM / "reading.json").read_bytes()    # hashed and parsed from the same bytes
+    rs = json.loads(raw)
     if rs.get("arm") != ARM or rs.get("code") != sf.code_sha():
         raise C8ps2hRefused(f"{ARM}'s S reading: arm {rs.get('arm')}, code {rs.get('code')}")
     r5, r6 = (co._pinned(f"{sf.s_out(x)}/reading.json", pins[x]) for x in (W5, W6))
@@ -91,7 +92,7 @@ def read(a) -> int:
                   for s in range(259, 267)} for x in logs}
     items = np.asarray(rs["S"][ARM][t])
     body = {"design": DESIGN, "code": code_sha(), "c8ps1f_code": sf.code_sha(), "tau": t, "pass": ok,
-            "inputs": {"S_sk": hashlib.sha256((out / "s" / ARM / "reading.json").read_bytes()).hexdigest()[:12],
+            "inputs": {"S_sk": hashlib.sha256(raw).hexdigest()[:12],
                        "S_w5": pins[W5], "S_w6": pins[W6]},
             **res, "frac_items_pos": float((items > 0).mean()),
             "beside_logs_259_266": beside}

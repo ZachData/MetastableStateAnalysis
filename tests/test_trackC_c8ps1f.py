@@ -248,3 +248,24 @@ def test_skip_arm_tables():
     from trackC_writeup import c8ps2h_train as tk
     assert sf.SK == "BKd158sk_R" and sf._trainer(sf.SK) is tk and sf.ROOTS[sf.SK] == tk.ROOT / sf.SK
     assert sf.s_out(sf.SK) == "trackC/c8p/2026-12-09-s2h/s/BKd158sk_R" and sf.DESIGNS[sf.SK].endswith("C8ps2h.md")
+
+
+def test_guard_cache_refuses_a_foreign_known_answer(tmp_path):
+    out = tmp_path / "BKd158h_R"
+    out.mkdir()
+    (out / "ka.json").write_text(json.dumps({"rows": [{"arm": "BKd158_R"}, {"arm": "BK_R"}]}))
+    with pytest.raises(sf.C8ps1fRefused):
+        sf.guard_cache(out, "BKd158h_R")
+    (out / "ka.json").write_text(json.dumps({"rows": [{"arm": "BKd158h_R"}, {"arm": "BK_R"}]}))
+    assert sf.guard_cache(out, "BKd158h_R") == 0
+
+
+def test_cli_refuses_two_outs(monkeypatch, tmp_path):
+    monkeypatch.setattr(sf, "install", lambda arm: None)
+    monkeypatch.setattr(sf, "gate_passed", lambda arm: True)
+    monkeypatch.setattr(s1, "main", lambda argv: 0)
+    a, b = str(tmp_path / "BKd158h_R"), str(tmp_path / "BKM_R")
+    with pytest.raises(sf.C8ps1fRefused):
+        sf.main(["--arm", "BKd158h_R", "records", "--out", a, "--out", b, "--partition", "M"])
+    with pytest.raises(sf.C8ps1fRefused):
+        sf.main(["--arm", "BKd158h_R", "records", f"--out={a}", "--partition", "M"])

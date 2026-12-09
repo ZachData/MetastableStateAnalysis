@@ -118,3 +118,12 @@ save states, not how they arose.
    that did not replicate on R carry no gap to place X in.
 4. **"Neither" counts against both labels.** Wide CIs push toward "not separated", which the lean
    expects; the alternative, nearest point wins, would always give an answer and be read too hard.
+
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #476)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not.
+The tool's populations (nulls, a trained population at an unscored step, a planted control at three
+doses) do not map onto a gate on S or a placement rule on ν; the planted calibration tests in
+`tests/test_trackC_c8ps1f.py` / `test_trackC_c8ps2h.py` are the only evidence of what the rule can
+tell apart, and they are partial (no null population). Retrospective, as #472's (`design-C8ps3.md`).

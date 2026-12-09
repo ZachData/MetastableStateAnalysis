@@ -77,3 +77,12 @@ homes at the save states only).
    Under the power model (the one through S(0) = 0) 4 is the aim.
 3. **The window's confound grows** (4 against 16). An arm at the smaller factor over a longer window
    would push past 272, where "early" ends ((s1′f)'s design).
+
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #476)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not.
+The tool's populations (nulls, a trained population at an unscored step, a planted control at three
+doses) do not map onto a gate on S or a placement rule on ν; the planted calibration tests in
+`tests/test_trackC_c8ps1f.py` / `test_trackC_c8ps2h.py` are the only evidence of what the rule can
+tell apart, and they are partial (no null population). Retrospective, as #472's (`design-C8ps3.md`).

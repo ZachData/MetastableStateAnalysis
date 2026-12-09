@@ -17,10 +17,10 @@ case "$A" in
   *) echo "unknown arm $A"; exit 2 ;;
 esac
 mkdir -p "$L" "$O"
-H=9920189493be   # c8ps1f.code_sha() with w6's re-run added, before its records ((s2⁸)'s at 86c10f34f97d, (s1′h)'s at 2a265c7035ce)
+H=c8eff4019f7a   # c8ps1f.code_sha() after #476's CodeRabbit guards, before w6b's records (w6b's table at 9920189493be, (s2⁸)'s 86c10f34f97d, (s1′h)'s 2a265c7035ce)
 $PY -c "from trackC_writeup.c8ps1f import code_sha as c; import sys; sys.exit(c() != \"$H\")" || { echo "code hash differs from $H"; exit 3; }
 case "$step" in
-  arm) echo "== check, records $A $(date -Is)"; $PY -m trackC_writeup.c8ps1f arm-records --arm "$A" --out "$O/arm" > "$L/arm_records.log" 2>&1
+  arm) echo "== check, records $A $(date -Is)"; $PY -m trackC_writeup.c8ps1f arm-records --arm "$A" --out "$O/arm" > "$L/arm_records_$A.log" 2>&1
        $PY -m trackC_writeup.c8ps1f s --arm "$A" --out "$O/s/$A" 2>&1 | tee "$L/s_$A.log" ;;
   patch) echo "== ka $A $(date -Is)"; $PY -m trackC_writeup.c8ps1f --arm "$A" ka --out "$O/$A" 2>&1 | tee "$L/ka_$A.log"
        echo "== records M P $A $(date -Is)"; $PY -m trackC_writeup.c8ps1f --arm "$A" records --out "$O/$A" --partition M P > "$L/recMP_$A.log" 2>&1

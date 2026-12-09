@@ -3169,17 +3169,19 @@ existed, and its prediction failed.
 
 **`trackC_writeup/status-C.md` "C8′ (s1′f) on one page" through "C8′ (s2⁸) on one page"** hold the numbers.
 70m, order R, tier 1, one run per arm; each design pushed before its arm's first update.
-- To separate the dose from the excess size it makes in the homes, five arms ran 1.58 from 257 over
-  shorter windows, aiming at BKM_R's excess (S 1.06 per item). S over the twin BK_R: 0.18 / 0.32 /
-  1.63 / 2.41 / 5.61 at windows of 4 / 5 / 6 / 8 / 16 updates. None landed in the gate [0.80, 1.59]
+- To separate the dose from the excess size it makes in the homes, four new arms ran 1.58 from 257
+  over windows of 4, 5, 6 and 8 updates, aiming at BKM_R's excess (S 1.06 per item); the 16-update arm
+  is (s1′e)'s BKd158_R, the reference. S over the twin BK_R: 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8,
+  against 5.61 at 16. None landed in the gate [0.80, 1.59]
   (6 updates misses by 2 %), so no homes were read: dose against size stays open (STATE Blocked 228).
 - **The excess switches on between the 5th and 6th update** (× 5 in one update); three smooth models
   of S(window) predicted 0.8–1.6 at 4. Arm X at 8 updates had less total extra step than BKM_R and
   2.3× its excess: the factor counts beyond the total step.
 - (s2⁸), from a post hoc reading of the logs (every 1.58 arm's loss spikes at 261 on both orders): five
-  high-rate updates with the fifth moved to 262 give S 0.78, between w5's 0.32 and w6's 1.63 with both
-  pure readings (the count; update 262) excluded; the frozen rule's "the count" came from its arithmetic
-  midpoint (`/challenge-pr` on #476 round 2). The loss staying up after the spike, which that arm
+  high-rate updates with the fifth moved to 262 give S 0.78. As a 2×2 over the rate at 261 and 262
+  (neither 0.18, 261 only 0.32, 262 only 0.78, both 1.63): the switch needs both, superadditively
+  (interaction +0.71), 262 alone carrying more; the frozen rule's "the count" named one contrast
+  (`/challenge-pr` and CodeRabbit on #476). The loss staying up after the spike, which that arm
   shares with the six-update one, does not carry the excess.
 
 ## 3.122 Track C's C8′ (s1′e) closed: the two early doses' homes repeat in direction on a second data order, at about half the contrast (2026-12-08)

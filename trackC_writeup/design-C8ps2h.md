@@ -58,5 +58,15 @@ factor; "update 262" names a position relative to this order's spike, not a mech
 
 1. **Built on a post hoc log reading.** The log shows where the arms part; the test picks one
    alternative to it. The alternative was to park it for the user.
-2. **The midpoint rule.** S is not linear in anything here; m is a convention between two points, and
-   a result near it reads "not separated" through the CI conditions.
+2. **The midpoint rule.** S is not linear in anything here; m is a convention between two points. The
+   mean picks m's side; the CI must exclude only the opposite reference point, so a CI containing m
+   can still get a label (as it did: CodeRabbit on #476; corrected text, added after the read).
+
+
+## Added after the read: no `tools.design_preflight` report (CodeRabbit on #476)
+
+`CLAUDE.md` asks a design to cite its preflight report's sha256 before it freezes; this one does not.
+The tool's populations (nulls, a trained population at an unscored step, a planted control at three
+doses) do not map onto a gate on S or a placement rule on ν; the planted calibration tests in
+`tests/test_trackC_c8ps1f.py` / `test_trackC_c8ps2h.py` are the only evidence of what the rule can
+tell apart, and they are partial (no null population). Retrospective, as #472's (`design-C8ps3.md`).
