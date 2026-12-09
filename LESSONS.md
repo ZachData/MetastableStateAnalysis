@@ -2592,6 +2592,14 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   used) the same rule prints "update 262". The design's own Worth challenging 2 had named the midpoint as a
   convention. Rule: **a rule choosing between two point hypotheses has a "between" outcome when the CI
   excludes both, and its midpoint's scale is the one the rest of the design uses**.
+- 2026-12-09, C8′ (s2⁹) (`/challenge-pr` on #477 round 2, finding 3): R_cs ranked κ against S over ten
+  arms that differ mostly in window length, so it could not tell "the calm goes with the excess" from
+  "the calm goes with the count" (κ ranks with the count at −0.788, with S at −0.790); the reading
+  that mattered, the count-matched sk/w5 contrast, was a beside. The third frozen label in a row
+  ((s2⁸), (s1′i), (s2⁹)) decided by a reading added after it. Rule: **before freezing a label on a
+  correlation across arms, compute the same rank statistic against each confound the arms share
+  (here the count of high-rate updates); if they coincide, the frozen statistic is the contrast that
+  holds the confound fixed.**
 
 ## 7. Literature found after the construction was built
 
