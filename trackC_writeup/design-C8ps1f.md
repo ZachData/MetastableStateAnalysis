@@ -1,6 +1,6 @@
 # Track C — design: C8′ (s1′f), dose against excess size in the homes
 
-**Opened 2026-12-09** on the user's "continue from state for 1hr" (STATE Blocked 226 (e) and 227,
+**Opened 2026-12-08** (20:23) on the user's "continue from state for 1hr" (STATE Blocked 226 (e) and 227,
 recommended "(s1′f) first"; 224 is unfrozen). Claude's pick, the user's to overrule. Tier 1,
 description of an intervention on saved weights plus one or two new arms. Scan: `lit-C8s.md` (as
 (s1); no new id). Trainer `c8ps1f_train.py` (a copy of `c8ps1e_train.py`'s loop with a window per
@@ -29,7 +29,7 @@ X differs from BKd158_R in window and size together, so "the size's" below reads
 window's". It differs from BKM_R in dose and window together, so "the dose's" reads "the factor's,
 the total extra step not held".
 
-## Inputs (checked on disk 2026-12-09)
+## Inputs (checked on disk 2026-12-08)
 
 | role | arm | weights | records |
 |---|---|---|---|
@@ -45,7 +45,7 @@ the total extra step not held".
 | U1 train | BKd158h_R: BKM_R's recipe, factor 1.58 over 257–264 (`c8ps1f_train train --arm BKd158h_R`) | ≈ 45 GPU-min |
 | U1 check | as (s1′e)'s `check`, the lr 1.58 × peak over 257–264 and the peak elsewhere | CPU |
 | U1 records, S | (n2)'s producer at 280–352, 256 items; S over BK_R by `c8ps1.count_of`, with (s1′e)'s self-checks ((p)'s S for BKd158_3 reproduced) | ≈ 5 GPU-min |
-| **U1 gate** | X is size-matched if S_X ∈ [0.5, 2] × S_BKM_R = [0.531, 2.124] (τ 9.61e-05, the bar's). If not: **one** second arm X′, its span from ln S linear in span through (8, S_X) and (16, 5.605), aimed at 1.062, rounded, 1 ≤ span ≤ 15. If X′ misses too: close at "not size-matched", S(span) recorded, no patching | 0 or 45 GPU-min |
+| **U1 gate** | X is size-matched if S_X ∈ [0.75, 1.5] × S_BKM_R = [0.797, 1.593] (τ 9.61e-05, the bar's; revised before any of X's records, `/challenge-pr` on #476 finding 1). If not, and only if S_X < 5.605: **one** second arm X′, its span from ln S linear in span through (8, S_X) and (16, 5.605), aimed at 1.062, rounded; if that span falls outside 1–15, or S_X ≥ 5.605, or X′ misses too: close at "not size-matched", S(span) recorded, no patching (finding 2). X′ gets its own trainer file, `c8ps1f_train.py` untouched while BKd158h_R trains (its resume guard checks the hash; finding 3) | 0 or 45 GPU-min |
 | U2 patch | (s1′e)'s patching (P_M, P, P_L; B = BK_R) on the matched arm | ≈ 2.3 GPU-h |
 | U3 | R_size | CPU |
 
@@ -60,12 +60,16 @@ before U2 it refuses if any hybrid under `--out` names another arm or twin, and 
 
 **R_size** (pure function `r_size`, tested). G ranges over D_R, the groups where BKM_R's ν CI excludes
 BKd158_R's ν point ((s1′e)'s `home.json`, `beside.D_R`: 11 groups), with side σ_G = sign(ν_M − ν_D).
-With X's ν CI [lo, hi]:
+The dose hypothesis puts X at BKd158_R's point ν_D. The size hypothesis puts it at
+**ν_S = ν_M + w (ν_D − ν_M), w = ln(S_X / S_M) / ln(S_D / S_M)**, the point BKM_R's and BKd158_R's
+shares give at X's size, linear in ln S (revised before any of X's records, `/challenge-pr` on #476
+finding 1: against ν_M itself a size effect at S_X ≈ 2 read "not separated" ≈ 97 % of the time;
+inside the gate |w| ≤ 0.24). With X's ν CI [lo, hi], and σ_G's sign as above (ν_S lies on ν_M's side):
 
 | X on G | condition (σ_G > 0; mirrored for σ_G < 0) |
 |---|---|
-| **with the dose** | hi < ν_M (excludes BKM_R's point toward BKd158_R) and lo ≤ ν_D (does not exclude BKd158_R's point toward BKM_R) |
-| **with the size** | lo > ν_D (excludes BKd158_R's point toward BKM_R) and hi ≥ ν_M |
+| **with the dose** | hi < ν_S (excludes the size point toward BKd158_R) and lo ≤ ν_D (does not exclude BKd158_R's point toward the size point) |
+| **with the size** | lo > ν_D (excludes BKd158_R's point toward the size point) and hi ≥ ν_S |
 | between | both excluded (X's CI strictly between the points) |
 | neither | neither excluded |
 
@@ -86,8 +90,12 @@ since where in depth the excess sits is a second way size or dose could show.
 **Seen before.** (s1′e)'s readings and home for both order-R arms. Not seen: X at all.
 
 **Lean** (written before X's first update): "not separated" ≈ 50 %, "the size's or the window's"
-≈ 30 %, "the dose's" ≈ 20 %. Several of D_R's gaps are within ≈ 0.1 of the bar and X's CIs should be
-as wide as BKM_R's (≈ 0.175), so many groups will read "neither".
+≈ 30 %, "the dose's" ≈ 20 %. Corrected reason (finding 4): the method is not the limit; with CIs as
+wide as BKM_R's (≈ 0.175) the reviewer's simulation on these shares gives the right label 93–96 % of
+the time under either pure hypothesis (against ν_M, at S_X = S_M). The lean is a belief that the
+truth is a mix of dose and size. **Calibration (CLAUDE.md's gate), a test in `c8ps1f.py`'s suite
+before any record:** on the real ν_M, ν_D and BKM_R's CI widths, planted X = ν_D reads "the dose's"
+and planted X = ν_S "the size's" at S_X = 0.8, 1.06 and 1.59.
 
 **Exit and budget:** R_size, or "not size-matched" after at most two arms; 2 units with the close-out;
 ≈ 4 GPU-h (one arm 45 min, records 5 min, patching 2.3 h; a second arm 45 min more). Storage ≈ 2.9 GB
