@@ -242,3 +242,9 @@ def test_s1h_arms_tables():
     for a in sf.H3:
         assert sf.ROOTS[a] == th.ROOT / a and sf.s_out(a) == f"trackC/c8p/2026-12-09-s1h/s/{a}"
         assert sf.RECS[a] == "trackC/c8p/2026-12-09-s1h/arm" and sf.DESIGNS[a].endswith("design-C8ps1h.md")
+
+
+def test_skip_arm_tables():
+    from trackC_writeup import c8ps2h_train as tk
+    assert sf.SK == "BKd158sk_R" and sf._trainer(sf.SK) is tk and sf.ROOTS[sf.SK] == tk.ROOT / sf.SK
+    assert sf.s_out(sf.SK) == "trackC/c8p/2026-12-09-s2h/s/BKd158sk_R" and sf.DESIGNS[sf.SK].endswith("C8ps2h.md")

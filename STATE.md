@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-09 06:15 (your "at least 5hrs", from 04:58: (s1′f), (s1′g) closed "not size-matched"; (s1′h) opened. **Overwrite this line.**)
+**Last updated:** 2026-12-09 08:15 (your "at least 5hrs", from 04:58: (s1′f)–(s1′h) closed, none size-matched; (s2⁸) opened. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (s1′h)** (`design-C8ps1h.md`; Claude's pick, yours to overrule): S(window) at 1.58, 4–8 updates; a matched arm patched. **S4′**: waits for 224 |
-| Last closed | **C8′ (s1′f), (s1′g), 2026-12-09: "not size-matched"** (S 2.41 at 8 updates, 0.18 at 4; homes unread). Before: (s1′e), §3.122 |
+| Active | **C8′ (s2⁸)** (`design-C8ps2h.md`; Claude's pick, yours to overrule): is the switch the 6th high-rate update or update 262? One arm. **S4′**: waits for 224 |
+| Last closed | **C8′ (s1′f)–(s1′h), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates: a switch-on (`status-C.md`). Before: (s1′e), §3.122 |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -32,7 +32,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide). **P-I5 on `L0H3`: three problems** (`p7_motifs/draft-P-I5-L0H3.md`): (a) fix the control, then a new entry; (b) as is; (c) none. **Recommend (c).**
 - 5. **Still open:** whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
 - 6. **Still open:** which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
-- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card). **P-ST1** (41 (a); §3.101): at its α it reads only cells with raw ER just under 69.3, its outcome fixed by geometry. (a) Drop it from this decision; (b) keep it if the rung's ER sits under 69.3 (measure first); (c) read 410m's real placement first (≈ 2.5 h). Rejected: re-placing α per cell. **Recommend (a).**
+- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card); **P-ST1**'s options (a)–(c): `docs/state_log.md` "Blocked 7, moved 2026-12-09". **Recommend (a)** (drop it from this decision).
 - 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2); CLAIM-C's scorer: pin or recalibrate.
 - 11, 19. 1d: unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
 - 12. **Still open:** you post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`).
@@ -44,16 +44,17 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
-- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named. Evidence (§3.105–7, §3.121, (warm″)): `docs/state_log.md` "Blocked 225, moved 2026-12-08". **Recommend (b), revised** (`draft-C8-paper.md` "If 225 (b), revised").
-- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′h) (open), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
+- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) keep it; (b) "timing" relative to the restart (options, evidence: `docs/state_log.md` "Blocked 225", both entries). **Recommend (b), revised.**
+- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s2⁸) (open), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
 - 227. **(s1′e)'s label** (#475 review): (a) keep it, sign 11/11 and gap 0.45 beside; (b) "partly" (4 replicates ≤ 0.012 from the bar). **Recommend (a).**
+- 228. **Patch BKd158w6_R anyway?** S 1.63 (1.53× BKM_R's), 2 % over the gate. (a) Patch, labelled post hoc (≈ 2.3 GPU-h; R_size calibrated to 1.59). (b) Leave dose vs size open. **Recommend (a).**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#475 merged. Open: #476 (`claude/c8-1209`, (s1′f)–(h)). Merged, deletable (yours): `claude/c8-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#475 merged. Open: #476 (`claude/c8-1209`, (s1′f)–(s2⁸)). Merged, deletable (yours): `claude/c8-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

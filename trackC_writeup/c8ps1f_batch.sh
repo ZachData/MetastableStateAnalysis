@@ -12,11 +12,12 @@ step=${1:?step}; A=${2:?arm}
 case "$A" in
   BKd158h_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s1f; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s1f_logs ;;
   BKd158q_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s1g; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s1g_logs ;;
+  BKd158sk_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s2h; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s2h_logs ;;
   BKd158w5_R|BKd158w6_R|BKd158w7_R) O=/run/media/system/WDS_500/Mets/data/trackC/c8p/2026-12-09-s1h; L=/run/media/system/WDS_500/Mets_hdd_storage/c8p/s1h_logs ;;
   *) echo "unknown arm $A"; exit 2 ;;
 esac
 mkdir -p "$L" "$O"
-H=2a265c7035ce   # c8ps1f.code_sha() with (s1′h)'s arms added, before any of their records
+H=86c10f34f97d   # c8ps1f.code_sha() with (s2⁸)'s arm added, before any of its records ((s1′h)'s at 2a265c7035ce)
 $PY -c "from trackC_writeup.c8ps1f import code_sha as c; import sys; sys.exit(c() != \"$H\")" || { echo "code hash differs from $H"; exit 3; }
 case "$step" in
   arm) echo "== check, records $A $(date -Is)"; $PY -m trackC_writeup.c8ps1f arm-records --arm "$A" --out "$O/arm" > "$L/arm_records.log" 2>&1

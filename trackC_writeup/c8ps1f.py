@@ -40,17 +40,20 @@ from trackC_writeup import c8ps1e as se
 #: own trainer, records directory and design; only X's gate may name a further span
 #: (s1′h)'s BKd158w5_R, w6, w7 (`design-C8ps1h.md`, 1.58 over 5, 6, 7 updates; its bisection names which run)
 H3 = ("BKd158w5_R", "BKd158w6_R", "BKd158w7_R")
-ARMS = ("BKd158h_R", "BKd158q_R") + H3
-TRAINER = {"BKd158h_R": "c8ps1f_train", "BKd158q_R": "c8ps1g_train", **{a: "c8ps1h_train" for a in H3}}
+#: (s2⁸)'s BKd158sk_R (`design-C8ps2h.md`: 1.58 at 257–260 and 262), read by `c8ps2h.py`, never patched
+SK = "BKd158sk_R"
+ARMS = ("BKd158h_R", "BKd158q_R") + H3 + (SK,)
+TRAINER = {"BKd158h_R": "c8ps1f_train", "BKd158q_R": "c8ps1g_train", **{a: "c8ps1h_train" for a in H3},
+           SK: "c8ps2h_train"}
 OUTS = {"BKd158h_R": "trackC/c8p/2026-12-09-s1f", "BKd158q_R": "trackC/c8p/2026-12-09-s1g",
-        **{a: "trackC/c8p/2026-12-09-s1h" for a in H3}}
+        **{a: "trackC/c8p/2026-12-09-s1h" for a in H3}, SK: "trackC/c8p/2026-12-09-s2h"}
 DESIGNS = {"BKd158h_R": "trackC_writeup/design-C8ps1f.md", "BKd158q_R": "trackC_writeup/design-C8ps1g.md",
-           **{a: "trackC_writeup/design-C8ps1h.md" for a in H3}}
+           **{a: "trackC_writeup/design-C8ps1h.md" for a in H3}, SK: "trackC_writeup/design-C8ps2h.md"}
 TWIN = "BK_R"
 BASE_M, BASE_D = "BKM_R", "BKd158_R"      # (s1′e)'s order-R arms: 1.4227 / 16 and 1.58 / 16
 HDD = s1.HDD
 ROOTS = {"BKd158h_R": HDD / "s1f" / "BKd158h_R", "BKd158q_R": HDD / "s1g" / "BKd158q_R",
-         **{a: HDD / "s1h" / a for a in H3}, **se.ROOTS}
+         **{a: HDD / "s1h" / a for a in H3}, SK: HDD / "s2h" / SK, **se.ROOTS}
 RECS = {**{a: OUTS[a] + "/arm" for a in ARMS}, **se.RECS}
 PINS = REPO / "trackC_writeup/c8ps1f_pins.py"
 S1E = se.OUT

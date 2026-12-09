@@ -691,3 +691,11 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 ## Last closed, moved 2026-12-08 (verbatim, at (s1′f)'s opening)
 
 | Last closed | **C8′ (s1′e), 2026-12-08** (§3.122): on order R (a new 1.58 arm) **10 of 11 differences between the doses' homes repeat ("the dose's on both orders"), at ≈ half the size**; dose vs excess size not separated. Before: §3.118–21 |
+
+## Blocked 7, moved 2026-12-09 (verbatim; STATE keeps the question and the recommendation)
+
+- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card). **P-ST1** (41 (a); §3.101): at its α it reads only cells with raw ER just under 69.3, its outcome fixed by geometry. (a) Drop it from this decision; (b) keep it if the rung's ER sits under 69.3 (measure first); (c) read 410m's real placement first (≈ 2.5 h). Rejected: re-placing α per cell. **Recommend (a).**
+
+## Blocked 225, moved again 2026-12-09 (verbatim, the STATE line before this shortening)
+
+- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named. Evidence (§3.105–7, §3.121, (warm″)): `docs/state_log.md` "Blocked 225, moved 2026-12-08". **Recommend (b), revised** (`draft-C8-paper.md` "If 225 (b), revised").
