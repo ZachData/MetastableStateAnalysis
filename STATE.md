@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-09 15:25 (your "minimum of 5 hours", from 11:45: (s1′i) closed. **Overwrite this line.**)
+**Last updated:** 2026-12-09 15:55 (your "minimum of 5 hours", from 11:45: (s1′i), (s2⁹) closed. **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | none running. **S4′**: waits for 224. Next: Blocked 228 or 226 |
-| Last closed | **C8′ (s1′i), 2026-12-09: the 5→6 switch replicates on order 3** (S 0.24 → 1.03); 262 alone carries it there (2×2 "additive"; R's superadditive) (`status-C.md`). Before: (s1′f)–(s2⁸) |
+| Last closed | **C8′ (s1′i), 2026-12-09: the 5→6 switch replicates on order 3** (S 0.24 → 1.03); 262 alone carries it there (R: 261 too); **(s2⁹)**: the calm tracks the count, not the switch (`status-C.md`) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
