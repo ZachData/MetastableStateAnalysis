@@ -600,6 +600,14 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   BKM_3 run. The claim was a costing written without a `ls`, and it moved a choice. Rule:
   **a cost that turns on what exists on disk lists the directory in the same commit** (and the
   pick it moved is named when the claim is corrected).
+- 2026-12-08 (C8′ (s1′e) start): STATE's Blocked 225 read "… late never. **Recommend**", with no
+  option. `git log -p` shows the clause shrinking over three same-day edits of the line:
+  "**Recommend (b), revised.**" (`7ddf9bc`) → "**Recommend.**" (`475fa55`) →
+  "**Recommend, after (warm″) (≈ 1 h).**" (`79f8685`) → "**Recommend**" (`e3c15f6`). (warm″) had run,
+  and `draft-C8-paper.md` says it adds one sentence to (b), revised, so the recommendation had not
+  changed; only its words were cut. A user reading STATE alone would have seen a decision with no
+  recommendation. Rule: **an edit that shortens a Blocked line keeps its "Recommend X" clause
+  whole**; cut the evidence, not the recommendation.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
