@@ -3165,6 +3165,22 @@ existed, and its prediction failed.
 
 ---
 
+## 3.122 Track C's C8′ (s1′e) closed: the two early doses' homes repeat on a second data order (2026-12-08)
+
+**`trackC_writeup/status-C.md` "C8′ (s1′e) on one page"** holds the numbers. 70m, tier 1; design pushed
+before the new arm's first update and before any hybrid.
+- On order R, BKM_R (1.4227, stored) and a new BKd158_R (1.58, BKM_R's recipe) were each patched into
+  their flat-peak twin BK_R by block and by MLP, as on order 3. The excess is again the MLPs' as a set
+  on both (ν 1.08 and 1.02).
+- Of the eleven groups where order 3's two doses differed (blocks 1, 2, 5 and MLPs 1, 2, 5 larger at
+  1.4227; blocks 0, 3, 4 and MLPs 0, 4 at 1.58), ten differ the same way on order R by the bar that
+  defined them, none reversed; MLP 1 sits at the bar: "the dose's on both orders" (the lean gave it 25 %).
+- At 1.58 every share is within 0.15 of order 3's; at 1.4227 two (block 4, MLP 4) cross zero.
+- Not separated: the dose from the excess size it makes (S ≈ 1 against ≈ 5 per item on order R); one
+  run per dose on order R. (s1′f), a size-matched pair, is parked in ROADMAP §10 45.
+
+---
+
 ## 3.121 Track C's C8′ (s1′c), (s1′d) and (warm) closed: the two doses' homes survive a re-run at each; the normal-warmup run sits above the twin (2026-12-08)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′c) on one page", "C8′ (s1′d) on one page", "C8′ (warm) on one
