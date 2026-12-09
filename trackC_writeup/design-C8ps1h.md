@@ -61,7 +61,7 @@ gate's width; unmeasured); one order; one factor.
 2. **Bisection over a grid.** Spans 5, 6, 7 together (≈ 1.8 GPU-h) would give the full curve; the
    bisection spends at most two arms and keeps a patching inside the session.
 
-## Added 2026-12-09 (08:55), before its first update: a re-run of BKd158w6_R
+## Added 2026-12-09 (08:48), before its first update: a re-run of BKd158w6_R
 
 `/challenge-pr` on #476 (round 2, finding 2): one run per span, at a switch. **BKd158w6b_R**, a
 same-recipe re-run of BKd158w6_R (`c8ps1h_train`, its table; the same order, init and code path, so it

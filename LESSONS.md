@@ -2585,6 +2585,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   Two lines of arithmetic over plausible S_X before the freeze would have shown the dead region.
   Rule: **a design's fallback rule has the range of first outcomes it can serve computed before the
   freeze, and its model of the knob is checked against the knob's known end points (here S(0) = 0)**.
+- 2026-12-09, C8′ (s2⁸) (`/challenge-pr` on #476 round 2, finding 1): R_skip split two hypotheses at the
+  arithmetic midpoint of two S values and had no "between" cell; its boundary test let a half-and-half mix
+  take any label. The arm landed between (paired CIs excluded both pure readings) and the rule printed "the
+  count", which the close-out first reported as the finding; on ln S (the scale the unit's other rules
+  used) the same rule prints "update 262". The design's own Worth challenging 2 had named the midpoint as a
+  convention. Rule: **a rule choosing between two point hypotheses has a "between" outcome when the CI
+  excludes both, and its midpoint's scale is the one the rest of the design uses**.
 
 ## 7. Literature found after the construction was built
 

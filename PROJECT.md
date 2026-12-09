@@ -3177,8 +3177,9 @@ existed, and its prediction failed.
   of S(window) predicted 0.8–1.6 at 4. Arm X at 8 updates had less total extra step than BKM_R and
   2.3× its excess: the factor counts beyond the total step.
 - (s2⁸), from a post hoc reading of the logs (every 1.58 arm's loss spikes at 261 on both orders): five
-  high-rate updates with the fifth moved to 262 give S 0.78, so the switch is mostly the sixth update
-  ("the count"), partly where the fifth falls; the loss staying up after the spike, which that arm
+  high-rate updates with the fifth moved to 262 give S 0.78, between w5's 0.32 and w6's 1.63 with both
+  pure readings (the count; update 262) excluded; the frozen rule's "the count" came from its arithmetic
+  midpoint (`/challenge-pr` on #476 round 2). The loss staying up after the spike, which that arm
   shares with the six-update one, does not carry the excess.
 
 ## 3.122 Track C's C8′ (s1′e) closed: the two early doses' homes repeat in direction on a second data order, at about half the contrast (2026-12-08)
