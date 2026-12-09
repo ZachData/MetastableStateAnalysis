@@ -59,7 +59,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 ## Where things stand (one line each)
 
 - Roadmap: `docs/ROADMAP.md` (Tracks A / B / C, §8 Track C candidates, §10 decisions); C2's December target dropped 2026-12-03 (yours).
-- Overview page (2026-12-06; what, why, the warmup thread, what next; figure 3, order 1's BKO against the twin, 2026-12-08): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
+- Overview page (2026-12-06; what, why, the warmup thread, what next; figure 3, BKO against the twin, 12-08; the 1.58 window curve, 12-09): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
 - Registry: 52 entries; one adjudication (P-A5, 2026-10-20); P-SCH1–12 are `measurement` rows scored in their notes (5 held, 7 failed); 16 of 52 can carry an e-value (`claims/EVALUABILITY.md`); CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: `core/evalues.py` 427/444, `adjudication.py` 623/640, `nulls.py` 355/367, `records.py` 247/249, `train_guard.py` 205/205; reasons in `tools/mutation_accepted.json`; history in `docs/state_log.md` "Mutation testing, per module". Parked: `populated`'s parent reason (#442).
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
