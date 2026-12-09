@@ -1,0 +1,9 @@
+"""C8′ (s1′i)'s pinned S readings (`design-C8ps1i.md`), one per arm, each set after that arm's S
+reading is written and before ``c8ps1i read`` takes it. Kept out of `c8ps1i.code_sha()`."""
+S_SHA = {
+    "BKd158w6_3": None,
+    "BKd158w5_3": None,
+    "BKd158q_3": None,
+    "BKd158sk_3": None,
+    "BKd158w8_3": None,
+}
