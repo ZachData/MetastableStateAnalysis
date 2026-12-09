@@ -104,7 +104,14 @@ population (a pair of arms with no excess reads "not on by 6", as it should).
 2. **Two arms first, not one.** Bisection (as (s1′h)) would spend one arm when the switch has moved;
    both are needed for the ratio, and both are the cells of the 2×2 anyway.
 
-## Added 2026-12-09 (15:15), after the four arms' read, before its first update: a re-run of w6_3
+## Proposed 2026-12-09 (15:15), after the four arms' read: a re-run of w6_3 — **stopped, not run**
+
+**Stopped at update 260 and its code reverted** (`/challenge-pr` on #477, finding 3): a fifth arm is
+past this unit's four-arm budget, and only the user extends a budget (`CLAUDE.md` "Phases and
+tests"); the table edit also moved `c8ps1i_train.code_sha()` off the hash the four arms' records name.
+The partial run (`c8p/s1i/BKd158w6b_3`, `STOPPED.txt`) is never read; if the user extends the budget
+(STATE Blocked 229) it is re-trained from scratch under its own table entry. The text below is what
+was proposed.
 
 #477's "Worth challenging" 3: run noise on order 3 is unmeasured, and the cross-order contrast (w6 − sk
 0.85 on R, 0.00 here) leans on R's re-run (−0.18 at w6). **BKd158w6b_3**, a same-recipe re-run of

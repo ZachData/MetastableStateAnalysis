@@ -3006,6 +3006,13 @@ idea goes into `docs/ROADMAP.md` (`CLAUDE.md` "Phases and tests"). Status: 📋.
   (expected Lanczos nodes in the window, 1.3–3.7 against a gate of 10). `/challenge-pr` round 3.
   Rule: **a Parked item conditioned on the user's open question stays parked until the user answers;
   a gate on a count is computed from what is already stored before the run is costed.**
+- 2026-12-09, #477, C8′ (s1′i): the unit closed at its four-arm budget, then Claude wrote a fifth
+  arm (a re-run, its own PR's "Worth challenging" item) into the trainer's table and launched it
+  before `/challenge-pr` returned; the review caught both the budget overrun and the trainer's code
+  hash moving off the one the four arms' records name. Stopped at update 260, code reverted
+  (Blocked 229). #476's w6b differed: a review asked for it. Rule: **an arm the author thinks of
+  after a unit closes is a Parked item until the user extends the budget, however cheap; and an
+  edit to a trainer whose arms are already read goes in a new file, never its table.**
 
 ## 11. The author's own review cannot see what the author believes
 

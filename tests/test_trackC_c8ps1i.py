@@ -67,7 +67,7 @@ def test_next_arms_as_the_design_table():
     assert ri.next_arms(ri.ON5) == ("BKd158q_3",)
     assert ri.next_arms(ri.OFF6) == ("BKd158w8_3",)
     assert ri.next_arms(ri.GRADED) == ("BKd158q_3", "BKd158w8_3")
-    assert set(sum(ri.NEXT.values(), ())) | {ri.W5, ri.W6, ri.W6B} == set(ri.ARMS)
+    assert set(sum(ri.NEXT.values(), ())) | {ri.W5, ri.W6} == set(ri.ARMS)
 
 
 def test_2x2_on_order_rs_cells_is_superadditive():
