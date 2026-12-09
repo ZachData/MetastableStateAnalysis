@@ -39,7 +39,7 @@ Span 4 sits inside the gate [0.797, 1.594] under all three (at its two ends unde
 
 | step | what | cost |
 |---|---|---|
-| train | BKd158q_R (`c8ps1g_train train --arm BKd158q_R`), under `systemd-inhibit` | ≈ 45 GPU-min |
+| train | BKd158q_R (`c8ps1g_train train --arm BKd158q_R`), detached | ≈ 45 GPU-min |
 | check | `c8ps1f check --arm BKd158q_R`: (s1′f)'s check with this arm's window | CPU |
 | records, S, gate | (s1′f)'s `arm-records` and `s`, out `data/trackC/c8p/2026-12-09-s1g`; the same three self-checks; the gate [0.75, 1.5] × S_BKM_R. **No further arm:** if this one misses, the unit closes at "not size-matched" | ≈ 5 GPU-min |
 | pin | X′'s S reading's sha in `c8ps1f_pins.py` before any hybrid | — |

@@ -1,8 +1,9 @@
 """
 trackC_writeup/c8ps1f.py — C8′ (s1′f): dose against excess size in the homes (`design-C8ps1f.md`).
-X = BKd158h_R (1.58 over 257–264, `c8p/s1f/BKd158h_R`, trained by `c8ps1f_train.py`) on order R,
+X = BKd158h_R (1.58 over 257–264, `c8p/s1f/BKd158h_R`, `c8ps1f_train.py`) and, for (s1′g)
+(`design-C8ps1g.md`), X′ = BKd158q_R (1.58 over 257–260, `c8p/s1g`, `c8ps1g_train.py`), on order R,
 patched against the twin B = BK_R by `c8ps1` unchanged through `c8ps1c.install()` (P_M, P, P_L).
-U1: X's check, its records, its S and **the size gate**; U2: X's patching (only if the gate passes);
+U1: the arm's check, its records, its S and **the size gate**; U2: X's patching (only if the gate passes);
 U3: R_size, against (s1′e)'s two order-R arms. The rules ``gate``, ``second_span`` and ``r_size`` are
 pure (tested in `tests/test_trackC_c8ps1f.py`, with the design's planted dose/size calibration). The
 code hash in every hybrid is that of `c8ps1.py`, `c8ps1b.py`, `c8ps1bp.py`, `c8ps1c.py` and this file.
@@ -12,12 +13,12 @@ arm. Before any U2 command this wrapper refuses unless ``--out``'s last componen
 unless every hybrid already under it names this arm and twin.
 
     export METS_DATA=/run/media/system/WDS_500/Mets/data
-    O="$METS_DATA/trackC/c8p/2026-12-09-s1f"
-    python -m trackC_writeup.c8ps1f check                                   # CPU
-    python -m trackC_writeup.c8ps1f arm-records --out "$O/arm"              # ≈ 5 GPU-min
-    python -m trackC_writeup.c8ps1f s --arm BKd158h_R --out "$O/s/BKd158h_R"   # CPU: S and the gate; pin it
-    python -m trackC_writeup.c8ps1f --arm BKd158h_R ka --out "$O/BKd158h_R"    # then records --partition M P, L; read
-    python -m trackC_writeup.c8ps1f size --out "$O"                         # CPU, after X's read
+    A=BKd158q_R; O="$METS_DATA/trackC/c8p/2026-12-09-s1g"      # X: BKd158h_R, 2026-12-09-s1f
+    python -m trackC_writeup.c8ps1f check --arm $A                          # CPU
+    python -m trackC_writeup.c8ps1f arm-records --arm $A --out "$O/arm"     # ≈ 5 GPU-min
+    python -m trackC_writeup.c8ps1f s --arm $A --out "$O/s/$A"              # CPU: S and the gate; pin it
+    python -m trackC_writeup.c8ps1f --arm $A ka --out "$O/$A"               # then records --partition M P, L; read
+    python -m trackC_writeup.c8ps1f size --arm $A --out "$O"                # CPU, after the arm's read
 """
 from __future__ import annotations
 
@@ -35,14 +36,17 @@ from trackC_writeup import c8ps1 as s1
 from trackC_writeup import c8ps1c as sc
 from trackC_writeup import c8ps1e as se
 
-ARMS = ("BKd158h_R",)                     # a second arm (the gate's X′) is added with its own trainer
+#: X = BKd158h_R ((s1′f)); X′ = BKd158q_R ((s1′g), `design-C8ps1g.md`, 1.58 over 257–260), each with its
+#: own trainer, records directory and design; only X's gate may name a further span
+ARMS = ("BKd158h_R", "BKd158q_R")
+TRAINER = {"BKd158h_R": "c8ps1f_train", "BKd158q_R": "c8ps1g_train"}
+OUTS = {"BKd158h_R": "trackC/c8p/2026-12-09-s1f", "BKd158q_R": "trackC/c8p/2026-12-09-s1g"}
+DESIGNS = {"BKd158h_R": "trackC_writeup/design-C8ps1f.md", "BKd158q_R": "trackC_writeup/design-C8ps1g.md"}
 TWIN = "BK_R"
 BASE_M, BASE_D = "BKM_R", "BKd158_R"      # (s1′e)'s order-R arms: 1.4227 / 16 and 1.58 / 16
 HDD = s1.HDD
-ROOTS = {"BKd158h_R": HDD / "s1f" / "BKd158h_R", **se.ROOTS}
-OUT = "trackC/c8p/2026-12-09-s1f"
-RECS = {"BKd158h_R": OUT + "/arm", **se.RECS}
-S_OUT = OUT + "/s"
+ROOTS = {"BKd158h_R": HDD / "s1f" / "BKd158h_R", "BKd158q_R": HDD / "s1g" / "BKd158q_R", **se.ROOTS}
+RECS = {**{a: OUTS[a] + "/arm" for a in ARMS}, **se.RECS}
 PINS = REPO / "trackC_writeup/c8ps1f_pins.py"
 S1E = se.OUT
 #: (s1′e)'s pinned readings: each order-R arm's U1 S, its patching reading, and home.json
@@ -51,7 +55,6 @@ S1E_S = {BASE_M: (S1E + "/s/BKM_R/reading.json", "63f02a9a0ba9"),
 S1E_READ = {BASE_M: (S1E + "/BKM_R/reading.json", "9f98d3434afe"),
             BASE_D: (S1E + "/BKd158_R/reading.json", "ab0c393fe464")}
 S1E_HOME = (S1E + "/home.json", "15a0855cae53")
-DESIGN = "trackC_writeup/design-C8ps1f.md"
 STATES6 = se.STATES6
 #: X's meta.json must equal BKM_R's in these; "window" and "factor" are X's own
 SAME_META = tuple(f for f in se.SAME_META if f != "window")
@@ -77,6 +80,17 @@ def code_sha() -> str:
               "trackC_writeup/c8ps1c.py", "trackC_writeup/c8ps1f.py"):
         h.update((REPO / f).read_bytes())
     return h.hexdigest()[:12]
+
+
+def s_out(arm: str) -> str:
+    return OUTS[arm] + "/s/" + arm
+
+
+def _trainer(arm: str):
+    import importlib
+    if arm not in ARMS:
+        raise C8ps1fRefused(f"arm {arm}")
+    return importlib.import_module(f"trackC_writeup.{TRAINER[arm]}")
 
 
 def s_sha() -> Dict[str, Optional[str]]:
@@ -174,11 +188,11 @@ def check(arm: str = ARMS[0]) -> dict:
     from core import train_guard as tg
     from trackC_writeup import c8pop as cp
     from trackC_writeup import c8pop_twin as tw
-    from trackC_writeup import c8ps1f_train as tf
-    if arm not in ARMS or arm not in tf.ARMS:
-        raise C8ps1fRefused(f"arm {arm}")
+    tf = _trainer(arm)
+    if arm not in tf.ARMS:
+        raise C8ps1fRefused(f"arm {arm} is not {TRAINER[arm]}'s")
     if tuple(tf.EARLY6) != STATES6:
-        raise C8ps1fRefused(f"c8ps1f_train.EARLY6 is {tf.EARLY6}")
+        raise C8ps1fRefused(f"{TRAINER[arm]}.EARLY6 is {tf.EARLY6}")
     b, o = ROOTS[arm], ROOTS[BASE_M]
     if tg.refusal(b) is not None:
         raise C8ps1fRefused(f"{arm} was refused: {tg.refusal(b)}")
@@ -228,7 +242,9 @@ def arm_records(a) -> int:
     from trackC_writeup import c8pn_rules as rn
     from trackC_writeup import c8po as co
     from trackC_writeup import c8pp as pp
-    arm = a.arm or ARMS[0]
+    arm = a.arm
+    if arm not in ARMS:
+        raise C8ps1fRefused(f"arm-records needs --arm {'|'.join(ARMS)}")
     out = Path(a.out).resolve()
     pp._ka_ok()
     u1c = co._pinned(rn.U1C, rn.U1C_SHA)
@@ -296,9 +312,14 @@ def s_read(a) -> int:
     ok = bool(all(checks.values()))
     t = s1.BAR_TAU
     g = gate(S_mean[arm][t], S_mean[BASE_M][t])
-    nxt = None if g["matched"] else second_span(S_mean[arm][t], S_mean[BASE_M][t], S_mean[BASE_D][t])
+    if g["matched"]:
+        nxt = None
+    elif arm == ARMS[0]:
+        nxt = second_span(S_mean[arm][t], S_mean[BASE_M][t], S_mean[BASE_D][t])
+    else:
+        nxt = {"span": None, "exact": None, "why": "no further arm (design-C8ps1g.md)"}
     e = {k: np.asarray(S[arm][k]) for k in taus}
-    body = {"design": DESIGN, "code": code_sha(), "what": f"U1 S: {arm}'s S over BK_R, and the size gate",
+    body = {"design": DESIGNS[arm], "code": code_sha(), "what": f"U1 S: {arm}'s S over BK_R, and the size gate",
             "arm": arm, "check": chk, "checks": checks, "pass": ok, "split": "val", "k": len(items),
             "gated": taus, "states": list(s1.STATES), "S": {arm: S[arm]}, "S_mean": S_mean,
             "gate": {**g, "tau": t, "second_arm": nxt},
@@ -347,7 +368,7 @@ def install(arm: str) -> None:
     sc.install()
     s1.ARM, s1.TWIN = arm, TWIN
     s1.A_ROOT, s1.B_ROOT = ROOTS[arm], ROOTS[TWIN]
-    s1.P_OUT = s1.DATA / S_OUT / arm
+    s1.P_OUT = s1.DATA / s_out(arm)
     s1.P_READING_SHA = pin
     s1.code_sha = code_sha
     s1.stored = stored
@@ -356,7 +377,7 @@ def install(arm: str) -> None:
 def gate_passed(arm: str) -> bool:
     """X's pinned U1 S reading says size-matched and its checks passed."""
     from trackC_writeup import c8po as co
-    r = co._pinned(f"{S_OUT}/{arm}/reading.json", s_sha()[arm])
+    r = co._pinned(f"{s_out(arm)}/reading.json", s_sha()[arm])
     return bool(r["pass"] and r["gate"]["matched"])
 
 
@@ -367,12 +388,14 @@ def size(a) -> int:
     from trackC_writeup import c8po as co
     out = Path(a.out).resolve()
     t = s1.BAR_TAU
-    arm = a.arm or ARMS[0]
+    arm = a.arm
+    if arm not in ARMS:
+        raise C8ps1fRefused(f"size needs --arm {'|'.join(ARMS)}")
     rx = json.loads((out / arm / "reading.json").read_text())
     if rx.get("arm") != arm or rx.get("twin") != TWIN or rx.get("code") != code_sha() \
             or rx.get("pinned_S") != s_sha()[arm]:
         raise C8ps1fRefused(f"{arm}'s reading: arm {rx.get('arm')}, twin {rx.get('twin')}, code {rx.get('code')}")
-    rs = co._pinned(f"{S_OUT}/{arm}/reading.json", s_sha()[arm])
+    rs = co._pinned(f"{s_out(arm)}/reading.json", s_sha()[arm])
     rd = {x: co._pinned(*S1E_READ[x]) for x in (BASE_M, BASE_D)}
     hm = co._pinned(*S1E_HOME)
     nu = {x: {**se._nu(r["partitions"]["L"]["shares"][t]), **se._nu(r["partitions"]["P"]["shares"][t])}
@@ -382,7 +405,7 @@ def size(a) -> int:
     res = r_size(ok, bool(rs["gate"]["matched"]), nu[BASE_M], nu[BASE_D], nu[arm], Sm[arm], Sm[BASE_M], Sm[BASE_D])
     if res["D_R"] != hm["beside"]["D_R"]:
         raise C8ps1fRefused(f"D_R {res['D_R']} is not (s1′e)'s {hm['beside']['D_R']}")
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "pass": ok, "arm": arm,
+    body = {"design": DESIGNS[arm], "code": code_sha(), "tau": t, "pass": ok, "arm": arm,
             "inputs": {**{f"s1e_{x}": S1E_READ[x][1] for x in S1E_READ}, "s1e_home": S1E_HOME[1],
                        "S": s_sha()[arm],
                        arm: hashlib.sha256((out / arm / "reading.json").read_bytes()).hexdigest()[:12]},
@@ -427,7 +450,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         out = Path(rest[rest.index("--out") + 1]).resolve()
         f = out / "reading.json"
         body = {k: v for k, v in json.loads(f.read_text()).items() if k != "_populated"}
-        body.update(design=DESIGN, s1_design=body.get("design"), arm=arm, twin=TWIN, pinned_S=s_sha()[arm])
+        body.update(design=DESIGNS[arm], s1_design=body.get("design"), arm=arm, twin=TWIN, pinned_S=s_sha()[arm])
         write_record(f, body, require=(("partitions",),),
                      allow_constant={"checks": "every check is True when it passes"})
     return rc

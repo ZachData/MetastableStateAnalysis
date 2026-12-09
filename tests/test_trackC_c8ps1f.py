@@ -211,3 +211,26 @@ def test_pins_outside_the_hash_and_c8ps1_untouched():
     assert "c8ps1f_pins" not in inspect.getsource(sf.code_sha)
     assert sf.SAME_META == tuple(f for f in __import__("trackC_writeup.c8ps1e", fromlist=["x"]).SAME_META
                                  if f != "window")
+
+
+def test_second_arm_tables():
+    """(s1′g)'s X′ has its own trainer, root, records, S directory and design; X's stay as they were."""
+    from trackC_writeup import c8ps1f_train as tf
+    from trackC_writeup import c8ps1g_train as tg
+    assert sf.ARMS == ("BKd158h_R", "BKd158q_R")
+    assert sf._trainer("BKd158h_R") is tf and sf._trainer("BKd158q_R") is tg
+    assert sf.ROOTS["BKd158q_R"] == tg.ROOT / "BKd158q_R" and sf.ROOTS["BKd158h_R"] == tf.ROOT / "BKd158h_R"
+    assert sf.RECS["BKd158h_R"] == "trackC/c8p/2026-12-09-s1f/arm" and sf.RECS["BKd158q_R"].endswith("s1g/arm")
+    assert sf.s_out("BKd158h_R") == "trackC/c8p/2026-12-09-s1f/s/BKd158h_R"
+    assert sf.DESIGNS["BKd158q_R"].endswith("design-C8ps1g.md")
+    with pytest.raises(sf.C8ps1fRefused):
+        sf._trainer("BKd158_R")
+
+
+def test_install_second_arm(monkeypatch):
+    for name in NAMES:
+        monkeypatch.setattr(s1, name, getattr(s1, name))
+    monkeypatch.setattr(sf, "s_sha", lambda: {"BKd158h_R": "a" * 12, "BKd158q_R": "b" * 12})
+    sf.install("BKd158q_R")
+    assert s1.ARM == "BKd158q_R" and s1.A_ROOT.parts[-2:] == ("s1g", "BKd158q_R")
+    assert s1.P_OUT.parts[-3:] == ("2026-12-09-s1g", "s", "BKd158q_R") and s1.P_READING_SHA == "b" * 12

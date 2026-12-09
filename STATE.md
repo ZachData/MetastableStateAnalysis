@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (s1′g)** (`design-C8ps1g.md`, Claude's pick at (s1′f)'s close, yours to overrule): (s1′f)'s question with a 4-update window, arm BKd158q_R training. Next: its S and gate, then patching. **S4′**: waits for 224 |
-| Last closed | **C8′ (s1′f), 2026-12-09, at its gate: "not size-matched"** (1.58 over 8 updates gave S 2.41, gate [0.80, 1.59]; its rule allowed no second arm; no homes read; `status-C.md` "C8′ (s1′f) on one page"). Before: (s1′e) (§3.122) |
+| Active | **C8′ (s1′g)** (`design-C8ps1g.md`; Claude's pick, yours to overrule): (s1′f) re-asked with a 4-update window; arm training. **S4′**: waits for 224 |
+| Last closed | **C8′ (s1′f), 2026-12-09: "not size-matched"** (S 2.41, gate [0.80, 1.59]; no homes read). Before: (s1′e) (§3.122) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,15 +45,15 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named. Evidence (§3.105–7, §3.121, (warm″)): `docs/state_log.md` "Blocked 225, moved 2026-12-08". **Recommend (b), revised** (`draft-C8-paper.md` "If 225 (b), revised").
-- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′f) closed 12-09 "not size-matched", (s1′g) opened (Claude's pick), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
-- 227. **(s1′e)'s label** (#475 review): (a) keep it, sign 11/11 and gap 0.45 beside; (b) "partly" (4 replicates ≤ 0.012 from the bar). **Recommend (a).** (s1′f) taken first; it closed at its gate, (s1′g) re-asks it.
+- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′g) (open), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
+- 227. **(s1′e)'s label** (#475 review): (a) keep it, sign 11/11 and gap 0.45 beside; (b) "partly" (4 replicates ≤ 0.012 from the bar). **Recommend (a).**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#475 merged 12-08. Open: #476 (`claude/c8-1209`: (s1′f), closed at its gate, and (s1′g), running). `claude/c8-1208b`, `claude/c8-1208`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#475 merged. Open: #476 (`claude/c8-1209`: (s1′f), (s1′g)). Merged, deletable (yours): `claude/c8-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

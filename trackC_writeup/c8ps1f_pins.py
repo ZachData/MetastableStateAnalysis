@@ -2,5 +2,6 @@
 (and its size gate) and before any of its hybrids. Kept out of `c8ps1f.code_sha()` so that pinning
 leaves the hash the hybrids carry unchanged."""
 S_SHA = {
-    "BKd158h_R": None,
+    "BKd158h_R": "ccaa4e7b727a",   # 2026-12-09: S 2.41, gate missed ("not size-matched"); never patched
+    "BKd158q_R": None,
 }
