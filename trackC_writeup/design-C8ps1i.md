@@ -103,3 +103,13 @@ population (a pair of arms with no excess reads "not on by 6", as it should).
    or "not on by 6", which is the point; one with a gentler switch (×2–2.5) reads "graded".
 2. **Two arms first, not one.** Bisection (as (s1′h)) would spend one arm when the switch has moved;
    both are needed for the ratio, and both are the cells of the 2×2 anyway.
+
+## Added 2026-12-09 (15:15), after the four arms' read, before its first update: a re-run of w6_3
+
+#477's "Worth challenging" 3: run noise on order 3 is unmeasured, and the cross-order contrast (w6 − sk
+0.85 on R, 0.00 here) leans on R's re-run (−0.18 at w6). **BKd158w6b_3**, a same-recipe re-run of
+BKd158w6_3 (`c8ps1i_train`, its table; same order, init and code path, so it differs by GPU
+nondeterminism only, as (s1′h)'s w6b), then the same check, records and S (out `2026-12-09-s1i`).
+**Read (descriptive, no label; R_sw and R_2x2 as read, unchanged):** S_w6b with its CI, the paired
+w6b − w6 and w6b − sk with CIs (5000 draws, seed 0), the item correlation and share equal, against
+R's −0.18 [−0.25, −0.10]. ≈ 43 GPU-min + 6 min records.

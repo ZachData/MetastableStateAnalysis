@@ -29,7 +29,7 @@ def test_skip_arm_is_peak_at_261_only():
 
 
 def test_same_windows_as_order_r_and_order_3s_recipe():
-    for a3, ar in (("BKd158w6_3", "BKd158w6_R"), ("BKd158w5_3", "BKd158w5_R")):
+    for a3, ar in (("BKd158w6_3", "BKd158w6_R"), ("BKd158w5_3", "BKd158w5_R"), ("BKd158w6b_3", "BKd158w6b_R")):
         assert [ti.rate(a3, s) for s in range(257, 353)] == [th.rate(ar, s) for s in range(257, 353)]
     assert ti.SEED_ORDER == tp.SEED_ORDER3 == 2 and ti.BASE == tp.BASE
     assert all(ti.SAVES[a] == tp.SAVES["BKd158_3"] for a in ti.ARMS) and ti.EARLY6 == th.EARLY6

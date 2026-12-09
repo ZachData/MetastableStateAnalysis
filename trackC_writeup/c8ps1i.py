@@ -32,6 +32,7 @@ from trackC_writeup import c8ps1i_train as ti
 DESIGN = "trackC_writeup/design-C8ps1i.md"
 ARMS = ti.ARMS
 W5, W6, Q, SK, W8 = "BKd158w5_3", "BKd158w6_3", "BKd158q_3", "BKd158sk_3", "BKd158w8_3"
+W6B = "BKd158w6b_3"   # a same-recipe re-run of w6_3 (design addendum, #477): run noise at the switch
 BASE, TWIN, D16 = "BKM_3", "BK_3", "BKd158_3"
 HDD = s1.HDD
 ROOTS = {**{a: HDD / "s1i" / a for a in ARMS}, BASE: HDD / "n2" / BASE, TWIN: HDD / "n2" / TWIN,
@@ -335,6 +336,18 @@ def read(a) -> int:
                           "S_over_S16": r["S_mean"][t] / S16} for x, r in allr.items()}
     body["beside_order_R_over_S16"] = {"4": 0.18 / 5.61, "5": 0.32 / 5.61, "6": 1.63 / 5.61, "6b": 1.45 / 5.61,
                                        "8": 2.41 / 5.61, "sk": 0.78 / 5.61}
+    if pins.get(W6B):                               # the addendum's read: descriptive, no label
+        rb = _pinned_S(out, W6B, pins)
+        xb, x6 = np.asarray(rb["S"][W6B][t], float), np.asarray(r6["S"][W6][t], float)
+        idx = boot_idx(len(xb))
+        body["rerun_w6"] = {"pass": bool(rb["pass"]), "S_w6b": float(xb.mean()), "ci_S_w6b": ci_of(xb, idx),
+                            "w6b_minus_w6": float((xb - x6).mean()), "ci_w6b_minus_w6": ci_of(xb - x6, idx),
+                            "corr_items": float(np.corrcoef(xb, x6)[0, 1]), "frac_items_equal": float((xb == x6).mean()),
+                            "order_R": {"w6b_minus_w6": -0.18, "ci": [-0.25, -0.10]}}
+        if SK in have:
+            xs = np.asarray(have[SK]["S"][SK][t], float)
+            body["rerun_w6"].update({"w6b_minus_sk": float((xb - xs).mean()), "ci_w6b_minus_sk": ci_of(xb - xs, idx)})
+        allr[W6B] = rb
     body["beside_logs_258_264"] = _logs_beside(sorted(allr) + [TWIN])
     name = "read.json"
     write_record(out / name, body, require=(("sw", "ci_S6_minus_S5"),),
