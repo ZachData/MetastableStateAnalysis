@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-09 09:45 (your "at least 5hrs", from 04:58: (s1′f)–(s2⁸) closed; none size-matched. **Overwrite this line.**)
+**Last updated:** 2026-12-09 12:00 (your "minimum of 5 hours", from 11:45: (s1′i) open, arms training. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | none running. **S4′**: waits for 224. Next: Blocked 228 or 226 |
+| Active | **C8′ (s1′i)**, the 1.58 switch on order 3 (`design-C8ps1i.md`; 226 (e), Claude's pick): arms training. **S4′**: waits for 224 |
 | Last closed | **C8′ (s1′f)–(s2⁸), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on needing 1.58 at both 261 and 262 (`status-C.md`). Before: (s1′e) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -54,7 +54,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#475 merged. Open: #476 (`claude/c8-1209`, (s1′f)–(s2⁸)). Merged, deletable (yours): `claude/c8-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#476 merged. Branch `claude/c8-1209b` ((s1′i)), PR at its close. Merged, deletable (yours): `claude/c8-1209`, `claude/c8-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
