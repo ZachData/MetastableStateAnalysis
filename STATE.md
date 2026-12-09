@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ (toys)**: the 12 runs wait for 224. Next: 226 |
-| Last closed | **C8′ (s1′e), 2026-12-08** (§3.122): on order R (a new 1.58 arm) **10 of 11 differences between the doses' homes repeat: "the dose's on both orders"**; dose vs excess size not separated. Before: §3.118–21 |
+| Last closed | **C8′ (s1′e), 2026-12-08** (§3.122): on order R (a new 1.58 arm) **10 of 11 differences between the doses' homes repeat ("the dose's on both orders"), at ≈ half the size**; dose vs excess size not separated. Before: §3.118–21 |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -44,15 +44,16 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
-- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **New 12-08 (§3.121):** on all 3 orders the twin's rise read as age is largely recovery from its jump to peak; text `draft-C8-paper.md` "If 225 (b), revised". (warm″): early above the start at every state, late never. **Recommend (b), revised.**
+- 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named. Evidence (§3.105–7, §3.121, (warm″)): `docs/state_log.md` "Blocked 225, moved 2026-12-08". **Recommend (b), revised** (`draft-C8-paper.md` "If 225 (b), revised").
 - 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s1′f) (≈ 3 GPU-h), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
+- 227. **(s1′e)'s label** (#475 review): (a) keep it, sign 11/11 and gap 0.45 beside; (b) "partly" (4 replicates ≤ 0.012 from the bar). (s1′f) before (e)'s rest? **Recommend (a); (s1′f) first.**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
 - **`check.sh | tail` committed red, 4th time** (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours.
 - #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours.
 
 ## Open PRs and branches
 
-#474 merged 12-08. Open: #PR (`claude/c8-1208b`, C8′ (s1′e)). `claude/c8-1208`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#474 merged 12-08. Open: #475 (`claude/c8-1208b`, C8′ (s1′e)). `claude/c8-1208`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207` (merged) are deletable, yours. `../Mets-docs` (merged branch) is removable, yours; the main tree is behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -66,7 +67,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Machine
 
-Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/python`); an RTX 3080 the scripts hide (`CUDA_VISIBLE_DEVICES=""`), used for new forward passes and torch sweeps (`docs/compute_profile.md` "The GPU"). Env: `HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 HF_HUB_DISABLE_XET=1 METS_RESULTS_DIR=<main>/data/phase12`, plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree. Storage: `Mets_hdd_storage` (→ `SSUNG_1TB`: all of it, kept ≤ 80 % full by `df`; yours, 12-08), `HDD_1TB/mets_data`. pdfLaTeX: `~/.local/bin/pdflatex`. Cloud and fleet boxes: the pre-rewrite copy.
+Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/python`); an RTX 3080 the scripts hide (`CUDA_VISIBLE_DEVICES=""`), used for new forward passes and torch sweeps (`docs/compute_profile.md` "The GPU"). Env: `HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 HF_HUB_DISABLE_XET=1 METS_RESULTS_DIR=<main>/data/phase12`, plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree. Storage: `Mets_hdd_storage` (→ `SSUNG_1TB`; ≤ 80 % full by `df`, yours 12-08), `HDD_1TB/mets_data`. pdfLaTeX: `~/.local/bin/pdflatex`. Cloud and fleet boxes: the pre-rewrite copy.
 
 ## Hazards (history: `LESSONS.md`)
 

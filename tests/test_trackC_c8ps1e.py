@@ -53,6 +53,23 @@ def test_r_home_e_reversed_and_mirrored_beside():
     assert r["beside"]["mirrored_replicate"] == [f"G{i}" for i in range(1, 10)]
 
 
+def test_r_home_e_negative_side():
+    """D3 side −1 (BKM_3 below BKd158_3, as B0, B3, B4, M0, M4): a replicate needs BKM_R's CI wholly
+    below BKd158_R's point; mirrored needs BKd158_R's CI wholly above BKM_R's point (#475 review 1, 6)."""
+    nu_d3 = {"G0": 0.5, "G1": 0.5, "G2": 0.5}
+    nu_m3 = {g: _ci(0.0) for g in nu_d3}                     # CI [−0.1, 0.1] below 0.5: side −1
+    nu_dr = {"G0": _ci(0.5, 0.05), "G1": _ci(0.5, 0.05), "G2": _ci(0.0, 0.05)}
+    nu_mr = {"G0": _ci(0.0), "G1": _ci(0.45), "G2": _ci(0.5)}
+    r = se.r_home_e(True, nu_mr, nu_dr, nu_m3, nu_d3)
+    assert r["D3"] == {"G0": -1, "G1": -1, "G2": -1}
+    # G0: CI [−0.1, 0.1] below 0.5, replicates; G1: CI [0.35, 0.55] holds 0.5, misses; G2: reversed
+    assert r["replicate"] == ["G0"] and r["not_replicate"] == ["G1", "G2"]
+    assert r["beside"]["reversed"] == ["G2"] and r["beside"]["D_R"]["G2"] == 1
+    # mirrored: BKd158_R's CI [0.45, 0.55] above BKM_R's 0.0 (G0) but not above 0.45 (G1)
+    assert r["beside"]["mirrored_replicate"] == ["G0"]
+    assert r["R_home_e"] == se.PARTLY_E and r["k"] == 1
+
+
 def test_r_home_e_check_failed_empty_and_mismatch():
     assert se.r_home_e(False, *_case([0.5] * 10))["R_home_e"] == s1.CHECK_FAILED
     nu_mr, nu_dr, nu_m3, nu_d3 = _case([0.5] * 10)
