@@ -95,7 +95,7 @@ def read(a) -> int:
                        "S_w5": pins[W5], "S_w6": pins[W6]},
             **res, "frac_items_pos": float((items > 0).mean()),
             "beside_logs_259_266": beside}
-    write_record(out / "skip.json", body, require=(("R_skip",),),
+    write_record(out / "skip.json", body, require=(("ci",),),
                  allow_constant={"inputs": "hashes", "pass": "one boolean"})
     print(json.dumps({k: body[k] for k in ("R_skip", "S", "ci", "S5", "S6", "mid", "frac_to_6", "frac_items_pos")}))
     return 0

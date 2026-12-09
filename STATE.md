@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-09 08:15 (your "at least 5hrs", from 04:58: (s1′f)–(s1′h) closed, none size-matched; (s2⁸) opened. **Overwrite this line.**)
+**Last updated:** 2026-12-09 08:50 (your "at least 5hrs", from 04:58: (s1′f)–(s2⁸) closed; none size-matched. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (s2⁸)** (`design-C8ps2h.md`; Claude's pick, yours to overrule): is the switch the 6th high-rate update or update 262? One arm. **S4′**: waits for 224 |
-| Last closed | **C8′ (s1′f)–(s1′h), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates: a switch-on (`status-C.md`). Before: (s1′e), §3.122 |
+| Active | none running. **S4′**: waits for 224. Next: Blocked 228 or 226 |
+| Last closed | **C8′ (s1′f)–(s2⁸), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on carried mostly by the 6th update (`status-C.md`). Before: (s1′e) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
@@ -45,7 +45,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 224. **S4′'s freeze, D1–D7** (`design-S4p.md` "Decisions"; 12 runs, ≈ 16 GPU-h, ≈ 60 GB). **Recommend D1–D4 (a), D5 (b), D6–D7 (a).** **(i) passes only at 8.84, not the drafted 8.52**, yours (#466; `status-S.md` "S4′ unit 1a").
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) keep it; (b) "timing" relative to the restart (options, evidence: `docs/state_log.md` "Blocked 225", both entries). **Recommend (b), revised.**
-- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s2⁸) (open), (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
+- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
 - 227. **(s1′e)'s label** (#475 review): (a) keep it, sign 11/11 and gap 0.45 beside; (b) "partly" (4 replicates ≤ 0.012 from the bar). **Recommend (a).**
 - 228. **Patch BKd158w6_R anyway?** S 1.63 (1.53× BKM_R's), 2 % over the gate. (a) Patch, labelled post hoc (≈ 2.3 GPU-h; R_size calibrated to 1.59). (b) Leave dose vs size open. **Recommend (a).**
 - 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block?
