@@ -46,6 +46,7 @@ the total extra step not held".
 | U1 check | as (s1′e)'s `check`, the lr 1.58 × peak over 257–264 and the peak elsewhere | CPU |
 | U1 records, S | (n2)'s producer at 280–352, 256 items; S over BK_R by `c8ps1.count_of`, with (s1′e)'s self-checks ((p)'s S for BKd158_3 reproduced) | ≈ 5 GPU-min |
 | **U1 gate** | X is size-matched if S_X ∈ [0.75, 1.5] × S_BKM_R = [0.797, 1.593] (τ 9.61e-05, the bar's; revised before any of X's records, `/challenge-pr` on #476 finding 1). If not, and only if S_X < 5.605: **one** second arm X′, its span from ln S linear in span through (8, S_X) and (16, 5.605), aimed at 1.062, rounded; if that span falls outside 1–15, or S_X ≥ 5.605, or X′ misses too: close at "not size-matched", S(span) recorded, no patching (finding 2). X′ gets its own trainer file, `c8ps1f_train.py` untouched while BKd158h_R trains (its resume guard checks the hash; finding 3) | 0 or 45 GPU-min |
+| U1 code (2026-12-09, before any of X's records) | `c8ps1f.py`, `c8ps1f_pins.py`, `tests/test_trackC_c8ps1f.py`, with the calibration below as tests. Two things the text above leaves open, fixed here: S_X ≤ 0 (no ln S) closes at "not size-matched"; and a consequence of the rule as written: through (8, S_X) and (16, 5.605) the aimed span is < 1 for S_X ≳ 2.2, so above that no second arm is possible | — |
 | U2 patch | (s1′e)'s patching (P_M, P, P_L; B = BK_R) on the matched arm | ≈ 2.3 GPU-h |
 | U3 | R_size | CPU |
 
