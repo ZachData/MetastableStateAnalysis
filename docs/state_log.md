@@ -687,3 +687,7 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 ## Blocked 225, moved 2026-12-08 (verbatim; STATE keeps the options and the recommendation)
 
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (199 (a) stands; §3.105–7: three orders in sign, one fresh, no cross-run test.) (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named; text `draft-C8-paper.md` "If 225 (b)". **New 12-08 (§3.121):** on all 3 orders the twin's rise read as age is largely recovery from its jump to peak; text `draft-C8-paper.md` "If 225 (b), revised". (warm″): early above the start at every state, late never. **Recommend (b), revised.**
+
+## Last closed, moved 2026-12-08 (verbatim, at (s1′f)'s opening)
+
+| Last closed | **C8′ (s1′e), 2026-12-08** (§3.122): on order R (a new 1.58 arm) **10 of 11 differences between the doses' homes repeat ("the dose's on both orders"), at ≈ half the size**; dose vs excess size not separated. Before: §3.118–21 |

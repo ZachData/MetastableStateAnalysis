@@ -6,6 +6,8 @@ import pytest
 from trackC_writeup import c8ps1e_train as te
 from trackC_writeup import c8ps1f_train as tf
 
+pytestmark = pytest.mark.deps  # imports trackA_force.a1a for REPO
+
 
 def test_rate_is_158_over_the_half_window_only():
     assert tf.ARMS == ("BKd158h_R",) and tf.SEED_ORDER == te.SEED_ORDER == 1
