@@ -54,10 +54,12 @@ If RUN or EXPECT is missing, stop at once with `STATUS: ESCALATE`,
 3. A longer job: start it detached, with its exit status written to a file,
    and wait on its exit, never on progress lines (`LESSONS.md` lesson 9):
    ```
-   nohup systemd-inhibit --what=sleep:idle --who=runner --why=batch bash -c '<command>; echo $? > <log>.exit' > <log> 2>&1 & echo $!
+   nohup setsid bash -c '<command>; echo $? > <log>.exit' > <log> 2>&1 & echo $!
    timeout 110 tail --pid=<pid> -f /dev/null; kill -0 <pid> 2>/dev/null && echo running || echo exited
    ```
    Every waiting call sets the Bash tool's `timeout` parameter to 600000.
+   Never add a sleep inhibitor (`systemd-inhibit` or the like): the user puts the machine to sleep on
+   purpose (2026-12-09), and a gap in a log's wall time is that, not a failure.
    Use the 110 s wait until the first output exists and passes step 4, then
    raise it to `timeout 580`. Repeat until it prints `exited`. Do not use
    `sleep` loops or a monitor that fires on every item. The box suspends
