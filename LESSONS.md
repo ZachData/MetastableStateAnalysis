@@ -2968,6 +2968,12 @@ the row from the newest-modified transcript and check its first timestamp is thi
 If another session wrote last (CodeRabbit on #472), pick the transcript that holds a commit hash this
 session just made: `grep -l <hash> ~/.claude/projects/<project>/*.jsonl`.
 
+**Instance, 2026-12-09 ((s1′i), #477): one ROADMAP line read whole to anchor an edit.** `docs/ROADMAP.md`
+§10 item 45 is a single line of ≈ 9k words; appending (s1′i)'s close to it, Claude read that line with
+the Read tool (the Edit tool needs a prior Read) and paid for all of it. Rule: **find the anchor with
+`grep -o '.\{60\}<anchor>.\{20\}'`, Read a short neighbouring line to satisfy the Edit tool, then Edit
+on the anchor**; never Read a line longer than the edit needs.
+
 ## 10. Tangents: interesting findings that hijack the plan
 
 **What happens.** A planned line item turns up something unplanned and

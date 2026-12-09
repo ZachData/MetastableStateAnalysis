@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-09 12:00 (your "minimum of 5 hours", from 11:45: (s1′i) open, arms training. **Overwrite this line.**)
+**Last updated:** 2026-12-09 15:25 (your "minimum of 5 hours", from 11:45: (s1′i) closed. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,8 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (s1′i)**, the 1.58 switch on order 3 (`design-C8ps1i.md`; 226 (e), Claude's pick): arms training. **S4′**: waits for 224 |
-| Last closed | **C8′ (s1′f)–(s2⁸), 2026-12-09: none size-matched**; at 1.58, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on needing 1.58 at both 261 and 262 (`status-C.md`). Before: (s1′e) |
+| Active | none running. **S4′**: waits for 224. Next: Blocked 228 or 226 |
+| Last closed | **C8′ (s1′i), 2026-12-09: the 5→6 switch replicates on order 3** (S 0.24 → 1.03); 262 alone carries it there (2×2 "additive"; R's superadditive) (`status-C.md`). Before: (s1′f)–(s2⁸) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
 ## Blocked on the user
