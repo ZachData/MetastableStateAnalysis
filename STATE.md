@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 16:05 (your "continue from state for at least the next 5 hours", from 12:15: S4′ U2 running, 2 runs read (Blocked 234, 235); C10 U2 closed; U3 harness; (s3d) queued. **Overwrite this line.**)
+**Last updated:** 2026-12-10 17:10 (your "continue from state for at least the next 5 hours", 12:15–17:15: S4′ U2 running, 2 runs read (Blocked 234, 235); C10 U2 closed; U3 harness; (s3d) queued. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ U2 training** (from 12:16, 11 runs, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** (`queue_u2_read.sh`; then `q2`, `q5`). Re-runnable (`status-S.md` "S4′ unit 2"). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
-| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 U3 once you freeze it (Blocked 233); **(s3d)** replay, ≈ 30 GPU-min, waits detached for S4′'s queue to end (≈ 05:00 12-11; OOM beside it) |
+| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"; if a 2nd Hapax seed is unstable, the design retrains the arm at lr 3e-4); C10 U3 once you freeze it (Blocked 233); **(s3d)** replay, ≈ 30 GPU-min, waits detached for S4′'s queue to end (≈ 05:00 12-11) |
 | Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ at 143000 on 7/10, 9/10 seeds), on 410m no seed back above ½ (8 not separated, 2 below); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126; revised after #479's review); earlier on 12-10 (S4′ U1, 228, 229, (s3v), C10 U1): `docs/state_log.md` "Last closed, moved 2026-12-10 16:05" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -50,7 +50,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#478 merged. **This session: `claude/s4u2-1210`** (C10 U2, S4′ U2 launched and its reader): **#479**, open. Worktrees on disk: `Mets-work` (this branch), `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#478 merged. **This session: `claude/s4u2-1210`** (C10 U2, S4′ U2, U3 harness, (s3d)): **#479**, open, CI green, reviews answered. Worktrees on disk: `Mets-work` (this branch), `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
