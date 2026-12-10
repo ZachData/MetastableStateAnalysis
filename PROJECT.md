@@ -3173,8 +3173,9 @@ d = 0.5 − the minimum over steps of the median head's E2. **70m:** d 0.02–0.
 long ramp, harness and flat arms; L1 holds). **410m:** d = 0.500 on all ten seeds, the median exactly 0
 at 1000 with 60–66 % of heads purely repulsive (L2 holds). **160m (description):** d 0.47–0.48 on all ten.
 Every released run's minimum is at 1000. Whether the turn's date follows the schedule (L3) is unread: on
-70m the dips are too shallow for the readability rule on 6 of the 15 dates needed, though every point date
-moves as the break does. On 70m and 160m the median goes back above 0.5 late in training (0.68 and 0.62 at
+70m the dips are too shallow for the readability rule on 6 of the 15 dates needed; the long ramp's point
+date is later (2000 against 1000), but the flat arms have no turn to date (wiggles of 0.02–0.03 by step 48,
+then a rise toward attractive), so "earlier without a ramp" is not what they show. On 70m and 160m the median goes back above 0.5 late in training (0.68 and 0.62 at
 143000). The repulsive operator, read this way, is a size effect between 70m and 160m and a window in
 training, not a final state.
 

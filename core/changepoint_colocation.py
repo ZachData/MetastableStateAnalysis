@@ -1840,6 +1840,10 @@ def ledger_p(res: dict) -> Tuple[Optional[float], Optional[float], bool]:
     outcome, so skipping such a run would make the ledger's sequence of
     e-values depend on the data. Writing the would-be p keeps the ledger exactly
     as it was before the refusal existed; the verdict is unchanged (INSUFFICIENT).
+    Such a run still moves E like any p: the withheld p is above alpha (tie share
+    > alpha), so under kappa 0.5 its e is below 0.5 / sqrt(alpha) (about 2.2 at
+    alpha 0.05), and below 1 once p > 0.25 (/challenge-pr on #478, finding 4).
+    The ledger's `notes` start the mark with "tie-refused:".
     (None, None, False) when neither exists (a refusal for any other reason).
     """
     if res.get("p_value") is not None:

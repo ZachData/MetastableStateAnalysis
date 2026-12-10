@@ -42,7 +42,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
-- 231. **C10 after U1:** (a) the late reversal past 0.5 (description, CPU minutes); (b) L3 under another readability rule (post hoc, description only); (c) design the OV-patching unit (the turn's function). **Recommend (a), then (c).**
+- 231. **C10 after U1:** (a) the late reversal past 0.5 (description, CPU minutes); (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (c) design the OV-patching unit (the turn's function); (d) no turn without a ramp (F, F′ rise toward attractive where A0, A0′ turn; description). **Recommend (a) and (d), then (c).**
 - **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
 
 ## Open PRs and branches

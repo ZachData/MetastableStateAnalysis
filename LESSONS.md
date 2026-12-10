@@ -2769,7 +2769,9 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   under the written rule; the hook in STATE's Blocked list is still the user's.
 - 2026-12-10: the user chose the hook. `scripts/hooks/guard_check_pipe.py` (PreToolUse, matcher
   Bash; tests `tests/test_guard_check_pipe.py`) refuses `check.sh` piped without `pipefail` and
-  `check.sh; … git commit|push`. It is live only in a tree whose `.claude/settings.json` has it: the
+  any `git commit|push` after `check.sh` unless `&&` follows `check.sh` directly (or `set -e` is on);
+  its first version let `check.sh > log; tail log && git commit` through (/challenge-pr on #478,
+  finding 2: a guard tested only on the shapes its author had in mind). It is live only in a tree whose `.claude/settings.json` has it: the
   main tree's, which sets `CLAUDE_PROJECT_DIR`, once it is pulled past this merge.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).

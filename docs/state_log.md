@@ -725,7 +725,7 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 | 224 | **D1–D4 (a), D5 (b), D6–D7 (a); (i) at 8.84** accepted | S4′'s 12 runs (≈ 16 GPU-h) |
 | 225 | **(b), revised**: "timing" relative to the restart (`draft-C8-paper.md` "If 225 (b), revised") | the paper's sentence |
 | 227 | **(a)**: keep (s1′e)'s label, sign 11/11 and gap 0.45 beside | — |
-| 216 | **(b)**: a tie-refused run withholds p; ledger only | a change to the ledger writer |
+| 216 | **(b)**: a tie-refused run withholds p; ledger only | a change to the ledger writer (done, #478; such a run can raise E by up to ≈ 2.2× at α 0.05, as any p just above α; #478 review finding 4) |
 | 2 (P-I5) | **(c)**: no P-I5 entry on `L0H3` | — |
 | 7 (P-ST1) | **(a)**: P-ST1 dropped from this decision | 7 keeps only P-I7's rung and Phase 8's first registration |
 | `check.sh \| tail` | **Add** a `PreToolUse` hook refusing a pipe out of `check.sh` | — |
