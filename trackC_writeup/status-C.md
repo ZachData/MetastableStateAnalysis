@@ -96,7 +96,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c) and (s1′d) 2026-12-08: a same-recipe re-run of each early arm, patched, repeats every difference between the doses' homes ("the dose's" twice; the re-runs differ by GPU nondeterminism only) ("C8′ (s1′c) on one page", "C8′ (s1′d) on one page"); (warm) 2026-12-08: BKO, the normal-warmup continuation, sits above the twin B_K, so an excess over B_K is not specific to a kick ("C8′ (warm) on one page"); (s1′e) 2026-12-08: on a second data order (R, a new 1.58 arm) 10 of the 11 group differences repeat, "the dose's on both orders", dose and excess size not separated ("C8′ (s1′e) on one page"); (warm′) run at (warm)'s close ("C8′ (warm) on one page"); (s1′f) 2026-12-08–09: closed at its gate, "not size-matched" (1.58 over 8 updates gave S 2.41, above the gate; its rule allowed no second arm; no homes read) ("C8′ (s1′f) on one page"); (s1′g) 2026-12-09: closed at its gate, "not size-matched" (1.58 over 4 updates gave S 0.18) ("C8′ (s1′g) on one page"); (s1′h) 2026-12-09: the window curve, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on between 5 and 6, none size-matched ("C8′ (s1′h) on one page"); (s2⁸) 2026-12-09: between the readings (five high-rate updates with the fifth at 262 give S 0.78, w5 0.32, w6 1.63; both pure readings excluded; the frozen rule's "the count" is the midpoint's convention; the loss staying up at 263 does not carry the excess) ("C8′ (s2⁸) on one page"); (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-09 · body `64de332cf7`
+- **Reviewed:** 2026-12-09 · body `b74a7631b2`
 <!-- /phase-card -->
 
 ## Units
@@ -226,6 +226,133 @@
 | C8′ (s1′g), dose against excess size with a 4-update window (Claude's pick at (s1′f)'s close, on the user's "at least 5hrs"; 1 unit; ≈ 3.2 GPU-h planned, 40 min used) | **Closed 2026-12-09 at U1: "not size-matched"**: BKd158q_R (1.58 over 257–260) S 0.18 per item (bootstrap 95 % [0.05, 0.32]) against the gate [0.797, 1.594]; no further arm by design, no patching. At 1.58 on order R, S over the window is 0.18 / 2.41 / 5.61 at 4 / 8 / 16 updates: three models of S(span) predicted 0.81–1.58 at 4 | "C8′ (s1′g) on one page" below |
 | C8′ (s1′h), the 1.58 window curve in 4–8 updates (Claude's pick at (s1′g)'s close; 1 unit; 2 arms, 85 GPU-min, then w6's re-run, 50 GPU-min) | **Closed 2026-12-09: "not size-matched"**, the curve its result; **w6's re-run (#476 review) S 1.45, in the gate: a matched arm, unpatched (Blocked 228)**; run noise −0.18 [−0.25, −0.10] at w6: S per item 0.18 / **0.32** / **1.63** / 2.41 / 5.61 at windows 4 / 5 / 6 / 8 / 16 (span 6 first, above the gate [0.797, 1.594] by 2 %; then span 5, below). **The excess switches on between the 5th and 6th update** (S × 5 in one update). Post hoc: the 6th update (262) is the one after the arm's second loss spike (261, on both orders); with 1.58 at 262 the loss stays up at 263 (7.93 against 7.65) | "C8′ (s1′h) on one page" below |
 | C8′ (s2⁸), the switch: the count or update 262 (Claude's pick at (s1′h)'s close; 1 unit; 1 arm, 50 GPU-min) | **Closed 2026-12-09: between the two readings** (the frozen R_skip printed "the count"; reworded after `/challenge-pr` on #476 round 2, finding 1; read as a 2×2 over 261 and 262 after CodeRabbit's): 261 / 262 at 1.58: neither 0.18, 261 only (w5) 0.32, 262 only (sk) 0.78, both (w6) 1.63: main effects +0.14 (261), +0.60 (262), interaction +0.71, superadditive; BKd158sk_R (1.58 at 257–260 and 262, five high-rate updates) S 0.78 [0.58, 0.99]; paired against w5 +0.46 [0.34, 0.59], against w6 −0.85 [0.71, 1.00]: both pure readings excluded. 0.35 of the way from w5 to w6 on S, 0.55 on ln S: the label was set by the midpoint's scale (arithmetic 0.97 → "the count", geometric 0.72 → "update 262"), not by the data; and its loss at 263 (7.91) is w6's (7.93), not w5's (7.65): the log signature the unit was built on does not carry the excess | "C8′ (s2⁸) on one page" below |
+| C8′ (s1′i), the 1.58 switch on order 3 (226 (e), Claude's pick on the user's "minimum of 5 hours"; 1 unit; 4 arms, 2.9 GPU-h with records) | **Closed 2026-12-09: R_sw "switch at 5→6"** (S 0.24 → 1.03, ×4.2, paired +0.78 [0.65, 0.93]; order R ×5.1); **R_2x2 "additive"** (I −0.11 [−0.22, +0.004]; order R +0.71): on order 3 the high rate at 262 alone gives w6's excess (sk_3 = w6_3, paired over items 0.00 [−0.10, 0.10]; against run noise, 261 adds less than ≈ 0.35 given 262); 261's main effect +0.11, 262's +0.89. The switch needs 1.58 at 262 on both orders; 262 alone suffices on order 3, on R it also needs 261 (`/challenge-pr` on #477, findings 1–2: the orders' 261-given-262 effects, 0.85 and 0.00, differ by ≈ 3σ of R's one-pair run noise, not by the item CIs). A fifth arm (w6_3's re-run) was stopped as over budget (Blocked 229). Post hoc, the loss at 263 tracks the excess here (sk 7.87, w6 7.86 against q 7.53, w5 7.51), unlike on R | "C8′ (s1′i) on one page" below |
+| C8′ (s2⁹), does (s2′)'s calm go with the switch? (226 (e), Claude's pick after (s1′i); 1 unit; CPU, stored logs) | **Closed 2026-12-09: R_cs "calm goes with the excess"** (ρ −0.79 over ten short-window arms; R −1.0, 3 −0.63), **but κ ranks with the count of high-rate updates as closely (−0.788): the rule could not tell them apart** (#477 review round 2): κ_post (265–272) −0.66 / −0.70 / −0.74 / −0.89 at 4 / 5 / 6 / 8 updates on R; split as the 2×2, κ is near-additive in 261 and 262 and splits like S on R (262 more), not on order 3 (261 more, while 262 carries S); κ is fixed by the recipe (re-run pair < 0.001). Over 262–264 the switch-on arms are louder, not calmer | "C8′ (s2⁹) on one page" below |
+
+## C8′ (s2⁹) on one page, (s2′)'s calm against the switch (closed 2026-12-09)
+
+**Opened and closed 2026-12-09** (Claude's pick under 226 (e) after (s1′i), on the user's "minimum of 5
+hours"; (s3′)'s groundwork). Design `design-C8ps2i.md`, code `c8ps2i.py`, tests
+`tests/test_trackC_c8ps2i.py` pushed before κ over 265–272 was computed (`1ba0caa`); ‖g‖ at 258–264
+was partly seen before (the design says where). Tier 1, CPU, seconds. Lean "calm goes with the
+excess" ≈ 25 % (the label matched; the reading below did not).
+
+**Input.** The pre-clip ‖g‖ in each arm's and twin's `train_log.jsonl` (ten short-window 1.58 arms, R
+and 3; twins BK_R, BK_3), each arm's pinned S (`c8ps1f_pins`, `c8ps1i_pins`). Checks pass: lr = 1.58 ×
+peak at exactly each arm's high-rate updates over 257–272, twins flat, ‖g‖ at 257 equal to the twin's.
+Reading `data/trackC/c8p/2026-12-09-s2i/reading.json` (sha256 `ce0dd4c48652`). Re-run: `python -m
+trackC_writeup.c8ps2i read --out $METS_DATA/trackC/c8p/2026-12-09-s2i` (CPU, seconds).
+
+| arm (1.58 at) | high updates | S | κ_post 265–272 | κ 262–264 | ln loss ratio 265–272 |
+|---|---|---|---|---|---|
+| q_R (257–260) | 4 | 0.18 | −0.655 | −0.228 | 0.073 |
+| w5_R (257–261) | 5 | 0.32 | −0.699 | −0.341 | 0.072 |
+| sk_R (257–260, 262) | 5 | 0.78 | −0.720 | −0.059 | 0.090 |
+| w6_R / w6b_R (257–262) | 6 | 1.63 / 1.45 | −0.739 / −0.739 | −0.106 / −0.105 | 0.093 / 0.093 |
+| h_R (257–264) | 8 | 2.41 | −0.891 | −0.089 | 0.083 |
+| q_3 (257–260) | 4 | 0.14 | −0.554 | −0.259 | 0.063 |
+| w5_3 (257–261) | 5 | 0.24 | −0.642 | −0.394 | 0.063 |
+| sk_3 (257–260, 262) | 5 | 1.03 | −0.622 | −0.066 | 0.088 |
+| w6_3 (257–262) | 6 | 1.03 | −0.687 | −0.136 | 0.085 |
+
+κ over 257–261 is 0.056 (R) and 0.074 (3) for every arm (identical high rate there). Beside, still at
+1.58 over 265–272: BKd158_R −0.81, BKd158_3 −0.68. The switch contrast Δ (arms with 1.58 at 262 minus
+those without) −0.096; the re-run pair differs by < 0.001 in κ_post (the two runs' ‖g‖ agree to the
+third decimal through 272, though their S differ by 0.18).
+
+**R_cs: "calm goes with the excess"** (ρ −0.79 ≤ −0.6; within R −1.0, within 3 −0.63).
+
+**What it established (tier 1, read on stored logs):** after the windows, every arm is calmer than its
+twin (κ −0.55 to −0.89; the twin is still in its restart bounce), and more so with **more high-rate
+updates**: on R κ falls by ≈ 0.04–0.08 per added update. That is what ρ picks up: κ ranks with the
+count (ρ −0.788) as closely as with S (−0.790), so **the frozen rule could not tell the two apart**
+(`/challenge-pr` on #477 round 2, finding 3; w6b_R also counts w6's recipe twice: without it ρ −0.71).
+**Split as the 2×2** (round 2, finding 1, corrected here): from q, the high rate at 261 alone moves κ
+by −0.044 (R) / −0.088 (3), at 262 alone −0.065 / −0.068, both −0.084 / −0.133 (both orders
+subadditive in κ). On R, κ splits like S (262 more than 261), so R cannot tell "count" from "switch";
+only on order 3 does κ ignore the switch (261 moves κ more, while 262 carries S; the arm with 4× the
+excess is the less calm). The earlier wording, "the calm does not carry the switch", held on order 3
+only. Over 262–264 the arms with 1.58 at 262 are *louder* (κ −0.06 to −0.14 against −0.23 to −0.39),
+in step with the loss staying up at 263. **Noise (round 2, finding 2, corrected):** w6_R and w6b_R's
+‖g‖ differ by ≤ 0.002 through 280 and part after (0.01 at 288, 0.05 at 300; measured here, the review
+quoted 0.09), so κ over 265–272 is fixed by the recipe (the pair's κ differ by < 0.001) and its ±0.02
+differences are not noise; the 0.18 between the pair's S arises
+after κ's window. For (s3′): on this window the calm is close to additive in the high-rate updates, and
+which of 261 or 262 matters more for it flips between orders. **Not established:** cause either way;
+another statistic of the calm (c_g, tr Σ) on these arms (none was logged); ‖g‖ over the S states
+(288–352), where the pair's runs part. **Parked:** none new; (s3′) stays a design question, yours
+(round 2 asks whether it should read ‖g‖ over 288–352).
+
+## C8′ (s1′i) on one page, the 1.58 switch on the third order (closed 2026-12-09)
+
+**Opened and closed 2026-12-09** (Claude's pick under Blocked 226 (e) on the user's "continue from state,
+work for a minimum of 5 hours"; 228 is the user's, 224 unfrozen). Design `design-C8ps1i.md`, trainer
+`c8ps1i_train.py` pushed before any first update (`ecd2f12`); reader `c8ps1i.py`, pins
+`c8ps1i_pins.py`, tests `tests/test_trackC_c8ps1i*.py` pushed before any record (`66f6e14`). Tier 1.
+Lean "switch at 5→6" ≈ 50 % (matched); "superadditive" ≈ 60 % (did not).
+
+**Input.** Four arms, each BKM_3's recipe on the third order (seed 2, `perm_sha256` `f35f66d80f48`),
+1.58 at a set of updates, the peak elsewhere (`Mets_hdd_storage/c8p/s1i`, 43 GPU-min each; the trainer
+at `ecd2f12` for all four); the twin check against BKM_3 passes for each (loss at 257 equal, 256
+shared, 288 different, lr update by update). Records by (n2)'s producer unchanged
+(`data/trackC/c8p/2026-12-09-s1i/arm`, `val`'s first 256 at 280–352); S against BK_3 by `c8ps1`'s count
+at 288–352, τ 9.61e-05; every reading's self-check reproduces (p)'s pinned S for BKd158_3 (S16 5.00).
+S readings `…/s/<arm>/reading.json`: w5_3 `7f27fe3b52e4`, w6_3 `d5043de6e581`, q_3 `b50eb9b4c43b`, sk_3
+`201a20c99542`; the read `…/read.json` `0a0247f090f1`, re-made after CodeRabbit's two reader guards on
+#477 (code `209461c42a1e`; every number equal to the first full read `46bf8d2008bc`, code
+`567a70229cd5`, kept beside as `read.code567a70229cd5.json`; the R_sw-only first version `282c9708bbf8`).
+Re-run: `bash Mets_hdd_storage/c8p/s1i_train.sh <arms>`, `s1i_records.sh <arms>`, then `python -m
+trackC_writeup.c8ps1i read --out $METS_DATA/trackC/c8p/2026-12-09-s1i` (CPU, seconds).
+
+| 1.58 at (order 3) | updates | S per item (95 %) | per state 288 / 304 / 320 / 352 | items > 0 | S / S16 (order R's) | loss / ‖g‖ at 263 |
+|---|---|---|---|---|---|---|
+| q_3: 257–260 | 4 | 0.14 [0.04, 0.23] | 0.09 / −0.02 / 0.02 / 0.04 | 14 % | 0.027 (0.032) | 7.53 / 2.76 |
+| w5_3: 257–261 | 5 | 0.24 [0.12, 0.38] | 0.12 / 0.00 / 0.06 / 0.06 | 18 % | 0.048 (0.057) | 7.51 / 2.55 |
+| **sk_3: 257–260, 262** | 5 | **1.03** [0.83, 1.23] | 0.63 / 0.09 / 0.13 / 0.18 | 53 % | 0.205 (0.139) | 7.87 / 4.22 |
+| **w6_3: 257–262** | 6 | **1.03** [0.82, 1.25] | 0.52 / 0.06 / 0.23 / 0.23 | 50 % | 0.205 (0.291) | 7.86 / 4.53 |
+| BKd158_3 ((p)): 257–272 | 16 | 5.00 | | | 1 | |
+
+The twin BK_3 at 263: 6.39 / 2.96. sk_3 and w6_3 share their mean by coincidence (263 / 256 each;
+checkpoints differ, 64 % of items equal, items correlate 0.89).
+
+**R_sw: "switch at 5→6"** (S5 0.24 ≤ 0.75, ratio 4.24 ≥ 2.5, paired S6 − S5 +0.78 [0.65, 0.93]). **R_2x2:
+"additive"**, the CI's high end +0.004 (read by its frozen rule; on the edge):
+
+| | 262 at the peak | 262 at 1.58 |
+|---|---|---|
+| **261 at the peak** | 0.14 (q_3) [order R 0.18] | 1.03 (sk_3) [0.78] |
+| **261 at 1.58** | 0.24 (w5_3) [0.32] | 1.03 (w6_3) [1.63] |
+
+Main effects from the corner +0.11 [0.04, 0.18] at 261, +0.89 [0.75, 1.04] at 262 (difference +0.79
+[0.66, 0.91]); I −0.11 [−0.22, +0.004] (order R +0.71). 262 alone contributes more than 261 alone on
+both orders (CodeRabbit on #477). On ln S, sk sits at w6 (fraction 1.0 of the way
+from w5; order R 0.55).
+
+**What it established (tier 1, one run per arm, two orders):** the switch-on between the 5th and 6th
+update at 1.58 replicates on a second order (×4.2 against ×5.1), at a similar scale (S6 / S16 0.21
+against 0.29). The switch needs the high rate at 262, the update after the second loss spike at 261,
+on both orders; 262 alone suffices on order 3 (main effect 0.89 of 1.03), not on R (0.60 of 1.45–1.63,
+≈ 41 %). What differs is 261's role given 262: on R the high rate at 261 more than doubles the excess
+when 262 is also high (w6 − sk 0.85); on order 3 it adds less than ≈ 0.35 (0.00 over items, [−0.10,
+0.10]). **Error bars (`/challenge-pr` on #477, finding 1):** those item CIs leave out run noise; against
+R's one re-run pair (−0.18 at w6, so ≈ 0.18 on a two-run contrast), the orders' 261-given-262 effects
+differ by ≈ 2.9–3.3σ, a rough figure from one pair. R_2x2's "additive" and "R's superadditivity does
+not replicate" stand on the item CIs alone. Post hoc, the loss staying up at 263 tracks
+the excess on order 3 (sk and w6 up; q and w5 down) but not on R (sk's loss up, its excess halfway),
+so the logged loss is not a reliable proxy for the excess across orders. **Not established:** run
+noise on order 3 (one run per arm; on R a re-run moved S by 11 % at 6); why 261 matters on one order
+only; a third order; other factors and timings; anything about the homes (no patching).
+
+**Parked:** **(s1′i′) a same-recipe re-run of w6_3 on order 3** (why: run noise on this order, the 3σ
+above made direct / cost ≈ 50 GPU-min / could turn "the orders differ in 261's role" into a measured
+contrast or remove it). Proposed and launched after the close, then **stopped at update 260 as past
+the four-arm budget** (`/challenge-pr` on #477, finding 3; the design's addendum): **Blocked 229**,
+yours. Blocked 228 stands (patch w6b?); this unit bears on it only as context.
+
+**Defects closed:** #476's parked trainer defects (`c8_trainlog.py`): the torn last log line is
+truncated before a segment is appended, its bytes recorded in the segment line (none dropped in
+these four runs); the resume state names its arm and is refused under another. The earlier trainers
+are untouched (their records name their code); the guards apply to `c8ps1i_train.py` onward.
 
 ## C8′ (s2⁸) on one page, the window's switch: count or position (closed 2026-12-09)
 

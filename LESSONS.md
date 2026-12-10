@@ -2592,6 +2592,14 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   used) the same rule prints "update 262". The design's own Worth challenging 2 had named the midpoint as a
   convention. Rule: **a rule choosing between two point hypotheses has a "between" outcome when the CI
   excludes both, and its midpoint's scale is the one the rest of the design uses**.
+- 2026-12-09, C8′ (s2⁹) (`/challenge-pr` on #477 round 2, finding 3): R_cs ranked κ against S over ten
+  arms that differ mostly in window length, so it could not tell "the calm goes with the excess" from
+  "the calm goes with the count" (κ ranks with the count at −0.788, with S at −0.790); the reading
+  that mattered, the count-matched sk/w5 contrast, was a beside. The third frozen label in a row
+  ((s2⁸), (s1′i), (s2⁹)) decided by a reading added after it. Rule: **before freezing a label on a
+  correlation across arms, compute the same rank statistic against each confound the arms share
+  (here the count of high-rate updates); if they coincide, the frozen statistic is the contrast that
+  holds the confound fixed.**
 
 ## 7. Literature found after the construction was built
 
@@ -2968,6 +2976,13 @@ the row from the newest-modified transcript and check its first timestamp is thi
 If another session wrote last (CodeRabbit on #472), pick the transcript that holds a commit hash this
 session just made: `grep -l <hash> ~/.claude/projects/<project>/*.jsonl`.
 
+**Instance, 2026-12-09 ((s1′i), #477): one ROADMAP line read whole to anchor an edit.** `docs/ROADMAP.md`
+§10 item 45 is a single line of ≈ 9k words; appending (s1′i)'s close to it, Claude read that line with
+the Read tool (the Edit tool needs a prior Read) and paid for all of it. Rule: **find the anchor with
+`grep -o '.\{0,60\}<anchor>.\{0,20\}'` (bounded optional context, so an anchor near a line's end is
+found; CodeRabbit on #477), Read a short neighbouring line to satisfy the Edit tool, then Edit
+on the anchor**; never Read a line longer than the edit needs.
+
 ## 10. Tangents: interesting findings that hijack the plan
 
 **What happens.** A planned line item turns up something unplanned and
@@ -3000,6 +3015,13 @@ idea goes into `docs/ROADMAP.md` (`CLAUDE.md` "Phases and tests"). Status: 📋.
   (expected Lanczos nodes in the window, 1.3–3.7 against a gate of 10). `/challenge-pr` round 3.
   Rule: **a Parked item conditioned on the user's open question stays parked until the user answers;
   a gate on a count is computed from what is already stored before the run is costed.**
+- 2026-12-09, #477, C8′ (s1′i): the unit closed at its four-arm budget, then Claude wrote a fifth
+  arm (a re-run, its own PR's "Worth challenging" item) into the trainer's table and launched it
+  before `/challenge-pr` returned; the review caught both the budget overrun and the trainer's code
+  hash moving off the one the four arms' records name. Stopped at update 260, code reverted
+  (Blocked 229). #476's w6b differed: a review asked for it. Rule: **an arm the author thinks of
+  after a unit closes is a Parked item until the user extends the budget, however cheap; and an
+  edit to a trainer whose arms are already read goes in a new file, never its table.**
 
 ## 11. The author's own review cannot see what the author believes
 
