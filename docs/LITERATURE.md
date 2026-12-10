@@ -117,6 +117,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | C5 | `trackC_writeup/lit-C5.md` | Scan 2026-10-23, before C5's design froze (M2, massive-activation coordinates projected out) |
 | C7 | `trackC_writeup/lit-C7.md` | Scan 2026-11-09, before C7 (i)'s design froze (Isobe et al.'s depth profile on 410m) |
 | C9 | `trackC_writeup/lit-C9.md` | Scan 2026-11-25: does the developmental order hold across models and seeds |
+| C10 | `trackC_writeup/lit-C10.md` | Scan 2026-12-10: what turns the heads' operator repulsive; no per-checkpoint OV-sign series found |
 | S1 | `trackS_subspace/lit-S1.md` | Scan 2026-10-20, before S1's design froze (the shared-subspace atlas) |
 | S2 | `trackS_subspace/lit-S2.md` | Scan 2026-10-21, before S2's design froze (what rotation does) |
 | S4 | `trackS_subspace/lit-S4.md` | Scan 2026-11-08, literature and inventory before S4's design |
