@@ -739,3 +739,7 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
+
+## Last closed, moved 2026-12-10 16:05 (verbatim, STATE's "Last closed" after C10 U2)
+
+**S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125)
