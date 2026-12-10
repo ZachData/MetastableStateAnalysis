@@ -127,3 +127,58 @@ itself, no step separates.
 flat arms' rise is the schedule's (one init, one order per pair, two pairs on the full window).
 (d) is paired by construction, so it is not U1's unpaired readability rule (L3 stays "unread"; 231 (b)
 is the user's).
+
+## U3 (proposed): what the turn does, by undoing it (Blocked 231 (c); the freeze is Blocked 233, the user's)
+
+**Drafted 2026-12-10 13:10** on the user's "continue from state", after U2 closed. **Proposed, not frozen**:
+the decisions below (D1–D5) are the user's (Blocked 233), and nothing is run on GPU until they are taken.
+Built before the freeze, needing no decision: the sympy check `tools/math_checks/c10_flip.py` (4 of 4) and
+the weights-only edit sizes `trackC_writeup/c10_u3.py sizes` (`data/trackC/c10/2026-12-10-u3-sizes/
+sizes.json`, sha256 `9c07bc8980cd`). Scan: `lit-C10.md` "U3". Tier 1.
+
+**The question (C10's "what does it achieve").** On 410m every head's OV turns repulsive by 1000 (U1:
+median E2 0 at 1000–2000) while the induction members form in (512, 4000] and the energy break sits at
+128–512. If each head's operator is made attractive again, with its rotation and its magnitudes kept, does
+in-context copying survive, and does the energy break move?
+
+**The arm, t (the turn undone; D1 (a)).** Per head, K = O V in an orthonormal basis U of col(O) + row(V)
+(2k dims; S2's frame); its real Schur form there; each block with Re λ < 0 has its real part flipped
+(imaginary part, so the rotation, kept; math check facts 1–2); K′ = U Q T′ Qᵀ Uᵀ, carried by S2's rank-2k
+hook. Read back, every head's E2 is 1 at every step measured. **Its size** (‖K′ − K‖ / ‖K‖, median over
+384 heads, q90): 512: 0.33 (0.37); 1000: 0.67 (0.81); 2000: 0.75 (1.13); 4000: 0.55 (1.07); 143000:
+0.26 (0.75). That is S2's arm (a)'s scale (0.66–0.71), so S2's doubly matched controls apply as built.
+**Rejected, measured:** writing the flip into W_O (W_O ← O E′ E⁻¹, math check fact 3) edits K by a median
+2.2–13 ‖K‖ and up to 6300 ‖K‖ (E's condition number reaches 10⁵), which would test the blow-up rather
+than the sign.
+
+**Readouts (S2's, unchanged):** G, the repeat gain on 7d's 16 repeated random sequences (copying); V, the
+energy break's violations on v1's 7 prompts; D, displacement; beside, v1 NLL and the four 7d members'
+induction scores. **Steps:** 1000, 2000, 4000, 143000 (turned); 512 beside (half turned, median 0.09).
+**Controls:** S2's 40 doubly matched draws per step (same ‖K′ − K‖ and ‖K′‖ per head, random in the
+arm's span) and the gain arm (K := c K); S2's labeller (lower / higher than every control, beyond the gain
+arm). **Readings (proposed, D3):** per step, G "survives / weakened / lost" by S2's R2 rule; V's label
+by S2's R1 rule, read as description (no prediction is placed for V's direction).
+
+**Known answers (each refuses):** the hook at the identity core reproduces the model (S2's G0); every
+head's read-back E2 under t is 1 (to 1e-9) and its imaginary parts are kept; one control's two norms
+equal the arm's (1e-6).
+
+**Budget and exit (proposed, D5):** 1 unit + close-out, GPU (≈ 43 configurations × 5 steps × 23 inputs
+on 410m: under an hour on the 3080, after S4′ U2's queue frees it). Exit: every cell labelled or refused
+by a known answer.
+
+| D | options | recommendation |
+|---|---|---|
+| D1 the edit | (a) t, the residual-metric Schur flip of every head (above); (b) a whole-head swap across arms on 70m (F's OV into A0 at 1000, A0′'s beside as the order-only control): measured 1.5–1.7 ‖K‖ against 0.24–0.48, so it replaces the operator, not the sign; (c) a transplant across time on 410m (each head's step-128 OV at 1000–4000; S2 ran this at 512–143000 as the one OV-only edit with a known destination: it halved V at 512 and 1000, left 29–61 violations, and raised V at 2000) | **(a)**: the only one that changes the sign alone; (c) is S2's, already read |
+| D2 which heads | (a) all 384; (b) the four 7d induction members only, against 4 random other heads (40 draws); (c) both | **(c)**: (a) asks about the population, (b) about the members the question names |
+| D3 readings | (a) S2's rules as above; (b) a placed lean first ("G survives the flip at ≥ 3 of 4 steps"), registered tier 1 | **(a)**: no prior to place a lean on; the scan found no flip experiment |
+| D4 the model | (a) 410m seed 0 (the turn is complete, S2's harness built for it); (b) also 160m seed 0 (near-complete, reverses late, U2) | **(a)**, (b) as a later unit if (a) reads something |
+| D5 budget | (a) 1 unit + close-out; (b) 2 units (D2 (c) split) | **(a)** |
+
+**Not established by design:** that the turn *caused* copying (the flip undoes a state, not its history);
+anything on 70m (the turn is shallow there); a minimal edit (the flip changes every repulsive block, not
+the least needed).
+
+**Worth challenging:** the flip overshoots to E2 = 1 rather than back to the init's ½. A "half flip"
+(flip until E2 = ½, by energy) would sit at the init's level but needs an ordering rule for which blocks;
+I chose the full flip because it is unique.

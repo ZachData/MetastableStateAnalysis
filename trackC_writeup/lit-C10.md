@@ -17,3 +17,21 @@ OV spectrum across training checkpoints of a language model. Earlier scans that 
 **What it changes:** nothing in the frozen statistic. It names one prior lean (sign structure set early
 and kept) that L3 would contradict if the date moves with the schedule. No paper found reads the turn's
 depth across model sizes or seeds, so L1 and L2 are not anticipated by anything found.
+
+## U3 (the turn's function), 2026-12-10, before its design freezes
+
+Three standard web searches (OV patching across checkpoints and induction; flipping an OV eigenvalue's
+sign and in-context learning; weight transplants between checkpoints). Listing level: abstracts and
+search summaries, not full texts.
+
+| source | what it says | bearing on U3 |
+|---|---|---|
+| ACL / EMNLP 2026 Findings (`aclanthology.org/2026.findings-emnlp.2052`), listing | heads selected at the final checkpoint have their mature parameters transplanted into an early checkpoint of Pythia 160M / 410M / 1B; this recovers 35–68 % of a forced-choice gain (name-suppression heads, not induction) | the nearest design: a whole-head transplant across time. U3's flip changes only the sign of each head's real spectrum, which a transplant cannot isolate (it moves norm and directions too; c10_u3 `sizes`: a whole-OV swap F → A0 is 1.5–1.7 ‖K‖) |
+| Singh et al. 2404.07129 | clamping activations through training separates three subcircuits behind induction's phase change | causal reads during training; U3 edits a trained checkpoint, not training |
+| 2601.21996 (mechanistic data attribution), listing | removing ≤ 10 % of high-influence samples hinders induction heads' emergence in Pythia | data, not weights; not U3's lever |
+| 2503.12734 (again) | OV and KQ signs match within each head in a multi-head ICL toy | the only sign-structure statement; no intervention |
+| 2410.17438, listing | an eigenvalue score flags negative-copying heads in an affine-recurrence toy | a diagnostic, no edit |
+
+**What it changes:** nothing found flips the real part of a head's OV spectrum and reads copying or the
+energy break; the arm is new as far as these searches go. The transplant paper is the alternative design
+(swap whole heads across time), and U3's D1 lists it.
