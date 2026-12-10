@@ -147,6 +147,15 @@ in-context copying survive, and does the energy break move?
 hook. Read back, every head's E2 is 1 at every step measured. **Its size** (‖K′ − K‖ / ‖K‖, median over
 384 heads, q90): 512: 0.33 (0.37); 1000: 0.67 (0.81); 2000: 0.75 (1.13); 4000: 0.55 (1.07); 143000:
 0.26 (0.75). That is S2's arm (a)'s scale (0.66–0.71), so S2's doubly matched controls apply as built.
+**Not unique (`/challenge-pr` round 2 on #479, finding 2; measured 14:47, `c10_u3.py order`, `order.json`
+sha256 `e655bfcb5fa0`, code `4f60f87f9c75`):** a real Schur form is not unique for a non-normal T, and the
+edit depends on the block order. Between Re-λ-negative-first ('lhp') and positive-first ('rhp') the edit
+moves by a median 0.48 of its own size at 512 (q90 0.61), 0.0 at 1000 and 2000 (most heads entirely
+repulsive; q90 0.42, 0.57), 0.15 at 4000 and 0.55 at 143000 (q90 0.99); read-back E2 is 1 under every
+order. The basis-free alternative, **t-eig**: T = Q Λ Q⁻¹, each Re λ < 0 flipped, T′ = Q Λ′ Q⁻¹ (the
+spectral-projector flip T − 2 Σ Re λ P_λ; S2's (b-eig) is built the same way), is defined on every head
+(cond(Q) median 70–79, max 5.8e3) and larger: median 0.47, 0.78, 0.85, 0.69, 0.42 of ‖K‖ at the five
+steps (q90 0.52–1.18), and 0.53–1.04 of the Schur edit's size away from 'lhp'. So D1 (a) needs its form.
 **Rejected, measured:** writing the flip into W_O (W_O ← O E′ E⁻¹, math check fact 3) edits K by a median
 2.2–13 ‖K‖ and up to 6300 ‖K‖ (E's condition number reaches 10⁵), which would test the blow-up rather
 than the sign.
@@ -179,7 +188,7 @@ by a known answer.
 
 | D | options | recommendation |
 |---|---|---|
-| D1 the edit | (a) t, the residual-metric Schur flip of every head (above); (b) a whole-head swap across arms on 70m (F's OV into A0 at 1000, A0′'s beside as the order-only control): measured 1.5–1.7 ‖K‖ against 0.24–0.48, so it replaces the operator, not the sign; (c) a transplant across time on 410m (each head's step-128 OV at 1000–4000; S2 ran this at 512–143000 as the one OV-only edit with a known destination: it halved V at 512 and 1000, left 29–61 violations, and raised V at 2000) | **(a)**: the only one that changes the sign alone; (c) is S2's, already read |
+| D1 the edit | (a) t, the residual-metric Schur flip of every head (above); (b) a whole-head swap across arms on 70m (F's OV into A0 at 1000, A0′'s beside as the order-only control): measured 1.5–1.7 ‖K‖ against 0.24–0.48, so it replaces the operator, not the sign; (c) a transplant across time on 410m (each head's step-128 OV at 1000–4000; S2 ran this at 512–143000 as the one OV-only edit with a known destination: it halved V at 512 and 1000, left 29–61 violations, and raised V at 2000) | **(a)**: the only one that changes the sign alone; (c) is S2's, already read. **D1's form** (finding 2 above): (a-eig) the basis-free spectral flip; (a-lhp) the Schur flip with Re λ < 0 blocks first (its edited span is then the repulsive invariant subspace, but the order inside that block stays arbitrary); (a-both) one as the arm, the other beside. **Recommend (a-eig)**: the only form whose edit is a function of K alone |
 | D2 which heads | (a) all 384; (b) the four 7d induction members only, against 4 random other heads (40 draws); (c) both | **(c)**: (a) asks about the population, (b) about the members the question names |
 | D3 readings | (a) S2's rules as above; (b) a placed lean first ("G survives the flip at ≥ 3 of 4 steps"), registered tier 1 | **(a)**: no prior to place a lean on; the scan found no flip experiment |
 | D4 the model | (a) 410m seed 0 (the turn is complete, S2's harness built for it); (b) also 160m seed 0 (near-complete, reverses late, U2) | **(a)**, (b) as a later unit if (a) reads something |

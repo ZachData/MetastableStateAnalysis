@@ -45,3 +45,15 @@ def test_arm_t_in_s2_frame():
     assert u._e2(np.linalg.eigvals(U.T @ Kp @ U)) == pytest.approx(1.0)
     assert np.allclose(np.sort(np.abs(ev.imag)), np.sort(np.abs(ev2.imag)))
     assert np.allclose(np.sort(np.abs(ev)), np.sort(np.abs(ev2)))
+
+
+def test_arm_t_eig_flips_real_parts_keeps_imag():
+    from trackS_subspace.s2 import head_frame
+    rng = np.random.default_rng(5)
+    f = head_frame(rng.standard_normal((32, 4)), rng.standard_normal((4, 32)), np.abs(rng.standard_normal(32)) + 0.5)
+    Ke, cond, resid = u.arm_t_eig(f)
+    U = np.linalg.qr(f["Bq"])[0]
+    ev, ev2 = np.linalg.eigvals(U.T @ f["K"] @ U), np.linalg.eigvals(U.T @ Ke @ U)
+    assert resid < 1e-10 and np.isfinite(cond)
+    assert np.allclose(np.sort(np.abs(ev.real)), np.sort(ev2.real), atol=1e-9)
+    assert np.allclose(np.sort(np.abs(ev.imag)), np.sort(np.abs(ev2.imag)), atol=1e-9)

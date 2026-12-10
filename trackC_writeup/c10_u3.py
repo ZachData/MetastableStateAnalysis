@@ -91,7 +91,7 @@ def fro_diff(O1, V1, O2, V2) -> float:
     return fro_OAV(O, np.eye(O.shape[1]), V)
 
 
-def arm_t(f: Dict[str, np.ndarray]):
+def arm_t(f: Dict[str, np.ndarray], sort=None):
     """The arm t in S2's frame (`s2.head_frame`: centred W_O, γ-scaled W_V), parallel to `s2.arm_b_schur`:
     T = K's restriction to col(B) = V S Vᵀ (real Schur); every block with Re λ < 0 has its real part
     flipped (S′); K′ = K + U V (S′ − S) Vᵀ Uᵀ, of size ‖S′ − S‖. Returns (K′, S's eigenvalues, S′'s)."""
@@ -99,7 +99,10 @@ def arm_t(f: Dict[str, np.ndarray]):
     from trackS_subspace.s2 import schur_blocks
     U, R = np.linalg.qr(f["Bq"])
     T = R @ f["Cq"].T @ U
-    S, V = sla.schur(T, output="real")
+    if sort is None:
+        S, V = sla.schur(T, output="real")
+    else:
+        S, V, _ = sla.schur(T, output="real", sort=sort)
     S2 = S.copy()
     for i, m in schur_blocks(S):
         if S[i, i] < 0:
@@ -149,6 +152,56 @@ def harness(a) -> dict:
     res["rel_medians"] = [res["steps"][str(s)]["rel_median"] for s in FLIP_STEPS]
     write_record(OUT / "harness.json", res, require=["rel_medians"])
     print("pass", res["pass"], worst)
+    return res
+
+
+def arm_t_eig(f: Dict[str, np.ndarray]):
+    """The basis-free alternative: T = Q Λ Q⁻¹ on col(B); every λ with Re λ < 0 becomes −Re λ + i Im λ;
+    T′ = Q Λ′ Q⁻¹ (the spectral-projector flip, T − 2 Σ Re λ P_λ). Returns (K′, cond(Q), real-part residue)."""
+    U, R = np.linalg.qr(f["Bq"])
+    T = R @ f["Cq"].T @ U
+    lam, Q = np.linalg.eig(T)
+    lam2 = np.where(lam.real < 0, -lam.real + 1j * lam.imag, lam)
+    T2 = Q @ np.diag(lam2) @ np.linalg.inv(Q)
+    resid = float(np.abs(T2.imag).max() / max(np.abs(T2.real).max(), 1e-300))
+    return f["K"] + U @ (T2.real - T) @ U.T, float(np.linalg.cond(Q)), resid
+
+
+def order_spread(a) -> dict:
+    """`/challenge-pr` round 2 on #479, finding 2: arm t's edit depends on the real Schur form's block
+    order when T is non-normal. Per head, the edit under LAPACK's default order, under 'lhp' (Re λ < 0
+    first: the edited span is then the negative invariant subspace) and under 'rhp'; the spread is
+    ‖K′_x − K′_y‖ / ‖K′_x − K‖ (x the default). Weights only, 410m seed 0, S2's frame."""
+    from core.records import write_record
+    from trackS_subspace import s2
+    res = {"code": code_sha(), "design": "trackC_writeup/design-C10.md 'U3 (proposed)', D1 (a)", "steps": {}}
+    for s in FLIP_STEPS:
+        heads = s2.Heads(s2.load_cpu(s))
+        lhp, rhp, l_vs_r, e2, eig_rel, eig_vs_lhp, conds = [], [], [], [], [], [], []
+        for l, h, f in heads.each():
+            K = f["K"]
+            Kd = arm_t(f)[0]
+            Kl, U, _, _ = arm_t(f, "lhp")
+            Kr = arm_t(f, "rhp")[0]
+            n = np.linalg.norm(Kd - K)
+            if n == 0:
+                continue
+            lhp.append(float(np.linalg.norm(Kl - Kd) / n))
+            rhp.append(float(np.linalg.norm(Kr - Kd) / n))
+            l_vs_r.append(float(np.linalg.norm(Kl - Kr) / n))
+            e2.append(_e2(np.linalg.eigvals(U.T @ Kl @ U)))
+            Ke, cq, _ = arm_t_eig(f)
+            eig_rel.append(float(np.linalg.norm(Ke - K) / np.linalg.norm(K)))
+            eig_vs_lhp.append(float(np.linalg.norm(Ke - Kl) / n))
+            conds.append(cq)
+        q = lambda x: {"median": float(np.median(x)), "q90": float(np.quantile(x, 0.9)), "max": float(np.max(x))}
+        res["steps"][str(s)] = {"n_heads_edited": len(lhp), "default_vs_lhp": q(lhp), "default_vs_rhp": q(rhp),
+                                "lhp_vs_rhp": q(l_vs_r), "e2_readback_min_lhp": float(min(e2)),
+                                "schur_rel_median": float(np.median([np.linalg.norm(arm_t(f)[0] - f["K"]) / np.linalg.norm(f["K"]) for _, _, f in heads.each()])),
+                                "eig_rel": q(eig_rel), "eig_vs_lhp": q(eig_vs_lhp), "eig_cond": q(conds)}
+        print(s, json.dumps(res["steps"][str(s)]), flush=True)
+    res["median_lhp_vs_rhp"] = [res["steps"][str(s)]["lhp_vs_rhp"]["median"] for s in FLIP_STEPS]
+    write_record(OUT / "order.json", res, require=["median_lhp_vs_rhp"])
     return res
 
 
@@ -209,10 +262,10 @@ def sizes(a) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("cmd", choices=("sizes", "harness"))
+    ap.add_argument("cmd", choices=("sizes", "harness", "order"))
     ap.add_argument("--flip-only", action="store_true")
     a = ap.parse_args(argv)
-    {"sizes": sizes, "harness": harness}[a.cmd](a)
+    {"sizes": sizes, "harness": harness, "order": order_spread}[a.cmd](a)
     return 0
 
 

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 14:35 (your "continue from state for at least the next 5 hours", from 12:15: S4′ U2 launched, Tu4 plain s0 read (no induction rise); C10 U2 closed; U3's harness; (s3d) designed, queued. **Overwrite this line.**)
+**Last updated:** 2026-12-10 14:50 (your "continue from state for at least the next 5 hours", from 12:15: S4′ U2 launched, Tu4 plain s0 read (no induction rise); C10 U2 closed; U3's harness; (s3d) designed, queued. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **S4′ U2 training** (launched 12:16, 11 runs × ≈ 1.5 h on the 3080, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** behind it (`queue_u2_read.sh`, waits for each `done.json`; then `q2`, `q5`). Re-runnable (`status-S.md` "S4′ unit 2"). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
-| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 U3 once you freeze it (Blocked 233; its weights-only known answers already pass); **(s3d)** replay, ≈ 30 GPU-min, waits detached for S4′'s queue to end (≈ 05:00 12-11; beside it, it ran out of memory; `design-C8ps3d.md`) |
+| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 U3 once you freeze it (Blocked 233; its weights-only known answers already pass); **(s3d)** replay, ≈ 30 GPU-min, waits detached for S4′'s queue to end (≈ 05:00 12-11; OOM beside it) |
 | Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ again at 143000 on 7/10, 9/10 seeds; not the same heads), on 410m no seed back above ½ (8 not separated, 2 below); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126; revised after #479's review); **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -43,8 +43,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **drafted as C10 U3 (proposed; freeze is 233)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
-- 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric Schur flip on 410m / (b) whole-head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
-- 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (peak 0.066) as "no rise"; Q5′, U3's Qc′ lean on it (`status-S.md` Parked). (a) keep; (b) read the 2×-init clause beside. **Recommend (b).**
+- 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
+- 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise"; Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended (C8′ (s3d), designed and pushed; confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 
 ## Open PRs and branches

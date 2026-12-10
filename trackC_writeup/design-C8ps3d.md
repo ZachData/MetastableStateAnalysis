@@ -15,6 +15,9 @@ set the turned direction, and does XA's step come back to E's as m decays (β₁
 
 ## Runs (≈ 30 GPU-min, beside S4′ U2's queue on the 3080)
 
+Launcher (fixed after `/challenge-pr` round 2 on #479, finding 1): it waits for both S4′ queue scripts, the
+reader's included, so it cannot start in the reader's up-to-120 s gap before the last run's cells.
+
 GPU sharing (revised 14:15, before any update: S4′'s Tu4 reader cells take ≈ 60 of a run's 90 min and
 ≈ 4 GB, so no window inside a run was long enough): launched when no S4′ reader cells run, with S4′'s
 trainer paused (SIGSTOP) for the replay and resumed on the launcher's exit (a trap), so no run boundary
@@ -75,7 +78,8 @@ XA's step against the path that made its Adam state; B4 = the same for E. A whol
 
 - **"Momentum-led"** iff c_Xm(257) > c_XE(257) and c_Xm(257) > c_Em(257): XA's first step points more along
   288's carried direction than along E's step, and more than E's own step does.
-- **"Recovering"** iff the mean of c_XE over 269–272 exceeds the mean over 257–260 by more than 0.1.
+- **"Recovering"** iff the mean of c_XE over 269–272 exceeds the mean over 257–260 by more than 0.1 (placed,
+  not calibrated: no per-update re-run noise exists for it; K2's re-run gap bounds only the endpoint).
 - **Caveat, written before the run:** at 257 Adam's numerator is 0.9 · m₂₈₈ + 0.1 · g, so c_Xm(257) is
   high nearly by construction (unless g's term dominates after bias correction); "momentum-led" is close
   to guaranteed, and the informative half is c_XE's course over 257–272 and c_Xm's decay against 0.9ᵘ.

@@ -35,7 +35,7 @@ STORED = {"RE": HDD / "p" / "BKd158_3", "RX": HDD / "s3v" / "XA_3"}
 START_AS = {"RE": "T288_3", "RX": "XA_3"}      # c8ps3v_train._start_state's run: T288_3 = A0's 256 + B_K's 256
 FIRST, LAST, FACTOR = 257, 272, 1.58
 K1_TOL, K2_TOL, K3_TOL, C272_STORED = 1e-6, 0.01, 0.03, 0.646   # K2: 10× E's stored re-run gap (design)
-RECOVER = 0.1
+RECOVER = 0.1                                  # placed, not calibrated (design)
 FREE_MIN_GB, MEM_FRACTION = 3.5, float(os.environ.get("S3D_MEM_FRACTION", "0.36"))   # 3.5: refused at 4.5 with 3.8 free (14:25)
 
 
@@ -155,7 +155,7 @@ def replay(run: str, a, d288_out: Optional[list] = None) -> Dict:
         w0 = w1
         losses.append(r["loss"])
         print(json.dumps({"run": run, "step": s, "wall_s": round(time.time() - t0)}), flush=True)
-    out = {"deltas": deltas, "losses": losses, "w256": w256, "w272": w0.cpu().numpy(), "names": names,
+    out = {"n_micro": n_micro(rec), "deltas": deltas, "losses": losses, "w256": w256, "w272": w0.cpu().numpy(), "names": names,
            "sizes": sizes, "swap": swap.get("swap")}
     del model, opt, fwd
     torch.cuda.empty_cache()
@@ -202,7 +202,7 @@ def run(a) -> int:
                           and k3["err"] <= K3_TOL)}
     lab = label(rows[0]["c_Xm"], rows[0]["c_XE"], rows[0]["c_Em"], [r["c_XE"] for r in rows])
     res = {"design": "trackC_writeup/design-C8ps3d.md", "code": code_sha(), "known": known,
-           "n_micro": int(os.environ.get("S3D_N_MICRO", 512)), "mem_fraction": MEM_FRACTION,
+           "n_micro": {"RE": E["n_micro"], "RX": X["n_micro"]}, "mem_fraction": MEM_FRACTION,
            "reading": lab if known["pass"] else {"label": "refused: a known answer failed"},
            "per_update": rows, "c_XE": [r["c_XE"] for r in rows], "swap": X["swap"],
            "losses": {"RE": E["losses"], "RX": X["losses"]}}
