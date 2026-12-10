@@ -9,7 +9,9 @@ saved but the record. Pushed, with its tests, before any update.
     METS_DATA=<main>/data python -m trackC_writeup.c8ps3d_replay run     # ≈ 30 GPU-min beside S4′ U2
 
 GPU sharing: refuses to start below ``FREE_MIN_GB`` free on the device and caps its own memory at
-``MEM_FRACTION``, so an out-of-memory error lands here, not in S4′ U2's queue.
+``MEM_FRACTION`` (env ``S3D_MEM_FRACTION``), so an out-of-memory error lands here, not in S4′ U2's queue.
+Its launcher (`Mets_hdd_storage/c8p/s3d_run.sh`) pauses S4′'s trainer (SIGSTOP) while it runs and
+resumes it on exit, after waiting for no S4′ reader cells to be running.
 """
 from __future__ import annotations
 
@@ -34,7 +36,7 @@ START_AS = {"RE": "T288_3", "RX": "XA_3"}      # c8ps3v_train._start_state's run
 FIRST, LAST, FACTOR = 257, 272, 1.58
 K1_TOL, K2_TOL, K3_TOL, C272_STORED = 1e-6, 0.01, 0.03, 0.646   # K2: 10× E's stored re-run gap (design)
 RECOVER = 0.1
-FREE_MIN_GB, MEM_FRACTION = 4.5, 0.38
+FREE_MIN_GB, MEM_FRACTION = 4.5, float(os.environ.get("S3D_MEM_FRACTION", "0.38"))
 
 
 class C8ps3dRefused(RuntimeError):

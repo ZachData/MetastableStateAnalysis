@@ -15,9 +15,11 @@ set the turned direction, and does XA's step come back to E's as m decays (β₁
 
 ## Runs (≈ 30 GPU-min, beside S4′ U2's queue on the 3080)
 
-GPU sharing: launched only inside one S4′ training run (never across a run boundary, where a new trainer
-allocates), after that run's reader cells end; refuses below 4.5 GB free and caps itself at 0.38 of the
-device, so an out-of-memory error lands in the replay. Both replays run in one process in turn; Δw is
+GPU sharing (revised 14:15, before any update: S4′'s Tu4 reader cells take ≈ 60 of a run's 90 min and
+≈ 4 GB, so no window inside a run was long enough): launched when no S4′ reader cells run, with S4′'s
+trainer paused (SIGSTOP) for the replay and resumed on the launcher's exit (a trap), so no run boundary
+falls inside it; the queue is delayed by the replay's length. Refuses below 4.5 GB free and caps itself
+at 0.5 of the device. Both replays run in one process in turn; Δw is
 kept on the CPU (16 × 2 × 280 MB).
 
 | replay | start | rate | updates | saves |
