@@ -27,15 +27,13 @@ import json
 import re
 import sys
 
-_RUN = r"check\.sh\b"
-# check.sh's own arguments and redirections: no command separator, but `2>&1`, `>&2`, `&>` allowed
-_ARGS = r"(?:\d*>&\d*|&>|[^;&|\n])*"            # redirections first, so `2>&1` is one token
-# check.sh, its arguments, then a single '|'
-_PIPE = re.compile(_RUN + _ARGS + r"\|(?!\|)")
-# check.sh and its arguments; what follows them; and a git commit / push anywhere after
-_AFTER = re.compile(_RUN + _ARGS + r"(.*)", re.S)
+_REDIR = re.compile(r"\d*>&\d*|&>")               # redirections, blanked before matching (`2>&1` is not a `&`)
+# check.sh in command position: at the start, or after a separator or `(`, optionally run by bash/sh
+_RUN = re.compile(r"(?:^|[;&|(\n])\s*(?:bash\s+|sh\s+)?[\w./-]*check\.sh\b")
+_ARGS = r"[^;&|\n]*"                              # its arguments and (blanked) redirections
 _COMMIT = re.compile(r"\bgit\s+(?:commit|push)\b")
 _SET_E = re.compile(r"\bset\s+-[a-z]*e")
+_PIPEFAIL = re.compile(r"\bset\s+(?:-[a-z]*\s+)*-[a-z]*o\s+pipefail\b")   # `set -o pipefail`, `set -euo pipefail`
 
 ADVICE = ("Run it so its status gates the next step: `./scripts/check.sh > \"$CLAUDE_JOB_DIR/tmp/check.log\" "
           "2>&1 && git commit …`, then read the log's tail in a separate call (or add `set -o pipefail`). "
@@ -44,19 +42,24 @@ ADVICE = ("Run it so its status gates the next step: `./scripts/check.sh > \"$CL
 
 def decide(command: str) -> str | None:
     """The refusal message, or None to allow."""
-    if not re.search(_RUN, command):
+    cmd = _REDIR.sub(" ", command)
+    m = _RUN.search(cmd)
+    if not m:
         return None
-    if _PIPE.search(command) and "pipefail" not in command:
-        return "check.sh's output is piped, so the pipe's last command sets the status and a red check reads green. " + ADVICE
-    m = _AFTER.search(command)
-    rest = m.group(1) if m else ""
-    if "pipefail" in command:                     # the pipeline keeps check.sh's status: skip its stages
-        while re.match(r"\s*\|(?!\|)", rest):
+    rest = re.match(_ARGS + r"(.*)", cmd[m.end():], re.S).group(1)
+    if re.match(r"\s*\|(?!\|)", rest):
+        if not _PIPEFAIL.search(command):
+            return ("check.sh's output is piped, so the pipe's last command sets the status and a red "
+                    "check reads green. " + ADVICE)
+        while re.match(r"\s*\|(?!\|)", rest):          # pipefail: the pipeline keeps check.sh's status
             rest = re.sub(r"^\s*\|" + _ARGS, "", rest, count=1)
-    if m and _COMMIT.search(rest) and not rest.lstrip().startswith("&&") \
-            and not _SET_E.search(command):
-        return ("a git commit/push follows check.sh without `&&` right after it, so the commit runs "
-                "whatever the check said. " + ADVICE)
+    c = _COMMIT.search(rest)
+    if c and not _SET_E.search(command):
+        before = rest[:c.start()]
+        # the commit must sit in check.sh's own && chain: && right after it, no ; newline || between
+        if not before.lstrip().startswith("&&") or re.search(r";|\n|\|\|", before):
+            return ("a git commit/push follows check.sh outside an `&&` chain starting at check.sh, so "
+                    "the commit runs whatever the check said. " + ADVICE)
     return None
 
 

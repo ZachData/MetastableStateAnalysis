@@ -223,25 +223,28 @@ def known_planted(seed: int = SEED) -> dict:
 def known(out: Path = OUT) -> dict:
     res = {"planted": known_planted()}
     prod = {}
+    # the steps C9 U2a stored (C4's 28-step GRID has no 3500; Pythia's 18): a missing one refuses
+    expect = {"A0": tuple(x for x in C4_GRID if x != 3500), "A0p": tuple(x for x in C4_GRID if x != 3500),
+              "pythia-410m": POLY}
     for run, c9 in (("A0", "A0"), ("A0p", "A0p"), ("pythia-410m", "410m")):
         worst, n = 0.0, 0
-        for s in RUNS[run]["grid"]:
+        for s in expect[run]:
             f9 = C9W / c9 / f"step{s}.json"
             if not f9.exists():
-                continue
+                raise C10Refused(f"known answer 1: C9's {f9} is missing")
             a = np.ravel(json.loads(f9.read_text())["e2"])
             b = np.ravel(json.loads((out / "e2" / run / f"step{s}.json").read_text())["e2"])
             if a.shape != b.shape:
                 raise C10Refused(f"{run} step {s}: {b.shape} heads, C9 {a.shape}")
             worst, n = max(worst, float(np.max(np.abs(a - b)))), n + 1
-        prod[run] = {"steps_compared": n, "max_abs_diff": worst, "pass": n > 0 and worst <= 1e-12}
+        prod[run] = {"steps_compared": n, "max_abs_diff": worst, "pass": n == len(expect[run]) and worst <= 1e-12}
     res["producer"] = prod
     E = load_e2("pythia-410m", out)
     g = list(RUNS["pythia-410m"]["grid"])
     m = {s: float(np.median(E[:, g.index(s)])) for s in (128, 256, 512, 1000)}
     z1000 = float(np.mean(E[:, g.index(1000)] == 0.0))
     # PROJECT.md §3.12 A's three-decimal row (amended after the first run: the ROADMAP's two-digit
-    # "0.39" is 0.385 rounded half-up, which Python's round() gives as 0.38; design-C10.md, known answer 3)
+    # "0.39" is a double rounding, 0.3846 → 0.385 → 0.39; rounded once it is 0.38; design-C10.md, known answer 3)
     quoted = {128: 0.481, 256: 0.385, 512: 0.094, 1000: 0.0}
     res["quoted_410m"] = {"m": m, "z1000": z1000, "quoted": {str(k): v for k, v in quoted.items()},
                           "pass": all(abs(m[s] - q) <= 0.0005 for s, q in quoted.items()) and round(z1000, 2) == 0.62}

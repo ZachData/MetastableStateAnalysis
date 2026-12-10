@@ -132,6 +132,10 @@ def check(run: str) -> dict:
             or not (sw.get("weights_bit_equal") and sw.get("mv_bit_equal")) \
             or sw.get("opt_step") != [tv.OPT_STEP[tv.OPT[run]]]:
         raise C8ps3vRefused(f"{run}'s meta.json does not match its table: {json.dumps(m)[:400]}")
+    # the trainer's code identity, for a completed run read directly and for the replay state an X run
+    # imported (CodeRabbit on #478: the resume check does not cover either)
+    if m.get("code") != tv.codes() or ("replay_code" in m and m["replay_code"] != tv.codes()):
+        raise C8ps3vRefused(f"{run} was trained by other code: {m.get('code')}, replay {m.get('replay_code')}")
     lg = se._log(b)
     if sorted(lg) != list(range(s0 + 1, tv.UNTIL[run] + 1)):
         raise C8ps3vRefused(f"{run}'s log covers {min(lg)}–{max(lg)} ({len(lg)} updates)")

@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 14 | 326 | 3.124 Track C's C10 U1 closed: the heads' operator turn is shallow on 70m and near-complete on 160m and 410m, on every seed, at step 1000 (… |
+| 3168 | 14 | 357 | 3.124 Track C's C10 U1 closed: the heads' operator turn is shallow on 70m and near-complete on 160m and 410m, on every released seed, its m… |
 | 3182 | 21 | 448 | 3.123 Track C's C8′ (s1′f)–(s2⁸) closed: at 1.58 the early excess switches on between 5 and 6 updates; no size-matched arm (2026-12-09) |
 | 3203 | 20 | 383 | 3.122 Track C's C8′ (s1′e) closed: the two early doses' homes repeat in direction on a second data order, at about half the contrast (2026-… |
 | 3223 | 21 | 454 | 3.121 Track C's C8′ (s1′c), (s1′d) and (warm) closed: the two doses' homes survive a re-run at each; the normal-warmup run sits above the t… |

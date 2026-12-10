@@ -65,8 +65,8 @@ The harness arms stop at 4000 and F½, F⅒ at 1000: their minimum is over their
 3. **410m seed 0's quoted series:** m(128) 0.48, m(256) 0.39, m(512) 0.09, m(1000) = 0 and z(1000)
    0.62, to the two digits quoted (ROADMAP §8 C10, `PROJECT.md` §3.12 A).
    **Amended after its first run (2026-12-10 06:10, before any read):** it refused at m(256) 0.3846 against
-   "0.39". The ROADMAP's two digits are `PROJECT.md` §3.12 A's 0.385 rounded half-up; Python's `round`
-   gives 0.38. Known answers 1 and 2 had passed (the producer equal to C9's per-head records, max
+   "0.39". The ROADMAP's two digits are a double rounding, 0.3846 → `PROJECT.md` §3.12 A's 0.385 → 0.39;
+   rounded once, 0.3846 is 0.38 (CodeRabbit on #478). Known answers 1 and 2 had passed (the producer equal to C9's per-head records, max
    difference 0.0). The check now compares with §3.12 A's three-decimal row (0.481, 0.385, 0.094,
    0.000) within 0.0005; z(1000) as before. The E2 records keep the code they were written under
    (the change touches `known` and the read's provenance only); `read.json` names both codes.

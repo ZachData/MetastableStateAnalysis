@@ -22,6 +22,9 @@ REFUSED = [
     "./scripts/check.sh > log; tail log && git commit -m x",            # #478 review, finding 2
     "./scripts/check.sh; cd ../Mets-work && git commit -m x",
     "./scripts/check.sh || echo red; git push",
+    "./scripts/check.sh && echo ok; git commit -m x",                     # CodeRabbit on #478
+    "echo pipefail; ./scripts/check.sh 2>&1 | tail -3",
+    "bash scripts/check.sh | tail",
 ]
 ALLOWED = [
     "./scripts/check.sh",
@@ -34,6 +37,8 @@ ALLOWED = [
     "ls scripts | grep check",
     "set -euo pipefail; ./scripts/check.sh; git commit -m x",
     "git fetch -q && ./scripts/check.sh > log 2>&1 && git add a && git commit -m x && git push",
+    "grep check.sh LESSONS.md | wc -l",
+    "grep -n 'check.sh' CLAUDE.md; git commit -m x",
 ]
 
 
