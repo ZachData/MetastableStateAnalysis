@@ -60,3 +60,10 @@ def test_grid_pos():
 def test_q2_paired_beside():
     p = u.q2_paired({"plain": [50, 51, None], "hapax": [60, 61, 62], "random": [55, 57, 59]})
     assert p["hapax_minus_plain"] == [10, 10, None] and p["hapax_minus_random"] == [5, 4, 3]
+
+
+def test_heldout_max_rise():
+    from trackS_subspace.s4p_u2_heldout import max_rise
+    rows = [{"step": s, "x": v} for s, v in ((1, 5.0), (2, 4.0), (3, 4.1), (4, 4.3), (5, 3.0), (20_000, 9.0))]
+    r = max_rise(rows, "x")
+    assert abs(r["max_rise"] - 0.075) < 1e-12 and r["first_over_5pct"] == 4

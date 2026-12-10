@@ -624,14 +624,14 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
-- 2026-12-10, S4′ U2 (`status-S.md` "Beside: what \"unstable\" reads on Hapax"): the frozen stability rule
-  reads every arm's plain held-out loss. The Hapax arm never trains on the 29 % of targets whose bigram
-  occurred earlier, so its plain held-out loss rose 7 % while its own objective fell and its kept-target
-  loss stayed within 2.6 % on 16 sampled checkpoints: the rule labelled a run "unstable" that its own
-  objective calls stable, and by the design two such seeds trigger a retrain at a lower rate, which is
-  not expected to change it (the dropped targets stay untrained at any rate; untested). U1's harness checked the rule only on plain runs (Tu2, R2). Rule:
-  **a rule applied to every arm is checked on the arm whose objective differs, before the freeze; the
-  yardstick is the arm's own objective, or the design says why not.**
+- 2026-12-10, S4′ U2 (`status-S.md` "Beside: what \"unstable\" reads on Hapax"): to ask whether the frozen
+  stability rule read Hapax's yardstick (plain held-out loss, which includes the 29 % of targets Hapax never
+  trains on) rather than its objective, I computed the rule's statistic on 16 of the run's 322 saved
+  checkpoints. It gave 2.6 % on the kept targets, and I wrote "stable on its own objective", put a
+  recommendation to the user (Blocked 235 (b)) and a LESSONS rule on it. On all 322 checkpoints it is
+  7.1 %: the sample missed the spikes, and the run is unstable on both yardsticks. Caught within the
+  hour (CodeRabbit had asked for the "16 sampled" qualifier). Rule: **a rule's statistic is computed on
+  the rule's own grid before anything is concluded from it; a max over a subsample is a lower bound.**
 - 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
 - 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
   mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy

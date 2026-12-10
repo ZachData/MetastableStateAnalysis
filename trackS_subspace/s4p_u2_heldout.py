@@ -25,10 +25,25 @@ OUT = Path("/run/media/system/WDS_500/Mets_hdd_storage/s4p/u2_read/beside_heldou
 WANT = (500, 1000, 2000, 3343, 4794, 6300, 7194, 8235, 10318, 12600, 15000, 17700, 20290, 25800, 31800, 37800)
 
 
-def steps_of(run: Path) -> list:
-    """The saved checkpoint nearest each wanted step (the runs share one grid)."""
+def steps_of(run: Path, every: bool = False) -> list:
+    """The saved checkpoint nearest each wanted step (the runs share one grid), or every saved one."""
     have = sorted(int(f.stem[4:]) for f in (run / "ckpt").glob("step*.pt"))
-    return sorted({min(have, key=lambda h: abs(h - w)) for w in WANT})
+    return have if every else sorted({min(have, key=lambda h: abs(h - w)) for w in WANT})
+
+
+def max_rise(rows: list, key: str, until: int = 20_000) -> dict:
+    """The design's stability statistic on ``key``: the largest ratio − 1 of a checkpoint's value to the
+    running minimum before it, over checkpoints before ``until``; and where it first exceeds 5 %."""
+    m, mx, first = float("inf"), 0.0, None
+    for r in rows:
+        if r["step"] >= until:
+            break
+        m = min(m, r[key])
+        x = r[key] / m - 1
+        mx = max(mx, x)
+        if x > 0.05 and first is None:
+            first = r["step"]
+    return {"max_rise": mx, "first_over_5pct": first}
 
 
 def code_sha() -> str:
@@ -62,6 +77,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     from trackS_subspace import s4p_train as t
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--runs", nargs="+", required=True)
+    ap.add_argument("--all", action="store_true", help="every saved checkpoint (else 16 sampled)")
     a = ap.parse_args(argv)
     tok, _ = s4.toy_tokenizer("R2")
     ids, hsha = t.heldout_ids(tok)
@@ -69,15 +85,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for run in a.runs:
         logged = {json.loads(l)["step"]: json.loads(l)["heldout"] for l in (RUNS / run / "log.jsonl").read_text().splitlines()}
         rows = []
-        for s in steps_of(RUNS / run):
+        for s in steps_of(RUNS / run, a.all):
             r = split_loss(t.load_ckpt(RUNS / run, s, dev), ids, dev)
             r["step"], r["logged_heldout"] = s, logged.get(s)
             rows.append(r)
-            print(run, json.dumps({k: round(v, 4) if isinstance(v, float) else v for k, v in r.items()}), flush=True)
+            if not a.all:
+                print(run, json.dumps({k: round(v, 4) if isinstance(v, float) else v for k, v in r.items()}), flush=True)
         err = max(abs(r["heldout"] - r["logged_heldout"]) for r in rows if r["logged_heldout"] is not None)
-        rec = {"code": code_sha(), "run": run, "heldout_sha": hsha, "rows": rows,
+        rows = [r for r in rows if r["step"] > 0]
+        rise = {k: max_rise(rows, k) for k in ("heldout", "kept", "dropped")}
+        print(run, json.dumps(rise), flush=True)
+        rec = {"code": code_sha(), "run": run, "heldout_sha": hsha, "rows": rows, "rise_before_20000": rise,
+               "checkpoints": "all saved" if a.all else "16 sampled",
                "kept": [r["kept"] for r in rows], "known_logged_heldout_max_abs_err": err}
-        write_record(OUT / f"{run}.json", rec, require=["kept"])
+        write_record(OUT / (f"{run}.all.json" if a.all else f"{run}.json"), rec, require=["kept"])
     return 0
 
 
