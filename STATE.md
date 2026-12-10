@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 06:58 (your "at least 6hrs" from 05:04: decisions applied, C10 U1 closed, #478's reviews answered, GPU queue running, S4′'s Tu2 queued behind it. **Overwrite this line.**)
+**Last updated:** 2026-12-10 11:20 (your "at least 6hrs", 05:04–11:20: decisions applied, C10 U1, (s3v), 229, 228 and S4′ U1 closed, two review rounds answered on #478. **Overwrite this line.**)
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | GPU queue `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): (s3v) done 07:46; 229 done 08:35 (S 1.18 against 1.03, +0.15 [0.08, 0.22]; run noise ≈ 11–14 % on both orders; `status-C.md` (s1′i) "229, the re-run"); 228 done 10:17 (R_size "not separated": dose 2, size 4, between 3, neither 2 of 11; on the 7 thick groups dose 0; `status-C.md` (s1′h) "228, the patching"). Queue done. **S4′ U1** (224 frozen; 226 (b) as recommended): `Mets_hdd_storage/s4p/queue_tu2.sh`, started after the queue, trains Tu2 seed 0 (40k steps, ≈ 53 min) and reads known answer (iv) (`s4p_known4.py`, calibrated on R2: 14146) |
-| Next | C10's next step, Blocked 231; S4′ U1 (GPU, after the queue) |
-| Last closed | **C8′ (s3v), 2026-12-10: R_v "both needed", not robust**: Adam's state swapped between 256 and 288, weights kept: the early excess (S 5.00) gives 0.46 under 288's state and 0.18 with 256's state on 288's weights; pairing vs any-mismatch not separated (`status-C.md` "C8′ (s3v) on one page", PROJECT §3.125). **C10 U1** same day: L1, L2 hold, L3 unread (§3.124) |
+| Active | none running (the C8′ GPU queue and Tu2 finished 11:12). **Next: S4′ U2**, 11 trained arms (Tu4 × 3 losses × 3 seeds, Tt4 × 2), ≈ 15 GPU-h, under the frozen design; mine to launch on your next "continue" unless you say otherwise |
+| Next | S4′ U2 (GPU, above); C10's next step (Blocked 231); (s3v)'s (Blocked 232) |
+| Last closed | 2026-12-10: **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
