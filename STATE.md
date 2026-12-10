@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 05:20 (your "at least 6hrs" from 05:04: (s3v) resumed 05:05; 13 Blocked items decided. **Overwrite this line.**)
+**Last updated:** 2026-12-10 06:25 (your "at least 6hrs" from 05:04: decisions applied, C10 U1 closed, GPU queue running. **Overwrite this line.**)
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (s3v), running** (resumed 2026-12-10 05:05 at XA_3's 321; `Mets_hdd_storage/c8p/s3v_logs/batch.log`). Then `s3v_records.sh`, close-out. **Queue after (decided 12-10):** 229 (w6_3), 228 (a), C10 (230 frozen), S4′ (224 frozen) |
-| Next (your pick, 2026-12-09) | **C10, what turns the heads' operator repulsive** (ROADMAP §8 C10; frozen as written 2026-12-10, 230; weights only). "The repulsive phase" is two measurements: the token-level break/transient (what C4, C6, C8′ dated on 70m) and the weight-level operator turn (410m: 62 % of heads exactly repulsive at 1000). **No run ties warmup to the second**; on 70m A0's median share only dips 0.514 → 0.40 (1.6 σ, C9 U2b) |
-| Last closed | **C8′ (s1′i), 2026-12-09**: the 5→6 switch replicates on order 3; (s2⁹) (`docs/state_log.md` "STATE.md slimmed 2026-12-09 21:55") |
+| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): C8′ (s3v)'s last runs (resumed 05:05), its records and read; then 229 (w6b_3: train, records, S; pin, then `c8ps1i rerun`); then 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). (s3v)'s close-out, 229's and 228's reads: mine, as each lands. **S4′** (224 frozen) after the queue |
+| Next | C10's next step, Blocked 231; S4′ U1 (GPU, after the queue) |
+| Last closed | **C10 U1, 2026-12-10**: L1 holds (70m d ≤ 0.18, 17 runs), L2 holds (410m d = 0.500, ten seeds, median 0 at 1000), L3 unread (6 of 15 dates unreadable); 160m d 0.47–0.48 on all ten; the turn reverses above 0.5 late on 70m and 160m (`status-C.md` "C10 U1 on one page", PROJECT §3.124) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -42,6 +42,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
+- 231. **C10 after U1:** (a) the late reversal past 0.5 (description, CPU minutes); (b) L3 under another readability rule (post hoc, description only); (c) design the OV-patching unit (the turn's function). **Recommend (a), then (c).**
 - **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
 
 ## Open PRs and branches

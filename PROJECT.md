@@ -3165,6 +3165,19 @@ existed, and its prediction failed.
 
 ---
 
+## 3.124 Track C's C10 U1 closed: the heads' operator turn is shallow on 70m and near-complete on 160m and 410m, on every seed, at step 1000 (2026-12-10)
+
+**`trackC_writeup/status-C.md` "C10 U1 on one page"** holds the numbers. Tier 1, descriptive, weights only;
+the user's freeze (Blocked 230). Per head, E2 is the attractive energy share of its OV core; per run,
+d = 0.5 − the minimum over steps of the median head's E2. **70m:** d 0.02–0.18 on all 17 runs (ten seeds,
+long ramp, harness and flat arms; L1 holds). **410m:** d = 0.500 on all ten seeds, the median exactly 0
+at 1000 with 60–66 % of heads purely repulsive (L2 holds). **160m (description):** d 0.47–0.48 on all ten.
+Every released run's minimum is at 1000. Whether the turn's date follows the schedule (L3) is unread: on
+70m the dips are too shallow for the readability rule on 6 of the 15 dates needed, though every point date
+moves as the break does. On 70m and 160m the median goes back above 0.5 late in training (0.68 and 0.62 at
+143000). The repulsive operator, read this way, is a size effect between 70m and 160m and a window in
+training, not a final state.
+
 ## 3.123 Track C's C8′ (s1′f)–(s2⁸) closed: at 1.58 the early excess switches on between 5 and 6 updates; no size-matched arm (2026-12-09)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′f) on one page" through "C8′ (s2⁸) on one page"** hold the numbers.
