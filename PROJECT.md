@@ -3200,8 +3200,11 @@ training, not a final state.
   is (s1′e)'s BKd158_R, the reference. S over the twin BK_R: 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8,
   against 5.61 at 16. None landed in the gate [0.80, 1.59]
   (6 updates misses by 2 %); a same-recipe re-run of the 6-update arm gave 1.45 (paired −0.18 [−0.25,
-  −0.10], GPU nondeterminism alone), inside it. No homes were read: dose against size stays open, a
-  matched arm ready (STATE Blocked 228).
+  −0.10], GPU nondeterminism alone), inside it. **Patched 2026-12-10 (Blocked 228 (a), the user's):
+  R_size "not separated"** (of 11 groups: dose 2, size 4, between 3, neither 2; on the 7 thick groups no
+  group with the dose): at matched excess the homes do not follow the dose, but the frozen rule does not
+  read them as the size's either, and size is not separable from the window ("228, the patching").
+  On order 3 a re-run of the six-update arm moved S by +0.15 (229), so run noise is ≈ 11–14 % on both orders.
 - **The excess switches on between the 5th and 6th update** (× 5 in one update); three smooth models
   of S(window) predicted 0.8–1.6 at 4. Arm X at 8 updates had less total extra step than BKM_R and
   2.3× its excess: the factor counts beyond the total step.
