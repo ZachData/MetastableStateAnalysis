@@ -20,6 +20,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from typing import Dict
 
 import numpy as np
 
@@ -90,6 +91,67 @@ def fro_diff(O1, V1, O2, V2) -> float:
     return fro_OAV(O, np.eye(O.shape[1]), V)
 
 
+def arm_t(f: Dict[str, np.ndarray]):
+    """The arm t in S2's frame (`s2.head_frame`: centred W_O, γ-scaled W_V), parallel to `s2.arm_b_schur`:
+    T = K's restriction to col(B) = V S Vᵀ (real Schur); every block with Re λ < 0 has its real part
+    flipped (S′); K′ = K + U V (S′ − S) Vᵀ Uᵀ, of size ‖S′ − S‖. Returns (K′, S's eigenvalues, S′'s)."""
+    import scipy.linalg as sla
+    from trackS_subspace.s2 import schur_blocks
+    U, R = np.linalg.qr(f["Bq"])
+    T = R @ f["Cq"].T @ U
+    S, V = sla.schur(T, output="real")
+    S2 = S.copy()
+    for i, m in schur_blocks(S):
+        if S[i, i] < 0:
+            for j in range(i, i + m):
+                S2[j, j] = -S[j, j]
+    Kp = f["K"] + U @ V @ (S2 - S) @ V.T @ U.T
+    return Kp, U, np.linalg.eigvals(S), np.linalg.eigvals(S2)
+
+
+def _e2(ev: np.ndarray) -> float:
+    tot = float(np.sum(np.abs(ev) ** 2))
+    return float(np.sum(np.abs(ev[ev.real > 0]) ** 2) / tot) if tot > 0 else 0.0
+
+
+def harness(a) -> dict:
+    """Weights-only known answers for D1 (a) in S2's frame, on 410m seed 0 (CPU, no forward pass):
+    per head, E2 of K′'s nonzero part read back (want 1), |Im λ| kept (want equal), one doubly matched
+    control's two norms against the arm's (want equal to 1e-6), and the sizes in S2's frame."""
+    from core.records import write_record
+    from trackS_subspace import s2
+    res = {"code": code_sha(), "design": "trackC_writeup/design-C10.md 'U3 (proposed)'", "steps": {}}
+    worst = {"e2_readback_min": 1.0, "imag_err_max": 0.0, "ctl_err_max": 0.0}
+    for s in FLIP_STEPS:
+        heads = s2.Heads(s2.load_cpu(s))
+        e2_frame, e2_raw_like, rel, back, imerr, cerr = [], [], [], [], [], []
+        for l, h, f in heads.each():
+            Kp, U, ev, ev2 = arm_t(f)
+            e2_frame.append(_e2(ev))
+            back.append(_e2(np.linalg.eigvals(U.T @ Kp @ U)))
+            imerr.append(float(np.max(np.abs(np.sort(np.abs(ev.imag)) - np.sort(np.abs(ev2.imag))))))
+            d, n = s2.sizes(f["K"], Kp)
+            rel.append(d)
+            rng = np.random.default_rng([20261210, 3, s, l, h])
+            C = s2.control_core(f, Kp, s2.arm_span(f, "b"), rng)
+            dc, nc = s2.sizes(f["K"], C)
+            cerr.append(max(abs(dc - d), abs(nc - n)))
+        x = {"n_heads": len(rel), "median_e2_in_frame": float(np.median(e2_frame)),
+             "e2_readback_min": float(min(back)), "imag_err_max": float(max(imerr)), "ctl_err_max": float(max(cerr)),
+             "rel_median": float(np.median(rel)), "rel_q90": float(np.quantile(rel, 0.9)), "rel_max": float(max(rel))}
+        res["steps"][str(s)] = x
+        worst = {"e2_readback_min": min(worst["e2_readback_min"], x["e2_readback_min"]),
+                 "imag_err_max": max(worst["imag_err_max"], x["imag_err_max"]),
+                 "ctl_err_max": max(worst["ctl_err_max"], x["ctl_err_max"])}
+        print(s, x, flush=True)
+    res["worst"] = worst
+    res["pass"] = bool(worst["e2_readback_min"] > 1 - 1e-9 and worst["imag_err_max"] < 1e-8 and worst["ctl_err_max"] < 1e-6)
+    res["rel_medians"] = [res["steps"][str(s)]["rel_median"] for s in FLIP_STEPS]
+    write_record(OUT / "harness.json", res, require=["rel_medians"])
+    print("pass", res["pass"], worst)
+    return res
+
+
 def _load(run, step):
     from trackC_writeup.c4_read import load_local
     return load_local(u1.path_of(run, step), "cpu")
@@ -147,10 +209,10 @@ def sizes(a) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("cmd", choices=("sizes",))
+    ap.add_argument("cmd", choices=("sizes", "harness"))
     ap.add_argument("--flip-only", action="store_true")
     a = ap.parse_args(argv)
-    sizes(a)
+    {"sizes": sizes, "harness": harness}[a.cmd](a)
     return 0
 
 

@@ -159,6 +159,16 @@ arm's span) and the gain arm (K := c K); S2's labeller (lower / higher than ever
 arm). **Readings (proposed, D3):** per step, G "survives / weakened / lost" by S2's R2 rule; V's label
 by S2's R1 rule, read as description (no prediction is placed for V's direction).
 
+**The weights-only known answers, already run (2026-12-10 13:25, before the freeze; `c10_u3.py harness`,
+`harness.json` sha256 `c4ea5b0c0c92`):** arm t built in S2's own frame (`s2.head_frame`: centred W_O,
+LN1's γ in W_V), parallel to `s2.arm_b_schur`. At 512, 1000, 2000, 4000 and 143000, on all 384 heads,
+the read-back E2 is 1.0, |Im λ| is kept exactly (0.0 error), and one doubly matched control per head
+(S2's `control_core`, arm b's span) matches the arm's two norms to 4e-16. Sizes in S2's frame (median, q90):
+0.33 (0.37), 0.67 (0.81), 0.75 (1.13), 0.55 (1.07), 0.26 (0.75): the residual-metric numbers above. The
+frame's own median E2 is 0.096 at 512 and 0.390 at 143000 (C10's raw-weight E2: 0.094, 0.392), so
+centring and γ barely move the statistic. The forward-pass known answer (the hook reproduces the model)
+is S2's G0, already passed, and is re-run at the unit's start.
+
 **Known answers (each refuses):** the hook at the identity core reproduces the model (S2's G0); every
 head's read-back E2 under t is 1 (to 1e-9) and its imaginary parts are kept; one control's two norms
 equal the arm's (1e-6).

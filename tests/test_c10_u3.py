@@ -35,3 +35,13 @@ def test_gram_norms_equal_the_dense_ones():
     A = rng.standard_normal((3, 3))
     assert u.fro_OAV(O1, A, V1) == pytest.approx(np.linalg.norm(O1 @ A @ V1))
     assert u.fro_diff(O1, V1, O2, V2) == pytest.approx(np.linalg.norm(O1 @ V1 - O2 @ V2))
+
+
+def test_arm_t_in_s2_frame():
+    from trackS_subspace.s2 import head_frame
+    rng = np.random.default_rng(3)
+    f = head_frame(rng.standard_normal((32, 4)), rng.standard_normal((4, 32)), np.abs(rng.standard_normal(32)) + 0.5)
+    Kp, U, ev, ev2 = u.arm_t(f)
+    assert u._e2(np.linalg.eigvals(U.T @ Kp @ U)) == pytest.approx(1.0)
+    assert np.allclose(np.sort(np.abs(ev.imag)), np.sort(np.abs(ev2.imag)))
+    assert np.allclose(np.sort(np.abs(ev)), np.sort(np.abs(ev2)))
