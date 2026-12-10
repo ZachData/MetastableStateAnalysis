@@ -101,7 +101,9 @@ def paired(Ef: np.ndarray, Er: np.ndarray, grid: Sequence[int], rng, n: int = u1
             "first_above": first_above,
             "m_flat": [float(v) for v in mf], "m_ramp": [float(v) for v in mr],
             "flat_max": float(mf.max()), "flat_max_step": int(grid[int(np.argmax(mf))]),
-            "ramp_min": float(mr.min()), "ramp_min_step": int(grid[int(np.argmin(mr))])}
+            "ramp_min": float(mr.min()), "ramp_min_step": int(grid[int(np.argmin(mr))]),
+            # the design asks for each arm's max m and its step (CodeRabbit on #479)
+            "ramp_max": float(mr.max()), "ramp_max_step": int(grid[int(np.argmax(mr))])}
 
 
 def shared(flat: str, ramp: str):

@@ -96,11 +96,23 @@ def q2_transition(rises: Dict[str, Sequence[Optional[int]]]) -> dict:
                                                             ("random", "plain")))
     if hp["separated"] and hr["separated"] and hp["side"] == hr["side"]:
         reading = "moves because copying's gradient is gone"
-    elif hp["separated"]:
+    elif hp["separated"] and not hr["separated"]:      # the design's text exactly (CodeRabbit on #479)
         reading = "moved, not beyond less signal"
     else:
         reading = "not moved beyond the seed spread"
-    return {"reading": reading, "hapax_vs_plain": hp, "hapax_vs_random": hr, "beside_random_vs_plain": rp}
+    return {"reading": reading, "hapax_vs_plain": hp, "hapax_vs_random": hr, "beside_random_vs_plain": rp,
+            "beside_separated_both_opposite_sides": bool(hp["separated"] and hr["separated"]
+                                                         and hp["side"] != hr["side"])}
+
+
+def q2_paired(rises: Dict[str, Sequence[Optional[int]]]) -> dict:
+    """Beside Q2′ (/challenge-pr on #479, finding 5; changes no reading): per seed, the paired rise
+    differences in grid positions, Hapax − plain and Hapax − random (the three losses share init and data
+    within a seed). None where either rise is missing."""
+    def d(a, b):
+        return [None if x is None or y is None else int(x) - int(y) for x, y in zip(rises[a], rises[b])]
+    return {"hapax_minus_plain": d("hapax", "plain"), "hapax_minus_random": d("hapax", "random"),
+            "random_minus_plain": d("random", "plain")}
 
 
 def q2_precondition(p_ind: Dict[str, Sequence[float]]) -> dict:
@@ -273,6 +285,16 @@ def read(a) -> dict:
     codes = {st[s]["code"] for s in grid}
     if len(codes) != 1:
         raise U2Refused(f"steps written under {len(codes)} codes")
+    # every cached step must be this run's and this null's (CodeRabbit on #479: code agreement alone
+    # would let another run with the same basename through)
+    run_key = {k: cfg.get(k) for k in ("arm", "loss", "seed", "steps", "lr", "drop", "trainer_sha", "code")}
+    if null.get("arm") != cfg["arm"]:
+        raise U2Refused(f"null.json is {null.get('arm')}'s, the run is {cfg['arm']}")
+    for s in grid:
+        bad = [k for k, v in (("run", run_key), ("null_rate", null["null_rate"]), ("items", null["items"]))
+               if st[s].get(k) != v]
+        if bad:
+            raise U2Refused(f"step {s}: the cached record's {bad} differ from this run's")
     reading = {}
     for tt in range(L):
         c = [st[s]["cells"][tt] for s in grid]
@@ -344,13 +366,16 @@ def q2(a) -> dict:
                         if R[loss][s]["reading"][str(tt)]["rise"]["status"] == "read"
                         and not R[loss][s]["stability"]["unstable"] else None for s in SEEDS_TU4]
                  for loss in LOSSES}
-        per_t[str(tt)] = {"rises_pos": rises, **(q2_transition(rises) if pre["holds"] else
-                                                 {"reading": "not compared", "why": pre["reading"]})}
+        per_t[str(tt)] = {"rises_pos": rises, "beside_paired": q2_paired(rises),
+                          **(q2_transition(rises) if pre["holds"] else
+                             {"reading": "not compared", "why": pre["reading"]})}
     unstable = {loss: [s for s in SEEDS_TU4 if R[loss][s]["stability"]["unstable"]] for loss in LOSSES}
     res = {"code": code_sha(), "design": "trackS_subspace/design-S4p.md 'Q2′'s rule'", "precondition": pre,
            "transitions": per_t, "unstable": unstable,
-           "reading": pre["reading"] or {t: v["reading"] for t, v in per_t.items()}}
-    write_record(out / "q2.json", res, require=["transitions"])
+           "reading": pre["reading"] or {t: v["reading"] for t, v in per_t.items()},
+           # the always-numeric inputs the writer checks; rises and sides may be None (CodeRabbit on #479)
+           "p_ind_flat": [v for loss in LOSSES for v in p_ind[loss]]}
+    write_record(out / "q2.json", res, require=["p_ind_flat"])
     print(json.dumps(res["reading"]), json.dumps(p_ind))
     return res
 
@@ -362,12 +387,14 @@ def q5(a) -> dict:
     ind = [R[s]["induction"] for s in SEEDS_TT4]
     nf = q5_never_forms([x["rise"] for x in ind], [x["peak"] for x in ind],
                         max(x["init_head_max"] for x in ind))
-    per_t = {t: {s: {k: R[s]["reading"][t][k]["status"] for k in ("rise", "fall")} |
-                 {"rise": R[s]["reading"][t]["rise"]["step"], "fall": R[s]["reading"][t]["fall"]["step"]}
-                 for s in SEEDS_TT4} for t in R[0]["reading"]}
+    # each date keeps its step and its status (read, refused by its gate with the failing condition,
+    # no rise / no fall) side by side (CodeRabbit on #479)
+    per_t = {t: {str(s): {k: {x: R[s]["reading"][t][k].get(x) for x in ("step", "status", "gated_at", "fails", "why")}
+                          for k in ("rise", "fall")} for s in SEEDS_TT4} for t in R[0]["reading"]}
     res = {"code": code_sha(), "design": "trackS_subspace/design-S4p.md 'Q5′ on Tt4'", "induction": nf,
-           "induction_by_seed": {str(s): ind[i] for i, s in enumerate(SEEDS_TT4)}, "transitions": per_t}
-    write_record(out / "q5.json", res, require=["transitions"])
+           "induction_by_seed": {str(s): ind[i] for i, s in enumerate(SEEDS_TT4)}, "transitions": per_t,
+           "p_ind": [x["peak"] for x in ind]}
+    write_record(out / "q5.json", res, require=["p_ind"])
     print(json.dumps(nf))
     return res
 

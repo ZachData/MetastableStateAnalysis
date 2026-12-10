@@ -24,9 +24,9 @@ def test_q2_transition_readings():
     assert r["reading"] == "moved, not beyond less signal"
     r = u.q2_transition({"plain": [50, 60, 70], "hapax": [55, 65, 75], "random": [50, 51, 52]})
     assert r["reading"] == "not moved beyond the seed spread"
-    # separated from both, but on opposite sides: not "moves because ..."
+    # separated from both, on opposite sides: the design's "otherwise" (CodeRabbit on #479), flagged beside
     r = u.q2_transition({"plain": [50, 51, 52], "hapax": [60, 61, 62], "random": [70, 71, 72]})
-    assert r["reading"] == "moved, not beyond less signal"
+    assert r["reading"] == "not moved beyond the seed spread" and r["beside_separated_both_opposite_sides"]
     r = u.q2_transition({"plain": [50, None, 52], "hapax": [60, 61, 62], "random": [70, 71, 72]})
     assert r["reading"] == "not asked" and r["why"].startswith("8 of 9")
 
@@ -55,3 +55,8 @@ def test_self_scores_diagonal_from_row_one():
 
 def test_grid_pos():
     assert u.grid_pos([0, 1, 2, 300], 300) == 3 and u.grid_pos([0, 1], None) is None
+
+
+def test_q2_paired_beside():
+    p = u.q2_paired({"plain": [50, 51, None], "hapax": [60, 61, 62], "random": [55, 57, 59]})
+    assert p["hapax_minus_plain"] == [10, 10, None] and p["hapax_minus_random"] == [5, 4, 3]
