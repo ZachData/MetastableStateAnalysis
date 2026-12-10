@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): C8′ (s3v)'s last runs (resumed 05:05), its records and read; then 229 (w6b_3: train, records, S; pin, then `c8ps1i rerun`); then 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). (s3v)'s close-out, 229's and 228's reads: mine, as each lands. **S4′ U1** (224 frozen; 226 (b) as recommended): `Mets_hdd_storage/s4p/queue_tu2.sh` waits for the queue, then trains Tu2 seed 0 (40k steps, ≈ 53 min) and reads known answer (iv) (`s4p_known4.py`, calibrated on R2: 14146) |
+| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): (s3v) done 07:46; now 229 (w6b_3: train, records, S; pin, then `c8ps1i rerun`); then 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). 229's and 228's reads: mine, as each lands. **S4′ U1** (224 frozen; 226 (b) as recommended): `Mets_hdd_storage/s4p/queue_tu2.sh` waits for the queue, then trains Tu2 seed 0 (40k steps, ≈ 53 min) and reads known answer (iv) (`s4p_known4.py`, calibrated on R2: 14146) |
 | Next | C10's next step, Blocked 231; S4′ U1 (GPU, after the queue) |
-| Last closed | **C10 U1, 2026-12-10**: L1 holds (70m d ≤ 0.18, 17 runs), L2 holds (410m d = 0.500, ten seeds, median 0 at 1000), L3 unread (6 of 15 dates unreadable); 160m d 0.47–0.48 on all ten; the turn reverses above 0.5 late on 70m and 160m (`status-C.md` "C10 U1 on one page", PROJECT §3.124) |
+| Last closed | **C8′ (s3v), 2026-12-10: R_v "both needed", not robust**: Adam's state swapped between 256 and 288, weights kept: the early excess (S 5.00) gives 0.46 under 288's state and 0.18 with 256's state on 288's weights; pairing vs any-mismatch not separated (`status-C.md` "C8′ (s3v) on one page", PROJECT §3.125). **C10 U1** same day: L1, L2 hold, L3 unread (§3.124) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -43,6 +43,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
 - 231. **C10 after U1:** (a) the late reversal past 0.5 (description, CPU minutes); (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (c) design the OV-patching unit (the turn's function); (d) no turn without a ramp (F, F′ rise toward attractive where A0, A0′ turn; description). **Recommend (a) and (d), then (c).**
+- 232. **After C8′ (s3v)** ("both needed", not robust): (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms): is it the pairing or any mismatch; (b) m against v (2 arms, ≈ 1.5 GPU-h); (c) neither. **Recommend (a)**: without it the label may read the swap, not the mechanism.
 - **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
 
 ## Open PRs and branches

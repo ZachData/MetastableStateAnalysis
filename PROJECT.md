@@ -3165,6 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
+## 3.125 Track C's C8′ (s3v) closed: neither 256's weights nor its Adam state alone carries the early excess (2026-12-10)
+
+**`trackC_writeup/status-C.md` "C8′ (s3v) on one page"** holds the numbers. Tier 1, causal, one order.
+Adam's whole state (m, v, step) was swapped between the order-3 states at 256 and 288, weights kept,
+each with the 16-update 1.58 overshoot and a flat control. 256's weights under 288's state give S 0.46
+per item (E, the matched pair, 5.00); 288's weights under 256's state 0.18 (L, matched, 0.09). R_v reads
+"both needed", not robust (S_A's CI reaches 0.60, "graded"). The loss still rises in XA's window by 64 %
+of E's rise while S is 9 %. Whether this is the pairing of weights and state, or any foreign state damping
+the excess, is not separated (no foreign-but-matched control); which part of the state matters is not
+read (m and v swapped together). Bears on the user's 2026-12-07 question ("the optimizer or the
+landscape?"): neither alone, on this design.
+
 ## 3.124 Track C's C10 U1 closed: the heads' operator turn is shallow on 70m and near-complete on 160m and 410m, on every released seed, its minimum at step 1000 (2026-12-10)
 
 **`trackC_writeup/status-C.md` "C10 U1 on one page"** holds the numbers. Tier 1, descriptive, weights only;
