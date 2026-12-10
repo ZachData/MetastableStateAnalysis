@@ -627,8 +627,9 @@ well-formed but empty/zero result. It looks exactly like a real result.
 - 2026-12-10, S4′ U2 (`status-S.md` "Beside: what \"unstable\" reads on Hapax"): the frozen stability rule
   reads every arm's plain held-out loss. The Hapax arm never trains on the 29 % of targets whose bigram
   occurred earlier, so its plain held-out loss rose 7 % while its own objective fell and its kept-target
-  loss stayed within 2.6 %: the rule labelled a stable run "unstable", and by the design two such seeds
-  trigger a retrain that cannot help. U1's harness checked the rule only on plain runs (Tu2, R2). Rule:
+  loss stayed within 2.6 % on 16 sampled checkpoints: the rule labelled a run "unstable" that its own
+  objective calls stable, and by the design two such seeds trigger a retrain at a lower rate, which is
+  not expected to change it (the dropped targets stay untrained at any rate; untested). U1's harness checked the rule only on plain runs (Tu2, R2). Rule:
   **a rule applied to every arm is checked on the arm whose objective differs, before the freeze; the
   yardstick is the arm's own objective, or the design says why not.**
 - 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
