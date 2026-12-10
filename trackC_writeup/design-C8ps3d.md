@@ -55,6 +55,9 @@ Same data order (seed 2), `n_micro` and `compile` as BK_3's recipe (`check_recip
 - **"Momentum-led"** iff c_Xm(257) > c_XE(257) and c_Xm(257) > c_Em(257): XA's first step points more along
   288's carried direction than along E's step, and more than E's own step does.
 - **"Recovering"** iff the mean of c_XE over 269–272 exceeds the mean over 257–260 by more than 0.1.
+- **Caveat, written before the run:** at 257 Adam's numerator is 0.9 · m₂₈₈ + 0.1 · g, so c_Xm(257) is
+  high nearly by construction (unless g's term dominates after bias correction); "momentum-led" is close
+  to guaranteed, and the informative half is c_XE's course over 257–272 and c_Xm's decay against 0.9ᵘ.
 - The label is one of "momentum-led, recovering", "momentum-led, not recovering", "not momentum-led"
   (then c_XE's course is described). A geometric decay of c_Xm at 0.9 per update is described, not tested.
 
