@@ -76,6 +76,47 @@ def code_sha() -> str:
     return h.hexdigest()[:12]
 
 
+# The E2 producer's own identity: the source of what writes an E2 record (CodeRabbit on #478: code_sha
+# covers the reader too, so a reader-only edit made `e2 --all` refuse its own records). Names, not lines.
+PRODUCER_DEFS = ("POLY", "C4_GRID", "D_GRID", "_released", "RUNS", "snapshot", "path_of", "head_e2")   # what sets the numbers; produce() only files them
+
+
+def producer_sha_of(src_c10: str, src_c9: str) -> str:
+    """sha256[:12] of the producer's top-level definitions in c10_u1.py's text, and c9_u2.py whole."""
+    import ast
+    tree = ast.parse(src_c10)
+    seg = {}
+    for node in tree.body:
+        names = [node.name] if isinstance(node, (ast.FunctionDef, ast.ClassDef)) else \
+            [t.id for t in getattr(node, "targets", []) if isinstance(t, ast.Name)] + \
+            ([node.target.id] if isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) else [])
+        for n in names:
+            if n in PRODUCER_DEFS:
+                seg[n] = ast.get_source_segment(src_c10, node)
+    if set(seg) != set(PRODUCER_DEFS):
+        raise C10Refused(f"producer definitions missing: {sorted(set(PRODUCER_DEFS) - set(seg))}")
+    h = hashlib.sha256()
+    for n in PRODUCER_DEFS:
+        h.update(seg[n].encode())
+    h.update(src_c9.encode())
+    return h.hexdigest()[:12]
+
+
+def producer_sha() -> str:
+    return producer_sha_of((REPO / "trackC_writeup/c10_u1.py").read_text(),
+                           (REPO / "trackC_writeup/c9_u2.py").read_text())
+
+
+# E2 records written under the whole-file code_sha, with the producer hash of that commit's text
+# (92aef01, recomputed from `git show` by tests/test_trackC_c10_u1.py): accepted only while it equals
+# producer_sha(), i.e. while the producer is unchanged since they were written.
+LEGACY_CODES = {"893b86238b7f": "ad5aa4762f1d"}
+
+
+def record_code_ok(code: str) -> bool:
+    return code == producer_sha() or LEGACY_CODES.get(code) == producer_sha()
+
+
 def snapshot(hub: Path, name: str, step: int) -> Path:
     d = hub / f"models--EleutherAI--{name}"
     ref = d / "refs" / f"step{step}"
@@ -105,11 +146,11 @@ def produce(run: str, out: Path = OUT, steps: Optional[Sequence[int]] = None) ->
     from trackC_writeup.c4_read import load_local
     d = out / "e2" / run
     d.mkdir(parents=True, exist_ok=True)
-    code = code_sha()
+    code = producer_sha()
     for s in steps or RUNS[run]["grid"]:
         f = d / f"step{s}.json"
         if f.exists():
-            if json.loads(f.read_text()).get("code") != code:
+            if not record_code_ok(json.loads(f.read_text()).get("code")):
                 raise C10Refused(f"refusing to resume: {f} was written by other code")
             continue
         t0 = time.time()

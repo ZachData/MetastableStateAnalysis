@@ -66,3 +66,26 @@ def test_leans_hold_fail_and_unread():
     rows = _rows(s=s)
     rows["A0"]["readable"] = False
     assert c.leans(rows)["L3"]["label"] == "unread"
+
+
+def test_legacy_e2_code_maps_to_the_producer_at_its_commit():
+    """CodeRabbit on #478: records under the whole-file code 893b86238b7f are accepted only while the
+    E2-setting definitions equal those of 92aef01, the commit that wrote them."""
+    import shutil
+    import subprocess as sp
+    if shutil.which("git") is None or sp.run(["git", "cat-file", "-e", "92aef01"], cwd=c.REPO,
+                                             capture_output=True).returncode != 0:
+        pytest.skip("92aef01 not in this clone")
+    show = lambda f: sp.run(["git", "show", f"92aef01:{f}"], cwd=c.REPO, capture_output=True, text=True,
+                            check=True).stdout
+    old = show("trackC_writeup/c10_u1.py")
+    assert c.LEGACY_CODES["893b86238b7f"] == c.producer_sha_of(old, show("trackC_writeup/c9_u2.py"))
+    assert c.record_code_ok("893b86238b7f") and not c.record_code_ok("9121801867ed")
+
+
+def test_producer_sha_moves_with_head_e2_not_with_the_reader():
+    src = (c.REPO / "trackC_writeup/c10_u1.py").read_text()
+    c9 = (c.REPO / "trackC_writeup/c9_u2.py").read_text()
+    base = c.producer_sha_of(src, c9)
+    assert c.producer_sha_of(src.replace("def leans(", "def leans_(").replace("leans(", "leans_("), c9) == base
+    assert c.producer_sha_of(src.replace("attractive_fraction(c) for c", "1 - attractive_fraction(c) for c"), c9) != base
