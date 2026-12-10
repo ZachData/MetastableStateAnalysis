@@ -3170,8 +3170,8 @@ existed, and its prediction failed.
 **`trackC_writeup/status-C.md` "C10 U2 on one page"** holds the numbers. Tier 1, description on U1's stored
 per-head E2; Blocked 231 (a), (d) as recommended, the user to confirm; revised after `/challenge-pr` on #479.
 **(a)** The median head's attractive share returns above its init's level (½) by 143000, beyond head
-resampling, on 7 of 10 70m and 9 of 10 160m seeds (0.58–0.73). It is not the dipped heads returning: on 30 of
-31 runs a head that dipped is less likely to end above ½ than one that did not. On 410m no seed returns above
+resampling, on 7 of 10 70m and 9 of 10 160m seeds (0.58–0.73). Most dipped heads do end above ½ (53–74 % on 70m,
+160m), but on 30 of 31 runs a head that dipped ends above ½ less often than one that did not. On 410m no seed returns above
 ½: eight come back to 0.39–0.49 (not separated from ½), and two stay at 0.15 and 0.07. Layers 1–2 stay
 repulsive on 160m and 410m. **(d)** Where A0 and A0′ turn (≈ 1000), their flat twins (same init and order)
 are 0.04–0.12 more attractive head for head (order-only noise ≤ 0.011) and sit at 0.53–0.56. So "the

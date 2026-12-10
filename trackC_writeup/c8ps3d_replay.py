@@ -6,7 +6,8 @@ updates 257–272 at 1.58 × peak with BK_3's recipe, keeping each update's Δw 
 the CPU), and reads the per-update cosines the design names. Nothing is trained past 272; nothing is
 saved but the record. Pushed, with its tests, before any update.
 
-    METS_DATA=<main>/data python -m trackC_writeup.c8ps3d_replay run     # ≈ 30 GPU-min beside S4′ U2
+    S3D_MEM_FRACTION=0.9 METS_DATA=<main>/data python -m trackC_writeup.c8ps3d_replay run   # ≈ 30 GPU-min, alone, after S4′ U2's queue
+    METS_DATA=<main>/data python -m trackC_writeup.c8ps3d_replay beside                       # CPU, stored files
 
 GPU sharing: refuses to start below ``FREE_MIN_GB`` free on the device and caps its own memory at
 ``MEM_FRACTION`` (env ``S3D_MEM_FRACTION``), so an out-of-memory error lands here, not in S4′ U2's queue.

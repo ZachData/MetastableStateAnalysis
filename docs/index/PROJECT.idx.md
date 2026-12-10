@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 14 | 315 | 3.126 Track C's C10 U2 closed: on 70m and 160m the heads' repulsive operator is a window in training; on 410m no seed returns above ½ (2026… |
+| 3168 | 14 | 320 | 3.126 Track C's C10 U2 closed: on 70m and 160m the heads' repulsive operator is a window in training; on 410m no seed returns above ½ (2026… |
 | 3182 | 14 | 309 | 3.125 Track C's C8′ (s3v) closed: neither 256's weights nor its Adam state alone carries the early excess (2026-12-10) |
 | 3196 | 14 | 357 | 3.124 Track C's C10 U1 closed: the heads' operator turn is shallow on 70m and near-complete on 160m and 410m, on every released seed, its m… |
 | 3210 | 24 | 525 | 3.123 Track C's C8′ (s1′f)–(s2⁸) closed: at 1.58 the early excess switches on between 5 and 6 updates; no size-matched arm (2026-12-09) |

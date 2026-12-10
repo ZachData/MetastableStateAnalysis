@@ -82,9 +82,12 @@ XA's step against the path that made its Adam state; B4 = the same for E. A whol
   not calibrated: no per-update re-run noise exists for it; K2's re-run gap bounds only the endpoint).
 - **Caveat, written before the run:** at 257 Adam's numerator is 0.9 · m₂₈₈ + 0.1 · g, so c_Xm(257) is
   high nearly by construction (unless g's term dominates after bias correction); "momentum-led" is close
-  to guaranteed, and the informative half is c_XE's course over 257–272 and c_Xm's decay against 0.9ᵘ.
+  to guaranteed, and the informative half is c_XE's course over 257–272 and c_Xm's course. The carried
+  momentum's coefficient decays at 0.9 per update, but c_Xm is a normalised cosine and need not follow
+  0.9ᵘ (with zero later gradients the coefficient decays and the cosine stays 1); its course is described,
+  not compared with 0.9ᵘ (CodeRabbit on #479 round 2).
 - The label is one of "momentum-led, recovering", "momentum-led, not recovering", "not momentum-led"
-  (then c_XE's course is described). A geometric decay of c_Xm at 0.9 per update is described, not tested.
+  (then c_XE's course is described).
 
 **Not established by design:** that the momentum *causes* the low excess (the replays read directions only;
 the excess is (s3v)'s); m against v (232 (b)); any other order. One replay per arm, so nondeterminism is

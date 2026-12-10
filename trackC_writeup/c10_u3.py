@@ -152,6 +152,8 @@ def harness(a) -> dict:
     res["rel_medians"] = [res["steps"][str(s)]["rel_median"] for s in FLIP_STEPS]
     write_record(OUT / "harness.json", res, require=["rel_medians"])
     print("pass", res["pass"], worst)
+    if not res["pass"]:
+        raise SystemExit(f"refusing: a weights-only known answer failed ({worst}); record kept for inspection")
     return res
 
 

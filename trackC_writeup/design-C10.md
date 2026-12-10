@@ -136,15 +136,19 @@ Built before the freeze, needing no decision: the sympy check `tools/math_checks
 the weights-only edit sizes `trackC_writeup/c10_u3.py sizes` (`data/trackC/c10/2026-12-10-u3-sizes/
 sizes.json`, sha256 `9c07bc8980cd`). Scan: `lit-C10.md` "U3". Tier 1.
 
-**The question (C10's "what does it achieve").** On 410m every head's OV turns repulsive by 1000 (U1:
+**The question (C10's "what does it achieve").** On 410m the median head's OV is exactly repulsive at 1000, with 60–66 % of heads exactly repulsive (U1:
 median E2 0 at 1000–2000) while the induction members form in (512, 4000] and the energy break sits at
 128–512. If each head's operator is made attractive again, with its rotation and its magnitudes kept, does
 in-context copying survive, and does the energy break move?
 
-**The arm, t (the turn undone; D1 (a)).** Per head, K = O V in an orthonormal basis U of col(O) + row(V)
-(2k dims; S2's frame); its real Schur form there; each block with Re λ < 0 has its real part flipped
-(imaginary part, so the rotation, kept; math check facts 1–2); K′ = U Q T′ Qᵀ Uᵀ, carried by S2's rank-2k
-hook. Read back, every head's E2 is 1 at every step measured. **Its size** (‖K′ − K‖ / ‖K‖, median over
+**The arm, t (the turn undone; D1 (a)).** Per head, K = O V in S2's frame (`s2.head_frame`: an orthonormal
+basis of col(O) + row(V), 2k dims, centred W_O, LN1's γ in W_V). K has rank k, so the edit acts on its
+restriction to its column space, as S2's (b-schur) does: with U an orthonormal basis of col(B), T = Uᵀ K U
+(k × k) = V S Vᵀ (real Schur); each block of S with Re λ < 0 has its real part flipped (imaginary part
+kept; math check facts 1–2), S′; K′ = K + U V (S′ − S) Vᵀ Uᵀ, carried by S2's rank-2k hook. This is
+`c10_u3.arm_t`, the function the harness tests (the text first said "the Schur form of the 2k core", which
+is a different matrix; corrected after CodeRabbit on #479 round 2). K's nonzero eigenvalues are T's, so
+E2 is read on T. Read back, every head's E2 is 1 at every step measured. **Its size** (‖K′ − K‖ / ‖K‖, median over
 384 heads, q90): 512: 0.33 (0.37); 1000: 0.67 (0.81); 2000: 0.75 (1.13); 4000: 0.55 (1.07); 143000:
 0.26 (0.75). That is S2's arm (a)'s scale (0.66–0.71), so S2's doubly matched controls apply as built.
 **Not unique (`/challenge-pr` round 2 on #479, finding 2; measured 14:47, `c10_u3.py order`, `order.json`
@@ -188,7 +192,7 @@ by a known answer.
 
 | D | options | recommendation |
 |---|---|---|
-| D1 the edit | (a) t, the residual-metric Schur flip of every head (above); (b) a whole-head swap across arms on 70m (F's OV into A0 at 1000, A0′'s beside as the order-only control): measured 1.5–1.7 ‖K‖ against 0.24–0.48, so it replaces the operator, not the sign; (c) a transplant across time on 410m (each head's step-128 OV at 1000–4000; S2 ran this at 512–143000 as the one OV-only edit with a known destination: it halved V at 512 and 1000, left 29–61 violations, and raised V at 2000) | **(a)**: the only one that changes the sign alone; (c) is S2's, already read. **D1's form** (finding 2 above): (a-eig) the basis-free spectral flip; (a-lhp) the Schur flip with Re λ < 0 blocks first (its edited span is then the repulsive invariant subspace, but the order inside that block stays arbitrary); (a-both) one as the arm, the other beside. **Recommend (a-eig)**: the only form whose edit is a function of K alone |
+| D1 the edit | (a) t, the residual-metric Schur flip of every head (above); (b) a whole-head swap across arms on 70m (F's OV into A0 at 1000, A0′'s beside as the order-only control): measured 1.5–1.7 ‖K‖ against 0.24–0.48, so it replaces the operator, not the sign; (c) a transplant across time on 410m (each head's step-128 OV at 1000–4000; S2 ran this at 512–143000 as the one OV-only edit with a known destination: it halved V at 512 and 1000, left 29–61 violations, and raised V at 2000) | **(a)**: the only one that keeps every |λ| and Im λ and flips only Re λ < 0 (it can still move eigenvectors: on [[−1, 1], [0, 2]] the eigenvalue 2's eigenvector moves from (1, 3) to (1, 1); CodeRabbit on #479 round 2); (c) is S2's, already read. **D1's form** (finding 2 above): (a-eig) the basis-free spectral flip; (a-lhp) the Schur flip with Re λ < 0 blocks first (its edited span is then the repulsive invariant subspace, but the order inside that block stays arbitrary); (a-both) one as the arm, the other beside. **Recommend (a-eig)**: the only form whose edit is a function of K alone |
 | D2 which heads | (a) all 384; (b) the four 7d induction members only, against 4 random other heads (40 draws); (c) both | **(c)**: (a) asks about the population, (b) about the members the question names |
 | D3 readings | (a) S2's rules as above; (b) a placed lean first ("G survives the flip at ≥ 3 of 4 steps"), registered tier 1 | **(a)**: no prior to place a lean on; the scan found no flip experiment |
 | D4 the model | (a) 410m seed 0 (the turn is complete, S2's harness built for it); (b) also 160m seed 0 (near-complete, reverses late, U2) | **(a)**, (b) as a later unit if (a) reads something |
