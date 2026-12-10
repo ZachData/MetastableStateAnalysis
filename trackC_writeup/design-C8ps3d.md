@@ -1,0 +1,61 @@
+# Track C — design: C8′ (s3d), the direction of XA's turned step (Blocked 232 (d))
+
+**Opened 2026-12-10 13:20** on the user's "continue from state", taking Blocked 232's recommendation (d);
+**recorded "(d) taken, the user to confirm"**; (a), (b), (c) stay in 232. **Written and pushed with its
+script `c8ps3d_replay.py` before any update.** Tier 1, description, one order, one replay per arm. Budget:
+1 unit (this, with its writing). Exit: the table below filled, or a known answer refuses.
+
+## The question
+
+C8′ (s3v): XA_3 (A0's 256 weights under T288_3's Adam state at 288, 1.58 × peak at 257–272) moves 0.89 of
+E's step (E = BKd158_3: the same weights under their own 256 state) but turned by ≈ 50° (cos 0.646 over the
+16 updates), and gives 9 % of E's excess. `status-C.md` (s3v) Parked (iii): **does 288's carried momentum
+set the turned direction, and does XA's step come back to E's as m decays (β₁ = 0.9)?** Only 256, 272 and
+280+ were saved, so the per-update steps need a replay.
+
+## Runs (≈ 30 GPU-min, beside S4′ U2's queue on the 3080)
+
+GPU sharing: launched only inside one S4′ training run (never across a run boundary, where a new trainer
+allocates), after that run's reader cells end; refuses below 4.5 GB free and caps itself at 0.38 of the
+device, so an out-of-memory error lands in the replay. Both replays run in one process in turn; Δw is
+kept on the CPU (16 × 2 × 280 MB).
+
+| replay | start | rate | updates | saves |
+|---|---|---|---|---|
+| RE | E's: A0's 256, B_K's 256 Adam state (`c8ps3v_train._start_state("T288_3")`) | 1.58 × peak | 257–272 | each update's Δw (float32, flat, all parameters) |
+| RX | XA_3's: A0's 256, T288_3's 288 state (`_start_state("XA_3")`, the swap bit-checked) | 1.58 × peak | 257–272 | the same |
+
+Same data order (seed 2), `n_micro` and `compile` as BK_3's recipe (`check_recipe`), through
+`c4_train.step_once`. Nothing else changes; nothing trains past 272.
+
+## Statistics (per update u = 257 … 272; all parameters flattened, float32 → float64 sums)
+
+| name | definition |
+|---|---|
+| c_XE(u) | cos(ΔX_u, ΔE_u), the two replays' u-th steps |
+| c_Xm(u) | cos(ΔX_u, d₂₈₈), with d₂₈₈ = −m̂ / (√v̂ + ε), T288_3's 288 state bias-corrected at its step (β 0.9, 0.95; weight decay left out): the step the carried state alone would take (`adam_direction`, tested against torch's Adam on a zero gradient) |
+| c_Em(u) | cos(ΔE_u, d₂₈₈), E's step against the same direction (the baseline: how far 288's momentum lies along E's own path anyway) |
+| r(u) | ‖ΔX_u‖ / ‖ΔE_u‖ |
+| C(u) | cos(Σ_{≤u} ΔX, Σ_{≤u} ΔE), cumulative; C(272) is (s3v)'s 0.646 if the replays are the runs |
+| beside | c_XE(u) on the MLP and on the attention parameters separately |
+
+## Known answers (each refuses)
+
+- **K1:** each replay's loss at 257 equals its run's stored `train_log.jsonl` loss at 257 to 1e-6 relative
+  (the same start state and batch).
+- **K2:** each replay's weights at 272 against its run's stored `ckpt/step272`: ‖w_replay − w_stored‖ /
+  ‖w_stored − w_256‖ ≤ 0.05 (placed: bf16 autocast and compile are not bit-deterministic; (s1′h)'s
+  re-run moved S by 11 %, so the weights are expected close, not equal).
+- **K3:** C(272) within 0.03 of 0.646 (the stored runs' value, `status-C.md` (s3v) "Beside").
+
+## Reading (fixed here, description)
+
+- **"Momentum-led"** iff c_Xm(257) > c_XE(257) and c_Xm(257) > c_Em(257): XA's first step points more along
+  288's carried direction than along E's step, and more than E's own step does.
+- **"Recovering"** iff the mean of c_XE over 269–272 exceeds the mean over 257–260 by more than 0.1.
+- The label is one of "momentum-led, recovering", "momentum-led, not recovering", "not momentum-led"
+  (then c_XE's course is described). A geometric decay of c_Xm at 0.9 per update is described, not tested.
+
+**Not established by design:** that the momentum *causes* the low excess (the replays read directions only;
+the excess is (s3v)'s); m against v (232 (b)); any other order. One replay per arm, so nondeterminism is
+K2's size only.
