@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "_what_this_is": "step 1 of EVALUABILITY.md's order \u2014 the attainable floor \u2014 for P-I1's relay-count null, run before the control exists.",
-  "generated_utc": "2026-12-10T12:23:59Z",
+  "generated_utc": "2026-12-10T12:38:57Z",
   "seed": 20260824,
   "alpha": 0.05,
   "registered_sweep": [
@@ -26,7 +26,7 @@
     143000
   ],
   "registered_relay_owner": "matcher",
-  "construction_sha256": "b21f894841035c24d20bed34515ead096604a297ca208425d2c1dabdb43c38fd",
+  "construction_sha256": "a51d4370894156e5faafd9832ed50d33dfbf9d69faf8caf9b1b7fba97d52abbf",
   "formation_gate_sha256": "c4cd7cdd884b1e073d85493fa9728c663478c53105f127319336b60939f43764",
   "formation_curve_sha256": "577129639169d4ffd0250bad1961c11eda37bd330eb25dada1026ed20f615ee9",
   "inputs": {

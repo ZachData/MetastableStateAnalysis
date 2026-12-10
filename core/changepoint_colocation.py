@@ -1807,7 +1807,10 @@ def combine_arms(arms: Sequence[dict]) -> dict:
     rule = "intersection-union max (unanimity in both directions)"
     if tied:
         def _w(a, k):
-            return float(a[k] if a.get("tie_share_refused") is not True else a[k + "_withheld"])
+            v = a.get(k) if a.get("tie_share_refused") is not True else a.get(k + "_withheld")
+            if v is None:      # an arm recorded before 216 (b) has no withheld p (/challenge-pr on #478, 4 (iv))
+                raise ColocationRefused(f"arm {a.get('arm')!r} is tie-refused with no {k}_withheld")
+            return float(v)
         return {
             "p_value": None,
             "p_reciprocal": None,

@@ -5,7 +5,7 @@
   "_not": "not evidence about Pythia and not an adjudication. The series are synthetic; what is being checked is the gate.",
   "generated_by": "python3 -m tools.dry_run_claim_b_p_i1 --write",
   "construction_file": "core/changepoint_colocation.py",
-  "construction_sha256": "b21f894841035c24d20bed34515ead096604a297ca208425d2c1dabdb43c38fd",
+  "construction_sha256": "a51d4370894156e5faafd9832ed50d33dfbf9d69faf8caf9b1b7fba97d52abbf",
   "formation_gate_file": "p7_motifs/formation_gate.py",
   "formation_gate_sha256": "c4cd7cdd884b1e073d85493fa9728c663478c53105f127319336b60939f43764",
   "alpha": 0.05,
@@ -786,5 +786,5 @@
     "max_absolute_difference": 0.0,
     "agrees": true
   },
-  "elapsed_seconds": 158.1
+  "elapsed_seconds": 158.0
 }

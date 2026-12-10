@@ -958,8 +958,8 @@
     "worst_sd_relative_error": 0.030715693188570814
   },
   "construction_file": "core/changepoint_colocation.py",
-  "construction_sha256": "b21f894841035c24d20bed34515ead096604a297ca208425d2c1dabdb43c38fd",
-  "elapsed_seconds": 236.3,
+  "construction_sha256": "a51d4370894156e5faafd9832ed50d33dfbf9d69faf8caf9b1b7fba97d52abbf",
+  "elapsed_seconds": 237.0,
   "feasible_set": {
     "_the_family": {
       "_not_the_power_set": "2^154 subsets of Pythia's published schedule is not enumerable and almost none of them is a schedule anyone would run. What is claimed is that this family contains the shapes this project writes and that the answer is interior to it -- `frontier_is_interior_to_the_family` checks the second.",

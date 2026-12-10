@@ -1,6 +1,6 @@
 {
   "alpha": 0.05,
-  "elapsed_seconds": 42.5,
+  "elapsed_seconds": 43.7,
   "generated_by": "tools/calibrate_changepoint_colocation.py",
   "n_checkpoints": 25,
   "replicates": 300,

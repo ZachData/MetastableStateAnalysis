@@ -3766,6 +3766,15 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   from the skill's one-paragraph summary, without reading the comment's own questions, and answered
   three other ones; a correction followed. Rule: **open the review comment itself and quote each
   finding and question before answering it on the PR.**
+- 2026-12-10, `/challenge-pr` on #478: the same again. The first answer on the PR was written from
+  the forked skill's summary; the comment itself also had 4 (iv) (a KeyError, not a refusal, on an
+  older arm), a "Not established" wording for finding 3, and four direct questions. They were found
+  only while writing this lesson's neighbour, and answered in a second comment. The rule existed and was
+  not applied, because the skill's summary reads like the comment. **Fetch the comment body
+  (`gh api …/issues/comments/<id>`) before the first word of the answer.**
+- 2026-12-10, C10 U1 known answer 3: it compared to a two-digit value in the ROADMAP ("0.39"), itself
+  a double rounding of `PROJECT.md`'s 0.385 (0.3846), and refused a correct producer at 0.0005. Quote
+  a known answer from the record or the most precise copy, never from a summary that rounded it.
 
 ## 12. Deleted, then needed
 

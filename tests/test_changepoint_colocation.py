@@ -591,6 +591,12 @@ class TestTieShareRefusal:
         plain = C.combine_arms([lo])
         assert plain["p_value"] == 0.01 and plain["p_value_withheld"] is None
 
+    def test_combine_refuses_a_tied_arm_without_withheld_p(self):
+        """/challenge-pr on #478, 4 (iv): an arm recorded before 216 (b) refuses, not KeyError."""
+        tied = {k: v for k, v in _paired(_TIED_A, _TIED_B).items() if not k.endswith("_withheld")}
+        with pytest.raises(C.ColocationRefused):
+            C.combine_arms([{"arm": "anchor", "p_value": 0.01, "p_reciprocal": 0.99}, tied])
+
     def test_ledger_p_prefers_the_gates_p_then_the_withheld_one(self):
         assert C.ledger_p({"p_value": 0.2, "p_reciprocal": 0.9}) == (0.2, 0.9, False)
         assert C.ledger_p({"p_value": None, "p_value_withheld": 0.95,
@@ -1250,3 +1256,4 @@ class TestCommittedCalibration:
     def test_power_against_a_planted_co_location(self):
         for r in self._rows("power"):
             assert r["rejection_rate"] >= 0.99
+
