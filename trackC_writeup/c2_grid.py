@@ -27,6 +27,13 @@ Four quantities on seed 0's 18 steps, each at every depth, from the Phase 1 and 
   (per head, squared eigenvalue mass, median over heads; finding 1).
   The size-corrected ratio stays in the record; it correlates −0.979 with this share
   (`/challenge-pr` on #444), so the panel draws what the ratio mostly counted, in plain terms.
+- **E2 per block** (Blocked 116″, the user's, 2026-12-10: "redraw as E2 per block"; the panel
+  figure 13 now draws): the paper's E2 taken per block, the median over the block's 16 heads of each
+  head's attractive energy fraction of its OV core (Σ|λ|² over Re λ > 0 over Σ|λ|², d_head × d_head),
+  read from C9 U2a's per-head records on 410m seed 0 (`c9/2026-11-26-u2a/weights/410m`, the producer
+  whose known answer reproduces A3's E2). Refused unless every step's record has 24 × 16 values in
+  [0, 1] from one code. Beside it, the median over all 384 heads (E2 itself). The count share
+  above stays in the record.
 
 **First, the check that these runs are A5's** (refuses on any failure, before any grid value
 is read): at every step and prompt, `tokens.txt` equals A5's seed-0 record's tokens; E₁ at each
@@ -56,7 +63,10 @@ GATE0 = DATA / "trackA" / "a5" / "2026-10-20-u1" / "seed0" / "gate.json"
 A3_ROWS = DATA / "trackA" / "a3" / "2026-10-20-A3u5" / "a3_rows.json"
 #: 2026-12-03: a new record for the size-corrected ratio (Blocked 116); 2026-10-29's stays as it was
 #: 2026-12-04: a new record adding the share of repulsive directions (Blocked 116′ (b)); 12-03's stays
-OUT = DATA / "trackC" / "c2grid" / "2026-12-04"
+#: 2026-12-10: a new record adding E2 per block (Blocked 116″); 12-04's stays
+OUT = DATA / "trackC" / "c2grid" / "2026-12-10"
+C9W = DATA / "trackC" / "c9" / "2026-11-26-u2a" / "weights" / "410m"
+HEADS = 16
 #: The one Phase 2 directory holding each step's `ov_summary` (checked: one per step).
 P2_RUNS = {0: "2026-09-01_14-51-27", 2: "2026-08-31_11-56-26", 4: "2026-08-31_12-31-11",
            8: "2026-08-31_13-06-28", 16: "2026-08-31_13-41-44", 32: "2026-08-31_14-17-04",
@@ -86,7 +96,7 @@ def p2_summary(step: int):
 
 def inputs_sha() -> str:
     """sha256 over every file read, in a fixed order (A5's gate and A3's rows, A5's records, then each
-    run's files)."""
+    run's files, then C9's E2 record at that step)."""
     h = hashlib.sha256()
     for f in [GATE0, A3_ROWS] + sorted(RECS.glob("step*_*.json")):
         h.update(f.name.encode() + f.read_bytes())
@@ -95,6 +105,7 @@ def inputs_sha() -> str:
             for n in ("tokens.txt", "energies.json", "layer_metrics.csv", "geometry.json"):
                 h.update((run_dir(s, p) / n).read_bytes())
         h.update(p2_summary(s).read_bytes())
+        h.update((C9W / f"step{s}.json").read_bytes())      # 2026-12-10: E2 per block's input
     return h.hexdigest()
 
 
@@ -161,11 +172,23 @@ def grid() -> dict:
         if not np.allclose(f, dr / (da + dr), rtol=0, atol=1e-12):
             raise GridRefused(f"refusing: step {s}'s frac_repulsive is not the Schur split's d₋ / (d₊ + d₋)")
         frac[str(s)] = f.tolist()
+    e2b, e2all, codes = {}, {}, set()
+    for s in STEPS:
+        r = json.loads((C9W / f"step{s}.json").read_text())
+        e = np.asarray(r["e2"], float)
+        if e.shape != (BLOCKS, HEADS) or not np.all((e >= 0) & (e <= 1)):
+            raise GridRefused(f"refusing: C9's E2 at step {s} is {e.shape}, not {BLOCKS} × {HEADS} in [0, 1]")
+        codes.add(r["code"])
+        e2b[str(s)] = np.median(e, axis=1).tolist()
+        e2all[str(s)] = float(np.median(e))
+    if len(codes) != 1:
+        raise GridRefused(f"refusing: C9's E2 records come from {len(codes)} codes")
     e5 = json.loads(A3_ROWS.read_text())["rows"]["E5"]["series"]
     if not np.allclose(minrank, e5, rtol=E5_RTOL, atol=0):
         raise GridRefused(f"refusing: the minimum effective rank {minrank} does not reproduce A3's E5 {e5}")
     return {"eff_rank": er, "mass_near_1": mass, "energy_change": de, "log10_schur": schur,
             "schur_size_corrected": schur_sc, "schur_dims": dims, "frac_repulsive": frac,
+            "e2_block_median": e2b, "e2_median_all_heads": e2all, "e2_source_code": codes.pop(),
             "e5_check": {"min_rank_prompt_mean": minrank, "a3_E5": e5, "rtol": E5_RTOL,
                          "max_rel_diff": float(np.max(np.abs(np.subtract(minrank, e5)) / np.abs(e5)))}}
 
