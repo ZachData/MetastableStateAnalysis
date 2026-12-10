@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): (s3v) done 07:46; now 229 (w6b_3: train, records, S; pin, then `c8ps1i rerun`); then 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). 229's and 228's reads: mine, as each lands. **S4′ U1** (224 frozen; 226 (b) as recommended): `Mets_hdd_storage/s4p/queue_tu2.sh` waits for the queue, then trains Tu2 seed 0 (40k steps, ≈ 53 min) and reads known answer (iv) (`s4p_known4.py`, calibrated on R2: 14146) |
+| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): (s3v) done 07:46; 229 done 08:35 (S 1.18 against 1.03, +0.15 [0.08, 0.22]; run noise ≈ 11–14 % on both orders; `status-C.md` (s1′i) "229, the re-run"); now 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). 228's read: mine, when it lands. **S4′ U1** (224 frozen; 226 (b) as recommended): `Mets_hdd_storage/s4p/queue_tu2.sh` waits for the queue, then trains Tu2 seed 0 (40k steps, ≈ 53 min) and reads known answer (iv) (`s4p_known4.py`, calibrated on R2: 14146) |
 | Next | C10's next step, Blocked 231; S4′ U1 (GPU, after the queue) |
 | Last closed | **C8′ (s3v), 2026-12-10: R_v "both needed", not robust**: Adam's state swapped between 256 and 288, weights kept: the early excess (S 5.00) gives 0.46 under 288's state and 0.18 with 256's state on 288's weights; pairing vs any-mismatch not separated (`status-C.md` "C8′ (s3v) on one page", PROJECT §3.125). **C10 U1** same day: L1, L2 hold, L3 unread (§3.124) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
