@@ -7,6 +7,7 @@
 - **Question:** Do the 384 heads of `pythia-410m` share directions of the residual stream, per subspace family (OV write / read, QK query / key, OV's negative / positive / complex invariant subspaces), beyond a random arrangement of the same subspaces, how does that change over training, and what do the attention layers do inside the shared space (push, rotate, collapse)?
 - **Inputs:** `pythia-410m` weights at steps 0, 128, 256, 512, 1000, 2000, 4000, 143000 (and 8000 off the grid for the preflight and the gate); tokens only for unit 3's residual check (v1's 7 scored prompts, `trackB_circuit/b0_gate.py` `V1_SCORED`); code `trackS_subspace/s1.py`; records `data/trackS/s1/` (main tree) — `trackS_subspace/design-S1.md` "Objects, fixed here". S2: the same weights at 0, 256, 512, 1000, 2000, 4000, 143000 (8000 for the preflight) under a per-head OV hook, v1's 7 prompts for V and 7d's 16 repeated-random-token sequences for G; code `trackS_subspace/s2.py`; records `data/trackS/s2/` (main tree) — `trackS_subspace/design-S2.md` "Steps and readouts"
 - **Results:**
+  - S4′ U2 opened 2026-12-10 (on the user's "continue", as STATE said): the 11 trained arms are training on the 3080 (≈ 16 h), the random mask's drop measured per seed (0.2670, 0.2669, 0.2665), and the reader (`s4p_u2.py`, Q1′ per run, Q2′, Q5′, the self score beside) built and queued behind them before any trained arm is read; nothing read yet — `trackS_subspace/status-S.md` "S4′ unit 2"
   - S4′ U1 closed 2026-12-10 at its exit (the user's freeze, Blocked 224): known answers (i)–(v) pass and R2's dry run goes; (iv) Tu2, trained on our pool, forms induction at 14700 against R2's 14146; U2's 11 trained arms are next — `trackS_subspace/status-S.md` "S4′ unit 1, the harness closed"
   - S4′ U1's harness, before the freeze (2026-12-06, on the user's "continue"; nothing trained): the per-transition gate's dry run on R2 goes on the run's own 451-step grid (transition 1's rise read at 946, post hoc; transition 0 refuses on "seen" at every step, as S4 found); known answers (i)–(iii) and (v) (the training path on R2's weights) pass, (i) under the proposed 8.84 only (it fails the drafted 8.52) = ln V + σ²/2, since the drafted 8.52 rested on a wrong premise; runs set to 40,000 steps by θ; the freeze is still Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 1a, U1's harness before the freeze (2026-12-06)"
   - S4′ opened 2026-12-05 (Blocked 223 (a), on the user's "keep working"): a scan, a `sympy` check (the Shortformer score splits exactly into content, cross and an input-free positional part) and a proposed design: a per-transition drop rate gated at the cells its dates rest on, trained toys (Tu2 against R2; Tu4 plain, Hapax and random mask, 3 seeds each; Tt4, 2 seeds) and B7′ (c′)'s question by a positional / content split; nothing read; the freeze is Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 0, the scan and the design (2026-12-05)"
@@ -37,7 +38,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-10 · body `fde943c029`
+- **Reviewed:** 2026-12-10 · body `fa8717910e`
 <!-- /phase-card -->
 
 ## Units
@@ -63,6 +64,7 @@
 | S4′ 0. scan, design, `sympy` check (Blocked 223 (a), on the user's delegation) | **done 2026-12-05: proposed; the freeze is Blocked 224 (D1–D7)** | `lit-S4p.md`, `design-S4p.md`, `tools/math_checks/s4p_shortformer_split.py`; "S4′ unit 0" below |
 | S4′ 1a. U1's harness before the freeze (on "continue from state"; nothing trained) | **done 2026-12-06: R2's dry run goes on the run's own grid (transition 1's rise read at 946, gated at 904; post hoc); (i) corrected to 8.84 (proposed); pool built; known answers (i)–(iii) and θ below; (iv) waits for 224** | "S4′ unit 1a" below; `s4p.py dryrun`, `s4p_data.py`, `s4p_train.py known`, `theta` |
 | S4′ U1, the harness (224 frozen 2026-12-10, the user's; 226 (b)) | **closed 2026-12-10 at its exit: (i)–(v) pass, the dry run goes; (iv) Tu2's induction rises at 14700 against R2's 14146 (×1.04; band ×2)** | "S4′ unit 1, the harness closed" below; `s4p_known4.py` |
+| S4′ U2, the arms | **open 2026-12-10: 11 runs training (≈ 16 GPU-h); the reader built and queued behind them** | "S4′ unit 2" below; `s4p_u2.py` |
 
 ## Corrections received
 
@@ -74,6 +76,17 @@
   measured: on a leave-the-layer-out S they read as before from 512, so the bias moves none of
   S1's readings there; before 512 `ov_neg`'s and `ov_pos`'s outside-Haar `share` layers (up to 11)
   were the bias (0–2 on S₋ₗ). "S2 unit 3" below.
+
+## S4′ unit 2, the arms: launched, reader built (2026-12-10, open)
+
+**Under the frozen design** (Blocked 224, the user's). Started on the user's "continue from state", as STATE's
+Now said ("mine to launch on your next continue"). Nothing below reads a trained arm's transition yet.
+
+| piece | state | input |
+|---|---|---|
+| **Training queue** | 11 runs, 40,000 steps each (θ rule), one at a time on the 3080: Tu4 plain / Hapax / random seed 0, Tt4 seed 0, the same for seed 1, then Tu4 seed 2. Launched 12:16. Tu4 runs at 0.133–0.142 s a step with the probes (θ was 0.124 without them; U1a Parked 2 is measured here), so ≈ 1.5 h a run and ≈ 16 h in all | `Mets_hdd_storage/s4p/queue_u2.sh`, log `queue_u2.log`, runs `runs/<arm>_<loss>_s<seed>`; trainer `aaafc55dba34` (as Tu2), code `67a550a` |
+| **The random mask's drop** | Hapax's share re-measured per seed (`share`, 200 batches): **0.26702, 0.26694, 0.26650** for seeds 0, 1, 2 (U1a read 26.7 % on each). Each seed's own value is its `--drop` | `queue_u2.sh` header |
+| **The reader** (`s4p_u2.py`, `e7c29c1`, written before any trained arm is read) | Q1′ per run on the run's own grid (step 0 included); the null is 3 fresh inits of the arm's config. Beside, the prefix, previous-token and **self** scores at each checkpoint, with their rises (the design's role order). Self lives here, not in `s4._probe`, so `s4.py`'s hash, which the trainer records, does not change mid-queue. The stability rule is read from the log. Then `q2` (the precondition, then the separation rule per transition) and `q5`. 6 pure tests (`tests/test_s4p_u2.py`). QUICK on Tu2's first 4 steps: populated; t0 refuses on "seen", as on R2 | `queue_u2_read.sh`: waits for each run's `done.json`, then 3 parts × 2 BLAS threads; Tu2 first, beside; out `Mets_hdd_storage/s4p/u2_read/` |
 
 ## S4′ unit 1, the harness closed (2026-12-10)
 

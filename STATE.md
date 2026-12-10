@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 11:20 (your "at least 6hrs", 05:04–11:20: decisions applied, C10 U1, (s3v), 229, 228 and S4′ U1 closed, two review rounds answered on #478. **Overwrite this line.**)
+**Last updated:** 2026-12-10 12:35 (your "continue from state for at least the next 5 hours", from 12:15: S4′ U2 launched and its reader queued; C10 U2 closed. **Overwrite this line.**)
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | none running (the C8′ GPU queue and Tu2 finished 11:12). **Next: S4′ U2**, 11 trained arms (Tu4 × 3 losses × 3 seeds, Tt4 × 2), ≈ 15 GPU-h, under the frozen design; mine to launch on your next "continue" unless you say otherwise |
-| Next | S4′ U2 (GPU, above); C10's next step (Blocked 231); (s3v)'s (Blocked 232) |
-| Last closed | 2026-12-10: **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
+| Active | **S4′ U2 training** (launched 12:16, 11 runs × ≈ 1.5 h on the 3080, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** behind it (`queue_u2_read.sh`, waits for each `done.json`; then `q2`, `q5`). Both re-runnable (a done run is skipped, a stopped one resumes). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
+| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 (c) (Blocked 231); (s3v)'s (Blocked 232) |
+| Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ again at 143000 on 7/10, 9/10 seeds), not on 410m (0/10); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126); **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -42,13 +42,13 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
-- 231. **C10 after U1:** (a) the late reversal past 0.5 (description, CPU minutes); (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (c) design the OV-patching unit (the turn's function); (d) no turn without a ramp (F, F′ rise toward attractive where A0, A0′ turn; description). **Recommend (a) and (d), then (c).**
+- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (c) design the OV-patching unit (the turn's function); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked). **Recommend (c).**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction, a 16-update replay saving per-update states (≈ 15 GPU-min + CPU); (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 - **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
 
 ## Open PRs and branches
 
-#478 (`claude/c8-1209c`): this session's work, open; GPU results ((s3v), 229, 228) are pushed to it as they land. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#478 merged. **This session: `claude/s4u2-1210`** (C10 U2, S4′ U2 launched and its reader; PR below once opened). Worktrees on disk: `Mets-work` (this branch), `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

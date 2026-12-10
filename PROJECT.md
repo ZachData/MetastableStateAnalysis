@@ -3165,6 +3165,17 @@ existed, and its prediction failed.
 
 ---
 
+## 3.126 Track C's C10 U2 closed: on 70m and 160m the heads' repulsive operator is a window in training; on 410m it is not (2026-12-10)
+
+**`trackC_writeup/status-C.md` "C10 U2 on one page"** holds the numbers. Tier 1, description on U1's stored
+per-head E2; Blocked 231 (a), (d) as recommended, the user to confirm. **(a)** The median head's attractive
+share returns above ½ by 143000 beyond head resampling on 7 of 10 70m and 9 of 10 160m seeds (0.58–0.73),
+mostly through the same heads that had turned, in the later layers. On 410m no seed's median returns above ½
+(0.07–0.49), and layers 1–2 stay repulsive on 160m and 410m. **(d)** Where A0 and A0′ turn (≈ 1000), their flat
+twins (same init and order) are 0.04–0.12 more attractive head for head and sit at 0.53–0.56. So "the
+repulsive phase", read at the weight level, names a window on the two smaller models and a lasting state on
+410m. The ramp goes with the turn on 70m. Why either holds is not read.
+
 ## 3.125 Track C's C8′ (s3v) closed: neither 256's weights nor its Adam state alone carries the early excess (2026-12-10)
 
 **`trackC_writeup/status-C.md` "C8′ (s3v) on one page"** holds the numbers. Tier 1, causal, one order.

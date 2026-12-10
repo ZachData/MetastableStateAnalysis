@@ -158,9 +158,12 @@ def read(out: Path = OUT) -> dict:
         Ef, Er, g = shared(f, r)
         d[f"{f}/{r}"] = paired(Ef, Er, g, rng_for(4, f))
     res = {"code": code_sha(), "design": "trackC_writeup/design-C10.md 'U2'", "e2_dir": str(u1.OUT / "e2"),
-           "known": kn, "a_runs": a, "a_families": fam, "d_pairs": d}
+           "known": kn, "a_runs": a, "a_families": fam, "d_pairs": d,
+           # the always-present values the writer checks are populated (r, turned back, first_above may be None)
+           "a_m_end": [a[r]["m_end"] for r in RELEASED],
+           "d_median_delta": [v for x in d.values() for v in x["median_delta"]]}
     out.mkdir(parents=True, exist_ok=True)
-    write_record(out / "read.json", res, require=["a_runs", "d_pairs"])
+    write_record(out / "read.json", res, require=["a_m_end", "d_median_delta"])
     for name, f in fam.items():
         print(f"(a) {name}: {f['above_half']} of {f['runs']} above ½ at {END}; r {f['r_values']}; "
               f"m_end {f['m_end_range']}; share_end {f['share_end_range']}; turned back {f['turned_back_range']}")
