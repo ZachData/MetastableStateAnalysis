@@ -87,3 +87,43 @@ turn does for induction, and patching OV between arms, are C10's later units, no
    found on seed 0 only because it was sampled more often.
 3. **L3 as signs of order**, not sizes: the break's dates are on coarse grids, so only "later" and
    "earlier" are claimed for it.
+
+## U2: the late reversal and the flat arms (Blocked 231 (a), (d); description)
+
+**Opened 2026-12-10 12:30** on the user's "continue from state", taking 231's recommendation ((a) and
+(d) first; (c), the OV-patching design, after). Recorded as "(a), (d) taken, the user to confirm"; (b)
+and (c) stay in Blocked 231. **Written before any U2 number was computed.** Tier 1, description, no
+lean, nothing registered. Input: U1's stored E2 records only (`data/trackC/c10/2026-12-10-u1/e2/`, code
+`893b86238b7f`, read-only); no forward pass. Reader `trackC_writeup/c10_u2.py`. **Budget: 1 unit**
+(this, with its writing). **Exit:** both tables below filled on every named run, or a known answer
+refuses. Bootstrap: 5000 draws over heads, `np.random.default_rng([20261210, 2, part, run index])`.
+
+**(a) The late reversal** (U1 Parked (i)). Runs: the 31 released runs (70m × 10, warmup01, 160m × 10,
+410m × 10) on the 18-step grid. Per run, with s\* as in U1:
+
+| quantity | definition |
+|---|---|
+| r | the first grid step after s\* with m(s) > 0.5; "no reversal" if none |
+| m_end, its interval | m(143000) and its head-bootstrap 95 % interval; **"above ½"** iff the interval lies wholly above 0.5 |
+| share_end | the share of heads with E2 > 0.5 at 143000 |
+| turned back | among heads with E2(s\*) < 0.5, the share with E2(143000) > 0.5 |
+| from the dip | among heads with E2(143000) > 0.5, the share with E2(s\*) < 0.5 |
+| per layer (beside) | each layer's median E2 at s\* and at 143000 |
+
+The reading per family: how many runs read "above ½", and r's range. No null is claimed for
+"turned back" (a head's E2 at two steps 142k updates apart has no exchangeable reference here).
+
+**(d) No turn without a ramp.** Pairs that share init and data order (C4, C4′ (c), C4′ (d)): (F, A0)
+and (F′, A0′) on C4's 29 steps; (F½, A0) and (F⅒, A0) on the steps the D grid shares with C4's
+(≤ 1000). Per pair and shared step s, Δ_h(s) = E2_flat,h(s) − E2_ramp,h(s) on the same head, and the
+median of Δ with its **paired** head-bootstrap 95 % interval (heads resampled once for both arms).
+A step **separates** iff that interval excludes 0. Per pair: the separated steps and their sign; the first
+step where Δ separates above 0 ("flat more attractive"); each arm's max m and its step.
+**Known answers (each refuses):** (K1) at step 0, Δ_h = 0 on every head of every pair (shared init);
+(K2) on A0 against itself + 0.1 at one planted step, only that step separates, above 0; against
+itself, no step separates.
+
+**Not established by design:** why 70m and 160m reverse (no forward pass, no loss read); whether the
+flat arms' rise is the schedule's (one init, one order per pair, two pairs on the full window).
+(d) is paired by construction, so it is not U1's unpaired readability rule (L3 stays "unread"; 231 (b)
+is the user's).
