@@ -14,6 +14,7 @@ appended, and the resume state naming its arm. Pushed, with its tests, before an
 | BKd158q_3 | 1.58 at 257–260 | 352 | as above | by the design's rule |
 | BKd158sk_3 | 1.58 at 257–260 and 262; 1 at 261 | 352 | as above | by the design's rule |
 | BKd158w8_3 | 1.58 at 257–264 | 352 | as above | by the design's rule |
+| BKd158w6b_3 | as BKd158w6_3 (a same-recipe re-run) | 352 | as above | added 2026-12-10 (Blocked 229, the user's) |
 
     python -m trackC_writeup.c8ps1i_train train --arm BKd158w6_3      # ≈ 43 GPU-min
 """
@@ -48,10 +49,11 @@ EARLY6 = tuple(FROM + o for o in (24, 32, 48, 64, 80, 96))   # 280 .. 352, as c8
 BASE = ("BKM_3", "c8p/n2/BKM_3", 1.4227)
 BASE_SPAN = 16
 #: each arm's factor and its high-rate updates (the factor applies at exactly these; the peak elsewhere)
-FACTOR = {"BKd158w6_3": 1.58, "BKd158w5_3": 1.58, "BKd158q_3": 1.58, "BKd158sk_3": 1.58, "BKd158w8_3": 1.58}
+FACTOR = {"BKd158w6_3": 1.58, "BKd158w5_3": 1.58, "BKd158q_3": 1.58, "BKd158sk_3": 1.58, "BKd158w8_3": 1.58,
+          "BKd158w6b_3": 1.58}   # w6's re-run: Blocked 229 "yes", the user's, 2026-12-10
 HIGH = {"BKd158w6_3": tuple(range(257, 263)), "BKd158w5_3": tuple(range(257, 262)),
         "BKd158q_3": tuple(range(257, 261)), "BKd158sk_3": (257, 258, 259, 260, 262),
-        "BKd158w8_3": tuple(range(257, 265))}
+        "BKd158w8_3": tuple(range(257, 265)), "BKd158w6b_3": tuple(range(257, 263))}
 ARMS = tuple(FACTOR)
 SAVES = {a: (rh.UP_AT,) + EARLY6 for a in ARMS}
 

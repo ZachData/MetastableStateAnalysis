@@ -32,6 +32,9 @@ from trackC_writeup import c8ps1i_train as ti
 DESIGN = "trackC_writeup/design-C8ps1i.md"
 ARMS = ti.ARMS
 W5, W6, Q, SK, W8 = "BKd158w5_3", "BKd158w6_3", "BKd158q_3", "BKd158sk_3", "BKd158w8_3"
+W6B = "BKd158w6b_3"          # w6's same-recipe re-run (Blocked 229, the user's, 2026-12-10); read by `rerun` only
+RERUN_R = {"paired": -0.18, "ci": [-0.25, -0.10], "S_w6": 1.63, "S_w6b": 1.45,
+           "from": "status-C.md, C8′ (s1′h) on one page (w6b on order R)"}
 BASE, TWIN, D16 = "BKM_3", "BK_3", "BKd158_3"
 HDD = s1.HDD
 ROOTS = {**{a: HDD / "s1i" / a for a in ARMS}, BASE: HDD / "n2" / BASE, TWIN: HDD / "n2" / TWIN,
@@ -353,10 +356,43 @@ def read(a) -> int:
     return 0
 
 
+def rerun_stats(w6: Sequence[float], w6b: Sequence[float], sk: Sequence[float]) -> dict:
+    """Descriptive (design-C8ps1i.md, "Proposed 2026-12-09 (15:15)", extended 2026-12-10): S_w6b with
+    its CI, the paired w6b − w6 and w6b − sk with CIs (one shared resample), the item correlation
+    with w6 and the share of items equal. No label."""
+    a, b, c = (np.asarray(x, float) for x in (w6, w6b, sk))
+    if not (len(a) == len(b) == len(c)) or len(a) < 2:
+        raise C8ps1iRefused("rerun: the three S series are not one value per item each")
+    idx = boot_idx(len(a))
+    return {"S_w6": float(a.mean()), "S_w6b": float(b.mean()), "ci_S_w6b": ci_of(b, idx),
+            "w6b_minus_w6": float((b - a).mean()), "ci_w6b_minus_w6": ci_of(b - a, idx),
+            "w6b_minus_sk": float((b - c).mean()), "ci_w6b_minus_sk": ci_of(b - c, idx),
+            "item_corr_w6": float(np.corrcoef(a, b)[0, 1]) if a.std() > 0 and b.std() > 0 else None,
+            "share_items_equal_w6": float(np.mean(a == b)), "frac_items_pos_w6b": float(np.mean(b > 0))}
+
+
+def rerun(a) -> int:
+    from core.records import write_record
+    out = Path(a.out).resolve()
+    if out != (s1.DATA / OUT).resolve():
+        raise C8ps1iRefused(f"--out {out} is not {s1.DATA / OUT}")
+    t, pins = s1.BAR_TAU, s_sha()
+    r6, rb, rk = (_pinned_S(out, x, pins) for x in (W6, W6B, SK))
+    ok = bool(r6["pass"] and rb["pass"] and rk["pass"])
+    body = {"design": DESIGN, "code": code_sha(), "tau": t, "pass": ok,
+            "inputs": {x: pins[x] for x in (W6, W6B, SK)},
+            "taus": {k: rerun_stats(r6["S"][W6][k], rb["S"][W6B][k], rk["S"][SK][k]) for k in r6["S"][W6]},
+            "order_R": RERUN_R, "logs_258_264": _logs_beside([W6, W6B])}
+    write_record(out / "rerun.json", body, require=(("taus",),))
+    print(json.dumps({"pass": ok, **{k: round(v, 4) if isinstance(v, float) else v
+                                     for k, v in body["taus"][t].items()}}))
+    return 0 if ok else 1
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     import argparse
     ap = argparse.ArgumentParser(prog="c8ps1i")
-    ap.add_argument("cmd", choices=("check", "arm-records", "s", "read"))
+    ap.add_argument("cmd", choices=("check", "arm-records", "s", "read", "rerun"))
     ap.add_argument("--arm", choices=ARMS)
     ap.add_argument("--out")
     a = ap.parse_args(argv)
@@ -365,7 +401,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     if a.out is None:
         raise SystemExit("--out is required")
-    return {"arm-records": arm_records, "s": s_read, "read": read}[a.cmd](a)
+    return {"arm-records": arm_records, "s": s_read, "read": read, "rerun": rerun}[a.cmd](a)
 
 
 if __name__ == "__main__":

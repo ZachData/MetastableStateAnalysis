@@ -67,7 +67,18 @@ def test_next_arms_as_the_design_table():
     assert ri.next_arms(ri.ON5) == ("BKd158q_3",)
     assert ri.next_arms(ri.OFF6) == ("BKd158w8_3",)
     assert ri.next_arms(ri.GRADED) == ("BKd158q_3", "BKd158w8_3")
-    assert set(sum(ri.NEXT.values(), ())) | {ri.W5, ri.W6} == set(ri.ARMS)
+    assert set(sum(ri.NEXT.values(), ())) | {ri.W5, ri.W6, ri.W6B} == set(ri.ARMS)
+
+
+def test_rerun_stats_known_answers():
+    w6 = [1.0, 2.0, 0.0, 3.0]
+    r = ri.rerun_stats(w6, w6, [0.0, 0.0, 0.0, 0.0])
+    assert r["w6b_minus_w6"] == 0.0 and r["ci_w6b_minus_w6"] == [0.0, 0.0] and r["share_items_equal_w6"] == 1.0
+    assert r["item_corr_w6"] == pytest.approx(1.0) and r["w6b_minus_sk"] == pytest.approx(1.5)
+    r = ri.rerun_stats(w6, [x - 0.5 for x in w6], w6)
+    assert r["w6b_minus_w6"] == pytest.approx(-0.5) and r["share_items_equal_w6"] == 0.0
+    with pytest.raises(ri.C8ps1iRefused):
+        ri.rerun_stats(w6, w6[:3], w6)
 
 
 def test_2x2_on_order_rs_cells_is_superadditive():
