@@ -4,8 +4,9 @@
 **Proposed 2026-12-05** (U0). Opened on Blocked 223 (a), taken on the user's "keep working"
 (theirs to overrule). Row: `docs/ROADMAP.md` §7a S4′. Scan: `trackS_subspace/lit-S4p.md` (adds
 to `lit-S4.md`). Math: `tools/math_checks/s4p_shortformer_split.py` (facts 1–3 pass). Tier 1:
-S4′ registers nothing and scores nothing. **Not frozen:** the choices in "Decisions" below are
-Blocked 224, the user's. Nothing in this file has been read on a trained toy, because none exists.
+S4′ registers nothing and scores nothing. **Frozen 2026-12-10 05:15 (Blocked 224, the user's):**
+D1–D4 (a), D5 (b), D6–D7 (a), and U1's (i) read against 8.84 (not 8.52), with "Before the freeze"'s
+proposals (v), the run's own grid and the smallest seen dose taken as written. Nothing in this file had been read on a trained toy at the freeze.
 
 ## Where S4 left the toys (what this starts from)
 
@@ -213,7 +214,7 @@ reason none can on toys") is met by Q1′ alone.
 - **Three seeds are a spread, not a noise model.** Q2′'s rule says "beyond the seed range", not a
   test.
 
-## Decisions (Blocked 224, the user's)
+## Decisions (Blocked 224, the user's; decided 2026-12-10: every row as recommended)
 
 | | options | recommended |
 |---|---|---|

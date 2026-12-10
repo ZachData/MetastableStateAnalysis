@@ -714,3 +714,23 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 ## Blocked 225, moved again 2026-12-09 (verbatim, the STATE line before this shortening)
 
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named. Evidence (§3.105–7, §3.121, (warm″)): `docs/state_log.md` "Blocked 225, moved 2026-12-08". **Recommend (b), revised** (`draft-C8-paper.md` "If 225 (b), revised").
+
+## Decisions taken 2026-12-10 05:15 (the user's, asked in three sets at session start)
+
+| item | decision | what it unblocks |
+|---|---|---|
+| 229 | **Yes**: re-run w6_3 to extend (s1′i) (≈ 50 GPU-min) | runs after (s3v) |
+| 228 | **(a)**: patch BKd158w6b_R, R_size as frozen (≈ 2.3 GPU-h) | runs after 229 |
+| 230 | **Freeze C10 as written** (ROADMAP §8 C10) | C10, weights only |
+| 224 | **D1–D4 (a), D5 (b), D6–D7 (a); (i) at 8.84** accepted | S4′'s 12 runs (≈ 16 GPU-h) |
+| 225 | **(b), revised**: "timing" relative to the restart (`draft-C8-paper.md` "If 225 (b), revised") | the paper's sentence |
+| 227 | **(a)**: keep (s1′e)'s label, sign 11/11 and gap 0.45 beside | — |
+| 216 | **(b)**: a tie-refused run withholds p; ledger only | a change to the ledger writer |
+| 2 (P-I5) | **(c)**: no P-I5 entry on `L0H3` | — |
+| 7 (P-ST1) | **(a)**: P-ST1 dropped from this decision | 7 keeps only P-I7's rung and Phase 8's first registration |
+| `check.sh \| tail` | **Add** a `PreToolUse` hook refusing a pipe out of `check.sh` | — |
+| hook digest (#424) | **Print STATE whole when it fits** (`scripts/hooks/state_digest.py`) | — |
+| 116″ | **Redraw Figure 13's panel as E2 per block** (mass-weighted share, #453 review 1) | — |
+| 210 / 212 | **Leave dropped** (paper first) | — |
+
+Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md slimmed 2026-12-09 21:55" above and STATE at `f75b024`.
