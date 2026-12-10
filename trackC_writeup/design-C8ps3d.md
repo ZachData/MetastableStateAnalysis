@@ -44,8 +44,10 @@ Same data order (seed 2), `n_micro` and `compile` as BK_3's recipe (`check_recip
 - **K1:** each replay's loss at 257 equals its run's stored `train_log.jsonl` loss at 257 to 1e-6 relative
   (the same start state and batch).
 - **K2:** each replay's weights at 272 against its run's stored `ckpt/step272`: ‖w_replay − w_stored‖ /
-  ‖w_stored − w_256‖ ≤ 0.05 (placed: bf16 autocast and compile are not bit-deterministic; (s1′h)'s
-  re-run moved S by 11 %, so the weights are expected close, not equal).
+  ‖w_stored − w_256‖ ≤ 0.01. Calibrated before the run (13:20, read-only): E's stored same-recipe re-run
+  (`c8p/s1d/BKd158_3`, (s1d)) sits 0.00091 from E at 272 on this statistic (cos of the two 256 → 272
+  steps 0.9999996), so 0.01 is 10× one re-run's gap (first placed at 0.05, tightened on this number).
+  On the same files C(272) of the stored XA_3 is 0.6463 against E and 0.6463 against the re-run.
 - **K3:** C(272) within 0.03 of 0.646 (the stored runs' value, `status-C.md` (s3v) "Beside").
 
 ## Reading (fixed here, description)

@@ -32,7 +32,7 @@ HDD = Path("/run/media/system/WDS_500/Mets_hdd_storage/c8p")
 STORED = {"RE": HDD / "p" / "BKd158_3", "RX": HDD / "s3v" / "XA_3"}
 START_AS = {"RE": "T288_3", "RX": "XA_3"}      # c8ps3v_train._start_state's run: T288_3 = A0's 256 + B_K's 256
 FIRST, LAST, FACTOR = 257, 272, 1.58
-K1_TOL, K2_TOL, K3_TOL, C272_STORED = 1e-6, 0.05, 0.03, 0.646
+K1_TOL, K2_TOL, K3_TOL, C272_STORED = 1e-6, 0.01, 0.03, 0.646   # K2: 10× E's stored re-run gap (design)
 RECOVER = 0.1
 FREE_MIN_GB, MEM_FRACTION = 4.5, 0.38
 
