@@ -113,7 +113,7 @@ long
 
 
 def test_digest_keeps_now_open_blocked_and_prs_and_names_the_rest():
-    out = sd.digest(STATE)
+    out = sd.digest(STATE, whole_if_fits=False)
     assert "## Now" in out and "## Open PRs and branches" in out and "## What this is" in out
     assert "2. **Open item.**" in out and "41. **Open too.**" in out
     assert "39. *(Decided (a).)* **Still yours:** a remnant." in out          # a remnant keeps it
@@ -125,7 +125,7 @@ def test_digest_keeps_now_open_blocked_and_prs_and_names_the_rest():
 
 def test_digest_cuts_long_lines_to_fit_its_budget():
     long = STATE.replace("2. **Open item.** yours.", "2. **Open item.** " + "x" * 2000)
-    out = sd.digest(long, budget=900)
+    out = sd.digest(long, budget=900)                                    # too long to print whole
     assert len(out) <= 900 and "2. **Open item.** x" in out and " …" in out and "long lines cut" in out
     assert len(sd.digest(long, budget=900, reserve=200)) <= 700        # the hook's own lines count
 
@@ -133,7 +133,7 @@ def test_digest_cuts_long_lines_to_fit_its_budget():
 def test_digest_names_a_missing_kept_section_and_bold_numbered_items():
     renamed = STATE.replace("## Now", "## Current").replace("2. **Open item.** yours.",
                                                              "2. **Open item.** yours. · **10.** *(Decided.)* gone")
-    out = sd.digest(renamed)
+    out = sd.digest(renamed, whole_if_fits=False)
     assert out.startswith("[session_state] digest: kept section(s) not found") and "Now" in out.splitlines()[0]
     assert "**10.**" not in out and "2. **Open item.** yours." in out
 
@@ -152,5 +152,15 @@ def test_the_hook_prints_the_digest(repos, tmp_path):
     git(up, "switch", "-q", "main")
     (up / "STATE.md").write_text(STATE)
     git(up, "commit", "-qam", "sections"); git(up, "push", "-q", "origin", "HEAD:main")
-    out = run(repos)
+    out = run(repos)                                   # small enough: printed whole (the user's, 2026-12-10)
+    assert "41. **Open too.**" in out and "158." in out and "## Map" in out and "whole STATE.md" in out
+    (up / "STATE.md").write_text(STATE.replace("## Map", "## Map\n" + "padding line\n" * 900))
+    git(up, "commit", "-qam", "long"); git(up, "push", "-q", "origin", "HEAD:main")
+    out = run(repos)                                   # over the cap: the digest, as #424
     assert "41. **Open too.**" in out and "158." not in out and "decided Blocked items dropped" in out
+
+
+def test_whole_if_fits_counts_the_hooks_own_lines():
+    out = sd.digest(STATE)
+    assert out.startswith(STATE.rstrip()) and "whole STATE.md" in out.splitlines()[-1]
+    assert "whole STATE.md" not in sd.digest(STATE, budget=len(STATE) + 200, reserve=150)
