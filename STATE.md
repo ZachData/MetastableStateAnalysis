@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-09 15:55 (your "minimum of 5 hours", from 11:45: (s1′i), (s2⁹) closed. **Overwrite this line.**)
+**Last updated:** 2026-12-09 19:30 (your "at least 3hrs", from 18:37; stopped for the night on your word: (s3v) paused mid-training. **Overwrite this line.**)
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | none running. **S4′**: waits for 224. Next: Blocked 228 or 226 |
+| Active | **C8′ (s3v), paused 2026-12-09 19:28** (226 (e), Claude's pick; `design-C8ps3v.md`: Adam's whole state swapped between 256 and 288, weights kept, ±1.58, own flat controls; design, trainer, reader pushed before output; calibration passes). T288_3 done; **XA_3 stopped at 320 of 352** (resume.pt at 320, log equal). **Resume:** in `../Mets-work` on `claude/c8-1209c`, `Mets_hdd_storage/c8p/s3v_train.sh XA_3 XA0_3 XB_3 XB0_3` (≈ 2.4 GPU-h; XA_3 resumes), then `s3v_records.sh` (records + `c8ps3v read`), then close-out. **S4′**: waits for 224 |
 | Last closed | **C8′ (s1′i), 2026-12-09: the 5→6 switch replicates on order 3** (S 0.24 → 1.03); 262 alone carries it there (R: 261 too); **(s2⁹)** "calm goes with the excess" (ρ −0.79; so does the count) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed; their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite" |
 
@@ -55,7 +55,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-Open: #477 (`claude/c8-1209b`, (s1′i)). Merged, deletable (yours): `claude/c8-1209`, `-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`; `../Mets-docs` removable; main tree behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
+#477 merged. No PR open; branch `claude/c8-1209c` ((s3v), pushed, PR at its close). Merged, deletable (yours): `claude/c8-1209b`, `claude/c8-1209`, `-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`; `../Mets-docs` removable; main tree behind at `43b48f6`. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
