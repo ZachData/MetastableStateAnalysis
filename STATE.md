@@ -40,12 +40,12 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
 - 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
 - 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
-- 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
+- 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **drafted as C10 U3 (proposed; freeze is 233)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
 - 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric Schur flip on 410m / (b) whole-head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
+- 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (peak 0.066) as "no rise"; Q5′, U3's Qc′ lean on it (`status-S.md` Parked). (a) keep; (b) read the 2×-init clause beside. **Recommend (b).**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended (C8′ (s3d), designed and pushed; confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
-- **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
 
 ## Open PRs and branches
 

@@ -734,3 +734,8 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 | 210 / 212 | **Leave dropped** (paper first) | — |
 
 Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md slimmed 2026-12-09 21:55" above and STATE at `f75b024`.
+
+## Moved from Blocked 2026-12-10 14:45 (verbatim)
+
+- 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
+- **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
