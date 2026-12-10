@@ -36,7 +36,7 @@ START_AS = {"RE": "T288_3", "RX": "XA_3"}      # c8ps3v_train._start_state's run
 FIRST, LAST, FACTOR = 257, 272, 1.58
 K1_TOL, K2_TOL, K3_TOL, C272_STORED = 1e-6, 0.01, 0.03, 0.646   # K2: 10× E's stored re-run gap (design)
 RECOVER = 0.1
-FREE_MIN_GB, MEM_FRACTION = 4.5, float(os.environ.get("S3D_MEM_FRACTION", "0.38"))
+FREE_MIN_GB, MEM_FRACTION = 3.5, float(os.environ.get("S3D_MEM_FRACTION", "0.36"))   # 3.5: refused at 4.5 with 3.8 free (14:25)
 
 
 class C8ps3dRefused(RuntimeError):
