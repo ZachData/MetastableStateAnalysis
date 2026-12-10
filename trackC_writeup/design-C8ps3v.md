@@ -79,9 +79,10 @@ against its control's and E's or L's.
 
 **Calibration (known answers on the real design points, in the tests and the reader's checks):**
 the reader, run with (BKd158_3, BK_3) at 288–352, reproduces (p)'s pinned per-item S exactly (mean
-5.00, "≥ 2.50"); its count, run with (BKLd158_3, BK_3) at (p″)'s six states 312–384, reproduces (p″)'s
-pinned per-item S exactly (mean 0.09); and S_L, the same pair at XB's four states 320–384, must read
-≤ 0.50, **else the read refuses** (the late reference would not read "none" on XB's states). So a run
+5.00, "≥ 2.50"); run with (BKLd158_3, BK_3) at 320, 336, 352, 384 (XB's states, the same offsets
+32–96 (p″) read; corrected before any record, from "six states 312–384") it reproduces (p″)'s pinned
+per-item S exactly (`2026-12-07-pp`, `b68cf78802c0`; mean 0.086); and that S_L must read ≤ 0.50,
+**else the read refuses** (the late reference would not read "none" on XB's states). So a run
 that behaves like E or L reads as E or L. R_v on planted pairs: (5.00, 0.09) "the weights'", (0.09, 5.00) "the
 optimiser state's", (0.2, 0.3) "both needed", (4, 4) "either", (1.5, 0.1) "graded". The 0.50 floor is
 2.7× the largest same-recipe re-run difference in S seen (0.18, w6 on order R) and above L's 0.09
