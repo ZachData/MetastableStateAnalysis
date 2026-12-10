@@ -3172,7 +3172,9 @@ Adam's whole state (m, v, step) was swapped between the order-3 states at 256 an
 each with the 16-update 1.58 overshoot and a flat control. 256's weights under 288's state give S 0.46
 per item (E, the matched pair, 5.00); 288's weights under 256's state 0.18 (L, matched, 0.09). R_v reads
 "both needed", not robust (S_A's CI reaches 0.60, "graded"). The loss still rises in XA's window by 64 %
-of E's rise while S is 9 %. Whether this is the pairing of weights and state, or any foreign state damping
+of E's rise while S is 9 %. Post hoc (#478 round 2): XA's window step is 0.89 of E's in norm (0.93 on the MLPs) and
+turned ≈ 50° (cos 0.65); on the whole step, size alone would predict about XA's S, on the MLPs far more,
+so whether the label reads step size is open. Whether this is the pairing of weights and state, or any foreign state damping
 the excess, is not separated (no foreign-but-matched control); which part of the state matters is not
 read (m and v swapped together). Bears on the user's 2026-12-07 question ("the optimizer or the
 landscape?"): neither alone, on this design.
@@ -3201,9 +3203,9 @@ training, not a final state.
   against 5.61 at 16. None landed in the gate [0.80, 1.59]
   (6 updates misses by 2 %); a same-recipe re-run of the 6-update arm gave 1.45 (paired −0.18 [−0.25,
   −0.10], GPU nondeterminism alone), inside it. **Patched 2026-12-10 (Blocked 228 (a), the user's):
-  R_size "not separated"** (of 11 groups: dose 2, size 4, between 3, neither 2; on the 7 thick groups no
-  group with the dose): at matched excess the homes do not follow the dose, but the frozen rule does not
-  read them as the size's either, and size is not separable from the window ("228, the patching").
+  R_size "not separated"** (of 11 groups: dose 2, size 4, between 3, neither 2). Beside the label, the
+  dose's point is excluded on 7 of 11 groups and on all 7 thick ones; size is not separable from the
+  window ("228, the patching").
   On order 3 a re-run of the six-update arm moved S by +0.15 (229), so run noise is ≈ 11–14 % on both orders.
 - **The excess switches on between the 5th and 6th update** (× 5 in one update); three smooth models
   of S(window) predicted 0.8–1.6 at 4. Arm X at 8 updates had less total extra step than BKM_R and

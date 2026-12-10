@@ -43,7 +43,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223. *(Taken on your "keep working"; `docs/state_log.md`.)*
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
 - 231. **C10 after U1:** (a) the late reversal past 0.5 (description, CPU minutes); (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (c) design the OV-patching unit (the turn's function); (d) no turn without a ramp (F, F′ rise toward attractive where A0, A0′ turn; description). **Recommend (a) and (d), then (c).**
-- 232. **After C8′ (s3v)** ("both needed", not robust): (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms): is it the pairing or any mismatch; (b) m against v (2 arms, ≈ 1.5 GPU-h); (c) neither. **Recommend (a)**: without it the label may read the swap, not the mechanism.
+- 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction, a 16-update replay saving per-update states (≈ 15 GPU-min + CPU); (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 - **Decided 2026-12-10 05:15 (yours):** 229 yes; 228 (a); 230 freeze; 224 as recommended, (i) at 8.84; 225 (b) revised; 227 (a); 216 (b); 2 (c); 7 (a); both hooks; 116″ redraw as E2; 210 dropped (`docs/state_log.md` "Decisions taken 2026-12-10").
 
 ## Open PRs and branches
