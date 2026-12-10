@@ -12,7 +12,6 @@ def test_separated_needs_gap_beyond_spread():
     assert x == {"side": "before", "gap": 8, "spread": 2, "separated": True}
     assert u.separated([20, 21, 22], [10, 11, 12])["side"] == "after"
     assert not u.separated([10, 11, 18], [20, 21, 22])["separated"]         # gap 2, spread 8
-    assert not u.separated([10, 11, 18], [20, 21, 22])["separated"]
     y = u.separated([10, 21, 12], [20, 30, 22])                              # overlapping
     assert y["side"] is None and not y["separated"]
     assert not u.separated([10, 12, 14], [18, 19, 20])["separated"]         # gap 4 == spread 4

@@ -28,6 +28,10 @@ OUT = u1.DATA / "trackC" / "c10" / "2026-12-10-u2"
 END = 143000
 RELEASED = [r for r, c in u1.RUNS.items() if c["family"].endswith("released") or c["family"] == "70m long ramp"]
 PAIRS = (("F", "A0"), ("Fp", "A0p"), ("Fh", "A0"), ("Ft", "A0"))
+# added after /challenge-pr on #479 (finding 3), post hoc: pairs that differ only in data order (same init,
+# same schedule), so the rule's separations there are the harness's noise; a step is read beyond it only if
+# its |median Δ| exceeds the largest |median Δ| on these pairs
+ORDER_PAIRS = (("A0p", "A0"), ("Fp", "F"))
 PLANT = 0.1
 
 
@@ -57,8 +61,13 @@ def reversal(E: np.ndarray, grid: Sequence[int], rng, n_layers: Optional[int] = 
     ci = u1.boot_median_ci(end, rng)
     dip = E[:, i] < 0.5
     up = end > 0.5
+    # added after /challenge-pr on #479 (finding 1): whether dipping predicts ending above ½
     out = {"s_star": int(grid[i]), "m_min": float(m[i]), "r": int(grid[after[0]]) if after else None,
            "m_end": float(m[-1]), "m_end_ci": ci, "above_half": bool(ci[0] > 0.5),
+           "below_half": bool(ci[1] < 0.5),                 # finding 2: three-way, ½ is the init's level
+           "share_dip": float(dip.mean()),
+           "p_up_given_dip": float(up[dip].mean()) if dip.any() else None,
+           "p_up_given_no_dip": float(up[~dip].mean()) if (~dip).any() else None,
            "share_end": float(up.mean()),
            "turned_back": float((dip & up).sum() / dip.sum()) if dip.any() else None,
            "from_dip": float((dip & up).sum() / up.sum()) if up.any() else None,
@@ -138,10 +147,13 @@ def read(out: Path = OUT) -> dict:
         a[run] = {"family": u1.RUNS[run]["family"], **reversal(E, u1.RUNS[run]["grid"], rng_for(1, run), nl)}
     fam = {}
     for run, x in a.items():
-        f = fam.setdefault(x["family"], {"runs": 0, "above_half": 0, "r": [], "m_end": [], "share_end": [],
-                                          "turned_back": []})
+        f = fam.setdefault(x["family"], {"runs": 0, "above_half": 0, "below_half": 0, "r": [], "m_end": [],
+                                          "share_end": [], "turned_back": [], "dip_less_likely_up": 0})
         f["runs"] += 1
         f["above_half"] += int(x["above_half"])
+        f["below_half"] += int(x["below_half"])
+        if x["p_up_given_no_dip"] is not None and x["p_up_given_dip"] is not None:
+            f["dip_less_likely_up"] += int(x["p_up_given_dip"] < x["p_up_given_no_dip"])
         if x["r"] is not None:
             f["r"].append(x["r"])
         f["m_end"].append(x["m_end"])
@@ -157,18 +169,29 @@ def read(out: Path = OUT) -> dict:
     for f, r in PAIRS:
         Ef, Er, g = shared(f, r)
         d[f"{f}/{r}"] = paired(Ef, Er, g, rng_for(4, f))
+    order = {}
+    for f, r in ORDER_PAIRS:
+        Ef, Er, g = shared(f, r)
+        order[f"{f}/{r}"] = paired(Ef, Er, g, rng_for(5, f))
+    floor = max(abs(v) for x in order.values() for v in x["median_delta"])
+    for x in d.values():
+        x["beyond_order_floor"] = [g for g, v, sp in zip(x["grid"], x["median_delta"], x["separates"])
+                                   if sp is not None and abs(v) > floor]
     res = {"code": code_sha(), "design": "trackC_writeup/design-C10.md 'U2'", "e2_dir": str(u1.OUT / "e2"),
            "known": kn, "a_runs": a, "a_families": fam, "d_pairs": d,
+           "d_order_only": order, "d_order_floor": floor,
            # the always-present values the writer checks are populated (r, turned back, first_above may be None)
            "a_m_end": [a[r]["m_end"] for r in RELEASED],
            "d_median_delta": [v for x in d.values() for v in x["median_delta"]]}
     out.mkdir(parents=True, exist_ok=True)
     write_record(out / "read.json", res, require=["a_m_end", "d_median_delta"])
     for name, f in fam.items():
-        print(f"(a) {name}: {f['above_half']} of {f['runs']} above ½ at {END}; r {f['r_values']}; "
+        print(f"(a) {name}: {f['above_half']} above / {f['below_half']} below ½ of {f['runs']} at {END}; "
+              f"dip less likely up on {f['dip_less_likely_up']}; r {f['r_values']}; "
               f"m_end {f['m_end_range']}; share_end {f['share_end_range']}; turned back {f['turned_back_range']}")
     for k, x in d.items():
-        print(f"(d) {k}: above at {x['steps_above']}; below at {x['steps_below']}; flat max {x['flat_max']:.3f} "
+        print(f"(d) {k}: above at {x['steps_above']}; below at {x['steps_below']}; beyond the order floor "
+              f"{floor:.3f} at {x['beyond_order_floor']}; flat max {x['flat_max']:.3f} "
               f"at {x['flat_max_step']}; ramp min {x['ramp_min']:.3f} at {x['ramp_min_step']}")
     return res
 

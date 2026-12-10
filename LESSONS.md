@@ -3775,6 +3775,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
 - 2026-12-10, C10 U1 known answer 3: it compared to a two-digit value in the ROADMAP ("0.39"), itself
   a double rounding of `PROJECT.md`'s 0.385 (0.3846), and refused a correct producer at 0.0005. Quote
   a known answer from the record or the most precise copy, never from a summary that rounded it.
+- 2026-12-10, `/challenge-pr` on #479 (C10 U2): "mostly the same heads turn back" was read from
+  P(up | dipped) ≈ 0.6 without its base rate. P(up) was the same, and P(up | not dipped) was higher on
+  30 of 31 runs. A one-sided bar ("above ½") was also read as its complement ("a lasting state" on 410m),
+  though 8 of 10 seeds were only "not separated". The design had said no null was claimed, and the
+  write-up claimed one anyway. A third problem: a known answer planted on every head alike (zero variance)
+  could not measure the rule's noise; an order-only pair could. Rules: **a conditional share is quoted
+  beside its complement; a one-sided test reports three ways; a separation rule is run on a same-kind
+  noise pair before its separations are read.**
 
 ## 12. Deleted, then needed
 

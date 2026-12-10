@@ -17,13 +17,14 @@ def test_reversal_reads_r_and_turned_back():
     assert x["s_star"] == 1000 and x["r"] == 16000 and x["above_half"]
     assert x["turned_back"] == 1.0 and x["from_dip"] == 1.0 and x["share_end"] == 1.0
     assert len(x["layer_median_end"]) == 4
+    assert not x["below_half"] and x["p_up_given_dip"] == 1.0 and x["p_up_given_no_dip"] is None
 
 
 def test_reversal_none():
     E = np.full((40, len(G18)), 0.5)
     E[:, G18.index(1000):] = 0.1
     x = u.reversal(E, G18, np.random.default_rng(0))
-    assert x["r"] is None and not x["above_half"] and x["from_dip"] is None
+    assert x["r"] is None and not x["above_half"] and x["below_half"] and x["from_dip"] is None
 
 
 def test_reversal_refuses_wrong_grid():

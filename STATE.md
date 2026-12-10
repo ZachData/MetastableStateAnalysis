@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Active | **S4′ U2 training** (launched 12:16, 11 runs × ≈ 1.5 h on the 3080, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** behind it (`queue_u2_read.sh`, waits for each `done.json`; then `q2`, `q5`). Both re-runnable (a done run is skipped, a stopped one resumes). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
 | Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 (c) (Blocked 231); (s3v)'s (Blocked 232) |
-| Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ again at 143000 on 7/10, 9/10 seeds), not on 410m (0/10); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126); **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
+| Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ again at 143000 on 7/10, 9/10 seeds; not the same heads), on 410m no seed back above ½ (8 not separated, 2 below); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126; revised after #479's review); **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -48,7 +48,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#478 merged. **This session: `claude/s4u2-1210`** (C10 U2, S4′ U2 launched and its reader; PR below once opened). Worktrees on disk: `Mets-work` (this branch), `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#478 merged. **This session: `claude/s4u2-1210`** (C10 U2, S4′ U2 launched and its reader): **#479**, open. Worktrees on disk: `Mets-work` (this branch), `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -65,6 +65,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
+- **Until S4′ U2's queues finish (≈ 2026-12-11 04:30): do not remove, switch or edit `../Mets-work`.** Both run from it (`queue_u2.sh`, `queue_u2_read.sh`); after #479 merges, leave the worktree and its branch in place (#479 review finding 4). Check with `pgrep -f queue_u2`.
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
