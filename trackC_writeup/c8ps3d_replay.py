@@ -211,11 +211,58 @@ def run(a) -> int:
     return 0 if known["pass"] else 1
 
 
+def beside(a) -> int:
+    """The design's B1–B4 from stored files (CPU, no update): whole-window 256 → 272 cosines against
+    T288_3's carried direction d₂₈₈ and against its 256 → 288 path."""
+    import torch
+    from safetensors.numpy import load_file
+    from transformers import GPTNeoXConfig, GPTNeoXForCausalLM
+    from core.records import write_record
+    from trackC_writeup import c4_train as ct
+    t288 = HDD / "s3v" / "T288_3"
+    named = list(GPTNeoXForCausalLM(GPTNeoXConfig.from_pretrained(str(t288 / "ckpt" / "step256"))).named_parameters())
+    shapes = {n: tuple(p.shape) for n, p in named}
+    names = [n for n, p in named if ct.decays(n, p)] + [n for n, p in named if not ct.decays(n, p)]
+    o = torch.load(t288 / "state288.pt", map_location="cpu", weights_only=False)["opt"]
+    idx = o["param_groups"][0]["params"] + o["param_groups"][1]["params"]
+    if not len(idx) == len(names) == len(o["state"]):
+        raise C8ps3dRefused("state288's optimiser does not map onto make_opt's groups")
+    d, steps = {}, set()
+    for i, n in zip(idx, names):
+        st = o["state"][i]
+        if tuple(st["exp_avg"].shape) != shapes[n]:
+            raise C8ps3dRefused(f"{n}: state shape {tuple(st['exp_avg'].shape)}")
+        steps.add(int(float(st["step"])))
+        d[n] = adam_direction(st["exp_avg"].numpy().ravel(), st["exp_avg_sq"].numpy().ravel(),
+                              int(float(st["step"])), ct.BETAS, ct.EPS)
+    if steps != {288}:
+        raise C8ps3dRefused(f"state288 at steps {steps}")
+    order = [n for n, _ in named]
+
+    def flat(p: Path) -> np.ndarray:
+        sd = load_file(str(p / "model.safetensors"))
+        return np.concatenate([sd[n].astype(np.float64).ravel() for n in order])
+    D = np.concatenate([d[n] for n in order])
+    w256 = flat(STORED["RE"] / "ckpt" / "step256")
+    for r in (t288, STORED["RX"]):
+        if not np.array_equal(w256, flat(r / "ckpt" / "step256")):
+            raise C8ps3dRefused(f"{r.name}'s 256 differs from E's")
+    xa = flat(STORED["RX"] / "ckpt" / f"step{LAST}") - w256
+    e = flat(STORED["RE"] / "ckpt" / f"step{LAST}") - w256
+    t = flat(t288 / "ckpt" / "step288") - w256
+    res = {"design": "trackC_writeup/design-C8ps3d.md 'Beside, from stored files'", "code": code_sha(),
+           "B1_XA_vs_d288": cos(xa, D), "B2_E_vs_d288": cos(e, D), "B3_XA_vs_T288_path": cos(xa, t),
+           "B4_E_vs_T288_path": cos(e, t), "C272_XA_vs_E": cos(xa, e), "d288_vs_T288_path": cos(D, t)}
+    write_record(OUT / "beside.json", res, require=["B1_XA_vs_d288", "B2_E_vs_d288"])
+    print(json.dumps(res, indent=1))
+    return 0
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
-    ap.add_argument("cmd", choices=("run",))
+    ap.add_argument("cmd", choices=("run", "beside"))
     a = ap.parse_args(argv)
-    return run(a)
+    return {"run": run, "beside": beside}[a.cmd](a)
 
 
 if __name__ == "__main__":
