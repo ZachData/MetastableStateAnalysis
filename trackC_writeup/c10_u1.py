@@ -184,9 +184,10 @@ def leans(rows: Dict[str, dict]) -> dict:
 def read(out: Path = OUT) -> dict:
     code = code_sha()
     rows = {r: read_run(load_e2(r, out), RUNS[r]["grid"], [SEED, RUN_INDEX[r]]) for r in RUNS}
+    e2_codes = sorted({json.loads(f.read_text())["code"] for f in (out / "e2").glob("*/step*.json")})
     for r, c in RUNS.items():
         rows[r]["family"] = c["family"]
-    res = {"design": "trackC_writeup/design-C10.md", "code": code, "seed": SEED, "n_boot": N_BOOT,
+    res = {"design": "trackC_writeup/design-C10.md", "code": code, "e2_codes": e2_codes, "seed": SEED, "n_boot": N_BOOT,
            "leans": leans(rows), "rows": rows}
     write_record(out / "read.json", res, require=(("rows",), ("leans",)))
     return res
@@ -239,9 +240,11 @@ def known(out: Path = OUT) -> dict:
     g = list(RUNS["pythia-410m"]["grid"])
     m = {s: float(np.median(E[:, g.index(s)])) for s in (128, 256, 512, 1000)}
     z1000 = float(np.mean(E[:, g.index(1000)] == 0.0))
-    quoted = {128: 0.48, 256: 0.39, 512: 0.09, 1000: 0.0}
-    res["quoted_410m"] = {"m": m, "z1000": z1000,
-                          "pass": all(round(m[s], 2) == q for s, q in quoted.items()) and round(z1000, 2) == 0.62}
+    # PROJECT.md §3.12 A's three-decimal row (amended after the first run: the ROADMAP's two-digit
+    # "0.39" is 0.385 rounded half-up, which Python's round() gives as 0.38; design-C10.md, known answer 3)
+    quoted = {128: 0.481, 256: 0.385, 512: 0.094, 1000: 0.0}
+    res["quoted_410m"] = {"m": m, "z1000": z1000, "quoted": {str(k): v for k, v in quoted.items()},
+                          "pass": all(abs(m[s] - q) <= 0.0005 for s, q in quoted.items()) and round(z1000, 2) == 0.62}
     res["pass"] = res["planted"]["pass"] and all(p["pass"] for p in prod.values()) and res["quoted_410m"]["pass"]
     write_record(out / "known.json", res, require=(("producer",), ("planted",)))
     if not res["pass"]:
