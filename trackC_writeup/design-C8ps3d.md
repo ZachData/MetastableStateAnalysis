@@ -21,7 +21,12 @@ trainer paused (SIGSTOP) for the replay and resumed on the launcher's exit (a tr
 falls inside it; the queue is delayed by the replay's length. Refuses below 3.5 GB free and caps itself
 at 0.36 of the device (first placed at 4.5 and 0.5; at 14:25 it refused, before any update, with 3.8 GB
 free beside the paused trainer's 4.2; the trainer's pool is fixed while paused, so an out-of-memory
-error can only land in the replay). Both replays run in one process in turn; Δw is
+error can only land in the replay). **At 14:27 it ran out of memory at the first update under that cap**
+(2.79 GB allocated, 0.79 GB more asked, in the cross-entropy over 2 rows × 2048 × 50304), before any update
+completed. **So the replays run with n_micro 1024** (one row a micro-batch; the recipe's 512 halves): the
+mean gradient is the same, as each micro-batch is an equal share of the batch, and only the float
+rounding differs. K2 measures exactly that against the stored runs (made at 512), at 10× one re-run's
+gap. If K2 refuses, the replays wait for S4′'s queue to end and run again at 512. Both replays run in one process in turn; Δw is
 kept on the CPU (16 × 2 × 280 MB).
 
 | replay | start | rate | updates | saves |

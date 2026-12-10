@@ -106,6 +106,16 @@ def _stored_flat(run: str, names) -> np.ndarray:
     return np.concatenate([sd[n].reshape(-1).astype(np.float32) for n in names])
 
 
+def n_micro(rec: Dict) -> int:
+    """The recipe's n_micro unless ``S3D_N_MICRO`` overrides it: 1024 (one row a micro-batch) fits beside
+    S4′'s paused trainer where 512 ran out of memory (14:27, before any update). The same mean
+    gradient (equal micro-batches); only the rounding differs, which K2 measures."""
+    n = int(os.environ.get("S3D_N_MICRO", rec["base_n_micro"]))
+    if n not in (rec["base_n_micro"], 2 * rec["base_n_micro"]):
+        raise C8ps3dRefused(f"n_micro {n}: the recipe's {rec['base_n_micro']} or twice it only")
+    return n
+
+
 def replay(run: str, a, d288_out: Optional[list] = None) -> Dict:
     """One replay; returns its per-update Δw (CPU float32), its first loss, w256 and w272."""
     import torch
@@ -137,7 +147,7 @@ def replay(run: str, a, d288_out: Optional[list] = None) -> Dict:
     t0 = time.time()
     for s in range(FIRST, LAST + 1):
         x = torch.from_numpy(mt.batch_of(rows, perm, s - 1).astype(np.int64)).to(device, non_blocking=True)
-        r = ct.step_once(fwd, opt, x, FACTOR * ct.PEAK, rec["base_n_micro"])
+        r = ct.step_once(fwd, opt, x, FACTOR * ct.PEAK, n_micro(rec))
         if not math.isfinite(r["loss"]):
             raise C8ps3dRefused(f"{run} update {s}: loss {r['loss']}")
         w1 = _flat(model)
@@ -192,6 +202,7 @@ def run(a) -> int:
                           and k3["err"] <= K3_TOL)}
     lab = label(rows[0]["c_Xm"], rows[0]["c_XE"], rows[0]["c_Em"], [r["c_XE"] for r in rows])
     res = {"design": "trackC_writeup/design-C8ps3d.md", "code": code_sha(), "known": known,
+           "n_micro": int(os.environ.get("S3D_N_MICRO", 512)), "mem_fraction": MEM_FRACTION,
            "reading": lab if known["pass"] else {"label": "refused: a known answer failed"},
            "per_update": rows, "c_XE": [r["c_XE"] for r in rows], "swap": X["swap"],
            "losses": {"RE": E["losses"], "RX": X["losses"]}}
