@@ -572,6 +572,43 @@ class TestTieShareRefusal:
         assert res["verdict"] == "INSUFFICIENT" and res["p_value"] is None
         assert res["reason"] == res["arms"][0]["reason"]
         assert res["arms"][0]["tie_share_refused"] is True
+        assert res["p_value_withheld"] == res["arms"][0]["p_value_withheld"] > 0.05
+
+    # Blocked 216 (b), the user's, 2026-12-10: the withheld p, for the ledger only.
+
+    def test_the_withheld_p_is_the_unrefused_p(self):
+        refused, free = _paired(_TIED_A, _TIED_B), _paired(_TIED_A, _TIED_B, alpha=1.0)
+        assert free["tie_share_refused"] is False and free["p_value_withheld"] is None
+        assert refused["p_value_withheld"] == free["p_value"]
+        assert refused["p_reciprocal_withheld"] == free["p_reciprocal"]
+
+    def test_combine_carries_the_conjunctions_withheld_max(self):
+        tied = _paired(_TIED_A, _TIED_B)
+        lo = {"arm": "anchor", "p_value": 0.01, "p_reciprocal": 0.99}
+        out = C.combine_arms([lo, tied])
+        assert out["p_value_withheld"] == max(0.01, tied["p_value_withheld"])
+        assert out["p_reciprocal_withheld"] == max(0.99, tied["p_reciprocal_withheld"])
+        plain = C.combine_arms([lo])
+        assert plain["p_value"] == 0.01 and plain["p_value_withheld"] is None
+
+    def test_ledger_p_prefers_the_gates_p_then_the_withheld_one(self):
+        assert C.ledger_p({"p_value": 0.2, "p_reciprocal": 0.9}) == (0.2, 0.9, False)
+        assert C.ledger_p({"p_value": None, "p_value_withheld": 0.95,
+                           "p_reciprocal_withheld": 0.1}) == (0.95, 0.1, True)
+        assert C.ledger_p({"p_value": None}) == (None, None, False)
+
+    def test_a_tie_refused_registered_p_i1_run_reaches_the_ledger(self, tmp_path, monkeypatch):
+        from p7_motifs import formation_gate as fg
+        rec = {"verdict": "INSUFFICIENT", "p_value": None, "p_reciprocal": None,
+               "p_value_withheld": 0.95, "p_reciprocal_withheld": 0.12, "endpoint_flags": {}}
+        monkeypatch.setattr(fg, "p_value_p_i1", lambda *a, **k: dict(rec))
+        steps = list(C.REGISTERED_P_I1_SWEEP)
+        r = fg.adjudicate_p_i1(steps, [], [], alpha=0.05, adjudicate=True,
+                               adjudications_dir=tmp_path)
+        adj = r["adjudication"]
+        assert r["verdict"] == "INSUFFICIENT" and r["p_value"] is None
+        assert adj is not None and adj["p_value"] == 0.95 and "withheld" in adj["notes"]
+        assert (tmp_path / "P-I1.json").exists()
 
 
 def _flat(steps):

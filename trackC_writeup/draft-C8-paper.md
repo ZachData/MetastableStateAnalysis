@@ -1,5 +1,7 @@
 # Draft for `paper/` §7: what sets off the flat arm's transient (C8, C8′)
 
+**2026-12-10: 225 (b), revised, chosen (the user's)**: the paragraph to carry is "The paragraph as chosen" at the end of this file. The first block below stays first because `tests/test_trackC_c8_paste.py` checks its keyed slots; the chosen one is not keyed yet.
+
 **For the user to cut; not in `paper/`.** STATE Blocked 195 (a), drafted 2026-12-02 before your
 choice; kept through (n1) and (o) and **updated 2026-12-02 at C8′'s close** (worded as Blocked 199
 (a); **the user chose (a), "timing or age", 2026-12-03** (STATE Blocked 199; the (b) wording
@@ -172,3 +174,51 @@ happens to start at X_R's 0.86 at τ 3e-4. If you keep the rule's "timing" inste
 (Blocked 199 (b)), the sentence beginning "At steps where…" becomes: "…the early ones are still
 above, so the late arm's extra age does not explain the difference, provided an overshoot's
 added count does not grow after it ends and age adds alike to every arm."
+
+**2026-12-10: the user chose 225 (b), revised** (STATE Blocked 225; `docs/state_log.md` "Decisions
+taken 2026-12-10"). "The paragraph as chosen" below assembles it mechanically: the first block up to
+"At steps where", then "If 225 (b)" with its age sentence ("The twin's own count rises with the step …
+can remove.") replaced by "If 225 (b), revised". Still not in `paper/` and not keyed: it goes in with
+the paper's next pass (after 215's merge), with `numbers.json` keys for the (o′), (o″), (n2) and (warm)
+numbers; the blocks after it are kept as the record of the options.
+
+## The paragraph as chosen (225 (b), revised)
+
+```latex
+\textbf{What sets the transient off?} Read on 70m, one run per arm; what was registered before
+its output is marked. From the initial weights on the first data order, every constant rate we
+tried gives the flat arm's transient: the peak with Adam's moments reset or warmed, half the
+peak, and a tenth, where it comes long after the first updates; only the ramp gave none there
+(the replicate harness arm, on another order, has a brief one of its own). We then restarted
+training from the harness arm's weights at step 256. With Adam's moments reset, at the peak
+rate, the transient appears; with them kept and no overshoot it does not, unless a short
+overshoot of the rate at the start, sized so that over its 16 updates the weights move as far as
+with the moments reset, is added: then it
+appears at the same onset (registered; it held). So a large enough early movement of the weights
+suffices, and resetting the optimizer is not needed. Two candidate clocks do not date it: Adam's
+preconditioned sharpness is highest at each restart, before any onset, so a first crossing of
+the stability bar dates the restart at any bar (registered; it failed), and the model's distance
+from the corpus unigram reaches its minimum after the transient at half the peak and long before
+it at a tenth. Whether the movement must come early is not settled. The same overshoot moved 32
+updates later gives none, but at the late overshoot's size an early one reads ``transient'' by
+one prompt on one scale and ``none'' on the other, inside a 1.8\,\% change in step. On 256
+held-out documents \citep{?library}, counting the centred cloud's drops (\S\ref{sec:4.1}, at its
+three gated tolerances) outside the first two transitions, over the six saved states after each
+overshoot, the early arms at the late one's size leave 0.8--1.3 more per document than the late
+arm, about a quarter to a third of the full overshoot's excess. Rerunning the full overshoot on another order
+of the same training rows shifts the count by 1.3--1.7 on average, and the registered bar, the
+far end of that spread's 95\,\% interval, was about 2; the prediction that early's excess clears
+it failed (registered). Retraining the three arms on that other order gives the same sign
+(0.9--1.9 per document on the second order, on 256 other held-out documents), again within that spread. Against a twin of each arm, restarted at the same weights and rate with no overshoot, on each of
+three data orders, the late overshoot leaves no more drops than its twin, while the early ones at its
+size leave 0.24--1.1 more per document at the same number of updates after the overshoot. The twin's own count is no flat baseline: restarted at the peak rate, it falls within 32 updates to
+about a fifth of the count at the restart, on all three orders, and climbs back over the next 96,
+while a run continued at the ordinary warmup rate from the same weights stays near the restart's
+count and so sits above the twin by about a third of a drop per document on the one order read. The
+contrast is therefore against a twin that is itself disturbed by its jump, and an early overshoot's
+excess counts its own drops together with the twin's dip. ``Early'' here means within the first 16 updates after the restart, while the loss
+still spikes from the jump to the peak rate, against 32 updates later, not early in training. So
+where the movement comes matters in sign on three orders, a replication rather than a test across
+runs, and its size, which differs between the runs, is not shown beyond the spread of one
+reordering (registered; it failed).
+```

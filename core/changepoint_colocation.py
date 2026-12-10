@@ -1550,7 +1550,12 @@ def paired_colocation_arm(steps: Sequence[float],
             f"this pairing from the others. A lead or lag shared by most units "
             f"can be real; this arm does not test it. INSUFFICIENT with no p "
             f"(TIE_SHARE_RULE; it only relabels an INSUFFICIENT).")
+        # Blocked 216 (b), the user's, 2026-12-10: the would-be p's are kept
+        # under names that are not a p, for the ledger only (`ledger_p`).
+        p_withheld, p_rec_withheld = p_greater, p_less
         p_greater = p_less = None
+    else:
+        p_withheld = p_rec_withheld = None
 
     return {
         "arm": arm_name,
@@ -1563,6 +1568,8 @@ def paired_colocation_arm(steps: Sequence[float],
         "mean_distance_log_step": -observed,
         "p_value": p_greater,
         "p_reciprocal": p_less,
+        "p_value_withheld": p_withheld,
+        "p_reciprocal_withheld": p_rec_withheld,
         "n_pairings": int(n_draws),
         "n_pairings_tying_observation": n_tying,
         "tie_share": float(tie_share),
@@ -1779,6 +1786,12 @@ def combine_arms(arms: Sequence[dict]) -> dict:
     directions: the conjunction is INSUFFICIENT whatever the other arms say.
     The combined record then carries no p, that arm as `binding_arm`, its
     `reason`, and every arm. Any other arm without a p still refuses.
+
+    It also carries `p_value_withheld` / `p_reciprocal_withheld`: the same max
+    over every arm's p or, for a tie-refused arm, its withheld p, i.e. the p the
+    conjunction would have had with no refusal. Not a verdict's input; the
+    ledger calibrates it (`ledger_p`, Blocked 216 (b), the user's, 2026-12-10),
+    so whether a run reaches the ledger no longer depends on its outcome.
     """
     if not arms:
         raise ColocationRefused("no arms to combine")
@@ -1793,9 +1806,13 @@ def combine_arms(arms: Sequence[dict]) -> dict:
                 f"silently drop whichever arm was hardest to satisfy")
     rule = "intersection-union max (unanimity in both directions)"
     if tied:
+        def _w(a, k):
+            return float(a[k] if a.get("tie_share_refused") is not True else a[k + "_withheld"])
         return {
             "p_value": None,
             "p_reciprocal": None,
+            "p_value_withheld": max(_w(a, "p_value") for a in arms),
+            "p_reciprocal_withheld": max(_w(a, "p_reciprocal") for a in arms),
             "n_arms": len(arms),
             "binding_arm": tied[0]["arm"],
             "rule": rule,
@@ -1805,12 +1822,31 @@ def combine_arms(arms: Sequence[dict]) -> dict:
     return {
         "p_value": max(float(a["p_value"]) for a in arms),
         "p_reciprocal": max(float(a["p_reciprocal"]) for a in arms),
+        "p_value_withheld": None,
+        "p_reciprocal_withheld": None,
         "n_arms": len(arms),
         "binding_arm": max(arms, key=lambda a: float(a["p_value"]))["arm"],
         "rule": rule,
         "arms": list(arms),
         "reason": None,
     }
+
+
+def ledger_p(res: dict) -> Tuple[Optional[float], Optional[float], bool]:
+    """(p, p_reciprocal, withheld) for the falsification ledger.
+
+    The gate's p if it has one; else, for a tie-refused record, the withheld
+    p (Blocked 216 (b), the user's, 2026-12-10): the refusal depends on the
+    outcome, so skipping such a run would make the ledger's sequence of
+    e-values depend on the data. Writing the would-be p keeps the ledger exactly
+    as it was before the refusal existed; the verdict is unchanged (INSUFFICIENT).
+    (None, None, False) when neither exists (a refusal for any other reason).
+    """
+    if res.get("p_value") is not None:
+        return float(res["p_value"]), res.get("p_reciprocal"), False
+    if res.get("p_value_withheld") is not None:
+        return float(res["p_value_withheld"]), res.get("p_reciprocal_withheld"), True
+    return None, None, False
 
 
 def _alpha() -> float:
@@ -2049,6 +2085,8 @@ def p_value_claim_b(steps: Sequence[float],
         "grid_reference": None,
         "p_value": None,
         "p_reciprocal": None,
+        "p_value_withheld": None,
+        "p_reciprocal_withheld": None,
         "reason": None,
     }
     try:
@@ -2064,8 +2102,8 @@ def p_value_claim_b(steps: Sequence[float],
         return out
 
     out.update({k: comb[k] for k in
-                ("p_value", "p_reciprocal", "n_arms", "binding_arm", "rule", "arms",
-                 "reason")})
+                ("p_value", "p_reciprocal", "p_value_withheld", "p_reciprocal_withheld",
+                 "n_arms", "binding_arm", "rule", "arms", "reason")})
     out.update(gate_verdict(comb["p_value"], comb["p_reciprocal"], a))
     return out
 
@@ -2118,12 +2156,13 @@ def adjudicate_claim_b(steps: Sequence[float],
                           anchor_control_directions,
                           control_family=control_family, alpha=alpha, seed=seed)
     res["adjudication"] = None
-    if not (adjudicate and res.get("p_value") is not None):
+    p_led, p_rec_led, withheld = ledger_p(res)
+    if not (adjudicate and p_led is not None):
         return res
 
     from core.adjudication import adjudicate_if_registered
     res["adjudication"] = adjudicate_if_registered(
-        "CLAIM-B", res["p_value"],
+        "CLAIM-B", p_led,
         artifact_hashes=tuple(artifact_hashes), run_manifest=run_manifest,
         test_name=(
             f"changepoint co-location on the log-step axis; location = centroid "
@@ -2134,7 +2173,9 @@ def adjudicate_claim_b(steps: Sequence[float],
             f"window {CLAIM_B_ANCHOR_WINDOW[0]:.0f}-{CLAIM_B_ANCHOR_WINDOW[1]:.0f})"),
         notes=(
             f"verdict={res['verdict']} binding_arm={res['binding_arm']} "
-            f"p_reciprocal={res['p_reciprocal']:.4f} (RE-ANCHORS input only, NOT "
+            + (f"tie-refused: the verdict has no p; the p written here is the "
+               f"withheld one (Blocked 216 (b)) " if withheld else "")
+            + f"p_reciprocal={p_rec_led:.4f} (RE-ANCHORS input only, NOT "
             f"calibrated into E) "
             f"shares its estimator with P-I1 under H-BRIDGE: an estimator defect "
             f"moves both, so their e-values are not two independent factors; "
