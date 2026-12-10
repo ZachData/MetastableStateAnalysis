@@ -53,6 +53,13 @@ Same data order (seed 2), `n_micro` and `compile` as BK_3's recipe (`check_recip
 | C(u) | cos(Σ_{≤u} ΔX, Σ_{≤u} ΔE), cumulative; C(272) is (s3v)'s 0.646 if the replays are the runs |
 | beside | c_XE(u) on the MLP and on the attention parameters separately |
 
+## Beside, from stored files before the replay (declared 14:40, computed after; CPU, description)
+
+Over the whole window 256 → 272, from the stored checkpoints and T288_3's `state288.pt`, all parameters:
+B1 = cos(w₂₇₂(XA_3) − w₂₅₆, d₂₈₈); B2 = cos(w₂₇₂(E) − w₂₅₆, d₂₈₈); B3 = cos(w₂₇₂(XA_3) − w₂₅₆, w₂₈₈(T288_3) − w₂₅₆),
+XA's step against the path that made its Adam state; B4 = the same for E. A whole-window cosine mixes all
+16 updates, so it can neither date a recovery nor stand in for the per-update reading.
+
 ## Known answers (each refuses)
 
 - **K1:** each replay's loss at 257 equals its run's stored `train_log.jsonl` loss at 257 to 1e-6 relative
