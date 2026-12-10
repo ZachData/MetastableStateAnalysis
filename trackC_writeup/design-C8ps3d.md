@@ -26,7 +26,12 @@ error can only land in the replay). **At 14:27 it ran out of memory at the first
 completed. **So the replays run with n_micro 1024** (one row a micro-batch; the recipe's 512 halves): the
 mean gradient is the same, as each micro-batch is an equal share of the batch, and only the float
 rounding differs. K2 measures exactly that against the stored runs (made at 512), at 10× one re-run's
-gap. If K2 refuses, the replays wait for S4′'s queue to end and run again at 512. Both replays run in one process in turn; Δw is
+gap. If K2 refuses, the replays wait for S4′'s queue to end and run again at 512.
+**At 14:30 n_micro 1024 also ran out of memory at the first update** (0.39 GB more asked in the backward,
+0.55 GB held in fragments), again before any update completed. **So the replays wait for S4′ U2's queue
+to end** (training and reader cells; ≈ 05:00 2026-12-11) and run alone at the recipe's n_micro 512, with
+the cap at 0.9: the launcher `Mets_hdd_storage/c8p/s3d_run.sh` waits for it, detached, and pauses nothing.
+The three refusals' logs are `s3d_logs/run_refused_1425.log`, `run_oom_1427.log`, `run_oom_1430.log`. Both replays run in one process in turn; Δw is
 kept on the CPU (16 × 2 × 280 MB).
 
 | replay | start | rate | updates | saves |

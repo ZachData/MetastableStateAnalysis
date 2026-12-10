@@ -1309,6 +1309,14 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
   *interior* Ritz values to 2e-3, passing here (6e-4) and failing on CI's runner (5e-3). Only the
   extremes converge without reorthogonalisation; the test now asserts those and the weights. Rule as
   above: **assert what the method guarantees, not what this machine's arithmetic happened to give.**
+- 2026-12-10, C8′ (s3d): a 70m replay was squeezed beside S4′ U2's queue on the 3080 on an estimate of
+  its memory (≈ 3.7 GB), not a measurement. Four launches in 15 min: the first refused on its own
+  free-memory floor, the second ran out at the first update under a 3.48 GB cap, the third (one row a
+  micro-batch, a numerics change justified only by the squeeze) ran out again in the backward; the
+  trainer, paused for each, was resumed by the launcher's trap every time. Nothing ran; the replay now
+  waits for the queue to end. Rule: **before sharing a GPU, measure the job's peak
+  (`torch.cuda.max_memory_allocated` on the stored run, or the run's own log) and compare it with
+  what is free; do not change the recipe to fit a guess.**
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 

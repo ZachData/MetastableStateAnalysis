@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 13:15 (your "continue from state for at least the next 5 hours", from 12:15: S4′ U2 launched, reader queued; C10 U2 closed; U3's harness; (s3d) designed. **Overwrite this line.**)
+**Last updated:** 2026-12-10 14:35 (your "continue from state for at least the next 5 hours", from 12:15: S4′ U2 launched, Tu4 plain s0 read (no induction rise); C10 U2 closed; U3's harness; (s3d) designed, queued. **Overwrite this line.**)
 
 ## What this is
 
@@ -20,8 +20,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ U2 training** (launched 12:16, 11 runs × ≈ 1.5 h on the 3080, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** behind it (`queue_u2_read.sh`, waits for each `done.json`; then `q2`, `q5`). Re-runnable (done runs skipped, stopped ones resume, unless cut mid-write of `resume.pt`: then by hand; `status-S.md` "S4′ unit 2"). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
-| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 U3 once you freeze it (Blocked 233; its weights-only known answers already pass); **(s3d)** replay, ≈ 30 GPU-min squeezed inside one S4′ run (`design-C8ps3d.md`) |
+| Active | **S4′ U2 training** (launched 12:16, 11 runs × ≈ 1.5 h on the 3080, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** behind it (`queue_u2_read.sh`, waits for each `done.json`; then `q2`, `q5`). Re-runnable (`status-S.md` "S4′ unit 2"). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
+| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"); C10 U3 once you freeze it (Blocked 233; its weights-only known answers already pass); **(s3d)** replay, ≈ 30 GPU-min, waits detached for S4′'s queue to end (≈ 05:00 12-11; beside it, it ran out of memory; `design-C8ps3d.md`) |
 | Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ again at 143000 on 7/10, 9/10 seeds; not the same heads), on 410m no seed back above ½ (8 not separated, 2 below); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126; revised after #479's review); **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
