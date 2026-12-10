@@ -6,4 +6,5 @@ S_SHA = {
     "BKd158q_3": "b50eb9b4c43b",    # 2026-12-09: S 0.14
     "BKd158sk_3": "201a20c99542",   # 2026-12-09: S 1.03 (sum 263 over 256 items, as w6_3's; 64 % of items equal)
     "BKd158w8_3": None,             # not run (R_sw: "switch at 5→6")
+    "BKd158w6b_3": "843dba468aa8",  # 2026-12-10 (Blocked 229): S 1.18, w6_3's re-run; pinned after its S, before `rerun`
 }

@@ -106,6 +106,12 @@ population (a pair of arms with no excess reads "not on by 6", as it should).
 
 ## Proposed 2026-12-09 (15:15), after the four arms' read: a re-run of w6_3 — **stopped, not run**
 
+**2026-12-10: extended by the user** (Blocked 229, "yes"): BKd158w6b_3 is in `c8ps1i_train`'s table as w6's
+recipe and re-trained from scratch after (s3v)'s GPU runs (the stopped partial moved aside as
+`s1i/BKd158w6b_3.stopped-20261209`, never read). The read is as proposed below, descriptive, no label.
+The table edit moves `c8ps1i_train.code_sha()` (and `c8ps1i.code_sha()`); the four arms' records are
+`c8pn2`'s producer's and their S readings are pinned by file hash, so neither is touched.
+
 **Stopped at update 260 and its code reverted** (`/challenge-pr` on #477, finding 3): a fifth arm is
 past this unit's four-arm budget, and only the user extends a budget (`CLAUDE.md` "Phases and
 tests"); the table edit also moved `c8ps1i_train.code_sha()` off the hash the four arms' records name.

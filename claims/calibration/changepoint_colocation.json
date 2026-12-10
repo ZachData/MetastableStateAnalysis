@@ -1,12 +1,15 @@
 {
   "alpha": 0.05,
-  "elapsed_seconds": 44.1,
+  "elapsed_seconds": 43.7,
   "generated_by": "tools/calibrate_changepoint_colocation.py",
   "n_checkpoints": 25,
   "replicates": 300,
   "rows": [
     {
       "family": "independent",
+      "ledger_mean_p": 0.5049325337331334,
+      "ledger_median_p": 0.5122438780609695,
+      "ledger_rejection_rate": 0.04,
       "mean_p": 0.5033173068638095,
       "median_p": 0.5097451274362819,
       "n_tie_share_refused": 10,
@@ -17,6 +20,9 @@
     },
     {
       "family": "independent",
+      "ledger_mean_p": 0.535184074629352,
+      "ledger_median_p": 0.5589705147426287,
+      "ledger_rejection_rate": 0.04,
       "mean_p": 0.535184074629352,
       "median_p": 0.5589705147426287,
       "n_tie_share_refused": 0,
@@ -27,6 +33,9 @@
     },
     {
       "family": "independent",
+      "ledger_mean_p": 0.5141296018657339,
+      "ledger_median_p": 0.5042478760619691,
+      "ledger_rejection_rate": 0.06,
       "mean_p": 0.5141296018657339,
       "median_p": 0.5042478760619691,
       "n_tie_share_refused": 0,
@@ -37,6 +46,9 @@
     },
     {
       "family": "common-trend",
+      "ledger_mean_p": 0.5022622022322172,
+      "ledger_median_p": 0.5262368815592204,
+      "ledger_rejection_rate": 0.05,
       "mean_p": 0.5006603227595824,
       "median_p": 0.5262368815592204,
       "n_tie_share_refused": 9,
@@ -47,6 +59,9 @@
     },
     {
       "family": "common-trend",
+      "ledger_mean_p": 0.5336381809095452,
+      "ledger_median_p": 0.5572213893053474,
+      "ledger_rejection_rate": 0.03666666666666667,
       "mean_p": 0.5336381809095452,
       "median_p": 0.5572213893053474,
       "n_tie_share_refused": 0,
@@ -57,6 +72,9 @@
     },
     {
       "family": "common-trend",
+      "ledger_mean_p": 0.5158204231217723,
+      "ledger_median_p": 0.5097451274362819,
+      "ledger_rejection_rate": 0.04666666666666667,
       "mean_p": 0.5158204231217723,
       "median_p": 0.5097451274362819,
       "n_tie_share_refused": 0,
@@ -67,6 +85,9 @@
     },
     {
       "family": "shared-unit-factor",
+      "ledger_mean_p": 0.0019690154922538733,
+      "ledger_median_p": 0.0009995002498750624,
+      "ledger_rejection_rate": 0.9966666666666667,
       "mean_p": 0.0019690154922538733,
       "median_p": 0.0009995002498750624,
       "n_tie_share_refused": 0,
@@ -77,6 +98,9 @@
     },
     {
       "family": "shared-unit-factor",
+      "ledger_mean_p": 0.0005064134599366981,
+      "ledger_median_p": 0.0004997501249375312,
+      "ledger_rejection_rate": 1.0,
       "mean_p": 0.0005064134599366981,
       "median_p": 0.0004997501249375312,
       "n_tie_share_refused": 0,
@@ -87,6 +111,9 @@
     },
     {
       "family": "shared-unit-factor",
+      "ledger_mean_p": 0.0004997501249375311,
+      "ledger_median_p": 0.0004997501249375312,
+      "ledger_rejection_rate": 1.0,
       "mean_p": 0.0004997501249375311,
       "median_p": 0.0004997501249375312,
       "n_tie_share_refused": 0,
@@ -97,6 +124,9 @@
     },
     {
       "family": "reversed",
+      "ledger_mean_p": 0.9966816591704147,
+      "ledger_median_p": 1.0,
+      "ledger_rejection_rate": 0.0,
       "mean_p": 0.9966816591704147,
       "median_p": 1.0,
       "n_tie_share_refused": 0,
@@ -107,6 +137,9 @@
     },
     {
       "family": "reversed",
+      "ledger_mean_p": 0.999966683325004,
+      "ledger_median_p": 1.0,
+      "ledger_rejection_rate": 0.0,
       "mean_p": 0.999966683325004,
       "median_p": 1.0,
       "n_tie_share_refused": 0,
@@ -117,6 +150,9 @@
     },
     {
       "family": "reversed",
+      "ledger_mean_p": 1.0,
+      "ledger_median_p": 1.0,
+      "ledger_rejection_rate": 0.0,
       "mean_p": 1.0,
       "median_p": 1.0,
       "n_tie_share_refused": 0,
@@ -127,6 +163,9 @@
     },
     {
       "family": "power",
+      "ledger_mean_p": 0.000689655172413793,
+      "ledger_median_p": 0.0004997501249375312,
+      "ledger_rejection_rate": 1.0,
       "mean_p": 0.000689655172413793,
       "median_p": 0.0004997501249375312,
       "n_tie_share_refused": 0,
@@ -137,6 +176,9 @@
     },
     {
       "family": "power",
+      "ledger_mean_p": 0.0004997501249375311,
+      "ledger_median_p": 0.0004997501249375312,
+      "ledger_rejection_rate": 1.0,
       "mean_p": 0.0004997501249375311,
       "median_p": 0.0004997501249375312,
       "n_tie_share_refused": 0,
@@ -147,6 +189,9 @@
     },
     {
       "family": "power",
+      "ledger_mean_p": 0.0004997501249375311,
+      "ledger_median_p": 0.0004997501249375312,
+      "ledger_rejection_rate": 1.0,
       "mean_p": 0.0004997501249375311,
       "median_p": 0.0004997501249375312,
       "n_tie_share_refused": 0,
@@ -156,7 +201,7 @@
       "replicates": 300
     }
   ],
-  "schema_version": 2,
+  "schema_version": 3,
   "seed": 20260824,
   "sweep_steps": [
     0,

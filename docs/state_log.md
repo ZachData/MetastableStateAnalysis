@@ -696,6 +696,41 @@ A stack; merge in order (one merge of a tip merges everything under it): #426 �
 
 - 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card). **P-ST1** (41 (a); §3.101): at its α it reads only cells with raw ER just under 69.3, its outcome fixed by geometry. (a) Drop it from this decision; (b) keep it if the rung's ER sits under 69.3 (measure first); (c) read 410m's real placement first (≈ 2.5 h). Rejected: re-placing α per cell. **Recommend (a).**
 
+## STATE.md slimmed 2026-12-09 21:55 for the C10 entry (verbatim; the startup cap is 8 800 bytes)
+
+- Last closed row: **C8′ (s1′i), 2026-12-09: the 5→6 switch replicates on order 3** (S 0.24 → 1.03); 262 alone carries it there (R: 261 too); **(s2⁹)** "calm goes with the excess" (ρ −0.79; so does the count)
+- (s3v) design clause: (226 (e), Claude's pick; `design-C8ps3v.md`: Adam's whole state swapped between 256 and 288, weights kept, ±1.58, own flat controls; design, trainer, reader pushed before output; calibration passes)
+- Mutation testing: `core/evalues.py` 427/444, `adjudication.py` 623/640, `nulls.py` 355/367, `records.py` 247/249, `train_guard.py` 205/205; reasons in `tools/mutation_accepted.json`; history in `docs/state_log.md` "Mutation testing, per module". Parked: `populated`'s parent reason (#442).
+- 226. **After (s1), (s2):** (a) (n3), registered, 4 fresh orders (≈ 10.8 GPU-h); (b) S4′'s runs once 224 is frozen; (d) B7′ (d′); (p′), (r′); (e) §10 45: (s3′) is the calm a cause, (s2⁷) saddle recast, (s3), (s4). **Recommend (b)** once 224 is frozen, else (e).
+- 215. *(Decided (a), 2026-12-05, the user's: the repo's `paper/` is canonical.)* **Still yours:** put the Overleaf zip in the main tree; Claude then merges your 11-09 rewrite into `paper/` (`status-C.md` "The paper's readiness").
+- 216. **A tie-refused run and the ledger** (#449, review 1): none written; refusal depends on the outcome. (a) e = 1 fills the slot. (b) Withheld p, ledger only. (c) As is. **Recommend (b)**: exact validity.
+- Open PRs line: #477 merged. No PR open; branch `claude/c8-1209c` ((s3v), pushed, PR at its close). Merged, deletable (yours): `claude/c8-1209b`, `claude/c8-1209`, `-1208`, `-1208b`, `c8s2p-1207`, `c8pp-1206`, `c8s1-1207`; `../Mets-docs` removable; main tree behind at `43b48f6`.
+
+- Direction-check rows before shortening: Holds up: The energy break (128–512) and OV's repulsive turn (1000–2000) on every model read; per-cluster, per-head effects are small (ROADMAP §1). The product: The paper (`trackC_writeup/paper/`; two copies, 215); venue, posting yours (103 (a)). Process: Each unit = PR + CodeRabbit; `/challenge-pr` only on substantive PRs (213 (a), 2026-12-05, `CLAUDE.md` Stop 9); **one PR per session, not a stack**: `main`'s checks are strict, so each stacked merge cost an update + ≈ 13 min CI (2026-12-06); **merge only the newest PR** (`LESSONS.md` 8, 2026-12-06). Decided 2026-12-05: No paper focus: research continues, the paper later (214 (c), the user's); the repo's `paper/` is canonical (215 (a)).
+- Where things stand, before shortening: Roadmap: `docs/ROADMAP.md` (Tracks A / B / C, §8 Track C candidates, §10 decisions); C2's December target dropped 2026-12-03 (yours). Overview page (2026-12-06; what, why, the warmup thread, what next; figure 3, BKO against the twin, 12-08; the 1.58 window curve, 12-09). Registry: 52 entries; one adjudication (P-A5, 2026-10-20); P-SCH1–12 are `measurement` rows scored in their notes (5 held, 7 failed); 16 of 52 can carry an e-value (`claims/EVALUABILITY.md`); CLAIM-C withdrawn 2026-11-01. Carried TODOs (rank thresholds, per-head Fiedler, `beta_eff_per_head`, …): the pre-rewrite copy.
+- Machine tail before shortening: pdfLaTeX: `~/.local/bin/pdflatex`. Cloud and fleet boxes: the pre-rewrite copy.
+- Blocked lines before shortening: 210. (b) re-read P-I1 at K = 50, open; (c) done. It changed the module, so 210 (a)'s slices may reopen (212): yours; **recommend: leave dropped** (paper first). | `check.sh | tail` committed red, 4th time (`LESSONS.md` 8). **Recommend:** a `PreToolUse` hook refusing it. Yours. | #424's hook digest (merged 12-05) prints only Now, Blocked and PRs, though this STATE fits its 9.5k budget. **Recommend:** print STATE whole when it fits (one condition in `scripts/hooks/state_digest.py`). Yours. | 116″. **Figure 13's panel is not E2** (#453 review 1: a count per block; E2 is a mass-weighted share per head). Keep, or draw E2's per block? | 2. … **P-I5 on `L0H3`: three problems** (`p7_motifs/draft-P-I5-L0H3.md`): (a) fix the control, then a new entry; (b) as is; (c) none. **Recommend (c).** | Paused / closed row: …their old rows: `docs/state_log.md` "STATE.md before the 2026-12-03 rewrite".
+
 ## Blocked 225, moved again 2026-12-09 (verbatim, the STATE line before this shortening)
 
 - 225. **Do C8′ (o′), (o″), (n2) move the paper's "timing or age"?** (a) Keep it, add one sentence. (b) "Timing" relative to the restart, additive age named. Evidence (§3.105–7, §3.121, (warm″)): `docs/state_log.md` "Blocked 225, moved 2026-12-08". **Recommend (b), revised** (`draft-C8-paper.md` "If 225 (b), revised").
+
+## Decisions taken 2026-12-10 05:15 (the user's, asked in three sets at session start)
+
+| item | decision | what it unblocks |
+|---|---|---|
+| 229 | **Yes**: re-run w6_3 to extend (s1′i) (≈ 50 GPU-min) | runs after (s3v) |
+| 228 | **(a)**: patch BKd158w6b_R, R_size as frozen (≈ 2.3 GPU-h) | runs after 229 |
+| 230 | **Freeze C10 as written** (ROADMAP §8 C10) | C10, weights only |
+| 224 | **D1–D4 (a), D5 (b), D6–D7 (a); (i) at 8.84** accepted | S4′'s 12 runs (≈ 16 GPU-h) |
+| 225 | **(b), revised**: "timing" relative to the restart (`draft-C8-paper.md` "If 225 (b), revised") | the paper's sentence |
+| 227 | **(a)**: keep (s1′e)'s label, sign 11/11 and gap 0.45 beside | — |
+| 216 | **(b)**: a tie-refused run withholds p; ledger only | a change to the ledger writer (done, #478; such a run can raise E by up to ≈ 2.2× at α 0.05, as any p just above α; #478 review finding 4) |
+| 2 (P-I5) | **(c)**: no P-I5 entry on `L0H3` | — |
+| 7 (P-ST1) | **(a)**: P-ST1 dropped from this decision | 7 keeps only P-I7's rung and Phase 8's first registration |
+| `check.sh \| tail` | **Add** a `PreToolUse` hook refusing a pipe out of `check.sh` | — |
+| hook digest (#424) | **Print STATE whole when it fits** (`scripts/hooks/state_digest.py`) | — |
+| 116″ | **Redraw Figure 13's panel as E2 per block** (mass-weighted share, #453 review 1) | — |
+| 210 / 212 | **Leave dropped** (paper first) | — |
+
+Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md slimmed 2026-12-09 21:55" above and STATE at `f75b024`.

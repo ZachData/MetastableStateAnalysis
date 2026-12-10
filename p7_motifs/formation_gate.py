@@ -228,6 +228,8 @@ def p_value_p_i1(steps: Sequence[float],
         "endpoint_flags": None,
         "p_value": None,
         "p_reciprocal": None,
+        "p_value_withheld": None,
+        "p_reciprocal_withheld": None,
         "reason": None,
     }
     try:
@@ -263,8 +265,8 @@ def p_value_p_i1(steps: Sequence[float],
         return out
 
     out.update({k: comb[k] for k in
-                ("p_value", "p_reciprocal", "n_arms", "binding_arm", "rule", "arms",
-                 "reason")})
+                ("p_value", "p_reciprocal", "p_value_withheld", "p_reciprocal_withheld",
+                 "n_arms", "binding_arm", "rule", "arms", "reason")})
     out.update(gate_verdict(comb["p_value"], comb["p_reciprocal"], alpha))
     return out
 
@@ -310,13 +312,15 @@ def adjudicate_p_i1(steps: Sequence[float],
     res = p_value_p_i1(steps, relay_strength, induction_score,
                        alpha=alpha, seed=seed, skip_no_rise=skip_no_rise)
     res["adjudication"] = None
-    if not (adjudicate and res.get("p_value") is not None):
+    from core.changepoint_colocation import ledger_p
+    p_led, p_rec_led, withheld = ledger_p(res)     # Blocked 216 (b): a tie-refused run still writes
+    if not (adjudicate and p_led is not None):
         return res
 
     from core.adjudication import adjudicate_if_registered
     ef = res.get("endpoint_flags") or {}
     res["adjudication"] = adjudicate_if_registered(
-        "P-I1", res["p_value"],
+        "P-I1", p_led,
         artifact_hashes=tuple(artifact_hashes), run_manifest=run_manifest,
         test_name=(
             f"changepoint co-location on the log-step axis; location = centroid "
@@ -325,7 +329,9 @@ def adjudicate_p_i1(steps: Sequence[float],
             f"'{ALTERNATIVE}'"),
         notes=(
             f"verdict={res['verdict']} "
-            f"p_reciprocal={res['p_reciprocal']:.4f} (RE-ANCHORS input only, NOT "
+            + (f"tie-refused: the verdict has no p; the p written here is the "
+               f"withheld one (Blocked 216 (b)) " if withheld else "")
+            + f"p_reciprocal={p_rec_led:.4f} (RE-ANCHORS input only, NOT "
             f"calibrated into E) "
             f"endpoints: above-null at step 0 in "
             f"{ef.get('n_heads_above_null_at_first_step')} heads, absent at the "

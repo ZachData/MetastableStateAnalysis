@@ -3,7 +3,10 @@
 Claude Code saves hook output over 10,000 characters to a file and shows a ~2,000-character
 preview (its hooks documentation; `/challenge-pr` on #424, finding 1), so the whole STATE (≈ 44 kB)
 reached sessions as a preview and was read twice (`LESSONS.md` 9). The digest keeps what a session
-acts on and fits under ``BUDGET`` characters, the hook's own lines included (``reserve``):
+acts on and fits under ``BUDGET`` characters, the hook's own lines included (``reserve``).
+**When the whole file fits that budget it is printed whole** (the user's, 2026-12-10; #424's digest
+had dropped "Direction check", "Where things stand", "Machine", "Hazards" and "Map" from a STATE that fit),
+with a last line saying so. Otherwise the digest:
 
 - the head (title, Last updated), What this is, "## Now", the **open** items of "## Blocked on the
   user" and "## Open PRs and branches". An item is dropped when it opens with a decided / closed /
@@ -53,9 +56,13 @@ def _cut(lines: list[str], cap: int) -> tuple[list[str], int]:
     return out, n
 
 
-def digest(text: str, budget: int = BUDGET, reserve: int = 0) -> str:
+def digest(text: str, budget: int = BUDGET, reserve: int = 0, whole_if_fits: bool = True) -> str:
     if not any(re.search(rf"(?m)^{re.escape(k)}", text) for k in KEEP):
         return text                                   # not STATE's layout: print it whole
+    if whole_if_fits:                                 # the user's, 2026-12-10: whole when it fits
+        whole = text.rstrip() + f"\n\n[session_state] whole STATE.md ({len(text):,} characters, under the {budget:,} budget).\n"
+        if len(whole) + reserve <= budget:
+            return whole
     secs = re.split(r"(?m)^(?=## )", text)
     lines, omitted, dropped, seen = secs[0].splitlines(), [], 0, set()
     for s in secs[1:]:

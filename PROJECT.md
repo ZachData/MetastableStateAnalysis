@@ -3165,6 +3165,34 @@ existed, and its prediction failed.
 
 ---
 
+## 3.125 Track C's C8′ (s3v) closed: neither 256's weights nor its Adam state alone carries the early excess (2026-12-10)
+
+**`trackC_writeup/status-C.md` "C8′ (s3v) on one page"** holds the numbers. Tier 1, causal, one order.
+Adam's whole state (m, v, step) was swapped between the order-3 states at 256 and 288, weights kept,
+each with the 16-update 1.58 overshoot and a flat control. 256's weights under 288's state give S 0.46
+per item (E, the matched pair, 5.00); 288's weights under 256's state 0.18 (L, matched, 0.09). R_v reads
+"both needed", not robust (S_A's CI reaches 0.60, "graded"). The loss still rises in XA's window by 64 %
+of E's rise while S is 9 %. Post hoc (#478 round 2): XA's window step is 0.89 of E's in norm (0.93 on the MLPs) and
+turned ≈ 50° (cos 0.65); on the whole step, size alone would predict about XA's S, on the MLPs far more,
+so whether the label reads step size is open. Whether this is the pairing of weights and state, or any foreign state damping
+the excess, is not separated (no foreign-but-matched control); which part of the state matters is not
+read (m and v swapped together). Bears on the user's 2026-12-07 question ("the optimizer or the
+landscape?"): neither alone, on this design.
+
+## 3.124 Track C's C10 U1 closed: the heads' operator turn is shallow on 70m and near-complete on 160m and 410m, on every released seed, its minimum at step 1000 (2026-12-10)
+
+**`trackC_writeup/status-C.md` "C10 U1 on one page"** holds the numbers. Tier 1, descriptive, weights only;
+the user's freeze (Blocked 230). Per head, E2 is the attractive energy share of its OV core; per run,
+d = 0.5 − the minimum over steps of the median head's E2. **70m:** d 0.02–0.18 on all 17 runs (ten seeds,
+long ramp, harness and flat arms; L1 holds). **410m:** d = 0.500 on all ten seeds, the median exactly 0
+at 1000 with 60–66 % of heads purely repulsive (L2 holds). **160m (description):** d 0.47–0.48 on all ten.
+Every released standard-schedule run's minimum (ten seeds at each size) is at 1000; the long ramp's at 2000; the flat arms have none to date. Whether the turn's date follows the schedule (L3) is unread: on
+70m the dips are too shallow for the readability rule on 6 of the 15 dates needed; the long ramp's point
+date is later (2000 against 1000), but the flat arms have no turn to date (wiggles of 0.02–0.03 by step 48,
+then a rise toward attractive), so "earlier without a ramp" is not what they show. On 70m and 160m the median goes back above 0.5 late in training (0.68 and 0.62 at
+143000). The repulsive operator, read this way, is a size effect between 70m and 160m and a window in
+training, not a final state.
+
 ## 3.123 Track C's C8′ (s1′f)–(s2⁸) closed: at 1.58 the early excess switches on between 5 and 6 updates; no size-matched arm (2026-12-09)
 
 **`trackC_writeup/status-C.md` "C8′ (s1′f) on one page" through "C8′ (s2⁸) on one page"** hold the numbers.
@@ -3174,8 +3202,11 @@ existed, and its prediction failed.
   is (s1′e)'s BKd158_R, the reference. S over the twin BK_R: 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8,
   against 5.61 at 16. None landed in the gate [0.80, 1.59]
   (6 updates misses by 2 %); a same-recipe re-run of the 6-update arm gave 1.45 (paired −0.18 [−0.25,
-  −0.10], GPU nondeterminism alone), inside it. No homes were read: dose against size stays open, a
-  matched arm ready (STATE Blocked 228).
+  −0.10], GPU nondeterminism alone), inside it. **Patched 2026-12-10 (Blocked 228 (a), the user's):
+  R_size "not separated"** (of 11 groups: dose 2, size 4, between 3, neither 2). Beside the label, the
+  dose's point is excluded on 7 of 11 groups and on all 7 thick ones; size is not separable from the
+  window ("228, the patching").
+  On order 3 a re-run of the six-update arm moved S by +0.15 (229), so run noise is ≈ 11–14 % on both orders.
 - **The excess switches on between the 5th and 6th update** (× 5 in one update); three smooth models
   of S(window) predicted 0.8–1.6 at 4. Arm X at 8 updates had less total extra step than BKM_R and
   2.3× its excess: the factor counts beyond the total step.

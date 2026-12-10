@@ -86,7 +86,7 @@ RECORDS = {
     # Figure 12 (the user's, 2026-10-28): seed 0's E₁ at every step and state, and the identity reference
     "ridge": "data:trackC/c2ridge/2026-10-28/ridge.json",
     # figure 13 (the user's, 2026-10-29): the layer × step small multiples from data/phase12 (`c2_grid.py`)
-    "lxs": "data:trackC/c2grid/2026-12-04/grid.json",   # + the share of repulsive directions (Blocked 116′)
+    "lxs": "data:trackC/c2grid/2026-12-10/grid.json",   # + E2 per block (Blocked 116″, 2026-12-10)
     # C6 (§1, §7; the close-out, Blocked 129 (a)): U1b's centred reading on pythia-70m-warmup01, and
     # the in-sample calibration its label is quoted with (U1's record, `centred_only_3arms`)
     "c6u1b": "data:trackC/c6/2026-11-01-u1b/reading.json",
@@ -780,6 +780,7 @@ KEYS: Dict[str, tuple] = {
     "lxs.schur": ("lxs", lambda r: [r["log10_schur"][str(s)] for s in r["steps"]]),
     "lxs.schur_sc": ("lxs", lambda r: [r["schur_size_corrected"][str(s)] for s in r["steps"]]),
     "lxs.frac_rep": ("lxs", lambda r: [r["frac_repulsive"][str(s)] for s in r["steps"]]),
+    "lxs.e2_block": ("lxs", lambda r: [r["e2_block_median"][str(s)] for s in r["steps"]]),
     # C6 U1b (§1, §7): the centred count alone on pythia-70m-warmup01, V not read
     "c6.label": ("c6u1b", lambda r: r["joint"]["label"]),
     "c6.v_read": ("c6u1b", lambda r: r["uncentred_read"]),
@@ -1967,9 +1968,10 @@ def ridge_figure(keys: Dict[str, dict]) -> Path:
 
 
 def grid_figure(keys: Dict[str, dict]) -> Path:
-    """Figure 13 (the user's, 2026-10-29): effective rank, mass near 1, energy change and the share of
-    repulsive OV directions (Blocked 116′ (b), 2026-12-04) by depth and step on seed 0, means over
-    the 7 prompts (the share is the weights'; `c2_grid.py`), into `fig/paper/fig13_grid.pdf`."""
+    """Figure 13 (the user's, 2026-10-29): effective rank, mass near 1, energy change and E2 per
+    block (Blocked 116″, the user's, 2026-12-10; before it the share of repulsive OV directions,
+    116′ (b)) by depth and step on seed 0, means over the 7 prompts (E2 is the weights', the median
+    over each block's heads; `c2_grid.py`), into `fig/paper/fig13_grid.pdf`."""
     import math
 
     import matplotlib
@@ -1983,13 +1985,13 @@ def grid_figure(keys: Dict[str, dict]) -> Path:
     seq = LinearSegmentedColormap.from_list("seq", ["#ffffff", SERIES[0], "#0d2f5c"])
     div = LinearSegmentedColormap.from_list("div", ["#8a3510", SERIES[1], "#f2f1ee", SERIES[0], "#0d2f5c"])
     de_lim = max(abs(np.min(k["lxs.de"])), np.max(k["lxs.de"]))
-    fr_lim = float(np.max(np.abs(np.asarray(k["lxs.frac_rep"], float) - 0.5)))
+    fr_lim = float(np.max(np.abs(np.asarray(k["lxs.e2_block"], float) - 0.5)))
     panels = (
         ("effective rank of the unit tokens", "lxs.eff_rank", seq, LogNorm(), "state", 0),
         ("mass near 1 (share of pairs with cosine > 0.9)", "lxs.mass", seq, LogNorm(), "state", 0),
         ("energy change ΔE₁ / E₁, prompt mean", "lxs.de", div,
          SymLogNorm(linthresh=1e-3, vmin=-de_lim, vmax=de_lim, base=10), "transition t", 1),
-        ("OV: share of repulsive directions (weights)", "lxs.frac_rep", div.reversed(),
+        ("OV: E2, heads' attractive energy share (median per block)", "lxs.e2_block", div,
          TwoSlopeNorm(0.5, 0.5 - fr_lim, 0.5 + fr_lim), "block", 0),
     )
     i0 = steps.index(1000)

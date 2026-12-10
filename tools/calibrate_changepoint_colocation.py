@@ -74,7 +74,7 @@ OUT_PATH = ROOT / "claims" / "calibration" / "changepoint_colocation.json"
 
 #: 2 (2026-12-04): rows carry `n_tie_share_refused`; `mean_p` / `median_p`
 #: are over emitted p's (Blocked 210 (c)'s tie-share refusal emits none).
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3   # 3: ledger_* rows with the withheld p (Blocked 216 (b), 2026-12-10)
 
 #: A plausible 20-30 checkpoint cheap-tier Pythia sweep: the log-spaced releases
 #: to 512, then the every-1000 releases thinned. CLAIM-B's instrument field says
@@ -132,13 +132,15 @@ def _one(kind, n_units, rng, steps):
 
 def measure(kind, n_units, replicates, seed, steps):
     rng = np.random.default_rng(seed)
-    ps, pr = [], []
+    ps, pr, pl = [], [], []
     n_tied = 0
     for _ in range(replicates):
         r = _one(kind, n_units, rng, steps)
         if r["p_value"] is None:     # tie-share refusal: both p's > alpha
             n_tied += 1
+            pl.append(r["p_value_withheld"])     # what the ledger calibrates (Blocked 216 (b))
             continue
+        pl.append(r["p_value"])
         ps.append(r["p_value"])
         pr.append(r["p_reciprocal"])
     ps = np.asarray(ps, dtype=float)
@@ -155,6 +157,11 @@ def measure(kind, n_units, replicates, seed, steps):
         # Over the emitted p's only (schema 2).
         "mean_p": float(np.mean(ps)) if ps.size else None,
         "median_p": float(np.median(ps)) if ps.size else None,
+        # Over ALL replicates with a tie-refused one's withheld p (Blocked 216 (b), the user's,
+        # 2026-12-10; /challenge-pr on #478, finding 4): the p the falsification ledger receives.
+        "ledger_rejection_rate": float(np.mean(np.asarray(pl, float) <= ALPHA)),
+        "ledger_mean_p": float(np.mean(pl)),
+        "ledger_median_p": float(np.median(pl)),
     }
 
 
