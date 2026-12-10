@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 06:25 (your "at least 6hrs" from 05:04: decisions applied, C10 U1 closed, GPU queue running. **Overwrite this line.**)
+**Last updated:** 2026-12-10 06:58 (your "at least 6hrs" from 05:04: decisions applied, C10 U1 closed, #478's reviews answered, GPU queue running, S4′'s Tu2 queued behind it. **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): C8′ (s3v)'s last runs (resumed 05:05), its records and read; then 229 (w6b_3: train, records, S; pin, then `c8ps1i rerun`); then 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). (s3v)'s close-out, 229's and 228's reads: mine, as each lands. **S4′** (224 frozen) after the queue |
+| Active | **GPU queue** `Mets_hdd_storage/c8p/queue_1210.sh` (log `queue_1210.log`): C8′ (s3v)'s last runs (resumed 05:05), its records and read; then 229 (w6b_3: train, records, S; pin, then `c8ps1i rerun`); then 228 (`c8ps1f_batch.sh patch/read/size BKd158w6b_R`). (s3v)'s close-out, 229's and 228's reads: mine, as each lands. **S4′ U1** (224 frozen; 226 (b) as recommended): `Mets_hdd_storage/s4p/queue_tu2.sh` waits for the queue, then trains Tu2 seed 0 (40k steps, ≈ 53 min) and reads known answer (iv) (`s4p_known4.py`, calibrated on R2: 14146) |
 | Next | C10's next step, Blocked 231; S4′ U1 (GPU, after the queue) |
 | Last closed | **C10 U1, 2026-12-10**: L1 holds (70m d ≤ 0.18, 17 runs), L2 holds (410m d = 0.500, ten seeds, median 0 at 1000), L3 unread (6 of 15 dates unreadable); 160m d 0.47–0.48 on all ten; the turn reverses above 0.5 late on 70m and 160m (`status-C.md` "C10 U1 on one page", PROJECT §3.124) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
