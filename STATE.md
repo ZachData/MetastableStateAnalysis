@@ -53,7 +53,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 ## Where things stand (one line each)
 
 - Roadmap: `docs/ROADMAP.md` (Tracks A / B / C, §8 Track C candidates incl. C10, §10 decisions).
-- Overview page (the warmup thread; 12-09: stages on one axis, the OV turn against the break): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
+- Overview page (the warmup thread; 12-09: stages on one axis, the OV turn against the break; 12-10: C10 U1, (s3v)): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
 - Registry: 52 entries; one adjudication (P-A5); P-SCH1–12 scored in their notes (5 held, 7 failed); `claims/EVALUABILITY.md`; CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: scores and reasons in `docs/state_log.md` "Mutation testing, per module" and the slimming entry of 2026-12-09.
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
