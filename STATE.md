@@ -47,7 +47,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#477 merged. No PR open; branch `claude/c8-1209c` ((s3v), pushed, PR at its close). Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#478 (`claude/c8-1209c`): this session's work, open; GPU results ((s3v), 229, 228) are pushed to it as they land. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
