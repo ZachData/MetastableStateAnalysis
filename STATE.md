@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-11 05:11 (your "continue from state for at least 6hrs", 05:00–11:00: S4′ U2 resumed 05:00; role-score figure; Q2′ hinges on Hapax s2 (Blocked 236). **Overwrite this line.**)
+**Last updated:** 2026-12-11 06:25 (your "at least 6hrs", 05:00–11:00: S4′ U2 resumed; Tu4 hapax s1 read (stable, no induction); figure; Blocked 236). **Overwrite this line.**)
 
 ## What this is
 
