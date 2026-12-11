@@ -624,6 +624,12 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-10, the session's stop script (`Mets_hdd_storage/s4p/stop_all.sh`): `pgrep -f "s4p_train train"`
+  matched a lingering shell wrapper of this session, whose command text quoted that string, before the
+  real trainer; the script would have killed the wrong process and left the trainer running. Found by
+  printing the matched command line before first use. The (s3d) launcher's wait loop has the same
+  unanchored patterns (they err toward waiting). Rule: **process patterns are anchored at the start of
+  the real command line (`^…python -m module`), and a kill script prints what it matched before use.**
 - 2026-12-10, S4′ U2 (`status-S.md` "Beside: what \"unstable\" reads on Hapax"): to ask whether the frozen
   stability rule read Hapax's yardstick (plain held-out loss, which includes the 29 % of targets Hapax never
   trains on) rather than its objective, I computed the rule's statistic on 16 of the run's 322 saved
