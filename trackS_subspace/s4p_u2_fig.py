@@ -1,0 +1,84 @@
+"""
+trackS_subspace/s4p_u2_fig.py — S4′ U2's role scores across training, one line per read run
+(description only; no Q is read here).
+
+Reads the reader's per-step cache (`u2_read/<run>/steps/step<N>.json`, `probe`: each head's prefix,
+previous-token and self score), takes the max over heads at each step, the scores the reader's
+`roles` dates are read on, and draws one panel per role with the 0.1 floor (`s4p_known4.P_MIN`) on
+the prefix panel. Writes the figure and a JSON of the plotted series with each run's
+`reading.json` sha256, so the plot names its input. A run without a `reading.json` is skipped.
+A new module, so `s4p_u2.py`'s and `s4.py`'s hashes (which key the queue's records) stay put.
+
+    python -m trackS_subspace.s4p_u2_fig <u2_read dir> <out.png>     (from the repo root; conda env:
+    the .venv has no matplotlib)
+"""
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+ROLES = ("prefix", "prev", "self")
+#: Colour follows the arm and loss (fixed order, the dataviz default's slots 1–5); line style the seed.
+COLOUR = {"Tu4_plain": "#257de0", "Tu4_hapax": "#f47230", "Tu4_random": "#00b894",
+          "Tt4_plain": "#d28e05", "Tu2": "#ee7fac"}
+STYLE = {0: "-", 1: "--", 2: ":"}
+P_MIN = 0.1
+
+
+def series(run_dir: Path) -> dict:
+    """{role: [(step, raw max over heads, its 3-point median)]} on the run's cached grid, sorted by
+    step: the median is the series `s4.rise_fall` dates (its peak is the reading's `peak`)."""
+    from trackS_subspace.s4 import med3
+    rows = sorted((d["step"], d["probe"]) for d in
+                  (json.loads(f.read_text()) for f in run_dir.glob("steps/step*.json")))
+    out = {}
+    for r in ROLES:
+        v = [float(p[f"{r}_max"]) for _, p in rows]
+        out[r] = [(s, x, float(m)) for (s, _), x, m in zip(rows, v, med3(v))]
+    return out
+
+
+def key(name: str) -> tuple[str, int]:
+    arm, _, seed = name.rpartition("_s")
+    return arm, int(seed)
+
+
+def main(root: str, png: str) -> None:
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    root = Path(root)
+    runs = sorted(p for p in root.iterdir() if p.is_dir() and (p / "reading.json").exists()
+                  and key(p.name)[0] in COLOUR)
+    rec = {"input": {}, "series": {}}
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharex=True)
+    for p in runs:
+        arm, seed = key(p.name)
+        rec["input"][p.name] = hashlib.sha256((p / "reading.json").read_bytes()).hexdigest()[:12]
+        s = series(p)
+        rec["series"][p.name] = s
+        for ax, r in zip(axes, ROLES):
+            x, raw, m = zip(*[(max(t, 1), v, w) for t, v, w in s[r]])
+            ax.plot(x, raw, STYLE[seed], color=COLOUR[arm], lw=0.6, alpha=0.3)
+            ax.plot(x, m, STYLE[seed], color=COLOUR[arm], lw=1.6, label=f"{arm} s{seed}")
+    for ax, r in zip(axes, ROLES):
+        ax.set_xscale("log")
+        ax.set_title(f"{r} score (max over heads; 3-pt median, raw faint)", fontsize=11)
+        ax.set_xlabel("training step (step 0 drawn at 1)")
+        ax.grid(alpha=0.25, lw=0.6)
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    axes[0].axhline(P_MIN, color="#888888", lw=1, ls="-.")
+    axes[0].annotate("0.1 floor (P_MIN)", (1.5, P_MIN), xytext=(0, 4), textcoords="offset points",
+                     fontsize=8, color="#555555")
+    axes[0].legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(0, 0.9))
+    fig.suptitle("S4′ U2, runs read so far — description, no Q read", fontsize=11)
+    fig.tight_layout()
+    fig.savefig(png, dpi=130)
+    Path(png).with_suffix(".json").write_text(json.dumps(rec))
+    print(png, {k: v for k, v in rec["input"].items()})
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:3])
