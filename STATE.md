@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-11 09:20 (your "at least 6hrs", 05:00–11:00: S4′ U2 resumed; Tu4 hapax s1, random s1, Tt4 s1 read; figure; repulsive-phase page; Blocked 236). **Overwrite this line.**)
+**Last updated:** 2026-12-11 13:15 (your 6 h from 05:00, idle 09:20–13:05 by a missed wake-up, then +3 h to 16:06: S4′ U2 trained; plain s2's read re-run; Blocked 236). **Overwrite this line.**)
 
 ## What this is
 
