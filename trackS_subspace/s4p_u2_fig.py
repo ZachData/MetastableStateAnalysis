@@ -52,6 +52,8 @@ def main(root: str, png: str) -> None:
     root = Path(root)
     runs = sorted(p for p in root.iterdir() if p.is_dir() and (p / "reading.json").exists()
                   and key(p.name)[0] in COLOUR)
+    if not runs:                    # nothing read yet: write neither file, so no PNG without its JSON (CodeRabbit on #480)
+        raise SystemExit(f"{root}: no run with a reading.json; nothing drawn")
     rec = {"input": {}, "series": {}}
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharex=True)
     for p in runs:
