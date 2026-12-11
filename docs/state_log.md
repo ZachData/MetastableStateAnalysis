@@ -743,3 +743,13 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 ## Last closed, moved 2026-12-10 16:05 (verbatim, STATE's "Last closed" after C10 U2)
 
 **S4′ U1** at its exit ((iv) Tu2's induction 14700 against R2's 14146; `status-S.md`); **228** R_size "not separated" (thick 7: dose 0); **229** run noise ≈ 11–14 % on both orders; **C8′ (s3v)** "both needed", not robust (post hoc: XA's step 0.89 of E's, turned ≈ 50°; Blocked 232); **C10 U1** L1, L2 hold, L3 unread (PROJECT §3.124–3.125)
+
+## Last closed, moved 2026-12-11 05:30 (verbatim, STATE's "Last closed" row; cap)
+
+2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ at 143000 on 7/10, 9/10 seeds), on 410m no seed back above ½ (8 not separated, 2 below); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126; revised after #479's review); earlier on 12-10 (S4′ U1, 228, 229, (s3v), C10 U1): `docs/state_log.md` "Last closed, moved 2026-12-10 16:05"
+
+## Blocked, moved 2026-12-11 05:30 (verbatim; taken items, cap)
+
+- 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
+
+- 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
