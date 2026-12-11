@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-11 05:25 (your "continue from state for at least 6hrs", 05:00–11:00: S4′ U2 resumed 05:00; role-score figure; Q2′ hinges on Hapax s2 (Blocked 236). **Overwrite this line.**)
+**Last updated:** 2026-12-11 05:11 (your "continue from state for at least 6hrs", 05:00–11:00: S4′ U2 resumed 05:00; role-score figure; Q2′ hinges on Hapax s2 (Blocked 236). **Overwrite this line.**)
 
 ## What this is
 
@@ -22,7 +22,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 |---|---|
 | Active | **S4′ U2 resumed 12-11 05:00** (`Mets_hdd_storage/s4p/resume_all.sh`; ends ≈ 14:00, then (s3d)). Do not edit `s4.py`, `s4p_u2.py` before then (their hashes key the records) |
 | Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"; if a 2nd Hapax seed is unstable, the design retrains the arm at lr 3e-4); C10 U3 once you freeze it (Blocked 233); **(s3d)** replay, ≈ 30 GPU-min, after S4′'s queue (`resume_all.sh` relaunches it) |
-| Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm; PROJECT §3.126); the row's detail and 12-10's earlier closes: `docs/state_log.md` "Last closed, moved 2026-12-11 05:30" |
+| Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm; PROJECT §3.126); the row's detail and 12-10's earlier closes: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -40,7 +40,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
 - 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
 - 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
-- 220–223, 226: taken; `docs/state_log.md` "Blocked, moved 2026-12-11 05:30".
+- 220–223, 226: taken; `docs/state_log.md` "Blocked, moved 2026-12-11 05:10".
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **drafted as C10 U3 (proposed; freeze is 233)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
 - 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
