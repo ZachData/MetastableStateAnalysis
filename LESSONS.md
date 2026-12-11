@@ -998,6 +998,14 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   (the probes were kept; the read is seconds). The tests called `read_body`, never `main`. Rule as
   above, plus: **a new runner's test calls `main` end to end on planted input**, which is where
   `write_record` runs.
+- 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Tu4 plain s2: `read` refused"): one of three
+  parallel `cells` parts died of CUDA out-of-memory beside the trainer. The queue script never checked
+  the parts' exit codes, and `read` refused loudly in the log at 10:36. But the session's watcher
+  waited only for `reading.json`, the success artifact, so it never fired. The session sat idle
+  from 09:20 to 13:05 (the user's 6-hour window ended at 11:00) until the user asked. Rule:
+  **a watcher waits for the step to end (its log's next marker or the process exiting), not for its
+  success file, and a background timer runs beside it as a fallback; a queue that runs parts in
+  parallel checks each part's exit code before the step that needs them all.**
 
 ## 3. The input changes underneath code that assumed it was fixed
 
