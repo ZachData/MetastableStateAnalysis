@@ -38,7 +38,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-11 · body `9c357f0cbb`
+- **Reviewed:** 2026-12-11 · body `4ea85fe2a2`
 <!-- /phase-card -->
 
 ## Units
@@ -88,7 +88,7 @@
 | **Q1′** (11 runs) | t0 never rises on any run (refused on "seen" mostly); t1–t3 are read on most runs with seed spreads of up to 10–100× in step; t3 is refused at every step on both Tt4 seeds |
 | **Induction, beside** | Tu4 plain rises on s1, s2 (5400, 4800), not on s0 (0.066 < the 0.1 floor); random on s2 only (5400); Hapax on none; Tt4 on both (≈ 17,500). Beside, post hoc (revised after `/challenge-pr` on #480, finding 1): on the three Tu4 runs that form induction (plain s1, s2; random s2) the heads end at 0.13–0.42 of peak by 40,000. At a fixed lag they hold 0.76–0.81 at +2,500 steps after the peak against Tu2's 1.00, and 0.41–0.74 at +12,400 against Tu2's 0.93 (one seed). Tt4 peaks too late (37,500, 39,300) to read a fade; `roles_final.png`, json `cbc50e33e36b` (with each run's step-cache sha256) |
 | **Not established** | Whether removing copying's gradient moves any transition's date (Q2′ not asked); whether Tu4's weak or absent induction on 3 of its 6 plain / random runs is depth, seed or run length; why Tt4's middle transitions differ tenfold between seeds |
-| **Carried** | U3 (Qc′) needs each run's own induction rise r_ind: Tu4 plain s0 has none under the 0.1 floor, so U3's seed 0 waits on Blocked 234. The two `q2`/`q5` `allow_constant` lines and the atomic `resume.pt` write (Parked rows below) can now be made, since the queue has ended. The queue's unchecked parallel parts (the plain s2 row) are fixed if the reader runs again |
+| **Carried** | U3 (Qc′) needs each run's own induction rise r_ind: Tu4 plain s0 has none under the 0.1 floor, so U3's seed 0 waits on Blocked 234. The two `q2`/`q5` `allow_constant` lines and the atomic `resume.pt` write (Parked rows below) can now be made, since the queue has ended. The queue's unchecked parallel parts (the plain s2 row): **fixed 2026-12-11 14:50** in `Mets_hdd_storage/s4p/queue_u2_read.sh` (untracked; old copy `.1210`): each part's exit code is checked, and a failed part triggers one single-process retry over the cache |
 
 
 **Under the frozen design** (Blocked 224, the user's). Started on the user's "continue from state", as STATE's
