@@ -38,3 +38,10 @@ def test_mismatched_reading_refuses(tmp_path):
     bad["roles"]["self"]["peak_step"] = 40
     with pytest.raises(f.FigRefused):
         f.check_against_reading(s, bad)
+
+
+def test_cache_sha_tracks_the_step_files(tmp_path):
+    d = _run(tmp_path, [0.01, 0.2, 0.1])
+    a = f.cache_sha(d)
+    (d / "steps" / "step10.json").write_text(json.dumps({"step": 10, "probe": {f"{r}_max": 0.9 for r in f.ROLES}}))
+    assert f.cache_sha(d) != a

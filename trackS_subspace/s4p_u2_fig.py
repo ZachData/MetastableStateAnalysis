@@ -53,6 +53,16 @@ def check_against_reading(s: dict, reading: dict, name: str = "") -> None:
                              f"{want['peak_step']}: the step cache is not the reading's")
 
 
+def cache_sha(run_dir: Path) -> str:
+    """sha256 over the run's step files (names and bytes, in name order): the curves' own input,
+    beside `reading.json`'s (CodeRabbit on #480)."""
+    h = hashlib.sha256()
+    for f in sorted(run_dir.glob("steps/step*.json")):
+        h.update(f.name.encode())
+        h.update(f.read_bytes())
+    return h.hexdigest()[:12]
+
+
 def key(name: str) -> tuple[str, int]:
     arm, _, seed = name.rpartition("_s")
     return arm, int(seed)
@@ -70,11 +80,12 @@ def main(root: str, png: str) -> None:
                   and key(p.name)[0] in COLOUR)
     if not runs:                    # nothing read yet: write neither file, so no PNG without its JSON (CodeRabbit on #480)
         raise SystemExit(f"{root}: no run with a reading.json; nothing drawn")
-    rec = {"input": {}, "series": {}}
+    rec = {"input": {}, "steps_sha": {}, "series": {}}
     fig, axes = plt.subplots(1, 3, figsize=(15, 5.0), sharex=True)
     for p in runs:
         arm, seed = key(p.name)
         rec["input"][p.name] = hashlib.sha256((p / "reading.json").read_bytes()).hexdigest()[:12]
+        rec["steps_sha"][p.name] = cache_sha(p)
         s = series(p)
         check_against_reading(s, json.loads((p / "reading.json").read_text()), p.name)
         rec["series"][p.name] = s
@@ -98,8 +109,15 @@ def main(root: str, png: str) -> None:
     fig.suptitle(f"S4′ U2, {len(runs) - n_beside} runs read" + (f" + Tu2 beside" if n_beside else "")
                  + " — description (Q2′, Q5′ are read in q2.json, q5.json)", fontsize=11)
     fig.tight_layout(rect=(0, 0.12, 1, 1))
-    fig.savefig(png, dpi=130)
-    write_record(Path(png).with_suffix(".json"), rec, require_each=["series"], indent=None)
+    png = Path(png)
+    staged = png.with_name(png.stem + ".staged" + png.suffix)   # a PNG lands only beside its own JSON (CodeRabbit on #480)
+    fig.savefig(staged, dpi=130)
+    try:
+        write_record(png.with_suffix(".json"), rec, require_each=["series"], indent=None)
+    except BaseException:
+        staged.unlink(missing_ok=True)
+        raise
+    staged.replace(png)
     print(png, {k: v for k, v in rec["input"].items()})
 
 

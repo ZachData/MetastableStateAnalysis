@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.128 Track C's C8′ (s3d) closed: XA's turned step starts along the carried momentum and stays turned after it fades (2026-12-11)
+## 3.128 Track C's C8′ (s3d) closed: XA's turned step starts along the carried momentum, and stays turned as that alignment fades (2026-12-11)
 
 **`trackC_writeup/status-C.md` "C8′ (s3d)"** holds the numbers. Tier 1, description, one order, one replay per
 arm; K1–K3 pass (the replays reproduce the stored runs to 0.1 % of the window's step). The frozen label is
@@ -3173,17 +3173,18 @@ arm; K1–K3 pass (the replays reproduce the stored runs to 0.1 % of the window'
 Adam's first numerator is 0.9 · m₂₈₈ + 0.1 · g), so the reading is in the course, not the label. XA's first update lies along T288's carried Adam direction (cos 0.92; E's own
 step 0.38). That hold decays update by update to E's level by 272 (0.20), and XA's step grows to E's size.
 But its direction stays turned from E's: the cosine rises only from 0.53 to 0.61, 0.074 against a placed 0.1. So
-288's momentum sets where XA starts, and by 272 the two runs' steps differ for another reason. Candidates, none
-read: the carried second moment (v keeps 0.95¹⁶ ≈ 44 % of its 288 weight at 272, m 0.9¹⁶ ≈ 19 %), or the
+XA starts along 288's carried direction; by 272 that fixed direction no longer separates the two runs' steps,
+and they are still turned (description: the replay does not measure the current momentum, so it does not say
+what keeps them apart). Candidates, none read: the carried second moment (v keeps 0.95¹⁶ ≈ 44 % of its 288 weight at 272, m 0.9¹⁶ ≈ 19 %), or the
 weights and gradients having parted. Whether any of them carries the low excess is not read.
 
 ---
 
-## 3.127 Track S's S4′ U2 closed: Hapax removes induction on the depth-4 toy, but no transition's date can be compared (2026-12-11)
+## 3.127 Track S's S4′ U2 closed: Hapax suppresses induction on the depth-4 toy, but no transition's date can be compared (2026-12-11)
 
 **`trackS_subspace/status-S.md` "S4′ unit 2"** holds the numbers. Tier 1, one toy (our pool, 40,000 steps), under
 the frozen design (Blocked 224) and one reader code for every run. **Q2′:** its precondition holds: on all
-three seeds the Hapax loss leaves no induction head (prefix peak ≤ 0.0069 against 0.066–0.217 for the plain and
+three seeds the Hapax loss suppresses induction (prefix peak ≤ 0.0069 against 0.066–0.217 for the plain and
 random-mask arms). But Q2′ reads "not asked" on every transition: one Hapax seed is unstable by the frozen rule,
 and each middle transition also lacks a read rise on one more stable run. Beside it, transition 1 rises 12–16
 grid positions earlier under Hapax on the two seeds where both are read, while transition 2 points the other
