@@ -2622,6 +2622,14 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   correlation across arms, compute the same rank statistic against each confound the arms share
   (here the count of high-rate updates); if they coincide, the frozen statistic is the contrast that
   holds the confound fixed.**
+- 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Confound (review of `q2`"): Q2′ needs all 9
+  rises read on stable runs, and the stability rule retrains an arm only when 2 of its 3 seeds are
+  unstable. With exactly one unstable seed, the case between the two rules, Q2′ is "not asked" on
+  every transition, whatever the runs show. Hapax s0 landed there on the first day. The freeze, two
+  `/challenge-pr` rounds and CodeRabbit read each rule alone; the gap showed only when the aggregate
+  was traced end to end against the readings on record (Blocked 236). Rule: **when one frozen rule
+  removes runs and another sets how many runs a reading needs, list the removal counts (0, 1, 2, …
+  per arm) and write down what the reading does at each, before the freeze**.
 
 ## 7. Literature found after the construction was built
 
