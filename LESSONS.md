@@ -998,6 +998,14 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   (the probes were kept; the read is seconds). The tests called `read_body`, never `main`. Rule as
   above, plus: **a new runner's test calls `main` end to end on planted input**, which is where
   `write_record` runs.
+- 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Tu4 plain s2: `read` refused"): one of three
+  parallel `cells` parts died of CUDA out-of-memory beside the trainer. The queue script never checked
+  the parts' exit codes, and `read` refused loudly in the log at 10:36. But the session's watcher
+  waited only for `reading.json`, the success artifact, so it never fired. The session sat idle
+  from 09:20 to 13:05 (the user's 6-hour window ended at 11:00) until the user asked. Rule:
+  **a watcher waits for the step to end (its log's next marker or the process exiting), not for its
+  success file, and a background timer runs beside it as a fallback; a queue that runs parts in
+  parallel checks each part's exit code before the step that needs them all.**
 
 ## 3. The input changes underneath code that assumed it was fixed
 
@@ -2622,6 +2630,17 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   correlation across arms, compute the same rank statistic against each confound the arms share
   (here the count of high-rate updates); if they coincide, the frozen statistic is the contrast that
   holds the confound fixed.**
+- 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Confound (review of `q2`"): Q2′ needs all 9
+  rises read on stable runs, and the stability rule retrains an arm only when 2 of its 3 seeds are
+  unstable. With exactly one unstable seed, the case between the two rules, Q2′ can read at best "not
+  asked" (≤ 8 of 9) on every transition, if its Hapax precondition holds. Hapax s0 landed there on the first day. The freeze, two
+  `/challenge-pr` rounds and CodeRabbit read each rule alone; the gap showed only when the aggregate
+  was traced end to end against the readings on record (Blocked 236). In the event it did not decide
+  Q2′: by 07:55 every transition also lacked a read rise on some stable run, so (under the
+  precondition) Q2′ was "not asked" on two counts. The 9-of-9 requirement on a rise that can be refused or absent per run was the
+  larger exposure, and it too was not costed at the freeze. Rule: **when one frozen rule
+  removes runs and another sets how many runs a reading needs, list the removal counts (0, 1, 2, …
+  per arm) and write down what the reading does at each, before the freeze**.
 
 ## 7. Literature found after the construction was built
 
