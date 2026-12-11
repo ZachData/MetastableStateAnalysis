@@ -47,6 +47,7 @@ def main(root: str, png: str) -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from core.records import write_record
 
     root = Path(root)
     runs = sorted(p for p in root.iterdir() if p.is_dir() and (p / "reading.json").exists()
@@ -76,7 +77,7 @@ def main(root: str, png: str) -> None:
     fig.suptitle("S4′ U2, runs read so far — description, no Q read", fontsize=11)
     fig.tight_layout()
     fig.savefig(png, dpi=130)
-    Path(png).with_suffix(".json").write_text(json.dumps(rec))
+    write_record(Path(png).with_suffix(".json"), rec, require_each=["series"], indent=None)
     print(png, {k: v for k, v in rec["input"].items()})
 
 
