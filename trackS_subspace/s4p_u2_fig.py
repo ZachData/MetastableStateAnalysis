@@ -55,7 +55,7 @@ def main(root: str, png: str) -> None:
     if not runs:                    # nothing read yet: write neither file, so no PNG without its JSON (CodeRabbit on #480)
         raise SystemExit(f"{root}: no run with a reading.json; nothing drawn")
     rec = {"input": {}, "series": {}}
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.2), sharex=True)
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5.0), sharex=True)
     for p in runs:
         arm, seed = key(p.name)
         rec["input"][p.name] = hashlib.sha256((p / "reading.json").read_bytes()).hexdigest()[:12]
@@ -75,9 +75,10 @@ def main(root: str, png: str) -> None:
     axes[0].axhline(P_MIN, color="#888888", lw=1, ls="-.")
     axes[0].annotate("0.1 floor (P_MIN)", (1.5, P_MIN), xytext=(0, 4), textcoords="offset points",
                      fontsize=8, color="#555555")
-    axes[0].legend(fontsize=8, frameon=False, loc="upper left", bbox_to_anchor=(0, 0.9))
-    fig.suptitle("S4′ U2, runs read so far — description, no Q read", fontsize=11)
-    fig.tight_layout()
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=6)       # below the panels: no curve under it
+    fig.suptitle(f"S4′ U2, the {len(runs)} runs read — description (Q2′, Q5′ are read in q2.json, q5.json)", fontsize=11)
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.savefig(png, dpi=130)
     write_record(Path(png).with_suffix(".json"), rec, require_each=["series"], indent=None)
     print(png, {k: v for k, v in rec["input"].items()})

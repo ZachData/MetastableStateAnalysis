@@ -3165,6 +3165,21 @@ existed, and its prediction failed.
 
 ---
 
+## 3.127 Track S's S4′ U2 closed: Hapax removes induction on the depth-4 toy, but no transition's date can be compared (2026-12-11)
+
+**`trackS_subspace/status-S.md` "S4′ unit 2"** holds the numbers. Tier 1, one toy (our pool, 40,000 steps), under
+the frozen design (Blocked 224) and one reader code for every run. **Q2′:** its precondition holds: on all
+three seeds the Hapax loss leaves no induction head (prefix peak ≤ 0.0069 against 0.066–0.217 for the plain and
+random-mask arms). But Q2′ reads "not asked" on every transition: one Hapax seed is unstable by the frozen rule,
+and each middle transition also lacks a read rise on one more stable run. Beside it, transition 1 rises 12–16
+grid positions earlier under Hapax on the two seeds where both are read (description). **Q5′:** the tied
+depth-4 arm forms induction on both seeds (17,700, 17,400); its middle transitions are dated an order of
+magnitude apart between seeds. Post hoc: where Tu4 forms induction, the heads fade by 40,000 (0.13–0.73 of
+peak); the tied arm's and Tu2's hold. Whether removing copying's gradient moves a cluster transition is not
+answered on this toy. Qc′ (U3) waits on the 0.1 floor (Blocked 234).
+
+---
+
 ## 3.126 Track C's C10 U2 closed: on 70m and 160m the heads' repulsive operator is a window in training; on 410m no seed returns above ½ (2026-12-10)
 
 **`trackC_writeup/status-C.md` "C10 U2 on one page"** holds the numbers. Tier 1, description on U1's stored
