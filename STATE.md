@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-10 17:10 (your "continue from state for at least the next 5 hours", 12:15–17:15: S4′ U2 running, 2 runs read (Blocked 234, 235); C10 U2 closed; U3 harness; (s3d) queued. **Overwrite this line.**)
+**Last updated:** 2026-12-10 20:35 (your 5 h, 12:15–17:15, then "until 8:30pm, then cut all computations": S4′ U2 stopped at 20:30 with 5 runs read; C10 U2 closed; U3 harness; (s3d) not run. **Overwrite this line.**)
 
 ## What this is
 
@@ -20,8 +20,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ U2 training** (from 12:16, 11 runs, ≈ 16 h; `Mets_hdd_storage/s4p/queue_u2.log`) and its **reader** (`queue_u2_read.sh`; then `q2`, `q5`). Re-runnable (`status-S.md` "S4′ unit 2"). Do not edit `trackS_subspace/s4.py` or `s4p_u2.py` while they run (their hashes key the records) |
-| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"; if a 2nd Hapax seed is unstable, the design retrains the arm at lr 3e-4); C10 U3 once you freeze it (Blocked 233); **(s3d)** replay, ≈ 30 GPU-min, waits detached for S4′'s queue to end (≈ 05:00 12-11) |
+| Active | **nothing running: S4′ U2 stopped 20:30 on your word** (5 of 11 runs read; Tu4 hapax s1 stopped at 25200). **Resume:** `Mets_hdd_storage/s4p/resume_all.sh` (`status-S.md` "S4′ unit 2"). Do not edit `s4.py` or `s4p_u2.py` before it ends (their hashes key the records) |
+| Next | S4′ U2's reading when the queues finish (`status-S.md` "S4′ unit 2"; if a 2nd Hapax seed is unstable, the design retrains the arm at lr 3e-4); C10 U3 once you freeze it (Blocked 233); **(s3d)** replay, ≈ 30 GPU-min, after S4′'s queue (`resume_all.sh` relaunches it) |
 | Last closed | 2026-12-10: **C10 U2** (231 (a), (d) as recommended, yours to confirm): the repulsive operator is a window on 70m, 160m (above ½ at 143000 on 7/10, 9/10 seeds), on 410m no seed back above ½ (8 not separated, 2 below); the flat arms 0.04–0.12 more attractive where A0, A0′ turn (PROJECT §3.126; revised after #479's review); earlier on 12-10 (S4′ U1, 228, 229, (s3v), C10 U1): `docs/state_log.md` "Last closed, moved 2026-12-10 16:05" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -44,7 +44,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **drafted as C10 U3 (proposed; freeze is 233)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
 - 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
-- 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise"; Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
+- 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended (C8′ (s3d), designed and pushed; confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 
@@ -67,7 +67,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **Until S4′ U2's queues finish (≈ 2026-12-11 04:30): do not remove, switch or edit `../Mets-work`.** Both run from it (`queue_u2.sh`, `queue_u2_read.sh`); after #479 merges, leave the worktree and its branch in place (#479 review finding 4). Check with `pgrep -f queue_u2`.
+- **Until S4′ U2 is resumed and finishes (≈ 9 GPU-h left): do not remove, switch or edit `../Mets-work`.** Both queues run from it; after #479 merges, leave the worktree and its branch in place (#479 review finding 4). Check with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
