@@ -4,9 +4,11 @@ trackS_subspace/s4p_u2_fig.py — S4′ U2's role scores across training, one li
 
 Reads the reader's per-step cache (`u2_read/<run>/steps/step<N>.json`, `probe`: each head's prefix,
 previous-token and self score), takes the max over heads at each step, the scores the reader's
-`roles` dates are read on, and draws one panel per role with the 0.1 floor (`s4p_known4.P_MIN`) on
-the prefix panel. Writes the figure and a JSON of the plotted series with each run's
-`reading.json` sha256, so the plot names its input. A run without a `reading.json` is skipped.
+`roles` dates are read on, and draws one panel per role with the reader's floor (`s4p.P_MIN`) on
+the prefix panel. Each run's plotted peak (value and step, per role) must equal its `reading.json`'s
+`roles` peak, or the run refuses (`check_against_reading`): that ties the step cache drawn to the
+reading whose sha256 the JSON records (`/challenge-pr` on #480, finding 6). A run without a
+`reading.json` is skipped.
 A new module, so `s4p_u2.py`'s and `s4.py`'s hashes (which key the queue's records) stay put.
 
     python -m trackS_subspace.s4p_u2_fig <u2_read dir> <out.png>     (from the repo root; conda env:
@@ -22,7 +24,10 @@ ROLES = ("prefix", "prev", "self")
 COLOUR = {"Tu4_plain": "#257de0", "Tu4_hapax": "#f47230", "Tu4_random": "#00b894",
           "Tt4_plain": "#d28e05", "Tu2": "#ee7fac"}
 STYLE = {0: "-", 1: "--", 2: ":"}
-P_MIN = 0.1
+
+
+class FigRefused(RuntimeError):
+    pass
 
 
 def series(run_dir: Path) -> dict:
@@ -38,6 +43,16 @@ def series(run_dir: Path) -> dict:
     return out
 
 
+def check_against_reading(s: dict, reading: dict, name: str = "") -> None:
+    """Refuse unless each role's plotted median peak (value, step) is the reading's `roles` peak."""
+    for r in ROLES:
+        step, _, m = max(s[r], key=lambda t: t[2])          # first maximum, as `max` in rise_fall
+        want = reading["roles"][r]
+        if abs(m - want["peak"]) > 1e-12 or step != want["peak_step"]:
+            raise FigRefused(f"{name} {r}: plotted peak {m} at {step}, reading {want['peak']} at "
+                             f"{want['peak_step']}: the step cache is not the reading's")
+
+
 def key(name: str) -> tuple[str, int]:
     arm, _, seed = name.rpartition("_s")
     return arm, int(seed)
@@ -48,6 +63,7 @@ def main(root: str, png: str) -> None:
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from core.records import write_record
+    from trackS_subspace.s4p import P_MIN
 
     root = Path(root)
     runs = sorted(p for p in root.iterdir() if p.is_dir() and (p / "reading.json").exists()
@@ -60,6 +76,7 @@ def main(root: str, png: str) -> None:
         arm, seed = key(p.name)
         rec["input"][p.name] = hashlib.sha256((p / "reading.json").read_bytes()).hexdigest()[:12]
         s = series(p)
+        check_against_reading(s, json.loads((p / "reading.json").read_text()), p.name)
         rec["series"][p.name] = s
         for ax, r in zip(axes, ROLES):
             x, raw, m = zip(*[(max(t, 1), v, w) for t, v, w in s[r]])
@@ -77,7 +94,9 @@ def main(root: str, png: str) -> None:
                      fontsize=8, color="#555555")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, fontsize=8, frameon=False, loc="lower center", ncol=6)       # below the panels: no curve under it
-    fig.suptitle(f"S4′ U2, the {len(runs)} runs read — description (Q2′, Q5′ are read in q2.json, q5.json)", fontsize=11)
+    n_beside = sum(key(p.name)[0] == "Tu2" for p in runs)
+    fig.suptitle(f"S4′ U2, {len(runs) - n_beside} runs read" + (f" + Tu2 beside" if n_beside else "")
+                 + " — description (Q2′, Q5′ are read in q2.json, q5.json)", fontsize=11)
     fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.savefig(png, dpi=130)
     write_record(Path(png).with_suffix(".json"), rec, require_each=["series"], indent=None)

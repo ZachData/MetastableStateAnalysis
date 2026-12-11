@@ -3169,11 +3169,13 @@ existed, and its prediction failed.
 
 **`trackC_writeup/status-C.md` "C8′ (s3d)"** holds the numbers. Tier 1, description, one order, one replay per
 arm; K1–K3 pass (the replays reproduce the stored runs to 0.1 % of the window's step). The frozen label is
-"momentum-led, not recovering". XA's first update lies along T288's carried Adam direction (cos 0.92; E's own
+"momentum-led, not recovering"; its first half was close to guaranteed by construction (the design says so:
+Adam's first numerator is 0.9 · m₂₈₈ + 0.1 · g), so the reading is in the course, not the label. XA's first update lies along T288's carried Adam direction (cos 0.92; E's own
 step 0.38). That hold decays update by update to E's level by 272 (0.20), and XA's step grows to E's size.
 But its direction stays turned from E's: the cosine rises only from 0.53 to 0.61, 0.074 against a placed 0.1. So
-288's momentum sets where XA starts, and by 272 the two runs' steps differ for another reason. Whether that
-reason (the weights or the gradients having parted) carries the low excess is not read.
+288's momentum sets where XA starts, and by 272 the two runs' steps differ for another reason. Candidates, none
+read: the carried second moment (v keeps 0.95¹⁶ ≈ 44 % of its 288 weight at 272, m 0.9¹⁶ ≈ 19 %), or the
+weights and gradients having parted. Whether any of them carries the low excess is not read.
 
 ---
 
@@ -3184,10 +3186,11 @@ the frozen design (Blocked 224) and one reader code for every run. **Q2′:** it
 three seeds the Hapax loss leaves no induction head (prefix peak ≤ 0.0069 against 0.066–0.217 for the plain and
 random-mask arms). But Q2′ reads "not asked" on every transition: one Hapax seed is unstable by the frozen rule,
 and each middle transition also lacks a read rise on one more stable run. Beside it, transition 1 rises 12–16
-grid positions earlier under Hapax on the two seeds where both are read (description). **Q5′:** the tied
+grid positions earlier under Hapax on the two seeds where both are read, while transition 2 points the other
+way (one Hapax seed never rises, the other rises after every stable plain and random run) (description). **Q5′:** the tied
 depth-4 arm forms induction on both seeds (17,700, 17,400); its middle transitions are dated an order of
-magnitude apart between seeds. Post hoc: where Tu4 forms induction, the heads fade by 40,000 (0.13–0.73 of
-peak); the tied arm's and Tu2's hold. Whether removing copying's gradient moves a cluster transition is not
+magnitude apart between seeds. Post hoc: on the three Tu4 runs that form induction, the heads fade (0.41–0.74 of
+peak 12,400 steps after it, against Tu2's 0.93 on one seed); the tied arm peaks too late to read a fade. Whether removing copying's gradient moves a cluster transition is not
 answered on this toy. Qc′ (U3) waits on the 0.1 floor (Blocked 234).
 
 ---
