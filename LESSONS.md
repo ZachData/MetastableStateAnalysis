@@ -624,6 +624,20 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-10, the session's stop script (`Mets_hdd_storage/s4p/stop_all.sh`): `pgrep -f "s4p_train train"`
+  matched a lingering shell wrapper of this session, whose command text quoted that string, before the
+  real trainer; the script would have killed the wrong process and left the trainer running. Found by
+  printing the matched command line before first use. The (s3d) launcher's wait loop has the same
+  unanchored patterns (they err toward waiting). Rule: **process patterns are anchored at the start of
+  the real command line (`^…python -m module`), and a kill script prints what it matched before use.**
+- 2026-12-10, S4′ U2 (`status-S.md` "Beside: what \"unstable\" reads on Hapax"): to ask whether the frozen
+  stability rule read Hapax's yardstick (plain held-out loss, which includes the 29 % of targets Hapax never
+  trains on) rather than its objective, I computed the rule's statistic on 16 of the run's 322 saved
+  checkpoints. It gave 2.6 % on the kept targets, and I wrote "stable on its own objective", put a
+  recommendation to the user (Blocked 235 (b)) and a LESSONS rule on it. On all 322 checkpoints it is
+  7.1 %: the sample missed the spikes, and the run is unstable on both yardsticks. Caught within the
+  hour (CodeRabbit had asked for the "16 sampled" qualifier). Rule: **a rule's statistic is computed on
+  the rule's own grid before anything is concluded from it; a max over a subsample is a lower bound.**
 - 2026-12-03 (`claude/coloc-schema`): a schema test built every record in one module-scoped fixture; `mutmut` maps each function to the tests that call it during its stats run, so every function the fixture called was credited to the first test (`[anchor]`), and each mutant ran against a test that never read its keys. The kill count came out 92 instead of about 190, with no error. Rule: **a test written to kill mutants builds its input inside the test** (no shared module- or session-scoped fixture), and its kills are checked on a named mutant before being counted.
 - 2026-12-02, mutation testing of `core/adjudication.py` (#433, `/challenge-pr` finding 1): two
   mutants of `adjudicate` wrote their record into the default ledger of mutmut's copy
@@ -1309,6 +1323,14 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
   *interior* Ritz values to 2e-3, passing here (6e-4) and failing on CI's runner (5e-3). Only the
   extremes converge without reorthogonalisation; the test now asserts those and the weights. Rule as
   above: **assert what the method guarantees, not what this machine's arithmetic happened to give.**
+- 2026-12-10, C8′ (s3d): a 70m replay was squeezed beside S4′ U2's queue on the 3080 on an estimate of
+  its memory (≈ 3.7 GB), not a measurement. Four launches in 15 min: the first refused on its own
+  free-memory floor, the second ran out at the first update under a 3.48 GB cap, the third (one row a
+  micro-batch, a numerics change justified only by the squeeze) ran out again in the backward; the
+  trainer, paused for each, was resumed by the launcher's trap every time. Nothing ran; the replay now
+  waits for the queue to end. Rule: **before sharing a GPU, measure the job's peak
+  (`torch.cuda.max_memory_allocated` on the stored run, or the run's own log) and compare it with
+  what is free; do not change the recipe to fit a guess.**
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
@@ -3775,6 +3797,14 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
 - 2026-12-10, C10 U1 known answer 3: it compared to a two-digit value in the ROADMAP ("0.39"), itself
   a double rounding of `PROJECT.md`'s 0.385 (0.3846), and refused a correct producer at 0.0005. Quote
   a known answer from the record or the most precise copy, never from a summary that rounded it.
+- 2026-12-10, `/challenge-pr` on #479 (C10 U2): "mostly the same heads turn back" was read from
+  P(up | dipped) ≈ 0.6 without its base rate. P(up) was the same, and P(up | not dipped) was higher on
+  30 of 31 runs. A one-sided bar ("above ½") was also read as its complement ("a lasting state" on 410m),
+  though 8 of 10 seeds were only "not separated". The design had said no null was claimed, and the
+  write-up claimed one anyway. A third problem: a known answer planted on every head alike (zero variance)
+  could not measure the rule's noise; an order-only pair could. Rules: **a conditional share is quoted
+  beside its complement; a one-sided test reports three ways; a separation rule is run on a same-kind
+  noise pair before its separations are read.**
 
 ## 12. Deleted, then needed
 
