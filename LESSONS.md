@@ -2627,7 +2627,10 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   unstable. With exactly one unstable seed, the case between the two rules, Q2′ is "not asked" on
   every transition, whatever the runs show. Hapax s0 landed there on the first day. The freeze, two
   `/challenge-pr` rounds and CodeRabbit read each rule alone; the gap showed only when the aggregate
-  was traced end to end against the readings on record (Blocked 236). Rule: **when one frozen rule
+  was traced end to end against the readings on record (Blocked 236). In the event it did not decide
+  Q2′: by 07:55 every transition also lacked a read rise on some stable run, so Q2′ was "not asked"
+  on two counts. The 9-of-9 requirement on a rise that can be refused or absent per run was the
+  larger exposure, and it too was not costed at the freeze. Rule: **when one frozen rule
   removes runs and another sets how many runs a reading needs, list the removal counts (0, 1, 2, …
   per arm) and write down what the reading does at each, before the freeze**.
 

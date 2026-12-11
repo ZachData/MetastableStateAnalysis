@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-11 06:25 (your "at least 6hrs", 05:00–11:00: S4′ U2 resumed; Tu4 hapax s1 read (stable, no induction); figure; Blocked 236). **Overwrite this line.**)
+**Last updated:** 2026-12-11 06:25 (your "at least 6hrs", 05:00–11:00: S4′ U2 resumed; Tu4 hapax s1, random s1 read; figure; repulsive-phase page; Blocked 236). **Overwrite this line.**)
 
 ## What this is
 
@@ -45,7 +45,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
-- 236. **S4′ Q2′ needs 9 stable rises; one unstable seed does not retrain.** Hapax s0 unstable, s1 stable: Q2′ reads "not asked (8 of 9)" everywhere unless Hapax s2 is unstable too (`status-S.md` "Confound"). (a) as frozen; (b) seed 3 for the 3 Tu4 losses (≈ 5 GPU-h) first; (c) Q2′ on stable seeds as description. Precondition: count the unstable seed's peak (code) or not (design text). **Recommend (a), precondition on stable seeds.**
+- 236. **S4′ Q2′ will read "not asked" on every transition** (07:55): each of t0–t3 already lacks a read rise on a stable run (`status-S.md` "Confound"), so neither Hapax s2's stability nor (b) a seed 3 (≈ 5 GPU-h) can rescue it. (a) as frozen, "not asked" with the paired differences beside; (c) Q2′ on the read rises as description. **Recommend (a).**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended (C8′ (s3d), designed and pushed; confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 
 ## Open PRs and branches
@@ -56,6 +56,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - Roadmap: `docs/ROADMAP.md` (Tracks A / B / C, §8 Track C candidates incl. C10, §10 decisions).
 - Overview page (warmup thread; stages, OV turn, C10 U1, (s3v)): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
+- The two "repulsive phases" defined (12-11): https://claude.ai/artifact/3g4FFjpQAiZCVrYTCWpKSu
 - Registry: 52 entries; one adjudication (P-A5); P-SCH1–12 scored in their notes (5 held, 7 failed); `claims/EVALUABILITY.md`; CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: scores and reasons in `docs/state_log.md` "Mutation testing, per module" and the slimming entry of 2026-12-09.
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
