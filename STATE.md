@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-11 14:45 (your 6 h from 05:00, idle 09:20–13:05 by a missed wake-up, then +3 h to 16:06: S4′ U2 and (s3d) closed). **Overwrite this line.**)
+**Last updated:** 2026-12-11 21:30 (your "knock that out": C5 M1 run, read; phase page extended). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (S4′ U2's queue and (s3d) both ended 12-11) |
+| Active | Nothing running. **C5 M1 closed 12-11** (β question): break at 512 for β 1–5 on seed 0, but the mean's term carries ~0.4 of a drop at β 3.5, ~0.8 at β 1 (`status-C.md` "C5 M1"; other seeds Parked) |
 | Next | S4′ U3 (Qc′) once you decide 234; C10 U3 once you freeze it (233); after (s3d), 232's (a) is the open control |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |

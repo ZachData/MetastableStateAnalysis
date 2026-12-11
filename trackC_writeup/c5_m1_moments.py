@@ -18,6 +18,7 @@ from typing import Dict, Sequence
 
 import numpy as np
 
+from core.records import write_record
 from trackA_force import a3
 from trackA_force.a1a import DATA, REPO, STEPS, V1
 from trackA_force.a5_seeds import MAX_TOKENS, REL_TOL, TOKENIZER, ENERGY_TOL
@@ -108,8 +109,9 @@ def run(a) -> int:
     device = torch.device("cuda")
     out = Path(a.out)
     (out / "records").mkdir(parents=True, exist_ok=True)
-    (out / "plan.json").write_text(json.dumps({"design": "trackC_writeup/design-C5m1.md", "code": code_sha(),
-        "K": K, "steps": list(STEPS), "prompts": list(V1), "dtype": "float32", "tf32": False}, indent=1) + "\n")
+    write_record(out / "plan.json", {"design": "trackC_writeup/design-C5m1.md", "code": code_sha(),
+                 "K": K, "steps": list(STEPS), "prompts": list(V1), "dtype": "float32", "tf32": False},
+                 require=["steps"])
     tok = AutoTokenizer.from_pretrained(TOKENIZER[0], revision=TOKENIZER[1])
     t0, first = time.time(), True
     for step in STEPS:
@@ -124,7 +126,7 @@ def run(a) -> int:
             m = np.array(rec["m"])
             if m.shape != (25, K) or not np.all(np.isfinite(m)) or abs(m[0, 0]) > 1.0001:
                 raise Refused(f"unpopulated record {step} {p}: {m.shape}")
-            rec_path(out, step, p).write_text(json.dumps(rec) + "\n")
+            write_record(rec_path(out, step, p), rec, require=["m"], indent=None)
             if first:
                 print(f"first record populated: step {step} {p} n {rec['n']} E1[0] "
                       f"{energy(m, 1.0)[0]:.6f} E1[-1] {energy(m, 1.0)[-1]:.6f}", flush=True)
@@ -185,7 +187,7 @@ def read(a) -> int:
         res["Q3"][f"kbar_beta{b}"] = kbar
     res["Q3"]["m_k"] = {str(s): {str(st): np.mean([M[(s, p)][st, :8] for p in V1], axis=0).round(4).tolist()
                                  for st in PROFILE_STATES} for s in PROFILE_STEPS}
-    (out / "results.json").write_text(json.dumps(res, indent=1) + "\n")
+    write_record(out / "results.json", res, require=["Q1", "Q2", "Q3"])
     print(json.dumps(ka))
     for b, r in res["Q1"].items():
         print(f"β={b}: V {[int(x) for x in r['V']]}  d4a {r['d4a']['reading']} {r['d4a']['step']}")

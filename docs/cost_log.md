@@ -813,3 +813,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #472 is one session of four units with two `/challenge-pr` rounds and a CodeRabbit round (the user asked for 5 h of work); per unit ≈ 12M, under the median per unit.
 - #471 is one session of five units (the user asked for ≥ 3 h of work); per unit ≈ 8.2M, under #470's one unit.
 - #470 is one session (the user's "continue on state for 5hrs"), one unit with its `/challenge-pr` round. Over 2× the median: the `/challenge-pr` fork's context (4.8M) and the late close-out re-reading `status-C.md`'s long rows.
+| 2026-12-11 | C5 M1 moment profile + repulsive-phase page extension (12-11 eve) | 39 | 156k | 4.0M | 33k | this PR |
