@@ -3165,6 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
+## 3.128 Track C's C8′ (s3d) closed: XA's turned step starts along the carried momentum and stays turned after it fades (2026-12-11)
+
+**`trackC_writeup/status-C.md` "C8′ (s3d)"** holds the numbers. Tier 1, description, one order, one replay per
+arm; K1–K3 pass (the replays reproduce the stored runs to 0.1 % of the window's step). The frozen label is
+"momentum-led, not recovering". XA's first update lies along T288's carried Adam direction (cos 0.92; E's own
+step 0.38). That hold decays update by update to E's level by 272 (0.20), and XA's step grows to E's size.
+But its direction stays turned from E's: the cosine rises only from 0.53 to 0.61, 0.074 against a placed 0.1. So
+288's momentum sets where XA starts, and by 272 the two runs' steps differ for another reason. Whether that
+reason (the weights or the gradients having parted) carries the low excess is not read.
+
+---
+
 ## 3.127 Track S's S4′ U2 closed: Hapax removes induction on the depth-4 toy, but no transition's date can be compared (2026-12-11)
 
 **`trackS_subspace/status-S.md` "S4′ unit 2"** holds the numbers. Tier 1, one toy (our pool, 40,000 steps), under
