@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-11 21:30 (your "knock that out": C5 M1 run, read; phase page extended). **Overwrite this line.**)
+**Last updated:** 2026-12-12 14:30 (your "continue for 6 h": C8′ (s3f) opened, its runs stopped at your shutdown). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,8 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running. **C5 M1 closed 12-11** (β question): break at 512 for β 1–5 on seed 0, but the mean's term carries ~0.4 of a drop at β 3.5, ~0.8 at β 1 (`status-C.md` "C5 M1"; other seeds Parked) |
-| Next | S4′ U3 (Qc′) once you decide 234; C10 U3 once you freeze it (233); after (s3d), 232's (a) is the open control |
+| Active | **C8′ (s3f) open, nothing running** (232 (a) taken on your "continue", recommended; you to confirm): `trackC_writeup/design-C8ps3f.md`, branch `claude/s3f-1212` in `Mets-work`, no PR yet. Done: F256 (A0 rebuilt on another order), its matched-state gate **passed** (Σ√v ratio 1.015, loss diff 0.004), XF_3 trained 256→352. **XF0_3 stopped at update 345 of 352 (resume.pt at 336).** Finish with `Mets_hdd_storage/c8p/s3f_resume.sh` (≈ 5 min training, ≈ 10 min records, then `c8ps3f read`); then the Stop protocol: status-C section, row, PR, `/challenge-pr`. **Do not edit `c8ps3f_train.py`** (its hash is in every run's resume state). Nothing has been read yet |
+| Closed 12-11 | **C5 M1** (β question): break at 512 for β 1–5 on seed 0; at β 3.5 no pile dominates a drop (k = 1 ≈ 0.4, k = 2 ≈ 0.3, k ≥ 3 ≈ 0.3), at β 1 k = 1 carries ≈ 0.8 (`status-C.md` "C5 M1"; other seeds Parked) |
+| Next | S4′ U3 (Qc′) once you decide 234; C10 U3 once you freeze it (233); the series at the heads' β (C5 M1's Parked: other seeds, centred cloud, LN1 frame, per-pile direction) is not scheduled: your call |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -50,7 +51,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here. **This session: `claude/s4u2-1211`** in `Mets-docs` **#480**, open, `/challenge-pr` answered. The queues have ended; `Mets-work` (`claude/s4u2-1210`) may be removed (yours). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here; `status.sh` showed no open PRs on 12-12 10:57 (#481 merged). **Open: `claude/s3f-1212`** (unpushed work: none; pushed at `b268a2ec` + this STATE commit), no PR. `Mets-work` is on it. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
