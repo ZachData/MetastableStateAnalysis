@@ -3167,7 +3167,7 @@ existed, and its prediction failed.
 
 ## 3.142 Track C's C5 M1z closed: a placebo for the causal patch; at step 4000 the attention windows are not local (2026-12-13)
 
-**`trackC_writeup/status-C.md` "C5 M1z on one page"** holds the numbers. Tier 1, causal control; frozen design with one revision note (K5's size bar, restated after the first read refused it and before any statistic: the free pool is half the real members, ρ = 0.57). The M1y patch applied to unrelated tokens (distinct ids, disjoint from the real groups) moves the same-id pairs' cosine by 0.02–0.08 at steps 512 and 1000 (≥ 10× less than the real patch) but by 0.14–0.31 at step 4000 in the attention windows (0.62–0.85 of the real R after scaling by ρ), so §3.141's step-4000 attention rows are mostly generic disruption; the MLP window M [6, 24) is local at all steps (0.02–0.07). All known answers pass; the real patch reproduces M1y exactly.
+**`trackC_writeup/status-C.md` "C5 M1z on one page"** holds the numbers. Tier 1, causal control; frozen design with one revision note (K5's size bar, restated after the first read refused it and before any statistic: the free pool is half the real members, ρ = 0.57). The M1y patch applied to unrelated tokens (distinct ids, disjoint from the real groups) moves the same-id pairs' cosine by 0.02–0.08 at steps 512 and 1000 (≥ 10× less than the real patch) but by 0.14–0.31 at step 4000 in the attention windows (0.29–0.37 of the real R centred, 0.50–0.65 scaled by ρ), so §3.141's step-4000 attention rows are not separable from collateral disruption (the placebo is 0.29–0.37 of the real R centred; one draw, edit size unmatched); the MLP window M [6, 24) is local at all steps (0.02–0.07). All known answers pass; the real patch reproduces M1y exactly.
 
 ---
 
@@ -3175,7 +3175,7 @@ existed, and its prediction failed.
 
 **`trackC_writeup/status-C.md` "C5 M1y on one page" and "C5 on one page"** hold the numbers and the chain's close-out. Tier 1, causal; frozen design (`design-C5m1y.md`); 410m weight seeds 0, 1, 4 on one pair set, steps 512, 1000, 4000; a causal patch (each later group member takes the first member's attention or MLP output) over windows of layers;
 all known answers passed on the first read, including a causality test with a negative control. Removing the attention differences at layers 3–5 alone removes 0.71–0.83 of the centred cosine's fall at steps 512–1000; at layers 0–5, 0.83–0.92; the MLP differences at layers 6–23, 0.72–0.88; each window alone is "necessary", not additive, so the parting
-is a chain, attention creating a difference the later MLPs enlarge. Corrects §3.140 (the acausal group-mean patch under-stated the removal; its MLP sentence was partly wrong). Not shown: sufficiency, heads, neurons, that the parting exceeds generic context mixing (a duplicate-preserving null, carried to the user).
+is a chain, attention creating a difference the later MLPs enlarge. **Qualified by §3.142: at step 4000 the attention windows are not local; the MLP window's "necessary" largely restates §3.139's accounting.** Corrects §3.140 (the acausal group-mean patch under-stated the removal; its MLP sentence was partly wrong). Not shown: sufficiency, heads, neurons, that the parting exceeds generic context mixing (a duplicate-preserving null, carried to the user).
 
 ---
 

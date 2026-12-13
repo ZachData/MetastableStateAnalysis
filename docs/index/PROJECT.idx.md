@@ -81,8 +81,8 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 6 | 224 | 3.142 Track C's C5 M1z closed: a placebo for the causal patch; at step 4000 the attention windows are not local (2026-12-13) |
-| 3174 | 8 | 297 | 3.141 Track C's C5 M1y closed: the parting of identical tokens is a chain, attention at layers 3–5 then the MLPs of layers 6–23 (2026-12-13) |
+| 3168 | 6 | 252 | 3.142 Track C's C5 M1z closed: a placebo for the causal patch; at step 4000 the attention windows are not local (2026-12-13) |
+| 3174 | 8 | 333 | 3.141 Track C's C5 M1y closed: the parting of identical tokens is a chain, attention at layers 3–5 then the MLPs of layers 6–23 (2026-12-13) |
 | 3182 | 7 | 298 | 3.140 Track C's C5 M1w closed: the parting of identical tokens needs the attention of layers 0–5 jointly, under an acausal prefix patch (20… |
 | 3189 | 8 | 272 | 3.139 Track C's C5 M1v closed: attention starts the separation of identical tokens, the MLPs write most of it (2026-12-13) |
 | 3197 | 9 | 286 | 3.138 Track C's C5 M1u closed: identical tokens part within the first six layers, and more so as training proceeds (2026-12-13) |
