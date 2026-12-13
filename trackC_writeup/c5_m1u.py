@@ -102,7 +102,7 @@ def run(a) -> int:
                  "prompts": list(V1), "frames": list(FRAMES), "dtype": "float32", "tf32": False, "hf_home": os.environ.get("HF_HOME", "")}, require=["steps"])
     tok = AutoTokenizer.from_pretrained(TOKENIZER[0], revision=TOKENIZER[1])
     t0, first = time.time(), True
-    for seed in SEEDS:
+    for seed in a.seeds:
         (out / f"seed{seed}" / "records").mkdir(parents=True, exist_ok=True)
         for step in STEPS:
             todo = [p for p in V1 if not rec_path(out, seed, step, p).exists()]
@@ -233,5 +233,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=("run", "read"))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--seeds", type=int, nargs="*", default=list(SEEDS), help="run only: which seeds to pass (read reads all of SEEDS)")
     a = ap.parse_args()
     raise SystemExit(run(a) if a.cmd == "run" else read(a))
