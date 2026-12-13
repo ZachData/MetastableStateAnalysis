@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 09:18 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v, M1w and M1y closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 09:27 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v, M1w and M1y closed, PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 09:18). **Closed 12-13** (`status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded" (items only; one foreign state). **The C5 chain closed** (X2–X3l; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (M1l, M1r); identical tokens part, measured (M1u: cosine 1 → 0.4–0.85 in ≈ 6 layers); attention differences at layers 3–5 and MLP differences at layers 6–23 are each needed for most of it (M1y, causal) |
+| Active | Nothing running (12-13 09:27). **Closed 12-13** (`status-C.md`, PR #482): **C8′ (s3f)** (232 (a), confirm) "graded" (one foreign state). **The C5 chain closed** (X2–X3l; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (M1l, M1r); identical tokens part (M1u: cosine 1 → 0.4–0.85 in ≈ 6 layers); attention differences at layers 3–5 and MLP differences at layers 6–23 are each needed for most of it at steps ≤ 1000 (M1y, causal; M1z placebo: not local at 4000) |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); Library L′ (a), X11) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |

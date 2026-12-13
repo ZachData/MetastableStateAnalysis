@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.142 Track C's C5 M1z closed: a placebo for the causal patch; at step 4000 the attention windows are not local (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1z on one page"** holds the numbers. Tier 1, causal control; frozen design with one revision note (K5's size bar, restated after the first read refused it and before any statistic: the free pool is half the real members, ρ = 0.57). The M1y patch applied to unrelated tokens (distinct ids, disjoint from the real groups) moves the same-id pairs' cosine by 0.02–0.08 at steps 512 and 1000 (≥ 10× less than the real patch) but by 0.14–0.31 at step 4000 in the attention windows (0.62–0.85 of the real R after scaling by ρ), so §3.141's step-4000 attention rows are mostly generic disruption; the MLP window M [6, 24) is local at all steps (0.02–0.07). All known answers pass; the real patch reproduces M1y exactly.
+
+---
+
 ## 3.141 Track C's C5 M1y closed: the parting of identical tokens is a chain, attention at layers 3–5 then the MLPs of layers 6–23 (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1y on one page" and "C5 on one page"** hold the numbers and the chain's close-out. Tier 1, causal; frozen design (`design-C5m1y.md`); 410m weight seeds 0, 1, 4 on one pair set, steps 512, 1000, 4000; a causal patch (each later group member takes the first member's attention or MLP output) over windows of layers;
