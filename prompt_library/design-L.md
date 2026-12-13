@@ -262,6 +262,6 @@ texts would do. A subset with 36 items (DM Mathematics) has a wide interval. "Ne
 - **`known.json` is bound to the records' k, library hash, span identity and seven texts** (a known answer on a shorter library prefix,
   or other prompt texts, is refused by `read`), and `code_sha()` now hashes T5 U2's `prompts_hash` of the 7 texts; `read` refuses
   records whose `prompts_hash` differs from T5 U2's `meta.json`. These changed the code hash, so the whole of L′ (a) was re-run on the
-  corrected code into `data/library/l2p/2026-12-13-r2/` and compared with the first run (`2026-12-13`, kept): `status-L.md` says what agreed.
+  corrected code into `data/library/l2p/2026-12-13-r2/` and compared with the first run (`2026-12-13`, kept): all 180 records are bit-identical, and the six labels are unchanged (`status-L.md`).
 - X11b: `n_above_library_median` counts prompts whose value exceeds the median (not percentile > 50); tied nearest-subset modes are all
   listed in a fixed order; the record names the U2 inputs and the code by hash.

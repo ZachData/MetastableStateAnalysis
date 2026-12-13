@@ -22,7 +22,7 @@
 - **After Phase 10:**
   - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
   - L′ (b): near-duplicate check of `val` and `test` against the Pile's train split, before a registry entry names `test`; clearing an item needs all 30 train shards (335 GB compressed, streamed one at a time), one shard only estimates a rate *(free: CPU hours, no forward pass)*
-- **Reviewed:** 2026-12-13 · body `99541b0d87`
+- **Reviewed:** 2026-12-13 · body `cc5bbd33e2`
 <!-- /phase-card -->
 
 ## Corrections received
@@ -316,9 +316,9 @@ on one page (closed 2026-11-07)").
 ## L′ (a), length against text (2026-12-13)
 
 Branch `claude/s3f-1212` (PR #482). Queue row X11; nothing Blocked. **Design frozen and pushed before any output**
-(`design-L.md` "L′ (a)", commit `ae584d7c`). Producer `prompt_library/l2p.py` (code `63118e9c97f3`), tests
-`tests/test_l2p.py` (13); records `data/library/l2p/2026-12-13/` (main tree; 180 checkpoints, 3406 s on the RTX 3080,
-`Mets_hdd_storage/l2p/run.sh`). **Input:** `val` k = 1024 (`library_hash` `47feaa321fa0…`), T5 U2's six trajectories at its steps, one item per
+(`design-L.md` "L′ (a)", commit `ae584d7c`). Producer `prompt_library/l2p.py` (code `9df9ad73b27a`), tests
+`tests/test_l2p.py` (13); records `data/library/l2p/2026-12-13-r2/` (main tree; 180 checkpoints, the whole run repeated on the corrected code, `Mets_hdd_storage/l2p/run.sh`; the first run, `2026-12-13`, code `63118e9c97f3`, 3406 s on the RTX 3080, is kept).
+**The re-run (CodeRabbit round 5 on #482):** `known.json` now binds `k`, the library hash, the span and T5 U2's hash of the seven texts, and `code_sha()` hashes the seven texts; the code hash changed, so the run was repeated. All 180 `.npz` records are bit-identical to the first run (max difference 0 on every array), the six labels and shares are the same, and the gate passes (K1 max 6.7e-16, K2 max 1.4e-7). The share interval is conditional on the point G; a ratio bootstrap that retakes G in each resample, beside and with no rule, gives the same label on all six (70m: 0.083, conditional 0.077–0.090, ratio 0.077–0.090; gpt-2-small: 0.007, conditional 0.006–0.024, ratio 0.006–0.024). **Input:** `val` k = 1024 (`library_hash` `47feaa321fa0…`), T5 U2's six trajectories at its steps, one item per
 forward pass, float32, eager, TF32 off; ρ and ρ⁻⁰ over the first n tokens for n = the item's full length, the 7's lengths
 (NeoX 465, 242, 512, 446, 286, 482, 467; Dodecahedron 512, 484, 512, 512, 323, 512, 512), a grid 32 … 448 and, for the NeoX models,
 the span Dodecahedron's 512 tokens cover (n_c 75–506, median ≈ 446), from cumulative sums.
@@ -378,7 +378,7 @@ can move n_c by one). K4 cannot fail at these item spreads.
 ## X11b, which kinds of text carry the gap (2026-12-13)
 
 Branch `claude/s3f-1212` (PR #482). From L′ (a)'s Parked. **Design frozen and pushed before any reading** (`design-L.md` "X11b", commit `9518b42f`);
-producer `prompt_library/l2k.py`, tests `tests/test_l2k.py` (4); record `data/library/l2k/2026-12-13/reading.json` (main tree). CPU, about a
+producer `prompt_library/l2k.py`, tests `tests/test_l2k.py` (4); record `data/library/l2k/2026-12-13-r2/reading.json` (main tree; read from the re-run's records; the first reading, `2026-12-13`, gives the same percentiles, gaps and above-median counts, and the tied nearest-subset modes are now listed: `hdbscan_code` ties DM Mathematics and Wikipedia (en)). CPU, about a
 minute, from L′ (a)'s records at n = full and T5 U2's per-prompt records; no new forward pass; **no label and no threshold**. Checks pass: the 7's series rebuilt from the per-prompt records equals T5 U2's to 1e-9 (a known answer), and the subsets pooled equal the library's series (an
 identity: subset sums add to the total, so a sanity check on the labels' coverage, not a known answer; `/challenge-pr` round 7). At t\*, the step L′ (a) picked.
 
