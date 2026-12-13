@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.145 Track C's C5 M1ac closed: the parting of identical tokens arrives in the interval the energy break is dated (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ac on one page"** holds the numbers. Tier 1, description; frozen design; C5 M1u's pass at step 256 on 410m weight seeds 0, 1, 4. Still unparted at 256 (centred G^24 0.986–0.990; raw 0.994–0.996), parted at 512 (0.82–0.85): "with or after the break" on 3 of 3 seeds, raw and centred (F 0.065–0.088, near the placed 0.1 bar). With §3.144 (nothing through step 128), the parting is trained and arrives in the 256–512 interval, where C5 M1x dates the energy break (512). Not a cause; a grid date.
+
+---
+
 ## 3.144 Track C's C5 M1ab closed: the parting of identical tokens is trained, and appears between steps 128 and 512 (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1ab on one page"** holds the numbers. Tier 1, description; frozen design; C5 M1u's pass on 410m weight seeds 0, 1, 4 at steps 0, 4, 16, 32, 128. The untrained network and the checkpoints through step 128 leave identical tokens at cosine 0.987–0.993 (centred; raw 0.995–0.999) at state 24; step 512 has 0.82–0.85; the share of the later falls present at init is ≤ 0.09 ("mostly learned", raw and centred agree). The parting is trained, not random-network mixing, and appears in the checkpoint window of the energy break (steps between 128 and 512 unmeasured). Known answers pass on the first read (state 0 equals 1; the step-128 records reproduce §3.138's). Does not answer X3g (a trained model's own mixing; the energy excess's null).
