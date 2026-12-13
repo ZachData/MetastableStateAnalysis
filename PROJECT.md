@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.144 Track C's C5 M1ab closed: the parting of identical tokens is trained, and appears between steps 128 and 512 (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ab on one page"** holds the numbers. Tier 1, description; frozen design; C5 M1u's pass on 410m weight seeds 0, 1, 4 at steps 0, 4, 16, 32, 128. The untrained network and the checkpoints through step 128 leave identical tokens at cosine 0.987–0.993 (centred; raw 0.995–0.999) at state 24; step 512 has 0.82–0.85; the share of the later falls present at init is ≤ 0.09 ("mostly learned", raw and centred agree). The parting is trained, not random-network mixing, and appears in the checkpoint window of the energy break (steps between 128 and 512 unmeasured). Known answers pass on the first read (state 0 equals 1; the step-128 records reproduce §3.138's). Does not answer X3g (a trained model's own mixing; the energy excess's null).
+
+---
+
 ## 3.143 Track C's C5 M1aa closed: the placebo is not a lucky draw, and it is not size-matched (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1aa on one page"** holds the numbers. Tier 1, a control on §3.141; frozen design with two revision notes (K6 and K5 restated, each after a refused read and before any statistic; `LESSONS.md` lesson 4). Eight random-order placebo draws at steps 1000 and 4000 (410m weight seeds 0, 1, 4, one pair set): the spread within a cell is 0.02–0.03, so §3.142's step-4000 attention placebo (0.10–0.21, a fifth to a third of the real R) is not a lucky draw; "not local" on the ρ-scaled rule, "draw-dependent" on the unscaled; the placebo's per-token edit is 1.25–1.44× the real patch's on half as many tokens, so whether the real step-4000 attention effect is collateral is not settled. M [6, 24) is local at both steps. All other known answers pass; the real patch reproduces M1y (5e-8).
