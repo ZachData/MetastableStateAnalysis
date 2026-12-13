@@ -3165,11 +3165,10 @@ existed, and its prediction failed.
 
 ---
 
-## 3.140 Track C's C5 M1w closed: the parting of identical tokens needs the attention of layers 3–5 (2026-12-13)
+## 3.140 Track C's C5 M1w closed: the parting of identical tokens needs the attention of layers 0–5 jointly, under an acausal prefix patch (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1w on one page"** holds the numbers. Tier 1, causal; frozen design (`design-C5m1w.md`); 410m seeds 0, 1, 4, steps 512, 1000, 4000; a hook replaces, at layers < K, the attention (arm A) or MLP (arm M) output of each same-id token by its group's mean. All four known answers passed on the first read.
-Forcing attention outputs equal at layers 0–5 removes 0.88–0.91 (step 512) and 0.74–0.78 (1000) of the centred cosine's fall, 0.46–0.48 at 4000, and at layers 0–2 only 0.07–0.28: the later layers do not re-create the parting, and it is the attention of layers 3–5 that starts it. Forcing MLP outputs equal does little before layer 12 at steps ≥ 1000, so the MLPs M1v found writing most of the separation
-amplify what attention started. Not shown: off-distribution caveats of the patch, heads, neurons, a patch other than the group mean.
+Forcing attention outputs equal at layers 0–5 removes 0.88–0.91 (step 512) and 0.74–0.78 (1000) of the centred cosine's fall, 0.46–0.48 at 4000, and at layers 0–2 only 0.07–0.28: once the states are equal at layer 6 the later layers do not re-create the parting, and once equal at layer 3, layers 3–5 do. Forcing MLP outputs equal before layer 12 does little at steps ≥ 1000; the MLPs of layers 12–22 that §3.139 found writing most of the separation were not patched. **The patch is acausal** (a group mean over all members, later ones included; `/challenge-pr` round 4) and is a prefix, not a window: C5 M1y re-does it causally with windows. Three weight seeds, one pair set.
 
 ---
 
