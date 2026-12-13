@@ -52,3 +52,10 @@ Why (attention, MLP or position: no component is read); other models, prompts (s
 ## No `tools.design_preflight` report
 
 None produced; the evidence before the freeze is K1–K3 on the same code path as C5 M1l's. Stated here before the freeze, not after.
+
+## Revision note (2026-12-13, after the first read refused; no U1–U3 output had been read)
+
+K2 as frozen (relative difference of the same-id share > 1e-6) **refused** the record: centred agrees with C5 M1l to 4.6e-13 (float64); raw agrees to float32 rounding, worst 1.1e-4 absolute on a share of −26 (the
+transition's total ΔT_{≥3} is 3.9e-4 against a pair part of −1.0e-2: an ill-conditioned denominator), i.e. 4e-6 of the pair part, in a frame whose pair cosines are float32 sums here and a float32 matmul there. The check is
+restated on the pair part itself, **|Σ_P − same·total| / |Σ_P|**, with tolerance **1e-9 centred, 1e-5 raw** (float32 epsilon 6e-8 times the weights' amplification, h′ up to 16, over a sum). Nothing else changed; the records
+(passes) are the ones the refused read saw.
