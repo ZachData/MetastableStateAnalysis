@@ -44,6 +44,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X3h | **Done 2026-12-13: C5 M1t**: M1l's pair split on 70m and 160m: "repeated tokens" on every cell (same-id share 0.84–1.02 on 70m raw, 1.04–1.07 centred, 0.53 on 160m raw) | | | | `status-C.md` "C5 M1t" |
 | X3i | **Done 2026-12-13: C5 M1u**: identical tokens part, measured: the centred same-id cosine falls 1 → 0.4–0.85 in the first ≈ 6 layers, more by step 4000; farther pairs and more frequent tokens part more. **Parked:** which sublayer carries the fall (attention or MLP) | | | | `status-C.md` "C5 M1u" |
 | X3j | **Done 2026-12-13: C5 M1v**: attention starts the separation of identical tokens (0.73–0.93 at t = 6), the MLPs of layers 6–22 write 0.74–0.85 of the last pre-norm separation at steps ≤ 1000 ("both" at 4000, 143000); an accounting. **Parked:** a causal version (patch the pair's attention outputs at layers 3–5) | | | | `status-C.md` "C5 M1v" |
+| X3k | **Done 2026-12-13: C5 M1w**: a group-mean patch: forcing same-id tokens' attention outputs equal at layers 0–5 removes 0.74–0.91 of the parting at steps 512–1000 (0.46–0.48 at 4000), at layers 0–2 only 0.07–0.28; MLP outputs forced equal do little before layer 12; the chain closes at its question, nothing parked | | | | `status-C.md` "C5 M1w" |
 | X3g | **A duplicate-preserving null for C5 M1n/M1l** (from `/challenge-pr` round 3): a null whose repeated ids share a latent row, and a rule for how much same-id pairs part under a generic dynamics | whether the measured parting (C5 M1u: 1 → 0.4–0.85 in six layers) is more than generic context mixing gives | a design first (a naive copy holds G = 1 and reads parting as excess by construction); ≈ 1 unit | a design | `status-C.md` "C5 M1l" |
 | X3f | **Done 2026-12-13: C5 M1s**: the chain on 160m and 70m: the centred readings carry over; 70m's raw date moves under dedup (5–6 of 10 seeds) and its raw excess (0.28–0.72) is masked to below the null; one pair-class split (C5 M1l on 70m raw) parked | | | | `status-C.md` "C5 M1s" |
 | X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
@@ -115,4 +116,4 @@ and stay in `STATE.md`.*
 |---|---|---|
 | 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
 | 2026-12-12 | X1 | §1 → STATE "Active" |
-| 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
+| 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j, X3k | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
