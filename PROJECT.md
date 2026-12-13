@@ -3165,6 +3165,14 @@ existed, and its prediction failed.
 
 ---
 
+## 3.141 Track C's C5 M1y closed: the parting of identical tokens is a chain, attention at layers 3–5 then the MLPs of layers 6–23 (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1y on one page" and "C5 on one page"** hold the numbers and the chain's close-out. Tier 1, causal; frozen design (`design-C5m1y.md`); 410m weight seeds 0, 1, 4 on one pair set, steps 512, 1000, 4000; a causal patch (each later group member takes the first member's attention or MLP output) over windows of layers;
+all known answers passed on the first read, including a causality test with a negative control. Removing the attention differences at layers 3–5 alone removes 0.71–0.83 of the centred cosine's fall at steps 512–1000; at layers 0–5, 0.83–0.92; the MLP differences at layers 6–23, 0.72–0.88; each window alone is "necessary", not additive, so the parting
+is a chain, attention creating a difference the later MLPs enlarge. Corrects §3.140 (the acausal group-mean patch under-stated the removal; its MLP sentence was partly wrong). Not shown: sufficiency, heads, neurons, that the parting exceeds generic context mixing (a duplicate-preserving null, carried to the user).
+
+---
+
 ## 3.140 Track C's C5 M1w closed: the parting of identical tokens needs the attention of layers 0–5 jointly, under an acausal prefix patch (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1w on one page"** holds the numbers. Tier 1, causal; frozen design (`design-C5m1w.md`); 410m seeds 0, 1, 4, steps 512, 1000, 4000; a hook replaces, at layers < K, the attention (arm A) or MLP (arm M) output of each same-id token by its group's mean. All four known answers passed on the first read.

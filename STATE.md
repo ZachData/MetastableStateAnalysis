@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 09:10 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v and M1w closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 09:18 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v, M1w and M1y closed, PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 09:10). **Closed 12-13** (`status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded" (items only; one foreign state; the loss overshoot stays ≈ 0.9 of E's): a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09). **C5 chain** (X2–X3k): the raw k ≥ 3 pile is a Gaussian's, the centred one not; the centred *drop* sits in same-id pairs (M1l), the *excess* vanishes with them masked (M1r), dropping rows leaves 0.12–0.18 (0.06–0.07 with the full cloud's centring, M1e); on 410m the raw break survives one token per id, on 70m its date moves (M1s, M1t); **identical tokens part, measured (M1u)**: centred cosine 1 → 0.4–0.85 in ≈ 6 layers; **attention starts it, MLPs write most of the end state (M1v); attention of layers 0–5 jointly is needed (M1w, an acausal patch; M1y re-does it)** |
+| Active | Nothing running (12-13 09:18). **Closed 12-13** (`status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded" (items only; one foreign state). **The C5 chain closed** (X2–X3l; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (M1l, M1r); identical tokens part, measured (M1u: cosine 1 → 0.4–0.85 in ≈ 6 layers); attention differences at layers 3–5 and MLP differences at layers 6–23 are each needed for most of it (M1y, causal) |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); Library L′ (a), X11) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
@@ -36,6 +36,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).** Read 13:52: as stated.
+- 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) read 12-13: "graded", 0.19 of E's excess, XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 
 ## Open PRs and branches
