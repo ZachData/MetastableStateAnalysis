@@ -1340,6 +1340,7 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
   waits for the queue to end. Rule: **before sharing a GPU, measure the job's peak
   (`torch.cuda.max_memory_allocated` on the stored run, or the run's own log) and compare it with
   what is free; do not change the recipe to fit a guess.**
+- 2026-12-13, C5 M1u (K2) and M1v (K3): both known answers were written as an identity checked at 1e-6 *relative to a quantity that is small in the cases that matter*, and both **refused the first read** on float32 rounding: M1u's compared a share (a ratio whose denominator, the transition's total, was 3.9e-4 against a pair part of −1.0e-2: share −26), M1v's an inner-product identity relative to |d|² when |d| ≪ |h| (the error is |d|·|e|, |e| ≈ 1e-7·|h|). Each refusal was diagnosed from the records, not the statistics, and the tolerance restated on the arithmetic (M1u: raw in units of the float32 rounding scale 2·6e-8·2Σ(|h′|+|h′|)/n²; M1v: relative to |d|·|h|), with a revision note in the design before any statistic was read; M1u's first restatement was also refused (the scale was the pair part, which can nearly cancel). Rule: **a known-answer tolerance for an identity is written as a multiple of the rounding scale of its own terms (eps × the sum of the absolute terms), not as a fixed relative number**; compute that scale in the check, and say in the design which quantity the tolerance is relative to.
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
