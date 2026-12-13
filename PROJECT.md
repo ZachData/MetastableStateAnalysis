@@ -3165,6 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
+## 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1l on one page"** holds the numbers. Tier 1, description; frozen design
+(`design-C5m1l.md`, revised twice on synthetic clouds before any model ran); seeds 0, 1, 4, steps 256–1000. The k ≥ 3 part of E_β
+splits exactly over pairs, so a drop's share by class is a sum, not a fit. On the token-centred cloud at β 3.5, at the break (512)
+and at 1000, **pairs of tokens with the same token id carry 1.02–1.04 of the drop on every seed** (the matched Gaussian 0.02); the
+first token, a few tokens, and tight pairs of different tokens carry about nothing. Identical tokens have identical embeddings at layer
+0 and part as context accumulates; high powers of cosines near 1 are what the k ≥ 3 terms weigh. So the "finer structure" of the
+centred energy's drops is, on these prompts, repeated tokens becoming less alike, not tokens coming together; on the raw cloud the
+same-id share is 0.16–0.31 at 512 and 0.34–0.53 at 1000. Whether the centred count's date and the break survive without repeated ids is
+not read here (the deduplicated control, X3c).
+
 ## 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1n on one page"** holds the numbers. Tier 1, description; frozen design
