@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 05:35 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f) closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 06:30 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f) and C5 M1x closed, PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C5 M1x (X2) running 12-13** from 05:41: ten 410m seeds × raw / centred / LN1 frames, `design-C5m1x.md` (frozen and pushed first), run `Mets_hdd_storage/c5m1x/run.sh` (log `run.log`, exit file `run.exit`; the read follows the pass). **C8′ (s3f) closed 12-13** (232 (a), recommended, you to confirm): **"graded", robust**: a foreign state of A0's own age lets 0.19 of E's excess through (S 0.97 [0.75, 1.22]; XA's 0.09); one foreign state, m and v together (`status-C.md` "C8′ (s3f)") |
-| Closed 12-11 | **C5 M1**: at β 3.5 no pile of the series dominates a drop; at β 1 the mean does (`status-C.md`) |
-| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X2: the series at the heads' β on the other seeds) |
+| Active | Nothing running (12-13 06:30). **Closed 12-13:** **C8′ (s3f)** (232 (a), recommended, you to confirm): "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (S 0.97 [0.75, 1.22]; XA's 0.09), the loss overshoot is kept; one foreign state (`status-C.md` "C8′ (s3f)", PR #482). **C5 M1x** (X2): "β = 1 only" on all ten 410m seeds: the mean's term carries 0.38–0.47 of the break's drops at β 3.5 (0.79–0.83 at β 1), break at 512 on all ten at β 3.5 and 5, LN1 = raw, the centred cloud's drops are k ≥ 3 terms (`status-C.md` "C5 M1x on one page")
+| Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
+| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X3: what the k ≥ 3 pile is, a design with the isotropic and shuffled nulls; X1b: a second foreign state for (s3f)) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 

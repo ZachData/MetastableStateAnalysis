@@ -3165,6 +3165,18 @@ existed, and its prediction failed.
 
 ---
 
+## 3.130 Track C's C5 M1x closed: the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1x on one page"** holds the numbers. Tier 1, description; frozen design
+(`design-C5m1x.md`), ten seeds, 18 steps, 7 prompts, three frames (raw, token-centred, each block's LN1), β 1 / 3.5 / 5;
+every known answer passes to 1e-14 or better. C5 M1 had read seed 0: at β = 3.5, the heads' measured β, the mean's
+term (k = 1) carries 0.40 of the break's drops, not 0.8. The placed rule reads **"β = 1 only"**: on every one of the ten
+seeds the median k = 1 share at 512, β 3.5, is 0.38–0.47 (the k = 2 term 0.31–0.33, the k ≥ 3 terms 0.20–0.29), against
+0.79–0.83 at β = 1; the break is at 512 on all ten at β 3.5 and 5; the LN1 frame reads as the raw cloud. On the token-centred
+cloud the mean's term is nil and the drops at β 3.5 are carried by the k ≥ 3 terms (median share 1.17 at 512, 0.84 at 1000);
+the centred count's date is 1000 at β = 1 on nine seeds, and at β ≥ 3.5 its rule is not defined (V is already high at step 0).
+What the k ≥ 3 pile is, and how much a finite-n cloud has by construction, is not read.
+
 ## 3.129 Track C's C8′ (s3f) closed: a foreign state of the right age lets a fifth of the early excess through (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C8′ (s3f)"** holds the numbers. Tier 1, causal, one foreign state, one order.
