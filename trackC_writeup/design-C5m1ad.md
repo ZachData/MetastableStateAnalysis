@@ -54,3 +54,7 @@ Other windows; other steps; 70m and 160m; patches that change the first member; 
 ## No `tools.design_preflight` report
 
 None produced; evidence before the freeze: the reused code paths' known answers (C5 M1x K1, C5 M1y K2/K4, C5 M1z/M1aa K4/K5); I did not count the baseline's drops per cell for this input before placing K6 and the ≥ 10 bar (C5 M1x's cells are thin on some frames); stated before the freeze.
+
+## Clarification 1 (2026-12-13 09:57, before any code ran)
+
+K1's "relative difference of the moments" is made precise: **the baseline's E_β (β = 1 and 3.5, every state, both frames) against C5 M1x's records' E_β, relative, ≤ 1e-5** (the moments of high k are tiny, so a per-moment ratio is ill-conditioned: `LESSONS.md` lesson 4), **and the drop counts equal**. A change of wording, written before the first run.
