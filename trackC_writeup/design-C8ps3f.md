@@ -127,7 +127,12 @@ gate above is the evidence that the state is matched.
 4. **XF's controls are its own flat run.** As (s3v): the swap alone may move the counts; XF0 costs 43
    GPU-min and keeps the read paired.
 
-## Where it stands (2026-12-12 14:30; moved here from STATE)
+## Where it stands
+
+**Closed 2026-12-13 05:24: R_f "graded", robust (S_F 0.97 [0.75, 1.22]).** Numbers: `status-C.md` "C8′ (s3f)".
+The text below is the 2026-12-12 14:30 state, kept as written.
+
+### Before the close (2026-12-12 14:30; moved here from STATE)
 
 - **Done:** F256 (A0 rebuilt on order seed 3, 256 updates, 1.9 GPU-h); its matched-state gate **passed**
   (Σ√v ratio 1.015, group medians MLP 1.016 / attention 1.021, loss difference 0.004; beside: m cosine with

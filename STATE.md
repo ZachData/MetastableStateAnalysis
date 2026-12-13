@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-12 14:30 (C8′ (s3f) opened; stopped at your shutdown). **Overwrite this line.**)
+**Last updated:** 2026-12-13 05:40 (your "continue from state for at least 6hrs", started 05:08: C8′ (s3f) closed). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **C8′ (s3f) open, nothing running** (232 (a), recommended, you to confirm): gate passed, XF_3 trained, **XF0_3 stopped at 345 of 352**, nothing read. Resume and finish: `trackC_writeup/design-C8ps3f.md` "Where it stands" |
+| Active | Nothing running. **C8′ (s3f) closed 12-13** (232 (a), recommended, you to confirm): **"graded", robust**: a foreign state of A0's own age lets 0.19 of E's excess through (S 0.97 [0.75, 1.22]; XA's 0.09); one foreign state, m and v together (`status-C.md` "C8′ (s3f)") |
 | Closed 12-11 | **C5 M1**: at β 3.5 no pile of the series dominates a drop; at β 1 the mean does (`status-C.md`) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X2: the series at the heads' β on the other seeds) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
@@ -36,11 +36,11 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).** Read 13:52: as stated.
-- 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; 1–2 arms); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
+- 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) read 12-13: "graded", 0.19 of E's excess, XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 
 ## Open PRs and branches
 
-#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here. **Open: `claude/s3f-1212`** (`Mets-work`), no PR. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here. **This session: `claude/s3f-1212`** (`Mets-work`), PR below once opened (the 12-13 session's units are commits on it). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -58,7 +58,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/s4u2-1210`; S4′'s queue and (s3d) have ended, so it may be removed (yours).** Both queues run from it; after #479 merges, leave the worktree and its branch in place (#479 review finding 4). Check with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/s3f-1212`** (its resume script `Mets_hdd_storage/c8p/s3f_resume.sh` has run and is finished). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
