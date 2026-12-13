@@ -3165,6 +3165,14 @@ existed, and its prediction failed.
 
 ---
 
+## 3.139 Track C's C5 M1v closed: attention starts the separation of identical tokens, the MLPs write most of it (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1v on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1v.md`, one known-answer tolerance restated on the record before any share was read); 410m seeds 0, 1, 4, steps 128–143000, the 10 657 same-id pairs of §3.138.
+Pythia's parallel residual makes the pair's difference an exact sum over layers of the attention and MLP output differences, so |d_t|² splits into additive shares. At t = 6 attention writes 0.73–0.93 of it (steps 512–4000; the layer-0 MLP writes nothing by construction); at t = 23 (the last pre-norm state)
+the MLPs write 0.74–0.85 at steps ≤ 1000 (layers 6–22, peak 15–20) and about half at 4000; at 143000 the seeds differ and the weight moves to the MLPs of layers 3–8. An accounting of where the difference is written, not a counterfactual, and absolute, so late layers weigh more than in the cosine of §3.138. Not shown: a causal role, heads, neurons.
+
+---
+
 ## 3.138 Track C's C5 M1u closed: identical tokens part within the first six layers, and more so as training proceeds (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1u on one page"** holds the numbers. Tier 1, description, no null; frozen design (`design-C5m1u.md`, one known-answer tolerance restated on the record before any statistic was read); 410m seeds 0, 1, 4, steps 128–143000,
