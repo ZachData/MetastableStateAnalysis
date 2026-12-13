@@ -230,3 +230,25 @@ the same data; the beside Δ at every length shows whether the answer depends on
 lengths they are. (3) The span matches *text*, not tokens: NeoX tokens ending inside the cut, so a Pythia
 read ends at most one token short of Dodecahedron's last character. (4) Dodecahedron models have no
 span reading (they are cut at 512 of their own already).
+
+## X11b: which kinds of text carry the gap (2026-12-13; frozen before any reading; descriptive, no rule)
+
+Queue row X11b, from L′ (a)'s Parked: L′ (a) read the library's lower fall against the 7 as **text, not prefix
+length** (`status-L.md` "L′ (a)"). This reads *which* text, from L′ (a)'s own records at n = full, with no new forward
+pass. **No label and no threshold**: three tables. Producer `prompt_library/l2k.py`, CPU, about a minute.
+
+For each of the six trajectories, at **t\*, the step L′ (a) picked** (`reading.json`, not re-chosen):
+
+1. **Where the 7 sit in the library's item distribution.** Each prompt's ρ_mid (the median over the middle states of
+   its ρ, T5 U2's per-prompt records) as a percentile of the 1024 items' ρ_mid (the same functional per item). Reported:
+   the seven percentiles and how many of the 7 lie above the library's median.
+2. **The gap by subset.** s7(t\*) − s_sub(t\*) for each Pile subset with ≥ 32 items (`SUBSET_MIN`), with an item bootstrap
+   (5th–95th, the 1000 resamples of L′ (a)); the whole library's gap beside.
+3. **The nearest subset to each prompt.** For each prompt and subset, d = the largest |ρ_mid,p(t) − s_sub(t)| over the
+   trajectory's steps (s_sub: the subset's item mean, then the median over the middle states); the nearest subset per
+   prompt and trajectory, and whether it is the same on ≥ 5 of the 6 trajectories.
+
+**Known answers (before any table is read; refused otherwise).** K1: the subsets pooled give L′ (a)'s full-length library
+series s_L to ≤ 1e-12. K2: the 7's series rebuilt from the per-prompt records equals T5 U2's `reading.json` series to ≤ 1e-9.
+**Limits.** The 7 are seven texts: a percentile among 1024 items says where one text sits, not what a population of such
+texts would do. A subset with 36 items (DM Mathematics) has a wide interval. "Nearest" is a distance in series, not in text.
