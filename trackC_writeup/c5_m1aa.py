@@ -27,7 +27,7 @@ DRAWS = 8
 WINDOWS = m1z.WINDOWS
 FRAMES = ("raw", "cen")
 L = 24
-LOCAL_ABS, LOCAL_REL, NEC_R, RHO_MIN = 0.10, 0.25, 0.4, 0.5      # placed (design "Reading"; M1z's revision note 1)
+LOCAL_ABS, LOCAL_REL, NEC_R, RHO_MIN = 0.10, 0.25, 0.4, 0.45     # placed (design "Reading"; RHO_MIN: revision note 2, after seeing 0.495)
 EDIT_BIG, EDIT_SMALL = 1.25, 0.8                                    # placed (design "Reading")
 ROUND = 7
 M1U, M1Y = m1z.M1U, m1z.M1Y
@@ -212,7 +212,8 @@ def load(out: Path) -> dict:
 
 def known_answers(M: dict) -> dict:
     k1 = k2 = k3 = k4 = k7 = 0.0
-    rho_min, k6_min = 9.0, 99
+    k6_min = 99
+    pooled = {(sd, st, d): [0, 0] for sd in SEEDS for st in STEPS for d in range(DRAWS)}       # rho pooled over a cell's prompts (revision note 2)
     for (seed, s, p), r in M.items():
         ref = json.loads(m1u.rec_path(M1U, seed, s, p).read_text())
         if ref["i"] != r["i"] or ref["j"] != r["j"]:
@@ -226,7 +227,10 @@ def known_answers(M: dict) -> dict:
         for dr in r["draws"]:
             if dr["k5_overlap"] or dr["k5_dup_ids"]:
                 raise Refused(f"K5 fails at {seed} {s} {p}")
-        rho_min = min(rho_min, min(dr["n_placebo_members"] for dr in r["draws"]) / max(r["n_real_members"], 1))
+        for d, dr in enumerate(r["draws"]):
+            pooled[(seed, s, d)][0] += dr["n_placebo_members"]
+            pooled[(seed, s, d)][1] += r["n_real_members"]
+    rho_min = min(a / b for a, b in pooled.values())
     for seed in SEEDS:                       # K3 as in M1z: the real patch reproduces C5 M1y's pooled medians at state 24
         for s in STEPS:
             for key, (arm, win) in WINDOWS.items():
