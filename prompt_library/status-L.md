@@ -22,7 +22,7 @@
 - **After Phase 10:**
   - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
   - L′ (b): near-duplicate check of `val` and `test` against the Pile's train split, before a registry entry names `test`; clearing an item needs all 30 train shards (335 GB compressed, streamed one at a time), one shard only estimates a rate *(free: CPU hours, no forward pass)*
-- **Reviewed:** 2026-12-13 · body `45ad7ca8f7`
+- **Reviewed:** 2026-12-13 · body `99541b0d87`
 <!-- /phase-card -->
 
 ## Corrections received
@@ -370,7 +370,7 @@ Whether a short prefix matters below 32 tokens or for other families. Checkpoint
 can move n_c by one). K4 cannot fail at these item spreads.
 
 **How to re-run.** `HF_HOME=<HDD_1TB>/mets_data/hf METS_DATA=<main>/data python -m prompt_library.l2p known --out <dir>`, then `run --out <dir>`
-(≈ 57 min), then `read --out <dir>` (≈ 1 min).
+(≈ 57 min), then `read --out <dir>` (≈ 1 min). A re-run of `pythia-160m` step 1000 (`run --trajs pythia-160m --steps 1000`) reproduced its record bit for bit (max difference 0.0 on every array; same device and library versions).
 
 **Parked** (done 2026-12-13 as X11b). *Which kinds of text carry the gap:* the library's per-subset ρ_mid series against each of the
 7 prompts (below, "X11b").

@@ -9,6 +9,7 @@ No rule, no label. Tier 1, description.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
@@ -27,6 +28,13 @@ MID = slice(1, -1)
 
 class L2kRefused(RuntimeError):
     pass
+
+
+def code_sha() -> str:
+    h = hashlib.sha256()
+    for f in ("prompt_library/l2k.py", "prompt_library/l2p.py", "prompt_library/l2.py"):
+        h.update((l2p.REPO / f).read_bytes())
+    return h.hexdigest()[:12]
 
 
 def item_mid(A: np.ndarray) -> np.ndarray:
@@ -93,7 +101,7 @@ def tables(recs: dict, name: str, subsets: np.ndarray, u2: Path, u2_series: Sequ
         best, d = nearest(ser, sub_series)
         near[p] = {"nearest": best, "distance": d[best], "distances": d}
     return {"t_star_step": t_star_step, "s7": float(s7[ts]), "s_library": float(s_L[ts]),
-            "percentile_of_each_prompt": dict(zip(V1, pct)), "n_above_library_median": int(sum(p > 50 for p in pct)),
+            "percentile_of_each_prompt": dict(zip(V1, pct)), "n_above_library_median": int((prompts_t > np.median(items_t)).sum()),
             "library_item_mid_p10_p50_p90": [float(v) for v in np.percentile(items_t, [10, 50, 90])],
             "gap_by_subset": gap, "nearest_subset": near, "K1": k1}
 
@@ -106,15 +114,25 @@ def read(a) -> int:
     u2d = Path(a.u2_dir)
     u2 = json.loads((u2d / "reading.json").read_text())["reading"]
     subsets = np.asarray([e[1] for e in library.manifest()["splits"][l2p.SPLIT]["items"][:a.k]])
-    res = {"recs": str(a.recs), "library_hash": library.library_hash(l2p.SPLIT, a.k), "k": a.k, "trajectories": {}}
+    h256 = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()[:12]               # noqa: E731
+    u2_files = sorted(u2d.glob("*/step*.json"))
+    res = {"recs": str(a.recs), "library_hash": library.library_hash(l2p.SPLIT, a.k), "k": a.k,
+           "code": code_sha(),
+           "inputs": {"l2p_reading_sha256": h256(Path(a.recs) / "reading.json"),
+                      "l2p_meta_sha256": h256(Path(a.recs) / "meta.json"),
+                      "u2_dir": str(u2d), "u2_reading_sha256": h256(u2d / "reading.json"),
+                      "u2_step_records": {"n": len(u2_files), "sha256_of_the_files_hashes": hashlib.sha256(
+                          "".join(h256(f) for f in u2_files).encode()).hexdigest()[:12]}},
+           "trajectories": {}}
     for name, r in recs.items():
         res["trajectories"][name] = tables(r, name, subsets, u2d, u2[name]["series"]["rho_mid"],
                                            rd["reading"][name]["q1"]["t_star_step"])
     stable = {}
     for p in V1:
         votes = [res["trajectories"][n]["nearest_subset"][p]["nearest"] for n in recs]
-        top = max(set(votes), key=votes.count)
-        stable[p] = {"modal_nearest": top, "votes": votes, "same_on_at_least_5_of_6": votes.count(top) >= 5}
+        top = max(votes.count(v) for v in votes)
+        modes = sorted({v for v in votes if votes.count(v) == top})       # every tied mode, in a fixed order
+        stable[p] = {"modal_nearest": modes, "votes": votes, "same_on_at_least_5_of_6": top >= 5}
     res["nearest_stable"] = stable
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -123,6 +141,7 @@ def read(a) -> int:
         print(n, "t*", t["t_star_step"], "pct", {p: round(v) for p, v in t["percentile_of_each_prompt"].items()},
               "above median", t["n_above_library_median"])
     print(json.dumps({p: (v["modal_nearest"], v["same_on_at_least_5_of_6"]) for p, v in stable.items()}))
+    print(json.dumps(res["inputs"]))
     return 0
 
 

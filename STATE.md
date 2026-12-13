@@ -46,9 +46,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 ## Where things stand (one line each)
 
 - Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
-- Overview page (warmup thread; stages, OV turn, C10 U1, (s3v)): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
+- Overview page (warmup thread): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ
 - The two "repulsive phases" defined (12-11): https://claude.ai/artifact/3g4FFjpQAiZCVrYTCWpKSu
-- The C5 chain (mean's share, Gaussian null, same-id tokens, dedup, mask; 12-13): https://claude.ai/artifact/SksUL1X24Kk5dADJqbaTtA
+- The C5 chain (12-13): https://claude.ai/artifact/SksUL1X24Kk5dADJqbaTtA
+- Prompt library, length or text (12-13): https://claude.ai/artifact/1wo9GNYkUEPq8mRjiku4eV
 - Registry: 52 entries; one adjudication (P-A5); P-SCH1–12 scored in their notes (5 held, 7 failed); `claims/EVALUABILITY.md`; CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: scores and reasons in `docs/state_log.md` "Mutation testing, per module" and the slimming entry of 2026-12-09.
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.

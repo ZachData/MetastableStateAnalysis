@@ -252,3 +252,16 @@ For each of the six trajectories, at **t\*, the step L′ (a) picked** (`reading
 series s_L to ≤ 1e-12. K2: the 7's series rebuilt from the per-prompt records equals T5 U2's `reading.json` series to ≤ 1e-9.
 **Limits.** The 7 are seven texts: a percentile among 1024 items says where one text sits, not what a population of such
 texts would do. A subset with 36 items (DM Mathematics) has a wide interval. "Nearest" is a distance in series, not in text.
+
+## Note after the first run of L′ (a) and X11b (2026-12-13, CodeRabbit round 5 on #482; the rule and thresholds are unchanged)
+
+- **The share interval is conditional on the point gap.** The reported 5th–95th percentile of the share resamples the items in both
+  library series (full length and the 7's lengths) and divides by the *point* G at the point t\*; `share_label` applies to that
+  conditional interval. The reader now also records, beside and with no rule, a ratio bootstrap that retakes G in each resample
+  (resamples with G below the 0.03 bar dropped; reported only if ≥ 90 % are kept), with its label.
+- **`known.json` is bound to the records' k, library hash, span identity and seven texts** (a known answer on a shorter library prefix,
+  or other prompt texts, is refused by `read`), and `code_sha()` now hashes T5 U2's `prompts_hash` of the 7 texts; `read` refuses
+  records whose `prompts_hash` differs from T5 U2's `meta.json`. These changed the code hash, so the whole of L′ (a) was re-run on the
+  corrected code into `data/library/l2p/2026-12-13-r2/` and compared with the first run (`2026-12-13`, kept): `status-L.md` says what agreed.
+- X11b: `n_above_library_median` counts prompts whose value exceeds the median (not percentile > 50); tied nearest-subset modes are all
+  listed in a fixed order; the record names the U2 inputs and the code by hash.
