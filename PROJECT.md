@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.146 Track C's C5 M1ad closed: the same-id patches remove the centred cloud's drops, not the raw cloud's (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ad on one page"** holds the numbers. Tier 1, causal; frozen design with one pre-run clarification; C5 M1y's patch (A [0, 6), M [6, 24)) and three placebo draws, E_β recomputed on every patched cloud (410m weight seeds 0, 1, 4, steps 512 and 1000, raw and centred, β 1 and 3.5). All known answers pass on the first read. **Raw frame:** the drops along depth at 512 are not removed (42–55 → 48–58 at β 3.5; Rm ≈ 0, placebo-like). **Centred frame:** A [0, 6) removes 0.83–0.92 of the falling at 512 (placebo 0.13–0.19) and 0.68–0.82 at 1000; M [6, 24) removes none. So the repeated tokens' early attention carries the centred cloud's drops (§3.132's and §3.134's localisation made causal), and not the raw break, which also survives dedup (§3.133): **the raw energy break is not the parting of identical tokens.** What carries it is open.
+
+---
+
 ## 3.145 Track C's C5 M1ac closed: the parting of identical tokens arrives in the interval the energy break is dated (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1ac on one page"** holds the numbers. Tier 1, description; frozen design; C5 M1u's pass at step 256 on 410m weight seeds 0, 1, 4. Still unparted at 256 (centred G^24 0.986–0.990; raw 0.994–0.996), parted at 512 (0.82–0.85): "with or after the break" on 3 of 3 seeds, raw and centred (F 0.065–0.088, near the placed 0.1 bar). With §3.144 (nothing through step 128), the parting is trained and arrives in the 256–512 interval, where C5 M1x dates the energy break (512). Not a cause; a grid date.
