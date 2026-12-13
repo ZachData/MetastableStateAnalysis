@@ -3165,6 +3165,13 @@ existed, and its prediction failed.
 
 ---
 
+## 3.134 Track C's C5 M1r closed: M1l and M1d reconciled; with the same-id pairs masked out, the centred excess is gone (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1r on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1r.md`); seeds 0, 1, 4; centred, β 3.5, step 1000: E_D of the full
+cloud with the same-id pairs removed from its moments, its null and its surrogate is −0.04 … +0.01 (full 0.82–0.91; dedup 0.12–0.18); at 512 the masked cloud has 4–7 drops (thin). So §3.132's
+split holds in the full cloud, and the dedup residual of §3.133 is an effect of dedup (re-centring, fewer rows, other drops, positions), not of other pairs. Not shown: which feature of dedup.
+The masked moments belong to no point set.
+
 ## 3.133 Track C's C5 M1d closed: the raw break survives a cloud with one token per id; the centred events mostly do not (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1d on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1d.md`); ten 410m seeds, 18
@@ -3182,7 +3189,7 @@ splits exactly over pairs, so a drop's share by class is a sum, not a fit. On th
 and at 1000, **pairs of tokens with the same token id carry 1.02–1.04 of the drop on every seed** (the matched Gaussian 0.02); the
 first token, a few tokens, and tight pairs of different tokens carry about nothing. Identical tokens have identical embeddings at layer
 0 and part as context accumulates; high powers of cosines near 1 are what the k ≥ 3 terms weigh. So the "finer structure" of the
-centred energy's drops is, on these prompts, to a large share repeated tokens becoming less alike, not tokens coming together (C5 M1d leaves 0.12–0.18 of E_D after dedup; the two are not yet reconciled, X3d); on the raw cloud the
+centred energy's drops is, on these prompts, to a large share repeated tokens becoming less alike, not tokens coming together (C5 M1d leaves 0.12–0.18 of E_D after dedup; reconciled by C5 M1r, §3.134: that residual is an effect of dedup); on the raw cloud the
 same-id share is 0.16–0.31 at 512 and 0.34–0.53 at 1000. Whether the centred count's date and the break survive without repeated ids is
 not read here (C5 M1d, §3.133, reads it).
 
