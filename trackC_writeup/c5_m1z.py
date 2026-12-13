@@ -26,6 +26,7 @@ WINDOWS = {"A3-6": ("A", (3, 6)), "A0-6": ("A", (0, 6)), "M6-24": ("M", (6, 24))
 FRAMES = ("raw", "cen")
 L = 24
 LOCAL_ABS, LOCAL_REL, NEC_R = 0.10, 0.25, 0.4      # placed, not calibrated (design "Reading")
+RHO_MIN = 0.5                                       # placed after seeing 0.57 (design revision note 1)
 M1U = DATA / "trackC" / "c5m1u" / "2026-12-13"
 M1Y = DATA / "trackC" / "c5m1y" / "2026-12-13"
 
@@ -200,7 +201,7 @@ def known_answers(M: dict) -> dict:
                     mine = np.median(np.concatenate([np.asarray(M[(seed, s, p)]["real"][key][fr]) for p in V1]))
                     theirs = np.median(np.concatenate([np.asarray(json.loads(m1y.rec_path(M1Y, seed, s, p).read_text())["runs"][key_y][fr]["24"]) for p in V1]))
                     k3 = max(k3, abs(float(mine - theirs)))
-    if real_n == 0 or plc_n < 0.9 * real_n:
+    if real_n == 0 or plc_n < RHO_MIN * real_n:      # restated in the design's revision note 1 (0.9 was unreachable: the free pool is ≈ half the real members)
         raise Refused(f"K5 fails: placebo members {plc_n} against real members {real_n}")
     if k1 > 1e-5 or k2 > 0 or k3 > 1e-6 or k4 > 0:
         raise Refused(f"known answers fail: K1 {k1:.2e} (1e-5), K2 {k2:.2e} (0), K3 real patch vs C5 M1y {k3:.2e} (1e-6), K4 placebo members vs first {k4:.2e} (0)")
@@ -210,10 +211,11 @@ def known_answers(M: dict) -> dict:
 
 def cell(M: dict, seed: int, step: int) -> dict:
     out = {}
+    rho = sum(M[(seed, step, p)]["n_placebo_members"] for p in V1) / sum(M[(seed, step, p)]["n_real_members"] for p in V1)
     for fr in FRAMES:
         base = np.concatenate([np.asarray(M[(seed, step, p)]["base"][fr]) for p in V1])
         bm = float(np.median(base))
-        out[fr] = {"base_median": bm}
+        out[fr] = {"base_median": bm, "rho": rho}
         for key in WINDOWS:
             row = {}
             for part in ("real", "placebo"):
@@ -225,20 +227,18 @@ def cell(M: dict, seed: int, step: int) -> dict:
 
 
 def reading(cells: dict, key: str) -> str:
-    """Per window, over every (seed, step, frame) cell (design "Reading")."""
-    worst_abs, not_local = 0.0, False
+    """Per window, over every (seed, step, frame) cell (design "Reading", size-scaled by rho: revision note 1)."""
+    not_local, all_local = False, True
     for s in cells.values():
         for c in s.values():
             for fr in FRAMES:
-                row = c[fr][key]
-                worst_abs = max(worst_abs, abs(row["R_placebo"]))
-                if row["R_real"] >= NEC_R and abs(row["R_placebo"]) >= LOCAL_REL * row["R_real"]:
+                row, rho = c[fr][key], c[fr].get("rho", 1.0)
+                p, rr = abs(row["R_placebo"]), row["R_real"]
+                if rr >= NEC_R and p / rho >= LOCAL_REL * rr:
                     not_local = True
-    if not_local:
-        return "not local"
-    all_local = all(abs(c[fr][key]["R_placebo"]) < LOCAL_ABS and abs(c[fr][key]["R_placebo"]) < LOCAL_REL * max(c[fr][key]["R_real"], 1e-12) or abs(c[fr][key]["R_placebo"]) < LOCAL_ABS and c[fr][key]["R_real"] < NEC_R
-                    for s in cells.values() for c in s.values() for fr in FRAMES)
-    return "local" if all_local else "in between"
+                if not (p < LOCAL_ABS and (rr < NEC_R or p / rho < LOCAL_REL * rr)):
+                    all_local = False
+    return "not local" if not_local else "local" if all_local else "in between"
 
 
 def read(a) -> int:

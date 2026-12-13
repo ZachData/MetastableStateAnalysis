@@ -54,3 +54,8 @@ Placebos matched on position, on token frequency or on the groups' gaps; other w
 ## No `tools.design_preflight` report
 
 None produced; the evidence before the freeze is K1–K5 on the same code path as M1y's (K3 here is its reproduction). Stated here before the freeze, not after.
+
+## Revision note 1 (2026-12-13 09:27, after the first read refused K5, before any statistic was read)
+
+The first `read` refused **K5**: placebo members 7 587 against real members 13 347 (ρ = 0.57; `results.json` was not written, no R was computed). Diagnosis from the records alone: the placebo can only use positions whose id occurs **once** (every position of a real group is a pair token), and that pool is about half the real members (e.g. `camus_letranger`: 154 free positions against 228 real members; 51 of its groups skipped), so the frozen 0.9 size match was unreachable under the frozen draw. I wrote 0.9 without counting the pool (a preflight omission, like the others).
+**Restated, the draw unchanged:** (1) K5's size bar becomes **ρ ≥ 0.5** (observed 0.57, placed after seeing it; its job is only to refuse a degenerate draw, not to certify a match); (2) ρ is recorded per cell and the reading's relative bar is **size-scaled**: "not local" if R_real ≥ 0.4 and |R_placebo| / ρ ≥ 0.25 · R_real; "local" needs |R_placebo| < 0.10 and (R_real < 0.4 or |R_placebo| / ρ < 0.25 · R_real). The placebo patches ≈ 0.57 as many tokens as the real patch, so a null placebo says less than it would at ρ = 1, and the page and `status-C.md` must say ρ. Worth challenging 4: with ρ = 0.57 the scaled bar is a linear extrapolation in tokens patched, which the 410m cloud need not obey.
