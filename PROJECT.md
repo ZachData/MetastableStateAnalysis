@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.135 Track C's C5 M1e closed: the dedup residual is re-centring (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1e on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1e.md`); seeds 0, 1, 4; centred, β 3.5, step 1000. The one-token-per-id rows
+left centred by the full cloud's mean read E_D 0.06–0.07 (self-centred dedup 0.12–0.18; full 0.82–0.91); a random subset of the same size and the first n_u positions, each centred over itself,
+keep 0.80–0.91. So the centred excess is the same-id pairs (§3.132, §3.134) and the dedup residual of §3.133 is re-centring over the kept rows, not size, position or other pairs. Not shown: why re-centring adds 0.1.
+
 ## 3.134 Track C's C5 M1r closed: M1l and M1d reconciled; with the same-id pairs masked out, the centred excess is gone (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1r on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1r.md`); seeds 0, 1, 4; centred, β 3.5, step 1000: E_D of the full
