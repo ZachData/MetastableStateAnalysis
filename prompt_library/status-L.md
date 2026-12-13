@@ -7,6 +7,7 @@
 - **Question:** How many real, held-out prompts does a token-cloud reading (ρ_mid on Tracks A and T, read today on 7 hand-picked v1 prompts) need, drawn from which source by which rule fixed before any model reads them, and pinned how, so that later readings name their exact input?
 - **Inputs:** U2 read T5 U2's six trajectories (`dodecahedron-32m`, `-67m` at 53 steps, `pythia-70m`, `-160m`, `-410m` at 18, `timaeus/gpt-2-small` at 20; 180 checkpoints) on `val` k = 1024 (`library_hash` `47feaa321fa0`), code `4d7962561795`, records `data/library/u2/2026-11-07/`. U1 drew the library from `monology/pile-uncopyrighted` at `3be90335b66f` (`val`, `test` by their LFS sha256) with `EleutherAI/pythia-410m`'s tokenizer at `9879c9b5f8be`; no model read it. U0 read T5 U2's records (`data/trackT/t5u2/2026-10-30/`, the 7 v1 prompts, code `3d425b32db90`) through `prompt_library/sizing_u0.py`, and the Hugging Face API listing of `monology/pile-uncopyrighted` at `3be90335b66f`
 - **Results:**
+  - X11b read 2026-12-13 (CPU, no rule): the library's lower fall against the 7 is its **prose subsets** (0.02–0.21 below the 7 at the largest-gap step); Github and DM Mathematics lie within ≈ 0.1 of the 7, and the 7 sit above the library's median in 6–7 of 7 on every trajectory — `prompt_library/status-L.md` "X11b"
   - L′ (a) read 2026-12-13 (queue X11; the roadmap's "Library L′" (a)): the library's lower fall against the 7 v1 prompts is **text, not prefix length** (reading each item at the 7's lengths removes −1 to 8 % of the largest gap, all six trajectories), and the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by at most 0.0044 ("length does not matter", all four); no T5 U2 label moves at any prefix of 32 or more tokens — `prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"
   - Closed 2026-11-07 at its exit, in budget (3 units + close-out; writing only at close): a pinned library of 1024 real held-out Pile documents with a sealed 1024-item test split exists and refuses on drift, and T5 U2's six labels stand on it; why it sits below the 7 v1 prompts in the fall (text or length) and a near-duplicate check against the Pile's train split are carried to the roadmap's §5 row "Library L′" — `prompt_library/status-L.md` "The library on one page (closed 2026-11-07)"
   - Re-read 2026-11-07 (U2; Blocked 141 (a), the user's): on 1024 Pile `val` documents of ≥ 512 tokens T5 U2's six labels all stand under its frozen rule (the three scored "spreads", Δ 0.775, 0.762, 0.174; 70m "does not spread", 160m and 410m "spreads"); Δ is larger than on the 7 v1 prompts on every trajectory (by 0.006–0.043), since the library's troughs are lower; every subset with ≥ 32 items gives each trajectory's label; recorded beside T5 U2, not as a correction to it — `prompt_library/status-L.md` "U2, T5 U2's labels on the library (2026-11-07)"
@@ -17,11 +18,11 @@
 - **Depends on:** none
 - **Feeds:** N
 - **Open threads:**
-  - which kinds of text put the library below the 7 in the fall (it is not prefix length: L′ (a), 2026-12-13); carried to `docs/EXTENDED_STATE.md` X11b — `prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"
+  - why the library's prose subsets fall more than the 7 (not prefix length: L′ (a); which subsets: X11b, 2026-12-13); not carried: a description, no decision rides on it — `prompt_library/status-L.md` "X11b, which kinds of text carry the gap (2026-12-13)"
 - **After Phase 10:**
   - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
   - L′ (b): near-duplicate check of `val` and `test` against the Pile's train split, before a registry entry names `test`; clearing an item needs all 30 train shards (335 GB compressed, streamed one at a time), one shard only estimates a rate *(free: CPU hours, no forward pass)*
-- **Reviewed:** 2026-12-13 · body `d96d14955c`
+- **Reviewed:** 2026-12-13 · body `ddc4175118`
 <!-- /phase-card -->
 
 ## Corrections received
@@ -371,5 +372,40 @@ can move n_c by one). K4 cannot fail at these item spreads.
 **How to re-run.** `HF_HOME=<HDD_1TB>/mets_data/hf METS_DATA=<main>/data python -m prompt_library.l2p known --out <dir>`, then `run --out <dir>`
 (≈ 57 min), then `read --out <dir>` (≈ 1 min).
 
-**Parked** (carried to `docs/EXTENDED_STATE.md` X11b). *Which kinds of text carry the gap:* the library's per-subset ρ_mid series against each of the
-7 prompts (the 7's French narrative, code, mathematics-like text), from these records, CPU, minutes; it could change which library subset stands in for a v1 prompt.
+**Parked** (done 2026-12-13 as X11b). *Which kinds of text carry the gap:* the library's per-subset ρ_mid series against each of the
+7 prompts (below, "X11b").
+
+## X11b, which kinds of text carry the gap (2026-12-13)
+
+Branch `claude/s3f-1212` (PR #482). From L′ (a)'s Parked. **Design frozen and pushed before any reading** (`design-L.md` "X11b", commit `9518b42f`);
+producer `prompt_library/l2k.py`, tests `tests/test_l2k.py` (4); record `data/library/l2k/2026-12-13/reading.json` (main tree). CPU, about a
+minute, from L′ (a)'s records at n = full and T5 U2's per-prompt records; no new forward pass; **no label and no threshold**. Known answers pass
+(the subsets pooled equal the library's series; the 7's series rebuilt from the per-prompt records equals T5 U2's to 1e-9). At t\*, the step L′ (a) picked.
+
+**1. Where the 7 sit among the library's 1024 items** (each prompt's ρ_mid as a percentile of the items' ρ_mid):
+
+| trajectory (t\*) | camus_letranger | hdbscan_code | homer_iliad | latex_monograph | paper_excerpt | sullivan_ballou | wiki_paragraph | above the median |
+|---|---|---|---|---|---|---|---|---|
+| `dodecahedron-32m` (65) | 97 | 96 | 74 | 96 | 69 | 80 | 66 | 7 of 7 |
+| `dodecahedron-67m` (103) | 96 | 87 | 61 | 95 | 63 | 73 | 16 | 6 |
+| `pythia-70m` (1000) | 99 | 81 | 90 | 63 | 87 | 87 | 81 | 7 |
+| `pythia-160m` (256) | 100 | 40 | 91 | 86 | 90 | 92 | 71 | 6 |
+| `pythia-410m` (256) | 100 | 54 | 84 | 92 | 80 | 79 | 71 | 7 |
+| `gpt-2-small` (500) | 99 | 40 | 89 | 83 | 88 | 95 | 78 | 6 |
+
+**2. The gap by subset** (7's ρ_mid − the subset's, at t\*; the eight subsets with ≥ 32 items): the six prose-like subsets (Pile-CC, Wikipedia, USPTO
+Backgrounds, PubMed Central, FreeLaw, StackExchange; 54–351 items) sit **0.02–0.21 below the 7** on every trajectory (e.g. Pile-CC 0.07–0.21,
+Wikipedia 0.05–0.21); **Github** is within −0.10 … +0.04 of the 7 (Pythia-tokenised: 0.02–0.04) and **DM Mathematics** within −0.06 … +0.02 (n = 36).
+
+**3. The nearest subset to each prompt** (smallest largest-gap between the prompt's ρ_mid series and a subset's, per trajectory): the same subset on ≥ 5 of the 6
+trajectories for two prompts only: `paper_excerpt` → USPTO Backgrounds (6 of 6) and `camus_letranger` → DM Mathematics (5 of 6, a distance in series,
+not a match in text). `homer_iliad`, `sullivan_ballou` and `wiki_paragraph` are nearest USPTO Backgrounds on 3–4 of 6; `hdbscan_code` and `latex_monograph` vary.
+
+**What it says.** On every trajectory, at the step of the largest gap, the 7 sit in the upper part of the library's item distribution (six or seven of the 7
+above its median; the French narrative at the 96th–100th percentile on all six), and the library's prose subsets lie 0.02–0.21 below them while its code
+and mathematics subsets lie within about 0.1 of them. So the library's lower fall against the 7 is the prose, not the code or the mathematics, and the 7 do
+not have a stand-in subset: no Pile subset is the nearest on 5 of 6 trajectories for more than two prompts. Tier 1, description.
+
+**Not established.** Why the prose falls more (and why the French narrative is highest): the 7's value is a mean of seven texts, one of them at the top of the
+library on every trajectory; a prompt's percentile is where one text sits. The subsets' bootstrap intervals are in the record, not read here; a subset with 36 items (DM
+Mathematics) has a wide one. One step per trajectory, picked on the same data. **How to re-run:** `METS_DATA=<main>/data python -m prompt_library.l2k read --recs <l2p dir> --out <dir>`.

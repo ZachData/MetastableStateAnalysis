@@ -69,7 +69,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X9 | **C8′ (c)**: where λ_P's top eigenvector lives; the settled 2–3× | | ≈ 1 GPU-h on six saved states | tier 1 at most | ROADMAP §8 C8′ (c) |
 | X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
 | X11 | **Done 2026-12-13: Library L′ (a)**: the library's lower fall against the 7 is **text, not prefix length** (−1 to 8 % of the gap at the 7's lengths); the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by ≤ 0.0044 | | | | `prompt_library/status-L.md` "L′ (a)" |
-| X11b | **Which kinds of text carry the library's gap against the 7** (from L′ (a)'s Parked): the library's per-subset ρ_mid series against each of the 7 prompts, from L′ (a)'s records | which library subset stands in for a v1 prompt; whether the 7's values may stand for the library | CPU, minutes | nothing; a new (descriptive) design | `status-L.md` "L′ (a)" |
+| X11b | **Done 2026-12-13: which kinds of text carry the library's gap against the 7** (CPU, no rule): the library's prose subsets sit 0.02–0.21 below the 7, Github and DM Mathematics within ≈ 0.1; the 7 are above the library's median in 6–7 of 7 on every trajectory; no stand-in subset | | | | `prompt_library/status-L.md` "X11b" |
 | X12 | **Registry outcome column**: an `outcome` field (held / does not hold / falsifier met) and a column in `claims/EXPERIMENTS.md` | how the paper and a reader cite the 52 registered entries | small; a schema change | the user's schema decision; before the paper cites the entries | ROADMAP §5 "Registry outcome column" |
 
 ## 3 · Later, unscheduled
