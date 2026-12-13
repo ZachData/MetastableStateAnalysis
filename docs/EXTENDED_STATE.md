@@ -45,8 +45,8 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
 | X6 | **(s3v) 232 (b): m against v**, 2 arms | which part of Adam's state pairs with the weights | ≈ 1.5 GPU-h | after X1; likely uninformative (v differs ≈ 4 % on the MLPs) | Blocked 232; `design-C8ps3v.md` |
-| X7 | **C8′ (b), the collapse's depth**: post hoc on C8 U4's seven arms with a rule registered first | whether the early transient is "broken in timing, held in depth" | ≈ 10 GPU-min | a rule fixed before it runs | ROADMAP §8 C8′ (b) |
-| X8 | **C8′ (a), the late-overshoot control** (B_K's 1.51× over 289–304, or c flat from 257) | "early" against "large enough with kept moments" | ≈ 1 GPU-h | | ROADMAP §8 C8′ (a) |
+| X7 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 2 (b), the collapse's depth** (`c8p.py`, P-SCH11 "does not hold": B_K↑ has a transient with KU_min 1.095 above θ 0.648; the six other arms sort as U4's). The row was copied from ROADMAP §8 C8′'s first cell, whose text still reads "none scheduled" | | | | `trackC_writeup/status-C.md` "C8′ unit 2, (b)" (2026-11-30) |
+| X8 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 1 (a), the late-overshoot control** (R_late "early", tier 1: BKL has no transient at any gated τ at 77–92 % of B_K↑'s increment; late against a little smaller not separated). Carried on as (h)–(p⁗) | | | | `trackC_writeup/status-C.md` "C8′ (a)+(b) on one page" |
 | X9 | **C8′ (c)**: where λ_P's top eigenvector lives; the settled 2–3× | | ≈ 1 GPU-h on six saved states | tier 1 at most | ROADMAP §8 C8′ (c) |
 | X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
 | X11 | **Library L′ (a)**: T5 U2's re-read with prefix statistics kept, each item at the 7 v1 prompts' lengths | whether the library's lower fall against the 7 is text, and how much of a family difference is prefix length | ≈ 77 min on the 3080 | | ROADMAP §5 "Library L′" |

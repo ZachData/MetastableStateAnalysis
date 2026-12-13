@@ -20,6 +20,7 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-13 (opening the next unit from `docs/EXTENDED_STATE.md`): rows X7 (C8′ (b), the collapse's depth) and X8 (C8′ (a), the late-overshoot control) were queued as open, "≈ 10 GPU-min" and "≈ 1 GPU-h"; both closed on 2026-11-30 (`status-C.md` "C8′ unit 2, (b)": P-SCH11 does not hold; "C8′ (a)+(b) on one page": R_late "early"). The queue copied the lettered list in ROADMAP §8 C8′'s first cell, which still says "none scheduled", and nobody grepped `status-C.md`. Found before any run (the check `CLAUDE.md` Start 3 asks for: grep the status file for the item's name); rows now say done. Rule: **a queue row quotes its item's last status line, not the roadmap's first cell; before opening a unit, grep `status-*.md` for its name.**
 - 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
   `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
   zero-ish catalogue, and under `mean` (the mode §3.15 requires at 70m, and P-I5's) it is
