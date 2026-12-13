@@ -96,6 +96,8 @@ def omitted(out_dir: Path) -> dict:
     from trackC_writeup import c8ps3v as v
     items = n2._items()
     cal = v.calibration(items)
+    if not all(cal.get("checks", {}).values()):               # as c8ps3f.read: a failed calibration publishes nothing (CodeRabbit on #482)
+        raise RuntimeError(f"calibration checks failed: {cal.get('checks')}")
     idx = v.boot_idx(len(items))
     t = s1.BAR_TAU
     c = {r: f.counts(r, items, f.STATES[r], own=True) for r in f.RUNS}

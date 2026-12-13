@@ -83,7 +83,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
 | 3168 | 6 | 175 | 3.135 Track C's C5 M1e closed: the dedup residual is re-centring (2026-12-13) |
 | 3174 | 7 | 190 | 3.134 Track C's C5 M1r closed: M1l and M1d reconciled; with the same-id pairs masked out, the centred excess is gone (2026-12-13) |
-| 3181 | 9 | 281 | 3.133 Track C's C5 M1d closed: the raw break survives a cloud with one token per id; the centred events mostly do not (2026-12-13) |
+| 3181 | 9 | 294 | 3.133 Track C's C5 M1d closed: the raw break survives a cloud with one token per id; the centred events mostly do not (2026-12-13) |
 | 3190 | 12 | 340 | 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13) |
 | 3202 | 14 | 405 | 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13) |
 | 3216 | 12 | 300 | 3.130 Track C's C5 M1x closed: the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (2026-12-13) |

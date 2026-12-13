@@ -65,3 +65,7 @@ shuffled-token null of the whole cloud, a dedup that keeps the *last* occurrence
 3. **The sub arm's repeats within a subset** are fewer than the full cloud's (a random third of the tokens), so it controls for size, not for the *amount* of repeats; a
    half-dedup arm is not run.
 4. **Raw β 1 and cen β 1 are the primary cells**, not β 3.5 (where M1l read), because the dates are the paper's claims and are defined at β 1.
+
+## No `tools.design_preflight` report (added 2026-12-13 after CodeRabbit on #482; this is an argued omission, not pre-freeze evidence)
+
+CLAUDE.md asks a design to cite its preflight report's sha256 before it freezes, or argue the omission. None was run before this freeze. The unit is a description of dates and counts under three arms, with a size-matched control built in; it scores no cell against a null (Q4 reuses C5 M1n's). Its evidence is K1 (moments equal C5 M1x's at 2520 records), K3's planted pairs series (dedup loses the drops, sub keeps them) and the sub arm.

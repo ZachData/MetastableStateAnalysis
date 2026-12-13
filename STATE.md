@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 08:05). **Closed 12-13** (all `status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09). **C5 chain** (X2, X3, X3b–X3e): the mean's term carries most of a drop at β = 1 only; the raw break's k ≥ 3 pile is what a Gaussian gives, the centred cloud's is not; that excess is pairs of tokens with the same id (masking them removes it; dropping repeats removes the centred count and, via re-centring, a 0.15 residual); the raw break survives one token per id |
+| Active | Nothing running (12-13 08:05). **Closed 12-13** (all `status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09). **C5 chain** (X2, X3, X3b–X3e): the mean's term carries most of a drop at β = 1 only; the raw break's k ≥ 3 pile is what a Gaussian gives, the centred cloud's is not; the centred cloud's k ≥ 3 *drop* sits in same-id pairs (M1l) and the Gaussian-matched *excess* vanishes when those pairs are masked out (M1r; the 0.12–0.18 left by dropping rows is re-centring, M1e); the raw break survives one token per id |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); Library L′ (a), X11) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
@@ -40,7 +40,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here. **This session: `claude/s3f-1212`** (`Mets-work`), PR below once opened (the 12-13 session's units are commits on it). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here. **This session: `claude/s3f-1212`** (`Mets-work`), PR **#482** (the 12-13 session's units are commits on it). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

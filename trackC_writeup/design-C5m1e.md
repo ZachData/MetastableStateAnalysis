@@ -59,3 +59,7 @@ Raw frame, β ≠ 3.5, step 512 (thin), other prompts, a position-matched contro
 1. **dedup_fc uses the full-cloud's mean on a half-cloud**: the cloud's mean over n_u rows is not zero, so the null's `mu` is non-zero; that is the point, but it is a different object from the masked one.
 2. **head is not a position-matched control** for first-occurrence dedup (which keeps tokens from all over the prompt but biases them early); it is the bluntest early-position control.
 3. **The bars (0.50 / 0.20 / 0.10) are placed**; the full arm's 0.8–0.9 and dedup's 0.12–0.18 bracket them.
+
+## No `tools.design_preflight` report (added 2026-12-13 after CodeRabbit on #482; this is an argued omission, not pre-freeze evidence)
+
+CLAUDE.md asks a design to cite its preflight report's sha256 before it freezes, or argue the omission. None was run before this freeze. The unit compares four arms through C5 M1n's pipeline against fixed bars; its evidence is K1 (the full arm's E_D equals C5 M1n's to 0.0), K2 and K3's builder checks. It has no planted dose curve of its own (M1n's, post hoc, is the nearest).

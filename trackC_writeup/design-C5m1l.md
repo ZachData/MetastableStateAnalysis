@@ -82,3 +82,7 @@ raw frame's label (beside only), seeds other than 0 / 1 / 4.
 3. **The null shares the cloud's token ids and positions**, so "same token" and "first" are partitions of the null's pairs too (read as excesses); the null's per-token statistics (top5, neff) are not paired, which is why the few-token reading is on the cloud's own concentration.
 4. **The first token is not a cluster**: reading it as "the first token" says the drop is concentrated in one position; whether that is
    the sink or something specific to the prompts' starts is not read.
+
+## No `tools.design_preflight` report (added 2026-12-13 after CodeRabbit on #482; this is an argued omission, not pre-freeze evidence)
+
+CLAUDE.md asks a design to cite its preflight report's sha256 before it freezes, or argue the omission. None was run before this freeze. The unit is a description (an exact decomposition of one drop over pairs, read as excesses over the null) with a placed first-match rule; no scored cell against a null, so the populations do not map. The evidence is its known answers (K1 to 5e-11) and its planted clouds through the whole readout (K3), run before any model.

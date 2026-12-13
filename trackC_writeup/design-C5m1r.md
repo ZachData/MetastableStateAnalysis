@@ -68,3 +68,7 @@ the E_D of the other two frames.
 2. **0.10 and "within 0.10 of dedup" are placed**, as M1n's bars.
 3. **A mask on the same pairs of both the cloud and its null** removes the null's weight there too; so the excess is "over a null that also has no same-id pairs", which is the
    question asked, not the original one.
+
+## No `tools.design_preflight` report (added 2026-12-13 after CodeRabbit on #482; this is an argued omission, not pre-freeze evidence)
+
+CLAUDE.md asks a design to cite its preflight report's sha256 before it freezes, or argue the omission. None was run before this freeze. The unit reads C5 M1n's E_D on masked moments. Its evidence is K2 (the empty mask reproduces M1n's calibration, 0.047 / 0.384) and K3's planted parting pairs on a wobbling base (0.61 unmasked, −0.11 masked), a two-point dose (planted and unplanted); no dosed curve was produced.

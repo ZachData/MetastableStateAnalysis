@@ -113,3 +113,7 @@ planted Gaussian series (sampling noise between a sample and its null), so it is
 3. **Thresholds 0.10 / 0.20 placed from two planted series**, one effect size (4 clusters); a weaker effect would sit in "graded".
 4. **The first version failed its own planted-null check** before any real run (D 0.17 on a Gaussian series), and was revised the same
    day; the failing numbers and the revision are written above, and no real-data output exists from either version.
+
+## No `tools.design_preflight` report (added 2026-12-13 after CodeRabbit on #482; this is an argued omission, not pre-freeze evidence)
+
+CLAUDE.md asks a design to cite its preflight report's sha256 before it freezes, or argue the omission. None was run before this freeze. This unit has a rule against a null (E_D bars 0.10 / 0.20), so the tool applies in principle. Its pre-freeze evidence was the planted null and planted effect (C1, C2) through the full pipeline at 200 × 64 uncentred (E_D 0.047 and 0.384); it had no dosed control. The real-size, centred version with three strengths ran post hoc (`status-C.md` "C5 M1n, beside: the calibration at the real design size": null 0.02, effect 0.41–0.43 at every strength tried, ceiling not located). A tool report on E_D with a dosed control has not been produced.

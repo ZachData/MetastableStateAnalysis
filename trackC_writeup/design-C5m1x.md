@@ -79,3 +79,7 @@ the raw cloud's at every β; the ln1 frame is the least predictable.
 4. **β = 2 is dropped** from M1's four β values (M1 found it between 1 and 3.5); β = 5 is kept for the shares M1 did not read.
 5. **No shuffled null.** A cloud's finite-n series has a nonzero k ≥ 3 pile by construction (M1's "Not established"); what
    the pile is (X3) is a later design, and the isotropic null belongs there.
+
+## No `tools.design_preflight` report (added 2026-12-13 after CodeRabbit on #482; this is an argued omission, not pre-freeze evidence)
+
+CLAUDE.md asks a design to cite its preflight report's sha256 before it freezes, or argue the omission. None was run before this freeze. The unit is a description of shares and dates on ten seeds with a placed sentence rule over their medians (8 of 10); it scores no cell against a null and has no planted control whose detection could fail, so the tool's four populations (nulls, an unscored trained step, an unplanted control, a dosed control) do not map onto it. Its evidence of what the reader returns is its known answers (K1–K4, to 1e-15 against stored records).
