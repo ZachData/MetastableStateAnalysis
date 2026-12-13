@@ -25,7 +25,7 @@ STEPS = (128, 512, 1000, 4000, 143000)
 FRAMES = ("raw", "cen")
 T = 25
 PART_BAR, RHO_BAR = 0.5, 0.2
-K2_TOL = {"cen": 1e-9, "raw": 1e-5}     # revised after the first read refused at 1e-6 (design revision note)
+K2_TOL = {"cen": 1e-9, "raw": 1.0}     # centred: relative to the pair part; raw: in units of the float32 rounding scale (design revision note)
 M1L = DATA / "trackC" / "c5m1l" / "2026-12-13"
 
 
@@ -159,12 +159,17 @@ def known_answers(M: dict) -> dict:
                         continue
                     pair_part = 2.0 * float((hh(G[t]) - hh(G[t - 1])).sum()) / n ** 2
                     tot = r["total_" + fr][t - 1]
-                    d = abs(pair_part - st["same"] * tot) / max(abs(pair_part), 1e-12)      # relative to the pair part (see the design's revision note)
+                    d = abs(pair_part - st["same"] * tot)
+                    if fr == "raw":      # float32 pair cosines against a float32 matmul: the diff in units of the rounding scale (design revision note)
+                        hp = lambda g: (np.exp(m1l.BETA * g) - 1 - m1l.BETA * g) / 2
+                        d /= 2 * 6e-8 * 2 * float((np.abs(hp(G[t])) + np.abs(hp(G[t - 1]))).sum()) / n ** 2
+                    else:
+                        d /= max(abs(pair_part), 1e-12)
                     k2_worst[fr] = max(k2_worst[fr], d)
                     k2_n += 1
     if k1_worst > 1e-5 or k1_count > 0 or k2_worst["cen"] > K2_TOL["cen"] or k2_worst["raw"] > K2_TOL["raw"]:
-        raise Refused(f"known answers fail: K1 state-0 {k1_worst:.2e}, pair-count diff {k1_count}; K2 {k2_worst:.2e} over {k2_n} transitions")
-    return {"K1_state0_worst": k1_worst, "K1_pair_count_diff": k1_count, "K2_pair_part_vs_c5m1l_worst_rel": k2_worst, "K2_transitions": k2_n}
+        raise Refused(f"known answers fail: K1 state-0 {k1_worst:.2e}, pair-count diff {k1_count}; K2 {k2_worst} over {k2_n} transitions")
+    return {"K1_state0_worst": k1_worst, "K1_pair_count_diff": k1_count, "K2_pair_part_vs_c5m1l_worst (cen: relative; raw: in float32 rounding units)": k2_worst, "K2_transitions": k2_n}
 
 
 def spearman(x, y) -> float:

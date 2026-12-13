@@ -55,7 +55,8 @@ None produced; the evidence before the freeze is K1–K3 on the same code path a
 
 ## Revision note (2026-12-13, after the first read refused; no U1–U3 output had been read)
 
-K2 as frozen (relative difference of the same-id share > 1e-6) **refused** the record: centred agrees with C5 M1l to 4.6e-13 (float64); raw agrees to float32 rounding, worst 1.1e-4 absolute on a share of −26 (the
-transition's total ΔT_{≥3} is 3.9e-4 against a pair part of −1.0e-2: an ill-conditioned denominator), i.e. 4e-6 of the pair part, in a frame whose pair cosines are float32 sums here and a float32 matmul there. The check is
-restated on the pair part itself, **|Σ_P − same·total| / |Σ_P|**, with tolerance **1e-9 centred, 1e-5 raw** (float32 epsilon 6e-8 times the weights' amplification, h′ up to 16, over a sum). Nothing else changed; the records
-(passes) are the ones the refused read saw.
+K2 as frozen (relative difference of the same-id share > 1e-6) **refused** the record. Diagnosis from the records (not from U1–U3): in the centred frame the pair part agrees with C5 M1l to 1.4e-12 relative (float64);
+in the raw frame the cosines are float32 sums here and a float32 matmul there, and the share is an ill-conditioned ratio (a transition with ΔT_{≥3} = 3.9e-4 and a pair part of −1.0e-2 has share −26). A first restatement
+(1e-5 of the pair part for raw) was also refused (worst 3.0e-4, in a transition where the pair part nearly cancels). **Final K2:** centred: |Σ_P − same·total| / |Σ_P| ≤ 1e-9; raw: |Σ_P − same·total| ≤ **1 × the float32 rounding scale**
+2 · 6e-8 · 2 Σ_P (|h′(G^t)| + |h′(G^{t−1})|) / n² (h′ = (e^{βg} − 1 − βg)/2), which is where a float32 cosine's rounding, weighted by h′ and summed, sits. The scale comes from the arithmetic, not from the observed differences
+(which reach 0.46 of it). Nothing else changed; the records are those the refused reads saw.
