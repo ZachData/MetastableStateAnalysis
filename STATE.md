@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running. **C8′ (s3f) closed 12-13** (232 (a), recommended, you to confirm): **"graded", robust**: a foreign state of A0's own age lets 0.19 of E's excess through (S 0.97 [0.75, 1.22]; XA's 0.09); one foreign state, m and v together (`status-C.md` "C8′ (s3f)") |
+| Active | **C5 M1x (X2) running 12-13** from 05:41: ten 410m seeds × raw / centred / LN1 frames, `design-C5m1x.md` (frozen and pushed first), run `Mets_hdd_storage/c5m1x/run.sh` (log `run.log`, exit file `run.exit`; the read follows the pass). **C8′ (s3f) closed 12-13** (232 (a), recommended, you to confirm): **"graded", robust**: a foreign state of A0's own age lets 0.19 of E's excess through (S 0.97 [0.75, 1.22]; XA's 0.09); one foreign state, m and v together (`status-C.md` "C8′ (s3f)") |
 | Closed 12-11 | **C5 M1**: at β 3.5 no pile of the series dominates a drop; at β 1 the mean does (`status-C.md`) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X2: the series at the heads' β on the other seeds) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |

@@ -3824,6 +3824,15 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   could not measure the rule's noise; an order-only pair could. Rules: **a conditional share is quoted
   beside its complement; a one-sided test reports three ways; a separation rule is run on a same-kind
   noise pair before its separations are read.**
+- 2026-12-13, CodeRabbit on #482 (C8′ (s3f)): the rebuild gate named an Adam state's tensors with
+  `named_parameters()`'s order, but the optimiser indexes its state by its own parameter groups (`make_opt`
+  puts the 2-D weights first: 75 of 76 positions differ), so the gate's per-group medians and cosines sat on
+  the wrong groups, and "attention" matched `post_attention_layernorm.weight`. Σ√v was untouched, the
+  corrected medians (MLP 1.017, attention 1.026) are inside the bands, and the gate's verdict stands; neither
+  my read of the code, the planted-values tests nor `/challenge-pr` (which checked the gate's numbers, not
+  its labels) saw it. The tests planted a state *and* the names from the same list. Rule: **an index into an
+  optimiser's state maps to names through `opt.param_groups`, never `named_parameters()`; a test of a
+  grouped statistic plants a state whose groups differ.**
 
 ## 12. Deleted, then needed
 

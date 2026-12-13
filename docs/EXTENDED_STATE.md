@@ -29,9 +29,12 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 ## 1 · Next, once something frees up (candidates for STATE's "Next")
 
+**Order.** X4 and X5 come first once their Blocked decisions (234, 233) are made, as STATE's "Next" says; X2 and X3 are what can start without a decision, so they run while those wait.
+
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
-| X1 | **Done 2026-12-13: C8′ (s3f)** "graded", robust: a foreign state of A0's own age lets 0.19 of E's excess through (XA's 0.09). Parked from it: a second foreign state (≈ 3.4 GPU-h; decides whether 0.19 is the state's value or a floor) | | | | `trackC_writeup/status-C.md` "C8′ (s3f)" |
+| X1 | **Done 2026-12-13: C8′ (s3f)** "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's excess through (XA's 0.09) | | | | `trackC_writeup/status-C.md` "C8′ (s3f)" |
+| X1b | **A second foreign state for (s3f)** (SEED_F 4: rebuild F256 on another order, then XF, XF0) | whether 0.19 is this state's value or typical of a matched foreign state ("any foreign state removes ≈ 80 %" is untested) | ≈ 3.4 GPU-h (1.9 rebuild + 1.5 arms) | nothing; a new design (the user's call: it extends a closed unit) | `status-C.md` "C8′ (s3f)", Parked (i) |
 | X2 | **The series at the heads' β, on the other seeds**: C5 M1's table (V by β, the k = 1 / k = 2 / k ≥ 3 shares of each drop) on the nine other 410m seeds, the centred cloud, the LN1 frame, and β = 5's shares (V was read at 5, the shares not) | whether "at β = 3.5 no pile of the series dominates a drop" is a seed-0 fact; whether the paper's §4.1 sentence ("the mean's term carries the drops") is wrong at the heads' β or only on seed 0 | ≈ 5 min a seed on the 3080 (C5 M1's own figure) | nothing; needs its design frozen first | `trackC_writeup/status-C.md` "C5 M1 on one page", Parked; ROADMAP §8 C5 |
 | X3 | **What the k ≥ 3 pile is.** At β = 3.5 about 0.3 of a drop is in terms of order 3 and up, which are not a remainder (the series is exact). Candidate readings: the pile's share against cluster structure (HDBSCAN / the Gram's block structure), against the centred cloud's, and its direction: which tokens' pairs carry it | whether "the energy break" is mostly the cloud's common direction or finer structure moving together; what the paper should say about it | not designed; a design unit first | X2's result decides whether it is worth it | the user's question of 2026-12-12; `docs/ROADMAP.md` §8 C5 (M1 rows) |
 | X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |

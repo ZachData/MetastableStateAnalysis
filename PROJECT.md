@@ -3174,8 +3174,9 @@ A0 rebuilt on another data order at its step 256 (Σ√v 1.015 of A0's, group me
 cosine with A0's 0.45). The frozen rule reads "graded", robust to item resampling: S 0.97 per item [0.75, 1.22]
 against E's 5.00 (0.19) and XA's 0.46 (0.09), the paired difference to XA +0.51 [0.34, 0.70]. The counted excess
 needs A0's own state; the loss overshoot does not (XF's window rise is ≈ 0.9 of E's). Post hoc (#482 review), F256's
-state is closer to A0's than XA's is on every coordinate measure (√v correlation 0.87–0.95 against 0.72–0.81; carried
-direction cosine 0.48 against 0.18), and it lets more through. One foreign state, so "any foreign state" is untested;
+state is closer to A0's than XA's is on every coordinate measure (√v correlation 0.92–0.97 against 0.71–0.88; carried
+direction cosine 0.38–0.61 against 0.16–0.26), and it lets more through. CodeRabbit found the rebuild gate's group labels
+wrong (optimiser index order); recomputed, the gate's verdict stands. One foreign state, so "any foreign state" is untested;
 m and v come together (232 (b) would split them).
 
 ## 3.128 Track C's C8′ (s3d) closed: XA's turned step starts along the carried momentum, and stays turned as that alignment fades (2026-12-11)
