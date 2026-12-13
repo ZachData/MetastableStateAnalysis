@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 06:45 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n and C5 M1l closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 07:35 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l and C5 M1d closed, PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 06:55). **Closed 12-13** (all `status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09), the loss overshoot kept. **C5 M1x** (X2): the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (0.38–0.47 at β 3.5, 0.79–0.83 at β 1). **C5 M1n** (X3): the raw break's k ≥ 3 pile is what a Gaussian with the same mean and covariance gives; the centred cloud's is not. **C5 M1l** (X3b, a discovery followed): the centred excess is pairs of tokens with the same id (1.02–1.04 of the drop; null 0.02) |
+| Active | Nothing running (12-13 07:35). **Closed 12-13** (all `status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09), the loss overshoot kept. **C5 M1x** (X2): the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (0.38–0.47 at β 3.5, 0.79–0.83 at β 1). **C5 M1n** (X3): the raw break's k ≥ 3 pile is what a Gaussian with the same mean and covariance gives; the centred cloud's is not. **C5 M1d** (X3c, followed): the raw break survives one token per id; the centred count's date and most of its excess do not (`status-C.md` "C5 M1d on one page"). **C5 M1l** (X3b): the centred excess is pairs of tokens with the same id (1.02–1.04 of the drop; null 0.02) |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
-| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X3c: a deduplicated cloud, a design; X1b: a second foreign state for (s3f)) |
+| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X3d: where the residual centred excess lives, a design; X1b: a second foreign state for (s3f)) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 

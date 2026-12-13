@@ -3165,6 +3165,15 @@ existed, and its prediction failed.
 
 ---
 
+## 3.133 Track C's C5 M1d closed: the raw break survives a cloud with one token per id; the centred events mostly do not (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1d on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1d.md`); ten 410m seeds, 18
+checkpoints, arms full / dedup (first occurrence of each token id, 38–57 % of rows) / sub (size control). On the raw cloud the energy-violation count's date (512,
+256 on two seeds) is unchanged on 19 of 20 (seed, β) readings and the count falls by 12–22 %; on the token-centred cloud the count nearly empties at β 1 (V ≈ 0; "the
+centred date 1000" does not exist without repeats) and its β 3.5 step-0 count (57) goes to 0; C5 M1n's test on the dedup centred cloud at 1000 reads "graded" (E_D
+0.12–0.18 against 0.82–0.91). The size control reads "survives" everywhere. So the break at 128–512 is not made of repeated tokens, and the centred cloud's
+finer structure is, to a large share, identical tokens parting (C5 M1l). Not shown: why they part, position effects of dedup (the first occurrences are earlier), other prompts.
+
 ## 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1l on one page"** holds the numbers. Tier 1, description; frozen design
