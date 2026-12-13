@@ -3165,6 +3165,170 @@ existed, and its prediction failed.
 
 ---
 
+## 3.148 The prompt library sits below the 7 v1 prompts because of their text, not their length; Dodecahedron's shorter span does not move the Pythia-tokenised models (2026-12-13)
+
+**`prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"** holds the numbers. Tier 1, description; frozen design (`prompt_library/design-L.md` "L′ (a)", pushed before any output); T5 U2's six trajectories (180 checkpoints) on the library's `val` split (1024 items) with ρ_mid kept at every prefix length, 57 min on the GPU. Reading each item at the 7 prompts' own lengths removes −1 % to 8 % of the gap between the 7 and the library at its largest step, on all six trajectories ("text"); reading the Pythia-tokenised models on the span Dodecahedron's 512 tokens cover moves their Δ by at most 0.0044 ("length does not matter"); no T5 U2 label moves at any prefix of 32 or more tokens. So a Dodecahedron-against-Pythia difference on the library is a difference of model, not of how much text each read, and a library reader may drop the span reading (the convention in `docs/battery_consumers.md` stays, since it costs nothing to keep). Which text (X11b, CPU, from the same records): at the step of the largest gap the 7 sit above the library's median in 6–7 of 7 on every trajectory, the library's prose subsets lie 0.02–0.21 below them and its code and mathematics subsets within about 0.1; no Pile subset is the nearest on 5 of 6 trajectories for more than two prompts. Not shown: why the prose falls more, or short prefixes below 32 tokens.
+
+---
+
+## 3.147 Track C's C5 M1ae closed: the raw break's drops are MLP-written at 1000 and not additive at 512; the centred drops are early and attention-written (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ae on one page"** holds the numbers. Tier 1, description (a one-layer counterfactual split of ΔE_β into the attention alone, the MLP alone and their interaction; no patch); frozen design; 410m weight seeds 0, 1, 4, steps 512 and 1000, raw and centred, β 1 and 3.5. All known answers pass on the first read (E equals C5 M1x's; reconstruction 1.2e-7). **Raw:** at 1000 the MLP carries the drops (median share 0.8–1.15, mostly 0-indexed layers 6–11); at 512 attention and MLP each move E by about the whole fall and partly cancel (interaction −0.2 … −0.4), the typical drop attention-led by the median, the larger ones MLP-led by weight. **Centred:** the drops are early (53–94 % at t ≤ 6) and attention-written, the layers and sublayer of §3.146's patch that removed them. Does not show causality for the raw drops.
+
+---
+
+## 3.146 Track C's C5 M1ad closed: the same-id patches remove most of the centred cloud's falling, not the raw cloud's (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ad on one page"** holds the numbers. Tier 1, causal; frozen design with one pre-run clarification; C5 M1y's patch (A [0, 6), M [6, 24)) and three placebo draws, E_β recomputed on every patched cloud (410m weight seeds 0, 1, 4, steps 512 and 1000, raw and centred, β 1 and 3.5). All known answers pass on the first read. **Raw frame:** the drops along depth at 512 are not removed (42–55 → 48–58 at β 3.5; Rm ≈ 0, placebo-like). **Centred frame:** A [0, 6) removes 0.83–0.92 of the falling's summed size at 512 (placebo 0.13–0.19; the count of drops 34–37 → 13–20) and 0.68–0.82 at 1000 (at β 3.5 the count does not fall on 2 of 3 seeds, the size does); M [6, 24) removes none. So the repeated tokens' early attention carries the centred cloud's drops (§3.132's and §3.134's localisation made causal), and not the raw break, which also survives dedup (§3.133): **the raw break is not carried mainly by repeated tokens at the steps and windows tested: it survives one token per id (the date holds on 19 of 20 readings, but the drop count falls 12 % at β 1 and 20 % at β 3.5, and the date moves on one seed and on 70m) and the attention (0-indexed layers 0–5) and MLP (6–23) patches (which do not cover other same-id representations); repeated tokens may add to its count.** What carries it is open.
+
+---
+
+## 3.145 Track C's C5 M1ac closed: the parting of identical tokens arrives in the interval the energy break is dated (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ac on one page"** holds the numbers. Tier 1, description; frozen design; C5 M1u's pass at step 256 on 410m weight seeds 0, 1, 4. Still unparted at 256 (centred G^24 0.986–0.990; raw 0.994–0.996), parted at 512 (0.82–0.85): "with or after the break" on 3 of 3 seeds, raw and centred (F 0.065–0.088, near the placed 0.1 bar). With §3.144 (nothing through step 128), the parting is trained and arrives in the 256–512 interval, where C5 M1x dates the energy break (512). Not a cause; a grid date.
+
+---
+
+## 3.144 Track C's C5 M1ab closed: the parting of identical tokens is trained, and appears between steps 128 and 512 (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1ab on one page"** holds the numbers. Tier 1, description; frozen design; C5 M1u's pass on 410m weight seeds 0, 1, 4 at steps 0, 4, 16, 32, 128. The untrained network and the checkpoints through step 128 leave identical tokens at cosine 0.987–0.993 (centred; raw 0.995–0.999) at state 24; step 512 has 0.82–0.85; the share of the later falls present at init is ≤ 0.09 ("mostly learned", raw and centred agree). The parting is trained, not random-network mixing, and appears in the checkpoint window of the energy break (steps between 128 and 512 unmeasured). Known answers pass on the first read (state 0 equals 1; the step-128 records reproduce §3.138's). Does not answer X3g (a trained model's own mixing; the energy excess's null).
+
+---
+
+## 3.143 Track C's C5 M1aa closed: the placebo is not a lucky draw, and it is not size-matched (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1aa on one page"** holds the numbers. Tier 1, a control on §3.141; frozen design with two revision notes (K6 and K5 restated, each after a refused read and before any statistic; `LESSONS.md` lesson 4). Eight random-order placebo draws at steps 1000 and 4000 (410m weight seeds 0, 1, 4, one pair set): the spread within a cell is 0.02–0.03, so §3.142's step-4000 attention placebo (0.10–0.21, a fifth to a third of the real R) is not a lucky draw; "not local" on the ρ-scaled rule, "draw-dependent" on the unscaled; the placebo's per-token edit is 1.25–1.44× the real patch's on half as many tokens, so whether the real step-4000 attention effect is collateral is not settled. M [6, 24) is local at both steps. All other known answers pass; the real patch reproduces M1y (5e-8).
+
+---
+
+## 3.142 Track C's C5 M1z closed: a placebo for the causal patch; at step 4000 the attention windows are not local (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1z on one page"** holds the numbers. Tier 1, causal control; frozen design with one revision note (K5's size bar, restated after the first read refused it and before any statistic: the free pool is half the real members, ρ = 0.57). The M1y patch applied to unrelated tokens (distinct ids, disjoint from the real groups) moves the same-id pairs' cosine by 0.02–0.08 at steps 512 and 1000 (≥ 10× less than the real patch) but by 0.14–0.31 at step 4000 in the attention windows (0.29–0.37 of the real R centred, 0.50–0.65 scaled by ρ), so §3.141's step-4000 attention rows are not separable from collateral disruption (the placebo is 0.29–0.37 of the real R centred; one draw, edit size unmatched); the MLP window M [6, 24) is local at all steps (0.02–0.07). All known answers pass; the real patch reproduces M1y exactly.
+
+---
+
+## 3.141 Track C's C5 M1y closed: the parting of identical tokens is a chain, attention at layers 3–5 then the MLPs of layers 6–23 (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1y on one page" and "C5 on one page"** hold the numbers and the chain's close-out. Tier 1, causal; frozen design (`design-C5m1y.md`); 410m weight seeds 0, 1, 4 on one pair set, steps 512, 1000, 4000; a causal patch (each later group member takes the first member's attention or MLP output) over windows of layers;
+all known answers passed on the first read, including a causality test with a negative control. Removing the attention differences at layers 3–5 alone removes 0.71–0.83 of the centred cosine's fall at steps 512–1000; at layers 0–5, 0.83–0.92; the MLP differences at layers 6–23, 0.72–0.88; each window alone is "necessary", not additive, so the parting
+is a chain, attention creating a difference the later MLPs enlarge. **Qualified by §3.142: at step 4000 the attention windows are not local; the MLP window's "necessary" largely restates §3.139's accounting.** Corrects §3.140 (the acausal group-mean patch under-stated the removal; its MLP sentence was partly wrong). Not shown: sufficiency, heads, neurons, that the parting exceeds generic context mixing (a duplicate-preserving null, carried to the user).
+
+---
+
+## 3.140 Track C's C5 M1w closed: the parting of identical tokens needs the attention of layers 0–5 jointly, under an acausal prefix patch (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1w on one page"** holds the numbers. Tier 1, causal; frozen design (`design-C5m1w.md`); 410m seeds 0, 1, 4, steps 512, 1000, 4000; a hook replaces, at layers < K, the attention (arm A) or MLP (arm M) output of each same-id token by its group's mean. All four known answers passed on the first read.
+Forcing attention outputs equal at layers 0–5 removes 0.88–0.91 (step 512) and 0.74–0.78 (1000) of the centred cosine's fall, 0.46–0.48 at 4000, and at layers 0–2 only 0.07–0.28: once the states are equal at layer 6 the later layers do not re-create the parting, and once equal at layer 3, layers 3–5 do. Forcing MLP outputs equal before layer 12 does little at steps ≥ 1000; the MLPs of layers 12–22 that §3.139 found writing most of the separation were not patched. **The patch is acausal** (a group mean over all members, later ones included; `/challenge-pr` round 4) and is a prefix, not a window: C5 M1y re-does it causally with windows. Three weight seeds, one pair set.
+
+---
+
+## 3.139 Track C's C5 M1v closed: attention starts the separation of identical tokens, the MLPs write most of it (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1v on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1v.md`, one known-answer tolerance restated on the record before any share was read); 410m seeds 0, 1, 4, steps 128–143000, the 10 657 same-id pairs of §3.138.
+Pythia's parallel residual makes the pair's difference an exact sum over layers of the attention and MLP output differences, so |d_t|² splits into additive shares. At t = 6 attention writes 0.73–0.93 of it (steps 512–4000; the layer-0 MLP writes nothing by construction); at t = 23 (the last pre-norm state)
+the MLPs write 0.74–0.85 at steps ≤ 1000 (layers 6–22, peak 15–20) and about half at 4000; at 143000 the seeds differ and the weight moves to the MLPs of layers 3–8. An accounting of where the difference is written, not a counterfactual, and absolute, so late layers weigh more than in the cosine of §3.138. Not shown: a causal role, heads, neurons.
+
+---
+
+## 3.138 Track C's C5 M1u closed: identical tokens part within the first six layers, and more so as training proceeds (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1u on one page"** holds the numbers. Tier 1, description, no null; frozen design (`design-C5m1u.md`, one known-answer tolerance restated on the record before any statistic was read); 410m seeds 0, 1, 4, steps 128–143000,
+the 7 v1 prompts. The median cosine of a pair of tokens with the same id (10 657 pairs; the seeds read the same pairs) falls from exactly 1 to 0.82–0.85 (step 512), 0.55–0.59 (1000) and 0.41–0.43 (4000, 143000) in the centred frame,
+mostly within the first ≈ 6 of 24 layers and without recovery; on the raw frame to 0.93, 0.75–0.78, 0.66–0.68. Farther-apart pairs and more frequent tokens part more (ρ −0.2 … −0.6 and −0.2 … −0.5; gap and count are nearly uncorrelated, 0.125, and each keeps its dependence with the other partialled out; a post hoc beside).
+This measures the parting that §3.132–§3.134 inferred from pair splits. Not shown: that it exceeds generic context mixing (no control), which component does it.
+
+---
+
+## 3.137 Track C's C5 M1t closed: M1l's pair split on pythia-70m and 160m reads "repeated tokens" everywhere (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1t on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1t.md`); 70m seeds 0, 1, 4 and 160m seed 0, steps 256–2000 pooled, raw and centred. The share of a drop's k ≥ 3
+part in pairs of tokens with the same id is 0.84–1.02 (70m raw), 1.05–1.07 (70m centred), 0.53 (160m raw), 1.04 (160m centred); the first token and tight pairs carry ≈ 0. So the 70m raw *drops'* k ≥ 3 part sits in the same-id pairs, a larger share than on 410m, not another pair class; §3.136's E_D *excess* (a count against a matched null and surrogate) is a separate result that this share does not locate by itself (CodeRabbit round 4). A pair split says where a drop sits, not that it is beyond second order (160m raw: 0.53 in same-id pairs, E_D 0.08). Not shown: why the share is larger on 70m.
+
+---
+
+## 3.136 Track C's C5 M1s closed: the C5 chain on pythia-160m and pythia-70m (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1s on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1s.md`); 160m seed 0, 70m seeds 0–9, 18 checkpoints, 7 v1 prompts. The **centred** readings of
+§3.133 and §3.134 carry over: masking the same-id pairs removes the excess on 160m (E_D 0.93 → −0.16) and nearly every drop on 70m (69–73 → 1–8, "not read"), and dedup moves the centred β 3.5 step-0 count to 1000 on
+10 of 10 70m seeds. **70m's raw frame differs from 410m's:** the raw date moves one grid step earlier under dedup on 5 (β 1) and 6 (β 3.5) of 10 seeds (the size control keeps it on 10 of 10), and the raw cloud has a
+0.28–0.72 beyond-second-order excess that masking takes below the null; 160m's raw frame reads as 410m's. Not shown: which pair class carries 70m's raw excess; 160m's seed spread.
+
+---
+
+## 3.135 Track C's C5 M1e closed: the dedup residual falls when the full cloud's centring is kept (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1e on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1e.md`); seeds 0, 1, 4; centred, β 3.5, step 1000. The one-token-per-id rows
+left centred by the full cloud's mean read E_D 0.06–0.07 (self-centred dedup 0.12–0.18; full 0.82–0.91); a random subset of the same size and the first n_u positions, each centred over itself,
+keep 0.80–0.91. So the centred excess is the same-id pairs (§3.132, §3.134) and the dedup residual of §3.133 (0.12–0.18) falls below the placed 0.10 bar when the kept rows are centred by the full cloud's mean, which size and position controls do not do. E_D has no interval and the bar is placed: a re-centring effect is the reading, not a separated mechanism. Not shown: why centring adds 0.1.
+
+## 3.134 Track C's C5 M1r closed: M1l and M1d reconciled; with the same-id pairs masked out, the centred excess is gone (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1r on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1r.md`); seeds 0, 1, 4; centred, β 3.5, step 1000: E_D of the full
+cloud with the same-id pairs removed from its moments, its null and its surrogate is −0.04 … +0.01 (full 0.82–0.91; dedup 0.12–0.18); at 512 the masked cloud has 4–7 drops (thin). So §3.132's
+split holds in the full cloud, and the dedup residual of §3.133 is an effect of dedup (re-centring, fewer rows, other drops, positions), not of other pairs. Not shown: which feature of dedup.
+The masked moments belong to no point set.
+
+## 3.133 Track C's C5 M1d closed: the raw break survives a cloud with one token per id; the centred events mostly do not (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1d on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1d.md`); ten 410m seeds, 18
+checkpoints, arms full / dedup (first occurrence of each token id, 38–57 % of rows) / sub (size control). On the raw cloud the energy-violation count's date (512,
+256 on two seeds) is unchanged on 19 of 20 (seed, β) readings and the count falls by 12 % at β 1 and 20 % at β 3.5 (medians; 4–22 % over seeds); on the token-centred cloud the count nearly empties at β 1 (V ≈ 0; "the
+centred date 1000" does not exist without repeats) and its β 3.5 step-0 count (57) goes to 0; C5 M1n's test on the dedup centred cloud at 1000 reads "graded" (E_D
+0.12–0.18 against 0.82–0.91). The size control reads "survives" everywhere. So the break at 128–512 is not made of repeated tokens, and the centred cloud's
+finer structure is, to a large share, in pairs of identical tokens (C5 M1l; a localisation: M1n's null has no duplicate points, so "parting" is not separated from that). Not shown: why they part, position effects of dedup (the first occurrences are earlier), other prompts.
+
+## 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1l on one page"** holds the numbers. Tier 1, description; frozen design
+(`design-C5m1l.md`, revised twice on synthetic clouds before any model ran); seeds 0, 1, 4, steps 256–1000. The k ≥ 3 part of E_β
+splits exactly over pairs, so a drop's share by class is a sum, not a fit. On the token-centred cloud at β 3.5, at the break (512)
+and at 1000, **pairs of tokens with the same token id carry 1.02–1.04 of the drop on every seed** (the matched Gaussian 0.02); the
+first token, a few tokens, and tight pairs of different tokens carry about nothing. Identical tokens have identical embeddings at layer
+0 and part as context accumulates; high powers of cosines near 1 are what the k ≥ 3 terms weigh. So the "finer structure" of the
+centred energy's drops is, on these prompts, to a large share repeated tokens becoming less alike, not tokens coming together (C5 M1d leaves 0.12–0.18 of E_D after dedup; reconciled by C5 M1r, §3.134: that residual is an effect of dedup); on the raw cloud the
+same-id share is 0.16–0.31 at 512 and 0.34–0.53 at 1000. Whether the centred count's date and the break survive without repeated ids is
+not read here (C5 M1d, §3.133, reads it).
+
+## 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1n on one page"** holds the numbers. Tier 1, description; frozen design
+(`design-C5m1n.md`), seeds 0, 1, 4, steps 128–1000, raw and centred clouds. Each state's cloud is replaced by a Gaussian with its mean and
+covariance (common random numbers across states) and the same E_β / drop functions are read on it; a surrogate (the operator applied to its
+own draws) calibrates the reading at the real n / d. **Raw cloud, β 3.5, at the break (512):** the matched Gaussian reproduces the
+drop's size (ρ 1.06–1.12) and carries as much of it in the k ≥ 3 terms as the cloud does (0.29–0.31 against 0.20–0.28); the excess E_D is
+−0.01 to −0.07, "second order" on all three seeds. **Centred cloud:** the matched Gaussian's energy moves the wrong way (ρ −0.3 to −0.4)
+and the cloud's drop is entirely in terms of order ≥ 3 (E_D 1.2–1.4), "beyond second order" on all three. So C5 M1's "finer structure
+moving together" at the heads' β is, in the raw cloud, the common direction and its covariance (**its mechanism is superseded by §3.132 and §3.133: same-id tokens parting**); what is not second order appears only once
+the token mean is removed. The design failed its own planted-null check in its first version and was revised before any model ran; C3 refused
+once on the centred m₁ (a ratio to ≈ 0) and was amended after being read, before any cell. Which tokens carry the centred excess, and
+whether they are clusters, is not read.
+
+## 3.130 Track C's C5 M1x closed: the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1x on one page"** holds the numbers. Tier 1, description; frozen design
+(`design-C5m1x.md`), ten seeds, 18 steps, 7 prompts, three frames (raw, token-centred, each block's LN1), β 1 / 3.5 / 5;
+every known answer passes to 1e-14 or better. C5 M1 had read seed 0: at β = 3.5, the heads' measured β, the mean's
+term (k = 1) carries 0.40 of the break's drops, not 0.8. The placed rule reads **"β = 1 only"**: on every one of the ten
+seeds the median k = 1 share at 512, β 3.5, is 0.38–0.47 (the k = 2 term 0.31–0.33, the k ≥ 3 terms 0.20–0.29), against
+0.79–0.83 at β = 1; the break is at 512 on all ten at β 3.5 and 5; the LN1 frame reads as the raw cloud. On the token-centred
+cloud the mean's term is nil and the drops at β 3.5 are carried by the k ≥ 3 terms (median share 1.17 at 512, 0.84 at 1000);
+the centred count's date is 1000 at β = 1 on nine seeds, and at β ≥ 3.5 its rule is not defined (V is already high at step 0).
+What the k ≥ 3 pile is, and how much a finite-n cloud has by construction, is not read.
+
+## 3.129 Track C's C8′ (s3f) closed: a foreign state of the right age lets a fifth of the early excess through (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C8′ (s3f)"** holds the numbers. Tier 1, causal, one foreign state, one order.
+(s3v) read "both needed" after swapping 256's weights with 288's Adam state; it could not say whether that was
+the pairing or any mismatch, because 288's state is also later. Here A0's 256 weights get the Adam state of
+A0 rebuilt on another data order at its step 256 (Σ√v 1.015 of A0's, group medians 1.02, loss 0.004 apart; m
+cosine with A0's 0.45). The frozen rule reads "graded" (items only; one foreign state): S 0.97 per item [0.75, 1.22]
+against E's 5.00 (0.19) and XA's 0.46 (0.09), the paired difference to XA +0.51 [0.34, 0.70]. The counted excess
+is cut to 0.19 by this one foreign state (an order of one); the loss overshoot is not (XF's window rise is ≈ 0.9 of E's; a post hoc reading beside the rule). Post hoc (#482 review), F256's
+state is closer to A0's than XA's is on every coordinate measure (√v correlation 0.92–0.97 against 0.71–0.88; carried
+direction cosine 0.38–0.61 against 0.16–0.26), and it lets more through. CodeRabbit found the rebuild gate's group labels
+wrong (optimiser index order); recomputed, the gate's verdict stands. One foreign state, so "any foreign state" is untested;
+m and v come together (232 (b) would split them).
+
 ## 3.128 Track C's C8′ (s3d) closed: XA's turned step starts along the carried momentum, and stays turned as that alignment fades (2026-12-11)
 
 **`trackC_writeup/status-C.md` "C8′ (s3d)"** holds the numbers. Tier 1, description, one order, one replay per

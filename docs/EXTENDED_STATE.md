@@ -1,0 +1,129 @@
+# Extended state: the queue behind `STATE.md`
+
+**Created 2026-12-12 at the user's request.** No length cap (`STATE.md` has one, 8800 bytes; this file has none).
+`STATE.md` says what is true now and what is next *this week*. This file is everything after that: the things
+that matter but are third or fourth in line, the ideas that need planning before they are work, and the old
+decisions that are waiting on the user and no longer need to sit in `STATE.md`'s first screen.
+
+## How the files divide the work
+
+| File | Holds | Rule |
+|---|---|---|
+| `STATE.md` | what is true now; what is being worked on or will be within about a week | capped; overwritten, never appended |
+| **this file** | the queue beyond that week; planning notes; old waiting decisions; parked discoveries worth keeping | uncapped; add and reorder freely |
+| `docs/ROADMAP.md` | the plan: tracks, why each exists, §10 decisions | the *why*; this file is the *when and in what order* |
+| `docs/state_log.md` | `STATE.md`'s old text, verbatim | history; grep, never read whole |
+| `LESSONS.md` | what went wrong and why a rule exists | |
+| `<thread>/status-N.md`, `handoff-N.md` | a thread's numbers and its own Parked items | an item that outlives its thread gets a row here |
+
+**Promotion.** An item moves up to `STATE.md`'s "Next" when it will start within about a week, and its row here
+becomes a pointer ("in STATE"). When a unit closes, its Parked items come back here, one row each, with the
+three things `CLAUDE.md` asks (why, cost, which decision it could change). An item leaves STATE for here when
+it stops being this week's.
+
+**Row shape.** `ID` · what · the decision it could change · cost · blocked on · where the detail is. A row that
+cannot say which decision it could change is a note, and goes in §6.
+
+**Order inside a tier is the proposed order**, cheapest-and-most-decisive first. The user reorders; Claude
+proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`, the delegation rule).
+
+## 1 · Next, once something frees up (candidates for STATE's "Next")
+
+**Order.** X4 and X5 come first once their Blocked decisions (234, 233) are made, as STATE's "Next" says; X2 and X3 are what can start without a decision, so they run while those wait.
+
+| ID | What | Decision it could change | Cost | Blocked on | Where |
+|---|---|---|---|---|---|
+| X1 | **Done 2026-12-13: C8′ (s3f)** "graded" (items only; one foreign state; the loss overshoot stays ≈ 0.9 of E's): a foreign state of A0's own age lets 0.19 of E's excess through (XA's 0.09) | | | | `trackC_writeup/status-C.md` "C8′ (s3f)" |
+| X1b | **A second foreign state for (s3f)** (SEED_F 4: rebuild F256 on another order, then XF, XF0) | whether 0.19 is this state's value or typical of a matched foreign state ("any foreign state removes ≈ 80 %" is untested) | ≈ 3.4 GPU-h (1.9 rebuild + 1.5 arms) | nothing; a new design (the user's call: it extends a closed unit) | `status-C.md` "C8′ (s3f)", Parked (i) |
+| X2 | **Done 2026-12-13: C5 M1x**: "β = 1 only" on all ten seeds (k = 1 share 0.38–0.47 at β 3.5, 0.79–0.83 at β 1); break 512 on all ten at β 3.5 and 5; LN1 = raw; the centred cloud's drops are k ≥ 3 terms | | | | `trackC_writeup/status-C.md` "C5 M1x on one page" |
+| X3 | **Done 2026-12-13: C5 M1n**: raw "second order" (3 of 3 seeds), centred "beyond second order" (3 of 3) | | | | `trackC_writeup/status-C.md` "C5 M1n" |
+| X3b | **Done 2026-12-13: C5 M1l**: the centred cloud's k ≥ 3 *drop* is carried by pairs of tokens with the same id (share 1.02–1.04; null 0.02); this is a split of one cloud's drop, not of the Gaussian-matched excess (X3d reads that) | | | | `status-C.md` "C5 M1l" |
+| X3c | **Done 2026-12-13: C5 M1d**: the raw break survives one token per id (19 of 20 date readings); the centred count's date and most of its excess do not (β 1: V → 0; centred 1000 E_D 0.82–0.91 → 0.12–0.18) | | | | `status-C.md` "C5 M1d" |
+| X3d | **Done 2026-12-13: C5 M1r**: with the same-id pairs masked out of the full cloud's moments (and null) the centred excess is gone (E_D −0.04 … +0.01 at 1000) | | | | `status-C.md` "C5 M1r" |
+| X3e | **Done 2026-12-13: C5 M1e**: the dedup residual falls to 0.06–0.07 when the full cloud's centring is kept; size and position controls keep 0.80–0.91 (placed bar, no interval: "not separated" from other effects of centring) | | | | `status-C.md` "C5 M1e" |
+| X3h | **Done 2026-12-13: C5 M1t**: M1l's pair split on 70m and 160m: "repeated tokens" on every cell (same-id share 0.84–1.02 on 70m raw, 1.04–1.07 centred, 0.53 on 160m raw) | | | | `status-C.md` "C5 M1t" |
+| X3i | **Done 2026-12-13: C5 M1u**: identical tokens part, measured: the centred same-id cosine falls 1 → 0.4–0.85 in the first ≈ 6 layers, more by step 4000; farther pairs and more frequent tokens part more. **Parked:** which sublayer carries the fall (attention or MLP) | | | | `status-C.md` "C5 M1u" |
+| X3j | **Done 2026-12-13: C5 M1v**: attention starts the separation of identical tokens (0.73–0.93 at t = 6), the MLPs of layers 6–22 write 0.74–0.85 of the last pre-norm separation at steps ≤ 1000 ("both" at 4000, 143000); an accounting. **Parked:** a causal version (patch the pair's attention outputs at layers 3–5) | | | | `status-C.md` "C5 M1v" |
+| X3k | **Done 2026-12-13: C5 M1w**: a group-mean patch: forcing same-id tokens' attention outputs equal (a group mean over all members: acausal) at layers 0–5 removes 0.74–0.91 of the parting at steps 512–1000 (0.46–0.48 at 4000), at layers 0–2 only 0.07–0.28 (prefix patches); MLP outputs forced equal before layer 12 do little. **Parked → X3l (C5 M1y): the causal, windowed version** | | | | `status-C.md` "C5 M1w" |
+| X3r | **Done 2026-12-13: C5 M1ae**: the raw drops at 1000 are MLP-written (0-indexed layers 6–11 mostly); at 512 attention and MLP each ≈ the whole fall and cancel in part; the centred drops are early and attention-written; the open scan is row X3s | | | | `status-C.md` "C5 M1ae" |
+| X3q | **Done 2026-12-13: C5 M1ad**: the same-id patches remove most of the *centred* cloud's falling (summed size 0.83–0.92 at 512, placebo 0.13–0.19; the count of drops falls at 512, not at 1000 β 3.5) and not the *raw* cloud's (counts unchanged): the raw break is not carried mainly by identical tokens at the steps and windows tested; open items are rows X3s and X3t | | | | `status-C.md` "C5 M1ad" |
+| X3p | **Done 2026-12-13: C5 M1ac**: still unparted at step 256 (centred 0.986–0.990), parted at 512; "with or after the break" (F 0.065–0.088); done as X3q (C5 M1ad: M1y's patch at 512 against the energy break's drops) | | | | `status-C.md` "C5 M1ac" |
+| X3o | **Done 2026-12-13: C5 M1ab**: identical tokens do not part at init or through step 128 (centred G^24 0.987–0.993), the fall (0.82–0.85) is between 128 and 512; "mostly learned"; not X3g; parked: the onset's date (taken as X3p) | | | | `status-C.md` "C5 M1ab" |
+| X3n | **Done 2026-12-13: C5 M1aa**: eight placebo draws and the edit size; step-4000 attention placebo 0.10–0.21 (not a lucky draw), edits 1.25–1.44× the real's on half the tokens; parked: an edit-and-count-matched placebo (≈ 3 GPU-min) | | | | `status-C.md` "C5 M1aa" |
+| X3m | **Done 2026-12-13: C5 M1z**: a placebo for M1y's patch; attention windows not local at step 4000 (placebo 0.14–0.31), local at 512–1000; M [6, 24) local everywhere; parked: a placebo for M1y's other windows | | | | `status-C.md` "C5 M1z" |
+| X3l | **Done 2026-12-13: C5 M1y**: a causal windowed patch: attention differences at layers 3–5 alone are needed for 0.71–0.83 of the parting (steps 512–1000), MLP differences at layers 6–23 for 0.72–0.88; a chain; the C5 mechanism chain closes (`status-C.md` "C5 on one page"), X3g carried to the user | | | | `status-C.md` "C5 M1y" |
+| X3s | **A window scan of C5 M1y's patch on the *raw* drops, 0-indexed layers 6–23** (from C5 M1ae's Parked): do the MLPs of 0-indexed layers 6–11 cause the raw break at 1000? | whether the raw energy break (the paper's statement) is MLP-caused, which C5 M1ae only describes | ≈ 5 GPU-min | the user's: the C5 chain is closed with a written stop (`status-C.md` "C5 on one page"; `/challenge-pr` rounds 5–6) | `status-C.md` "C5 M1ae" |
+| X3t | **An edit-and-count-matched placebo for C5 M1y's step-4000 attention windows** (from C5 M1aa's Parked) | whether M1y's step-4000 attention rows are the same-id tokens' difference or collateral | ≈ 3 GPU-min | the user's: same stop | `status-C.md` "C5 M1aa" |
+| X3g | **(the user's decision; recommended before more mechanism units) A duplicate-preserving null for C5 M1n/M1l** (from `/challenge-pr` round 3): a null whose repeated ids share a latent row, and a rule for how much same-id pairs part under a generic dynamics | whether the measured parting (C5 M1u: 1 → 0.4–0.85 in six layers) is more than generic context mixing gives | a design first (a naive copy holds G = 1 and reads parting as excess by construction); ≈ 1 unit | a design | `status-C.md` "C5 M1l" |
+| X3f | **Done 2026-12-13: C5 M1s**: the chain on 160m and 70m: the centred readings carry over; 70m's raw date moves under dedup (5–6 of 10 seeds) and its raw excess (0.28–0.72) is masked to below the null; one pair-class split (C5 M1l on 70m raw) parked | | | | `status-C.md` "C5 M1s" |
+| X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
+| X5 | **C10 U3**: undoing the heads' turn by an edit | what the turn does to copying and to the energy break | a unit, GPU | Blocked 233, the design freeze (STATE) | `trackC_writeup/design-C10.md` "U3 (proposed)" |
+
+## 2 · Two to four weeks out, cheapest first
+
+| ID | What | Decision it could change | Cost | Blocked on | Where |
+|---|---|---|---|---|---|
+| X6 | **(s3v) 232 (b): m against v**, 2 arms | which part of Adam's state pairs with the weights | ≈ 1.5 GPU-h | after X1; likely uninformative (v differs ≈ 4 % on the MLPs) | Blocked 232; `design-C8ps3v.md` |
+| X7 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 2 (b), the collapse's depth** (`c8p.py`, P-SCH11 "does not hold": B_K↑ has a transient with KU_min 1.095 above θ 0.648; the six other arms sort as U4's). The row was copied from ROADMAP §8 C8′'s first cell, whose text still reads "none scheduled" | | | | `trackC_writeup/status-C.md` "C8′ unit 2, (b)" (2026-11-30) |
+| X8 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 1 (a), the late-overshoot control** (R_late "early", tier 1: BKL has no transient at any gated τ at 77–92 % of B_K↑'s increment; late against a little smaller not separated). Carried on as (h)–(p⁗) | | | | `trackC_writeup/status-C.md` "C8′ (a)+(b) on one page" |
+| X9 | **C8′ (c)**: where λ_P's top eigenvector lives; the settled 2–3× | | ≈ 1 GPU-h on six saved states | tier 1 at most | ROADMAP §8 C8′ (c) |
+| X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
+| X11 | **Done 2026-12-13: Library L′ (a)**: the library's lower fall against the 7 is **text, not prefix length** (−1 to 8 % of the gap at the 7's lengths); the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by ≤ 0.0044 | | | | `prompt_library/status-L.md` "L′ (a)" |
+| X11b | **Done 2026-12-13: which kinds of text carry the library's gap against the 7** (CPU, no rule): the library's prose subsets sit 0.02–0.21 below the 7, Github and DM Mathematics within ≈ 0.1; the 7 are above the library's median in 6–7 of 7 on every trajectory; no stand-in subset | | | | `prompt_library/status-L.md` "X11b" |
+| X12 | **Registry outcome column**: an `outcome` field (held / does not hold / falsifier met) and a column in `claims/EXPERIMENTS.md` | how the paper and a reader cite the 52 registered entries | small; a schema change | the user's schema decision; before the paper cites the entries | ROADMAP §5 "Registry outcome column" |
+
+## 3 · Later, unscheduled
+
+| ID | What | Where |
+|---|---|---|
+| X13 | **C8′ (d)** F⅒ continued 1000 → 2000 (≈ 7.7 h); **(e)** the (i) gate re-run on a trend-relative baseline; **(f)** what the transient does (attention against MLP split; previous-token heads' date); **(g)** (iv)'s other arms | ROADMAP §8 C8′ |
+| X14 | **C4′'s seven candidates** (none scheduled; each one design with its rule fixed before its output) | ROADMAP §8 C4′, §10 item 17 |
+| X15 | **Library L′ (b)**: near-duplicates of `val` and `test` against the Pile's train split (CPU hours, 335 GB streamed), before a registry entry names `test` | ROADMAP §5 "Library L′" |
+| X16 | **Training symmetry**: 11 analytic questions and 5 weights-only tests (`MATH_TRAINING_SYMMETRY.md`); what the step-0 nulls of Tracks A/B/S are | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
+| X17 | **C1** (a null-model audit of "what counts as a token cluster?"), **C3** (after B4), **C6**, **C7**, **C9** U0/U1 | ROADMAP §8 rows |
+| X18 | **B4, B5, A3** (the joint timeline of the energy break, the induction set's formation and the OV turn, which nobody has put on one axis) | ROADMAP §2 "Where A and B meet", §9 |
+
+## 4 · Writing and pages (not experiments)
+
+| ID | What | Owner |
+|---|---|---|
+| W1 | `trackC_writeup/paper/` §4.1: "the mean's term carries the drops" should say "at β = 1" until X2 reads other seeds | the user's (the paper is theirs; C5 M1 did not edit it) |
+| W2 | The Overleaf zip into the main tree (Blocked 215) | the user |
+| W3 | Post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`, Blocked 12); outreach and the PhD list (memory notes, ROADMAP C7 (i)) | the user |
+| W4 | **Done 2026-12-12.** Explainer page "How eigenvalues move tokens" (https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC): section 0's series figure now says it is a toy, not data, and which numbers are real. **Re-edited 2026-12-13** (X2, C5 M1x read the ten seeds: the shares and the "β = 1 only" reading are on the page now; https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC) | Claude |
+
+## 5 · Waiting on the user (older open decisions, moved out of `STATE.md` 2026-12-12, verbatim)
+
+*Numbers are stable; full texts of decided items are in `docs/state_log.md`. Items 231–236 are this week's
+and stay in `STATE.md`.*
+
+- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide). *(P-I5 on `L0H3`: (c) none, yours 12-10.)*
+- 5. **Still open:** whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
+- 6. **Still open:** which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
+- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card). *(P-ST1: (a) dropped, yours 12-10.)*
+- 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2); CLAIM-C's scorer: pin or recalibrate.
+- 11, 19. 1d: unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
+- 12. **Still open:** you post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`).
+- 40. 10.3: dropped from Phase 10, or run after it (F14 keeps both).
+- 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
+- 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
+- 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
+- 220–223, 226: taken; `docs/state_log.md` "Blocked, moved 2026-12-11 05:10".
+
+## 6 · Notes and ideas that are not yet rows
+
+- The ROADMAP's §8 rows are single paragraphs of 1–3 KB each. When an item here is promoted, its row in
+  ROADMAP §8 is the place for the design's history; this file keeps only the one-line version.
+- A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not
+  here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
+  line must find X in this file or the ROADMAP.)
+- Reading the series: the three piles C5 M1 splits a drop into (k = 1, k = 2, k ≥ 3) add to the whole series; the
+  k ≥ 3 pile is structure, not a truncation error (k = 24 is the cut and its remainder is below 5·10⁻⁹).
+
+## 7 · Log of promotions and demotions
+
+| Date | Item | Moved |
+|---|---|---|
+| 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
+| 2026-12-12 | X1 | §1 → STATE "Active" |
+| 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j, X3k, X3l | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |

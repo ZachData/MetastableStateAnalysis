@@ -20,6 +20,7 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-13 (opening the next unit from `docs/EXTENDED_STATE.md`): rows X7 (C8′ (b), the collapse's depth) and X8 (C8′ (a), the late-overshoot control) were queued as open, "≈ 10 GPU-min" and "≈ 1 GPU-h"; both closed on 2026-11-30 (`status-C.md` "C8′ unit 2, (b)": P-SCH11 does not hold; "C8′ (a)+(b) on one page": R_late "early"). The queue copied the lettered list in ROADMAP §8 C8′'s first cell, which still says "none scheduled", and nobody grepped `status-C.md`. Found before any run (the check `CLAUDE.md` Start 3 asks for: grep the status file for the item's name); rows now say done. Rule: **a queue row quotes its item's last status line, not the roadmap's first cell; before opening a unit, grep `status-*.md` for its name.**
 - 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
   `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
   zero-ish catalogue, and under `mean` (the mode §3.15 requires at 70m, and P-I5's) it is
@@ -1339,6 +1340,8 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
   waits for the queue to end. Rule: **before sharing a GPU, measure the job's peak
   (`torch.cuda.max_memory_allocated` on the stored run, or the run's own log) and compare it with
   what is free; do not change the recipe to fit a guess.**
+- 2026-12-13, C5 M1u (K2) and M1v (K3): both known answers were written as an identity checked at 1e-6 *relative to a quantity that is small in the cases that matter*, and both **refused the first read** on float32 rounding: M1u's compared a share (a ratio whose denominator, the transition's total, was 3.9e-4 against a pair part of −1.0e-2: share −26), M1v's an inner-product identity relative to |d|² when |d| ≪ |h| (the error is |d|·|e|, |e| ≈ 1e-7·|h|). Each refusal was diagnosed from the records, not the statistics, and the tolerance restated on the arithmetic (M1u: raw in units of the float32 rounding scale 2·6e-8·2Σ(|h′|+|h′|)/n²; M1v: relative to |d|·|h|), with a revision note in the design before any statistic was read; M1u's first restatement was also refused (the scale was the pair part, which can nearly cancel). Rule: **a known-answer tolerance for an identity is written as a multiple of the rounding scale of its own terms (eps × the sum of the absolute terms), not as a fixed relative number**; compute that scale in the check, and say in the design which quantity the tolerance is relative to.
+- 2026-12-13, C5 M1z (K5) and M1aa (K6, K5): a *structural* known answer (a size match, "the draws differ", a bar on how much of the real patch the placebo covers) was written from what the draw should do and **refused the first read**, three times in two units, each time from a count nobody had made: M1z's size bar 0.9 against a free pool of half the real members (ρ = 0.57); M1aa's "distinct position sets" against a prompt whose pool is used up whole (the positions repeat, the grouping does not), and its ρ bar 0.5 against 0.495 under a random group order (my lean note had the sign wrong), with the code also reading ρ per prompt where the design meant per cell. Each was diagnosed from member counts and equality tests, restated in a numbered revision note before any statistic. Rule (same lesson): **before a structural known answer freezes, count the quantity it bounds on the real inputs** (the free pool against the members, the number of distinct draws, ρ under the actual draw order), the way a numerical one is checked against its rounding scale; the preflight report names the count.
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
@@ -2642,6 +2645,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   removes runs and another sets how many runs a reading needs, list the removal counts (0, 1, 2, …
   per arm) and write down what the reading does at each, before the freeze**.
 
+- 2026-12-13, C5 M1n: the first version of the Gaussian-matched null read D = 0.17 and ρ = 0.58 on a planted series that *was*
+  Gaussian (a fresh Z per state; one resample of a sample covariance at n / d = 3): the planted-null check, run on synthetic clouds
+  before any model, was what found it, and the design was revised before a real output existed. Then a ratio gate (relative
+  error of the null's m₁) refused on the centred cloud, whose m₁ is ≈ 1e-5 by construction, and was amended after being read. Rules:
+  **run the planted null through the whole readout before the thresholds are placed (not only the effect); a gate on a quantity
+  the frame zeroes is absolute, not relative, and says so before the run.**
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
@@ -3824,6 +3834,15 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   could not measure the rule's noise; an order-only pair could. Rules: **a conditional share is quoted
   beside its complement; a one-sided test reports three ways; a separation rule is run on a same-kind
   noise pair before its separations are read.**
+- 2026-12-13, CodeRabbit on #482 (C8′ (s3f)): the rebuild gate named an Adam state's tensors with
+  `named_parameters()`'s order, but the optimiser indexes its state by its own parameter groups (`make_opt`
+  puts the 2-D weights first: 75 of 76 positions differ), so the gate's per-group medians and cosines sat on
+  the wrong groups, and "attention" matched `post_attention_layernorm.weight`. Σ√v was untouched, the
+  corrected medians (MLP 1.017, attention 1.026) are inside the bands, and the gate's verdict stands; neither
+  my read of the code, the planted-values tests nor `/challenge-pr` (which checked the gate's numbers, not
+  its labels) saw it. The tests planted a state *and* the names from the same list. Rule: **an index into an
+  optimiser's state maps to names through `opt.param_groups`, never `named_parameters()`; a test of a
+  grouped statistic plants a state whose groups differ.**
 
 ## 12. Deleted, then needed
 

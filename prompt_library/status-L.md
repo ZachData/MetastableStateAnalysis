@@ -7,6 +7,8 @@
 - **Question:** How many real, held-out prompts does a token-cloud reading (ρ_mid on Tracks A and T, read today on 7 hand-picked v1 prompts) need, drawn from which source by which rule fixed before any model reads them, and pinned how, so that later readings name their exact input?
 - **Inputs:** U2 read T5 U2's six trajectories (`dodecahedron-32m`, `-67m` at 53 steps, `pythia-70m`, `-160m`, `-410m` at 18, `timaeus/gpt-2-small` at 20; 180 checkpoints) on `val` k = 1024 (`library_hash` `47feaa321fa0`), code `4d7962561795`, records `data/library/u2/2026-11-07/`. U1 drew the library from `monology/pile-uncopyrighted` at `3be90335b66f` (`val`, `test` by their LFS sha256) with `EleutherAI/pythia-410m`'s tokenizer at `9879c9b5f8be`; no model read it. U0 read T5 U2's records (`data/trackT/t5u2/2026-10-30/`, the 7 v1 prompts, code `3d425b32db90`) through `prompt_library/sizing_u0.py`, and the Hugging Face API listing of `monology/pile-uncopyrighted` at `3be90335b66f`
 - **Results:**
+  - X11b read 2026-12-13 (CPU, no rule): the library's lower fall against the 7 is its **prose subsets** (0.02–0.21 below the 7 at the largest-gap step); Github and DM Mathematics lie within ≈ 0.1 of the 7, and the 7 sit above the library's median in 6–7 of 7 on every trajectory — `prompt_library/status-L.md` "X11b"
+  - L′ (a) read 2026-12-13 (queue X11; the roadmap's "Library L′" (a)): the library's lower fall against the 7 v1 prompts is **text, not prefix length** (reading each item at the 7's lengths removes −1 to 8 % of the largest gap, all six trajectories), and the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by at most 0.0044 ("length does not matter", all four); no T5 U2 label moves at any prefix of 32 or more tokens — `prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"
   - Closed 2026-11-07 at its exit, in budget (3 units + close-out; writing only at close): a pinned library of 1024 real held-out Pile documents with a sealed 1024-item test split exists and refuses on drift, and T5 U2's six labels stand on it; why it sits below the 7 v1 prompts in the fall (text or length) and a near-duplicate check against the Pile's train split are carried to the roadmap's §5 row "Library L′" — `prompt_library/status-L.md` "The library on one page (closed 2026-11-07)"
   - Re-read 2026-11-07 (U2; Blocked 141 (a), the user's): on 1024 Pile `val` documents of ≥ 512 tokens T5 U2's six labels all stand under its frozen rule (the three scored "spreads", Δ 0.775, 0.762, 0.174; 70m "does not spread", 160m and 410m "spreads"); Δ is larger than on the 7 v1 prompts on every trajectory (by 0.006–0.043), since the library's troughs are lower; every subset with ≥ 32 items gives each trajectory's label; recorded beside T5 U2, not as a correction to it — `prompt_library/status-L.md` "U2, T5 U2's labels on the library (2026-11-07)"
   - Built 2026-11-07 (U1; D1–D5 decided all (a), Blocked 140): 1024 `val` items and a sealed 1024-item `test`, each a single Pile document cut at its 512th GPT-NeoX token, pinned by `prompt_library/library_v1.json` and loadable only through `core/library.py`; a second build reproduced the manifest and texts byte for byte; no subset outside its 99 % band; 42 % of rows meet the length rule (PubMed Abstracts 3 %); 1010 `val` and 1008 `test` items re-tokenize alone to exactly the document's first 512 ids, the other 30 to 511 or 513 (Blocked 141) — `prompt_library/status-L.md` "U1, the build (2026-11-07)"
@@ -16,11 +18,11 @@
 - **Depends on:** none
 - **Feeds:** N
 - **Open threads:**
-  - why the library sits below the 7 in the fall (kind of text, or each item's 511–512 tokens against the 7's 242–512 as Pythia read them in T5 U2, one capped from 562), and how much of a Pythia-against-Dodecahedron difference on it is prefix length: not told apart; carried to `docs/ROADMAP.md` §5 "Library L′" — `prompt_library/status-L.md` "The library on one page (closed 2026-11-07)"
+  - why the library's prose subsets fall more than the 7 (not prefix length: L′ (a); which subsets: X11b, 2026-12-13); not carried: a description, no decision rides on it — `prompt_library/status-L.md` "X11b, which kinds of text carry the gap (2026-12-13)"
 - **After Phase 10:**
-  - L′ (a): T5 U2's re-read with prefix statistics kept, length against text *(forward pass: ≈ 77 min on the 3080, 180 checkpoints)*
+  - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
   - L′ (b): near-duplicate check of `val` and `test` against the Pile's train split, before a registry entry names `test`; clearing an item needs all 30 train shards (335 GB compressed, streamed one at a time), one shard only estimates a rate *(free: CPU hours, no forward pass)*
-- **Reviewed:** 2026-11-08 · body `2b97be00e8`
+- **Reviewed:** 2026-12-13 · body `45ad7ca8f7`
 <!-- /phase-card -->
 
 ## Corrections received
@@ -64,9 +66,8 @@ at close.
 
 **Not established:**
 
-- Why the library sits below the 7 in the fall (up to 0.13): kind of text, or length (511–512
-  tokens against 242–512 as Pythia read the 7 in T5 U2). Nor how much of a Pythia-against-Dodecahedron difference on the library
-  is prefix length. Carried (Parked 1).
+- Why the library sits below the 7 in the fall (up to 0.13): **answered 2026-12-13 (L′ (a)): not prefix length**; which kinds of text do it is open (X11b). How much of a Pythia-against-Dodecahedron difference on the library
+  is prefix length: **answered: none that shows (≤ 0.0044)**.
 - That the library is held out from any model but Pythia (FineWeb is a crawl, `gpt-2-small`'s data
   are unknown; D1), or from Pythia at the level of near-duplicates: val and test were not checked
   against the Pile's train split. Carried (Parked 2).
@@ -311,3 +312,100 @@ on one page (closed 2026-11-07)").
   whole-item statistics, so it costs one re-run (≈ 77 min, prefix statistics kept). It could
   change: whether the library's lower fall is length or text, and how much of a
   Pythia-against-Dodecahedron difference is prefix length.
+
+## L′ (a), length against text (2026-12-13)
+
+Branch `claude/s3f-1212` (PR #482). Queue row X11; nothing Blocked. **Design frozen and pushed before any output**
+(`design-L.md` "L′ (a)", commit `ae584d7c`). Producer `prompt_library/l2p.py` (code `63118e9c97f3`), tests
+`tests/test_l2p.py` (13); records `data/library/l2p/2026-12-13/` (main tree; 180 checkpoints, 3406 s on the RTX 3080,
+`Mets_hdd_storage/l2p/run.sh`). **Input:** `val` k = 1024 (`library_hash` `47feaa321fa0…`), T5 U2's six trajectories at its steps, one item per
+forward pass, float32, eager, TF32 off; ρ and ρ⁻⁰ over the first n tokens for n = the item's full length, the 7's lengths
+(NeoX 465, 242, 512, 446, 286, 482, 467; Dodecahedron 512, 484, 512, 512, 323, 512, 512), a grid 32 … 448 and, for the NeoX models,
+the span Dodecahedron's 512 tokens cover (n_c 75–506, median ≈ 446), from cumulative sums.
+
+**Gate: passes.** K1 (prefix = full reproduces `l2.py`): the 7 texts against T5 U2's records, max 6.7e-16; the first 8
+library items against `l2.py`'s stored records, max 3.0e-15 (bar 1e-6). K2 (causality; the prefix of a long pass against the same tokens fed
+alone): max **1.4e-7** (placed bar 1e-4). K3 (span): n_c ∈ [75, 506] for all 1024 items, each span's last NeoX token ends inside the
+cut and the next ends past it, `32m` and `67m` give the same n_c. K4 (the share's arithmetic, planted shares 0, 0.5, 1 at each trajectory's real G
+and item spreads): 200/200 draws each on all six; **structural, it checks the arithmetic, not the labels' robustness**
+(`tests/test_l2p.py` shows it fails when the item noise is 12× the gap).
+
+**Reading (the placed rules: share of the gap, thresholds ⅓ and ⅔; ΔΔ, ±0.02).**
+
+| trajectory | t\* (largest gap) | gap G (7 − library) | share removed by reading at the 7's lengths (5–95 %) | label |
+|---|---|---|---|---|
+| `dodecahedron-32m` | 65 | 0.131 | 0.013 (0.011–0.014) | **text** |
+| `dodecahedron-67m` | 103 | 0.119 | −0.008 (−0.010 – −0.005) | **text** |
+| `pythia-70m` | 1000 | 0.052 | 0.083 (0.077–0.090) | **text** |
+| `pythia-160m` | 256 | 0.095 | 0.029 (0.024–0.035) | **text** |
+| `pythia-410m` | 256 | 0.106 | 0.026 (0.018–0.031) | **text** |
+| `gpt-2-small` | 500 | 0.096 | 0.007 (0.006–0.024) | **text** |
+
+| NeoX model | Δ full | Δ at the 7's lengths | Δ at the span | ΔΔ = span − full (5–95 %) | label |
+|---|---|---|---|---|---|
+| `pythia-70m` | 0.130 | 0.126 | 0.125 | −0.0044 (−0.0051 – −0.0034) | length does not matter |
+| `pythia-160m` | 0.214 | 0.212 | 0.212 | −0.0021 (−0.0026 – −0.0016) | length does not matter |
+| `pythia-410m` | 0.308 | 0.306 | 0.306 | −0.0018 (−0.0024 – −0.0014) | length does not matter |
+| `gpt-2-small` | 0.174 | 0.176 | 0.175 | +0.0014 (0.0012–0.0016) | length does not matter |
+
+(Dodecahedron: Δ 0.775 and 0.762 at the 7's lengths too.) **Beside, no rule.** ρ⁻⁰ gives the same labels and shares to 0.003. T5 U2's
+label at every grid length 32 … 448 and at the 7's mix is the one at full length, on all six trajectories. Δ against the prefix length n:
+70m 0.069 (32) → 0.109 (128) → 0.128 (448); 160m 0.186 → 0.200 → 0.213; 410m 0.294 → 0.298 → 0.307; `gpt-2-small` 0.186 → 0.179 → 0.175;
+Dodecahedron 0.767 → 0.776 → 0.775 (`-32m`), 0.751 → 0.764 → 0.762 (`-67m`). The gap summed over the steps shrinks by 3–11 % at the 7's
+lengths on the Pythia-tokenised models and does not shrink on Dodecahedron (−2 %). Of the Dodecahedron-against-Pythia Δ difference (0.45–0.65), the span
+removes −0.7 % … +0.2 %.
+
+**What it says.** On 1024 Pile `val` documents the library's lower fall against the 7 v1 prompts is **not prefix length**: reading each library item at the
+7's own lengths removes −1 to 8 % of the gap at its largest step (and 3–11 % of its sum over steps on the Pythia-tokenised models), so the rest
+is text. Reading the Pythia-tokenised models on the span Dodecahedron's 512 tokens cover moves their Δ by at most 0.0044, and none of T5 U2's
+labels moves at any prefix of 32 or more tokens (70m at 32: 0.069, still "does not spread"). So the Dodecahedron-against-Pythia difference on the library is
+a difference of model, not of how much text each read. Tier 1, description.
+
+**Not established.** *Which* feature of the text puts the library below the 7: "text" here means "not the prefix length", and the 7 are seven
+hand-picked texts (their side has no interval; the share is read at one step chosen on the same data, and the gap-sum row beside gives the same answer).
+Whether a short prefix matters below 32 tokens or for other families. Checkpoint-to-checkpoint noise (the bootstraps resample items only).
+
+**Caveats.** The span matches *characters* (NeoX tokens ending inside Dodecahedron's last token), so a Pythia read ends at most one token short of it.
+`trim_offsets` was left as the tokenizers ship (the library builder's cut used it off; the three vocabulary tokens that end in whitespace
+can move n_c by one). K4 cannot fail at these item spreads.
+
+**How to re-run.** `HF_HOME=<HDD_1TB>/mets_data/hf METS_DATA=<main>/data python -m prompt_library.l2p known --out <dir>`, then `run --out <dir>`
+(≈ 57 min), then `read --out <dir>` (≈ 1 min).
+
+**Parked** (done 2026-12-13 as X11b). *Which kinds of text carry the gap:* the library's per-subset ρ_mid series against each of the
+7 prompts (below, "X11b").
+
+## X11b, which kinds of text carry the gap (2026-12-13)
+
+Branch `claude/s3f-1212` (PR #482). From L′ (a)'s Parked. **Design frozen and pushed before any reading** (`design-L.md` "X11b", commit `9518b42f`);
+producer `prompt_library/l2k.py`, tests `tests/test_l2k.py` (4); record `data/library/l2k/2026-12-13/reading.json` (main tree). CPU, about a
+minute, from L′ (a)'s records at n = full and T5 U2's per-prompt records; no new forward pass; **no label and no threshold**. Checks pass: the 7's series rebuilt from the per-prompt records equals T5 U2's to 1e-9 (a known answer), and the subsets pooled equal the library's series (an
+identity: subset sums add to the total, so a sanity check on the labels' coverage, not a known answer; `/challenge-pr` round 7). At t\*, the step L′ (a) picked.
+
+**1. Where the 7 sit among the library's 1024 items** (each prompt's ρ_mid as a percentile of the items' ρ_mid):
+
+| trajectory (t\*) | camus_letranger | hdbscan_code | homer_iliad | latex_monograph | paper_excerpt | sullivan_ballou | wiki_paragraph | above the median |
+|---|---|---|---|---|---|---|---|---|
+| `dodecahedron-32m` (65) | 97 | 96 | 74 | 96 | 69 | 80 | 66 | 7 of 7 |
+| `dodecahedron-67m` (103) | 96 | 87 | 61 | 95 | 63 | 73 | 16 | 6 |
+| `pythia-70m` (1000) | 99 | 81 | 90 | 63 | 87 | 87 | 81 | 7 |
+| `pythia-160m` (256) | 100 | 40 | 91 | 86 | 90 | 92 | 71 | 6 |
+| `pythia-410m` (256) | 100 | 54 | 84 | 92 | 80 | 79 | 71 | 7 |
+| `gpt-2-small` (500) | 99 | 40 | 89 | 83 | 88 | 95 | 78 | 6 |
+
+**2. The gap by subset** (7's ρ_mid − the subset's, at t\*; the eight subsets with ≥ 32 items): the six prose-like subsets (Pile-CC, Wikipedia, USPTO
+Backgrounds, PubMed Central, FreeLaw, StackExchange; 54–351 items) sit **0.02–0.21 below the 7** on every trajectory (e.g. Pile-CC 0.07–0.21,
+Wikipedia 0.05–0.21); **Github** is within −0.10 … +0.04 of the 7 (Pythia-tokenised: 0.02–0.04) and **DM Mathematics** within −0.06 … +0.02 (n = 36).
+
+**3. The nearest subset to each prompt** (smallest largest-gap between the prompt's ρ_mid series and a subset's, per trajectory): the same subset on ≥ 5 of the 6
+trajectories for two prompts only: `paper_excerpt` → USPTO Backgrounds (6 of 6) and `camus_letranger` → DM Mathematics (5 of 6, a distance in series,
+not a match in text). `homer_iliad`, `sullivan_ballou` and `wiki_paragraph` are nearest USPTO Backgrounds on 3–4 of 6; `hdbscan_code` and `latex_monograph` vary.
+
+**What it says.** On every trajectory, at the step of the largest gap, the 7 sit in the upper part of the library's item distribution (six or seven of the 7
+above its median; the French narrative at the 96th–100th percentile on all six), and the library's prose subsets lie 0.02–0.21 below them while its code
+and mathematics subsets lie within about 0.1 of them. So the library's lower fall against the 7 is the prose, not the code or the mathematics, and the 7 do
+not have a stand-in subset: no Pile subset is the nearest on 5 of 6 trajectories for more than two prompts. Tier 1, description.
+
+**Not established.** Why the prose falls more (and why the French narrative is highest): the 7's value is a mean of seven texts, one of them at the top of the
+library on every trajectory; a prompt's percentile is where one text sits. The subsets' bootstrap intervals are in the record, not read here; a subset with 36 items (DM
+Mathematics) has a wide one. One step per trajectory, picked on the same data. **How to re-run:** `METS_DATA=<main>/data python -m prompt_library.l2k read --recs <l2p dir> --out <dir>`.

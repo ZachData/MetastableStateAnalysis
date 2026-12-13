@@ -139,3 +139,116 @@ whitespace after other characters (ids are unchanged; `status-L.md` "U1, the bui
   val document's twin.
 - D5 (a) records the re-read beside T5, so the library can never correct a T5 label on its own.
   (c) would let it, at the price of a subset choice made with the 7's per-prompt Δ in view.
+
+## L′ (a): length or text, and the families' prefix (2026-12-13; frozen before any output)
+
+Queue row X11 (`docs/EXTENDED_STATE.md`), ROADMAP §5 "Library L′" (a); from `/challenge-pr` on #322,
+finding 2. Unblocked: no Blocked item reserves it. Tier 1, description; nothing is registered; the
+library's `val` split only (`test` stays sealed). **Producer `prompt_library/l2p.py`** (a new file;
+`l2.py` and its records are not touched), tests `tests/test_l2p.py`.
+
+**Two questions, both stated before any prefix statistic is read.**
+
+- **Q1 (length or text).** On the library, ρ_mid sits below the 7 v1 prompts in the fall by up to
+  0.10–0.13 (`status-L.md` "U2"). Each item is read at 511–512 tokens, the 7 at 242–512. If each
+  library item is read at the 7's lengths, does the gap close?
+- **Q2 (the families' prefix).** Dodecahedron's BPE cuts every item at 512 of its own tokens, a
+  shorter span of text than Pythia's 511–512 NeoX tokens. Reading the Pythia-tokenised models on
+  that same span, how much does Δ move?
+
+**What is read.** The same six trajectories, the same 180 checkpoints, the same 1024 `val` items
+(`library_hash` pinned in every record), one item per forward pass, float32, eager, TF32 off,
+as `l2.py`. Both families are causal, so ρ over the first n tokens of one pass equals ρ of the
+n-token text read alone (checked, K2). Per item and state, `l2p.py` keeps ρ and ρ⁻⁰ over the first n
+tokens for every n in the **prefix set** and, for the NeoX-tokenised models, at the item's **span
+length**:
+
+- **n = full:** the item's own length (511–512 NeoX; 512 of Dodecahedron's);
+- **the 7's lengths** under the trajectory's tokenizer, each capped at 512 (NeoX 465, 242, 512, 446,
+  286, 482, 467; Dodecahedron 512, 484, 512, 512, 323, 512, 512), and an item shorter than n reads
+  its whole length;
+- **a grid** 32, 64, 128, 192, 256, 320, 384, 448;
+- **the span (NeoX-tokenised models only):** n_c(item) = the number of NeoX tokens whose end offset
+  is ≤ the end offset of the item's 512th Dodecahedron token (`32m` tokenizer; `67m`'s is the same,
+  checked). Probe on the first 64 items: n_c 206–493, median 446.
+
+**Statistics (all on ρ_mid, T5 U2's: the median over the middle states of the item-mean).**
+
+*Q1.* For each trajectory: s7(t) = the 7's ρ_mid series (T5 U2's records); sL(t) = the library at full
+length (this run's n = full, which K1 ties to `l2.py`'s records); sM(t) = the library at the 7's
+lengths: per item, the mean over the 7 lengths of ρ at that prefix, then the item mean. t\* = the step
+of the largest gap s7 − sL on the point estimates; G = the gap there. **If G < 0.03 the trajectory
+reads "no gap to explain"** (placed, not calibrated: below the 0.024 step jitter of
+`status-L.md` "U2"). Otherwise **share = (sM(t\*) − sL(t\*)) / G**, the part of the gap that reading at
+the 7's lengths removes, with an item bootstrap (the same 1000 resamples at both series, `l2.py`'s seed,
+t\* held at the point estimate; the 7 are fixed, so their side has no interval, which is a limit).
+**Label:** "length" if the 5th percentile of share > 0.67; "text" if the 95th < 0.33; "both" if the
+5th ≥ 0.33 and the 95th ≤ 0.67; else "not told apart". The thresholds are placed (thirds), not calibrated.
+
+*Q2.* For each of the four NeoX-tokenised models y: ΔΔ_y = Δ_y(span) − Δ_y(full), T5 U2's Δ on each
+read, with an item bootstrap on the difference (same resamples). **Label:** "length matters" if the
+5th percentile > 0.02 or the 95th < −0.02; "length does not matter" if both lie within ±0.02; else "not
+told apart" (0.02 placed: about the step jitter). Beside, no rule: for each Dodecahedron d, how much of
+Δ_d − Δ_y(full) the span removes, (Δ_y(span) − Δ_y(full)) / (Δ_d − Δ_y(full)); these two families
+differ in model, size and data, so this share is not a decomposition of anything.
+
+*Beside, no rule.* T5 U2's label on every one of the six trajectories at the 7-matched mix, at each
+grid length, and (NeoX) at the span; Δ and its item bootstrap on each; ρ⁻⁰ for all of it.
+
+**Gate, before any share is read** (a miss is a code defect fixed in the same unit, or a stop):
+- **K1, prefix = full reproduces `l2.py`:** the 7 v1 texts through `l2p.py` at 410m 0, 4000 and `-32m`
+  1, 9536 against T5 U2's records (every per-prompt ρ and ρ⁻⁰, token counts), and the first 8 library
+  items at the same cells against `l2.py`'s stored records, both ≤ 1e-6 (`l2.py`'s bar).
+- **K2, causality:** for the 7 texts and 3 library items at the same four cells, ρ and ρ⁻⁰ from the
+  prefix of a long pass at n = 64, 242 (≤ the text's length) and the item's span equal the same
+  tokens fed alone as an n-token input, ≤ 1e-4 (placed: 200 times below the 0.02 the labels turn on;
+  float32 matmuls at two lengths differ in the last bits). **The observed maximum is quoted.**
+- **K3, the span:** n_c ∈ [10, 512] for all 1024 items; its NeoX tokens end at or before the cut and
+  the next one past it; `32m` and `67m` give the same n_c.
+- **K4, the share's arithmetic, planted** (structural: it checks the arithmetic, not robustness to
+  other noise, `LESSONS.md` 4 and 6): synthetic items at the real design points (k = 1024 items, the
+  trajectory's real steps, s = the item SD of (matched − full) ρ_mid at t\* on the real records), a
+  planted true share of 0, 0.5 and 1 at the real G: the label must read "text", "both", "length"
+  in ≥ 90 % of 200 draws each.
+
+**Cost.** ≈ 77 min on the RTX 3080 (the forward passes `l2.py` made; prefix statistics come from
+cumulative sums on the GPU, one pass per state). Records: `data/library/l2p/2026-12-13/` (main tree).
+
+**What would change a decision:** whether the library's lower fall against the 7 is text or length
+(whether a later reader may use the 7's values as a stand-in for the library's); how much of a
+Pythia-against-Dodecahedron difference on the library is prefix length (whether a family comparison on
+it needs the span).
+
+**Design preflight.** `tools.design_preflight` takes a detection rule's nulls, a trained population and
+a planted control at three doses; this unit has no detection rule (its shares are descriptions) and no
+null population, so the report does not apply. K4's planted control at three shares is the nearest check.
+Not run; the user's to require otherwise.
+
+**Worth challenging.** (1) Q1's share is read at one step (t\*), the step of the largest gap, picked from
+the same data; the beside Δ at every length shows whether the answer depends on that step. (2) The 7 are
+7 texts of one author's choosing, so "the 7's lengths" is 7 numbers; a share near 0 or 1 may reflect which
+lengths they are. (3) The span matches *text*, not tokens: NeoX tokens ending inside the cut, so a Pythia
+read ends at most one token short of Dodecahedron's last character. (4) Dodecahedron models have no
+span reading (they are cut at 512 of their own already).
+
+## X11b: which kinds of text carry the gap (2026-12-13; frozen before any reading; descriptive, no rule)
+
+Queue row X11b, from L′ (a)'s Parked: L′ (a) read the library's lower fall against the 7 as **text, not prefix
+length** (`status-L.md` "L′ (a)"). This reads *which* text, from L′ (a)'s own records at n = full, with no new forward
+pass. **No label and no threshold**: three tables. Producer `prompt_library/l2k.py`, CPU, about a minute.
+
+For each of the six trajectories, at **t\*, the step L′ (a) picked** (`reading.json`, not re-chosen):
+
+1. **Where the 7 sit in the library's item distribution.** Each prompt's ρ_mid (the median over the middle states of
+   its ρ, T5 U2's per-prompt records) as a percentile of the 1024 items' ρ_mid (the same functional per item). Reported:
+   the seven percentiles and how many of the 7 lie above the library's median.
+2. **The gap by subset.** s7(t\*) − s_sub(t\*) for each Pile subset with ≥ 32 items (`SUBSET_MIN`), with an item bootstrap
+   (5th–95th, the 1000 resamples of L′ (a)); the whole library's gap beside.
+3. **The nearest subset to each prompt.** For each prompt and subset, d = the largest |ρ_mid,p(t) − s_sub(t)| over the
+   trajectory's steps (s_sub: the subset's item mean, then the median over the middle states); the nearest subset per
+   prompt and trajectory, and whether it is the same on ≥ 5 of the 6 trajectories.
+
+**Known answers (before any table is read; refused otherwise).** K1: the subsets pooled give L′ (a)'s full-length library
+series s_L to ≤ 1e-12. K2: the 7's series rebuilt from the per-prompt records equals T5 U2's `reading.json` series to ≤ 1e-9.
+**Limits.** The 7 are seven texts: a percentile among 1024 items says where one text sits, not what a population of such
+texts would do. A subset with 36 items (DM Mathematics) has a wide interval. "Nearest" is a distance in series, not in text.
