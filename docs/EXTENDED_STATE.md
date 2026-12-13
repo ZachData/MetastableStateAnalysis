@@ -68,7 +68,8 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X8 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 1 (a), the late-overshoot control** (R_late "early", tier 1: BKL has no transient at any gated τ at 77–92 % of B_K↑'s increment; late against a little smaller not separated). Carried on as (h)–(p⁗) | | | | `trackC_writeup/status-C.md` "C8′ (a)+(b) on one page" |
 | X9 | **C8′ (c)**: where λ_P's top eigenvector lives; the settled 2–3× | | ≈ 1 GPU-h on six saved states | tier 1 at most | ROADMAP §8 C8′ (c) |
 | X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
-| X11 | **Library L′ (a)**: T5 U2's re-read with prefix statistics kept, each item at the 7 v1 prompts' lengths | whether the library's lower fall against the 7 is text, and how much of a family difference is prefix length | ≈ 77 min on the 3080 | | ROADMAP §5 "Library L′" |
+| X11 | **Done 2026-12-13: Library L′ (a)**: the library's lower fall against the 7 is **text, not prefix length** (−1 to 8 % of the gap at the 7's lengths); the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by ≤ 0.0044 | | | | `prompt_library/status-L.md` "L′ (a)" |
+| X11b | **Which kinds of text carry the library's gap against the 7** (from L′ (a)'s Parked): the library's per-subset ρ_mid series against each of the 7 prompts, from L′ (a)'s records | which library subset stands in for a v1 prompt; whether the 7's values may stand for the library | CPU, minutes | nothing; a new (descriptive) design | `status-L.md` "L′ (a)" |
 | X12 | **Registry outcome column**: an `outcome` field (held / does not hold / falsifier met) and a column in `claims/EXPERIMENTS.md` | how the paper and a reader cite the 52 registered entries | small; a schema change | the user's schema decision; before the paper cites the entries | ROADMAP §5 "Registry outcome column" |
 
 ## 3 · Later, unscheduled
@@ -89,7 +90,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | W1 | `trackC_writeup/paper/` §4.1: "the mean's term carries the drops" should say "at β = 1" until X2 reads other seeds | the user's (the paper is theirs; C5 M1 did not edit it) |
 | W2 | The Overleaf zip into the main tree (Blocked 215) | the user |
 | W3 | Post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`, Blocked 12); outreach and the PhD list (memory notes, ROADMAP C7 (i)) | the user |
-| W4 | **Done 2026-12-12.** Explainer page "How eigenvalues move tokens" (https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC): section 0's series figure now says it is a toy, not data, and which numbers are real. Re-edit when X2 reads the other seeds | Claude |
+| W4 | **Done 2026-12-12.** Explainer page "How eigenvalues move tokens" (https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC): section 0's series figure now says it is a toy, not data, and which numbers are real. **Re-edited 2026-12-13** (X2, C5 M1x read the ten seeds: the shares and the "β = 1 only" reading are on the page now; https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC) | Claude |
 
 ## 5 · Waiting on the user (older open decisions, moved out of `STATE.md` 2026-12-12, verbatim)
 

@@ -111,3 +111,39 @@ def test_known_gate_refuses_other_code(tmp_path):
     p.write_text('{"pass": true, "code": "aaa"}')
     assert l2p.gate(p, "bbb")["pass"] is False and l2p.gate(p, "aaa")["pass"] is True
     assert l2p.gate(tmp_path / "nope.json", "aaa")["pass"] is False
+
+
+def _fake_recs(g, n_items=60):
+    """Two tiny trajectories as `collect` would give them: (steps, items, states, prefixes)."""
+    steps = [0, 1, 2, 3]
+    out = {}
+    for name, tk in (("pythia-70m", "neox"), ("dodecahedron-32m", "32m"), ("pythia-160m", "neox"),
+                     ("pythia-410m", "neox"), ("gpt-2-small", "neox"), ("dodecahedron-67m", "67m")):
+        pset = l2p.prefix_set_of([300, 200, 512, 400, 250, 480, 450])
+        P = len(pset)
+        base = np.array([0.8, 0.5, 0.3, 0.6])[:, None, None, None]          # a fall in the middle states
+        short = (np.arange(P) < pset.index(512))[None, None, None, :] * 0.05  # shorter prefixes read higher
+        rho = base + short + g.normal(0, 0.01, (4, n_items, 5, P))
+        r = {"steps": steps, "prefix_set": pset, "seven_lengths": [300, 200, 512, 400, 250, 480, 450],
+             "tokenizer": tk, "n_tokens": np.full((4, n_items), 512), "rho": rho, "rho_no0": rho - 0.01}
+        if tk == "neox":
+            bump = np.array([0.05, 0, 0, 0])[:, None, None]                       # the span reads higher at the first step only
+            r["rho_span"], r["rho_no0_span"] = rho[..., pset.index(512)] + bump, rho[..., pset.index(512)] + bump
+        out[name] = r
+    return out
+
+
+def test_reading_and_k4_run_on_fake_records():
+    g = np.random.default_rng(0)
+    recs = _fake_recs(g)
+    u2 = {n: {"series": {"rho_mid": [0.8, 0.5, 0.3, 0.6], "rho_mid_no0": [0.8, 0.5, 0.3, 0.6]}} for n in recs}
+    res = l2p.reading(recs, u2)
+    for n, v in res.items():
+        assert v["q1"]["G"] == pytest.approx(0.8 - l2p.t5c.mid_series(recs[n]["rho"][..., recs[n]["prefix_set"].index(512)])[0], abs=1e-9) \
+            or v["q1"]["share"] is not None or v["q1"]["label"] == "no gap to explain"
+    q = res["pythia-70m"]["q2"]
+    assert q["dd"] == pytest.approx(0.05, abs=0.01) and q["label"] == "length matters"
+    assert res["dodecahedron-32m"]["q2"] is None
+    assert "family_share_beside" in res["pythia-70m"]
+    C = l2p.boot_counts(60, np.random.default_rng(1), 100)
+    assert isinstance(l2p.k4(res, recs, C, u2)["pass"], bool)

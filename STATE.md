@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 10:32 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v, M1w and M1y closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 15:52 (your "continue … 6hrs", 2nd run, 14:28–20:28: Library L′ (a) closed; PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 10:32). **Closed 12-13** (PR #482): **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs; identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
+| Active | Nothing running (12-13 15:50). **Closed 12-13** (PR #482): **Library L′ (a)**: the library sits below the 7 for their text, not their length; the span moves Δ ≤ 0.0044 (§3.148). **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs; identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
-| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); Library L′ (a), X11) |
+| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); X11b) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -35,7 +35,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
-- 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).** Read 13:52: as stated.
+- 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).**
 - 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
 - 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) read 12-13: "graded", 0.19 of E's excess, XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
 

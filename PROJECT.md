@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.148 The prompt library sits below the 7 v1 prompts because of their text, not their length; Dodecahedron's shorter span does not move the Pythia-tokenised models (2026-12-13)
+
+**`prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"** holds the numbers. Tier 1, description; frozen design (`prompt_library/design-L.md` "L′ (a)", pushed before any output); T5 U2's six trajectories (180 checkpoints) on the library's `val` split (1024 items) with ρ_mid kept at every prefix length, 57 min on the GPU. Reading each item at the 7 prompts' own lengths removes −1 % to 8 % of the gap between the 7 and the library at its largest step, on all six trajectories ("text"); reading the Pythia-tokenised models on the span Dodecahedron's 512 tokens cover moves their Δ by at most 0.0044 ("length does not matter"); no T5 U2 label moves at any prefix of 32 or more tokens. So a Dodecahedron-against-Pythia difference on the library is a difference of model, not of how much text each read, and a library reader may drop the span reading (the convention in `docs/battery_consumers.md` stays, since it costs nothing to keep). Not shown: which kinds of text put the library below the 7 (parked, X11b), or short prefixes below 32 tokens.
+
+---
+
 ## 3.147 Track C's C5 M1ae closed: the raw break's drops are MLP-written at 1000 and not additive at 512; the centred drops are early and attention-written (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1ae on one page"** holds the numbers. Tier 1, description (a one-layer counterfactual split of ΔE_β into the attention alone, the MLP alone and their interaction; no patch); frozen design; 410m weight seeds 0, 1, 4, steps 512 and 1000, raw and centred, β 1 and 3.5. All known answers pass on the first read (E equals C5 M1x's; reconstruction 1.2e-7). **Raw:** at 1000 the MLP carries the drops (median share 0.8–1.15, mostly 0-indexed layers 6–11); at 512 attention and MLP each move E by about the whole fall and partly cancel (interaction −0.2 … −0.4), the typical drop attention-led by the median, the larger ones MLP-led by weight. **Centred:** the drops are early (53–94 % at t ≤ 6) and attention-written, the layers and sublayer of §3.146's patch that removed them. Does not show causality for the raw drops.
