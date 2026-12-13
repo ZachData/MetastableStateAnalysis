@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 9 | 262 | 3.138 Track C's C5 M1u closed: identical tokens part within the first six layers, and more so as training proceeds (2026-12-13) |
+| 3168 | 9 | 286 | 3.138 Track C's C5 M1u closed: identical tokens part within the first six layers, and more so as training proceeds (2026-12-13) |
 | 3177 | 8 | 204 | 3.137 Track C's C5 M1t closed: M1l's pair split on pythia-70m and 160m reads "repeated tokens" everywhere (2026-12-13) |
 | 3185 | 9 | 235 | 3.136 Track C's C5 M1s closed: the C5 chain on pythia-160m and pythia-70m (2026-12-13) |
 | 3194 | 6 | 228 | 3.135 Track C's C5 M1e closed: the dedup residual falls when the full cloud's centring is kept (2026-12-13) |

@@ -34,3 +34,14 @@ def test_cell_reads_a_planted_parting():
     c = u.cell(M, 0, 512, "raw")
     assert c["U2"]["rho"] < -0.9 and c["U2"]["label"].startswith("farther")
     assert c["parting_state"] is not None and c["U2"]["terciles_final_median"][0] > c["U2"]["terciles_final_median"][2]
+
+
+def test_partial_spearman_removes_a_shared_cause():
+    from trackC_writeup import c5_m1u_beside as b
+    rng = np.random.default_rng(1)
+    z = rng.normal(size=500)
+    x = z + 0.3 * rng.normal(size=500)
+    y = z + 0.3 * rng.normal(size=500)
+    assert np.corrcoef(x, y)[0, 1] > 0.8 and abs(b.partial_spearman(x, y, z)) < 0.15
+    w = rng.normal(size=500)
+    assert b.partial_spearman(w + z, w - z, z) > 0.4          # unrelated to z once it is removed: w with w
