@@ -56,3 +56,24 @@ def test_optimiser_names_follow_the_param_groups_not_named_parameters():
     assert n_dec == 4 and all(n.endswith(".weight") and "layernorm" not in n for n in nm[:n_dec])   # decayed group first
     assert b.group_of_name("gpt_neox.layers.1.post_attention_layernorm.weight") != "attn"
     assert b.group_of_name("gpt_neox.layers.1.attention.dense.weight") == "attn"
+
+
+def test_the_frozen_train_gate_labels_by_the_names_it_is_given_so_a_reuse_must_pass_optimizer_names():
+    """`c8ps3f_train.gate_of` is frozen (its bytes are hashed in the run's meta) and labels a state index through the `names`
+    list it is handed. `gate()` hands it `named_parameters()`'s order, which is not the optimiser's index order: the two
+    labellings differ here, so a second foreign state (SEED_F 4) that reuses `gate_of` must pass `b.optimizer_names(model, opt)`
+    (`/challenge-pr` round 7, finding 3; the s3f verdict survives the correction, status-C "C8′ (s3f)")."""
+    nn = torch.nn
+    from trackC_writeup import c4_train as ct
+    from trackC_writeup import c8ps3f_train as tf
+
+    def block():
+        return nn.ModuleDict({"input_layernorm": nn.LayerNorm(4), "attention": nn.ModuleDict({"dense": nn.Linear(4, 4)}),
+                              "post_attention_layernorm": nn.LayerNorm(4), "mlp": nn.ModuleDict({"dense_h_to_4h": nn.Linear(4, 8)})})
+    model = nn.ModuleDict({"gpt_neox": nn.ModuleDict({"layers": nn.ModuleList([block(), block()])})})
+    opt = ct.make_opt(model)
+    plain = [n for n, _ in model.named_parameters()]
+    right = b.optimizer_names(model, opt)
+    wrong_labels = [tf._group(i, plain) for i in range(len(plain))]
+    right_labels = [tf._group(i, right) for i in range(len(plain))]
+    assert wrong_labels != right_labels and sum(x != y for x, y in zip(wrong_labels, right_labels)) >= 4

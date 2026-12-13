@@ -145,3 +145,7 @@ The text below is the 2026-12-12 14:30 state, kept as written.
   `c8ps3f_train.py`**: its hash is in every run's resume state and `meta.json`.
 - **Then the Stop protocol:** a `status-C.md` section and row, `STATE`, `cost_log` row, PR with "Worth
   challenging", `/challenge-pr`.
+
+## Note after the run (2026-12-13, `/challenge-pr` round 7, finding 5)
+
+The calibration sentence above ("in the tests and the reader's checks") was done in the reader's checks on the real records (`read()` reproduces (p)'s 5.00 and (p″)'s 0.086); the tests cover the rule's arithmetic only (planted R_f, CI corners, the failed-check refusal, the table). `c8ps3f_beside.py` is outside `code_sha()`; its record names it by file name.
