@@ -34,3 +34,25 @@ def test_unrelated_m_has_low_cosine_and_mismatched_params_refuse():
     assert abs(r["dir_cos"]) < 0.1 and r["sqrt_v_corr"] == pytest.approx(1.0)
     with pytest.raises(ValueError):
         b.compare({0: {}}, {1: {}}, lambda i: "x")
+
+
+def test_optimiser_names_follow_the_param_groups_not_named_parameters():
+    """The optimiser's state index is its `param_groups` order (2-D weights first), not `named_parameters()`'s: the mapping
+    the s3f gate got wrong (`c8ps3f_train.py` names via `named_parameters()`); `/challenge-pr` on #482, finding 2.
+    A hand-built module with GPT-NeoX's parameter names (the tests' transformers is a stub), through the repo's own `make_opt`."""
+    nn = torch.nn
+    from trackC_writeup import c4_train as ct
+
+    def block():
+        return nn.ModuleDict({"input_layernorm": nn.LayerNorm(4), "attention": nn.ModuleDict({"dense": nn.Linear(4, 4)}),
+                              "post_attention_layernorm": nn.LayerNorm(4), "mlp": nn.ModuleDict({"dense_h_to_4h": nn.Linear(4, 8)})})
+    model = nn.ModuleDict({"gpt_neox": nn.ModuleDict({"layers": nn.ModuleList([block(), block()])})})
+    opt = ct.make_opt(model)
+    nm = b.optimizer_names(model, opt)
+    plain = [n for n, _ in model.named_parameters()]
+    assert len(plain) == 16 and sorted(nm) == sorted(plain) and len(set(nm)) == len(nm)
+    assert nm != plain and sum(x != y for x, y in zip(nm, plain)) > len(plain) // 2
+    n_dec = len(opt.param_groups[0]["params"])
+    assert n_dec == 4 and all(n.endswith(".weight") and "layernorm" not in n for n in nm[:n_dec])   # decayed group first
+    assert b.group_of_name("gpt_neox.layers.1.post_attention_layernorm.weight") != "attn"
+    assert b.group_of_name("gpt_neox.layers.1.attention.dense.weight") == "attn"

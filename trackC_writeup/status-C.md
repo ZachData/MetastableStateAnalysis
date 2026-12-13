@@ -107,7 +107,7 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c) and (s1′d) 2026-12-08: a same-recipe re-run of each early arm, patched, repeats every difference between the doses' homes ("the dose's" twice; the re-runs differ by GPU nondeterminism only) ("C8′ (s1′c) on one page", "C8′ (s1′d) on one page"); (warm) 2026-12-08: BKO, the normal-warmup continuation, sits above the twin B_K, so an excess over B_K is not specific to a kick ("C8′ (warm) on one page"); (s1′e) 2026-12-08: on a second data order (R, a new 1.58 arm) 10 of the 11 group differences repeat, "the dose's on both orders", dose and excess size not separated ("C8′ (s1′e) on one page"); (warm′) run at (warm)'s close ("C8′ (warm) on one page"); (s1′f) 2026-12-08–09: closed at its gate, "not size-matched" (1.58 over 8 updates gave S 2.41, above the gate; its rule allowed no second arm; no homes read) ("C8′ (s1′f) on one page"); (s1′g) 2026-12-09: closed at its gate, "not size-matched" (1.58 over 4 updates gave S 0.18) ("C8′ (s1′g) on one page"); (s1′h) 2026-12-09: the window curve, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on between 5 and 6, none size-matched ("C8′ (s1′h) on one page"); (s2⁸) 2026-12-09: between the readings (five high-rate updates with the fifth at 262 give S 0.78, w5 0.32, w6 1.63; both pure readings excluded; the frozen rule's "the count" is the midpoint's convention; the loss staying up at 263 does not carry the excess) ("C8′ (s2⁸) on one page"); (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-13 · body `c5432f0271`
+- **Reviewed:** 2026-12-13 · body `80873009c0`
 <!-- /phase-card -->
 
 ## Units
@@ -473,8 +473,12 @@ becoming less alike with depth**, not tokens coming together. It has not been sh
 decomposition is a partition of the drop, the repeated-id pairs are a large share of the *cosines near 1* by construction, and a cloud
 without repeated tokens is not read here.
 
-**Not established, by design:** a cloud without repeated ids (the control that would say whether the centred event, the centred
-count's date 1000 and the break survive without them: **X3c**), which token ids, any cause, other prompts than the 7 v1 ones (which were
+**Not reconciled with C5 M1d (read the same day; added after `/challenge-pr` on #482):** M1l's decomposition says the same-id class carries 1.02–1.04 of
+the *full* cloud's centred k ≥ 3 drop with every other class netting ≈ 0; M1d's cloud with each id kept once still shows 0.12–0.18 of E_D at 1000 (0.82–0.91 on the full
+cloud). Those are two different readouts (a split of one cloud's drop over its pairs, and the Gaussian-matched excess of a re-centred, smaller cloud with different drops: 17–25 per
+cell against 54–78), and the arithmetic of the first does not give the second; the pair decomposition on the dedup rows (**X3d**) is the direct check. Until it is read, "carried by same-id pairs" means *most*, and the headline is M1d's "most but not all".
+
+**Not established, by design:** a cloud without repeated ids (read by C5 M1d, which found the raw break survives it and the centred events mostly do not), which token ids, any cause, other prompts than the 7 v1 ones (which were
 chosen by hand and include code and LaTeX with many repeats), other seeds, β ≠ 3.5, other models. The raw frame's label is beside. The bars
 0.25 / 0.5 / 0.10 are placed from planted clouds. **Re-run:** `python -m trackC_writeup.c5_m1l run --out <dir> --seeds …`, then `read
 --out <dir>`. **Parked** (discovery; followed as X3c in the same session if it opens): (i) **a deduplicated cloud** (one token per id) through
@@ -519,7 +523,8 @@ At 1000 the raw β 3.5 excess is +0.04 to +0.09 (still "second order"); at β 5,
 single cells). (2) **On the centred cloud it is not**: the matched Gaussian does not reproduce the drop at all (ρ −0.3 to −0.4 at 512,
 the sign wrong; 0.04–0.13 at 1000 against the surrogate's 0.83), and the cloud's drop is entirely in terms of order ≥ 3
 (E_D 0.82–1.36). So "the finer structure moving together" that C5 M1 named at the heads' β is, in the raw cloud, the common
-direction with its covariance; the part that is not second-order shows only once the token mean is removed. (3) Same sign on all three seeds
+direction with its covariance; the part that is not second-order shows only once the token mean is removed.
+**Superseded in its mechanism by C5 M1l / M1d (2026-12-13):** that part is carried by pairs of tokens with the same token id *parting* (not tokens moving together), and drops by 0.82–0.91 → 0.12–0.18 when each id is kept once; the E_D ≥ 0.2 above is a Gaussian's failure on exactly repeated points as much as a finding about structure. (3) Same sign on all three seeds
 (including the PolyPythias outlier, seed 4).
 
 **Not established, by design:** which tokens or directions carry the centred excess, any cause (the null is a statistic's baseline, not a
@@ -571,7 +576,7 @@ mean's term carries 0.38–0.47 of a drop, the k = 2 term about 0.32 and the k �
 seeds in each. "The mean's term carries most of a drop" is a β = 1 statement on 410m (0.79–0.83 on every seed); the paper's §4
 states it at β = 1 and its wording holds. (2) The break's date (512) does not depend on β on this model's ten seeds (β 1 differs on two). (3) The
 centred cloud has no mean term, and at the heads' β its drops are carried by the k ≥ 3 terms (median share 1.17 at 512 and 0.84 at 1000 at β 3.5),
-with the second moment rising against them at 512: the finer structure moving together, not the second moment. (4) The LN1
+with the second moment rising against them at 512: the finer structure moving together, not the second moment (**superseded in its mechanism by C5 M1l / M1d, 2026-12-13: the centred k ≥ 3 drop is pairs of same-id tokens parting; see those sections**). (4) The LN1
 frame, the one the heads' β = 3.5 was measured in, reads the same as the raw cloud.
 
 **Not established, by design:** what the k ≥ 3 pile is (the series is exact; it is not a remainder, and a finite-n cloud has one
@@ -590,8 +595,9 @@ plus ≈ 20 GPU-min; decides whether "finer structure moving together" is struct
 05:16–05:24; reader code `362046ed4c9b`; record `data/trackC/c8p/2026-12-12-s3f/read.json` sha256 `4ec7d2029921`).
 Design `design-C8ps3f.md` (232 (a), taken as recommended, the user to confirm), pushed before any update. Tier 1, causal,
 one foreign state (F256: A0 rebuilt on order seed 3, 256 updates), one order for the arms, one factor.
-**Checks pass:** the rebuild's matched-state gate (Σ√v 1.015, group medians MLP 1.016 / attention 1.021, loss
-difference 0.004; beside: m cosine with A0's 0.45 / 0.41 by group, ‖w256_F − w256_A0‖ / ‖w256_A0 − init‖ 0.118);
+**Checks pass:** the rebuild's matched-state gate (Σ√v 1.015, group medians **MLP 1.017 / attention 1.026** with the optimiser's
+own parameter order (the gate printed 1.016 / 1.021 on the wrong groups; "Correction to the gate's labels" below), loss
+difference 0.004; beside, corrected: m's carried-direction cosine with A0's 0.38 / 0.61 (MLP / attention), ‖w256_F − w256_A0‖ / ‖w256_A0 − init‖ 0.118);
 both arms' swaps bit-equal (weights and 152 m, v tensors, step 256); the calibration reproduces (p)'s and (p″)'s
 pinned per-item S exactly.
 
@@ -611,12 +617,13 @@ XF0's 0.04 / 0.04 / 0.03 / 0.05; 39 % of items above 0. Window loss: XF 7.27 aga
 0.85, XA's 0.54), pre-clip ‖g‖ 3.6 against 4.1 (E 3.7, XA 3.3), so the loss spike is kept at ≈ 0.9 of E's while the
 count is 0.19.
 
-**What it says (description).** The counted excess needs A0's own state; the loss overshoot does not.
-This matched foreign state lets 0.19 of E's excess through, about twice what the later 288 state did (XF − XA +0.51
+**What it says (description).** The counted excess is cut to 0.19 of E's by this matched foreign state (one state, one order);
+the loss overshoot is not. This state lets 0.19 of E's excess through, about twice what the later 288 state did (XF − XA +0.51
 [0.34, 0.70], CI over items only), and its CI excludes both XA's value and the "keeps" bar. But XF's loss excursion
 in the window is ≈ 0.9 of E's (0.77 against 0.85) and after the window it is a little larger than E's (rise 0.31
 against 0.27 over 273–288), so S and the loss disagree about whether the foreign state "damps": what it removes is
-the *count* of falls, not the instability. The lean ("graded" 35 %, "keeps" 35 %, "damps" 30 %) was a three-way split;
+the *count* of falls, not the loss excursion (a post hoc reading beside the frozen rule, whose statistic is S: S and the loss do not track each
+other across the three arms, S 5.00 / 0.97 / 0.46 against window rises 0.85 / 0.77 / 0.54). "XF − XA" is confounded (XA's state is later, 288, and was built on the rows XA replays), so it is a description, not a test. The lean ("graded" 35 %, "keeps" 35 %, "damps" 30 %) was a three-way split;
 "graded" is where it landed, and 0.19 sits nearer "damps" (0.10) than "keeps" (0.50) on the bars' own scale.
 "Robust" means robust to resampling items only (every CI corner gives the label); run noise on these arms is unmeasured.
 
@@ -635,8 +642,9 @@ cosines were on the wrong groups, and "attention" included `post_attention_layer
 stands. Corrected, the group medians of the √v ratio are MLP 1.017, attention 1.026 (inside [0.8, 1.25]; XA's state: MLP 1.013,
 attention 1.094, other 1.19), so **the gate's verdict stands**; the m cosines the gate printed as "0.45 / 0.41 (MLP / attention)"
 belong to other groups, and the corrected ones are in the table above's source (`beside_state.json`). The trainer is not
-edited (its hash is in every run's `meta.json`); `c8ps3f_beside.optimiser_names` is the corrected mapping. (s3v)'s design quotes
-per-group √v medians for XA's state (1.04 MLP, 1.16 attention); if they used the same mapping they carry the same error (parked).
+edited (its hash is in every run's `meta.json`, and `read.json`'s `rebuild.gate` still holds the gate's own printed labels);
+`c8ps3f_beside.optimizer_names` is the corrected mapping, guarded by a test against the real model's optimiser. (s3v)'s quoted per-group
+medians are not affected (they are name-keyed; Parked (ii)).
 
 **Also from the review, written beside** (`beside_state.json` "omitted_from_the_read"; the reader did not write them): S(XF − BK_3)
 0.92 [0.71, 1.15]; the share of items with a positive count at τ 1e-4 (3e-4), XF against XF0 at states 288 / 304 / 320 / 352:
@@ -657,10 +665,11 @@ trainer's hash is in every run's `meta.json`; do not edit it).
 **Parked:** (i) **a second foreign state** (SEED_F 4; 1.9 GPU-h to rebuild + 1.5 for the arms): why: "graded" is the
 case where a second order matters (design, Worth challenging 3); cost ≈ 3.4 GPU-h; could change whether 0.19 is the
 foreign state's value or a floor (decides whether "any foreign state damps ≈ 80 %" is a statement or one draw);
-(ii) (s3v)'s design quotes per-group √v medians for XA's state (1.04 MLP, 1.16 attention, 1.28 other); recomputed here with
-the optimiser's own order they are 1.013 / 1.094 / 1.19 (the same ratio, groups mapped right), so the quoted ones probably carry the
-mislabel too (not checked against the design's own code), and s3f's bands [0.8, 1.25], "placed from XA's own ratios", were placed from them; XA's attention and other
-medians are inside the band either way, so no run's validity moves (`design-C8ps3v.md` is not edited);
+(ii) (**checked 2026-12-13 after `/challenge-pr`, closed**) (s3v)'s design quotes per-group √v medians for XA's twin (1.04 MLP, 1.16 attention,
+1.28 embeddings and final norm; √v288/√v256 of (s2)'s twin). They come from `c8_train.save_v`, which keys each tensor by its parameter *name*
+(`opt.state.get(param)`), not by the optimiser's index, so **they do not carry the mislabel**: recomputed from `c8p/s2/T/moments` by name, the median over tensors of
+the elementwise median of √v288/√v256 is MLP 1.04, attention 1.16, other 1.17 (the quote's 1.28 is the embeddings and final norm alone). s3f's bands were placed
+from numbers that are right;
 (iii) the reader's `S3V_READ` pin compares two values inside one file, not a digest (CodeRabbit on #482; why: the design says "pinned"; cost: a code edit that moves `read.json`'s code hash, so a re-read; decides nothing); (iv) `tools/state_slim.py verify` reports an item moved verbatim into `docs/EXTENDED_STATE.md` as lost (CodeRabbit on #482; the user's 12-12 move; cost: small; decides nothing); (v) **232 (b), m against v**, now nearer informative: XF's loss rises but its count does not, so which of m, v
 carries the damping is the next thing the pairing leaves open.
 

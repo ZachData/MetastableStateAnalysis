@@ -135,8 +135,9 @@ The text below is the 2026-12-12 14:30 state, kept as written.
 ### Before the close (2026-12-12 14:30; moved here from STATE)
 
 - **Done:** F256 (A0 rebuilt on order seed 3, 256 updates, 1.9 GPU-h); its matched-state gate **passed**
-  (Σ√v ratio 1.015, group medians MLP 1.016 / attention 1.021, loss difference 0.004; beside: m cosine with
-  A0's 0.45 / 0.41 by group, ‖w256_F − w256_A0‖ / ‖w256_A0 − init‖ 0.118); XF_3 trained 256 → 352 (43 min).
+  (Σ√v ratio 1.015, group medians **MLP 1.017 / attention 1.026** (the gate printed 1.016 / 1.021 on the wrong groups: `status-C.md`
+  "Correction to the gate's labels"), loss difference 0.004; beside, corrected: carried-direction cosine with A0's 0.38 / 0.61 by group,
+  ‖w256_F − w256_A0‖ / ‖w256_A0 − init‖ 0.118); XF_3 trained 256 → 352 (43 min).
 - **Stopped by the user's shutdown:** XF0_3 at update 345 of 352; `resume.pt` at 336 (saves 280, 288, 304,
   320, 336 on disk). Nothing has been recorded or read.
 - **To finish:** `Mets_hdd_storage/c8p/s3f_resume.sh` (resumes XF0_3, ≈ 5 min; `check-rebuild`; records for

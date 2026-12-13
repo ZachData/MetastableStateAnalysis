@@ -3182,9 +3182,9 @@ splits exactly over pairs, so a drop's share by class is a sum, not a fit. On th
 and at 1000, **pairs of tokens with the same token id carry 1.02–1.04 of the drop on every seed** (the matched Gaussian 0.02); the
 first token, a few tokens, and tight pairs of different tokens carry about nothing. Identical tokens have identical embeddings at layer
 0 and part as context accumulates; high powers of cosines near 1 are what the k ≥ 3 terms weigh. So the "finer structure" of the
-centred energy's drops is, on these prompts, repeated tokens becoming less alike, not tokens coming together; on the raw cloud the
+centred energy's drops is, on these prompts, to a large share repeated tokens becoming less alike, not tokens coming together (C5 M1d leaves 0.12–0.18 of E_D after dedup; the two are not yet reconciled, X3d); on the raw cloud the
 same-id share is 0.16–0.31 at 512 and 0.34–0.53 at 1000. Whether the centred count's date and the break survive without repeated ids is
-not read here (the deduplicated control, X3c).
+not read here (C5 M1d, §3.133, reads it).
 
 ## 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13)
 
@@ -3195,7 +3195,7 @@ own draws) calibrates the reading at the real n / d. **Raw cloud, β 3.5, at the
 drop's size (ρ 1.06–1.12) and carries as much of it in the k ≥ 3 terms as the cloud does (0.29–0.31 against 0.20–0.28); the excess E_D is
 −0.01 to −0.07, "second order" on all three seeds. **Centred cloud:** the matched Gaussian's energy moves the wrong way (ρ −0.3 to −0.4)
 and the cloud's drop is entirely in terms of order ≥ 3 (E_D 1.2–1.4), "beyond second order" on all three. So C5 M1's "finer structure
-moving together" at the heads' β is, in the raw cloud, the common direction and its covariance; what is not second order appears only once
+moving together" at the heads' β is, in the raw cloud, the common direction and its covariance (**its mechanism is superseded by §3.132 and §3.133: same-id tokens parting**); what is not second order appears only once
 the token mean is removed. The design failed its own planted-null check in its first version and was revised before any model ran; C3 refused
 once on the centred m₁ (a ratio to ≈ 0) and was amended after being read, before any cell. Which tokens carry the centred excess, and
 whether they are clusters, is not read.
@@ -3220,7 +3220,7 @@ the pairing or any mismatch, because 288's state is also later. Here A0's 256 we
 A0 rebuilt on another data order at its step 256 (Σ√v 1.015 of A0's, group medians 1.02, loss 0.004 apart; m
 cosine with A0's 0.45). The frozen rule reads "graded", robust to item resampling: S 0.97 per item [0.75, 1.22]
 against E's 5.00 (0.19) and XA's 0.46 (0.09), the paired difference to XA +0.51 [0.34, 0.70]. The counted excess
-needs A0's own state; the loss overshoot does not (XF's window rise is ≈ 0.9 of E's). Post hoc (#482 review), F256's
+is cut to 0.19 by this one foreign state (an order of one); the loss overshoot is not (XF's window rise is ≈ 0.9 of E's; a post hoc reading beside the rule). Post hoc (#482 review), F256's
 state is closer to A0's than XA's is on every coordinate measure (√v correlation 0.92–0.97 against 0.71–0.88; carried
 direction cosine 0.38–0.61 against 0.16–0.26), and it lets more through. CodeRabbit found the rebuild gate's group labels
 wrong (optimiser index order); recomputed, the gate's verdict stands. One foreign state, so "any foreign state" is untested;

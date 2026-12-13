@@ -82,10 +82,10 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
 | 3168 | 9 | 281 | 3.133 Track C's C5 M1d closed: the raw break survives a cloud with one token per id; the centred events mostly do not (2026-12-13) |
-| 3177 | 12 | 308 | 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13) |
-| 3189 | 14 | 385 | 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13) |
+| 3177 | 12 | 332 | 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13) |
+| 3189 | 14 | 405 | 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13) |
 | 3203 | 12 | 300 | 3.130 Track C's C5 M1x closed: the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (2026-12-13) |
-| 3215 | 14 | 335 | 3.129 Track C's C8′ (s3f) closed: a foreign state of the right age lets a fifth of the early excess through (2026-12-13) |
+| 3215 | 14 | 353 | 3.129 Track C's C8′ (s3f) closed: a foreign state of the right age lets a fifth of the early excess through (2026-12-13) |
 | 3229 | 15 | 338 | 3.128 Track C's C8′ (s3d) closed: XA's turned step starts along the carried momentum, and stays turned as that alignment fades (2026-12-11) |
 | 3244 | 16 | 352 | 3.127 Track S's S4′ U2 closed: Hapax suppresses induction on the depth-4 toy, but no transition's date can be compared (2026-12-11) |
 | 3260 | 14 | 320 | 3.126 Track C's C10 U2 closed: on 70m and 160m the heads' repulsive operator is a window in training; on 410m no seed returns above ½ (2026… |
