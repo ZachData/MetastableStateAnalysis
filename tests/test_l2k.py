@@ -41,3 +41,16 @@ def test_tables_on_fake_records(tmp_path):
     assert all(0 <= v <= 100 for v in t["percentile_of_each_prompt"].values())
     with pytest.raises(l2k.L2kRefused):                   # a wrong 7-series is refused
         l2k.tables(recs, "pythia-70m", subsets, tmp_path, [x + 0.01 for x in u2_series], recs["steps"][1], sub_min=30)
+
+
+def test_n_above_the_median_is_a_comparison_with_the_median_not_the_fiftieth_percentile(tmp_path):
+    """CodeRabbit round 5: with 512 items at 0.2 and 512 at 0.4 the median is 0.3 and a prompt at 0.35 is above it
+    while its percentile is exactly 50. The count must read the value."""
+    items = np.r_[np.full(512, 0.2), np.full(512, 0.4)]
+    assert l2k.percentile_of(0.35, items) == 50.0 and 0.35 > np.median(items)
+
+
+def test_modes_are_listed_in_a_fixed_order_on_a_tie():
+    votes = ["Github", "DM Mathematics", "Github", "DM Mathematics", "Wikipedia (en)", "USPTO Backgrounds"]
+    top = max(votes.count(v) for v in votes)
+    assert sorted({v for v in votes if votes.count(v) == top}) == ["DM Mathematics", "Github"]
