@@ -225,6 +225,14 @@ def s3_label(full: dict, masked: dict) -> str:
     return "same-id pairs are all of it" if masked["E_D"] < NOISE_BAR else "a residual in other pairs"
 
 
+def sentence_of(labels: list) -> str:
+    """M1n's sentence (the label shared by >= 2 read seeds, else "mixed"), except that cells all "not read" give "not read"
+    (M1n's function returns "mixed" for them; found by `/challenge-pr` round 3, left in M1n because its records quote it)."""
+    if all(l == "not read" for l in labels):
+        return "not read"
+    return m1n.sentence(labels)
+
+
 def s2(M: dict, name: str) -> dict:
     out = {}
     for fr in FRAMES:
@@ -233,7 +241,7 @@ def s2(M: dict, name: str) -> dict:
             f, m = pooled_cell(M, seed, fr, "full"), pooled_cell(M, seed, fr, "masked")
             cells[str(seed)] = {"full": f, "masked": m, "full_label": None if f.get("thin") else m1n.label(f), "masked_label": None if m.get("thin") else m1n.label(m)}
             labs[str(seed)] = s3_label(f, m)
-        out[fr] = {"cells": cells, "labels": labs, "sentence": (m1n.sentence(list(labs.values())) if len(labs) >= 3 else None)}
+        out[fr] = {"cells": cells, "labels": labs, "sentence": (sentence_of(list(labs.values())) if len(labs) >= 3 else None)}
     return out
 
 

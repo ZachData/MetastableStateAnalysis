@@ -30,3 +30,9 @@ def test_check_populated_refuses_wrong_state_count():
            "n_masked_pairs": 0, "ids": [1, 2, 3]}
     with pytest.raises(s.Refused):
         s.check_populated(rec, 7)
+
+
+def test_sentence_of_does_not_call_all_not_read_mixed():
+    assert s.sentence_of(["not read"] * 3) == "not read"
+    assert s.sentence_of(["same-id pairs are all of it"] * 3) == "same-id pairs are all of it"
+    assert s.sentence_of(["same-id pairs are all of it", "not read", "a residual in other pairs"]) == "mixed"

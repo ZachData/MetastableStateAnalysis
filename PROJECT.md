@@ -3174,11 +3174,11 @@ existed, and its prediction failed.
 
 ---
 
-## 3.135 Track C's C5 M1e closed: the dedup residual is re-centring (2026-12-13)
+## 3.135 Track C's C5 M1e closed: the dedup residual falls when the full cloud's centring is kept (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1e on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1e.md`); seeds 0, 1, 4; centred, β 3.5, step 1000. The one-token-per-id rows
 left centred by the full cloud's mean read E_D 0.06–0.07 (self-centred dedup 0.12–0.18; full 0.82–0.91); a random subset of the same size and the first n_u positions, each centred over itself,
-keep 0.80–0.91. So the centred excess is the same-id pairs (§3.132, §3.134) and the dedup residual of §3.133 is re-centring over the kept rows, not size, position or other pairs. Not shown: why re-centring adds 0.1.
+keep 0.80–0.91. So the centred excess is the same-id pairs (§3.132, §3.134) and the dedup residual of §3.133 (0.12–0.18) falls below the placed 0.10 bar when the kept rows are centred by the full cloud's mean, which size and position controls do not do. E_D has no interval and the bar is placed: a re-centring effect is the reading, not a separated mechanism. Not shown: why centring adds 0.1.
 
 ## 3.134 Track C's C5 M1r closed: M1l and M1d reconciled; with the same-id pairs masked out, the centred excess is gone (2026-12-13)
 
@@ -3194,7 +3194,7 @@ checkpoints, arms full / dedup (first occurrence of each token id, 38–57 % of 
 256 on two seeds) is unchanged on 19 of 20 (seed, β) readings and the count falls by 12 % at β 1 and 20 % at β 3.5 (medians; 4–22 % over seeds); on the token-centred cloud the count nearly empties at β 1 (V ≈ 0; "the
 centred date 1000" does not exist without repeats) and its β 3.5 step-0 count (57) goes to 0; C5 M1n's test on the dedup centred cloud at 1000 reads "graded" (E_D
 0.12–0.18 against 0.82–0.91). The size control reads "survives" everywhere. So the break at 128–512 is not made of repeated tokens, and the centred cloud's
-finer structure is, to a large share, identical tokens parting (C5 M1l). Not shown: why they part, position effects of dedup (the first occurrences are earlier), other prompts.
+finer structure is, to a large share, in pairs of identical tokens (C5 M1l; a localisation: M1n's null has no duplicate points, so "parting" is not separated from that). Not shown: why they part, position effects of dedup (the first occurrences are earlier), other prompts.
 
 ## 3.132 Track C's C5 M1l closed: the centred cloud's beyond-second-order drop is carried by pairs of tokens with the same id (2026-12-13)
 
@@ -3240,7 +3240,7 @@ What the k ≥ 3 pile is, and how much a finite-n cloud has by construction, is 
 (s3v) read "both needed" after swapping 256's weights with 288's Adam state; it could not say whether that was
 the pairing or any mismatch, because 288's state is also later. Here A0's 256 weights get the Adam state of
 A0 rebuilt on another data order at its step 256 (Σ√v 1.015 of A0's, group medians 1.02, loss 0.004 apart; m
-cosine with A0's 0.45). The frozen rule reads "graded", robust to item resampling: S 0.97 per item [0.75, 1.22]
+cosine with A0's 0.45). The frozen rule reads "graded" (items only; one foreign state): S 0.97 per item [0.75, 1.22]
 against E's 5.00 (0.19) and XA's 0.46 (0.09), the paired difference to XA +0.51 [0.34, 0.70]. The counted excess
 is cut to 0.19 by this one foreign state (an order of one); the loss overshoot is not (XF's window rise is ≈ 0.9 of E's; a post hoc reading beside the rule). Post hoc (#482 review), F256's
 state is closer to A0's than XA's is on every coordinate measure (√v correlation 0.92–0.97 against 0.71–0.88; carried
