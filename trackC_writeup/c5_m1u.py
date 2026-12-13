@@ -147,7 +147,9 @@ def known_answers(M: dict) -> dict:
         want = int((c * (c - 1) // 2).sum()) - int(sum(1 for j in range(1, len(ids)) if ids[j] == ids[0]))
         k1_count = max(k1_count, abs(want - len(r["i"])))
         k1_worst = max(k1_worst, float(np.abs(1.0 - np.asarray(r["G_raw"])[0]).max()))
-        if s in (512, 1000) and (M1L / f"seed{seed}" / "records" / f"step{s}_{p}.json").exists():
+        if s in (512, 1000) and not (M1L / f"seed{seed}" / "records" / f"step{s}_{p}.json").exists():
+            raise Refused(f"K2 reference missing: {M1L / f'seed{seed}' / 'records' / f'step{s}_{p}.json'}")
+        if s in (512, 1000):
             ref = json.loads((M1L / f"seed{seed}" / "records" / f"step{s}_{p}.json").read_text())
             n = r["n"]
             for fr in FRAMES:

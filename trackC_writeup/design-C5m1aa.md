@@ -55,6 +55,10 @@ An edit-size-**matched** placebo (scaling the placebo's replacement to the real 
 
 None produced; the evidence before the freeze is M1z's K1–K5 on the same code path (reused), stated here before the freeze. M1z's K5 lesson applies: the free pool caps ρ near 0.57, so ρ ≥ 0.5 is placed with that count in hand.
 
+## Note after the run (CodeRabbit round 4): K7 as implemented
+
+K7's "E_real equals E_real recomputed from a second pass of the same patch" was implemented for **window A [3, 6) only** (`c5_m1aa.py`, `k7_E_real_repeat_diff`); the other two windows' edit sizes were not repeated, so the gate does not cover M [6, 24) or A [0, 6).
+
 ## Revision note 1 (2026-12-13 09:39, after the first read refused K6, before any statistic was read)
 
 The first `read` refused **K6** at one of 42 records (seed 0, step 4000, `sullivan_ballou`: 1 distinct position set in 8 draws; `results.json` was not written). Diagnosis from the records alone (equality tests, no R): there the free pool is consumed almost whole in every draw, so the *set* of placebo positions is the same, but the draws still differ in which positions form which group (placebo members 125–135, skipped groups 18–28, and **8 distinct** patched cosine arrays for window A [3, 6)). "Distinct position sets" was the wrong identity for "the draws differ".

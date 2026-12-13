@@ -3171,9 +3171,9 @@ existed, and its prediction failed.
 
 ---
 
-## 3.146 Track C's C5 M1ad closed: the same-id patches remove the centred cloud's drops, not the raw cloud's (2026-12-13)
+## 3.146 Track C's C5 M1ad closed: the same-id patches remove most of the centred cloud's falling, not the raw cloud's (2026-12-13)
 
-**`trackC_writeup/status-C.md` "C5 M1ad on one page"** holds the numbers. Tier 1, causal; frozen design with one pre-run clarification; C5 M1y's patch (A [0, 6), M [6, 24)) and three placebo draws, E_β recomputed on every patched cloud (410m weight seeds 0, 1, 4, steps 512 and 1000, raw and centred, β 1 and 3.5). All known answers pass on the first read. **Raw frame:** the drops along depth at 512 are not removed (42–55 → 48–58 at β 3.5; Rm ≈ 0, placebo-like). **Centred frame:** A [0, 6) removes 0.83–0.92 of the falling's summed size at 512 (placebo 0.13–0.19; the count of drops 34–37 → 13–20) and 0.68–0.82 at 1000 (at β 3.5 the count does not fall on 2 of 3 seeds, the size does); M [6, 24) removes none. So the repeated tokens' early attention carries the centred cloud's drops (§3.132's and §3.134's localisation made causal), and not the raw break, which also survives dedup (§3.133): **the raw energy break is not the parting of identical tokens.** What carries it is open.
+**`trackC_writeup/status-C.md` "C5 M1ad on one page"** holds the numbers. Tier 1, causal; frozen design with one pre-run clarification; C5 M1y's patch (A [0, 6), M [6, 24)) and three placebo draws, E_β recomputed on every patched cloud (410m weight seeds 0, 1, 4, steps 512 and 1000, raw and centred, β 1 and 3.5). All known answers pass on the first read. **Raw frame:** the drops along depth at 512 are not removed (42–55 → 48–58 at β 3.5; Rm ≈ 0, placebo-like). **Centred frame:** A [0, 6) removes 0.83–0.92 of the falling's summed size at 512 (placebo 0.13–0.19; the count of drops 34–37 → 13–20) and 0.68–0.82 at 1000 (at β 3.5 the count does not fall on 2 of 3 seeds, the size does); M [6, 24) removes none. So the repeated tokens' early attention carries the centred cloud's drops (§3.132's and §3.134's localisation made causal), and not the raw break, which also survives dedup (§3.133): **the raw break is not carried mainly by repeated tokens at the steps and windows tested: it survives one token per id (the date holds on 19 of 20 readings, but the drop count falls 12 % at β 1 and 20 % at β 3.5, and the date moves on one seed and on 70m) and the attention (0-indexed layers 0–5) and MLP (6–23) patches (which do not cover other same-id representations); repeated tokens may add to its count.** What carries it is open.
 
 ---
 
@@ -3236,8 +3236,7 @@ This measures the parting that §3.132–§3.134 inferred from pair splits. Not 
 ## 3.137 Track C's C5 M1t closed: M1l's pair split on pythia-70m and 160m reads "repeated tokens" everywhere (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1t on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1t.md`); 70m seeds 0, 1, 4 and 160m seed 0, steps 256–2000 pooled, raw and centred. The share of a drop's k ≥ 3
-part in pairs of tokens with the same id is 0.84–1.02 (70m raw), 1.05–1.07 (70m centred), 0.53 (160m raw), 1.04 (160m centred); the first token and tight pairs carry ≈ 0. So the 70m raw excess of §3.136 is in the same-id pairs
-too, a larger share than on 410m, not another pair class. A pair split says where a drop sits, not that it is beyond second order (160m raw: 0.53 in same-id pairs, E_D 0.08). Not shown: why the share is larger on 70m.
+part in pairs of tokens with the same id is 0.84–1.02 (70m raw), 1.05–1.07 (70m centred), 0.53 (160m raw), 1.04 (160m centred); the first token and tight pairs carry ≈ 0. So the 70m raw *drops'* k ≥ 3 part sits in the same-id pairs, a larger share than on 410m, not another pair class; §3.136's E_D *excess* (a count against a matched null and surrogate) is a separate result that this share does not locate by itself (CodeRabbit round 4). A pair split says where a drop sits, not that it is beyond second order (160m raw: 0.53 in same-id pairs, E_D 0.08). Not shown: why the share is larger on 70m.
 
 ---
 

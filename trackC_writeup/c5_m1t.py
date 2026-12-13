@@ -201,7 +201,8 @@ def read(a) -> int:
         res["models"][name] = {"known_answers": ka, "cells": cells, "labels": labels,
                                "sentence": {fr: (sentence_of(list(labels[fr].values())) if len(labels[fr]) >= 3 else None) for fr in FRAMES}}
     res["populated_check"] = {n: r["cells"]["cen"]["0"]["drops_paired"] for n, r in res["models"].items()}
-    write_record(out / "results.json", res, require=["populated_check"])
+    write_record(out / "results.json", res, require=["populated_check"],
+                 allow_constant={"populated_check": "the drop counts of two models can be equal (zero-drop cells read 'not read'); finiteness and presence are still checked"})
     print(json.dumps(res["planted"]))
     for name, r in res["models"].items():
         print("==", name, json.dumps(r["known_answers"]))

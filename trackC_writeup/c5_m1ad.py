@@ -233,8 +233,9 @@ def read(a) -> int:
                 r, c = res["sentences"][f"{s}_raw_b{beta}_{key}"], res["sentences"][f"{s}_cen_b{beta}_{key}"]
                 res["headline"][f"{s}_b{beta}_{key}"] = r if r == c else f"frames differ (raw {r}, centred {c})"
     nb = [c["n_base"] for cs in res["cells"].values() for c in cs.values()]
-    if not any(not c["thin"] for fr in FRAMES for k, cs in res["cells"].items() if f"_{fr}_" in k for c in cs.values()):
-        raise Refused("K6 fails: every cell is thin")
+    for fr in FRAMES:                                       # K6 per frame (CodeRabbit round 4)
+        if not any(not c["thin"] for k, cs in res["cells"].items() if f"_{fr}_" in k for c in cs.values()):
+            raise Refused(f"K6 fails: every {fr} cell is thin")
     res["populated_check"] = [float(x) for x in nb]
     write_record(out / "results.json", res, require=["populated_check"])
     print(json.dumps(ka))

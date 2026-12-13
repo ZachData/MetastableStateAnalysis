@@ -59,9 +59,7 @@ def run(a) -> int:
         (out / f"seed{seed}" / "records").mkdir(parents=True, exist_ok=True)
         steps = (STEP, 128) if seed == 0 else (STEP,)                 # K2: seed 0's step-128 re-pass, one prompt
         for step in steps:
-            todo = [p for p in V1 if not rec_path(out, seed, step, p).exists()]
-            if step == 128:
-                todo = todo[:1]
+            todo = [p for p in (V1[:1] if step == 128 else V1) if not rec_path(out, seed, step, p).exists()]     # K2's prompt is fixed before the filter (CodeRabbit round 4)
             if not todo:
                 continue
             model = from_pretrained_eager(GPTNeoXForCausalLM, repo_for(seed), revision=f"step{step}", torch_dtype=torch.float32).to(device).eval()

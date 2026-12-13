@@ -21,7 +21,9 @@ import numpy as np
 from core.records import write_record
 from trackA_force import a3
 from trackA_force.a1a import REPO, STEPS, V1
-from trackA_force.a5_seeds import ENERGY_TOL, MAX_TOKENS, TOKENIZER
+from trackA_force.a5_seeds import MAX_TOKENS, TOKENIZER
+
+K1_TOL = 1e-9          # placed: the design's frozen K1 bar (design-C5m1s.md, K1); CodeRabbit round 4: the code had used ENERGY_TOL = 1e-4
 from trackC_writeup import c2_aniso
 from trackC_writeup import c5_m1d as m1d
 from trackC_writeup import c5_m1n as m1n
@@ -176,9 +178,9 @@ def known_answers(M: dict) -> dict:
     for r in M.values():
         e = energy(np.array(r["m"]["full"]["raw"]), 1.0)
         worst = max(worst, float(np.max(np.abs(e - np.array(r["e1_lib"])) / np.abs(np.array(r["e1_lib"])))))
-    if worst > ENERGY_TOL:
-        raise Refused(f"K1 fails: E_1 from the moments differs from the library's by {worst:.2e} relative (tol {ENERGY_TOL})")
-    return {"K1_E1_moments_vs_library_worst_rel": worst, "tol": ENERGY_TOL,
+    if worst > K1_TOL:
+        raise Refused(f"K1 fails: E_1 from the moments differs from the library's by {worst:.2e} relative (tol {K1_TOL})")
+    return {"K1_E1_moments_vs_library_worst_rel": worst, "tol": K1_TOL,
             "unique_fraction_min_max": [min(r["n_unique"] / r["n"] for r in M.values()), max(r["n_unique"] / r["n"] for r in M.values())]}
 
 
