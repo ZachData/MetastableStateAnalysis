@@ -1192,6 +1192,13 @@ Status per file: `docs/battery_consumers.md` (audit 2026-09-29; P-I5 and
 `run_7.py` fixed, `CLAIM-C`'s growth is the user's call, three tier-1 files
 not fixed).
 
+- 2026-12-13, CodeRabbit on #482 (Library L′ (a)): `known.json` was accepted when its `code` matched the records' (the pattern's rule, applied
+  to code only): it named no `k`, no library hash, no span identity, and `code_sha()` hashed no prompt texts, so a known answer on 8 items could
+  stand for 1024 and a changed `hdbscan_code` would not have changed any hash. My own read of the gate and `/challenge-pr` rounds 1–7 did
+  not see it. Fixed before the result was cited: the gate compares `code`, `k`, `library_hash`, `span_sha` and T5 U2's `prompts_hash`
+  (`tests/test_l2p.py`), and the whole run was repeated on the corrected code (`2026-12-13-r2`) and compared with the first. **A gate names every
+  input its answer depends on, not just the code; "what would have to change for this known answer to be about other data?" is the question.**
+
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**
@@ -3843,6 +3850,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   its labels) saw it. The tests planted a state *and* the names from the same list. Rule: **an index into an
   optimiser's state maps to names through `opt.param_groups`, never `named_parameters()`; a test of a
   grouped statistic plants a state whose groups differ.**
+
+- 2026-12-13, my answer to `/challenge-pr` round 7 on #482: I wrote "tier 1 and tier 3 had finished on the previous head" without
+  looking; `gh run list` showed those runs cancelled by the next push (a push cancels the run in flight; of the last seven heads,
+  four had their runs cancelled by the next push, within minutes of it). I posted a correction and stopped pushing until the run on the current head finished.
+  **Before a sentence says what CI did, read `gh run list` for that sha; and a push inside ten minutes of the last cancels its checks.**
 
 ## 12. Deleted, then needed
 
