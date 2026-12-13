@@ -3165,6 +3165,15 @@ existed, and its prediction failed.
 
 ---
 
+## 3.138 Track C's C5 M1u closed: identical tokens part within the first six layers, and more so as training proceeds (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1u on one page"** holds the numbers. Tier 1, description, no null; frozen design (`design-C5m1u.md`, one known-answer tolerance restated on the record before any statistic was read); 410m seeds 0, 1, 4, steps 128–143000,
+the 7 v1 prompts. The median cosine of a pair of tokens with the same id (10 657 pairs; the seeds read the same pairs) falls from exactly 1 to 0.82–0.85 (step 512), 0.55–0.59 (1000) and 0.41–0.43 (4000, 143000) in the centred frame,
+mostly within the first ≈ 6 of 24 layers and without recovery; on the raw frame to 0.93, 0.75–0.78, 0.66–0.68. Farther-apart pairs and more frequent tokens part more (ρ −0.2 … −0.6 and −0.2 … −0.5; not separated from each other).
+This measures the parting that §3.132–§3.134 inferred from pair splits. Not shown: that it exceeds generic context mixing (no control), which component does it.
+
+---
+
 ## 3.137 Track C's C5 M1t closed: M1l's pair split on pythia-70m and 160m reads "repeated tokens" everywhere (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1t on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1t.md`); 70m seeds 0, 1, 4 and 160m seed 0, steps 256–2000 pooled, raw and centred. The share of a drop's k ≥ 3

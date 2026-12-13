@@ -25,7 +25,7 @@ STEPS = (128, 512, 1000, 4000, 143000)
 FRAMES = ("raw", "cen")
 T = 25
 PART_BAR, RHO_BAR = 0.5, 0.2
-K2_TOL = {"cen": 1e-9, "raw": 1.0}     # centred: relative to the pair part; raw: in units of the float32 rounding scale (design revision note)
+K2_TOL = {"cen": 1e-9, "raw": 1.0}     # placed (from float32 arithmetic, not calibrated on output): centred relative to the pair part; raw in units of the rounding scale (design revision note)
 M1L = DATA / "trackC" / "c5m1l" / "2026-12-13"
 
 
@@ -222,7 +222,8 @@ def read(a) -> int:
             res["cells"].setdefault(fr, {})[str(s)] = cs
             res["sentences"][f"{fr}_step{s}"] = {"U2": sentence([c["U2"]["label"] for c in cs.values()]), "U3": sentence([c["U3"]["label"] for c in cs.values()]),
                                                  "parting_state": [c["parting_state"] for c in cs.values()]}
-    write_record(out / "results.json", res, require=["cells"], allow_constant={})
+    res["populated_check"] = res["cells"]["cen"]["512"]["0"]["curve_median"]
+    write_record(out / "results.json", res, require=["populated_check"])   # None = "does not part" (no state below the bar)
     print(json.dumps(ka))
     for k, v in res["sentences"].items():
         print("SENT", k, json.dumps(v))
