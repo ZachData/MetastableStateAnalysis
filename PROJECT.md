@@ -3165,6 +3165,12 @@ existed, and its prediction failed.
 
 ---
 
+## 3.143 Track C's C5 M1aa closed: the placebo is not a lucky draw, and it is not size-matched (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1aa on one page"** holds the numbers. Tier 1, a control on §3.141; frozen design with two revision notes (K6 and K5 restated, each after a refused read and before any statistic; `LESSONS.md` lesson 4). Eight random-order placebo draws at steps 1000 and 4000 (410m weight seeds 0, 1, 4, one pair set): the spread within a cell is 0.02–0.03, so §3.142's step-4000 attention placebo (0.10–0.21, a fifth to a third of the real R) is not a lucky draw; "not local" on the ρ-scaled rule, "draw-dependent" on the unscaled; the placebo's per-token edit is 1.25–1.44× the real patch's on half as many tokens, so whether the real step-4000 attention effect is collateral is not settled. M [6, 24) is local at both steps. All other known answers pass; the real patch reproduces M1y (5e-8).
+
+---
+
 ## 3.142 Track C's C5 M1z closed: a placebo for the causal patch; at step 4000 the attention windows are not local (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1z on one page"** holds the numbers. Tier 1, causal control; frozen design with one revision note (K5's size bar, restated after the first read refused it and before any statistic: the free pool is half the real members, ρ = 0.57). The M1y patch applied to unrelated tokens (distinct ids, disjoint from the real groups) moves the same-id pairs' cosine by 0.02–0.08 at steps 512 and 1000 (≥ 10× less than the real patch) but by 0.14–0.31 at step 4000 in the attention windows (0.29–0.37 of the real R centred, 0.50–0.65 scaled by ρ), so §3.141's step-4000 attention rows are not separable from collateral disruption (the placebo is 0.29–0.37 of the real R centred; one draw, edit size unmatched); the MLP window M [6, 24) is local at all steps (0.02–0.07). All known answers pass; the real patch reproduces M1y exactly.
