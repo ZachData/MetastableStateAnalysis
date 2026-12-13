@@ -3165,6 +3165,15 @@ existed, and its prediction failed.
 
 ---
 
+## 3.136 Track C's C5 M1s closed: the C5 chain on pythia-160m and pythia-70m (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1s on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1s.md`); 160m seed 0, 70m seeds 0–9, 18 checkpoints, 7 v1 prompts. The **centred** readings of
+§3.133 and §3.134 carry over: masking the same-id pairs removes the excess on 160m (E_D 0.93 → −0.16) and nearly every drop on 70m (69–73 → 1–8, "not read"), and dedup moves the centred β 3.5 step-0 count to 1000 on
+10 of 10 70m seeds. **70m's raw frame differs from 410m's:** the raw date moves one grid step earlier under dedup on 5 (β 1) and 6 (β 3.5) of 10 seeds (the size control keeps it on 10 of 10), and the raw cloud has a
+0.28–0.72 beyond-second-order excess that masking takes below the null; 160m's raw frame reads as 410m's. Not shown: which pair class carries 70m's raw excess; 160m's seed spread.
+
+---
+
 ## 3.135 Track C's C5 M1e closed: the dedup residual is re-centring (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1e on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1e.md`); seeds 0, 1, 4; centred, β 3.5, step 1000. The one-token-per-id rows

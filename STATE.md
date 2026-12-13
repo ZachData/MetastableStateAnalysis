@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 08:05 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r and C5 M1e closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 08:33 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e and M1s closed, PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 08:05). **Closed 12-13** (all `status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09). **C5 chain** (X2, X3, X3b–X3e): the mean's term carries most of a drop at β = 1 only; the raw break's k ≥ 3 pile is what a Gaussian gives, the centred cloud's is not; the centred cloud's k ≥ 3 *drop* sits in same-id pairs (M1l) and the Gaussian-matched *excess* vanishes when those pairs are masked out (M1r; the 0.12–0.18 left by dropping rows is re-centring, M1e); the raw break survives one token per id |
+| Active | Nothing running (12-13 08:05). **Closed 12-13** (all `status-C.md`, PR #482): **C8′ (s3f)** (232 (a), you to confirm) "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's counted excess through (XA's 0.09). **C5 chain** (X2, X3, X3b–X3e): the mean's term carries most of a drop at β = 1 only; the raw break's k ≥ 3 pile is what a Gaussian gives, the centred cloud's is not; the centred cloud's k ≥ 3 *drop* sits in same-id pairs (M1l) and the Gaussian-matched *excess* vanishes when those pairs are masked out (M1r; the 0.12–0.18 left by dropping rows is re-centring, M1e); the raw break survives one token per id on 410m. **C5 M1s** (160m, 70m): the centred readings carry over; **70m's raw date moves under dedup and its raw excess is 0.28–0.72**, so "raw survives" is a 410m statement |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); Library L′ (a), X11) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |

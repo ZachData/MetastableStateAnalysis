@@ -41,6 +41,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X3c | **Done 2026-12-13: C5 M1d**: the raw break survives one token per id (19 of 20 date readings); the centred count's date and most of its excess do not (β 1: V → 0; centred 1000 E_D 0.82–0.91 → 0.12–0.18) | | | | `status-C.md` "C5 M1d" |
 | X3d | **Done 2026-12-13: C5 M1r**: with the same-id pairs masked out of the full cloud's moments (and null) the centred excess is gone (E_D −0.04 … +0.01 at 1000) | | | | `status-C.md` "C5 M1r" |
 | X3e | **Done 2026-12-13: C5 M1e**: the dedup residual is re-centring (dedup_fc 0.06–0.07; size and position controls keep 0.80–0.91); the chain closes at its question, nothing parked | | | | `status-C.md` "C5 M1e" |
+| X3f | **Done 2026-12-13: C5 M1s**: the chain on 160m and 70m: the centred readings carry over; 70m's raw date moves under dedup (5–6 of 10 seeds) and its raw excess (0.28–0.72) is masked to below the null; one pair-class split (C5 M1l on 70m raw) parked | | | | `status-C.md` "C5 M1s" |
 | X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
 | X5 | **C10 U3**: undoing the heads' turn by an edit | what the turn does to copying and to the energy break | a unit, GPU | Blocked 233, the design freeze (STATE) | `trackC_writeup/design-C10.md` "U3 (proposed)" |
 
@@ -110,4 +111,4 @@ and stay in `STATE.md`.*
 |---|---|---|
 | 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
 | 2026-12-12 | X1 | §1 → STATE "Active" |
-| 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
+| 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |

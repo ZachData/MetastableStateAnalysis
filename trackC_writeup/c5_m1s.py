@@ -245,7 +245,8 @@ def read(a) -> int:
         M = load(out, name)
         ka = known_answers(M)
         res["models"][name] = {"known_answers": ka, "S1": s1(M, name), "S2_S3": s2(M, name)}
-    write_record(out / "results.json", res, require=["models"])
+    res["populated_check"] = {n: r["S1"]["raw_beta1.0"]["V_full_median"] for n, r in res["models"].items()}
+    write_record(out / "results.json", res, require=["populated_check"])   # None = a cell that is thin or a sentence not asked (160m has one seed)
     print(json.dumps(res["planted"]))
     for name, r in res["models"].items():
         print("==", name, json.dumps(r["known_answers"]))
