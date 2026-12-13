@@ -212,15 +212,17 @@ def load(out: Path) -> dict:
 
 def known_answers(M: dict) -> dict:
     k1 = k2 = k3 = k4 = k7 = 0.0
-    rho_min = 9.0
+    rho_min, k6_min = 9.0, 99
     for (seed, s, p), r in M.items():
         ref = json.loads(m1u.rec_path(M1U, seed, s, p).read_text())
         if ref["i"] != r["i"] or ref["j"] != r["j"]:
             raise Refused(f"{seed} {s} {p}: pair set differs from C5 M1u's")
         k1 = max(k1, float(np.abs(np.asarray(ref["G_raw"])[1:L + 1] - np.asarray(r["base_raw_all"])).max()))
         k2, k4, k7 = max(k2, r["k2_identity_max_abs"]), max(k4, r["k4_placebo_max_abs"]), max(k7, r["k7_E_real_repeat_diff"])
-        if r["k6_distinct_sets"] < 2:
-            raise Refused(f"K6 fails at {seed} {s} {p}: the {DRAWS} draws gave {r['k6_distinct_sets']} distinct position set(s)")
+        distinct = len({json.dumps(dr["A3-6"]["raw"]) for dr in r["draws"]})      # restated in the design's revision note 1 (position sets are the same when the pool is used up)
+        k6_min = min(k6_min, distinct)
+        if distinct < 2:
+            raise Refused(f"K6 fails at {seed} {s} {p}: the {DRAWS} draws gave {distinct} distinct patched cosine array(s)")
         for dr in r["draws"]:
             if dr["k5_overlap"] or dr["k5_dup_ids"]:
                 raise Refused(f"K5 fails at {seed} {s} {p}")
@@ -236,7 +238,7 @@ def known_answers(M: dict) -> dict:
     if k1 > 1e-5 or k2 > 0 or k3 > 1e-6 or k4 > 0 or k7 > 1e-6 or rho_min < RHO_MIN:
         raise Refused(f"known answers fail: K1 {k1:.2e} (1e-5), K2 {k2:.2e} (0), K3 {k3:.2e} (1e-6), K4 {k4:.2e} (0), K5 min rho {rho_min:.3f} (≥ {RHO_MIN}), K7 {k7:.2e} (1e-6)")
     return {"K1_baseline_cos_vs_c5m1u_worst": k1, "K2_identity_patch_max_abs": k2, "K3_real_patch_vs_c5m1y_worst": k3, "K4_placebo_members_equal_first_max_abs": k4,
-            "K5_min_rho_over_draws": rho_min, "K6_min_distinct_sets": min(r["k6_distinct_sets"] for r in M.values()), "K7_E_repeat_worst": k7}
+            "K5_min_rho_over_draws": rho_min, "K6_min_distinct_cosine_arrays": k6_min, "K6_min_distinct_position_sets": min(r["k6_distinct_sets"] for r in M.values()), "K7_E_repeat_worst": k7}
 
 
 def cell(M: dict, seed: int, step: int) -> dict:

@@ -54,3 +54,8 @@ An edit-size-**matched** placebo (scaling the placebo's replacement to the real 
 ## No `tools.design_preflight` report
 
 None produced; the evidence before the freeze is M1z's K1–K5 on the same code path (reused), stated here before the freeze. M1z's K5 lesson applies: the free pool caps ρ near 0.57, so ρ ≥ 0.5 is placed with that count in hand.
+
+## Revision note 1 (2026-12-13 09:39, after the first read refused K6, before any statistic was read)
+
+The first `read` refused **K6** at one of 42 records (seed 0, step 4000, `sullivan_ballou`: 1 distinct position set in 8 draws; `results.json` was not written). Diagnosis from the records alone (equality tests, no R): there the free pool is consumed almost whole in every draw, so the *set* of placebo positions is the same, but the draws still differ in which positions form which group (placebo members 125–135, skipped groups 18–28, and **8 distinct** patched cosine arrays for window A [3, 6)). "Distinct position sets" was the wrong identity for "the draws differ".
+**Restated, draws and code unchanged:** K6 refuses if, in any record, the 8 draws give fewer than 2 distinct patched cosine arrays (window A [3, 6), raw frame); the number of distinct position sets is still reported. Disclosure: the run's first-record print also showed one prompt's edit sizes (E real 0.70, placebo 0.94 at seed 0, step 1000, `camus_letranger`) before the read; the edit-size statement uses the pooled values over all prompts and seeds.
