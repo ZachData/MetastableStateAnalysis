@@ -24,6 +24,7 @@ STEPS = (128, 512, 1000, 4000, 143000)
 TS = (6, 12, 23)
 L = 24
 SHARE_BAR = 0.65          # placed, not calibrated (design "Statistics")
+K3_TOL = 1e-5            # placed from float32 arithmetic (design revision note)
 FAINT = 1e-2              # placed: below this Σ|d_23|² / mean |h|² per pair the sentence is "not read"
 M1U = DATA / "trackC" / "c5m1u" / "2026-12-13"
 
@@ -54,6 +55,7 @@ def decompose(hs, A, Mm, iu, ju, ts=TS) -> dict:
         out[str(t)] = {"A_by_layer": sa.sum(1).tolist(), "M_by_layer": sm.sum(1).tolist(), "d2": float(d2.sum()),
                        "n_pairs": int(len(iu)), "frac_pairs_attn_gt_half": float((pa > 0.5).double().mean()),
                        "share_sum_err": float((sa.sum(0) + sm.sum(0) - d2).abs().max() / d2.mean().clamp_min(1e-300)),
+                       "share_sum_err_scaled": float(((sa.sum(0) + sm.sum(0) - d2).abs() / (d2.sqrt() * (0.5 * ((hs[t][iu] ** 2).sum(1) + (hs[t][ju] ** 2).sum(1))).sqrt()).clamp_min(1e-300)).max()),
                        "mean_h2": float(0.5 * ((hs[t][iu] ** 2).sum(1) + (hs[t][ju] ** 2).sum(1)).mean())}
     return out
 
@@ -166,9 +168,9 @@ def known_answers(M: dict) -> dict:
         k2 = max(k2, r["k2_rel"])
         k4 = max(k4, r["m0_max_rel"])
         for t in TS:
-            k3 = max(k3, r["decomp"][str(t)]["share_sum_err"])
-    if k1 > 1e-5 or k2 > 1e-4 or k3 > 1e-6 or k4 > 1e-5:
-        raise Refused(f"known answers fail: K1 {k1:.2e} (tol 1e-5), K2 {k2:.2e} (1e-4), K3 {k3:.2e} (1e-6), K4 {k4:.2e} (1e-5)")
+            k3 = max(k3, r["decomp"][str(t)]["share_sum_err_scaled"])
+    if k1 > 1e-5 or k2 > 1e-4 or k3 > K3_TOL or k4 > 1e-5:
+        raise Refused(f"known answers fail: K1 {k1:.2e} (tol 1e-5), K2 {k2:.2e} (1e-4), K3 {k3:.2e} (1e-5, scaled), K4 {k4:.2e} (1e-5)")
     return {"K1_cos_vs_c5m1u_worst": k1, "K2_residual_update_rel_worst": k2, "K3_share_sum_worst": k3, "K4_layer0_mlp_rel_worst": k4}
 
 

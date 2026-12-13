@@ -24,7 +24,7 @@ def test_decompose_shares_sum_to_one_and_find_the_writer():
     out = v.decompose(hs, A, M, iu, ju)
     for t in v.TS:
         c = out[str(t)]
-        assert abs(sum(c["A_by_layer"]) / c["d2"] + sum(c["M_by_layer"]) / c["d2"] - 1) < 1e-12 and c["share_sum_err"] < 1e-12
+        assert abs(sum(c["A_by_layer"]) / c["d2"] + sum(c["M_by_layer"]) / c["d2"] - 1) < 1e-12 and c["share_sum_err"] < 1e-12 and c["share_sum_err_scaled"] < 1e-12
         assert sum(c["A_by_layer"]) / c["d2"] > 0.8
 
 

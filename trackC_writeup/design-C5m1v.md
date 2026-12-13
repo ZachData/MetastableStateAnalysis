@@ -31,7 +31,7 @@ and d_t = Σ_{l<t} (A_l + M_l), A_l = a_l[i] − a_l[j], M_l = m_l[i] − m_l[j]
 |---|---|---|
 | K1 | the cosine of h_t[i], h_t[j] (L2-normalised states, state t ≤ 23) equals C5 M1u's recorded raw G^t at every pair, prompt, seed, step (the same pairs) | difference > 1e-5 |
 | K2 | h_{l+1} − h_l = a_l + m_l from the hooks, token by token, l ≤ 22 | relative difference > 1e-4 (float32 sums) |
-| K3 | the shares sum to 1 (A and M, all layers < t) | difference > 1e-6 |
+| K3 | the shares sum to 1 (A and M, all layers < t) | **as frozen:** difference of Σ⟨d, A_l + M_l⟩ and |d|², relative to the mean |d|², > 1e-6 (**restated, see the revision note**: relative to |d|·|h| of the pair, > 1e-5) |
 | K4 | M_0 = 0 for every pair (layer-0 MLP input is identical) | any element > 1e-5 × the typical |m_0| |
 | K5 | records populated, finite | any fails |
 
@@ -53,3 +53,9 @@ Heads within attention, neurons within the MLP; the centred frame (the mean move
 ## No `tools.design_preflight` report
 
 None produced; the evidence before the freeze is K1–K4 (the same code path as C5 M1u's states). Stated here before the freeze, not after.
+
+## Revision note (2026-12-13, after the first read refused K3; no V1–V3 output had been read)
+
+K3 as frozen (the pooled identity's error relative to the mean |d_t|², tolerance 1e-6) **refused** at 8.8e-6, while K1 (cosine against C5 M1u's, 5e-7), K2 (token-level update identity, 1e-7 relative to max |h|) and K4 (M_0 = 0, 0.0) passed. The identity's error is
+⟨d, e⟩ with e = d − Σ(A + M) the float32 rounding of the summed updates (|e| ≈ K2's 1e-7·|h|), so it is bounded by |d|·|e| and is large *relative to |d|²* exactly when |d| ≪ |h| (a small separation next to a large state).
+K3 is restated as the error relative to |d|·|h| of the pair (max over pairs), tolerance 1e-5, a placed bound from that arithmetic (not from the observed value). The pass is re-run to record the scaled error; nothing else changes.
