@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 10:05 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v, M1w and M1y closed, PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-13 10:10 (your "continue from state for at least 6hrs", started 05:08, ends 11:08: C8′ (s3f), C5 M1x, C5 M1n, C5 M1l, C5 M1d, C5 M1r, M1e, M1s, M1t, M1u, M1v, M1w and M1y closed, PR #482). **Overwrite this line.**)
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 10:05). **Closed 12-13** (PR #482): **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3q; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs; identical tokens part (cosine 1 → 0.4–0.85), only in steps 256–512, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* drops, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
+| Active | Nothing running (12-13 10:10). **Closed 12-13** (PR #482): **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs; identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
 | Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f); Library L′ (a), X11) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |

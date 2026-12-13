@@ -81,8 +81,8 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 6 | 258 | 3.147 Track C's C5 M1ae closed: the raw break's drops are MLP-written at 1000 and not additive at 512; the centred drops are early and atte… |
-| 3174 | 6 | 255 | 3.146 Track C's C5 M1ad closed: the same-id patches remove the centred cloud's drops, not the raw cloud's (2026-12-13) |
+| 3168 | 6 | 261 | 3.147 Track C's C5 M1ae closed: the raw break's drops are MLP-written at 1000 and not additive at 512; the centred drops are early and atte… |
+| 3174 | 6 | 285 | 3.146 Track C's C5 M1ad closed: the same-id patches remove the centred cloud's drops, not the raw cloud's (2026-12-13) |
 | 3180 | 6 | 169 | 3.145 Track C's C5 M1ac closed: the parting of identical tokens arrives in the interval the energy break is dated (2026-12-13) |
 | 3186 | 6 | 229 | 3.144 Track C's C5 M1ab closed: the parting of identical tokens is trained, and appears between steps 128 and 512 (2026-12-13) |
 | 3192 | 6 | 234 | 3.143 Track C's C5 M1aa closed: the placebo is not a lucky draw, and it is not size-matched (2026-12-13) |
