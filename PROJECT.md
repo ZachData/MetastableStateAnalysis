@@ -3165,6 +3165,14 @@ existed, and its prediction failed.
 
 ---
 
+## 3.137 Track C's C5 M1t closed: M1l's pair split on pythia-70m and 160m reads "repeated tokens" everywhere (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1t on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1t.md`); 70m seeds 0, 1, 4 and 160m seed 0, steps 256–2000 pooled, raw and centred. The share of a drop's k ≥ 3
+part in pairs of tokens with the same id is 0.84–1.02 (70m raw), 1.05–1.07 (70m centred), 0.53 (160m raw), 1.04 (160m centred); the first token and tight pairs carry ≈ 0. So the 70m raw excess of §3.136 is in the same-id pairs
+too, a larger share than on 410m, not another pair class. A pair split says where a drop sits, not that it is beyond second order (160m raw: 0.53 in same-id pairs, E_D 0.08). Not shown: why the share is larger on 70m.
+
+---
+
 ## 3.136 Track C's C5 M1s closed: the C5 chain on pythia-160m and pythia-70m (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1s on one page"** holds the numbers. Tier 1, description; frozen design (`design-C5m1s.md`); 160m seed 0, 70m seeds 0–9, 18 checkpoints, 7 v1 prompts. The **centred** readings of
