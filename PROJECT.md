@@ -3165,6 +3165,20 @@ existed, and its prediction failed.
 
 ---
 
+## 3.131 Track C's C5 M1n closed: the raw break's k ≥ 3 pile is second order; the centred cloud's drop is not (2026-12-13)
+
+**`trackC_writeup/status-C.md` "C5 M1n on one page"** holds the numbers. Tier 1, description; frozen design
+(`design-C5m1n.md`), seeds 0, 1, 4, steps 128–1000, raw and centred clouds. Each state's cloud is replaced by a Gaussian with its mean and
+covariance (common random numbers across states) and the same E_β / drop functions are read on it; a surrogate (the operator applied to its
+own draws) calibrates the reading at the real n / d. **Raw cloud, β 3.5, at the break (512):** the matched Gaussian reproduces the
+drop's size (ρ 1.06–1.12) and carries as much of it in the k ≥ 3 terms as the cloud does (0.29–0.31 against 0.20–0.28); the excess E_D is
+−0.01 to −0.07, "second order" on all three seeds. **Centred cloud:** the matched Gaussian's energy moves the wrong way (ρ −0.3 to −0.4)
+and the cloud's drop is entirely in terms of order ≥ 3 (E_D 1.2–1.4), "beyond second order" on all three. So C5 M1's "finer structure
+moving together" at the heads' β is, in the raw cloud, the common direction and its covariance; what is not second order appears only once
+the token mean is removed. The design failed its own planted-null check in its first version and was revised before any model ran; C3 refused
+once on the centred m₁ (a ratio to ≈ 0) and was amended after being read, before any cell. Which tokens carry the centred excess, and
+whether they are clusters, is not read.
+
 ## 3.130 Track C's C5 M1x closed: the mean's term carries most of a drop at β = 1 only, on all ten 410m seeds (2026-12-13)
 
 **`trackC_writeup/status-C.md` "C5 M1x on one page"** holds the numbers. Tier 1, description; frozen design

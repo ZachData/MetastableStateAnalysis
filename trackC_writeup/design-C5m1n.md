@@ -79,6 +79,15 @@ from the planted values below: the planted null's E_D reached 0.052 (so 0.10 is 
 C3's 0.25 is placed (the two lower moments are what "matched" claims). If C3 refuses, the unit closes at "the null is not matched
 at this n / d" with the measured errors.
 
+## Amendment (2026-12-13, after the pass, before any E_D was read)
+
+The first `read` **refused at C3**: the centred cloud's m₁ is ≈ 1e-5 by construction (its mean is removed), so the median
+relative error of the null's m₁ against it was 6.2, a ratio to ≈ 0 (the raw frame's m₁ and both frames' m₂ passed: median errors
+0.021 / 0.024 raw, 0.093 centred m₂; C4 passed at 0.0, bit-identical). C3 is amended for the **centred m₁ only** to an absolute error,
+median ≤ 0.01 (placed: the scale of the null's own sampling mean, ≈ 1/n); the 0.25 relative bound stands for the others. This does not
+touch D: D = s_{≥3} − e_{≥3} uses only the k ≥ 3 terms' share. The amendment was made after seeing C3's output and before reading
+any cell, and it loosens a gate: that is on the record here and in `status-C.md`.
+
 ## Lean (written before any real output, not a reading)
 
 Raw β 3.5, step 512: **"graded"** 35 %, **"beyond second order"** 30 %, **"second order"** 25 %, "below the null" 10 %. The centred

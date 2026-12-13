@@ -2642,6 +2642,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   removes runs and another sets how many runs a reading needs, list the removal counts (0, 1, 2, …
   per arm) and write down what the reading does at each, before the freeze**.
 
+- 2026-12-13, C5 M1n: the first version of the Gaussian-matched null read D = 0.17 and ρ = 0.58 on a planted series that *was*
+  Gaussian (a fresh Z per state; one resample of a sample covariance at n / d = 3): the planted-null check, run on synthetic clouds
+  before any model, was what found it, and the design was revised before a real output existed. Then a ratio gate (relative
+  error of the null's m₁) refused on the centred cloud, whose m₁ is ≈ 1e-5 by construction, and was amended after being read. Rules:
+  **run the planted null through the whole readout before the thresholds are placed (not only the effect); a gate on a quantity
+  the frame zeroes is absolute, not relative, and says so before the run.**
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published

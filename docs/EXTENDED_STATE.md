@@ -36,7 +36,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X1 | **Done 2026-12-13: C8′ (s3f)** "graded", robust to item resampling: a foreign state of A0's own age lets 0.19 of E's excess through (XA's 0.09) | | | | `trackC_writeup/status-C.md` "C8′ (s3f)" |
 | X1b | **A second foreign state for (s3f)** (SEED_F 4: rebuild F256 on another order, then XF, XF0) | whether 0.19 is this state's value or typical of a matched foreign state ("any foreign state removes ≈ 80 %" is untested) | ≈ 3.4 GPU-h (1.9 rebuild + 1.5 arms) | nothing; a new design (the user's call: it extends a closed unit) | `status-C.md` "C8′ (s3f)", Parked (i) |
 | X2 | **Done 2026-12-13: C5 M1x**: "β = 1 only" on all ten seeds (k = 1 share 0.38–0.47 at β 3.5, 0.79–0.83 at β 1); break 512 on all ten at β 3.5 and 5; LN1 = raw; the centred cloud's drops are k ≥ 3 terms | | | | `trackC_writeup/status-C.md` "C5 M1x on one page" |
-| X3 | **What the k ≥ 3 pile is** (X2 read: on every seed it is 0.20–0.29 of a drop at β 3.5, and on the centred cloud it is the whole drop; so now worth a design).  At β = 3.5 about 0.3 of a drop is in terms of order 3 and up, which are not a remainder (the series is exact). Candidate readings: the pile's share against cluster structure (HDBSCAN / the Gram's block structure), against the centred cloud's, and its direction: which tokens' pairs carry it | whether "the energy break" is mostly the cloud's common direction or finer structure moving together; what the paper should say about it | not designed; a design unit first | nothing; needs a design with the isotropic and shuffled-token nulls first | the user's question of 2026-12-12; `docs/ROADMAP.md` §8 C5 (M1 rows) |
+| X3 | **Done 2026-12-13: C5 M1n**: raw "second order" (3 of 3 seeds), centred "beyond second order" (3 of 3). Parked from it: **X3b, where the centred excess lives** (which tokens / directions: the drop's share per token against HDBSCAN groups; ≈ 10 GPU-min + a design; decides whether the centred drops are clusters, a few outlier tokens or heavy tails) | | | | `trackC_writeup/status-C.md` "C5 M1n on one page" |
 | X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
 | X5 | **C10 U3**: undoing the heads' turn by an edit | what the turn does to copying and to the energy break | a unit, GPU | Blocked 233, the design freeze (STATE) | `trackC_writeup/design-C10.md` "U3 (proposed)" |
 
@@ -106,4 +106,4 @@ and stay in `STATE.md`.*
 |---|---|---|
 | 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
 | 2026-12-12 | X1 | §1 → STATE "Active" |
-| 2026-12-13 | X1, X2 | done; §1 rows kept as pointers (X1b new) |
+| 2026-12-13 | X1, X2, X3 | done; §1 rows kept as pointers (X1b, X3b new) |
