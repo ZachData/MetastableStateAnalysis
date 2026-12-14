@@ -121,10 +121,21 @@ def test_arms_refuse_without_a_passing_gate_and_use_both_guards(tmp_path):
     tsrc = inspect.getsource(tf.train)
     assert "tl.repair_tail(" in tsrc and "tl.check_resume(" in tsrc and "tl.resume_body(" in tsrc
     assert 'd / "state256.pt"' in tsrc and "c8_trainlog" in tf.codes()
+    import torch
+    from trackC_writeup import c8_causal as cc8
     (tmp_path / "G256").mkdir()
     (tmp_path / "G256" / "done.json").write_text(json.dumps({}))
-    with pytest.raises(Exception):                            # no state256.pt, no gate: refused, not run
-        tf._start_state("XG_3", "cpu", tmp_path)
+    torch.save({"step": 256, "arm": "G256", "opt": {}}, tmp_path / "G256" / "state256.pt")
+    orig = cc8._init_state
+    cc8._init_state = lambda *a, **k: (object(), object(), 256)       # the weights' own load is not what is tested
+    try:
+        with pytest.raises(tf.C8ps3gTrainRefused, match="gate"):                   # state present, no gate.json: refused before any swap
+            tf._start_state("XG_3", "cpu", tmp_path)
+        (tmp_path / "G256" / "gate.json").write_text(json.dumps({"passed": False}))
+        with pytest.raises(tf.C8ps3gTrainRefused, match="gate"):                   # a failed gate: refused
+            tf._start_state("XG_3", "cpu", tmp_path)
+    finally:
+        cc8._init_state = orig
 
 
 def test_group_labels_follow_the_optimisers_names_and_keep_layernorm_out_of_attention():

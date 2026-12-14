@@ -13,6 +13,7 @@ here with the read's own run.  CPU, float64, from the saved states and the arms'
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from typing import Optional, Sequence
@@ -67,8 +68,10 @@ def run(a) -> int:
         c = fb.compare(sa, st["opt"]["state"], group_of)
         c["gate_group_medians"] = fb.sqrt_v_ratio_by_group(sa, st["opt"]["state"], group_of)
         out[key] = c
+        out.setdefault("state_files_sha256_12", {})[key] = hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
         closeness[key] = {k: v_ for k, v_ in c.items() if k != "gate_group_medians"}
     rd = lambda rel: json.loads((s1.DATA / rel).read_text())      # noqa: E731
+    out["read_json_sha256_12"] = hashlib.sha256((s1.DATA / g.OUT / "read.json").read_bytes()).hexdigest()[:12]   # the S side's identity (the read does not record the checkpoint's)
     r_g, r_f, r_a = rd(g.OUT + "/read.json"), rd(g.S3F_READ[0]), rd(g.S3V_READ[0])
     s_over = {"XG (G256 at 256)": r_g["R_g"]["S_G_over_S_E"], "XF (F256 at 256)": r_f["R_f"]["S_F_over_S_E"],
               "XA (T288_3 at 288)": r_a["R_v"]["S_A"] / r_g["R_g"]["S_E"]}

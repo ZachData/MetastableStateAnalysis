@@ -8,6 +8,7 @@ The calibration is `c8ps3v`'s (E and L against BK_3 reproduce (p)'s and (p″)'s
     export METS_DATA=/run/media/system/WDS_500/Mets/data; O="$METS_DATA/trackC/c8p/2026-12-14-s3g"
     python -m trackC_writeup.c8ps3g check --run XG_3                        # CPU
     python -m trackC_writeup.c8ps3g arm-records --run XG_3 --out "$O/arm"   # ≈ 4 GPU-min
+    python -m trackC_writeup.c8ps3g arm-records --run XG0_3 --out "$O/arm"  # the flat control too (both arms trained first)
     python -m trackC_writeup.c8ps3g read --out "$O"                         # CPU: R_g
 """
 from __future__ import annotations
@@ -261,6 +262,8 @@ def _pinned_xa(items_n: int) -> dict:
     rel, _ = S3V_READ
     r = json.loads((s1.DATA / rel).read_text())
     t = s1.BAR_TAU
+    if r.get("split") != "val" or r.get("k") != items_n:                                    # the same items, in n2._items()'s order
+        raise C8ps3gRefused(f"(s3v)'s read is on split {r.get('split')}, k {r.get('k')}")
     sA = r["S"]["A"][t]
     if len(sA) != items_n or abs(float(np.mean(sA)) - r["R_v"]["S_A"]) > 1e-9:
         raise C8ps3gRefused(f"(s3v)'s per-item S has {len(sA)} items, mean {np.mean(sA)} vs {r['R_v']['S_A']}")
@@ -271,6 +274,8 @@ def _pinned_xf(items_n: int) -> dict:
     """(s3f)'s XF S per item (its read.json), for the paired difference S_G − S_F."""
     rel, _ = S3F_READ
     r = json.loads((s1.DATA / rel).read_text())
+    if r.get("split") != "val" or r.get("k") != items_n or r.get("tau") != s1.BAR_TAU:      # the same items, in n2._items()'s order
+        raise C8ps3gRefused(f"(s3f)'s read is on split {r.get('split')}, k {r.get('k')}, tau {r.get('tau')}")
     sF = r["S"]["F"][s1.BAR_TAU]
     if len(sF) != items_n or abs(float(np.mean(sF)) - r["R_f"]["S_F"]) > 1e-9:
         raise C8ps3gRefused(f"(s3f)'s per-item S has {len(sF)} items, mean {np.mean(sF)} vs {r['R_f']['S_F']}")

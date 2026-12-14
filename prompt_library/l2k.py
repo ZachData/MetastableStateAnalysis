@@ -32,7 +32,7 @@ class L2kRefused(RuntimeError):
 
 def code_sha() -> str:
     h = hashlib.sha256()
-    for f in ("prompt_library/l2k.py", "prompt_library/l2p.py", "prompt_library/l2.py"):
+    for f in ("prompt_library/l2k.py", "prompt_library/l2p.py", "prompt_library/l2.py", "trackT_timaeus/t5c.py"):   # t5c: BOOT_SEED, mid_series
         h.update((l2p.REPO / f).read_bytes())
     return h.hexdigest()[:12]
 
