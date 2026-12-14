@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-13 17:10 (your "continue … 6hrs", 2nd run, 14:28–20:28: Library L′ (a) closed; PR #482). **Overwrite this line.**)
+**Last updated:** 2026-12-14 08:45 (your "continue … minimum 8hrs", from 05:00: C8′ (s3g) closed). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-13 15:41). **Closed 12-13** (PR #482): **Library L′ (a)**: the library sits below the 7 for their text, not their length; the span moves Δ ≤ 0.0044 (§3.148). **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (7 prompts); identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
+| Active | Nothing running (12-14 08:45). **Closed 12-14** (this PR): **C8′ (s3g)** (X1b, taken on `continue`): a second matched foreign state reads **"keeps"**, 0.59 of E's excess (the first's 0.19 was one state's; the loss overshoot is the same in both; `status-C.md` "C8′ (s3g)"). **Carried:** #482's two unmerged commits (`l2p`/`l2k` fixes and the re-run, LESSONS 8). **Offered, not run:** `trackC_writeup/design-C5x3g.md` (237). Earlier (12-13: Library L′ (a), the C5 chain): `state_log.md` "Active row, moved 2026-12-14" |
 | Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
-| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X1b: a second foreign state for (s3f)) |
+| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X6: 232 (b); X1c: a third foreign state) |
 | Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -37,11 +37,11 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).**
 - 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
-- 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) read 12-13: "graded", 0.19 of E's excess, XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **Recommend (d), then (a).**
+- 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) 12-13: "graded", 0.19; (s3g) 12-14, a second state: "keeps", 0.59; XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **(b) is less obviously uninformative now (the two matched states' √v are equally close, S differs 3×).** **Recommend (b) next.**
 
 ## Open PRs and branches
 
-#479 merged 2026-12-11 without its tip `4df0304` (the 20:30 stop's STATE), carried here. **This session: `claude/s3f-1212`** (`Mets-work`), PR **#482** (the 12-13 session's units are commits on it). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#482 merged 12-13 without two commits, carried onto **this session's `claude/carry-1214`** (`Mets-work`; PR opened at its close, #4xx). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -61,7 +61,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/s3f-1212`** (its resume script `Mets_hdd_storage/c8p/s3f_resume.sh` has run and is finished). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/carry-1214`** (queue `Mets_hdd_storage/c8p/s3g_queue.sh` has run, finished). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

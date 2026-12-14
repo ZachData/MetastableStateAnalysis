@@ -2948,6 +2948,12 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   pushed a red check (STATE 2 bytes over its cap), the 5th time: redirecting check.sh's output to a log
   and echoing its exit code hides that `;` does not stop on failure. Fixed in the next commit. The
   `PreToolUse` hook (STATE Blocked, yours) would have refused it.
+- 2026-12-14: #482 was merged (`72fc6076`, CI green 16:46 on 12-13) without two commits of its branch, `d3590405` (CodeRabbit round 5's
+  code fixes to `l2p.py` and `l2k.py`, committed 16:06) and `15603228` (the re-run on them, 17:08), so `main` held the old modules beside
+  records made by the new ones. The SessionStart hook's "MERGED WITHOUT ITS TIP" line caught it; I cherry-picked both clean onto a fresh branch from
+  `origin/main` (the other flagged tip, `s4u2`'s, was already on `main` by another route: checked by grep on its three files). I did not establish
+  whether the commits were pushed before or after the merge button; the check is `git log origin/main..<branch>` after every merge.
+  Rule: **after the user merges, run that command before closing the session**, and carry any remainder in a new PR the same day.
 
 ## 9. Token cost: reading to orient instead of working
 

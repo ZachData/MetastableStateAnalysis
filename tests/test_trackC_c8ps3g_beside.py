@@ -3,6 +3,8 @@ import pytest
 
 from trackC_writeup import c8ps3g_beside as b
 
+pytestmark = pytest.mark.deps  # c8ps3f_beside's module-level imports only; the tier follows its siblings
+
 
 def _c(corr, cos):
     return {"mlp": {"sqrt_v_corr": corr, "dir_cos": cos}, "attn": {"sqrt_v_corr": corr, "dir_cos": cos}}
