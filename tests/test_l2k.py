@@ -39,6 +39,10 @@ def test_tables_on_fake_records(tmp_path):
     t = l2k.tables(recs, "pythia-70m", subsets, tmp_path, u2_series, recs["steps"][1], sub_min=30)
     assert set(t["gap_by_subset"]) == {"A", "B"} and len(t["percentile_of_each_prompt"]) == 7
     assert all(0 <= v <= 100 for v in t["percentile_of_each_prompt"].values())
+    i512 = recs["prefix_set"].index(l2k.l2p.MAX_TOKENS)               # the count, recomputed from the records (CodeRabbit round 5)
+    items_t = l2k.item_mid(recs["rho"][..., i512][recs["steps"].index(recs["steps"][1])])
+    prompts_t = np.median(PP[1][:, l2k.MID], 1)
+    assert t["n_above_library_median"] == int((prompts_t > np.median(items_t)).sum())
     with pytest.raises(l2k.L2kRefused):                   # a wrong 7-series is refused
         l2k.tables(recs, "pythia-70m", subsets, tmp_path, [x + 0.01 for x in u2_series], recs["steps"][1], sub_min=30)
 
@@ -52,5 +56,6 @@ def test_n_above_the_median_is_a_comparison_with_the_median_not_the_fiftieth_per
 
 def test_modes_are_listed_in_a_fixed_order_on_a_tie():
     votes = ["Github", "DM Mathematics", "Github", "DM Mathematics", "Wikipedia (en)", "USPTO Backgrounds"]
-    top = max(votes.count(v) for v in votes)
-    assert sorted({v for v in votes if votes.count(v) == top}) == ["DM Mathematics", "Github"]
+    assert l2k.modal_votes(votes) == (["DM Mathematics", "Github"], 2)
+    assert l2k.modal_votes(votes[::-1]) == (["DM Mathematics", "Github"], 2)          # input order does not matter
+    assert l2k.modal_votes(["a"] * 5 + ["b"]) == (["a"], 5)

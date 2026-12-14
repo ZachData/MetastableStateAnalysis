@@ -22,7 +22,7 @@
 - **After Phase 10:**
   - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
   - L′ (b): near-duplicate check of `val` and `test` against the Pile's train split, before a registry entry names `test`; clearing an item needs all 30 train shards (335 GB compressed, streamed one at a time), one shard only estimates a rate *(free: CPU hours, no forward pass)*
-- **Reviewed:** 2026-12-13 · body `cc5bbd33e2`
+- **Reviewed:** 2026-12-14 · body `5f2e80bbe4`
 <!-- /phase-card -->
 
 ## Corrections received
@@ -378,7 +378,7 @@ can move n_c by one). K4 cannot fail at these item spreads.
 ## X11b, which kinds of text carry the gap (2026-12-13)
 
 Branch `claude/s3f-1212` (PR #482). From L′ (a)'s Parked. **Design frozen and pushed before any reading** (`design-L.md` "X11b", commit `9518b42f`);
-producer `prompt_library/l2k.py`, tests `tests/test_l2k.py` (4); record `data/library/l2k/2026-12-13-r2/reading.json` (main tree; read from the re-run's records; the first reading, `2026-12-13`, gives the same percentiles, gaps and above-median counts, and the tied nearest-subset modes are now listed: `hdbscan_code` ties DM Mathematics and Wikipedia (en)). CPU, about a
+producer `prompt_library/l2k.py`, tests `tests/test_l2k.py` (6); record `data/library/l2k/2026-12-14-r3/reading.json` (code `61f947faa1a8`, sha256 `287183110e60`; **identical to `2026-12-13-r2` (code `6e765fdc70ec`) in every field but `code`**: the tied-mode logic moved into `l2k.modal_votes` so a test calls it, `/challenge-pr` on #483 finding 2) (main tree; read from the re-run's records; the first reading, `2026-12-13`, gives the same percentiles, gaps and above-median counts, and the tied nearest-subset modes are now listed: `hdbscan_code` ties DM Mathematics and Wikipedia (en)). CPU, about a
 minute, from L′ (a)'s records at n = full and T5 U2's per-prompt records; no new forward pass; **no label and no threshold**. Checks pass: the 7's series rebuilt from the per-prompt records equals T5 U2's to 1e-9 (a known answer), and the subsets pooled equal the library's series (an
 identity: subset sums add to the total, so a sanity check on the labels' coverage, not a known answer; `/challenge-pr` round 7). At t\*, the step L′ (a) picked.
 

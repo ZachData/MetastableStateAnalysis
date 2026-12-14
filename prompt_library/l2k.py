@@ -66,6 +66,12 @@ def prompt_series(u2: Path, name: str, steps: Sequence[int]) -> np.ndarray:
                      for s in steps])
 
 
+def modal_votes(votes: Sequence[str]) -> tuple:
+    """Every tied mode of ``votes``, in a fixed (sorted) order, and the top count."""
+    top = max(votes.count(v) for v in votes)
+    return sorted({v for v in votes if votes.count(v) == top}), top
+
+
 def tables(recs: dict, name: str, subsets: np.ndarray, u2: Path, u2_series: Sequence[float], t_star_step: int,
            sub_min: int = l2.SUBSET_MIN) -> dict:
     steps = recs["steps"]
@@ -130,8 +136,7 @@ def read(a) -> int:
     stable = {}
     for p in V1:
         votes = [res["trajectories"][n]["nearest_subset"][p]["nearest"] for n in recs]
-        top = max(votes.count(v) for v in votes)
-        modes = sorted({v for v in votes if votes.count(v) == top})       # every tied mode, in a fixed order
+        modes, top = modal_votes(votes)
         stable[p] = {"modal_nearest": modes, "votes": votes, "same_on_at_least_5_of_6": top >= 5}
     res["nearest_stable"] = stable
     out = Path(a.out)
