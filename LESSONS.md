@@ -1192,6 +1192,13 @@ Status per file: `docs/battery_consumers.md` (audit 2026-09-29; P-I5 and
 `run_7.py` fixed, `CLAIM-C`'s growth is the user's call, three tier-1 files
 not fixed).
 
+- 2026-12-13, CodeRabbit on #482 (Library L′ (a)): `known.json` was accepted when its `code` matched the records' (the pattern's rule, applied
+  to code only): it named no `k`, no library hash, no span identity, and `code_sha()` hashed no prompt texts, so a known answer on 8 items could
+  stand for 1024 and a changed `hdbscan_code` would not have changed any hash. My own read of the gate and `/challenge-pr` rounds 1–7 did
+  not see it. Fixed before the result was cited: the gate compares `code`, `k`, `library_hash`, `span_sha` and T5 U2's `prompts_hash`
+  (`tests/test_l2p.py`), and the whole run was repeated on the corrected code (`2026-12-13-r2`) and compared with the first. **A gate names every
+  input its answer depends on, not just the code; "what would have to change for this known answer to be about other data?" is the question.**
+
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**
@@ -2941,6 +2948,11 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   pushed a red check (STATE 2 bytes over its cap), the 5th time: redirecting check.sh's output to a log
   and echoing its exit code hides that `;` does not stop on failure. Fixed in the next commit. The
   `PreToolUse` hook (STATE Blocked, yours) would have refused it.
+- 2026-12-14: #482 was merged (`72fc6076`, 16:46 on 12-13) with its head at `24d2dfe2`, so two commits made after it (`d3590405`, 16:06,
+  CodeRabbit round 5's code fixes to `l2p.py` and `l2k.py`; `15603228`, 17:08, the re-run on them) never reached `main`, which held the old modules beside
+  records the new ones made (`gh pr view 482 --json headRefOid` is the check; the commit time of `d3590405` precedes the merge, so it was
+  committed but not pushed in time). The SessionStart hook's "MERGED WITHOUT ITS TIP" line caught it; both were cherry-picked clean onto a fresh branch (#483).
+  Rule: **before telling the user a PR is ready, push the tip and read `headRefOid`; after they merge, run `git log origin/main..<branch>`**, and carry any remainder in a new PR the same day.
 
 ## 9. Token cost: reading to orient instead of working
 
@@ -3843,6 +3855,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   its labels) saw it. The tests planted a state *and* the names from the same list. Rule: **an index into an
   optimiser's state maps to names through `opt.param_groups`, never `named_parameters()`; a test of a
   grouped statistic plants a state whose groups differ.**
+
+- 2026-12-13, my answer to `/challenge-pr` round 7 on #482: I wrote "tier 1 and tier 3 had finished on the previous head" without
+  looking; `gh run list` showed those runs cancelled by the next push (a push cancels the run in flight; of the last seven heads,
+  four had their runs cancelled by the next push, within minutes of it). I posted a correction and stopped pushing until the run on the current head finished.
+  **Before a sentence says what CI did, read `gh run list` for that sha; and a push inside ten minutes of the last cancels its checks.**
 
 ## 12. Deleted, then needed
 
