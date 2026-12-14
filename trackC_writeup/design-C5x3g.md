@@ -19,8 +19,7 @@ Take a same-id pair (i < j) of prompt A, the id w. **In-text pair:** token w at 
 A[:i] and A[:j] (the second contains the first). **Cross-context pair:** token w at i in A (unchanged) and token w at
 position j in a *different text* B with its token at j set to w and its prefix B[:j] otherwise unrelated: the same id at the
 same position and gap, a context that shares nothing with A. Then
-`parting_in = 1 − G(in-text)`, `parting_cross = 1 − G(cross-context)`, both read in the same frame (raw, centred over each
-prompt's rows) and at the same state; **R = median(parting_in) / median(parting_cross)** over matched pairs.
+`parting_in = 1 − G(in-text)`, `parting_cross = 1 − G(cross-context)`, both read in the same frame at the same state. **Centring (CodeRabbit on #483):** the centred frame subtracts one mean per pair, **the mean of the rows of the pair's first prompt A for both members** (for the cross pair the second member's row is centred by A's mean too, not by B's), so a cross pair of identical embeddings still has G = 1 at state 0 and the centred R carries no mean-difference artefact; the alternative (each member's own prompt mean) is read beside, labelled as including that difference; **R = median(parting_in) / median(parting_cross)** over matched pairs.
 R ≈ 1 → what we called "parting" is what a same-id token does when its context differs by this much, i.e. generic context
 dependence; R < 1 → shared context holds identical tokens together (the in-text pairs part *less* than a baseline);
 R > 1 → in-text repetition parts them *more* than an unrelated context does (the only reading that would be "more than
@@ -28,15 +27,14 @@ generic mixing").
 
 ## Input and statistics (to freeze)
 
-`pythia-410m`, the seeds and steps of C5 M1u (0, 1, 4; 128, 512, 1000, 4000, 143000), float32, 25 states, raw and centred.
+`pythia-410m`, the seeds of C5 M1u (0, 1, 4) at steps **0** (K3's untrained arm), 128, 512, 1000, 4000, 143000, float32, 25 states, raw and centred.
 Pairs P: M1u's 10 657 same-id pairs. For each pair one B drawn from the other six prompts (seed 0 fixed before any output, one draw per
 pair, a **second draw** (seed 1) beside); token j of B replaced by w; positions i, j unchanged. **U1:** the curve R_t over states
-t = 0…24 (medians over P); **U2:** R at state 24, by gap terciles and by the token's count (M1u's U2/U3 cuts); **U3:** the
+t = 1…24 (medians over P; **R_0 is unavailable by construction**, both partings are 0 there: a ratio is reported only where the denominator's median exceeds 1e-6, else "unavailable"); **U2:** R at state 24, by gap terciles and by the token's count (M1u's U2/U3 cuts); **U3:** the
 fraction of pairs with parting_in > parting_cross at state 24, with a bootstrap CI over **prompts** (7 units; the pairs inside a prompt
 share it), not over pairs.
 
-**Rule R_x (to be placed before any output):** "more than baseline" if R_24 ≥ 1.25 on the centred frame at ≥ 2 of 3 seeds at both
-steps 512 and 4000 (the parting's growth window and its late value); "generic" if 0.8 ≤ R_24 ≤ 1.25; "less than baseline" if R_24 < 0.8; else "mixed".
+**Rule R_x (to be placed before any output).** Each (seed, step) cell is labelled by its centred R_24: "more" if R_24 > 1.25, "less" if R_24 < 0.8, else "generic" (disjoint; both boundaries are "generic"). The outcome is read at steps 512 and 4000 (the parting's growth window and its late value): "more than baseline" if ≥ 2 of 3 seeds read "more" at **both** steps; "less than baseline" if ≥ 2 of 3 read "less" at both; "generic" if ≥ 2 of 3 read "generic" at both; else "mixed" (the order is irrelevant: the three conditions cannot hold together).
 The 1.25 / 0.8 are **placed, not calibrated**: the calibration is the planted pair below.
 
 ## Known answers (refuse otherwise)
@@ -60,8 +58,7 @@ texts) plus the dose curve; 1 unit + close-out, no re-runs.
 ## Lean (not a reading)
 
 "generic" 45 %, "less than baseline" 35 % (in-text repeated tokens share a prefix, so their contexts overlap by construction and a
-shared prefix is a reason to stay together), "more than baseline" 10 %, "mixed" 10 %. If "less than baseline" holds, the C5 chain's
-"identical tokens part" stands as true but **not a feature of repetition**: it is context dependence that repetition reduces.
+shared prefix is a reason to stay together), "more than baseline" 10 %, "mixed" 10 %. If "less than baseline" holds, in-text identical tokens part less than tokens with an unrelated prefix at the same gap, which is what the design measures; **it does not show that repetition causes the difference**: the two arms differ in the prefix (A[:j] against an unrelated B[:j]) and in the spliced token's neighbour, and the dose curve varies the shared prefix but does not hold the neighbour fixed (CodeRabbit on #483).
 
 ## Not covered
 
