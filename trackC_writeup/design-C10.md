@@ -250,7 +250,7 @@ weights are trained. X5b separates them first, then runs U3's arms only if the w
 | cost | W1–W3: minutes (float64 on the GPU, 8 feeds); the arms: ≈ 2 GPU-min; after (s3m) frees the GPU |
 | output | `data/trackC/c10/2026-12-15-x5b/` (U3's own directory is untouched) |
 
-## U4 (proposed 2026-12-15, the user's 238 (c); its freeze is Blocked 239): which sign copying uses, at matched damage
+## U4 (proposed 2026-12-15 15:56; frozen 16:05 by the user, Blocked 239: D1 (b) single layers, D2–D5 (a); "U4: frozen" below): which sign copying uses, at matched damage
 
 **The question.** U3's all-heads flip lost copying but also broke the model (v1 NLL +4.2–6.1 nats), so it could not
 say what the turn does for copying. U4 asks it at matched damage, layer band by layer band: **does removing the heads'
@@ -283,3 +283,21 @@ state, not its history), and a band reading is about the 16 heads of 4 layers to
 **Worth challenging.** Matching on v1 NLL uses the same prompts V is read on (G is on the probe, so G is not affected).
 Bands of 4 layers are a placed granularity. The mirror is not size-matched to the flip; each is compared only with
 its own damage-matched controls, never with the other directly.
+
+## U4: frozen (2026-12-15 16:05, the user's D1 (b), D2–D5 (a); details fixed 16:20, before any U4 pass)
+
+| | frozen |
+|---|---|
+| cells | per step, per layer L ∈ 0–23, per arm: **t** (every head of L, U3's `arm_t_eig`) and **m** (the mirror, `c10_u4.arm_m_eig`: Re λ > 0 → −Re λ, Im kept); 48 cells a step. A layer whose arm edits no head is written "empty" |
+| steps | 1000, 4000; 143000 only if X5b's W1 passes (otherwise written "skipped"); 512 is not run |
+| controls | per cell, 20 draws (seed `c10u4-<arm>`, step, draw, l, h): per head a Gaussian direction in the arm's span (col(B) both sides), orthogonal to K's projection there, of norm ‖K′ − K‖ (`ctl_dir`), scaled by one factor c for the whole layer. c is found by `match_scale`: from c = 1, doubling until the rise brackets the arm's, then geometric bisection, ≤ 8 v1-NLL evaluations, matched when within ±10 % of the arm's NLL rise; an unmatched draw is dropped and counted; < 15 matched refuses the cell |
+| damage floor | an arm whose v1 NLL rise is below **0.005 nats** (or negative) is not damage-matched: its controls are run at c = 1 (edit-size-matched) and the cell is written "size-matched" |
+| reading (description) | per cell: G by S2's R2, V by S2's R1, against the matched controls (no gain arm); **specific** = G below every matched control (raw "lower"); beside: (G_arm − median G_ctl) / G_base, the arm's NLL rise, D |
+| calibration gate, 1000, before any cell | planted effect: the four 7d members' cores set to zero (`members_zero`), against 20 controls drawn in each member's whole frame and damage-matched the same way: G must read "lower" than all; planted null: each of those 20 controls read against the other 19 must read G "as its controls" in ≥ 18; ≥ 15 matched. Either failing stops U4 before any cell (`c10_u4 run` refuses without a passed gate) |
+| known answers, every step | (i) U3's wiring (at 143000, X5b's W1 in its place); (ii) base V equals the panel; (iii) per head, E2 after = 1 (t) or 0 (m) within 1e-9, |Im λ| kept and the real-part residue within 1e-8 (a failing layer is refused, the others run); (v) every arm's hook read-back within S2's 1e-6 of ‖K‖; heads outside the edited layer keep their base core exactly (`layer_cores`) |
+| budget | one unit and close-out (D5 (a)); ≈ 45–70 GPU-min a step, ≈ 2.5–3.5 GPU-h in all; queued after (s3m) and X5b |
+| code | `trackC_writeup/c10_u4.py` (`gate`, `run`, `read`), tests `tests/test_c10_u4.py`; output `data/trackC/c10/2026-12-15-u4/` |
+
+**Worth challenging (frozen details).** The damage floor (0.005 nats) and the ±10 % match are placed. One scale c for
+the whole layer matches the layer's total damage, not each head's. The controls' span for the gate (each member's
+whole frame) differs from the arms' (col(B)), because zeroing has no span of its own.
