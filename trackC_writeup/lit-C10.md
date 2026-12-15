@@ -35,3 +35,19 @@ search summaries, not full texts.
 **What it changes:** nothing found flips the real part of a head's OV spectrum and reads copying or the
 energy break; the arm is new as far as these searches go. The transplant paper is the alternative design
 (swap whole heads across time), and U3's D1 lists it.
+
+## U4 (a partial flip with a mirror and damage-matched controls), 2026-12-15, before its design freezes
+
+Three standard web searches (partial ablation with loss-matched controls; OV eigenvalue sign and copying or
+suppression; layer-wise weight edits with damage-matched controls). Snippets only; the full papers are unread.
+
+| source | what it says | bearing on U4 |
+|---|---|---|
+| arXiv 2610.00373 (head ablations and causal claims), listing | on GPT-2 small only five heads beat random and layer-matched baselines on held-out data; a causal claim needs verified intervention semantics, a non-saturated metric and matched controls | U3's members' null was layer-matched; U4's damage-matched controls are the further match it asks for. Its warning on zeroing a whole module does not apply (U4 edits each head's OV in its own frame) |
+| ACL 2026 short paper (`aclanthology.org/2026.aacl-short.21`), listing | an edit is compared with control edits matched for validation-side damage, to test whether its benefit depends on the targeted concept | the design U4 needs: controls matched on v1 NLL rather than on edit norm, so "lost" cannot be general damage |
+| Copy Suppression 2310.04625; antonym-heads write-up (LessWrong); 2410.17438 | positive real OV eigenvalues mark copying heads; negative ones suppression (L10H7) or semantic inversion | the turn U3 undid is the *negative* part. The mirror (the same heads' positive eigenvalues made negative) removes the part the copying literature names; comparing the two at matched damage asks which sign copying uses here |
+| arXiv 2409.09951 (optimal ablation) | the baseline ablation chosen shapes effect sizes strongly | a reason to quote U4's effects against its own damage-matched controls only, never against zero-ablation numbers elsewhere |
+
+**What it changes:** no paper found flips part of an OV spectrum by layer at matched damage; U4's arm stays new.
+The damage-matched control has precedent (the ACL 2026 short paper), and the mirror has a prediction from the
+copying literature: removing positive eigenvalues should cost copying more than removing negative ones.

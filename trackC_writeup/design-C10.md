@@ -249,3 +249,37 @@ weights are trained. X5b separates them first, then runs U3's arms only if the w
 | what it can say | whether U3's two readings ((a) the all-heads flip breaks the model; (b) the members' flip costs a small, specific share of G) also hold in the trained model. If W3's G gap is not small against (b)'s effect (under ¼ of it, placed), (b) at 143000 is written as "not resolvable at float32" |
 | cost | W1–W3: minutes (float64 on the GPU, 8 feeds); the arms: ≈ 2 GPU-min; after (s3m) frees the GPU |
 | output | `data/trackC/c10/2026-12-15-x5b/` (U3's own directory is untouched) |
+
+## U4 (proposed 2026-12-15, the user's 238 (c); its freeze is Blocked 239): which sign copying uses, at matched damage
+
+**The question.** U3's all-heads flip lost copying but also broke the model (v1 NLL +4.2–6.1 nats), so it could not
+say what the turn does for copying. U4 asks it at matched damage, layer band by layer band: **does removing the heads'
+repulsive (negative-real) eigenvalues cost copying (G) or the energy break (V) more than a random edit of the same
+heads that costs the same loss?** And, beside it, the mirror: **does removing their attractive (positive-real)
+eigenvalues do so?** The copying literature (`lit-C10.md` "U4") predicts the mirror costs copying more.
+
+**Exit condition:** every (band, arm, step) cell read or refused, after the calibration gate passes. **Budget:** one
+unit plus close-out, ≈ 2 GPU-h; at the budget it closes at what it has (CLAUDE.md "Phases").
+
+| | proposed (D1–D5 are yours; the recommendation is marked) |
+|---|---|
+| model, hook, readouts | `pythia-410m` seed 0; S2's hook, frames, V, G, D and v1 NLL, as in U3 |
+| D1, the partition | **(a) 6 bands of 4 layers (0–3, …, 20–23), all 16 heads of a band (recommended)**; (b) single layers (24, ≈ 4× the cost); (c) every head at half strength (Re λ → ½ Re λ for Re λ < 0; global, so it localizes nothing) |
+| D2, the arms | **(a) flip (U3's arm t restricted to the band) and mirror (each Re λ > 0 → −Re λ, Im kept, same heads) (recommended)**; (b) flip only |
+| D3, the controls | **(a) per arm and band, 20 random edits of the same heads (S2's `control_core` direction), each scaled by bisection until its v1 NLL rise is within ±10 % of the arm's (≤ 8 evaluations; a draw that does not match is dropped and counted; < 15 matched refuses the cell) (recommended)**; (b) 40 draws (≈ 2× the cost) |
+| D4, the steps | **(a) 1000 and 4000 (U3's "lost" steps), plus 143000 if X5b's W1 passes (recommended)**; (b) 1000 only |
+| D5, the budget | **(a) 1 unit + close-out (recommended)**; (b) 2 units, the second for single layers in the band(s) that read |
+| the reading (description, as U3's D3) | per (band, arm, step): G by S2's R2 against its damage-matched controls, V by S2's R1; "**specific**" is written only when G reads "lost" or "weakened" *and* below all matched controls. Beside: the specific excess (G_arm − median G_ctl) / G_base, D against the controls' D, and the arm's NLL rise |
+| calibration gate (before any band is read; CLAUDE.md) | at 1000: **planted null**: one matched control read as the arm against the other 19, for 20 rotations, must read "as its controls" in ≥ 18; **planted effect**: the four 7d members' OV set to zero (a known copying edit) against its own damage-matched controls must read G "lower than all". Either failing stops U4 before any band |
+| known answers, at every step (`LESSONS.md` 2) | U3's (i) wiring (at 143000, X5b's W1 in its place), (ii) base V equals the panel, (iii) the flip's and the mirror's read-back (E2 after = 1 for the flip; the mirror's positive-real mass after = 0; Im kept within 1e-8), (v) hook read-back; heads outside the band keep their base core exactly; every kept control's NLL rise within ±10 % of its arm's |
+| cost | per step ≈ 6 bands × 2 arms × (1 + 20 × ≤ 8) configurations ≈ 1 900 at ≈ 1.2 s ≈ 40 min worst case (bisection usually ≤ 5: ≈ 25 min); 2–3 steps plus the gate ≈ 1.5–2 GPU-h |
+| output | `data/trackC/c10/<date>-u4/` |
+
+**What it can say, and what it cannot.** If the flip in some band is "specific" for G and the mirror is not, copying
+uses the repulsive part there, beyond damage; the reverse says it uses the attractive part (the literature's
+expectation); both or neither are written as such. It cannot say the turn *caused* copying (an edit of a trained
+state, not its history), and a band reading is about the 16 heads of 4 layers together, not one head.
+
+**Worth challenging.** Matching on v1 NLL uses the same prompts V is read on (G is on the probe, so G is not affected).
+Bands of 4 layers are a placed granularity. The mirror is not size-matched to the flip; each is compared only with
+its own damage-matched controls, never with the other directly.
