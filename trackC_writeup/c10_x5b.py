@@ -79,14 +79,21 @@ def w1_w2(device: str = "cuda") -> Dict:
     from trackS_subspace import s2
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
-    m64, tok = b0_load(STEP, device, torch.float64)
-    inp = s2.Inputs(tok, device)
-    ref = _outs(m64, inp)
-    hook = s2.Hook(m64, s2.Heads(m64))
+    # transformers builds the causal mask with torch.full(..., finfo(dtype).min) and no dtype, which overflows
+    # float32 for float64's min; the default dtype is float64 while the float64 model is loaded and run
+    old = torch.get_default_dtype()
+    torch.set_default_dtype(torch.float64)
     try:
-        w1 = compare(_outs(m64, inp), ref)
+        m64, tok = b0_load(STEP, device, torch.float64)
+        inp = s2.Inputs(tok, device)
+        ref = _outs(m64, inp)
+        hook = s2.Hook(m64, s2.Heads(m64))
+        try:
+            w1 = compare(_outs(m64, inp), ref)
+        finally:
+            hook.close()
     finally:
-        hook.close()
+        torch.set_default_dtype(old)
     w1["tol"], w1["pass"] = W1_TOL, bool(w1["worst"] <= W1_TOL)
     del m64, hook
     gc.collect()
