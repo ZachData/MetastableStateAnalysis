@@ -755,6 +755,11 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 
 
+## Decided 2026-12-15 16:30 (verbatim, Blocked 238 and 239 as STATE had them; cap)
+
+- 238. **After C10 U3:** (a) stop C10 here; (b) X5b, 143000 under a wiring tolerance calibrated on the trained step (post hoc, beside, ≈ 15 GPU-min); (c) X5c, a partial-flip design (layer by layer, or to E2 = ½) **with a mirror control and damage-matched controls** (#484 review, finding 1: without them it reads damage again). **Decided by you 12-15 15:45 ("follow your recommendation"): (c), with (b) beside.** (b) is X5b (`design-C10.md` "X5b", rule fixed 16:00; runs after (s3m)); (c) is drafted as C10 U4, its freeze yours.
+- 239. **C10 U4's freeze: decided by you 12-15 16:05: D1 (b) single layers, D2–D5 as recommended** (`design-C10.md` "U4: frozen"; ≈ 2.5–3.5 GPU-h, queued after (s3m) and X5b). (Asked in session: "As recommended" (6 bands of 4 layers), "Single layers instead", "Flip only", "Not yet"; the user chose single layers.)
+
 ## Moved 2026-12-15 15:00 (verbatim; the Active row and the decided Blocked 233, 232's old text; cap)
 
 | Active | Nothing running (12-14 08:45). **Closed 12-14** (PR #483): **C8′ (s3g)** (X1b, taken on `continue`): a second matched foreign state reads **"keeps"**, 0.59 of E's excess (the first's 0.19 was one state's; `status-C.md` "C8′ (s3g)"; page https://claude.ai/artifact/4aj7HTbPrbYn9GV9B5M8Jp). **Carried:** #482's two unmerged commits (`l2p`/`l2k` fixes and the re-run, LESSONS 8). **Offered, not run:** a design page for 237 on branch `claude/x3g-design-proposed` (no PR). Earlier (12-13: Library L′ (a), the C5 chain): `state_log.md` "Active row, moved 2026-12-14" |

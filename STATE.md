@@ -21,7 +21,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **Running (12-15): C8′ (s3m)** (232 (b), yours in session; description): m against v, four runs (`Mets_hdd_storage/c8p/s3m_queue.sh`, done ≈ 17:45, then records and read). **Closed 12-15** (this session's PR): **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying (small, but beyond all 40 same-layer draws); 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149) |
-| Next | (s3m)'s read; S4′ U3 once you decide 234; then **`docs/EXTENDED_STATE.md` §1** (X5b–X5d from C10 U3; X1c) |
+| Queued (12-15) | after (s3m): **C10 X5b** (143000 beside; a CPU smoke gave W1 1.5e-12, the float32 model itself 5.0e-4 off float64: U3's refusal was rounding) then **C10 U4** (239, yours: single layers, flip and mirror, damage-matched; gate first), `Mets_hdd_storage/c10/c10_queue.sh` |
+| Next | (s3m)'s read; X5b and U4's reads; S4′ U3 once you decide 234; then **`docs/EXTENDED_STATE.md` §1** |
 | Last closed | 2026-12-14: **C8′ (s3g)** "keeps", 0.59 of E's (a second matched foreign state; the first's 0.19 was one state's). Older: `docs/state_log.md` "Moved 2026-12-15 15:00" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -31,8 +32,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
-- 238. **After C10 U3:** (a) stop C10 here; (b) X5b, 143000 under a wiring tolerance calibrated on the trained step (post hoc, beside, ≈ 15 GPU-min); (c) X5c, a partial-flip design (layer by layer, or to E2 = ½) **with a mirror control and damage-matched controls** (#484 review, finding 1: without them it reads damage again). **Decided by you 12-15 15:45 ("follow your recommendation"): (c), with (b) beside.** (b) is X5b (`design-C10.md` "X5b", rule fixed 16:00; runs after (s3m)); (c) is drafted as C10 U4, its freeze yours.
-- 239. **C10 U4's freeze: decided by you 12-15 16:05: D1 (b) single layers, D2–D5 as recommended** (`design-C10.md` "U4: frozen"; ≈ 2.5–3.5 GPU-h, queued after (s3m) and X5b).
+- 238, 239 decided by you 12-15 (C10 X5b beside U4; U4 frozen with single layers): `state_log.md` "Decided 2026-12-15 16:30".
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).**
@@ -62,7 +62,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/c10u3-1215`**; queue `Mets_hdd_storage/c8p/s3m_queue.sh` **running** (logs `s3m_logs/`; resumes per run). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/c10u3-1215`**; queues `Mets_hdd_storage/c8p/s3m_queue.sh` then `Mets_hdd_storage/c10/c10_queue.sh` **running from that tree: do not edit `c10_*.py`, `s2.py`, `c8ps3m*.py` there until they exit**. Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
