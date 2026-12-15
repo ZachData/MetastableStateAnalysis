@@ -133,6 +133,20 @@ def test_read_writes_a_record(tmp_path):
     assert (tmp_path / "readings.json").exists()
 
 
+def test_a_step_stopped_by_a_known_answer_is_refused_not_read(tmp_path):
+    import json
+    for s, rec in _recs(0.5, 1.0).items():
+        if s == 143000:
+            rec = {"code": "x", "step": s, "configs": {}, "known": {"arm": {"pass": True},
+                                                                   "wiring": {"pass": False, "worst": 5e-4}}}
+        (tmp_path / f"u3_{s}.json").write_text(json.dumps(rec))
+    res = r.read(tmp_path)
+    assert res["all_G_outcomes"][143000] == "refused: known answer (i) failed"
+    assert res["members"]["143000"] == {"refused": "known answer (i) failed", "scored": True}
+    assert len(res["all_G_values"]) == 3 and "143000" not in res["beside"]
+    assert len(res["G1"]["cells"]) == 6
+
+
 def test_read_refuses_an_unfinished_step(tmp_path):
     import json
     for s, rec in _recs(0.5, 1.0).items():

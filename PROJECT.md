@@ -3165,6 +3165,25 @@ existed, and its prediction failed.
 
 ---
 
+## 3.149 Track C's C10 U3 closed: undoing every head's OV turn breaks 410m rather than removing copying in particular; the four induction members' own turn carries 1–2 % of copying (2026-12-15)
+
+**`trackC_writeup/status-C.md` "C10 U3 on one page, the turn undone by a spectral flip (closed 2026-12-15)"** holds the
+numbers. Tier 1; frozen by the user (Blocked 233; `trackC_writeup/design-C10.md` "U3: frozen", pushed before any
+forward pass); `pythia-410m` seed 0, S2's hook, controls and labeller. Every head's OV restricted to its column space
+has each eigenvalue's negative real part flipped (imaginary part kept, the basis-free spectral flip). At 1000–4000 the
+flip reads copying "lost" and the energy break's violations "lower" (1–23 against 31–64 for size-matched random
+edits), but it also raises v1's NLL by 4.2–6.1 nats (controls ≤ 0.49) and moves the residual stream 4–12× as far:
+**the network depends on the sign of many heads' operators together**, so this edit cannot say what the turn does for
+copying or the break in particular. Flipping only the four 7d members (`L5H2`, `L7H8`, `L12H5`, `L8H6`) lowers the repeat
+gain by 1.0–1.9 %, below every one of 40 flips of four same-layer heads that mostly edit more: **the induction
+members' own repulsive eigenvalues are not what copying needs.** Step 143000 is refused: S2's hook reproduces the
+model there only to 5.15e-4 (2–4e-6 elsewhere), which S2 had never checked (a correction to S2's 143000 cells,
+`trackS_subspace/status-S.md` "Corrections received"). Why project-wide: it is the first causal test of the
+weight-level repulsive turn (ROADMAP §2's "what does it achieve"), and it says the turn is a population property
+whose removal is not a targeted edit.
+
+---
+
 ## 3.148 The prompt library sits below the 7 v1 prompts because of their text, not their length; Dodecahedron's shorter span does not move the Pythia-tokenised models (2026-12-13)
 
 **`prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"** holds the numbers. Tier 1, description; frozen design (`prompt_library/design-L.md` "L′ (a)", pushed before any output); T5 U2's six trajectories (180 checkpoints) on the library's `val` split (1024 items) with ρ_mid kept at every prefix length, 57 min on the GPU. Reading each item at the 7 prompts' own lengths removes −1 % to 8 % of the gap between the 7 and the library at its largest step, on all six trajectories ("text"); reading the Pythia-tokenised models on the span Dodecahedron's 512 tokens cover moves their Δ by at most 0.0044 ("length does not matter"); no T5 U2 label moves at any prefix of 32 or more tokens. So a Dodecahedron-against-Pythia difference on the library is a difference of model, not of how much text each read, and a library reader may drop the span reading (the convention in `docs/battery_consumers.md` stays, since it costs nothing to keep). Which text (X11b, CPU, from the same records): at the step of the largest gap the 7 sit above the library's median in 6–7 of 7 on every trajectory, the library's prose subsets lie 0.02–0.21 below them and its code and mathematics subsets within about 0.1; no Pile subset is the nearest on 5 of 6 trajectories for more than two prompts. Not shown: why the prose falls more, or short prefixes below 32 tokens.

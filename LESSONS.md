@@ -20,6 +20,11 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-15 (asking the user which Blocked items to take): I quoted 232 (b) as "two arms, about 1.5 GPU-h,
+  needs no new design freeze", copied from STATE's and EXTENDED_STATE's X6 row. Written out, it needed a new
+  design (no (s3v) text fixes which moment goes where) and two flat controls ((s3v)'s own rule), so 2.9 GPU-h.
+  The user ticked it on the quoted terms; the design states the change. Rule: **a cost or scope put to the user
+  for a decision is checked against the design it would run under, not the queue row's estimate.**
 - 2026-12-13 (opening the next unit from `docs/EXTENDED_STATE.md`): rows X7 (C8′ (b), the collapse's depth) and X8 (C8′ (a), the late-overshoot control) were queued as open, "≈ 10 GPU-min" and "≈ 1 GPU-h"; both closed on 2026-11-30 (`status-C.md` "C8′ unit 2, (b)": P-SCH11 does not hold; "C8′ (a)+(b) on one page": R_late "early"). The queue copied the lettered list in ROADMAP §8 C8′'s first cell, which still says "none scheduled", and nobody grepped `status-C.md`. Found before any run (the check `CLAUDE.md` Start 3 asks for: grep the status file for the item's name); rows now say done. Rule: **a queue row quotes its item's last status line, not the roadmap's first cell; before opening a unit, grep `status-*.md` for its name.**
 - 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
   `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
@@ -625,6 +630,13 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-15, C10 U3: S2's hook (Track S, 2026-10-21) was checked against the model only at steps 0 and 8000,
+  and every later unit using it (S2's own arms at 143000 among them) trusted it at the other steps. C10 U3
+  re-ran the wiring check at each of its steps: at 143000 the hook reproduces the model only to 5.15e-4, above
+  the placed 1e-4 (2–4e-6 at 512–4000), so the step refused. Separately, the same runner overwrote its arm's
+  per-head size summary with the plan loop's edit sum (`rec["sizes"]["t"]`), silently; the medians survive
+  only in the weights-only `order.json`. Rule: **an instrument's known answer is re-run at every design point
+  a new unit reads, not inherited from the steps where it was first checked; a record key is written once.**
 - 2026-12-10, the session's stop script (`Mets_hdd_storage/s4p/stop_all.sh`): `pgrep -f "s4p_train train"`
   matched a lingering shell wrapper of this session, whose command text quoted that string, before the
   real trainer; the script would have killed the wrong process and left the trainer running. Found by

@@ -255,25 +255,42 @@ def run(out: Path) -> None:
 
 # ---------------------------------------------------------------- the reading (no GPU)
 
-def _load_recs(out: Path) -> Tuple[Dict[int, Dict], Dict[str, str]]:
-    recs, shas = {}, {}
+KNOWN = (("arm", "(iii)"), ("wiring", "(i)"), ("base_v", "(ii)"), ("readback", "(v)"))
+
+
+def refusal(r: Dict) -> Optional[str]:
+    """The design's per-step refusal: the first known answer recorded as failed, else None."""
+    for k, name in KNOWN:
+        if k in r.get("known", {}) and not r["known"][k]["pass"]:
+            return f"known answer {name} failed"
+    return None
+
+
+def _load_recs(out: Path) -> Tuple[Dict[int, Dict], Dict[str, str], Dict[int, str]]:
+    """Every step's record; a step that stopped on a failed known answer is refused (the design's exit), any
+    other unfinished step refuses the read."""
+    recs, shas, refused = {}, {}, {}
     for s in STEPS:
         p = out / f"u3_{s}.json"
         if not p.exists():
             raise U3Error(f"{p} missing")
         body = p.read_bytes()
         r = json.loads(body)
+        shas[p.name] = hashlib.sha256(body).hexdigest()[:12]
+        why = refusal(r)
+        if why is not None:
+            refused[s] = why
+            continue
         if not r.get("done"):
             raise U3Error(f"{p} not done")
         recs[s] = r
-        shas[p.name] = hashlib.sha256(body).hexdigest()[:12]
-    return recs, shas
+    return recs, shas, refused
 
 
 def g1(recs: Dict[int, Dict]) -> Dict:
     from trackS_subspace.s2 import label
     cells = {}
-    for s in SCORED:
+    for s in (s for s in SCORED if s in recs):           # a refused step has no cells
         c = recs[s]["configs"]
         for k in ("V", "G"):
             cells[f"{k}@{s}"] = label(c[f"ctl_{N_CTL}"][k], [c[f"ctl_{i}"][k] for i in range(N_CTL)])
@@ -281,11 +298,16 @@ def g1(recs: Dict[int, Dict]) -> Dict:
     return {"cells": cells, "labelled": n, "pass": n <= G1_MAX}
 
 
-def read_cells(recs: Dict[int, Dict], arm: str, gain: str, prefix: str, refused: Optional[str] = None) -> Dict:
-    """Per step: V by S2's R1 label (description), G by S2's R2 rule, each against the 40 draws ``prefix``i."""
+def read_cells(recs: Dict[int, Dict], arm: str, gain: str, prefix: str, refused: Optional[str] = None,
+               steps_refused: Optional[Dict[int, str]] = None) -> Dict:
+    """Per step: V by S2's R1 label (description), G by S2's R2 rule, each against the 40 draws ``prefix``i; a
+    step refused by a known answer is written as refused."""
     from trackS_subspace.s2 import cell, r1_read, r2_read
     out = {}
     for s in STEPS:
+        if steps_refused and s in steps_refused:
+            out[str(s)] = {"refused": steps_refused[s], "scored": s in SCORED}
+            continue
         c = recs[s]["configs"]
         x, g = c[arm], c[gain]
         dctl = [c[f"{prefix}{i}"]["D"] for i in range(N_CTL)]
@@ -302,21 +324,22 @@ def read_cells(recs: Dict[int, Dict], arm: str, gain: str, prefix: str, refused:
 
 
 def read(out: Path) -> Dict:
-    recs, shas = _load_recs(out)
+    recs, shas, refused = _load_recs(out)
     gate = g1(recs)
-    ref = None if gate["pass"] else f"G1 labelled {gate['labelled']} of 8 (> {G1_MAX})"
-    res = {"code": code_sha(), "records": shas, "G1": gate,
-           "all": read_cells(recs, "t", "g_t", "ctl_", ref),
-           "members": read_cells(recs, "t_M", "g_M", "rnd_"),
+    ref = None if gate["pass"] else f"G1 labelled {gate['labelled']} of {len(gate['cells'])} (> {G1_MAX})"
+    res = {"code": code_sha(), "records": shas, "G1": gate, "steps_refused": {str(s): w for s, w in refused.items()},
+           "all": read_cells(recs, "t", "g_t", "ctl_", ref, refused),
+           "members": read_cells(recs, "t_M", "g_M", "rnd_", None, refused),
            "beside": {str(s): {"ind": recs[s]["beside"].get("ind"), "sizes_t": recs[s]["sizes"].get("t"),
                                "edit_sum_M": recs[s]["sizes"]["t_M"]["edit_sum"],
                                "edit_sum_rnd": [recs[s]["sizes"][f"rnd_{i}"]["edit_sum"] for i in range(N_CTL)],
                                "nll": {k: float(np.mean(list(recs[s]["configs"][k]["nll"].values())))
                                        for k in ("base", "t", "g_t", "t_M", "g_M")}}
-                      for s in STEPS}}
+                      for s in STEPS if s in recs}}
     for part in ("all", "members"):
-        res[f"{part}_G_outcomes"] = {s: res[part][str(s)]["G"]["label"] for s in SCORED}
-        res[f"{part}_G_values"] = [res[part][str(s)]["G"]["value"] for s in SCORED]
+        res[f"{part}_G_outcomes"] = {s: (f"refused: {refused[s]}" if s in refused else res[part][str(s)]["G"]["label"])
+                                     for s in SCORED}
+        res[f"{part}_G_values"] = [res[part][str(s)]["G"]["value"] for s in SCORED if s not in refused]
     from core.records import write_record
     write_record(out / "readings.json", res, require=["all_G_values", "members_G_values"])
     return res
@@ -334,6 +357,9 @@ def main(argv=None) -> int:
         print(f"G1 {r['G1']['labelled']} of 8 labelled (pass {r['G1']['pass']})")
         for part in ("all", "members"):
             for s, row in r[part].items():
+                if "refused" in row:
+                    print(f"{part} {s}: refused ({row['refused']})")
+                    continue
                 print(f"{part} {s}: G {row['G']['value']:.3f} (base {row['G']['base']:.3f}; ctl "
                       f"[{row['G']['ctl']['min']:.3f}, {row['G']['ctl']['max']:.3f}]) → {row['G']['label']}; "
                       f"V {row['V']['value']} (base {row['V']['base']}; ctl [{row['V']['ctl']['min']:.0f}, "

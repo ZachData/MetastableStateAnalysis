@@ -58,13 +58,16 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X3g | **(the user's decision; recommended before more mechanism units) A duplicate-preserving null for C5 M1n/M1l** (from `/challenge-pr` round 3): a null whose repeated ids share a latent row, and a rule for how much same-id pairs part under a generic dynamics | whether the measured parting (C5 M1u: 1 → 0.4–0.85 in six layers) is more than generic context mixing gives | a design first (a naive copy holds G = 1 and reads parting as excess by construction); ≈ 1 unit | a design | `status-C.md` "C5 M1l" **A proposed design page exists (2026-12-14, not frozen, nothing run) on branch `claude/x3g-design-proposed`: design-C5x3g (in `trackC_writeup/` on that branch only), a cross-context baseline using the model itself as the generic dynamics.** |
 | X3f | **Done 2026-12-13: C5 M1s**: the chain on 160m and 70m: the centred readings carry over; 70m's raw date moves under dedup (5–6 of 10 seeds) and its raw excess (0.28–0.72) is masked to below the null; one pair-class split (C5 M1l on 70m raw) parked | | | | `status-C.md` "C5 M1s" |
 | X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
-| X5 | **C10 U3**: undoing the heads' turn by an edit | what the turn does to copying and to the energy break | a unit, GPU | Blocked 233, the design freeze (STATE) | `trackC_writeup/design-C10.md` "U3 (proposed)" |
+| X5 | **Done 2026-12-15: C10 U3** (233 frozen by the user): the all-heads flip breaks the model (v1 NLL +4.2–6.1 nats), so copying "lost" and V "lower" are not specific; the four members' flip lowers copying by 1.0–1.9 %; 143000 refused (hook wiring 5.15e-4) | | | | `trackC_writeup/status-C.md` "C10 U3 on one page" |
+| X5b | **C10 U3 at 143000 under a wiring tolerance calibrated on the trained step** (the float32 model against float64, then the hook against both) | whether (a) and (b) hold at 143000 | ≈ 15 GPU-min | post hoc (the frozen 1e-4 refused it): the user's | `status-C.md` "C10 U3 on one page", Parked (i) |
+| X5c | **A partial flip** (layer by layer, or to E2 = ½) | whether any flip separates copying from general damage, i.e. whether "what the turn does" is answerable by flips | a design, ≈ 1 GPU-h | a new design | `status-C.md` "C10 U3 on one page", Parked (ii) |
+| X5d | **S2's 143000 cells under the hook's 5e-4 wiring gap** | S2's 143000 readings | minutes + ≈ 15 GPU-min | none (a check) | `trackS_subspace/status-S.md` "Corrections received", 2026-12-15 |
 
 ## 2 · Two to four weeks out, cheapest first
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
-| X6 | **(s3v) 232 (b): m against v**, 2 arms | which part of Adam's state pairs with the weights | ≈ 1.5 GPU-h | **less certainly uninformative after X1b** (two matched states with near-equal √v differ 3× in S; which half carries it is untested); the user's (232 (b)) | Blocked 232; `design-C8ps3v.md` |
+| X6 | **Running 2026-12-15 as C8′ (s3m)** (232 (b) taken by the user in session, read as description): m against v, four runs (two arms, two flat controls, ≈ 2.9 GPU-h) | which part of Adam's state pairs with the weights | ≈ 2.9 GPU-h | — | `trackC_writeup/design-C8ps3m.md` |
 | X7 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 2 (b), the collapse's depth** (`c8p.py`, P-SCH11 "does not hold": B_K↑ has a transient with KU_min 1.095 above θ 0.648; the six other arms sort as U4's). The row was copied from ROADMAP §8 C8′'s first cell, whose text still reads "none scheduled" | | | | `trackC_writeup/status-C.md` "C8′ unit 2, (b)" (2026-11-30) |
 | X8 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 1 (a), the late-overshoot control** (R_late "early", tier 1: BKL has no transient at any gated τ at 77–92 % of B_K↑'s increment; late against a little smaller not separated). Carried on as (h)–(p⁗) | | | | `trackC_writeup/status-C.md` "C8′ (a)+(b) on one page" |
 | X9 | **C8′ (c)**: where λ_P's top eigenvector lives; the settled 2–3× | | ≈ 1 GPU-h on six saved states | tier 1 at most | ROADMAP §8 C8′ (c) |
@@ -128,4 +131,5 @@ and stay in `STATE.md`.*
 | 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
 | 2026-12-12 | X1 | §1 → STATE "Active" |
 | 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j, X3k, X3l | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
-| 2026-12-14 | X1b | done (C8′ (s3g)); X1c new; X6 re-read | 
+| 2026-12-14 | X1b | done (C8′ (s3g)); X1c new; X6 re-read |
+| 2026-12-15 | X5, X6 | X5 done (C10 U3; X5b, X5c, X5d new); X6 → STATE "Active" as (s3m) | 

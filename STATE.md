@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-14 08:45 (your "continue … minimum 8hrs", from 05:00: C8′ (s3g) closed). **Overwrite this line.**
+**Last updated:** 2026-12-15 15:00 (your "continue … minimum 8hrs", from 14:27: C10 U3 closed; C8′ (s3m) running). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-14 08:45). **Closed 12-14** (PR #483): **C8′ (s3g)** (X1b, taken on `continue`): a second matched foreign state reads **"keeps"**, 0.59 of E's excess (the first's 0.19 was one state's; `status-C.md` "C8′ (s3g)"; page https://claude.ai/artifact/4aj7HTbPrbYn9GV9B5M8Jp). **Carried:** #482's two unmerged commits (`l2p`/`l2k` fixes and the re-run, LESSONS 8). **Offered, not run:** a design page for 237 on branch `claude/x3g-design-proposed` (no PR). Earlier (12-13: Library L′ (a), the C5 chain): `state_log.md` "Active row, moved 2026-12-14" |
-| Closed 12-11 | **C5 M1** (seed 0; its other seeds are C5 M1x, above) |
-| Next | S4′ U3 once you decide 234; C10 U3 once you freeze it (233); then **the queue in `docs/EXTENDED_STATE.md` §1** (X6 in §2: 232 (b); X1c: a third foreign state) |
-| Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
+| Active | **Running (12-15): C8′ (s3m)** (232 (b), yours in session; description): m against v, four runs (`Mets_hdd_storage/c8p/s3m_queue.sh`, done ≈ 17:45, then records and read). **Closed 12-15** (this session's PR): **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying; 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149) |
+| Next | (s3m)'s read; S4′ U3 once you decide 234; then **`docs/EXTENDED_STATE.md` §1** (X5b–X5d from C10 U3; X1c) |
+| Last closed | 2026-12-14: **C8′ (s3g)** "keeps", 0.59 of E's (a second matched foreign state; the first's 0.19 was one state's). Older: `docs/state_log.md` "Moved 2026-12-15 15:00" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -31,17 +30,17 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 *Open items only, one line each; full texts in `docs/state_log.md` (decided items, and the pre-rewrite copy). Numbers stay stable.*
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
-- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **drafted as C10 U3 (proposed; freeze is 233)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
-- 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it.
+- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
+- 238. **After C10 U3:** (a) stop C10 here; (b) X5b, 143000 under a wiring tolerance calibrated on the trained step (post hoc, beside, ≈ 15 GPU-min); (c) X5c, a partial-flip design (layer by layer, or to E2 = ½), the one route to separating copying from general damage. **Recommend (c), with (b) beside.**
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).**
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).**
 - 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
-- 232. **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) 12-13: "graded", 0.19; (s3g) 12-14, a second state: "keeps", 0.59; XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **(b)'s "likely uninformative" is weaker now (S differs 3× between two states with near-equal √v), but the m-or-v attribution rests on three points.** **Recommend (b), read as description.**
+- 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, running as (s3m)** (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".
 
 ## Open PRs and branches
 
-#482 merged 12-13 without two commits, carried onto **this session's `claude/carry-1214`** (`Mets-work`; PR #483). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483 (12-14, carries #482's two commits) is open; **this session's `claude/c10u3-1215`** (`Mets-work`) branches from its tip, so its PR carries #483: **merge only the newest**. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -61,7 +60,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/carry-1214`** (queue `Mets_hdd_storage/c8p/s3g_queue.sh` has run, finished). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/c10u3-1215`**; queue `Mets_hdd_storage/c8p/s3m_queue.sh` **running** (logs `s3m_logs/`; resumes per run). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
