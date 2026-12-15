@@ -128,7 +128,9 @@ flat arms' rise is the schedule's (one init, one order per pair, two pairs on th
 (d) is paired by construction, so it is not U1's unpaired readability rule (L3 stays "unread"; 231 (b)
 is the user's).
 
-## U3 (proposed): what the turn does, by undoing it (Blocked 231 (c); the freeze is Blocked 233, the user's)
+## U3 (frozen 2026-12-15 14:36, the user's: Blocked 233 D1 (a-eig), D2 (c), D3 (a), D4 (a), D5 (a)): what the turn does, by undoing it
+
+*Proposed text kept below as drafted; what the freeze fixes is in "U3: frozen" at the end of this file.*
 
 **Drafted 2026-12-10 13:10** on the user's "continue from state", after U2 closed. **Proposed, not frozen**:
 the decisions below (D1–D5) are the user's (Blocked 233), and nothing is run on GPU until they are taken.
@@ -205,3 +207,27 @@ the least needed).
 **Worth challenging:** the flip overshoots to E2 = 1 rather than back to the init's ½. A "half flip"
 (flip until E2 = ½, by energy) would sit at the init's level but needs an ordering rule for which blocks;
 I chose the full flip because it is unique.
+
+## U3: frozen (2026-12-15 14:36, before any forward pass)
+
+**Taken by the user in the session** (Blocked 233, asked and answered 2026-12-15 14:30): D1 (a-eig), D2 (c),
+D3 (a), D4 (a), D5 (a). The details below were open in the proposal and are fixed here, before any output.
+Code: `trackC_writeup/c10_u3_run.py` (the arm itself stays `c10_u3.arm_t_eig`). Tier 1, unregistered.
+
+| item | fixed as |
+|---|---|
+| model, steps | `pythia-410m` seed 0; **scored** 1000, 2000, 4000, 143000; **beside** 512 (half turned) |
+| arm t | `c10_u3.arm_t_eig` in S2's frame: T = Uᵀ K U on col(B), every Re λ < 0 → −Re λ, Im λ kept, K′ = K + U (T′ − T) Uᵀ; the controls' span is col(B) on both sides (`s2.arm_span(·, "b")`), since the edit lies there |
+| (a) all heads | configs: base; t (all 384); g_t (S2's gain arm: K := (‖K′‖/‖K‖) K); 40 doubly matched controls (`s2.control_core`, seeds `seed_for("c10u3-ctl", step, draw, l, h)`, draws 0–39); draw 40, S2's G1 check |
+| (b) the members | M = the four substantial 7d members by single-ablation ΔNLL, `L5H2`, `L7H8`, `L12H5`, `L8H6` (`s2.G2_MEMBERS[:4]`). Configs: t_M (t on M only, every other head base); g_M (gain on M only); 40 draws of **4 other heads**, each member replaced by a head of its own layer that is not one of 7d's 10 catalogue heads (`s2.G2_MEMBERS`), without replacement within a draw (S2's G2 convention), seeds `seed_for("c10u3-rnd", draw)`, the same draws at every step, t applied to those 4 only |
+| readouts | S2's, unchanged: V (summed violations, v1's 7 prompts), G (repeat gain, 16 sequences), D (centred displacement), v1 NLL. **Beside** (no reading): the four members' +1 induction score on the probe's second half (mean attention from position i to i − 95, i ≥ 96) in base, t and t_M; each draw's summed edit size against M's |
+| labels | S2's `cell` and labeller: lower / higher than every control, else as its controls; read only beyond its gain arm (S2's R1/R2 "as its gain" rule); D beside (S2's "moved further / less") |
+| readings | per scored step, (a) and (b) each: **G** by S2's R2 (`r2_read`: survives at G ≥ 0.5 G_base and not read lower; lost when read lower and below half; else weakened); **V** by S2's R1 label (`r1_read`), **description only**: no direction is predicted for V |
+| G1 (S2's) | draw 40 labelled against draws 0–39 for V and G at the 4 scored steps; passes if at most 2 of the 8 cells are labelled; a failure refuses (a)'s readings (S2's fallback, a re-gate with 100 controls, is a new unit) |
+| known answers (each refuses, per step, before the arms) | (i) the hook at the base core reproduces the unhooked model: logits and hidden states within 1e-4 relative (S2's G0 wiring, `WIRING_TOL`); (ii) the base V equals S2's panel (56, 56, 61, 57, 70 at 512, 1000, 2000, 4000, 143000); (iii) every head's read-back E2 under t is 1 to 1e-9, its \|Im λ\| kept to 1e-8, T′ real to 1e-8; (iv) every control's ‖C − K‖ and ‖C‖ equal the arm's to 1e-6 ‖K‖; (v) on 20 heads, the core as the hook holds it (float32) maps to Q K′ Qᵀ within 1e-6 ‖K‖ (S2's `READBACK_TOL`) |
+| exit | every cell labelled, or refused by a known answer or G1. 1 unit + close-out (D5 (a)) |
+
+**Not established by design** (as in the proposal): that the turn caused copying; anything on 70m; a minimal edit.
+The (b) null asks whether the members' flip matters more than flipping four ordinary heads of the same layers;
+its draws' edits are not size-matched (each draw's summed size is recorded beside), so a "lower" there is about
+these heads *and* their edit sizes together.
