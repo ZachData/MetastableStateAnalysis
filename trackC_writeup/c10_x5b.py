@@ -58,7 +58,7 @@ def _outs(model, inp) -> Dict[str, tuple]:
     out = {}
     with torch.no_grad():
         for p, ids in feeds.items():
-            o = model(ids, output_hidden_states=True)
+            o = model(ids, output_hidden_states=True, output_attentions=True)    # S2's hook needs the attentions
             out[p] = (o.logits.cpu(), [h.cpu() for h in o.hidden_states])
             del o
     return out

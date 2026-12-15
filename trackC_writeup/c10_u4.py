@@ -39,7 +39,7 @@ MATCH_TOL = 0.10                    # placed (D3 (a)): a control's NLL rise with
 MAX_EVAL = 8                        # placed (D3 (a)): NLL evaluations per control's bisection
 MIN_MATCHED = 15                    # placed (D3 (a)): fewer matched controls refuses the cell
 DAMAGE_FLOOR = 0.005                # placed (frozen table): below this NLL rise (nats) controls are size-matched
-NULL_MIN = 18                       # placed (gate): the planted null reads "as its controls" in ≥ 18 of 20
+N_NULL, NULL_MIN = 5, 4             # placed (gate, corrected before output): 5 extra matched draws, ≥ 4 "as its controls"
 C_MAX = 64.0                        # placed: the largest scale a control's direction is tried at
 E2_TOL, IMAG_TOL = u3.E2_TOL, u3.IMAG_TOL
 
@@ -136,12 +136,13 @@ def match_scale(rise_at, target: float, tol: float = MATCH_TOL, max_eval: int = 
 # ---------------------------------------------------------------- the pass (GPU)
 
 def nll_mean(model, inp) -> float:
-    """v1's mean NLL only (as `s2.run_config`'s, without hidden states, attentions or the probe)."""
+    """v1's mean NLL only (as `s2.run_config`'s, without hidden states or the probe; S2's hook needs the
+    attention weights, so they are asked for)."""
     import torch
     out = []
     with torch.no_grad():
         for ids in inp.v1.values():
-            o = model(ids)
+            o = model(ids, output_attentions=True)
             lp = torch.log_softmax(o.logits[0, :-1].float(), -1)
             out.append(float(-lp.gather(-1, ids[0, 1:, None]).mean()))
             del o
@@ -160,8 +161,9 @@ def readback_err(hook, heads, edits: Dict[Tuple[int, int], np.ndarray]) -> float
 
 
 def run_arm(name: str, edits: Dict, spans: Dict, step: int, ps, rec: Dict, model, inp, hook, heads, base,
-            nll_base: float, seed_key: str) -> None:
-    """One arm and its 20 damage-matched controls (or size-matched below the damage floor), saved as they come."""
+            nll_base: float, seed_key: str, prefix: str = "ctl", n: int = None) -> None:
+    """One arm and its 20 damage-matched controls (or size-matched below the damage floor), saved as they come.
+    ``prefix``/``n``: the gate's extra null draws (``null``, N_NULL) use the same matching under their own key."""
     from trackS_subspace import s2
     if not ps.has(name):
         cores = layer_cores(base, edits)
@@ -174,8 +176,9 @@ def run_arm(name: str, edits: Dict, spans: Dict, step: int, ps, rec: Dict, model
     target = _nll(rec["configs"][name]) - nll_base
     floor = target < DAMAGE_FLOOR
     rec["match"].setdefault(name, {"target": target, "floor": floor, "ctl": {}})
-    for d in range(N_CTL):
-        cname = f"{name}_ctl_{d}"
+    rec["match"][name].setdefault(prefix, {})
+    for d in range(N_CTL if n is None else n):
+        cname = f"{name}_{prefix}_{d}"
         if ps.has(cname):
             continue
         dirs = {}
@@ -194,7 +197,7 @@ def run_arm(name: str, edits: Dict, spans: Dict, step: int, ps, rec: Dict, model
                 hook.set(cores_at(c))
                 return nll_mean(model, inp) - nll_base
             m = match_scale(rise_at, target)
-        rec["match"][name]["ctl"][str(d)] = m
+        rec["match"][name][prefix][str(d)] = m
         ps.run(cname, cores_at(m["c"]))
 
 
@@ -250,8 +253,9 @@ def _open_step(step: int, path: Path, check_wiring: bool = True):
 
 def gate(out: Path) -> Dict:
     """The calibration gate at 1000 (frozen table): planted effect, the members zeroed against their own
-    damage-matched controls, must read G below every one; planted null, each control against the other 19, must
-    read G "as its controls" in ≥ NULL_MIN of 20."""
+    damage-matched controls, must read G below every one; planted null, N_NULL further matched draws (their own
+    seeds), each read against the 20, must read G "as its controls" in ≥ NULL_MIN. (The first rule, each control
+    against the other 19, always gives 18 of 20: the extremes are always extreme. Caught by the smoke test.)"""
     import torch
     from trackS_subspace import s2
     out.mkdir(parents=True, exist_ok=True)
@@ -262,6 +266,8 @@ def gate(out: Path) -> Dict:
         nll_base = _nll(rec["configs"]["base"])
         edits, spans = members_zero(heads)
         run_arm("z", edits, spans, GATE_STEP, ps, rec, model, inp, hook, heads, base, nll_base, "c10u4-gate")
+        run_arm("z", edits, spans, GATE_STEP, ps, rec, model, inp, hook, heads, base, nll_base, "c10u4-gate-null",
+                prefix="null", n=N_NULL)
         rec["gate"] = g = gate_read(rec)
         s2._save(path, rec)
     finally:
@@ -278,10 +284,14 @@ def gate_read(rec: Dict) -> Dict:
     c = rec["configs"]
     ctl = [c[f"z_ctl_{d}"]["G"] for d in range(N_CTL)]
     matched = sum(bool(m["matched"]) for m in rec["match"]["z"]["ctl"].values())
+    null_matched = sum(bool(m["matched"]) for m in rec["match"]["z"].get("null", {}).values())
     eff = label(c["z"]["G"], ctl)
-    null = sum(label(ctl[i], ctl[:i] + ctl[i + 1:]) == "as its controls" for i in range(N_CTL))
+    nm = rec["match"]["z"].get("null", {})
+    null = sum(label(c[f"z_null_{j}"]["G"], ctl) == "as its controls" for j in range(N_NULL)
+               if nm.get(str(j), {}).get("matched"))           # an unmatched null draw does not count
     return {"effect_G": c["z"]["G"], "ctl_G_min": min(ctl), "base_G": c["base"]["G"], "effect_label": eff,
-            "null_as_controls": int(null), "matched": matched, "target_rise": rec["match"]["z"]["target"],
+            "null_as_controls": int(null), "null_of": N_NULL, "null_matched": null_matched, "matched": matched,
+            "target_rise": rec["match"]["z"]["target"],
             "pass": bool(eff == "lower" and null >= NULL_MIN and matched >= MIN_MATCHED)}
 
 

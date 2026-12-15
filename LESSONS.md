@@ -1452,6 +1452,12 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-15, C10 U4's calibration gate (caught by a CPU smoke test before any GPU pass): the planted
+  null read each of the 20 matched controls against the other 19 and asked for ≥ 18 "as its controls".
+  The smallest and largest of 20 values are always extreme, so that count is always exactly 18: the
+  null could not fail. It was replaced by 5 further matched draws with their own seeds, each read
+  against the 20 (≥ 4 of 5). Rule: **a planted null is a draw the controls did not include; reading
+  controls against each other measures only their order.**
 - 2026-12-06, C8′ (p) (`/challenge-pr` on #469, finding 1): the dose curve's rule read "graded"
   when the new midpoint dose's S fell between the two bracketing doses' S plus or minus the bar. Those
   two were already on record (0.53, 2.33), so "graded" covered about 79 % of the possible midpoints,

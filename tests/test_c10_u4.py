@@ -65,20 +65,35 @@ def _cfg(G, V=56, D=0.1, nll=3.0):
     return {"G": G, "V": V, "D": D, "nll": {"p": nll}}
 
 
-def _rec(arm_G, ctl_G, name="z", floor=False, matched=None):
+def _rec(arm_G, ctl_G, name="z", floor=False, matched=None, null_G=None):
     c = {"base": _cfg(8.0, D=0.0), name: _cfg(arm_G, D=0.5, nll=3.2)}
     for d, g in enumerate(ctl_G):
         c[f"{name}_ctl_{d}"] = _cfg(g, V=50 + d % 7, D=0.3 + 0.01 * d, nll=3.2)
     ok = matched if matched is not None else [True] * len(ctl_G)
+    nulls = null_G if null_G is not None else [7.45, 7.5, 7.55, 7.6, 7.65]
+    for j, g in enumerate(nulls):
+        c[f"{name}_null_{j}"] = _cfg(g, nll=3.2)
     return {"configs": c, "known": {}, "match": {name: {"target": 0.2, "floor": floor,
-                                                         "ctl": {str(d): {"matched": ok[d]} for d in range(len(ctl_G))}}}}
+                                                         "ctl": {str(d): {"matched": ok[d]} for d in range(len(ctl_G))},
+                                                         "null": {str(j): {"matched": True} for j in range(len(nulls))}}}}
 
 
 def test_gate_passes_a_planted_effect_and_refuses_a_null():
     ctl = list(np.linspace(7.0, 7.9, u.N_CTL))
     g = u.gate_read(_rec(3.0, ctl))
-    assert g["pass"] and g["effect_label"] == "lower" and g["null_as_controls"] == u.N_CTL - 2
+    assert g["pass"] and g["effect_label"] == "lower" and g["null_as_controls"] == u.N_NULL
     assert not u.gate_read(_rec(7.5, ctl))["pass"]         # the effect is inside its controls
+    bad = u.gate_read(_rec(3.0, ctl, null_G=[6.0, 6.1, 7.5, 7.5, 7.5]))   # two null draws below every control
+    assert bad["null_as_controls"] == 3 and not bad["pass"]
+
+
+def test_the_planted_null_is_not_the_controls_against_each_other():
+    """Each control against the other 19 always gives 18 of 20 (the extremes are extreme): not a test."""
+    ctl = list(np.random.default_rng(0).normal(7.5, 0.2, u.N_CTL))
+    from trackS_subspace.s2 import label
+    assert sum(label(ctl[i], ctl[:i] + ctl[i + 1:]) == "as its controls" for i in range(u.N_CTL)) == u.N_CTL - 2
+    import inspect
+    assert "z_null_" in inspect.getsource(u.gate_read)
 
 
 def test_read_cell_specific_only_below_every_matched_control():
@@ -119,5 +134,5 @@ def test_run_refuses_without_a_passed_gate(tmp_path):
 
 
 def test_placed_values_are_the_frozen_tables():
-    assert (u.N_CTL, u.MATCH_TOL, u.MAX_EVAL, u.MIN_MATCHED, u.DAMAGE_FLOOR, u.NULL_MIN) == (20, 0.10, 8, 15, 0.005, 18)
+    assert (u.N_CTL, u.MATCH_TOL, u.MAX_EVAL, u.MIN_MATCHED, u.DAMAGE_FLOOR, u.N_NULL, u.NULL_MIN) == (20, 0.10, 8, 15, 0.005, 5, 4)
     assert u.STEPS == (1000, 4000, 143000) and u.GATE_STEP == 1000 and u.N_LAYERS * u.N_HEADS == 384
