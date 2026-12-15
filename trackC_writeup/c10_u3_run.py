@@ -227,8 +227,9 @@ def run(out: Path) -> None:
         if not rb["pass"]:
             s2._save(path, rec)
             raise U3Error(f"step {step}: known answer (v) failed, {rb['err_max']:.2e}")
-        rec["sizes"]["t"] = s2.size_summary(sz["edit"]) | {"norm": s2.size_summary(sz["norm"]),
-                                                           "e2_before_median": float(np.median([a["e2_before"] for a in arms.values()]))}
+        # its own key: the plan loop below writes rec["sizes"][name] for "t" (LESSONS 2, 2026-12-15)
+        rec["sizes"]["t_summary"] = s2.size_summary(sz["edit"]) | {"norm": s2.size_summary(sz["norm"]),
+                                                                   "e2_before_median": float(np.median([a["e2_before"] for a in arms.values()]))}
         hook.set(heads.cores("base")[0])
         rec["beside"].setdefault("ind", {})["base"] = member_ind(model, inp)
         plan: List[Tuple[str, Optional[set], str, int]] = [("t", None, "t", 0), ("g_t", None, "gain", 0)]
@@ -323,6 +324,30 @@ def read_cells(recs: Dict[int, Dict], arm: str, gain: str, prefix: str, refused:
     return out
 
 
+def _nll(cfg: Dict) -> float:
+    return float(np.mean(list(cfg["nll"].values())))
+
+
+def beside_of(r: Dict) -> Dict:
+    """One step's beside (no reading): v1 NLL of base, arms, gain arms, and the range over each arm's 40 draws (its
+    rise over base too, the number the summary quotes); D's ratio to its controls'; sizes; induction scores."""
+    c = r["configs"]
+    out = {"ind": r["beside"].get("ind"), "sizes_t": r["sizes"].get("t_summary"),
+           "edit_sum_t": r["sizes"]["t"]["edit_sum"], "edit_sum_M": r["sizes"]["t_M"]["edit_sum"],
+           "edit_sum_rnd": [r["sizes"][f"rnd_{i}"]["edit_sum"] for i in range(N_CTL)],
+           "nll": {k: _nll(c[k]) for k in ("base", "t", "g_t", "t_M", "g_M")}}
+    base = out["nll"]["base"]
+    for arm, prefix in (("t", "ctl_"), ("t_M", "rnd_")):
+        x = [_nll(c[f"{prefix}{i}"]) for i in range(N_CTL)]
+        d = [c[f"{prefix}{i}"]["D"] for i in range(N_CTL)]
+        out[f"nll_{prefix}range"] = [min(x), max(x)]
+        out[f"nll_rise_{arm}"] = out["nll"][arm] - base
+        out[f"nll_rise_{prefix}range"] = [min(x) - base, max(x) - base]
+        out[f"D_ratio_{arm}"] = [c[arm]["D"] / max(d), c[arm]["D"] / min(d)] if min(d) > 0 else None
+    out["share_rnd_edit_above_M"] = float(np.mean(np.array(out["edit_sum_rnd"]) >= out["edit_sum_M"]))
+    return out
+
+
 def read(out: Path) -> Dict:
     recs, shas, refused = _load_recs(out)
     gate = g1(recs)
@@ -330,12 +355,7 @@ def read(out: Path) -> Dict:
     res = {"code": code_sha(), "records": shas, "G1": gate, "steps_refused": {str(s): w for s, w in refused.items()},
            "all": read_cells(recs, "t", "g_t", "ctl_", ref, refused),
            "members": read_cells(recs, "t_M", "g_M", "rnd_", None, refused),
-           "beside": {str(s): {"ind": recs[s]["beside"].get("ind"), "sizes_t": recs[s]["sizes"].get("t"),
-                               "edit_sum_M": recs[s]["sizes"]["t_M"]["edit_sum"],
-                               "edit_sum_rnd": [recs[s]["sizes"][f"rnd_{i}"]["edit_sum"] for i in range(N_CTL)],
-                               "nll": {k: float(np.mean(list(recs[s]["configs"][k]["nll"].values())))
-                                       for k in ("base", "t", "g_t", "t_M", "g_M")}}
-                      for s in STEPS if s in recs}}
+           "beside": {str(s): beside_of(recs[s]) for s in STEPS if s in recs}}
     for part in ("all", "members"):
         res[f"{part}_G_outcomes"] = {s: (f"refused: {refused[s]}" if s in refused else res[part][str(s)]["G"]["label"])
                                      for s in SCORED}
@@ -354,7 +374,12 @@ def main(argv=None) -> int:
         run(a.out)
     else:
         r = read(a.out)
-        print(f"G1 {r['G1']['labelled']} of 8 labelled (pass {r['G1']['pass']})")
+        print(f"G1 {r['G1']['labelled']} of {len(r['G1']['cells'])} labelled (pass {r['G1']['pass']})")
+        for s, b in r["beside"].items():
+            print(f"beside {s}: NLL rise t {b['nll_rise_t']:+.3f} (controls {b['nll_rise_ctl_range'][0]:+.3f} to "
+                  f"{b['nll_rise_ctl_range'][1]:+.3f}); t_M {b['nll_rise_t_M']:+.3f} (draws {b['nll_rise_rnd_range'][0]:+.3f} "
+                  f"to {b['nll_rise_rnd_range'][1]:+.3f}); D ratio t {b['D_ratio_t']}; draws editing more than M "
+                  f"{b['share_rnd_edit_above_M']:.2f}")
         for part in ("all", "members"):
             for s, row in r[part].items():
                 if "refused" in row:

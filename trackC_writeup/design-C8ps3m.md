@@ -84,6 +84,14 @@ at most); the 256-against-288 contrast only, not the two foreign 256 states of (
 arms); m and v are not independent inside Adam (the update is m / √v), so "the pairing is in m" means "this m
 with this v", not that v is inert; the step counter is 256's in all four.
 
+**Added after `/challenge-pr` on #484 (finding 6), while the runs trained and before any record or read; no rule
+changes.** (i) The two moments forget at different rates: of the swapped-in moment, 0.9¹⁶ ≈ 0.19 of m remains after the
+16-update window, but 0.95¹⁶ ≈ 0.44 of v. So "the pairing is in the first moment" would mean "in the first ≈ 10
+updates' direction", and a v-swap acts longer. (ii) The trainer's weight check (`check_mix`) compares the model with a
+copy of itself, taken after the load, so it cannot catch a wrong start (inherited from (s3v)'s `check_swap`). The reader
+adds an independent one: each run's saved step-256 weights equal A0's step-256 file (`c4pdf_train._sd`), tensor by
+tensor, bit for bit (`c8ps3m.check_a0_256`).
+
 ## Worth challenging
 
 1. **Which pair of states.** 256 own against 288 (XA's swap) rather than F256 against G256: it is the contrast

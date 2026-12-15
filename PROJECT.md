@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.149 Track C's C10 U3 closed: undoing every head's OV turn breaks 410m rather than removing copying in particular; the four induction members' own turn carries 1–2 % of copying (2026-12-15)
+## 3.149 Track C's C10 U3 closed: undoing every head's OV turn breaks 410m rather than removing copying in particular; the four induction members' own turn carries a specific 1–2 % of copying (2026-12-15)
 
 **`trackC_writeup/status-C.md` "C10 U3 on one page, the turn undone by a spectral flip (closed 2026-12-15)"** holds the
 numbers. Tier 1; frozen by the user (Blocked 233; `trackC_writeup/design-C10.md` "U3: frozen", pushed before any
@@ -3176,7 +3176,7 @@ edits), but it also raises v1's NLL by 4.2–6.1 nats (controls ≤ 0.49) and mo
 **the network depends on the sign of many heads' operators together**, so this edit cannot say what the turn does for
 copying or the break in particular. Flipping only the four 7d members (`L5H2`, `L7H8`, `L12H5`, `L8H6`) lowers the repeat
 gain by 1.0–1.9 %, below every one of 40 flips of four same-layer heads that mostly edit more: **the induction
-members' own repulsive eigenvalues are not what copying needs.** Step 143000 is refused: S2's hook reproduces the
+members' own repulsive eigenvalues carry a small but specific share of copying.** Step 143000 is refused: S2's hook reproduces the
 model there only to 5.15e-4 (2–4e-6 elsewhere), which S2 had never checked (a correction to S2's 143000 cells,
 `trackS_subspace/status-S.md` "Corrections received"). Why project-wide: it is the first causal test of the
 weight-level repulsive turn (ROADMAP §2's "what does it achieve"), and it says the turn is a population property

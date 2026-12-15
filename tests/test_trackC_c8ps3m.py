@@ -46,6 +46,23 @@ def test_runs_and_paths_are_the_trainers():
     assert (r.CARRY, r.NONE) == (2.5, 0.5)
 
 
+def test_same_tensors_bit_equal_and_refusals():
+    a = {"w": np.arange(6, dtype=np.float32).reshape(2, 3), "b": np.ones(3, np.float32)}
+    assert r.same_tensors(a, {k: v.copy() for k, v in a.items()}, "x")["n_tensors"] == 2
+    off = {k: v.copy() for k, v in a.items()}
+    off["w"][0, 0] = np.nextafter(off["w"][0, 0], np.float32(1))
+    for got in (off, {"w": a["w"]}, {"w": a["w"].astype(np.float64), "b": a["b"]}):
+        with pytest.raises(r.C8ps3mRefused):
+            r.same_tensors(a, got, "x")
+    with pytest.raises(r.C8ps3mRefused):
+        r.same_tensors({}, {}, "x")
+
+
+def test_check_calls_the_independent_start_check():
+    import inspect
+    assert "check_a0_256(run)" in inspect.getsource(r.check)
+
+
 def test_bars_equal_s3v_at_its_S_E():
     from trackC_writeup import c8ps3v as rv
     assert r.CARRY == pytest.approx(rv.CARRY_F * 5.0) and r.NONE == pytest.approx(rv.NONE_F * 5.0)

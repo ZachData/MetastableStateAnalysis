@@ -88,6 +88,28 @@ def _meta(run: str) -> dict:
     return json.loads((ROOTS[run] / "meta.json").read_text())
 
 
+def check_a0_256(run: str) -> dict:
+    """The run's saved step-256 weights equal A0's step-256 file bit for bit, every tensor of the file (the trainer's
+    own check compared the model with a copy of itself: `/challenge-pr` on #484, finding 6)."""
+    from safetensors.numpy import load_file
+    from trackC_writeup import c4_train as ct
+    from trackC_writeup import c4pdf_train as pt
+    src = pt._sd(ct.ckpt_dir(pt.C4_ROOT, "A0", tm.EARLY))
+    got = load_file(str(ROOTS[run] / "ckpt" / f"step{tm.EARLY}" / "model.safetensors"))
+    return same_tensors(src, got, f"{run}'s step {tm.EARLY}")
+
+
+def same_tensors(src: Mapping, got: Mapping, what: str) -> dict:
+    """Every tensor of ``src`` is in ``got`` with the same dtype, shape and bytes; refuses otherwise."""
+    missing = [k for k in src if k not in got]
+    bad = [k for k in src if k in got and (np.asarray(got[k]).dtype != np.asarray(src[k]).dtype
+                                           or np.asarray(got[k]).shape != np.asarray(src[k]).shape
+                                           or not np.array_equal(np.asarray(got[k]), np.asarray(src[k])))]
+    if missing or bad or not src:
+        raise C8ps3mRefused(f"{what} is not A0's 256: missing {missing[:3]}, differing {bad[:3]}")
+    return {"a0_256_bit_equal": True, "n_tensors": len(src)}
+
+
 def check(run: str) -> dict:
     """A run against its table and sources: done, not refused, its meta.json's fields, the mix exact, the sources'
     digests the design's, the trainer's code, lr exactly the table's at every logged update, and its control sharing
@@ -123,7 +145,7 @@ def check(run: str) -> dict:
     bad = [s for s in lg if not np.isclose(lg[s]["lr"], tm.rate(run, s) * cp.PEAK, rtol=1e-9, atol=0)]
     if bad:
         raise C8ps3mRefused(f"{run}: lr off its table at {bad[:5]}")
-    res = {"run": run, "updates": len(lg), "mix": mx, "sources": src}
+    res = {"run": run, "updates": len(lg), "mix": mx, "sources": src, "start": check_a0_256(run)}
     ctl = tm.CONTROL.get(run)
     if ctl is not None:
         lc = se._log(ROOTS[ctl])

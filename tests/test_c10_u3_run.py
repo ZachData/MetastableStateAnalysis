@@ -97,7 +97,7 @@ def _recs(t_G, tM_G, g1_V=50):
         c[f"ctl_{r.N_CTL}"]["V"] = g1_V
         for i in range(r.N_CTL):
             c[f"rnd_{i}"] = _cfg(int(rng.integers(50, 62)), float(rng.uniform(3.6, 4.0)), float(rng.uniform(0.0, 0.3)))
-        recs[s] = {"configs": c, "sizes": {"t": {}, "t_M": {"edit_sum": 1.0},
+        recs[s] = {"configs": c, "sizes": {"t": {"edit_sum": 50.0}, "t_M": {"edit_sum": 1.0},
                                            **{f"rnd_{i}": {"edit_sum": 1.0} for i in range(r.N_CTL)}},
                    "beside": {"ind": {}}, "done": True}
     return recs
@@ -131,6 +131,15 @@ def test_read_writes_a_record(tmp_path):
     res = r.read(tmp_path)
     assert res["all_G_outcomes"][1000] == "lost"
     assert (tmp_path / "readings.json").exists()
+    b = res["beside"]["1000"]
+    assert b["nll_rise_t"] == pytest.approx(0.0) and b["nll_rise_ctl_range"] == [pytest.approx(0.0)] * 2
+    assert b["D_ratio_t"][0] <= b["D_ratio_t"][1] and b["share_rnd_edit_above_M"] == 1.0
+
+
+def test_run_keeps_the_arm_size_summary_under_its_own_key():
+    import inspect
+    src = inspect.getsource(r.run)
+    assert 'rec["sizes"]["t_summary"]' in src and 'rec["sizes"]["t"] =' not in src
 
 
 def test_a_step_stopped_by_a_known_answer_is_refused_not_read(tmp_path):
