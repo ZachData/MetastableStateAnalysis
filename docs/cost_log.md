@@ -817,3 +817,6 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-11 | C5 M1 moment profile + repulsive-phase page extension (12-11 eve) | 39 | 156k | 4.0M | 33k | #481 |
 | 2026-12-13 | C8′ (s3f) + C5 M1x–M1ae + Library L′ (a) and X11b (21 units) + 7 `/challenge-pr` rounds + 5 CodeRabbit rounds, two 6 h runs as of 17:10 (supersedes the earlier rows of this session) · subagents: general-purpose sonnet-5-5 6.5M | 667 | 298k | 146.3M | — | #482 |
 | 2026-12-14 | C8′ (s3g) (X1b: a second foreign Adam state, 4.0 GPU-h watched by one exit notification) + #482's two carried commits + X3g proposal + overview page; `/challenge-pr` and CodeRabbit answered (12-14 05:00–08:55) · subagents: general-purpose sonnet-5-5 1.1M | 110 | 255k | 17.9M | 67k | #483 |
+| 2026-12-15 | C10 U3 (233, the user's freeze; 86 configurations × 4 steps on the 3080) + C8′ (s3m) design and launch + one `/challenge-pr` round answered (12-15 14:27–15:10; the session continues, a later row supersedes) · subagents: general-purpose opus-5-5 1.6M | 139 | 365k | 32.3M | 96k | #484 |
+
+- #484's first row is 3.4× the 9.4M running median: two units (a frozen run with its runner and reader, and a second design with trainer, reader and tests) in one context that also passed through a compaction; `status-C.md`'s long sections were re-read for each card edit.
