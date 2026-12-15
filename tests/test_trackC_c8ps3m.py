@@ -31,6 +31,26 @@ def test_summarise_planted_first_moment():
     assert s["additive"]["S_E_plus_S_A"] == pytest.approx(sE.mean() + sA.mean())
 
 
+def test_summarise_graded_carries_ratio_cis_and_nearer_sa():
+    rng = np.random.default_rng(1)
+    n = 256
+    sE = rng.normal(5.0, 1.0, n)
+    sA = 0.2 * sE + rng.normal(0, 0.05, n)
+    sM, sV = 0.6 * sE + rng.normal(0, 0.05, n), 0.3 * sE + rng.normal(0, 0.05, n)
+    s = r.summarise(sM, sV, sE, sA)
+    assert s["wording"] == r.describe(s["S_M"], s["S_V"])
+    lo, hi = s["ci_S_M_over_S_E"]
+    assert lo < s["S_M_over_S_E"] < hi and 0.55 < lo and hi < 0.65
+    assert s["ci_S_V_over_S_E"][0] < 0.3 < s["ci_S_V_over_S_E"][1]
+    assert s["nearer_S_A"] == "S_V"
+    assert r.summarise(sE, sE, sE, sE)["nearer_S_A"] == "tie"
+
+
+def test_ratio_ci_undefined_when_a_draw_has_no_excess():
+    idx = np.array([[0, 1], [1, 1]])
+    assert r.ratio_ci([1.0, 2.0], [1.0, 0.0], idx) is None
+
+
 def test_summarise_refuses_shapes():
     with pytest.raises(r.C8ps3mRefused):
         r.summarise([1.0, 2.0], [1.0], [1.0, 2.0], [1.0, 2.0])

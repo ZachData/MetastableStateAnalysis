@@ -66,3 +66,21 @@ def test_the_reader_pins_the_first_state_s_per_item_and_logs_both_arms():
     assert f.S3F_READ[0].endswith("2026-12-12-s3f/read.json")
     assert {"XF_3", "XF0_3", "XA_3", "XG_3", "XG0_3"} <= set(f.ROOTS)
     assert f.ROOTS["XG_3"] != f.ROOTS["XF_3"] and f.OUT.endswith("s3g")
+
+
+def test_pinned_reads_are_checked_by_full_digest(tmp_path, monkeypatch):
+    """A pinned read with the same values reordered has the same mean; only its digest refuses it (#484)."""
+    import hashlib
+    import json
+    rel = f.S3V_READ[0]
+    body = {"split": "val", "k": 3, "S": {"A": {str(f.s1.BAR_TAU): [1.0, 2.0, 3.0]}}, "R_v": {"S_A": 2.0}}
+    p = tmp_path / rel
+    p.parent.mkdir(parents=True)
+    p.write_bytes(json.dumps(body).encode())
+    monkeypatch.setattr(f.s1, "DATA", tmp_path)
+    monkeypatch.setitem(f.PIN_SHA, rel, hashlib.sha256(p.read_bytes()).hexdigest())
+    assert f._pinned_bytes(rel)["k"] == 3
+    body["S"]["A"][str(f.s1.BAR_TAU)] = [3.0, 2.0, 1.0]
+    p.write_bytes(json.dumps(body).encode())
+    with pytest.raises(f.C8ps3gRefused, match="not the pinned read"):
+        f._pinned_bytes(rel)

@@ -40,6 +40,18 @@ OUT = "trackC/c8p/2026-12-14-s3g"
 RECS = {**{r: OUT + "/arm" for r in RUNS}, E: v.RECS[E], TWIN: v.RECS[TWIN]}
 S3V_READ = ("trackC/c8p/2026-12-09-s3v/read.json", "S_A pinned: XA's S (design: 0.46)")
 S3F_READ = ("trackC/c8p/2026-12-12-s3f/read.json", "S_F pinned: XF's S (0.97, the first foreign state)")
+# full sha256 of the two pinned reads: the paired bootstrap pairs items by position, so a file with the same values
+# reordered would pass the mean check and pair unrelated items (CodeRabbit on #484)
+PIN_SHA = {S3V_READ[0]: "c306b89b89355950cc20e87b20790a9e8e4c3a7e3538b8259c37c8d45fb91f98",
+           S3F_READ[0]: "4ec7d20299211b28ee5b4670de58bade0ecf7f91317e3de2817c604d1a08cd18"}
+
+
+def _pinned_bytes(rel: str) -> dict:
+    """The pinned read, parsed from the bytes whose full digest was checked."""
+    raw = (s1.DATA / rel).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != PIN_SHA[rel]:
+        raise C8ps3gRefused(f"{rel} is not the pinned read {PIN_SHA[rel][:12]}")
+    return json.loads(raw)
 KEEPS_G, DAMPS_G = 0.5, 0.1
 KEEPS, DAMPS, GRADED = "keeps", "damps", "graded"
 
@@ -260,9 +272,9 @@ def counts(arm: str, items, states: Sequence[int], taus=s1.TAUS, own: bool = Fal
 def _pinned_xa(items_n: int) -> dict:
     """(s3v)'s XA S per item (its read.json), for S_A and the paired difference S_G − S_A."""
     rel, _ = S3V_READ
-    r = json.loads((s1.DATA / rel).read_text())
+    r = _pinned_bytes(rel)
     t = s1.BAR_TAU
-    if r.get("split") != "val" or r.get("k") != items_n:                                    # the same items, in n2._items()'s order
+    if r.get("split") != "val" or r.get("k") != items_n:                                  # the same items, in n2._items()'s order
         raise C8ps3gRefused(f"(s3v)'s read is on split {r.get('split')}, k {r.get('k')}")
     sA = r["S"]["A"][t]
     if len(sA) != items_n or abs(float(np.mean(sA)) - r["R_v"]["S_A"]) > 1e-9:
@@ -273,7 +285,7 @@ def _pinned_xa(items_n: int) -> dict:
 def _pinned_xf(items_n: int) -> dict:
     """(s3f)'s XF S per item (its read.json), for the paired difference S_G − S_F."""
     rel, _ = S3F_READ
-    r = json.loads((s1.DATA / rel).read_text())
+    r = _pinned_bytes(rel)
     if r.get("split") != "val" or r.get("k") != items_n or r.get("tau") != s1.BAR_TAU:      # the same items, in n2._items()'s order
         raise C8ps3gRefused(f"(s3f)'s read is on split {r.get('split')}, k {r.get('k')}, tau {r.get('tau')}")
     sF = r["S"]["F"][s1.BAR_TAU]
@@ -334,7 +346,9 @@ def read(a) -> int:
             "R_g": rf, "S": {"G": sG}, "beside": beside}
     write_record(out / "read.json", body, require=(("R_g", "ci_S_G"),),
                  allow_constant={"checks": "identical starts give equal first losses", "calibration": "booleans",
-                                 "rebuild": "a run's own description"})
+                                 "rebuild": "a run's own description",
+                                 # every item's S_G equal (e.g. all 0) is a valid answer (CodeRabbit on #484)
+                                 "R_g/ci_S_G": "every item's S_G equal gives a zero-width CI, a valid answer"})
     print(json.dumps({"R_g": rf["R_g"], "S_G": rf["S_G"], "ci": rf["ci_S_G"], "robust": rf["robust"],
                       "S_E": cal["S_E"], "S_A": xa["S_A"], "S_F": xf["S_F"], "G_against_F": rf["G_against_F"],
                       "agrees": rf["agrees"], "S_L": cal["S_L"]}))

@@ -194,69 +194,106 @@ def run(out: Path) -> None:
             "members": [f"L{l}H{h}" for l, h in members()], "rnd_draws": rnd_draws()}
     s2._save(out / "plan.json", meta)
     t0 = time.time()
-    M = set(members())
     for step in STEPS:
         path = out / f"u3_{step}.json"
         rec = s2._resume(path, {"code": code_sha(), "step": step, "configs": {}, "sizes": {}, "known": {}, "beside": {}})
-        if rec.get("done"):
+        if rec.get("done") or refusal(rec) is not None:      # a refused step stays refused (the design's exit)
             continue
         model, tok = s2.load(step)
         heads = s2.Heads(model)
         inp = s2.Inputs(tok, "cuda")
-        arms = {(l, h): arm_head(f) for l, h, f in heads.each()}
-        ka = arm_known_answers(arms)
-        rec["known"]["arm"] = ka
-        if not ka["pass"]:
+        try:
+            _run_step(step, path, rec, model, heads, inp, t0, s2)
+        except U3Refusal as e:
+            # a failed known answer refuses this step only: recorded, then the next step runs (CodeRabbit on #484)
             s2._save(path, rec)
-            raise U3Error(f"step {step}: known answer (iii) failed {ka}")
-        if "wiring" not in rec["known"]:
-            rec["known"]["wiring"] = wiring_base(model, inp, heads)
-            s2._save(path, rec)
-        if not rec["known"]["wiring"]["pass"]:
-            raise U3Error(f"step {step}: known answer (i) failed, worst {rec['known']['wiring']['worst']:.2e}")
-        hook = s2.Hook(model, heads)
-        ps = s2._Pass(path, rec, model, inp, hook, t0)
-        vb = rec["configs"]["base"]["V"]
-        rec["known"]["base_v"] = {"V": vb, "panel": PANEL_V[step], "pass": vb == PANEL_V[step]}
-        if vb != PANEL_V[step]:
-            s2._save(path, rec)
-            raise U3Error(f"step {step}: base V {vb} is not the panel's {PANEL_V[step]} (known answer (ii))")
-        t_cores, sz = cores_for(heads.frames, arms, None, "t")
-        hook.set(t_cores)
-        rec["known"]["readback"] = rb = hook_readback(hook, heads, arms, step)
-        if not rb["pass"]:
-            s2._save(path, rec)
-            raise U3Error(f"step {step}: known answer (v) failed, {rb['err_max']:.2e}")
-        # its own key: the plan loop below writes rec["sizes"][name] for "t" (LESSONS 2, 2026-12-15)
-        rec["sizes"]["t_summary"] = s2.size_summary(sz["edit"]) | {"norm": s2.size_summary(sz["norm"]),
-                                                                   "e2_before_median": float(np.median([a["e2_before"] for a in arms.values()]))}
-        hook.set(heads.cores("base")[0])
-        rec["beside"].setdefault("ind", {})["base"] = member_ind(model, inp)
-        plan: List[Tuple[str, Optional[set], str, int]] = [("t", None, "t", 0), ("g_t", None, "gain", 0)]
-        plan += [(f"ctl_{i}", None, "ctl", i) for i in range(N_CTL + 1)]
-        plan += [("t_M", M, "t", 0), ("g_M", M, "gain", 0)]
-        plan += [(f"rnd_{i}", set(row), "t", i) for i, row in enumerate(rnd_draws())]
-        for name, which, kind, draw in plan:
-            if ps.has(name):
-                continue
-            cores, szc = cores_for(heads.frames, arms, which, kind, step, draw)
-            ps.run(name, cores)
-            rec["sizes"][name] = {"edit_sum": szc["edit_sum"], "n": len(szc["edit"])}
-            if name in ("t", "t_M"):
-                rec["beside"]["ind"][name] = member_ind(model, inp)
-        hook.close()
-        rec["done"] = True
-        s2._save(path, rec)
-        print(f"step {step}: done, {len(rec['configs'])} configs ({time.time() - t0:.0f}s)", flush=True)
-        del model, heads, inp, hook, ps, arms
+            print(f"step {step}: refused, {e}", flush=True)
+        del model, heads, inp
         gc.collect()
         torch.cuda.empty_cache()
     print(f"run done ({time.time() - t0:.0f}s)", flush=True)
 
 
+class U3Refusal(U3Error):
+    """A known answer failed at one step: that step is refused, the others still run."""
+
+
+def _known(rec: Dict, key: str, value: Dict, name: str, what: str) -> None:
+    rec["known"][key] = value
+    if not value["pass"]:
+        raise U3Refusal(f"known answer {name} failed: {what}")
+
+
+def _run_step(step: int, path: Path, rec: Dict, model, heads, inp, t0: float, s2) -> None:
+    arms = {(l, h): arm_head(f) for l, h, f in heads.each()}
+    ka = arm_known_answers(arms)
+    _known(rec, "arm", ka, "(iii)", str(ka))
+    if "wiring" not in rec["known"]:
+        rec["known"]["wiring"] = wiring_base(model, inp, heads)
+        s2._save(path, rec)
+    w = rec["known"]["wiring"]
+    _known(rec, "wiring", w, "(i)", f"worst {w['worst']:.2e}")
+    hook = s2.Hook(model, heads)
+    try:
+        _run_arms(step, path, rec, model, heads, inp, hook, arms, t0, s2)
+    finally:
+        hook.close()
+
+
+def _run_arms(step, path, rec, model, heads, inp, hook, arms, t0, s2) -> None:
+    ps = s2._Pass(path, rec, model, inp, hook, t0)
+    vb = rec["configs"]["base"]["V"]
+    _known(rec, "base_v", {"V": vb, "panel": PANEL_V[step], "pass": vb == PANEL_V[step]}, "(ii)",
+           f"base V {vb}, panel {PANEL_V[step]}")
+    t_cores, sz = cores_for(heads.frames, arms, None, "t")
+    hook.set(t_cores)
+    rb = hook_readback(hook, heads, arms, step)
+    _known(rec, "readback", rb, "(v)", f"{rb['err_max']:.2e}")
+    # its own key: the plan loop below writes rec["sizes"][name] for "t" (LESSONS 2, 2026-12-15)
+    rec["sizes"]["t_summary"] = s2.size_summary(sz["edit"]) | {"norm": s2.size_summary(sz["norm"]),
+                                                               "e2_before_median": float(np.median([a["e2_before"] for a in arms.values()]))}
+    hook.set(heads.cores("base")[0])
+    rec["beside"].setdefault("ind", {})["base"] = member_ind(model, inp)
+    for name, which, kind, draw in plan():
+        if ps.has(name) and not missing_meta(rec, name):
+            continue
+        try:
+            cores, szc = cores_for(heads.frames, arms, which, kind, step, draw)
+        except U3Error as e:                                 # a control's norms off: known answer (iv)
+            _known(rec, "ctl_norms", {"pass": False, "config": name, "why": str(e)}, "(iv)", str(e))
+        if not ps.has(name):
+            ps.run(name, cores)
+        # a resumed configuration saved by ps.run before its sizes and scores were added gets them now
+        # (CodeRabbit on #484): sizes from the cores, the induction scores under the same cores
+        rec["sizes"][name] = {"edit_sum": szc["edit_sum"], "n": len(szc["edit"])}
+        if name in ("t", "t_M"):
+            hook.set(cores)
+            rec["beside"]["ind"][name] = member_ind(model, inp)
+        s2._save(path, rec)
+    rec["known"]["ctl_norms"] = {"pass": True}
+    rec["done"] = True
+    s2._save(path, rec)
+    print(f"step {step}: done, {len(rec['configs'])} configs ({time.time() - t0:.0f}s)", flush=True)
+
+
+def plan() -> List[Tuple[str, Optional[set], str, int]]:
+    """Every configuration after base, in run order: (name, heads edited or None for all, kind, draw)."""
+    M = set(members())
+    p: List[Tuple[str, Optional[set], str, int]] = [("t", None, "t", 0), ("g_t", None, "gain", 0)]
+    p += [(f"ctl_{i}", None, "ctl", i) for i in range(N_CTL + 1)]
+    p += [("t_M", M, "t", 0), ("g_M", M, "gain", 0)]
+    p += [(f"rnd_{i}", set(row), "t", i) for i, row in enumerate(rnd_draws())]
+    return p
+
+
+def missing_meta(rec: Dict, name: str) -> bool:
+    """A configuration counts as complete only with its size (and, for the two arms, its induction scores)."""
+    return name not in rec["sizes"] or (name in ("t", "t_M") and name not in rec["beside"].get("ind", {}))
+
+
 # ---------------------------------------------------------------- the reading (no GPU)
 
-KNOWN = (("arm", "(iii)"), ("wiring", "(i)"), ("base_v", "(ii)"), ("readback", "(v)"))
+KNOWN = (("arm", "(iii)"), ("wiring", "(i)"), ("base_v", "(ii)"), ("readback", "(v)"), ("ctl_norms", "(iv)"))
 
 
 def refusal(r: Dict) -> Optional[str]:
@@ -289,14 +326,19 @@ def _load_recs(out: Path) -> Tuple[Dict[int, Dict], Dict[str, str], Dict[int, st
 
 
 def g1(recs: Dict[int, Dict]) -> Dict:
+    """The frozen gate: at most G1_MAX of the 2 × len(SCORED) cells labelled. A refused step's cells are unseen,
+    so the gate passes only if it would pass with every unseen cell labelled (CodeRabbit on #484: a pass on the
+    cells read alone is not the frozen rule)."""
     from trackS_subspace.s2 import label
     cells = {}
-    for s in (s for s in SCORED if s in recs):           # a refused step has no cells
+    for s in (s for s in SCORED if s in recs):
         c = recs[s]["configs"]
         for k in ("V", "G"):
             cells[f"{k}@{s}"] = label(c[f"ctl_{N_CTL}"][k], [c[f"ctl_{i}"][k] for i in range(N_CTL)])
     n = sum(v != "as its controls" for v in cells.values())
-    return {"cells": cells, "labelled": n, "pass": n <= G1_MAX}
+    unseen = 2 * len(SCORED) - len(cells)
+    return {"cells": cells, "labelled": n, "of": 2 * len(SCORED), "unseen": unseen,
+            "pass_on_read_cells": n <= G1_MAX, "pass": n + unseen <= G1_MAX}
 
 
 def read_cells(recs: Dict[int, Dict], arm: str, gain: str, prefix: str, refused: Optional[str] = None,
@@ -351,7 +393,8 @@ def beside_of(r: Dict) -> Dict:
 def read(out: Path) -> Dict:
     recs, shas, refused = _load_recs(out)
     gate = g1(recs)
-    ref = None if gate["pass"] else f"G1 labelled {gate['labelled']} of {len(gate['cells'])} (> {G1_MAX})"
+    ref = None if gate["pass"] else (f"G1 labelled {gate['labelled']} of {len(gate['cells'])} read, "
+                                     f"{gate['unseen']} unseen (> {G1_MAX} of {gate['of']} possible)")
     res = {"code": code_sha(), "records": shas, "G1": gate, "steps_refused": {str(s): w for s, w in refused.items()},
            "all": read_cells(recs, "t", "g_t", "ctl_", ref, refused),
            "members": read_cells(recs, "t_M", "g_M", "rnd_", None, refused),
@@ -360,8 +403,11 @@ def read(out: Path) -> Dict:
         res[f"{part}_G_outcomes"] = {s: (f"refused: {refused[s]}" if s in refused else res[part][str(s)]["G"]["label"])
                                      for s in SCORED}
         res[f"{part}_G_values"] = [res[part][str(s)]["G"]["value"] for s in SCORED if s not in refused]
+    res["n_steps_read"], res["n_steps_refused"] = len(recs), len(refused)
     from core.records import write_record
-    write_record(out / "readings.json", res, require=["all_G_values", "members_G_values"])
+    # a read where every step is refused is still a report (its refusals), not an empty one (CodeRabbit on #484)
+    req = ["all_G_values", "members_G_values"] if any(s in recs for s in SCORED) else ["n_steps_refused"]
+    write_record(out / "readings.json", res, require=req)
     return res
 
 
@@ -374,7 +420,9 @@ def main(argv=None) -> int:
         run(a.out)
     else:
         r = read(a.out)
-        print(f"G1 {r['G1']['labelled']} of {len(r['G1']['cells'])} labelled (pass {r['G1']['pass']})")
+        g = r["G1"]
+        print(f"G1 {g['labelled']} of {len(g['cells'])} read cells labelled, {g['unseen']} unseen of {g['of']} "
+              f"(pass {g['pass']}, at its worst case)")
         for s, b in r["beside"].items():
             print(f"beside {s}: NLL rise t {b['nll_rise_t']:+.3f} (controls {b['nll_rise_ctl_range'][0]:+.3f} to "
                   f"{b['nll_rise_ctl_range'][1]:+.3f}); t_M {b['nll_rise_t_M']:+.3f} (draws {b['nll_rise_rnd_range'][0]:+.3f} "

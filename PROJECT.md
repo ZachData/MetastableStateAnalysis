@@ -3173,14 +3173,16 @@ forward pass); `pythia-410m` seed 0, S2's hook, controls and labeller. Every hea
 has each eigenvalue's negative real part flipped (imaginary part kept, the basis-free spectral flip). At 1000–4000 the
 flip reads copying "lost" and the energy break's violations "lower" (1–23 against 31–64 for size-matched random
 edits), but it also raises v1's NLL by 4.2–6.1 nats (controls ≤ 0.49) and moves the residual stream 4–12× as far:
-**the network depends on the sign of many heads' operators together**, so this edit cannot say what the turn does for
-copying or the break in particular. Flipping only the four 7d members (`L5H2`, `L7H8`, `L12H5`, `L8H6`) lowers the repeat
+**flipping every head's sign at once damages the model far beyond random edits of the same size**, so this edit
+cannot say what the turn does for copying or the break in particular (whether a few heads or many carry the damage is
+open; CodeRabbit on #484). Flipping only the four 7d members (`L5H2`, `L7H8`, `L12H5`, `L8H6`) lowers the repeat
 gain by 1.0–1.9 %, below every one of 40 flips of four same-layer heads that mostly edit more: **the induction
-members' own repulsive eigenvalues carry a small but specific share of copying.** Step 143000 is refused: S2's hook reproduces the
+members' own repulsive eigenvalues carry a small but specific share of copying** (whether copying *needs* them is not
+established: the draws are layer-matched, not size-matched). Step 143000 is refused: S2's hook reproduces the
 model there only to 5.15e-4 (2–4e-6 elsewhere), which S2 had never checked (a correction to S2's 143000 cells,
 `trackS_subspace/status-S.md` "Corrections received"). Why project-wide: it is the first causal test of the
-weight-level repulsive turn (ROADMAP §2's "what does it achieve"), and it says the turn is a population property
-whose removal is not a targeted edit.
+weight-level repulsive turn (ROADMAP §2's "what does it achieve"), and it says that removing the turn wholesale is
+not a targeted edit.
 
 ---
 

@@ -138,8 +138,53 @@ def test_read_writes_a_record(tmp_path):
 
 def test_run_keeps_the_arm_size_summary_under_its_own_key():
     import inspect
-    src = inspect.getsource(r.run)
+    src = inspect.getsource(r._run_arms)
     assert 'rec["sizes"]["t_summary"]' in src and 'rec["sizes"]["t"] =' not in src
+
+
+def test_run_refuses_a_step_and_goes_on():
+    import inspect
+    src = inspect.getsource(r.run)
+    assert "except U3Refusal" in src and "refusal(rec) is not None" in src
+    rec = {"known": {}}
+    with pytest.raises(r.U3Refusal):
+        r._known(rec, "readback", {"pass": False}, "(v)", "x")
+    assert rec["known"]["readback"] == {"pass": False}
+
+
+def test_control_norm_failure_is_a_per_step_refusal():
+    assert ("ctl_norms", "(iv)") in r.KNOWN
+    assert r.refusal({"known": {"ctl_norms": {"pass": False}}}) == "known answer (iv) failed"
+
+
+def test_a_resumed_configuration_without_its_metadata_is_not_complete():
+    names = [p[0] for p in r.plan()]
+    assert names[:2] == ["t", "g_t"] and len(names) == 2 + (r.N_CTL + 1) + 2 + r.N_CTL
+    rec = {"sizes": {"t": {}, "ctl_0": {}}, "beside": {"ind": {"base": {}}}}
+    assert r.missing_meta(rec, "t") and not r.missing_meta(rec, "ctl_0") and r.missing_meta(rec, "ctl_1")
+    rec["beside"]["ind"]["t"] = {}
+    assert not r.missing_meta(rec, "t")
+
+
+def test_g1_passes_only_at_its_worst_case_over_unseen_cells():
+    recs = _recs(0.5, 1.0, g1_V=50)
+    del recs[143000]
+    g = r.g1(recs)
+    assert g["unseen"] == 2 and g["of"] == 8 and g["pass"] == (g["labelled"] + 2 <= r.G1_MAX)
+    bad = _recs(0.5, 1.0, g1_V=0)
+    del bad[143000], bad[4000]                            # 2 read steps labelled, 4 cells unseen
+    g = r.g1(bad)
+    assert g["pass_on_read_cells"] and not g["pass"]
+
+
+def test_a_read_with_every_step_refused_still_writes(tmp_path):
+    import json
+    for s in r.STEPS:
+        (tmp_path / f"u3_{s}.json").write_text(json.dumps(
+            {"code": "x", "step": s, "configs": {}, "known": {"wiring": {"pass": False, "worst": 5e-4}}}))
+    res = r.read(tmp_path)
+    assert res["n_steps_refused"] == len(r.STEPS) and (tmp_path / "readings.json").exists()
+    assert not res["G1"]["pass"]
 
 
 def test_a_step_stopped_by_a_known_answer_is_refused_not_read(tmp_path):

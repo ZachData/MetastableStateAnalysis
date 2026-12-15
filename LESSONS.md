@@ -637,6 +637,10 @@ well-formed but empty/zero result. It looks exactly like a real result.
   per-head size summary with the plan loop's edit sum (`rec["sizes"]["t"]`), silently; the medians survive
   only in the weights-only `order.json`. Rule: **an instrument's known answer is re-run at every design point
   a new unit reads, not inherited from the steps where it was first checked; a record key is written once.**
+  Then (CodeRabbit on #484): the frozen G1 ("at most 2 of the 8 cells") never said how a refused step's cells
+  count, and the first reader applied it to the 6 it saw; it held here only because 0 + 2 unseen ≤ 2. Rule: **a
+  gate over a fixed grid states, when it is frozen, what a refused cell counts as (here: labelled, the worst
+  case); the runner refuses a step and goes on, not the whole run.**
 - 2026-12-10, the session's stop script (`Mets_hdd_storage/s4p/stop_all.sh`): `pgrep -f "s4p_train train"`
   matched a lingering shell wrapper of this session, whose command text quoted that string, before the
   real trainer; the script would have killed the wrong process and left the trainer running. Found by

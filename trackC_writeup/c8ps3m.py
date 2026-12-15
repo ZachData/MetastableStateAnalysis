@@ -63,6 +63,16 @@ def describe(SM: float, SV: float) -> str:
     return GRADED
 
 
+def ratio_ci(a: Sequence[float], b: Sequence[float], idx: np.ndarray):
+    """95 % percentile CI of mean(a) / mean(b) over the shared draws; None when a draw's mean(b) is not positive
+    (the ratio is then undefined, and the wording table does not use it)."""
+    ma, mb = np.asarray(a, float)[idx].mean(axis=1), np.asarray(b, float)[idx].mean(axis=1)
+    if (mb <= 0).any():
+        return None
+    r = ma / mb
+    return [float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))]
+
+
 def summarise(sM: Sequence[float], sV: Sequence[float], sE: Sequence[float], sA: Sequence[float]) -> dict:
     """Point means, CIs (5000 draws over items, seed 0, the same draws for every quantity), the wording, its
     corners, and the paired differences the design sets beside."""
@@ -76,8 +86,14 @@ def summarise(sM: Sequence[float], sV: Sequence[float], sE: Sequence[float], sA:
     pair = {name: {"mean": float((a - b).mean()), "ci": rv.ci_of(a - b, idx)}
             for name, a, b in (("M_minus_V", sM, sV), ("M_minus_E", sM, sE), ("M_minus_A", sM, sA),
                                ("V_minus_E", sV, sE), ("V_minus_A", sV, sA))}
+    dM, dV = abs(SM - SA), abs(SV - SA)
     return {"S_M": SM, "S_V": SV, "S_E": SE, "S_A": SA, "ci_S_M": cM, "ci_S_V": cV,
-            "S_M_over_S_E": SM / SE, "S_V_over_S_E": SV / SE, "wording": describe(SM, SV),
+            "S_M_over_S_E": SM / SE, "S_V_over_S_E": SV / SE,
+            # the design's "graded" row: the ratios' CIs on the same draws, and which mean is nearer S_A (CodeRabbit
+            # on #484, before any read)
+            "ci_S_M_over_S_E": ratio_ci(sM, sE, idx), "ci_S_V_over_S_E": ratio_ci(sV, sE, idx),
+            "nearer_S_A": "tie" if dM == dV else ("S_M" if dM < dV else "S_V"),
+            "wording": describe(SM, SV),
             "corner_wordings": corners, "same_at_every_corner": len(corners) == 1, "paired": pair,
             "additive": {"S_M_plus_S_V": SM + SV, "S_E_plus_S_A": SE + SA}}
 
@@ -290,7 +306,11 @@ def read(a) -> int:
             "summary": summ, "S": {"M": sM, "V": sV}, "beside": beside}
     write_record(out / "read.json", body, require=(("summary", "ci_S_M"), ("summary", "ci_S_V")),
                  allow_constant={"checks": "identical starts give equal first losses", "calibration": "booleans",
-                                 "sources": "two digests"})
+                                 "sources": "two digests",
+                                 # a null is a valid answer: every item's S equal (e.g. all 0) gives a zero-width CI
+                                 # (CodeRabbit on #484, before any read)
+                                 "summary/ci_S_M": "every item's S_M equal gives a zero-width CI, a valid answer",
+                                 "summary/ci_S_V": "every item's S_V equal gives a zero-width CI, a valid answer"})
     print(json.dumps({k: summ[k] for k in ("S_M", "S_V", "ci_S_M", "ci_S_V", "wording", "corner_wordings")}
                      | {"M_minus_V": summ["paired"]["M_minus_V"], "S_E": summ["S_E"], "S_A": summ["S_A"]}))
     return 0
