@@ -284,7 +284,7 @@ state, not its history), and a band reading is about the 16 heads of 4 layers to
 Bands of 4 layers are a placed granularity. The mirror is not size-matched to the flip; each is compared only with
 its own damage-matched controls, never with the other directly.
 
-## U4: frozen (2026-12-15 16:05, the user's D1 (b), D2–D5 (a); details fixed 16:20, before any U4 pass)
+## U4: frozen (2026-12-15 16:05, the user's D1 (b), D2–D5 (a); details fixed and pushed at `7ed9532f`, before any U4 pass)
 
 | | frozen |
 |---|---|
