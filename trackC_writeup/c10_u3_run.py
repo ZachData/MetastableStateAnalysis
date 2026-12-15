@@ -342,12 +342,12 @@ def g1(recs: Dict[int, Dict]) -> Dict:
 
 
 def read_cells(recs: Dict[int, Dict], arm: str, gain: str, prefix: str, refused: Optional[str] = None,
-               steps_refused: Optional[Dict[int, str]] = None) -> Dict:
+               steps_refused: Optional[Dict[int, str]] = None, steps: Sequence[int] = STEPS) -> Dict:
     """Per step: V by S2's R1 label (description), G by S2's R2 rule, each against the 40 draws ``prefix``i; a
-    step refused by a known answer is written as refused."""
+    step refused by a known answer is written as refused. ``steps``: X5b reads 143000 alone."""
     from trackS_subspace.s2 import cell, r1_read, r2_read
     out = {}
-    for s in STEPS:
+    for s in steps:
         if steps_refused and s in steps_refused:
             out[str(s)] = {"refused": steps_refused[s], "scored": s in SCORED}
             continue

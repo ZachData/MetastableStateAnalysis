@@ -231,3 +231,21 @@ Code: `trackC_writeup/c10_u3_run.py` (the arm itself stays `c10_u3.arm_t_eig`). 
 The (b) null asks whether the members' flip matters more than flipping four ordinary heads of the same layers;
 its draws' edits are not size-matched (each draw's summed size is recorded beside), so a "lower" there is about
 these heads *and* their edit sizes together.
+
+## X5b: U3 at 143000, beside (the user's, 2026-12-15 15:45, Blocked 238 "follow your recommendation": (c) with (b) beside)
+
+**Fixed 2026-12-15 16:00, before any pass at 143000 beyond U3's refused wiring check.** Post hoc and beside: it
+cannot change U3's frozen outcome (143000 stays refused there) and nothing here is scored. U3 refused 143000 because
+the hook at the base core reproduced the float32 model only to 5.15e-4 (tolerance 1e-4). Two readings of that gap:
+the hook is wired wrong at 143000, or it is float32 rounding in the reconstruction Q K Qᵀ, which is larger once the
+weights are trained. X5b separates them first, then runs U3's arms only if the wiring is exact.
+
+| | rule (placed) |
+|---|---|
+| W1, the wiring in float64 | load step 143000 in float64; the hook at the base core against the unhooked float64 model, every v1 feed and the probe, logits and hidden states: worst relative error **≤ 1e-9** → the hook is wired right and the float32 gap is rounding. Above it → X5b stops: the hook is wrong at 143000, and S2's 143000 cells are wrong too (not only unmeasured) |
+| W2, the gap's scale (beside) | the float32 model against the float64 model, unhooked (the model's own rounding at 143000), and the float32 hook against the float64 model; both written, neither gates |
+| W3, the gap on the readouts (beside) | float32, base core: V and G through the hook against the unhooked model; written beside the arms' effects |
+| the arms | only if W1 passes: U3's 86 configurations at 143000 in float32, as at the other steps (U3's known answers (ii), (iii), (iv), (v) each still refuse; (i) is replaced by W1); read by S2's R2 on G and R1 on V against the same 40 controls / 40 draws, every cell written "beside, post hoc" |
+| what it can say | whether U3's two readings ((a) the all-heads flip breaks the model; (b) the members' flip costs a small, specific share of G) also hold in the trained model. If W3's G gap is not small against (b)'s effect (under ¼ of it, placed), (b) at 143000 is written as "not resolvable at float32" |
+| cost | W1–W3: minutes (float64 on the GPU, 8 feeds); the arms: ≈ 2 GPU-min; after (s3m) frees the GPU |
+| output | `data/trackC/c10/2026-12-15-x5b/` (U3's own directory is untouched) |
