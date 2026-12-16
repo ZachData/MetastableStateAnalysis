@@ -341,7 +341,10 @@ def run(out: Path) -> None:
             print(f"step {step}: refused, {e}", flush=True)
         finally:
             hook.close()
-        del model, heads, inp
+        # the hook, the pass and the base cores hold the model too: without them the next step's load ran out of
+        # the 3080's memory (12-15 19:06, step 4000 opening after 1000 finished; LESSONS 3)
+        del model, heads, inp, hook, ps
+        base = None
         gc.collect()
         torch.cuda.empty_cache()
 
