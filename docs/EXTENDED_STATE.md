@@ -140,6 +140,11 @@ and stay in `STATE.md`.*
 - A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not
   here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
   line must find X in this file or the ROADMAP.)
+- **The earlier C8′ readers do not record their input set** ((s3v), (s3f), (s3g), (s3m), (s3p): library hash, item
+  keys and sha256, environment; CodeRabbit on #485 round 4 found it in (s3q), fixed there and in (s3r) with
+  `c8ps3q.inputs`). Their S arrays are positional over `c8pn2._items()`, and each per-record check binds the item
+  sha256, so nothing is unidentified in practice. A sweep re-reads each in order, re-pinning every later unit's pin of
+  it ((s3q), (s3r), `c8p_spike`). Bookkeeping, about 15 CPU-min; the user's call whether it is worth the pin churn.
 - Reading the series: the three piles C5 M1 splits a drop into (k = 1, k = 2, k ≥ 3) add to the whole series; the
   k ≥ 3 pile is structure, not a truncation error (k = 24 is the cut and its remainder is below 5·10⁻⁹).
 - **Why the OV turn (X19; in session 2026-12-15, nothing run).** **H1, subtracting the context:** while attention is
