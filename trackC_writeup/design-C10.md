@@ -247,7 +247,7 @@ weights are trained. X5b separates them first, then runs U3's arms only if the w
 | W3, the gap on the readouts (beside) | float32, base core: V and G through the hook against the unhooked model; written beside the arms' effects |
 | the arms | only if W1 passes: U3's 86 configurations at 143000 in float32, as at the other steps (U3's known answers (ii), (iii), (iv), (v) each still refuse; (i) is replaced by W1); read by S2's R2 on G and R1 on V against the same 40 controls / 40 draws, every cell written "beside, post hoc" |
 | what it can say | whether U3's two readings ((a) the all-heads flip breaks the model; (b) the members' flip costs a small, specific share of G) also hold in the trained model. If W3's G gap is not small against (b)'s effect (under ¼ of it, placed), (b) at 143000 is written as "not resolvable at float32" |
-| cost | W1–W3: minutes (float64 on the GPU, 8 feeds); the arms: ≈ 2 GPU-min; after (s3m) frees the GPU |
+| cost | W1–W3: minutes (float64 on the GPU, 8 feeds; **W1–W2 moved to the CPU 12-15 18:10**: the float64 pass with attentions ran out of the 3080's memory at 17:59, before any output; float64 on either device, so W1's 1e-9 test is unchanged); the arms: ≈ 2 GPU-min; after (s3m) frees the GPU |
 | output | `data/trackC/c10/2026-12-15-x5b/` (U3's own directory is untouched) |
 
 ## U4 (proposed 2026-12-15 15:56; frozen 16:05 by the user, Blocked 239: D1 (b) single layers, D2–D5 (a); "U4: frozen" below): which sign copying uses, at matched damage

@@ -122,7 +122,7 @@ def run(out: Path) -> None:
         return
     t0 = time.time()
     if "W1" not in rec["known"]:
-        rec["known"].update(w1_w2())
+        rec["known"].update(w1_w2("cpu"))    # float64 410m with attentions OOMs the 3080 (12-15 17:59); CPU smoke 1.5e-12
         s2._save(path, rec)
     w1 = rec["known"]["W1"]
     print(f"W1 worst {w1['worst']:.3e} (tol {W1_TOL:g}) pass {w1['pass']}; W2 model32 "
