@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running. **Closed 12-16, C8′ (s3p)**, which part of m (X6b; status-C): "graded", at the edge of "either": T288_3's m on attention alone leaves 0.11 of E's excess, on the MLPs alone 0.03; either swap removes ≥ 89 %. Located in both, or any change breaks it: open (X6d). **Closed 12-16, X19** (why the OV turn happens; at its 5-unit budget; `status-C.md` "X19 on one page"): **X19a** H1 ("subtract the context's mean") 1 of 3; post hoc the turned heads map the top PC against itself, possibly generic. **X19b** attention's write points slightly away from each token's own context at 256–4000 (3 seeds, cos ≈ −0.05), for any pair; the sign every hypothesis predicts. **X19g** the members' specific copying share peaks at 8000 (−2.9 %), gone by 16000, after they turned back. **X19f** gate failed, not read (240) |
+| Active | **Running (from 09:29): C8′ (s3q)**, does any change of m break it (X6d; `design-C8ps3q.md`, pushed first). **Closed 12-16, C8′ (s3p)**, which part of m (X6b; status-C): "graded", at the edge of "either": T288_3's m on attention alone leaves 0.11 of E's excess, on the MLPs alone 0.03; either swap removes ≥ 89 %. Located in both, or any change breaks it: open (X6d). **Closed 12-16, X19** (why the OV turn happens; at its 5-unit budget; `status-C.md` "X19 on one page"): **X19a** H1 ("subtract the context's mean") 1 of 3; post hoc the turned heads map the top PC against itself, possibly generic. **X19b** a pair's write difference leans slightly against their contexts' (cos ≈ −0.05, 3 seeds), any pair. **X19g** the members' specific copying share peaks at 8000, gone by 16000. **X19f** gate failed, not read (240) |
 | Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a′ the top-PC reading, X19g′ the members one at a time) |
 | Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -63,7 +63,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x19-1216`**; `s3p_queue.sh` has run and exited (09:12); do not edit `c8ps3p_train.py` (its hash is in every run's `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x19-1216`**; `s3q_queue.sh` runs from it (to ≈ 11:05): do not edit `c8ps3[pq]_train.py` (hashes in `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
