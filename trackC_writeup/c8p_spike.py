@@ -25,7 +25,9 @@ WINDOW, AFTER = (257, 272), (273, 288)
 # unit → (read.json under data/trackC/c8p, its pinned sha256 prefix)
 READS = {"s3v": ("2026-12-09-s3v", "c306b89b8935"), "s3f": ("2026-12-12-s3f", "4ec7d2029921"),
          "s3g": ("2026-12-14-s3g", "5abe228112d9"), "s3m": ("2026-12-15-s3m", "f1e7573e2fbe"),
-         "s3p": ("2026-12-16-s3p", "d4e15de32922"), "s3q": ("2026-12-16-s3q", "be3e3032ab15")}
+         "s3p": ("2026-12-16-s3p", "d4e15de32922"), "s3q": ("2026-12-16-s3q", "5fc0154a6292")}
+#   (s3q) re-pinned 2026-12-16 11:29: re-read with its input set recorded (CodeRabbit on #485 round 4), every value
+#   identical to the first read (be3e3032ab15)
 # arm → (unit, path to its share of S_E inside that read.json, what it swapped)
 ARMS = {"XA_3": ("s3v", ("R_v", "S_A_over_S_E"), "T288_3's whole Adam state"),
         "XF_3": ("s3f", ("R_f", "S_F_over_S_E"), "F256's whole Adam state (another order, 256's age)"),

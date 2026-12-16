@@ -87,6 +87,19 @@ def test_gate_passes_a_planted_effect_and_refuses_a_null():
     assert bad["null_as_controls"] == 3 and not bad["pass"]
 
 
+def test_gate_read_refuses_an_unfinished_calibration_without_a_keyerror():
+    """_open_step can save the gate record with an empty match before a wiring refusal (CodeRabbit on #485 round 4)."""
+    assert u.gate_read({"configs": {}, "known": {}, "match": {}})["pass"] is False
+    ctl = list(np.linspace(7.0, 7.9, u.N_CTL))
+    r = _rec(3.0, ctl)
+    del r["configs"]["z_ctl_3"]                            # a matched control without its config
+    g = u.gate_read(r)
+    assert g["pass"] is False and "unfinished" in g["refused"]
+    r = _rec(3.0, ctl)
+    del r["configs"]["z_null_0"]                           # a matched null draw without its config
+    assert u.gate_read(r)["pass"] is False
+
+
 def test_the_planted_null_is_not_the_controls_against_each_other():
     """Each control against the other 19 always gives 18 of 20 (the extremes are extreme): not a test."""
     ctl = list(np.random.default_rng(0).normal(7.5, 0.2, u.N_CTL))

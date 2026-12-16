@@ -318,13 +318,13 @@ def read(a) -> int:
         "windows": w, "E_rise_now": rise["E"],
     }
     body = {"design": DESIGN, "code": code_sha(), "group_helper": rq.group_helper_sha(), "tau": t, "split": "val",
-            "k": len(items),
+            "k": len(items), "inputs": rq.inputs(items),
             "checks": {r: {k: v for k, v in chk[r].items() if k not in ("sources", "m_share")} for r in RUNS},
             "sources": {r: chk[r]["sources"] for r in RUNS}, "calibration": cal["checks"], "S_E_cal": cal["S_E"],
             "summary": summ, "spike": spike, "S": {"f": sf, "F": sF}, "beside": beside}
     write_record(out / "read.json", body, require=(("summary", "ci_S_f"), ("summary", "ci_S_F")),
                  allow_constant={"checks": "both runs pass the same boolean checks", "calibration": "booleans",
-                                 "sources": "digests",
+                                 "sources": "digests", "inputs": "names, hashes and versions",
                                  "summary/ci_S_f": "every item's S_f equal gives a zero-width CI, a valid answer",
                                  "summary/ci_S_F": "every item's S_F equal gives a zero-width CI, a valid answer"})
     print(json.dumps({k: summ[k] for k in ("S_f", "S_F", "ci_S_f", "ci_S_F", "wording_flip", "wording_F",

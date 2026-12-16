@@ -290,7 +290,15 @@ def gate(out: Path) -> Dict:
 
 def gate_read(rec: Dict) -> Dict:
     from trackS_subspace.s2 import label
-    c = rec["configs"]
+    c = rec.get("configs") or {}
+    z = (rec.get("match") or {}).get("z") or {}
+    want = [f"z_ctl_{d}" for d in range(N_CTL) if (z.get("ctl") or {}).get(str(d), {}).get("matched")] \
+        + [f"z_null_{j}" for j in range(N_NULL) if (z.get("null") or {}).get(str(j), {}).get("matched")]
+    if "ctl" not in z or "target" not in z or any(k not in c for k in ["z", "base", *want]):
+        # an unfinished calibration (e.g. saved by _open_step before a wiring refusal) is "not passed", not a KeyError
+        # (CodeRabbit on #485 round 4)
+        return {"pass": False, "refused": "the calibration record is unfinished (a match or a matched draw's config "
+                                          "is missing)"}
     # only the matched controls are the reference, as in read_cell (CodeRabbit on #485; the recorded gate had 20 of 20)
     ctl = [c[f"z_ctl_{d}"]["G"] for d in range(N_CTL) if rec["match"]["z"]["ctl"][str(d)]["matched"]]
     matched = len(ctl)

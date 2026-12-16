@@ -71,6 +71,19 @@ def names_ok(names, group: str) -> bool:
     return len(names) == len(set(names)) == tq.GROUP_COUNTS[group] and all(fb.group_of_name(n) == group for n in names)
 
 
+def inputs(items) -> dict:
+    """The read's exact input set: the library's val prefix hash, the ordered item keys and their sha256 (S's arrays
+    are positional over these), and the environment (CodeRabbit on #485 round 4; CLAUDE.md "Name the input")."""
+    import platform
+    from core import library
+    from trackC_writeup import c8pn_rules as rn
+    import torch
+    return {"library": {"split": "val", "k": rn.K, "library_hash": library.library_hash("val", rn.K)},
+            "items": [[it.key, it.sha256] for it in items],
+            "env": {"python": platform.python_version(), "numpy": np.__version__, "torch": torch.__version__,
+                    "METS_DATA": str(s1.DATA), "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES")}}
+
+
 # ---------------------------------------------------------------- the wording (pure)
 
 def describe(Sr: float, So: float) -> str:
@@ -297,12 +310,13 @@ def read(a) -> int:
         "logs": _logs_beside(),
     }
     body = {"design": DESIGN, "code": code_sha(), "group_helper": group_helper_sha(), "tau": t, "split": "val", "k": len(items),
+            "inputs": inputs(items),
             "checks": {r: {k: v for k, v in chk[r].items() if k not in ("sources", "m_share")} for r in RUNS},
             "sources": chk["XMr_3"]["sources"], "calibration": cal["checks"], "S_E_cal": cal["S_E"],
             "summary": summ, "S": {"r": sr, "o": so}, "beside": beside}
     write_record(out / "read.json", body, require=(("summary", "ci_S_r"), ("summary", "ci_S_o")),
                  allow_constant={"checks": "both runs pass the same boolean checks", "calibration": "booleans",
-                                 "sources": "two digests",
+                                 "sources": "two digests", "inputs": "names, hashes and versions",
                                  "summary/ci_S_r": "every item's S_r equal gives a zero-width CI, a valid answer",
                                  "summary/ci_S_o": "every item's S_o equal gives a zero-width CI, a valid answer"})
     print(json.dumps({k: summ[k] for k in ("S_r", "S_o", "ci_S_r", "ci_S_o", "wording", "corner_wordings")}

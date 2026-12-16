@@ -57,6 +57,10 @@ The groups are (s3p)'s (`c8ps3p_train.groups_of`, 12 / 24 / 40).
 XMf_3 changes 24 tensors with size ratios 1 ± 7e-9 and cosines −1 to within 7e-14. XMF_3 swaps 24. F256's MLP change
 is 1.10× T288_3's in size (per tensor 0.66–1.26), cos with it −0.03 to +0.44. Tests: 18 new pass.
 
+**Amended 2026-12-16 11:30, while XMf_3 trained and before any (s3r) output:** the reader also records its exact
+input set (`c8ps3q.inputs`: library hash, ordered item keys and sha256, environment; CodeRabbit on #485 round 4). No
+computed path changed; the trainer is untouched.
+
 ## The read (fixed here, before any update)
 
 Records come from (n2)'s producer unchanged, at 288, 304, 320 and 352. S is `c8ps1`'s count at τ 9.61e-05, with 1e-4
