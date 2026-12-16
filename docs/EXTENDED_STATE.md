@@ -82,7 +82,8 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
-| X6d | **Opened 2026-12-16 09:29 as C8′ (s3q)** (`design-C8ps3q.md`: a random change of the swap's size in the MLPs' m, and T288_3's m on "other" alone). **A matched foreign m in one group (F256's), or the "other" group's m alone** ((s3p) Parked (i)) | whether "needs 256's m" locates the overshoot's cause or only says any change of m this large breaks it | ≈ 1.5 GPU-h a pair of arms | none | `status-C.md` "C8′ (s3p)" |
+| X6e | **F256's m on the MLPs alone** ((s3q) Parked (i)): a real m of 256's age from another order | whether any real descent direction breaks the excess, or only a later state's m (the C8′ chain's "in the first moment": a property of 256's m, or of the overshoot's sensitivity to any real m) | ≈ 45 GPU-min, one arm | none | `status-C.md` "C8′ (s3q)" |
+| X6d | **Done 2026-12-16 as C8′ (s3q)**: a random change of the MLP swap's size keeps all of E's excess (1.09 [1.06, 1.12]), T288_3's m on "other" alone too (1.08): content, not size; the pairing sits in the attention and MLP m | whether "needs 256's m" locates the overshoot's cause or only says any change of m this large breaks it | ≈ 1.5 GPU-h a pair of arms | — | `status-C.md` "C8′ (s3q)" |
 | X6b | **Done 2026-12-16 as C8′ (s3p)**: "graded", on the edge of "either": T288_3's m on the attention weights alone leaves 0.11 of E's excess, on the MLPs alone 0.03: either group's swap alone removes ≥ 89 % | whether the carried direction is an MLP or an attention property | ≈ 2.9 GPU-h | — | `status-C.md` "C8′ (s3p)" |
 | X6c | **F256 / G256 split by m and v** ((s3m) Parked (ii)) | whether (s3f)/(s3g)'s 0.19 against 0.59 is their m's | ≈ 2.9 GPU-h | none | `status-C.md` "C8′ (s3m)" |
 | X6 | **Done 2026-12-15 as C8′ (s3m)**: "the pairing is in the first moment" (S_M 0.06, S_V 0.86 of E's); its Parked (which part of m; F256 / G256 by m and v) in `status-C.md` "C8′ (s3m)" | which part of Adam's state pairs with the weights | ≈ 2.9 GPU-h | — | `trackC_writeup/design-C8ps3m.md` |
@@ -166,3 +167,4 @@ and stay in `STATE.md`.*
 | 2026-12-15 | X5b, X5d, X6; X5c; X19a–g, X6b, X6c | done (X5b, X5d by X5b; X6 as (s3m)); X5c running as U4; new: the OV turn's "why" (the user's question, evening) and (s3m)'s Parked |
 | 2026-12-16 | X19a, X19b, X19g; X19f; X19a′, X19a″, X19g′ | done (`design-X19.md`); X19f gated, not read (Blocked 240); new from their Parked |
 | 2026-12-16 | X6b; X6d | X6b done as C8′ (s3p); X6d new from its Parked |
+| 2026-12-16 | X6d; X6e | X6d done as C8′ (s3q); X6e new from its Parked |

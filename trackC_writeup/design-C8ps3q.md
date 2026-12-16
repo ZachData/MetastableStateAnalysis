@@ -1,5 +1,8 @@
 # Track C — design: C8′ (s3q), does any change of m break the pairing? (EXTENDED_STATE X6d)
 
+**Read 2026-12-16 11:02: "the content of the swapped m matters, not its size, and the other tensors' swap keeps it"**
+(S_r 5.43, S_o 5.39 against S_E 5.00; `status-C.md` "C8′ (s3q)"). The lean put this at 15 %.
+
 **Opened 2026-12-16 09:30** under the user's "continue from state for a minimum of 8hrs". X6d is blocked on nothing
 (`docs/EXTENDED_STATE.md` §2). It is a new question with its own design, not a re-run of (s3p). Tier 1, causal,
 **description**: nothing is registered, and the table below fixes in advance how each outcome is worded.

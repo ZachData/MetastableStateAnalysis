@@ -821,6 +821,7 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-15 | C8′ (s3m) read; C10 X5b (OOM fixed, CPU float64) and U4 (OOM between steps fixed) run and read; X19 queued; the OV-turn 'why' discussion (12-15 ≈ 17:20–20:15) | 98 | 222k | 14.0M | 53k | #484 |
 | 2026-12-16 | X19a, b, g read, f gated (Blocked 240): design-X19 (12-16 04:58–05:50; the session continues, a later row supersedes) | 125 | 329k | 26.5M | 78k | #485 |
 | 2026-12-16 | X19 close-out, review rounds on #484/#485, C8′ (s3p) (12-16 04:58–09:25; supersedes #485's first row; the session continues to ≥ 12:58) · subagents: general-purpose opus-5-5 3.1M, web-fetch haiku-5-5 14k | 302 | 365k | 68.4M | 182k | #485 |
+| 2026-12-16 | + C8′ (s3q) design, run and read (12-16 04:58–11:05; supersedes #485's second row; the session continues to ≥ 12:58) · subagents: general-purpose opus-5-5 3.1M, web-fetch haiku-5-5 14k | 389 | 365k | 84.0M | 228k | #485 |
 
 - #484's first row is 3.4× the 9.4M running median: two units (a frozen run with its runner and reader, and a second design with trainer, reader and tests) in one context that also passed through a compaction; `status-C.md`'s long sections were re-read for each card edit.
 - #485's first row is 2.8× the 9.4M running median: four units (three designs with their passes, gates and reads, and X19f's gate diagnostic) in one context, and `status-C.md`'s card and long sections read four times to place the write-ups.
