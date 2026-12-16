@@ -63,7 +63,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X5c | **Done 2026-12-15 as C10 U4**: copying uses the repulsive sign (the flip specific in 13 / 9 / 12 of 24 layers at 1000 / 4000 / 143000, the mirror at chance); X19c's replacement goes in layers 7–12 early, 1–9 at 143000 | | | | `status-C.md` "C10 U4" |
 | X5d | **Done 2026-12-15 by X5b**: S2's 143000 cells stand as wired (the gap is float32 rounding, 4.8e-6 on G) | | | | `trackS_subspace/status-S.md` "Corrections received" |
 
-**X19 · Why the OV turn happens** (the user's question, 2026-12-15 evening: "why are these negative eigenvalues being implemented, and what is the optimizer trying to do?"). Lead hypothesis H1, "subtracting the context", and its rivals: §6 below. Order: X19a first (CPU, files on disk); X19b when the GPU is free; X19c after U4's read; X19d and X19e are larger and the user's to open. Each row is tier 1 until X19e registers something.
+**X19 · Why the OV turn happens** (the user's question, 2026-12-15 evening: "why are these negative eigenvalues being implemented, and what is the optimizer trying to do?"). Lead hypothesis H1, "subtracting the context", and its rivals: §6 below. Order: X19a first (CPU, files on disk); X19b when the GPU is free; X19c after U4's read; X19d and X19e are larger and the user's to open. Each row is tier 1 until X19e registers something. **Thread closed at its 5-unit budget 2026-12-16** (`status-C.md` "X19 on one page"); the open rows below need the user to open a unit or a budget.
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
