@@ -2719,6 +2719,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   ≈ 6 % failure rate by construction. Rule: **a rank rule against a fixed reference set is calibrated against that set (many null
   draws, each side's rate), not by the unconditional 1/(N+1); and a gate's own failure rate under a true null is written down
   beside its bar.**
+- 2026-12-16, C8′ (s3r): the design fixed an out-of-sample "spike check", but (1) one of its two arms, the flipped swap, was
+  nearly a mirror of an arm already in the table, so it could fail only through a strong nonlinearity (a linear response
+  predicted 1.973, and it read 1.981); and (2) it never said whether the check is scored at the point or at every CI corner,
+  as the wordings are. The other arm passed at the point and failed at the upper corner (Blocked 241). The cut-offs were the
+  post hoc table's own extremes. `/challenge-pr` on #485 round 4 found all three. Rules: **before freezing a check, write what
+  the simplest model already in hand predicts for each arm; an arm that model predicts is not evidence for the check. Every
+  rule says at which estimate it is scored.**
 
 ## 7. Literature found after the construction was built
 
