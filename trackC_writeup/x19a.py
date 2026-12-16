@@ -439,7 +439,7 @@ def gate(a) -> int:
     ok3 = res["g3_planted"]["label"] == "recovery tracks sharpening" and res["g3_null_not_tracked"] >= 17
     res["pass"] = bool(ok1 and ok2 and ok3)
     res["parts"] = {"1": bool(ok1), "2": bool(ok2), "3": bool(ok3)}
-    write_record(out / "gate.json", res, require=["code"])
+    write_record(out / "gate.json", res, require=(("g1_planted",),))
     print(json.dumps(res, indent=1))
     return 0 if res["pass"] else 2
 
@@ -503,7 +503,7 @@ def read(a) -> int:
              r["track"]["label"] == "recovery tracks sharpening"]
     res["h1_votes"] = sum(votes)
     res["worth_causal_test"] = bool(sum(votes) >= 2)
-    write_record(out / "reading.json", res, require=["code"])
+    write_record(out / "reading.json", res, require=(("410m",),))
     print(json.dumps(res, indent=1))
     return 0
 

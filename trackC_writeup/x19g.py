@@ -62,6 +62,8 @@ def run(out: Path) -> None:
     t0 = time.time()
     for step in NEW:
         path = out / f"x19g_{step}.json"
+        if path.exists() and json.loads(path.read_text()).get("done"):
+            continue                                       # a finished step is kept whatever code wrote it (its code is in it)
         rec = s2._resume(path, {"code": code_sha(), "step": step, "configs": {}, "sizes": {}, "known": {}, "beside": {}})
         if rec.get("done") or rec.get("stopped"):
             continue
@@ -75,6 +77,8 @@ def run(out: Path) -> None:
         if "wiring" not in rec["known"]:
             rec["known"]["wiring"] = u3.wiring_base(model, inp, heads)      # recorded, not gated (design)
             s2._save(path, rec)
+        gc.collect()
+        torch.cuda.empty_cache()
         arms = {(l, h): u3.arm_head(f) for l, h, f in heads.each()}
         try:
             u3._known(rec, "arm", u3.arm_known_answers(arms), "(iii)", "arm known answers")
@@ -103,11 +107,12 @@ def run(out: Path) -> None:
                 print(f"step {step}: done, {len(rec['configs'])} configs ({time.time() - t0:.0f}s)", flush=True)
             finally:
                 hook.close()
+                ps = hook = None                           # the pass holds the base hidden states on the GPU (16000's OOM, 12-16)
         except u3.U3Refusal as e:
             rec["stopped"] = f"refused: {e}"
             s2._save(path, rec)
             print(f"step {step}: refused, {e}", flush=True)
-        del model, heads, inp
+        del model, heads, inp, arms
         gc.collect()
         torch.cuda.empty_cache()
     print(f"x19g run done ({time.time() - t0:.0f}s)", flush=True)
@@ -157,7 +162,7 @@ def _w3(rec: Dict) -> Dict:
 
 def read(out: Path) -> Dict:
     from core.records import write_record
-    recs, shas, w3s, refused = {}, {}, {}, {}
+    recs, shas, w3s, refused, codes = {}, {}, {}, {}, {}
     srcs = {s: U3_OUT / f"u3_{s}.json" for s in OLD} | {s: out / f"x19g_{s}.json" for s in NEW} | {143000: X5B}
     for s, p in srcs.items():
         if not p.exists():
@@ -171,6 +176,7 @@ def read(out: Path) -> Dict:
         if not r.get("done"):
             raise X19gError(f"{p} not done")
         recs[s] = r
+        codes[str(s)] = r.get("code")
         if s in NEW:
             w3s[str(s)] = _w3(r)
     rows, outcomes = {}, {}
@@ -192,7 +198,7 @@ def read(out: Path) -> Dict:
                         "ind": recs[s]["beside"].get("ind")}
     me2 = {s: float(np.median(members_e2(s))) for s in ALL}
     v, r = first_not_weakened(outcomes), first_recovered(me2)
-    res = {"code": code_sha(), "records": shas, "post_hoc": True, "rows": rows, "W3": w3s, "refused": {str(k): x for k, x in refused.items()},
+    res = {"code": code_sha(), "records": shas, "record_codes": codes, "post_hoc": True, "rows": rows, "W3": w3s, "refused": {str(k): x for k, x in refused.items()},
            "members_e2_median": {str(s): me2[s] for s in ALL}, "members_e2": {str(s): members_e2(s) for s in ALL},
            "median_head_e2": {str(s): median_e2(s) for s in ALL},
            "wiring": {str(s): recs[s]["known"]["wiring"]["worst"] for s in NEW if s in recs},

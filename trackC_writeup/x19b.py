@@ -205,10 +205,9 @@ def load_cell(out: Path, seed: int, step: int) -> List[dict]:
         f = rec_path(out, seed, step, p)
         if not f.exists():
             raise Refused(f"no record {f}")
-        r = json.loads(f.read_text())
-        if r["code"] != code_sha():
-            raise Refused(f"{f}: other code")
-        recs.append(r)
+        recs.append(json.loads(f.read_text()))
+    if len({r["code"] for r in recs}) != 1:
+        raise Refused(f"{seed} {step}: records from more than one code")
     if sum(len(r["i"]) for r in recs) < MIN_PAIRS:
         raise Refused(f"{seed} {step}: fewer than {MIN_PAIRS} pairs")
     return recs
@@ -275,7 +274,7 @@ def gate(a) -> int:
     nl = [label(*strat_boot_median(g, rng, 1000)[1:]) for g in pn]
     res["null_not_separated"] = int(sum(x == "not separated" for x in nl))
     res["pass"] = bool(pairs_ok and res["planted"]["label"] == "away from own context" and res["null_not_separated"] >= 8)
-    write_record(out / "gate.json", res, require=(("planted",),))
+    write_record(out / "gate.json", res, require=(("null_not_separated",),))
     print(json.dumps(res, indent=1))
     return 0 if res["pass"] else 2
 
@@ -293,7 +292,7 @@ def read(a) -> int:
             m, lo, hi = strat_boot_median(groups_of(recs), rng)
             lab = label(lo, hi)
             labels[(s, t)] = lab
-            c = {"median": m, "ci": [lo, hi], "label": lab, "n_pairs": int(sum(len(r["i"]) for r in recs)),
+            c = {"median": m, "ci": [lo, hi], "label": lab, "n_pairs": int(sum(len(r["i"]) for r in recs)), "producer": recs[0]["code"],
                  "k2_max": max(r["k2_rel"] for r in recs)}
             c["per_layer"] = {l: float(np.median(np.concatenate(groups_of(recs, "c_attn", l)))) for l in LAYERS}
             c["per_prompt_negative"] = int(sum(np.median(x) < 0 for x in groups_of(recs)))
@@ -301,7 +300,10 @@ def read(a) -> int:
             c["base_diff_id"] = float(np.median(np.concatenate(groups_of(recs, "c_base"))))
             c["cumulative_at_7"] = float(np.median(np.concatenate([np.asarray(r["c_cum"]) for r in recs])))
             cells[f"seed{s}_step{t}"] = c
-    res = {"code": code_sha(), "gate": "pass", "cells": cells, **reading(labels)}
+    producers = {c["producer"] for c in cells.values()}
+    if len(producers) != 1:
+        raise Refused(f"cells from more than one producer: {producers}")
+    res = {"code": code_sha(), "producer": producers.pop(), "gate": "pass", "cells": cells, **reading(labels)}
     write_record(out / "reading.json", res, require=(("cells",),))
     print(json.dumps(res, indent=1))
     return 0
