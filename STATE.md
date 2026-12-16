@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-15 15:00 (your "continue … minimum 8hrs", from 14:27: C10 U3 closed; C8′ (s3m) running). **Overwrite this line.**
+**Last updated:** 2026-12-15 19:00 (your "what's next before 8:30pm": C8′ (s3m) read and closed; X5b's float64 passes moved to the CPU after a GPU out-of-memory, queue relaunched). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Running (12-15): C8′ (s3m)** (232 (b), yours in session; description): m against v, four runs (`Mets_hdd_storage/c8p/s3m_queue.sh`, done ≈ 17:45, then records and read). **Closed 12-15** (this session's PR): **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying (small, but beyond all 40 same-layer draws); 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149) |
-| Queued (12-15) | after (s3m): **C10 X5b** (143000 beside; a CPU smoke gave W1 1.5e-12, the float32 model itself 5.0e-4 off float64: U3's refusal was rounding) then **C10 U4** (239, yours: single layers, flip and mirror, damage-matched; gate first), `Mets_hdd_storage/c10/c10_queue.sh` |
-| Next | (s3m)'s read; X5b and U4's reads; S4′ U3 once you decide 234; then **`docs/EXTENDED_STATE.md` §1** |
+| Active | **Running (12-15 18:44): C10 X5b then U4** (`Mets_hdd_storage/c10/c10_queue.sh`, from `Mets-work`; X5b's W1–W2 on the CPU since `30f4347f`, the 17:59 launch ran out of GPU memory before any output; U4 ≈ 2.5–3.5 GPU-h, resumes per configuration if the box sleeps). **Closed 12-15:** **C8′ (s3m)** (232 (b)): **"the pairing is in the first moment"**: 288's v with 256's own m keeps 0.86 of E's excess, 288's m with 256's own v leaves 0.06 (below the whole swap's 0.09); the window's loss spike splits the same way (`status-C.md` "C8′ (s3m)"). **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying (small, but beyond all 40 same-layer draws); 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149) |
+| Queued (12-15) | in the running queue: **C10 X5b** (143000 beside; a CPU smoke gave W1 1.5e-12, the float32 model itself 5.0e-4 off float64: U3's refusal was rounding) then **C10 U4** (239, yours: single layers, flip and mirror, damage-matched; gate first) |
+| Next | X5b and U4's reads; S4′ U3 once you decide 234; then **`docs/EXTENDED_STATE.md` §1**. Proposed in session 12-15 (not in ROADMAP until you say): why the OV turn happens, "subtracting the context" (diffuse attention × OV ≈ −cI) with four checks, three from files on disk |
 | Last closed | 2026-12-14: **C8′ (s3g)** "keeps", 0.59 of E's (a second matched foreign state; the first's 0.19 was one state's). Older: `docs/state_log.md` "Moved 2026-12-15 15:00" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -37,7 +37,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).**
 - 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
-- 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, running as (s3m)** (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".
+- 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, read as (s3m): "in the first moment"** (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".
 
 ## Open PRs and branches
 
@@ -62,7 +62,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/c10u3-1215`**; queues `Mets_hdd_storage/c8p/s3m_queue.sh` then `Mets_hdd_storage/c10/c10_queue.sh` **running from that tree: do not edit `c10_*.py`, `s2.py`, `c8ps3m*.py` there until they exit**. Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/c10u3-1215`**; `Mets_hdd_storage/c10/c10_queue.sh` **runs from that tree: do not edit `c10_*.py`, `s2.py` there until it exits** (`pgrep -f '^bash ./c10_queue.sh'`). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

@@ -1214,6 +1214,12 @@ not fixed).
   not see it. Fixed before the result was cited: the gate compares `code`, `k`, `library_hash`, `span_sha` and T5 U2's `prompts_hash`
   (`tests/test_l2p.py`), and the whole run was repeated on the corrected code (`2026-12-13-r2`) and compared with the first. **A gate names every
   input its answer depends on, not just the code; "what would have to change for this known answer to be about other data?" is the question.**
+- 2026-12-15, C10 X5b: the smoke test ran W1's float64 pass on the CPU (W1 1.5e-12) and the queue ran it on the 3080, where 410m in
+  float64 with `output_attentions=True` and float64 logits ran out of memory 13 s in (7.96 GiB held, 1.15 GiB more asked). The queue
+  stopped at its first failure, so U4 did not start either; it sat idle ≈ 45 min until the session looked. Nothing was written
+  (the record is saved only after W1). Fixed by running W1–W2 on the CPU, the smoke test's own device (`30f4347f`; float64 on either
+  device, the 1e-9 test unchanged). Rule (the 2026-10-07 rule's sibling): **a smoke test runs on the device and dtype of the run it
+  stands for, or the design says which path it did not cover**; a float64 forward pass of 410m with attentions does not fit the 3080.
 
 ## 4. Tests that assert a property of the machine, not of the code
 
