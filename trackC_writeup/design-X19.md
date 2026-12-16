@@ -149,3 +149,32 @@ residual, as `c5_m1v` K2); the pairs equal `c5_m1u.same_pairs`; every cell has �
 
 **Budget.** 1 unit; ≈ 15–25 GPU-min. Code `trackC_writeup/x19b.py`, tests `tests/test_x19b.py`; output
 `data/trackC/x19/2026-12-16-b/`.
+
+## X19g: when the members' specific share vanishes (frozen 2026-12-16, before any output; post hoc, beside U3)
+
+**Question.** U3's arm (b), flipping the four 7d members' repulsive eigenvalues (`L5H2`, `L7H8`, `L12H5`, `L8H6`),
+lowered copying (S2's G) by 1.0–1.9 % beyond 40 same-layer four-head draws at 1000–4000 ("weakened"); X5b found it
+gone at 143000 ("survives", −0.1 %). Between them the heads' attractive share recovers (U2). Does the specific share
+fade with the members' own recovery, or before it?
+
+**Cells.** `pythia-410m` seed 0, steps **8000, 16000, 32000, 54000** (new); 1000, 2000, 4000 (U3's records) and
+143000 (X5b's) beside, as stored. Per step U3's configurations for (b) only: base, `t_M`, `g_M`, `rnd_0`–`rnd_39`
+(`c10_u3_run.cores_for`, `rnd_draws`, the same draws), S2's passes (`s2._Pass`), float32 on the 3080.
+
+**Known answers (a step failing one is refused, the others run).** U3's (iii) on every head (the arm's read-back
+E2 = 1, |Im λ| kept); (v) the hook's read-back; the float32 wiring (U3's `wiring_base`) is **recorded, not gated**:
+X5b showed that the late steps' 1e-4 misses are float32 rounding, so in its place X5b's W3 is the check: the hooked
+base G against the unhooked model's, and (b)'s effect is "not resolvable" where that gap is ≥ ¼ of |G_tM − G_base|.
+Base V has no panel value at these steps, so (ii) is not checked (written so).
+
+**Rule (placed; description).** Per step, G by S2's R2 against the 40 draws (`read_cells`). **v** = the first step
+≥ 2000 whose label is not "weakened" (143000's "survives" bounds it). **r_M** = the first step after 1000 at which the
+four members' median E2 (C10 U1's records, as stored) exceeds 0.25 (half the init's ≈ 0.5), "none" if never by
+143000. **Reading:** "fades before the members recover" if v < r_M (or r_M none); "with" if v = r_M; "after" if
+v > r_M. Beside: the relative excess (G_tM − median G_rnd) / G_base per step, set against the members' E2 and the
+median head's E2 by step; the members' induction score (U3's `member_ind`); v1 NLL rise.
+
+**Not established by design.** One seed; the grid is coarse (v and r_M are read on 8 steps); "the members' E2"
+is the median of four heads; G is S2's copying readout on v1's prompts; post hoc beside U3, nothing scored.
+
+**Budget.** 1 unit, ≈ 10–15 GPU-min. Code `trackC_writeup/x19g.py`; output `data/trackC/x19/2026-12-16-g/`.
