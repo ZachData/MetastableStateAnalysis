@@ -48,7 +48,7 @@ trainer's code. The reader refuses any other.
 
 **Dry run 2026-12-16 (CPU, before the freeze; nothing trained):**
 - `_start_state` for XMa_3 and XMl_3: the mix checks pass, with 12 and 24 tensors swapped, step 256, weights bit-equal.
-- Σ‖m‖² shares (attn / mlp / other): B_K's 256 state 0.14 / 0.48 / 0.38; T288_3's 0.18 / 0.51 / 0.31.
+- Σ‖m‖² shares (attn / mlp / other): B_K's 256 state 0.14 / 0.48 / 0.38; T288_3's 0.18 / 0.51 / 0.31. (Rounding: the mlp share is 0.4747, so 0.47. Noted after the read, `/challenge-pr` on #485 round 2, finding 5.)
 - (s3v)'s calibration passes on the stored records: S_E 5.00, L reproduces (p″) and reads ≤ 0.50.
 - (s3m)'s pinned S_M reads 0.3125 over 256 items.
 
