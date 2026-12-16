@@ -286,7 +286,7 @@ def gate(a) -> int:
     res["pass"] = bool(res["planted_f1"] == "toward the turn"
                        and res["planted_f3"]["label"] == "the excess-carrying m pushes further toward the turn"
                        and res["null_not_separated"] >= 8)
-    write_record(out / "gate.json", res, require=["code"])
+    write_record(out / "gate.json", res, require=(("known",),))
     print(json.dumps(res, indent=1))
     return 0 if res["pass"] else 2
 
@@ -335,7 +335,7 @@ def read(a) -> int:
         for kk in keys:
             W1[kk] = W[kk] + ETA * u[kk]
         res["beside"]["e2_change_one_update"][k] = float(np.median(e2_all(W1, n_layers, n_heads) - e0))
-    write_record(out / "reading.json", res, require=["code"])
+    write_record(out / "reading.json", res, require=(("random_medians",),))
     print(json.dumps(res, indent=1))
     return 0
 

@@ -275,7 +275,7 @@ def gate(a) -> int:
     nl = [label(*strat_boot_median(g, rng, 1000)[1:]) for g in pn]
     res["null_not_separated"] = int(sum(x == "not separated" for x in nl))
     res["pass"] = bool(pairs_ok and res["planted"]["label"] == "away from own context" and res["null_not_separated"] >= 8)
-    write_record(out / "gate.json", res, require=["code"])
+    write_record(out / "gate.json", res, require=(("planted",),))
     print(json.dumps(res, indent=1))
     return 0 if res["pass"] else 2
 
@@ -302,7 +302,7 @@ def read(a) -> int:
             c["cumulative_at_7"] = float(np.median(np.concatenate([np.asarray(r["c_cum"]) for r in recs])))
             cells[f"seed{s}_step{t}"] = c
     res = {"code": code_sha(), "gate": "pass", "cells": cells, **reading(labels)}
-    write_record(out / "reading.json", res, require=["code"])
+    write_record(out / "reading.json", res, require=(("cells",),))
     print(json.dumps(res, indent=1))
     return 0
 
