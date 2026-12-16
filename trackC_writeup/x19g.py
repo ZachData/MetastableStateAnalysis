@@ -130,10 +130,19 @@ def median_e2(step: int) -> float:
     return float(np.median(json.loads((E2_DIR / f"step{step}.json").read_text())["e2"]))
 
 
-def first_not_weakened(outcomes: Dict[int, str]) -> Optional[int]:
+UNRESOLVED = "unresolved"
+#: outcomes that say nothing about whether the share vanished (CodeRabbit on #485): a refused step, a cell W3 cannot
+#: resolve, an S2 cell not read
+UNKNOWN = ("refused", "not resolvable", "not read")
+
+
+def first_not_weakened(outcomes: Dict[int, str]):
+    """The first step ≥ 2000 whose outcome is not "weakened"; UNRESOLVED when a step that says nothing comes first,
+    since the crossing could lie there."""
     for s in sorted(outcomes):
-        if s >= 2000 and outcomes[s] != "weakened":
-            return s
+        if s < 2000 or outcomes[s] == "weakened":
+            continue
+        return UNRESOLVED if outcomes[s] in UNKNOWN else s
     return None
 
 
@@ -144,7 +153,9 @@ def first_recovered(me2: Dict[int, float], bar: float = R_M_BAR) -> Optional[int
     return None
 
 
-def reading(v: Optional[int], r: Optional[int]) -> str:
+def reading(v, r: Optional[int]) -> str:
+    if v == UNRESOLVED:
+        return "unresolved (a refused, unresolvable or unread step precedes the first one not weakened)"
     if v is None:
         return "not vanished by 143000"
     if r is None or v < r:
@@ -170,25 +181,30 @@ def read(out: Path) -> Dict:
         body = p.read_bytes()
         r = json.loads(body)
         shas[str(s)] = hashlib.sha256(body).hexdigest()[:12]
-        if r.get("stopped"):
-            refused[s] = r["stopped"]
+        # U3's failed known answers carry no "stopped" (CodeRabbit on #485). On the new steps the design records the
+        # wiring and does not gate it (W3 is the check), so (i) is left out of the refusal there.
+        known = r.get("known", {}) if s in OLD else {k: x for k, x in r.get("known", {}).items() if k != "wiring"}
+        why = r.get("stopped") or u3.refusal({**r, "known": known})
+        if why:
+            refused[s] = why
             continue
         if not r.get("done"):
             raise X19gError(f"{p} not done")
         recs[s] = r
         codes[str(s)] = r.get("code")
-        if s in NEW:
+        if s in NEW or s == 143000:                # X5b's record carries W3 too (CodeRabbit on #485)
             w3s[str(s)] = _w3(r)
     rows, outcomes = {}, {}
     for s in ALL:
         if s in refused:
             rows[str(s)] = {"refused": refused[s]}
+            outcomes[s] = "refused"
             continue
         row = u3.read_cells({s: recs[s]}, "t_M", "g_M", "rnd_", steps=(s,))[str(s)]
         g = row["G"]
         c = recs[s]["configs"]
         rnd = [c[f"rnd_{i}"]["G"] for i in range(u3.N_CTL)]
-        out_ = g["outcome"]
+        out_ = g["outcome"] if g.get("read", True) else "not read"
         if str(s) in w3s and not w3s[str(s)]["b_resolvable"]:
             out_ = "not resolvable"
         outcomes[s] = out_

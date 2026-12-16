@@ -373,6 +373,13 @@ def SR(recs: Dict[int, dict]) -> Tuple[np.ndarray, np.ndarray]:
     return H1000 - H143, R
 
 
+def gate_inputs(out: Path) -> Dict[str, str]:
+    """The identities of what the gate calibrates on: the 410m step-1000 directions and the 410m records whose
+    entropies give (3)'s ranks (CodeRabbit on #485: the read accepts a gate only on these same inputs)."""
+    files = [npz_path(out, "pythia-410m", 1000)] + [rec_path(out, "pythia-410m", s) for s in POLY]
+    return {Path(f).name: hashlib.sha256(Path(f).read_bytes()).hexdigest()[:12] for f in files}
+
+
 def gate(a) -> int:
     """Planted effect and null for (1)-(3) on the real step-1000 weights and pass; writes gate.json."""
     from trackC_writeup.c4_read import load_local
@@ -383,7 +390,7 @@ def gate(a) -> int:
     dirs = np.load(npz_path(out, "pythia-410m", 1000))
     means = dirs["means"]
     d = means.shape[-1]
-    res = {"code": code_sha()}
+    res = {"code": code_sha(), "inputs": gate_inputs(out)}
     # (1)
     rp, rg = [], []
     for li, layer in enumerate(model.gpt_neox.layers):
@@ -493,6 +500,8 @@ def read(a) -> int:
     g = json.loads((out / "gate.json").read_text()) if (out / "gate.json").exists() else None
     if not g or not g.get("pass") or g.get("code") != code_sha():
         raise Refused("no passed gate from this code: run `gate` first")
+    if g.get("inputs") != gate_inputs(out):
+        raise Refused("the gate was calibrated on other inputs than the pass in --out: run `gate` again")
     rng = np.random.default_rng(SEED + 2)
     res = {"code": code_sha(), "gate": "pass"}
     res["410m"] = read_run(load(out, "pythia-410m"), rng, "pythia-410m")

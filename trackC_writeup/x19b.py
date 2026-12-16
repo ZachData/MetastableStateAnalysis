@@ -169,6 +169,10 @@ def run_pass(a) -> int:
     device = torch.device("cuda")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    # a resume under other code would leave mixed cells the reader refuses (CodeRabbit on #485): refuse before writing
+    old = {json.loads(f.read_text()).get("code") for f in out.glob("seed*/step*.json")}
+    if old - {code_sha()}:
+        raise Refused(f"{out} holds records from code {sorted(c for c in old if c)}; this is {code_sha()}: use a fresh --out")
     write_record(out / "plan.json", {"design": "trackC_writeup/design-X19.md \"X19b\"", "code": code_sha(), "seeds": list(a.seeds),
                  "steps": list(a.steps), "layers": list(LAYERS), "prompts": list(V1), "dtype": "float32 model, float64 statistics",
                  "tf32": False, "hf_home": os.environ.get("HF_HOME", "")}, require=["steps"])
@@ -208,6 +212,9 @@ def load_cell(out: Path, seed: int, step: int) -> List[dict]:
         recs.append(json.loads(f.read_text()))
     if len({r["code"] for r in recs}) != 1:
         raise Refused(f"{seed} {step}: records from more than one code")
+    bad = [r.get("prompt") for r in recs if not (np.isfinite(r.get("k2_rel", np.nan)) and r["k2_rel"] <= K2_TOL)]
+    if bad:                                    # K2 held for every record read, not only as written (CodeRabbit on #485)
+        raise Refused(f"{seed} {step}: K2 not within {K2_TOL} on {bad}")
     if sum(len(r["i"]) for r in recs) < MIN_PAIRS:
         raise Refused(f"{seed} {step}: fewer than {MIN_PAIRS} pairs")
     return recs

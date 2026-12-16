@@ -262,6 +262,16 @@ def rand_meds(W, norms, shapes, n_layers, n_heads, tag: str, n: int) -> np.ndarr
                      for k in range(n)])
 
 
+def weights_sha(W: Dict) -> str:
+    """One digest over every tensor of the step-256 weights (name, dtype, shape, bytes), in name order."""
+    h = hashlib.sha256()
+    for k in sorted(W):
+        x = np.ascontiguousarray(np.asarray(W[k]))
+        h.update(f"{k}|{x.dtype}|{x.shape}|".encode())
+        h.update(x.tobytes())
+    return h.hexdigest()[:12]
+
+
 def gate(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -271,7 +281,8 @@ def gate(a) -> int:
     keys = attn_keys(n_layers)
     norms = {k: float(np.linalg.norm(U["OWN"][k])) for k in keys}
     shapes = {k: W[k].shape for k in keys}
-    res = {"code": code_sha(), "state_sha256_12": sha, "known": known(W, U["OWN"], n_layers, n_heads)}
+    res = {"code": code_sha(), "state_sha256_12": sha, "weights_sha256_12": weights_sha(W),
+           "known": known(W, U["OWN"], n_layers, n_heads)}
     rm = rand_meds(W, norms, shapes, n_layers, n_heads, "rand", N_RAND)
     P = steepest(W, n_layers, n_heads)
     gp = g_all(W, P, n_layers, n_heads)
@@ -299,6 +310,9 @@ def read(a) -> int:
     W = _weights(256)
     n_layers, n_heads = _shape(W)
     U, sha = build(n_layers)
+    # the read runs only on the states and weights the gate calibrated on (CodeRabbit on #485)
+    if g.get("state_sha256_12") != sha or g.get("weights_sha256_12") != weights_sha(W):
+        raise Refused("the gate was calibrated on other states or weights: run `gate` again")
     keys = attn_keys(n_layers)
     norms = {k: float(np.linalg.norm(U["OWN"][k])) for k in keys}
     shapes = {k: W[k].shape for k in keys}

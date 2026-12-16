@@ -171,7 +171,9 @@ def run_arm(name: str, edits: Dict, spans: Dict, step: int, ps, rec: Dict, model
         rb = readback_err(hook, heads, edits)
         rec["known"].setdefault("readback_cells", {})[name] = rb
         if rb > s2.READBACK_TOL:
-            raise u3.U3Refusal(f"known answer (v) failed at {name}: {rb:.2e}")
+            # a marker u3.refusal() recognises, so the reader reports the step as refused, not "not done" (CodeRabbit on #485)
+            u3._known(rec, "readback", {"cell": name, "err": rb, "tol": s2.READBACK_TOL, "pass": False}, "(v)",
+                      f"at {name}: {rb:.2e}")
         ps.run(name, cores)
     target = _nll(rec["configs"][name]) - nll_base
     floor = target < DAMAGE_FLOOR
@@ -246,8 +248,15 @@ def _open_step(step: int, path: Path, check_wiring: bool = True):
     t0 = time.time()
     ps = s2._Pass(path, rec, model, inp, hook, t0)
     vb = rec["configs"]["base"]["V"]
-    u3._known(rec, "base_v", {"V": vb, "panel": u3.PANEL_V[step], "pass": vb == u3.PANEL_V[step]}, "(ii)",
-              f"base V {vb}, panel {u3.PANEL_V[step]}")
+    try:
+        u3._known(rec, "base_v", {"V": vb, "panel": u3.PANEL_V[step], "pass": vb == u3.PANEL_V[step]}, "(ii)",
+                  f"base V {vb}, panel {u3.PANEL_V[step]}")
+    except u3.U3Refusal:
+        # saved before leaving, so the reader reports a refused step; the caller's cleanup starts only after we return
+        # (CodeRabbit on #485)
+        s2._save(path, rec)
+        hook.close()
+        raise
     return rec, model, heads, inp, hook, ps
 
 
@@ -282,8 +291,11 @@ def gate(out: Path) -> Dict:
 def gate_read(rec: Dict) -> Dict:
     from trackS_subspace.s2 import label
     c = rec["configs"]
-    ctl = [c[f"z_ctl_{d}"]["G"] for d in range(N_CTL)]
-    matched = sum(bool(m["matched"]) for m in rec["match"]["z"]["ctl"].values())
+    # only the matched controls are the reference, as in read_cell (CodeRabbit on #485; the recorded gate had 20 of 20)
+    ctl = [c[f"z_ctl_{d}"]["G"] for d in range(N_CTL) if rec["match"]["z"]["ctl"][str(d)]["matched"]]
+    matched = len(ctl)
+    if matched < MIN_MATCHED:
+        return {"pass": False, "matched": matched, "refused": f"{matched} matched controls (< {MIN_MATCHED})"}
     null_matched = sum(bool(m["matched"]) for m in rec["match"]["z"].get("null", {}).values())
     eff = label(c["z"]["G"], ctl)
     nm = rec["match"]["z"].get("null", {})

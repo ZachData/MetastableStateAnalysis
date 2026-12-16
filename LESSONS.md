@@ -1023,6 +1023,15 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   **a watcher waits for the step to end (its log's next marker or the process exiting), not for its
   success file, and a background timer runs beside it as a fallback; a queue that runs parts in
   parallel checks each part's exit code before the step that needs them all.**
+- 2026-12-16, X19g (CodeRabbit on #485): the reader took a record as good when it had no `stopped` and had `done`,
+  but U3's runner records a failed known answer without `stopped` and X19g's own runner kept going past one (54000's
+  wiring 1.3e-4 against U3's 1e-4) and wrote `done`. Here the design had said "wiring recorded, not gated", so the
+  reading stood (re-read, unchanged), but nothing in the reader would have caught a failed (iii) or (v) either. The
+  same review found three other readers (X19a, X19b, X19f) that accepted a passed gate without checking it was
+  computed on the inputs being read. Rule: **a reader re-derives "is this record usable" from the producer's own
+  refusal function, not from the flag the writer happened to set; and a gate names the input digests it ran on,
+  which the read compares.** Also this session: `cd513f72` was committed without `./scripts/check.sh` (a lit scan
+  left `docs/lit_ledger.md` stale; fixed in the next commit): `check.sh && git commit` is the only commit form.
 
 ## 3. The input changes underneath code that assumed it was fixed
 

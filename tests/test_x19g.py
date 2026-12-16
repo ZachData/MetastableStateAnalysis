@@ -21,3 +21,13 @@ def test_first_recovered_and_reading():
     assert x19g.reading(16000, 8000) == "after"
     assert x19g.reading(8000, None) == "fades before the members recover"
     assert x19g.reading(None, 8000) == "not vanished by 143000"
+
+
+def test_a_step_that_says_nothing_leaves_the_crossing_unresolved():
+    # CodeRabbit on #485: a refused, unresolvable or unread step before the first "not weakened" one could hold it
+    for unk in x19g.UNKNOWN:
+        o = {1000: "weakened", 2000: "weakened", 4000: "weakened", 8000: unk, 16000: "survives"}
+        assert x19g.first_not_weakened(o) == x19g.UNRESOLVED
+        assert x19g.reading(x19g.first_not_weakened(o), 4000).startswith("unresolved")
+    # one after the crossing changes nothing
+    assert x19g.first_not_weakened({2000: "weakened", 8000: "survives", 16000: "refused"}) == 8000
