@@ -3915,6 +3915,13 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   looking; `gh run list` showed those runs cancelled by the next push (a push cancels the run in flight; of the last seven heads,
   four had their runs cancelled by the next push, within minutes of it). I posted a correction and stopped pushing until the run on the current head finished.
   **Before a sentence says what CI did, read `gh run list` for that sha; and a push inside ten minutes of the last cancels its checks.**
+- 2026-12-16, `/challenge-pr` round 2 on #485 (C8′ (s3p)). I headlined the result "neither group carries the pairing
+  alone" in STATE, EXTENDED_STATE and status-C. Two things were wrong with it:
+  - The design's own table uses "neither" for the opposite outcome, in which both swaps *keep* the excess.
+  - "Needs 256's m in both groups" claimed a location that the same section's "not established" said the unit could not separate from fragility.
+
+  I wrote the headline from the reading I favoured, not from what the two numbers allow.
+  **A headline uses the frozen table's words only for the outcome they name. Before it goes into STATE, check it against the section's own "not established".**
 
 ## 12. Deleted, then needed
 
