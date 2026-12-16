@@ -60,3 +60,92 @@ diffuse attention reads the prefix as a whole, but a(û) reads the head's linear
 its real attention pattern (X19b reads that); correlation across heads, not cause.
 
 **Budget.** 1 unit. Code `trackC_writeup/x19a.py`, tests `tests/test_x19a.py`; output `data/trackC/x19/2026-12-16-a/`.
+
+## X19f: the bridge to C8′ (frozen 2026-12-16, before any output)
+
+**Question.** (s3m) put C8′'s early excess in Adam's first moment at 256: A0's own m with any v keeps it (XV 0.86 of
+E's), 288's m with A0's own v removes it (XM 0.06). Does that carried step, on the attention weights, push the
+heads toward the OV turn, and does the excess-carrying m push differently from the excess-removing one? If the own m
+pushes toward the turn and 288's does not (or less), H2's optimizer artifact and the turn are one event at 256.
+
+**Inputs (stored, CPU, float64).** A0's step-256 weights (`c4pdf_train._load_a0_256`; 70m harness, 6 layers × 8
+heads, d_h 64); Adam states: A0's own at 256 (`c4pdf_bk._moments`), T288_3's at 288, F256's and G256's at 256 (the
+files and digests of `c8ps3g_beside`). Directions u = −m̂ / (√v̂ + ε) per tensor (`c8ps3d_replay.adam_direction`,
+weight decay left out), bias-corrected at the state's own step, and at 256 for the two mixes (as the (s3m) runs):
+
+| state | m | v | (s3m)/(s3g) S of E's |
+|---|---|---|---|
+| OWN (= E's) | A0 256 | A0 256 | 1 |
+| XV | A0 256 | T288 288 | 0.86 |
+| XM | T288 288 | A0 256 | 0.06 |
+| XA | T288 288 | T288 288 | 0.09 |
+| XF, XG | F256 / G256 | same | 0.19 / 0.59 |
+
+**Statistic.** Per head the first-order change of the projector cosine (X19a's ρ, a smooth stand-in for E2, which
+jumps when an eigenvalue crosses the imaginary axis) along u: **g_h(u) = dρ_h(W + εu)/dε at 0**, analytic from
+(dV_h, dO_h) (the qkv and dense parts of u), checked against a central difference. Negative = toward repulsion.
+Each state's g is divided by ‖u_attn‖ (the norm of u on the 12 attention weight tensors), so states compare by
+direction, not size.
+
+| cell | rule (placed) |
+|---|---|
+| **(f1)** median over the 48 heads of g(OWN), against 20 random directions (per tensor Gaussian of OWN's per-tensor norms, seeds `x19f-<k>`) | **"toward the turn"** if below all 20 draws' medians; **"away"** if above all; else "not separated" |
+| **(f2)** across heads, Spearman of g_h(OWN) with A0's realised Δρ_h (256 → 1000), one-sided permutation p (5000) | **"points the heads the way they turn"** if r > 0 and p < 0.05; else "not aligned" |
+| **(f3)** paired over heads, median of g_h(XM) − g_h(OWN), head-bootstrap 95 % interval | **"the excess-carrying m pushes further toward the turn"** if the interval lies wholly > 0 (XM less toward); **"the other way"** if wholly < 0; else "no difference" |
+
+**Reading.** "One event" (H2 and the turn) if (f1) "toward" and (f3) "further toward"; "the step pushes toward the
+turn, but the excess's m no more than another's" if (f1) "toward" and (f3) "no difference"; otherwise "not linked
+at 256". Beside: (f1)'s cell for XV, XA, XF, XG; the five states' medians set against their S (a rank, 5 points);
+the same with E2's finite change at one update's size (lr 1e-3 × 1.58, E's window rate); per layer; Δρ over
+256 → 512 in (f2)'s place.
+
+**Calibration gate (refuses on a miss).** Planted effect: u = −∇_W Σ_h ρ_h (the steepest descent of every head's ρ,
+of OWN's attention norm) reads "toward" in (f1) and (f3) with XM's place taken by a random direction reads "further";
+planted null: 10 further random directions in OWN's place each read (f1) "not separated" in ≥ 8. Known answers: g
+equals a central difference (ε 1e-6, float64) within 1e-5 relative on every head; ρ from these weights equals a
+direct d × d computation within 1e-12; every state's step counter is as listed.
+
+**Not established by design.** One order (A0's lineage, 70m harness); ρ, not E2, is differentiated; the step's
+first order only (the window is 16 updates, and m decays at β₁ 0.9); weight decay left out; a push on the weights'
+OV map is not the turn's cause (X19d would be).
+
+**Budget.** 1 unit, CPU, minutes. Code `trackC_writeup/x19f.py`, tests `tests/test_x19f.py`; output
+`data/trackC/x19/2026-12-16-f/`.
+
+## X19b: the sign test on identical tokens' parting (frozen 2026-12-16, before any output)
+
+**Question.** C5 M1y: attention at layers 3–5 is needed for identical tokens to part (steps 512–1000). H1 says each
+head writes "my token minus my context", so the attention write that parts a same-id pair should point **against**
+their contexts' difference (each copy pushed away from its own context). Ordinary mixing (attractive OV) points the
+other way, **into** each copy's context. Which, and does it change sign around the turn?
+
+**Cells.** `pythia-410m` seeds 0, 1, 4 (C5 M1u's), steps 128, 256, 512, 1000, 2000, 4000, 143000; v1's 7 prompts
+(≤ 512 tokens); the same-id pairs of `c5_m1u.same_pairs` (i < j) with i ≥ 2 (token 1 has no context once token 0
+is left out); layers 3, 4, 5, 6 (0-indexed). One float32
+pass per seed, step and prompt on the 3080 with forward hooks on each layer's attention and MLP (as `c5_m1v`).
+
+**Statistic.** Per pair and layer ℓ, **c = cos(a_i − a_j, ctx_i − ctx_j)**, with a the layer's attention output
+(raw residual coordinates, float64) and ctx_i = the mean of the layer's input tokens 1 ≤ k < i, each normalised to
+the unit sphere (`c5_mean`'s frame; token 0 left out, as in the pairs). Per pair the mean of c over the four layers.
+
+| cell | rule (placed) |
+|---|---|
+| per (seed, step): the median over pairs (7 prompts pooled) of the layer-mean c; 95 % interval by a pair bootstrap stratified by prompt (5000) | **"away from own context"** if wholly < 0; **"into own context"** if wholly > 0; else "not separated" |
+
+**Reading.** **"H1's sign"** if "away" at both 512 and 1000 on ≥ 2 of 3 seeds; **"mixing's sign"** if "into" at both
+on ≥ 2 of 3; else "mixed". **"Flips with the turn"** if, in addition to H1's sign, 143000 is not "away" on ≥ 2 of 3
+seeds. Beside: per layer; per prompt (the sign agreement over 7); the cumulative version cos(u_i − u_j, ctx_i −
+ctx_j) at the input of layer 7; a different-id baseline (for each same-id pair, a pair (i, k) with id_k ≠ id_i and
+|k − j| smallest); the MLP write's c at the same layers.
+
+**Calibration gate (on seed 0, step 1000's pass, before any cell is read).** Planted effect: a_i replaced by
+−ctx_i reads "away"; planted null: each pair's write difference replaced by a random direction of the same norm (10
+draws) reads "not separated" in ≥ 8. **Known answers:** h_{ℓ+1} − h_ℓ = a_ℓ + m_ℓ within 1e-4 relative (parallel
+residual, as `c5_m1v` K2); the pairs equal `c5_m1u.same_pairs`; every cell has ≥ 50 pairs.
+
+**Not established by design.** The sign only, not the size: how much parting a generic dynamics gives is X3g's
+(Blocked 237); the attention write is the whole layer's, not the members'; diffuse attention is assumed in reading
+"context" as the prefix mean (X19a's entropies say how diffuse); 410m only.
+
+**Budget.** 1 unit; ≈ 15–25 GPU-min. Code `trackC_writeup/x19b.py`, tests `tests/test_x19b.py`; output
+`data/trackC/x19/2026-12-16-b/`.
