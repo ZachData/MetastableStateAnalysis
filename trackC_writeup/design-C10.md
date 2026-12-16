@@ -128,7 +128,9 @@ flat arms' rise is the schedule's (one init, one order per pair, two pairs on th
 (d) is paired by construction, so it is not U1's unpaired readability rule (L3 stays "unread"; 231 (b)
 is the user's).
 
-## U3 (proposed): what the turn does, by undoing it (Blocked 231 (c); the freeze is Blocked 233, the user's)
+## U3 (frozen 2026-12-15 14:36, the user's: Blocked 233 D1 (a-eig), D2 (c), D3 (a), D4 (a), D5 (a)): what the turn does, by undoing it
+
+*Proposed text kept below as drafted; what the freeze fixes is in "U3: frozen" at the end of this file.*
 
 **Drafted 2026-12-10 13:10** on the user's "continue from state", after U2 closed. **Proposed, not frozen**:
 the decisions below (D1–D5) are the user's (Blocked 233), and nothing is run on GPU until they are taken.
@@ -205,3 +207,97 @@ the least needed).
 **Worth challenging:** the flip overshoots to E2 = 1 rather than back to the init's ½. A "half flip"
 (flip until E2 = ½, by energy) would sit at the init's level but needs an ordering rule for which blocks;
 I chose the full flip because it is unique.
+
+## U3: frozen (2026-12-15 14:36, before any forward pass)
+
+**Taken by the user in the session** (Blocked 233, asked and answered 2026-12-15 14:30): D1 (a-eig), D2 (c),
+D3 (a), D4 (a), D5 (a). The details below were open in the proposal and are fixed here, before any output.
+Code: `trackC_writeup/c10_u3_run.py` (the arm itself stays `c10_u3.arm_t_eig`). Tier 1, unregistered.
+
+| item | fixed as |
+|---|---|
+| model, steps | `pythia-410m` seed 0; **scored** 1000, 2000, 4000, 143000; **beside** 512 (half turned) |
+| arm t | `c10_u3.arm_t_eig` in S2's frame: T = Uᵀ K U on col(B), every Re λ < 0 → −Re λ, Im λ kept, K′ = K + U (T′ − T) Uᵀ; the controls' span is col(B) on both sides (`s2.arm_span(·, "b")`), since the edit lies there |
+| (a) all heads | configs: base; t (all 384); g_t (S2's gain arm: K := (‖K′‖/‖K‖) K); 40 doubly matched controls (`s2.control_core`, seeds `seed_for("c10u3-ctl", step, draw, l, h)`, draws 0–39); draw 40, S2's G1 check |
+| (b) the members | M = the four substantial 7d members by single-ablation ΔNLL, `L5H2`, `L7H8`, `L12H5`, `L8H6` (`s2.G2_MEMBERS[:4]`). Configs: t_M (t on M only, every other head base); g_M (gain on M only); 40 draws of **4 other heads**, each member replaced by a head of its own layer that is not one of 7d's 10 catalogue heads (`s2.G2_MEMBERS`), without replacement within a draw (S2's G2 convention), seeds `seed_for("c10u3-rnd", draw)`, the same draws at every step, t applied to those 4 only |
+| readouts | S2's, unchanged: V (summed violations, v1's 7 prompts), G (repeat gain, 16 sequences), D (centred displacement), v1 NLL. **Beside** (no reading): the four members' +1 induction score on the probe's second half (mean attention from position i to i − 95, i ≥ 96) in base, t and t_M; each draw's summed edit size against M's |
+| labels | S2's `cell` and labeller: lower / higher than every control, else as its controls; read only beyond its gain arm (S2's R1/R2 "as its gain" rule); D beside (S2's "moved further / less") |
+| readings | per scored step, (a) and (b) each: **G** by S2's R2 (`r2_read`: survives at G ≥ 0.5 G_base and not read lower; lost when read lower and below half; else weakened); **V** by S2's R1 label (`r1_read`), **description only**: no direction is predicted for V |
+| G1 (S2's) | draw 40 labelled against draws 0–39 for V and G at the 4 scored steps; passes if at most 2 of the 8 cells are labelled; a failure refuses (a)'s readings (S2's fallback, a re-gate with 100 controls, is a new unit) |
+| known answers (each refuses, per step, before the arms) | (i) the hook at the base core reproduces the unhooked model: logits and hidden states within 1e-4 relative (S2's G0 wiring, `WIRING_TOL`); (ii) the base V equals S2's panel (56, 56, 61, 57, 70 at 512, 1000, 2000, 4000, 143000); (iii) every head's read-back E2 under t is 1 to 1e-9, its \|Im λ\| kept to 1e-8, T′ real to 1e-8; (iv) every control's ‖C − K‖ and ‖C‖ equal the arm's to 1e-6 ‖K‖; (v) on 20 heads, the core as the hook holds it (float32) maps to Q K′ Qᵀ within 1e-6 ‖K‖ (S2's `READBACK_TOL`) |
+| exit | every cell labelled, or refused by a known answer or G1. 1 unit + close-out (D5 (a)) |
+
+**Not established by design** (as in the proposal): that the turn caused copying; anything on 70m; a minimal edit.
+The (b) null asks whether the members' flip matters more than flipping four ordinary heads of the same layers;
+its draws' edits are not size-matched (each draw's summed size is recorded beside), so a "lower" there is about
+these heads *and* their edit sizes together.
+
+## X5b: U3 at 143000, beside (the user's, 2026-12-15 15:45, Blocked 238 "follow your recommendation": (c) with (b) beside)
+
+**Fixed 2026-12-15 16:00, before any pass at 143000 beyond U3's refused wiring check.** Post hoc and beside: it
+cannot change U3's frozen outcome (143000 stays refused there) and nothing here is scored. U3 refused 143000 because
+the hook at the base core reproduced the float32 model only to 5.15e-4 (tolerance 1e-4). Two readings of that gap:
+the hook is wired wrong at 143000, or it is float32 rounding in the reconstruction Q K Qᵀ, which is larger once the
+weights are trained. X5b separates them first, then runs U3's arms only if the wiring is exact.
+
+| | rule (placed) |
+|---|---|
+| W1, the wiring in float64 | load step 143000 in float64; the hook at the base core against the unhooked float64 model, every v1 feed and the probe, logits and hidden states: worst relative error **≤ 1e-9** → the hook is wired right and the float32 gap is rounding. Above it → X5b stops: the hook is wrong at 143000, and S2's 143000 cells are wrong too (not only unmeasured) |
+| W2, the gap's scale (beside) | the float32 model against the float64 model, unhooked (the model's own rounding at 143000), and the float32 hook against the float64 model; both written, neither gates |
+| W3, the gap on the readouts (beside) | float32, base core: V and G through the hook against the unhooked model; written beside the arms' effects |
+| the arms | only if W1 passes: U3's 86 configurations at 143000 in float32, as at the other steps (U3's known answers (ii), (iii), (iv), (v) each still refuse; (i) is replaced by W1); read by S2's R2 on G and R1 on V against the same 40 controls / 40 draws, every cell written "beside, post hoc" |
+| what it can say | whether U3's two readings ((a) the all-heads flip breaks the model; (b) the members' flip costs a small, specific share of G) also hold in the trained model. If W3's G gap is not small against (b)'s effect (under ¼ of it, placed), (b) at 143000 is written as "not resolvable at float32" |
+| cost | W1–W3: minutes (float64 on the GPU, 8 feeds; **W1–W2 moved to the CPU 12-15 18:10**: the float64 pass with attentions ran out of the 3080's memory at 17:59, before any output; float64 on either device, so W1's 1e-9 test is unchanged); the arms: ≈ 2 GPU-min; after (s3m) frees the GPU |
+| output | `data/trackC/c10/2026-12-15-x5b/` (U3's own directory is untouched) |
+
+## U4 (proposed 2026-12-15 15:56; frozen 16:05 by the user, Blocked 239: D1 (b) single layers, D2–D5 (a); "U4: frozen" below): which sign copying uses, at matched damage
+
+**The question.** U3's all-heads flip lost copying but also broke the model (v1 NLL +4.2–6.1 nats), so it could not
+say what the turn does for copying. U4 asks it at matched damage, layer band by layer band: **does removing the heads'
+repulsive (negative-real) eigenvalues cost copying (G) or the energy break (V) more than a random edit of the same
+heads that costs the same loss?** And, beside it, the mirror: **does removing their attractive (positive-real)
+eigenvalues do so?** The copying literature (`lit-C10.md` "U4") predicts the mirror costs copying more.
+
+**Exit condition:** every (band, arm, step) cell read or refused, after the calibration gate passes. **Budget:** one
+unit plus close-out, ≈ 2 GPU-h; at the budget it closes at what it has (CLAUDE.md "Phases").
+
+| | proposed (D1–D5 are yours; the recommendation is marked) |
+|---|---|
+| model, hook, readouts | `pythia-410m` seed 0; S2's hook, frames, V, G, D and v1 NLL, as in U3 |
+| D1, the partition | **(a) 6 bands of 4 layers (0–3, …, 20–23), all 16 heads of a band (recommended)**; (b) single layers (24, ≈ 4× the cost); (c) every head at half strength (Re λ → ½ Re λ for Re λ < 0; global, so it localizes nothing) |
+| D2, the arms | **(a) flip (U3's arm t restricted to the band) and mirror (each Re λ > 0 → −Re λ, Im kept, same heads) (recommended)**; (b) flip only |
+| D3, the controls | **(a) per arm and band, 20 random edits of the same heads (S2's `control_core` direction), each scaled by bisection until its v1 NLL rise is within ±10 % of the arm's (≤ 8 evaluations; a draw that does not match is dropped and counted; < 15 matched refuses the cell) (recommended)**; (b) 40 draws (≈ 2× the cost) |
+| D4, the steps | **(a) 1000 and 4000 (U3's "lost" steps), plus 143000 if X5b's W1 passes (recommended)**; (b) 1000 only |
+| D5, the budget | **(a) 1 unit + close-out (recommended)**; (b) 2 units, the second for single layers in the band(s) that read |
+| the reading (description, as U3's D3) | per (band, arm, step): G by S2's R2 against its damage-matched controls, V by S2's R1; "**specific**" is written only when G reads "lost" or "weakened" *and* below all matched controls. Beside: the specific excess (G_arm − median G_ctl) / G_base, D against the controls' D, and the arm's NLL rise |
+| calibration gate (before any band is read; CLAUDE.md) | at 1000: **planted null**: one matched control read as the arm against the other 19, for 20 rotations, must read "as its controls" in ≥ 18; **planted effect**: the four 7d members' OV set to zero (a known copying edit) against its own damage-matched controls must read G "lower than all". Either failing stops U4 before any band |
+| known answers, at every step (`LESSONS.md` 2) | U3's (i) wiring (at 143000, X5b's W1 in its place), (ii) base V equals the panel, (iii) the flip's and the mirror's read-back (E2 after = 1 for the flip; the mirror's positive-real mass after = 0; Im kept within 1e-8), (v) hook read-back; heads outside the band keep their base core exactly; every kept control's NLL rise within ±10 % of its arm's |
+| cost | per step ≈ 6 bands × 2 arms × (1 + 20 × ≤ 8) configurations ≈ 1 900 at ≈ 1.2 s ≈ 40 min worst case (bisection usually ≤ 5: ≈ 25 min); 2–3 steps plus the gate ≈ 1.5–2 GPU-h |
+| output | `data/trackC/c10/<date>-u4/` |
+
+**What it can say, and what it cannot.** If the flip in some band is "specific" for G and the mirror is not, copying
+uses the repulsive part there, beyond damage; the reverse says it uses the attractive part (the literature's
+expectation); both or neither are written as such. It cannot say the turn *caused* copying (an edit of a trained
+state, not its history), and a band reading is about the 16 heads of 4 layers together, not one head.
+
+**Worth challenging.** Matching on v1 NLL uses the same prompts V is read on (G is on the probe, so G is not affected).
+Bands of 4 layers are a placed granularity. The mirror is not size-matched to the flip; each is compared only with
+its own damage-matched controls, never with the other directly.
+
+## U4: frozen (2026-12-15 16:05, the user's D1 (b), D2–D5 (a); details fixed and pushed at `7ed9532f`, before any U4 pass)
+
+| | frozen |
+|---|---|
+| cells | per step, per layer L ∈ 0–23, per arm: **t** (every head of L, U3's `arm_t_eig`) and **m** (the mirror, `c10_u4.arm_m_eig`: Re λ > 0 → −Re λ, Im kept); 48 cells a step. A layer whose arm edits no head is written "empty" |
+| steps | 1000, 4000; 143000 only if X5b's W1 passes (otherwise written "skipped"); 512 is not run |
+| controls | per cell, 20 draws (seed `c10u4-<arm>`, step, draw, l, h): per head a Gaussian direction in the arm's span (col(B) both sides), orthogonal to K's projection there, of norm ‖K′ − K‖ (`ctl_dir`), scaled by one factor c for the whole layer. c is found by `match_scale`: from c = 1, doubling until the rise brackets the arm's, then geometric bisection, ≤ 8 v1-NLL evaluations, matched when within ±10 % of the arm's NLL rise; an unmatched draw is dropped and counted; < 15 matched refuses the cell |
+| damage floor | an arm whose v1 NLL rise is below **0.005 nats** (or negative) is not damage-matched: its controls are run at c = 1 (edit-size-matched) and the cell is written "size-matched" |
+| reading (description) | per cell: G by S2's R2, V by S2's R1, against the matched controls (no gain arm); **specific** = G below every matched control (raw "lower"); beside: (G_arm − median G_ctl) / G_base, the arm's NLL rise, D |
+| calibration gate, 1000, before any cell | planted effect: the four 7d members' cores set to zero (`members_zero`), against 20 controls drawn in each member's whole frame and damage-matched the same way: G must read "lower" than all; ≥ 15 matched; planted null (**corrected at `a34bb777`, before any U4 output**): 5 further damage-matched draws with their own seeds (`c10u4-gate-null`), each read against the 20, must read G "as its controls" in ≥ 4 (an unmatched null draw does not count). Either failing stops U4 before any cell (`c10_u4 run` refuses without a passed gate). *The first null rule (each control against the other 19, ≥ 18 of 20) could not fail: the smallest and largest of 20 are always extreme, so it always gives exactly 18. A CPU smoke test with 2 controls showed it; nothing of U4 had run on the GPU.* |
+| known answers, every step | (i) U3's wiring (at 143000, X5b's W1 in its place); (ii) base V equals the panel; (iii) per head, E2 after = 1 (t) or 0 (m) within 1e-9, \|Im λ\| kept and the real-part residue within 1e-8 (a failing layer is refused, the others run); (v) every arm's hook read-back within S2's 1e-6 of ‖K‖; heads outside the edited layer keep their base core exactly (`layer_cores`) |
+| budget | one unit and close-out (D5 (a)); ≈ 45–70 GPU-min a step, ≈ 2.5–3.5 GPU-h in all; queued after (s3m) and X5b |
+| code | `trackC_writeup/c10_u4.py` (`gate`, `run`, `read`), tests `tests/test_c10_u4.py`; output `data/trackC/c10/2026-12-15-u4/` |
+
+**Worth challenging (frozen details).** The damage floor (0.005 nats) and the ±10 % match are placed. One scale c for
+the whole layer matches the layer's total damage, not each head's. The controls' span for the gate (each member's
+whole frame) differs from the arms' (col(B)), because zeroing has no span of its own.
