@@ -1220,6 +1220,9 @@ not fixed).
   (the record is saved only after W1). Fixed by running W1–W2 on the CPU, the smoke test's own device (`30f4347f`; float64 on either
   device, the 1e-9 test unchanged). Rule (the 2026-10-07 rule's sibling): **a smoke test runs on the device and dtype of the run it
   stands for, or the design says which path it did not cover**; a float64 forward pass of 410m with attentions does not fit the 3080.
+  The same evening U4 finished step 1000 (18 min) and died loading 4000: the loop freed `model` but the hook, the pass and the base
+  cores still held it (`bdc02b3e`; the 2026-10-07 instance again). The smoke test ran one step. **A multi-step runner's smoke test
+  runs two steps in one process.**
 
 ## 4. Tests that assert a property of the machine, not of the code
 

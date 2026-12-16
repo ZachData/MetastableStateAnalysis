@@ -760,7 +760,9 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 238. **After C10 U3:** (a) stop C10 here; (b) X5b, 143000 under a wiring tolerance calibrated on the trained step (post hoc, beside, ≈ 15 GPU-min); (c) X5c, a partial-flip design (layer by layer, or to E2 = ½) **with a mirror control and damage-matched controls** (#484 review, finding 1: without them it reads damage again). **Decided by you 12-15 15:45 ("follow your recommendation"): (c), with (b) beside.** (b) is X5b (`design-C10.md` "X5b", rule fixed 16:00; runs after (s3m)); (c) is drafted as C10 U4, its freeze yours.
 - 239. **C10 U4's freeze: decided by you 12-15 16:05: D1 (b) single layers, D2–D5 as recommended** (`design-C10.md` "U4: frozen"; ≈ 2.5–3.5 GPU-h, queued after (s3m) and X5b). (Asked in session: "As recommended" (6 bands of 4 layers), "Single layers instead", "Flip only", "Not yet"; the user chose single layers.)
 
-## Moved 2026-12-15 19:20 (verbatim; the Last closed row; cap)
+## Moved 2026-12-15 19:20 (verbatim; the Last closed row and the Active row's U3 text; cap)
+
+Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying (small, but beyond all 40 same-layer draws); 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149)
 
 | Last closed | 2026-12-14: **C8′ (s3g)** "keeps", 0.59 of E's (a second matched foreign state; the first's 0.19 was one state's). Older: `docs/state_log.md` "Moved 2026-12-15 15:00" |
 
