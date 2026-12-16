@@ -68,7 +68,7 @@ and 3e-4 beside:
 The bootstrap uses 5000 draws over items, seed 0. The calibration gate is (s3v)'s, unchanged (`c8ps3v.calibration`,
 which also yields BK_3's counts); the read refuses unless it passes. S_E is (p)'s 5.00. (s3p)'s per-item S_l comes from
 its record (`data/trackC/c8p/2026-12-16-s3p/read.json`, sha256 `d9fb2ca394ad`, pinned; **amended before any (s3q)
-output**: (s3p) was re-read at ≈ 10:10 with a swapped-name check added to both readers, CodeRabbit on #485 round 3. Its
+output**: (s3p) was re-read at 09:37 with a swapped-name check added to both readers, CodeRabbit on #485 round 3. Its
 S values are identical, and the pin is now `d4e15de32922`).
 
 **How each outcome is worded** (description; the first match wins; the bars are (s3v)'s 2.50 and 0.50, placed, not

@@ -34,7 +34,7 @@ ROOTS = {r: tq.ROOT / r for r in RUNS}
 OUT = "trackC/c8p/2026-12-16-s3q"
 STATES = s1.STATES                                # 288, 304, 320, 352
 S3P_READ = ("trackC/c8p/2026-12-16-s3p/read.json", "d4e15de32922")   # (s3p)'s per-item S_l (MLP swap); re-read
-#   2026-12-16 ≈ 10:10 with the swapped-name check (CodeRabbit on #485 round 3), S identical; first pinned d9fb2ca394ad
+#   2026-12-16 09:37 with the swapped-name check (CodeRabbit on #485 round 3), S identical; first pinned d9fb2ca394ad
 CARRY, NONE = cm.CARRY, cm.NONE                  # 2.50, 0.50: (s3v)'s placed bars
 FRAGILE, CONTENT_OTHER_KEEPS, CONTENT_OTHER_NEEDED, GRADED = (
     "a random change of the swap's size in the MLPs removes it as the swap did: the pairing breaks under any change "
