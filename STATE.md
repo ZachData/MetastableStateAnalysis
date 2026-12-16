@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-15 19:00 (your "what's next before 8:30pm": C8′ (s3m) read and closed; X5b's float64 passes moved to the CPU after a GPU out-of-memory, queue relaunched). **Overwrite this line.**
+**Last updated:** 2026-12-16 05:50 (your "continue from state for a minimum of 8hrs", from 04:58: X19 opened; X19a, X19b, X19g read, X19f gated and blocked (240); PR #485). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (20:07). **Closed 12-15:** **C10 U4** (239): one layer at a time at matched damage, the flip cuts copying beyond random damage in 13 / 9 / 12 of 24 layers (1000 / 4000 / 143000), the mirror at chance: **copying uses the repulsive sign** (layers 7–12 early, up to −6 % at almost no loss; L4 −48 % at 143000; `status-C.md` "C10 U4"). **C10 X5b** (post hoc): the hook is wired right at 143000 (1.5e-12; U3's refusal was float32 rounding, S2 corrected back); there the all-heads flip is no worse than random edits of its size, and the members' flip "survives" (G −0.1 %): U3's specific 1–2 % is absent in the trained model (`status-C.md` "C10 X5b"). **C8′ (s3m)** (232 (b)): **"the pairing is in the first moment"**: 288's v with 256's own m keeps 0.86 of E's excess, 288's m with 256's own v leaves 0.06 (below the whole swap's 0.09); the window's loss spike splits the same way (`status-C.md` "C8′ (s3m)"). **C10 U3** (233, yours; §3.149; text in `state_log.md` "Moved 2026-12-15 19:20") |
-| Next | S4′ U3 once you decide 234; then **`docs/EXTENDED_STATE.md` §1**. Queued 12-15 at your ask: **X19, why the OV turn happens** (`EXTENDED_STATE.md` §1; X19a first, CPU) |
-| Last closed | 12-15's: above. Older: `docs/state_log.md` "Moved 2026-12-15 19:20" |
+| Active | Nothing running (05:50). **X19, why the OV turn happens** (`trackC_writeup/design-X19.md`; budget 5 units, 3 read + 1 gated). **Closed 12-16:** **X19a**: H1 ("subtract the context's mean") gets 1 of 3 checks, so it is not X19c's lead; post hoc, the turned heads map the cloud's **top principal direction** against itself (p 0.0–0.015 at 512–1000, 410m and 160m). **X19b**: attention's write at layers 3–6 points slightly *against* each token's own context at 256–4000 (3 of 3 seeds, cos ≈ −0.05), **for any pair, not only identical tokens**; fades by 143000. **X19g**: the four members' specific share of copying peaks at 8000 (−2.9 %) and is gone by 16000, **after** they mostly turned back. **X19f**: gate failed, not read (240). All in `status-C.md` "X19a/b/g on one page", "X19f" |
+| Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a′ the top-PC reading, X19g′ the members one at a time) |
+| Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -36,11 +36,12 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).**
 - 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).**
 - 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
+- 240. **X19f's gate failed its null check** (7 of 10, rule ≥ 8): against its 20 fixed reference draws "away" fires 18.5 %, "toward the turn" 3.5 % (200 null draws; no state read). (a) amend (f1) to the 200-draw null's 2.5 / 97.5 % quantiles and read; (b) read as frozen, "away" flagged; (c) close refused. **Recommend (a).**
 - 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, read as (s3m): "in the first moment"** (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".
 
 ## Open PRs and branches
 
-#483 (12-14, carries #482's two commits) is open; **this session's `claude/c10u3-1215`** (`Mets-work`) branches from its tip, so its PR carries #483: **merge only the newest**. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483 and #484 (12-15) are open; **this session's `claude/x19-1216`** (`Mets-work`, PR #485) branches from #484's tip, so it carries both: **merge only the newest (#485)**. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -61,7 +62,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/c10u3-1215`**; `Mets_hdd_storage/c10/c10_queue.sh` **runs from that tree: do not edit `c10_*.py`, `s2.py` there until it exits** (`pgrep -f '^bash ./c10_queue.sh'`). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x19-1216`**. A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

@@ -1223,6 +1223,13 @@ not fixed).
   The same evening U4 finished step 1000 (18 min) and died loading 4000: the loop freed `model` but the hook, the pass and the base
   cores still held it (`bdc02b3e`; the 2026-10-07 instance again). The smoke test ran one step. **A multi-step runner's smoke test
   runs two steps in one process.**
+- 2026-12-16, X19g: the rule above was not followed. X19g reused U3's `_Pass` without a smoke test; step 8000 finished and 16000
+  ran out of GPU memory at its first pass, because the loop deleted `model` but the previous `_Pass` still held its base hidden
+  states (`7ef46ca0`; the third instance). Cost ≈ 3 min, nothing lost. The same morning two further mechanics: (i) editing
+  `x19a.py` while its pass ran: `code_sha()` re-reads the file for every record, so the next record would have carried a new code
+  and the reader would have refused the mixed set; reverted within a minute (all 36 records share `c5fab6281e0c`). **A runner that
+  hashes its own source per record freezes that file until it exits; queue reader fixes for after.** (ii) X19b's seeds 1 and 4
+  exist only in the HDD cache (`HF_HOME`), which C5 M1u's `plan.json` records; the pass failed loudly at the first load.
 
 ## 4. Tests that assert a property of the machine, not of the code
 
@@ -2689,6 +2696,14 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   error of the null's m₁) refused on the centred cloud, whose m₁ is ≈ 1e-5 by construction, and was amended after being read. Rules:
   **run the planted null through the whole readout before the thresholds are placed (not only the effect); a gate on a quantity
   the frame zeroes is absolute, not relative, and says so before the run.**
+- 2026-12-16, X19f: the rule "below (above) all 20 random draws' medians" has a 1/21 false-positive rate per side only
+  *unconditionally*; X19f fixed its 20 reference draws once (seeded) and the gate's null asked 10 more draws to land inside them in
+  ≥ 8. They landed inside in 7 (a ≈ 6 % event even when exchangeable), and 200 further null draws showed why: against these 20
+  references "away" fires 18.5 %, "toward" 3.5 %. The gate did its job (no state's direction was read, Blocked 240), but the
+  design should have measured the fixed reference set's conditional rates before freezing, and a 10-draw check at ≥ 8 had a
+  ≈ 6 % failure rate by construction. Rule: **a rank rule against a fixed reference set is calibrated against that set (many null
+  draws, each side's rate), not by the unconditional 1/(N+1); and a gate's own failure rate under a true null is written down
+  beside its bar.**
 
 ## 7. Literature found after the construction was built
 
