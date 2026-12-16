@@ -1,6 +1,6 @@
 # Track C — design: C8′ (s3p), which part of m (EXTENDED_STATE X6b)
 
-**Opened 2026-12-16 06:00** (frozen at `cd513f72`, 06:06; queue launched 06:06) under the user's "continue from state for a minimum of 8hrs". The row (X6b, `docs/EXTENDED_STATE.md`
+**Read 2026-12-16 09:12: "graded", at the edge of "either"** (`status-C.md` "C8′ (s3p)"). **Opened 2026-12-16 06:00** (frozen at `cd513f72`, 06:06; queue launched 06:06) under the user's "continue from state for a minimum of 8hrs". The row (X6b, `docs/EXTENDED_STATE.md`
 §2) says it is blocked on nothing. It is a new question with its own design, not a re-run of (s3m). Tier 1, causal,
 **description**: nothing is registered, and the sentences below fix in advance how each outcome is worded.
 Scan: `lit-C8s.md`, "Added 2026-12-16" (no source swaps one layer type's Adam moment). Budget: **1 unit plus a
