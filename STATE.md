@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (05:50). **X19, why the OV turn happens** (`trackC_writeup/design-X19.md`; budget 5 units, 3 read + 1 gated). **Closed 12-16:** **X19a**: H1 ("subtract the context's mean") gets 1 of 3 checks, so it is not X19c's lead; post hoc, the turned heads map the cloud's top principal direction against itself (p 0.0–0.015 at 512–1000), which may be what any learned repulsion gives (#485 review): untested against other data directions. **X19b**: attention's write at layers 3–6 points slightly against each token's own context at 256–4000 (3 of 3 seeds, cos ≈ −0.05), **for any pair, not only identical tokens**; fades by 143000; the sign every hypothesis predicts there, so it does not favour H1. **X19g**: the four members' specific share of copying peaks at 8000 (−2.9 %) and is gone by 16000, **after** they mostly turned back. **X19f**: gate failed, not read (240). All in `status-C.md` "X19a/b/g on one page", "X19f" |
+| Active | **Running (from 06:06): C8′ (s3p), which part of m** (X6b; `design-C8ps3p.md`, pushed before any update; `Mets_hdd_storage/c8p/s3p_queue.sh`, ≈ 3.2 GPU-h). **Closed 12-16, X19** (why the OV turn happens; at its 5-unit budget; `status-C.md` "X19 on one page"): **X19a** H1 ("subtract the context's mean") 1 of 3, not X19c's lead; post hoc the turned heads map the top PC against itself, possibly generic (#485 review). **X19b** attention's write points slightly away from each token's own context at 256–4000 (3 seeds, cos ≈ −0.05), for any pair; the sign every hypothesis predicts. **X19g** the members' specific copying share peaks at 8000 (−2.9 %), gone by 16000, after they turned back. **X19f** gate failed, not read (240) |
 | Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a′ the top-PC reading, X19g′ the members one at a time) |
 | Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -63,7 +63,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x19-1216`**. A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x19-1216`**; `s3p_queue.sh` runs from it: **do not edit `c8ps3p_train.py` there until it exits** (its hash is in every run's `meta.json`; `pgrep -f s3p_queue`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
