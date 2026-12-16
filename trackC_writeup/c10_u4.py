@@ -417,7 +417,10 @@ def read(out: Path) -> Dict:
                                                 for k in ("t", "m")}}
     res["excess_values"] = [x["specific_excess"] for s in res["steps"].values() for x in s.get("cells", {}).values()
                             if x.get("specific_excess") is not None]
-    write_record(out / "readings.json", res, require=["excess_values"])
+    # an all-refused read has no excesses and still writes its refusals; equal excesses are a valid answer
+    # (CodeRabbit on #484)
+    write_record(out / "readings.json", res, require=[("excess_values",)] if res["excess_values"] else [("gate", "effect_G")],
+                 allow_constant={"excess_values": "equal excesses across cells are a valid answer"})
     return res
 
 
