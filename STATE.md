@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (11:04). **Closed 12-16, C8′ (s3q)** (X6d; status-C): a random change of the MLP swap's size keeps all of E's excess (1.09), T288_3's m on "other" too (1.08): content, not size; X6e parked. **(s3p)** (X6b): T288_3's m on attention alone leaves 0.11 of E's excess, on the MLPs 0.03. **Closed 12-16, X19** (why the OV turn happens; at its 5-unit budget; `status-C.md` "X19 on one page"): **X19a** H1 ("subtract the context's mean") 1 of 3; post hoc the turned heads map the top PC against itself, possibly generic. **X19b** a pair's write difference leans slightly against their contexts' (cos ≈ −0.05, 3 seeds), any pair. **X19g** the members' specific copying share peaks at 8000, gone by 16000. **X19f** gate failed, not read (240) |
+| Active | **Running: C8′ (s3r)**, the flipped MLP swap and F256's m (X6e; `design-C8ps3r.md`, pushed first). **Closed 12-16, C8′ (s3q)** (X6d; status-C): a random change of the MLP swap's size keeps all of E's excess (1.09), T288_3's m on "other" too (1.08): content, not size. **Closed 12-16, X19** (why the OV turn happens; at its 5-unit budget; `status-C.md` "X19 on one page"): **X19a** H1 ("subtract the context's mean") 1 of 3; post hoc the turned heads map the top PC against itself, possibly generic. **X19b** a pair's write difference leans slightly against their contexts' (cos ≈ −0.05, 3 seeds), any pair. **X19g** the members' specific copying share peaks at 8000, gone by 16000. **X19f** gate failed, not read (240) |
 | Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a′ the top-PC reading, X19g′ the members one at a time) |
 | Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -52,6 +52,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - Prompt library, length or text (12-13): https://claude.ai/artifact/1wo9GNYkUEPq8mRjiku4eV
 - C10 U3, undoing the OV turn (12-15): https://claude.ai/artifact/NgMDFwy67HaTc3fr7XzpSs
 - X19, why the OV turn happens (12-16): https://claude.ai/artifact/1uAPhjkM7s2yKEETgzNaQn
+- C8′, Adam state and the overshoot (12-16): https://claude.ai/artifact/3Hfnfc4KfhKyzLB6nURbge
 - Registry: 52 entries; one adjudication (P-A5); P-SCH1–12 scored in their notes (5 held, 7 failed); `claims/EVALUABILITY.md`; CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: scores and reasons in `docs/state_log.md` "Mutation testing, per module" and the slimming entry of 2026-12-09.
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
@@ -63,7 +64,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x19-1216`**; `s3q_queue.sh` has exited; never edit `c8ps3[pq]_train.py` (hashes in `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x19-1216`**; `s3r_queue.sh` runs from it (to ≈ 13:10); never edit `c8ps3[pqr]_train.py` (hashes in `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
