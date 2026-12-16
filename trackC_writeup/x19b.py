@@ -309,14 +309,60 @@ def read(a) -> int:
     return 0
 
 
+def type_boot_median(groups: List[np.ndarray], types: List[np.ndarray], rng, n: int = 2000) -> Tuple[float, float, float]:
+    """The median of the pooled values, with an interval that resamples token types (not pairs) inside each prompt:
+    every pair of a type shares that type's positions (`/challenge-pr` on #485, finding 3)."""
+    allv = np.concatenate(groups)
+    idx = []
+    for g, t in zip(groups, types):
+        idx.append([np.nonzero(t == x)[0] for x in np.unique(t)])
+    meds = np.empty(n)
+    for b in range(n):
+        parts = []
+        for g, members in zip(groups, idx):
+            pick = rng.integers(0, len(members), len(members))
+            parts.append(g[np.concatenate([members[k] for k in pick])])
+        meds[b] = np.median(np.concatenate(parts))
+    return float(np.median(allv)), float(np.quantile(meds, 0.025)), float(np.quantile(meds, 0.975))
+
+
+def beside_clustered(a) -> int:
+    """Post hoc, beside the frozen read: each cell's interval with token types as the resampled unit."""
+    from transformers import AutoTokenizer
+    from core.config import PROMPTS
+    from trackA_force.a5_seeds import MAX_TOKENS, TOKENIZER
+    out = Path(a.out)
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    tok = AutoTokenizer.from_pretrained(TOKENIZER[0], revision=TOKENIZER[1])
+    rng = np.random.default_rng(SEED + 2)
+    cells, labels = {}, {}
+    for s in SEEDS:
+        for t in STEPS:
+            recs = load_cell(out, s, t)
+            types = []
+            for r in recs:
+                ids = np.asarray(tok(PROMPTS[r["prompt"]], truncation=True, max_length=MAX_TOKENS)["input_ids"])
+                if len(ids) != r["n"]:
+                    raise Refused(f"{r['prompt']}: {len(ids)} tokens, record {r['n']}")
+                types.append(ids[np.asarray(r["i"])])
+            m, lo, hi = type_boot_median(groups_of(recs), types, rng)
+            labels[(s, t)] = label(lo, hi)
+            cells[f"seed{s}_step{t}"] = {"median": m, "ci_types": [lo, hi], "label": labels[(s, t)],
+                                         "n_types": int(sum(len(np.unique(x)) for x in types))}
+    res = {"code": code_sha(), "post_hoc": "challenge-pr #485 finding 3", "cells": cells, **reading(labels)}
+    write_record(out / "beside_clustered.json", res, require=(("cells",),))
+    print(json.dumps(res, indent=1))
+    return 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=("pass", "gate", "read"))
+    ap.add_argument("cmd", choices=("pass", "gate", "read", "beside"))
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--seeds", nargs="+", type=int, default=list(SEEDS))
     ap.add_argument("--steps", nargs="+", type=int, default=list(STEPS))
     a = ap.parse_args(argv)
-    return {"pass": run_pass, "gate": gate, "read": read}[a.cmd](a)
+    return {"pass": run_pass, "gate": gate, "read": read, "beside": beside_clustered}[a.cmd](a)
 
 
 if __name__ == "__main__":

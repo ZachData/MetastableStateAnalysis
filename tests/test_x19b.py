@@ -48,3 +48,13 @@ def test_strat_boot():
     g = [rng.normal(-0.5, 0.1, 200), rng.normal(-0.5, 0.1, 50)]
     m, lo, hi = x19b.strat_boot_median(g, rng, 500)
     assert lo < m < hi < 0
+
+
+def test_type_boot_wider_than_pair_boot_when_pairs_share_a_type():
+    rng = np.random.default_rng(2)
+    # 20 types, each with 50 pairs sharing the type's value: pairs are not independent
+    vals = np.repeat(rng.normal(-0.05, 0.05, 20), 50)
+    types = np.repeat(np.arange(20), 50)
+    _, lo_p, hi_p = x19b.strat_boot_median([vals], rng, 500)
+    _, lo_t, hi_t = x19b.type_boot_median([vals], [types], rng, 500)
+    assert (hi_t - lo_t) > 2 * (hi_p - lo_p)
