@@ -614,6 +614,12 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   changed; only its words were cut. A user reading STATE alone would have seen a decision with no
   recommendation. Rule: **an edit that shortens a Blocked line keeps its "Recommend X" clause
   whole**; cut the evidence, not the recommendation.
+- 2026-12-16, C8′ (s3p), (s3q) (one 8-hour session). Times written into docs were guessed, not read off the
+  clock, three times. Two re-reads were stamped "≈ 10:00" and "≈ 10:10" when they ran at 09:35 and 09:37
+  (fixed in `66f315af`). A post hoc beside was stamped "11:40" when its record was written at 11:13 (fixed
+  the same hour). A wrong time in a status file misorders a re-read against the run it pins. Rule: **a time
+  written into a tracked doc comes from `date` or the record's mtime (`stat -c %y`), read in the same
+  step**; never from a running estimate.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
