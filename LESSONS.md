@@ -20,6 +20,11 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-15 (asking the user which Blocked items to take): I quoted 232 (b) as "two arms, about 1.5 GPU-h,
+  needs no new design freeze", copied from STATE's and EXTENDED_STATE's X6 row. Written out, it needed a new
+  design (no (s3v) text fixes which moment goes where) and two flat controls ((s3v)'s own rule), so 2.9 GPU-h.
+  The user ticked it on the quoted terms; the design states the change. Rule: **a cost or scope put to the user
+  for a decision is checked against the design it would run under, not the queue row's estimate.**
 - 2026-12-13 (opening the next unit from `docs/EXTENDED_STATE.md`): rows X7 (C8′ (b), the collapse's depth) and X8 (C8′ (a), the late-overshoot control) were queued as open, "≈ 10 GPU-min" and "≈ 1 GPU-h"; both closed on 2026-11-30 (`status-C.md` "C8′ unit 2, (b)": P-SCH11 does not hold; "C8′ (a)+(b) on one page": R_late "early"). The queue copied the lettered list in ROADMAP §8 C8′'s first cell, which still says "none scheduled", and nobody grepped `status-C.md`. Found before any run (the check `CLAUDE.md` Start 3 asks for: grep the status file for the item's name); rows now say done. Rule: **a queue row quotes its item's last status line, not the roadmap's first cell; before opening a unit, grep `status-*.md` for its name.**
 - 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
   `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
@@ -625,6 +630,17 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-15, C10 U3: S2's hook (Track S, 2026-10-21) was checked against the model only at steps 0 and 8000,
+  and every later unit using it (S2's own arms at 143000 among them) trusted it at the other steps. C10 U3
+  re-ran the wiring check at each of its steps: at 143000 the hook reproduces the model only to 5.15e-4, above
+  the placed 1e-4 (2–4e-6 at 512–4000), so the step refused. Separately, the same runner overwrote its arm's
+  per-head size summary with the plan loop's edit sum (`rec["sizes"]["t"]`), silently; the medians survive
+  only in the weights-only `order.json`. Rule: **an instrument's known answer is re-run at every design point
+  a new unit reads, not inherited from the steps where it was first checked; a record key is written once.**
+  Then (CodeRabbit on #484): the frozen G1 ("at most 2 of the 8 cells") never said how a refused step's cells
+  count, and the first reader applied it to the 6 it saw; it held here only because 0 + 2 unseen ≤ 2. Rule: **a
+  gate over a fixed grid states, when it is frozen, what a refused cell counts as (here: labelled, the worst
+  case); the runner refuses a step and goes on, not the whole run.**
 - 2026-12-10, the session's stop script (`Mets_hdd_storage/s4p/stop_all.sh`): `pgrep -f "s4p_train train"`
   matched a lingering shell wrapper of this session, whose command text quoted that string, before the
   real trainer; the script would have killed the wrong process and left the trainer running. Found by
@@ -1192,6 +1208,22 @@ Status per file: `docs/battery_consumers.md` (audit 2026-09-29; P-I5 and
 `run_7.py` fixed, `CLAIM-C`'s growth is the user's call, three tier-1 files
 not fixed).
 
+- 2026-12-13, CodeRabbit on #482 (Library L′ (a)): `known.json` was accepted when its `code` matched the records' (the pattern's rule, applied
+  to code only): it named no `k`, no library hash, no span identity, and `code_sha()` hashed no prompt texts, so a known answer on 8 items could
+  stand for 1024 and a changed `hdbscan_code` would not have changed any hash. My own read of the gate and `/challenge-pr` rounds 1–7 did
+  not see it. Fixed before the result was cited: the gate compares `code`, `k`, `library_hash`, `span_sha` and T5 U2's `prompts_hash`
+  (`tests/test_l2p.py`), and the whole run was repeated on the corrected code (`2026-12-13-r2`) and compared with the first. **A gate names every
+  input its answer depends on, not just the code; "what would have to change for this known answer to be about other data?" is the question.**
+- 2026-12-15, C10 X5b: the smoke test ran W1's float64 pass on the CPU (W1 1.5e-12) and the queue ran it on the 3080, where 410m in
+  float64 with `output_attentions=True` and float64 logits ran out of memory 13 s in (7.96 GiB held, 1.15 GiB more asked). The queue
+  stopped at its first failure, so U4 did not start either; it sat idle ≈ 45 min until the session looked. Nothing was written
+  (the record is saved only after W1). Fixed by running W1–W2 on the CPU, the smoke test's own device (`30f4347f`; float64 on either
+  device, the 1e-9 test unchanged). Rule (the 2026-10-07 rule's sibling): **a smoke test runs on the device and dtype of the run it
+  stands for, or the design says which path it did not cover**; a float64 forward pass of 410m with attentions does not fit the 3080.
+  The same evening U4 finished step 1000 (18 min) and died loading 4000: the loop freed `model` but the hook, the pass and the base
+  cores still held it (`bdc02b3e`; the 2026-10-07 instance again). The smoke test ran one step. **A multi-step runner's smoke test
+  runs two steps in one process.**
+
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**
@@ -1429,6 +1461,12 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-15, C10 U4's calibration gate (caught by a CPU smoke test before any GPU pass): the planted
+  null read each of the 20 matched controls against the other 19 and asked for ≥ 18 "as its controls".
+  The smallest and largest of 20 values are always extreme, so that count is always exactly 18: the
+  null could not fail. It was replaced by 5 further matched draws with their own seeds, each read
+  against the 20 (≥ 4 of 5). Rule: **a planted null is a draw the controls did not include; reading
+  controls against each other measures only their order.**
 - 2026-12-06, C8′ (p) (`/challenge-pr` on #469, finding 1): the dose curve's rule read "graded"
   when the new midpoint dose's S fell between the two bracketing doses' S plus or minus the bar. Those
   two were already on record (0.53, 2.33), so "graded" covered about 79 % of the possible midpoints,
@@ -2941,6 +2979,11 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   pushed a red check (STATE 2 bytes over its cap), the 5th time: redirecting check.sh's output to a log
   and echoing its exit code hides that `;` does not stop on failure. Fixed in the next commit. The
   `PreToolUse` hook (STATE Blocked, yours) would have refused it.
+- 2026-12-14: #482 was merged (`72fc6076`, 16:46 on 12-13) with its head at `24d2dfe2`, so two commits made after it (`d3590405`, 16:06,
+  CodeRabbit round 5's code fixes to `l2p.py` and `l2k.py`; `15603228`, 17:08, the re-run on them) never reached `main`, which held the old modules beside
+  records the new ones made (`gh pr view 482 --json headRefOid` is the check; the commit time of `d3590405` precedes the merge, so it was
+  committed but not pushed in time). The SessionStart hook's "MERGED WITHOUT ITS TIP" line caught it; both were cherry-picked clean onto a fresh branch (#483).
+  Rule: **before telling the user a PR is ready, push the tip and read `headRefOid`; after they merge, run `git log origin/main..<branch>`**, and carry any remainder in a new PR the same day.
 
 ## 9. Token cost: reading to orient instead of working
 
@@ -3843,6 +3886,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   its labels) saw it. The tests planted a state *and* the names from the same list. Rule: **an index into an
   optimiser's state maps to names through `opt.param_groups`, never `named_parameters()`; a test of a
   grouped statistic plants a state whose groups differ.**
+
+- 2026-12-13, my answer to `/challenge-pr` round 7 on #482: I wrote "tier 1 and tier 3 had finished on the previous head" without
+  looking; `gh run list` showed those runs cancelled by the next push (a push cancels the run in flight; of the last seven heads,
+  four had their runs cancelled by the next push, within minutes of it). I posted a correction and stopped pushing until the run on the current head finished.
+  **Before a sentence says what CI did, read `gh run list` for that sha; and a push inside ten minutes of the last cancels its checks.**
 
 ## 12. Deleted, then needed
 

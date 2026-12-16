@@ -753,3 +753,27 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
 
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
+
+
+## Decided 2026-12-15 16:30 (verbatim, Blocked 238 and 239 as STATE had them; cap)
+
+- 238. **After C10 U3:** (a) stop C10 here; (b) X5b, 143000 under a wiring tolerance calibrated on the trained step (post hoc, beside, ≈ 15 GPU-min); (c) X5c, a partial-flip design (layer by layer, or to E2 = ½) **with a mirror control and damage-matched controls** (#484 review, finding 1: without them it reads damage again). **Decided by you 12-15 15:45 ("follow your recommendation"): (c), with (b) beside.** (b) is X5b (`design-C10.md` "X5b", rule fixed 16:00; runs after (s3m)); (c) is drafted as C10 U4, its freeze yours.
+- 239. **C10 U4's freeze: decided by you 12-15 16:05: D1 (b) single layers, D2–D5 as recommended** (`design-C10.md` "U4: frozen"; ≈ 2.5–3.5 GPU-h, queued after (s3m) and X5b). (Asked in session: "As recommended" (6 bands of 4 layers), "Single layers instead", "Flip only", "Not yet"; the user chose single layers.)
+
+## Moved 2026-12-15 19:20 (verbatim; the Last closed row and the Active row's U3 text; cap)
+
+Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying (small, but beyond all 40 same-layer draws); 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149)
+
+| Last closed | 2026-12-14: **C8′ (s3g)** "keeps", 0.59 of E's (a second matched foreign state; the first's 0.19 was one state's). Older: `docs/state_log.md` "Moved 2026-12-15 15:00" |
+
+## Moved 2026-12-15 15:00 (verbatim; the Active row and the decided Blocked 233, 232's old text; cap)
+
+| Active | Nothing running (12-14 08:45). **Closed 12-14** (PR #483): **C8′ (s3g)** (X1b, taken on `continue`): a second matched foreign state reads **"keeps"**, 0.59 of E's excess (the first's 0.19 was one state's; `status-C.md` "C8′ (s3g)"; page https://claude.ai/artifact/4aj7HTbPrbYn9GV9B5M8Jp). **Carried:** #482's two unmerged commits (`l2p`/`l2k` fixes and the re-run, LESSONS 8). **Offered, not run:** a design page for 237 on branch `claude/x3g-design-proposed` (no PR). Earlier (12-13: Library L′ (a), the C5 chain): `state_log.md` "Active row, moved 2026-12-14" |
+| Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
+
+- 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it. *(Decided 2026-12-15 14:30, the user's, in session: D1 (a-eig), D2 (c), D3 (a), D4 (a), D5 (a), as recommended. C10 U3 ran and closed the same afternoon.)*
+- 232. (the text before 12-15) **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) 12-13: "graded", 0.19; (s3g) 12-14, a second state: "keeps", 0.59; XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **(b)'s "likely uninformative" is weaker now (S differs 3× between two states with near-equal √v), but the m-or-v attribution rests on three points.** **Recommend (b), read as description.** *(12-15 14:30: (b) taken by the user in session, "as recommended, read as description"; run as C8′ (s3m).)*
+
+## Active row, moved 2026-12-14
+
+| Active | Nothing running (12-13 15:41). **Closed 12-13** (PR #482): **Library L′ (a)**: the library sits below the 7 for their text, not their length; the span moves Δ ≤ 0.0044 (§3.148). **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (7 prompts); identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
