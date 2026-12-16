@@ -1,5 +1,6 @@
 # Track C — design: C8′ (s3r), is the swap's effect the window's loss spike, or 256's m? (EXTENDED_STATE X6e)
 
+**Read 2026-12-16 12:58**: flip "keeps" (1.98× E's excess), F256 "graded" (0.11), the spike check holds on both (`status-C.md` "C8′ (s3r)").
 **Opened 2026-12-16 11:20** under the user's "continue from state for a minimum of 8hrs". X6e is blocked on nothing
 (`docs/EXTENDED_STATE.md` §2). It came from (s3q)'s Parked list and `/challenge-pr` on #485 round 3, finding 1. It is a
 new question with its own design, not a re-run of (s3q). Tier 1, causal, **description**: nothing is registered, and
