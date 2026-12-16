@@ -52,6 +52,20 @@ def code_sha() -> str:
     return h.hexdigest()[:12]
 
 
+def group_helper_sha() -> str:
+    """The group helper's digest (`c8ps3f_beside.py`), recorded beside the read: the trainers' ``codes()`` do not
+    cover it (CodeRabbit on #485 round 3; the trainers are not edited, their hashes are in every run's meta.json)."""
+    return hashlib.sha256((REPO / "trackC_writeup/c8ps3f_beside.py").read_bytes()).hexdigest()[:12]
+
+
+def names_ok(names, group: str) -> bool:
+    """Every recorded swapped name belongs to ``group`` by name, none twice, and the count is the group's: the
+    intervention is bound to parameter names, not only to optimiser indices and a count (pure; tested)."""
+    from trackC_writeup import c8ps3f_beside as fb
+    names = list(names or [])
+    return len(names) == len(set(names)) == tp.GROUP_COUNTS[group] and all(fb.group_of_name(n) == group for n in names)
+
+
 # ---------------------------------------------------------------- the wording (pure)
 
 def describe(Sa: float, Sl: float) -> str:
@@ -135,6 +149,8 @@ def check(run: str) -> dict:
         raise C8ps3pRefused(f"{run}'s meta.json does not match its table: {json.dumps(m)[:500]}")
     if m.get("code") != tp.codes():
         raise C8ps3pRefused(f"{run} was trained by other code: {m.get('code')}")
+    if not names_ok(m.get("swapped_names"), grp):
+        raise C8ps3pRefused(f"{run}: the swapped names are not the {grp} group's")
     lg = se._log(b)
     if sorted(lg) != list(range(tp.EARLY + 1, tp.UNTIL + 1)):
         raise C8ps3pRefused(f"{run}'s log covers {min(lg)}–{max(lg)} ({len(lg)} updates)")
@@ -283,7 +299,7 @@ def read(a) -> int:
         "m_share": chk["XMa_3"]["m_share"],
         "logs": _logs_beside(),
     }
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "split": "val", "k": len(items),
+    body = {"design": DESIGN, "code": code_sha(), "group_helper": group_helper_sha(), "tau": t, "split": "val", "k": len(items),
             "checks": {r: {k: v for k, v in chk[r].items() if k not in ("sources", "m_share")} for r in RUNS},
             "sources": chk["XMa_3"]["sources"], "calibration": cal["checks"], "S_E_cal": cal["S_E"],
             "summary": summ, "S": {"a": sa, "l": sl}, "beside": beside}

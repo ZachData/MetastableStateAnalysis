@@ -63,5 +63,13 @@ def test_meta_ok_and_its_refusals():
 
 
 def test_pins():
-    assert rq.S3P_READ == ("trackC/c8p/2026-12-16-s3p/read.json", "d9fb2ca394ad")
+    assert rq.S3P_READ == ("trackC/c8p/2026-12-16-s3p/read.json", "d4e15de32922")
     assert rq.OUT == "trackC/c8p/2026-12-16-s3q" and rq.RUNS == ("XMr_3", "XMo_3")
+
+
+def test_names_ok_on_the_mlp_and_other_groups():
+    mlp = [f"gpt_neox.layers.{l}.mlp.{k}.{w}" for l in range(6) for k in ("dense_h_to_4h", "dense_4h_to_h")
+           for w in ("weight", "bias")]
+    assert rq.names_ok(mlp, "mlp") and not rq.names_ok(mlp, "other")
+    assert not rq.names_ok(mlp[:-1] + mlp[:1], "mlp")
+    assert len(rq.group_helper_sha()) == 12

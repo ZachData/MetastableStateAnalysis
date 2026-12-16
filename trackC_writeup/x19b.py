@@ -337,6 +337,7 @@ def beside_clustered(a) -> int:
     """Post hoc, beside the frozen read: each cell's interval with token types as the resampled unit."""
     from transformers import AutoTokenizer
     from core.config import PROMPTS
+    from trackA_force.a1a import V1
     from trackA_force.a5_seeds import MAX_TOKENS, TOKENIZER
     out = Path(a.out)
     os.environ["HF_HUB_OFFLINE"] = "1"
@@ -354,9 +355,18 @@ def beside_clustered(a) -> int:
                 types.append(ids[np.asarray(r["i"])])
             m, lo, hi = type_boot_median(groups_of(recs), types, rng)
             labels[(s, t)] = label(lo, hi)
+            h = hashlib.sha256()
+            for p in V1:
+                h.update(rec_path(out, s, t, p).read_bytes())
             cells[f"seed{s}_step{t}"] = {"median": m, "ci_types": [lo, hi], "label": labels[(s, t)],
-                                         "n_types": int(sum(len(np.unique(x)) for x in types))}
-    res = {"code": code_sha(), "post_hoc": "challenge-pr #485 finding 3", "cells": cells, **reading(labels)}
+                                         "n_types": int(sum(len(np.unique(x)) for x in types)),
+                                         "producer": recs[0]["code"], "records_sha256": h.hexdigest()[:12]}
+    producers = {c["producer"] for c in cells.values()}
+    if len(producers) != 1:
+        raise Refused(f"cells from more than one producer: {producers}")
+    # the inputs named, as `read` names its producer (CodeRabbit on #485)
+    res = {"code": code_sha(), "producer": producers.pop(), "tokenizer": list(TOKENIZER),
+           "post_hoc": "challenge-pr #485 finding 3", "cells": cells, **reading(labels)}
     write_record(out / "beside_clustered.json", res, require=(("cells",),))
     print(json.dumps(res, indent=1))
     return 0

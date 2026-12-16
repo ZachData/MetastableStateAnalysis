@@ -310,7 +310,10 @@ def gate_read(rec: Dict) -> Dict:
 def run(out: Path) -> None:
     import torch
     from trackS_subspace import s2
-    g = json.loads((out / f"gate_{GATE_STEP}.json").read_text()).get("gate", {}) if (out / f"gate_{GATE_STEP}.json").exists() else {}
+    # the decision is re-derived from the stored draws under the current rule, never the stored "pass" (a rule change,
+    # such as matched-only controls, can reject a gate an earlier revision accepted; CodeRabbit on #485)
+    gp = out / f"gate_{GATE_STEP}.json"
+    g = gate_read(json.loads(gp.read_text())) if gp.exists() else {}
     if not g.get("pass"):
         raise U4Error(f"the calibration gate has not passed ({g}); U4 does not run (frozen table)")
     for step in STEPS:
@@ -389,7 +392,9 @@ def read(out: Path) -> Dict:
     gp = out / f"gate_{GATE_STEP}.json"
     gb = gp.read_bytes()
     res = {"code": code_sha(), "records": {gp.name: hashlib.sha256(gb).hexdigest()[:12]},
-           "gate": json.loads(gb)["gate"], "steps": {}}
+           "gate": gate_read(json.loads(gb)), "gate_as_stored": json.loads(gb)["gate"], "steps": {}}
+    if not res["gate"].get("pass"):
+        raise U4Error(f"the gate does not pass under the current rule: {res['gate']}")
     for step in STEPS:
         p = out / f"u4_{step}.json"
         if not p.exists():

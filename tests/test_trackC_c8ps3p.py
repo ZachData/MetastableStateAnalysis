@@ -58,3 +58,18 @@ def test_check_binds_group_code_and_start():
     import inspect
     src = inspect.getsource(r.check)
     assert "check_a0_256(run)" in src and "tp.codes()" in src and "n_swapped" in src and "GROUP_COUNTS" in src
+
+
+def _names(group):
+    if group == "attn":
+        return [f"gpt_neox.layers.{l}.attention.{k}.weight" for l in range(6) for k in ("query_key_value", "dense")]
+    return [f"gpt_neox.layers.{l}.mlp.{k}.{w}" for l in range(6) for k in ("dense_h_to_4h", "dense_4h_to_h")
+            for w in ("weight", "bias")]
+
+
+def test_names_ok_binds_the_intervention_to_names():
+    assert r.names_ok(_names("attn"), "attn") and r.names_ok(_names("mlp"), "mlp")
+    assert not r.names_ok(_names("attn"), "mlp")
+    assert not r.names_ok(_names("attn")[:-1] + _names("attn")[:1], "attn")       # one name twice
+    assert not r.names_ok(_names("attn")[:-1], "attn") and not r.names_ok(None, "attn")
+    assert len(r.group_helper_sha()) == 12

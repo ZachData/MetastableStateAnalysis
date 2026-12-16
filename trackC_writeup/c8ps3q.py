@@ -33,7 +33,8 @@ RUNS = tuple(tq.RUNS)
 ROOTS = {r: tq.ROOT / r for r in RUNS}
 OUT = "trackC/c8p/2026-12-16-s3q"
 STATES = s1.STATES                                # 288, 304, 320, 352
-S3P_READ = ("trackC/c8p/2026-12-16-s3p/read.json", "d9fb2ca394ad")   # (s3p)'s per-item S_l (MLP swap)
+S3P_READ = ("trackC/c8p/2026-12-16-s3p/read.json", "d4e15de32922")   # (s3p)'s per-item S_l (MLP swap); re-read
+#   2026-12-16 ≈ 10:10 with the swapped-name check (CodeRabbit on #485 round 3), S identical; first pinned d9fb2ca394ad
 CARRY, NONE = cm.CARRY, cm.NONE                  # 2.50, 0.50: (s3v)'s placed bars
 FRAGILE, CONTENT_OTHER_KEEPS, CONTENT_OTHER_NEEDED, GRADED = (
     "a random change of the swap's size in the MLPs removes it as the swap did: the pairing breaks under any change "
@@ -54,6 +55,20 @@ def code_sha() -> str:
     for f in ("trackC_writeup/c8ps3q.py", "trackC_writeup/c8ps3q_train.py"):
         h.update((REPO / f).read_bytes())
     return h.hexdigest()[:12]
+
+
+def group_helper_sha() -> str:
+    """The group helper's digest (`c8ps3f_beside.py`), recorded beside the read: the trainers' ``codes()`` do not
+    cover it (CodeRabbit on #485 round 3; the trainers are not edited, their hashes are in every run's meta.json)."""
+    return hashlib.sha256((REPO / "trackC_writeup/c8ps3f_beside.py").read_bytes()).hexdigest()[:12]
+
+
+def names_ok(names, group: str) -> bool:
+    """Every recorded swapped name belongs to ``group`` by name, none twice, and the count is the group's: the
+    intervention is bound to parameter names, not only to optimiser indices and a count (pure; tested)."""
+    from trackC_writeup import c8ps3f_beside as fb
+    names = list(names or [])
+    return len(names) == len(set(names)) == tq.GROUP_COUNTS[group] and all(fb.group_of_name(n) == group for n in names)
 
 
 # ---------------------------------------------------------------- the wording (pure)
@@ -142,6 +157,8 @@ def check(run: str) -> dict:
         raise C8ps3qRefused(f"{run}'s meta.json does not match its table: {json.dumps(m)[:500]}")
     if m.get("code") != tq.codes():
         raise C8ps3qRefused(f"{run} was trained by other code: {m.get('code')}")
+    if not names_ok(m.get("swapped_names"), tq.RUNS[run][0]):
+        raise C8ps3qRefused(f"{run}: the swapped names are not the {tq.RUNS[run][0]} group's")
     lg = se._log(b)
     if sorted(lg) != list(range(tq.EARLY + 1, tq.UNTIL + 1)):
         raise C8ps3qRefused(f"{run}'s log covers {min(lg)}–{max(lg)} ({len(lg)} updates)")
@@ -279,7 +296,7 @@ def read(a) -> int:
         "m_share": chk["XMr_3"]["m_share"],
         "logs": _logs_beside(),
     }
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "split": "val", "k": len(items),
+    body = {"design": DESIGN, "code": code_sha(), "group_helper": group_helper_sha(), "tau": t, "split": "val", "k": len(items),
             "checks": {r: {k: v for k, v in chk[r].items() if k not in ("sources", "m_share")} for r in RUNS},
             "sources": chk["XMr_3"]["sources"], "calibration": cal["checks"], "S_E_cal": cal["S_E"],
             "summary": summ, "S": {"r": sr, "o": so}, "beside": beside}
