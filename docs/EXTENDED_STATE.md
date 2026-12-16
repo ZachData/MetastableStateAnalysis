@@ -59,14 +59,28 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X3f | **Done 2026-12-13: C5 M1s**: the chain on 160m and 70m: the centred readings carry over; 70m's raw date moves under dedup (5–6 of 10 seeds) and its raw excess (0.28–0.72) is masked to below the null; one pair-class split (C5 M1l on 70m raw) parked | | | | `status-C.md` "C5 M1s" |
 | X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
 | X5 | **Done 2026-12-15: C10 U3** (233 frozen by the user): the all-heads flip breaks the model (v1 NLL +4.2–6.1 nats), so copying "lost" and V "lower" are not specific; the four members' flip lowers copying by 1.0–1.9 %; 143000 refused (hook wiring 5.15e-4) | | | | `trackC_writeup/status-C.md` "C10 U3 on one page" |
-| X5b | **C10 U3 at 143000 under a wiring tolerance calibrated on the trained step** (the float32 model against float64, then the hook against both) | whether (a) and (b) hold at 143000 | ≈ 15 GPU-min | post hoc (the frozen 1e-4 refused it): the user's | `status-C.md` "C10 U3 on one page", Parked (i) |
-| X5c | **A partial flip** (layer by layer, or to E2 = ½), **with a mirror control** (the same heads' attractive eigenvalues made repulsive) **and controls matched on damage (v1 NLL)**, not only on edit size (#484 review, finding 1) | whether any flip separates copying from general damage, i.e. whether "what the turn does" is answerable by flips | a design, ≈ 1–2 GPU-h | a new design (Blocked 238 (c)) | `status-C.md` "C10 U3 on one page", Parked (ii) |
-| X5d | **S2's 143000 cells under the hook's 5e-4 wiring gap** | S2's 143000 readings | minutes + ≈ 15 GPU-min | none (a check) | `trackS_subspace/status-S.md` "Corrections received", 2026-12-15 |
+| X5b | **Done 2026-12-15: C10 X5b**: the hook is wired right at 143000 (float64 1.5e-12; the refusal was float32 rounding); there the all-heads flip is no worse than size-matched random edits, and the members' flip "survives" (G −0.1 %) | | | | `status-C.md` "C10 X5b" |
+| X5c | **Running 2026-12-15 as C10 U4** (239, the user's freeze: single layers, flip and mirror, damage-matched controls) | whether any flip separates copying from general damage | ≈ 1 GPU-h | — | `design-C10.md` "U4: frozen" |
+| X5d | **Done 2026-12-15 by X5b**: S2's 143000 cells stand as wired (the gap is float32 rounding, 4.8e-6 on G) | | | | `trackS_subspace/status-S.md` "Corrections received" |
+
+**X19 · Why the OV turn happens** (the user's question, 2026-12-15 evening: "why are these negative eigenvalues being implemented, and what is the optimizer trying to do?"). Lead hypothesis H1, "subtracting the context", and its rivals: §6 below. Order: X19a first (CPU, files on disk); X19b when the GPU is free; X19c after U4's read; X19d and X19e are larger and the user's to open. Each row is tier 1 until X19e registers something.
+
+| ID | What | Decision it could change | Cost | Blocked on | Where |
+|---|---|---|---|---|---|
+| X19a | **H1's three weights-and-records checks** (one unit, no forward pass): (1) the shape of each head's OV core at 1000: close to −c × its projector (eigenvalues bunched, small imaginary parts) or spread; (2) the overlap of each head's negative eigenspace with the residual stream's shared component (the token mean and top PCs, stored activations); (3) per head, whether the turn's recovery tracks attention sharpening (entropy from stored attentions): heads that sharpen first turn back first; are layers 1–2, which stay repulsive on 160m and 410m, the ones that stay diffuse | whether H1 is worth a causal test at all | 1 unit, CPU | none (a design; names its family before output) | this row; C10's U1 per-head E2 records |
+| X19b | **The sign test on identical tokens' parting**: at layers 3–6, does a same-id pair's difference x_i − x_j point *against* their contexts' difference ctx_i − ctx_j (H1: each copy is pushed away from its own context), and does the sign flip around the turn (512–2000)? | where parted tokens go: "away from their own context" (spread along context-contrast directions) against "into other dense regions" | a few GPU-min | none; X3g (Blocked 237) is its null | `status-C.md` "C5 on one page" (M1u–M1y) |
+| X19c | **Undo by replacement, not deletion**: flip the repulsive eigenvalues *and* add back a parameter-free causal-prefix-mean subtraction of matched strength, in the layers U4 finds carry the damage; the share of the flip's NLL loss that comes back is how much of the turn H1 explains (the user's "undo it completely to prove nothing else is going on") | whether the turn is understood (residual loss = what is not) | a design, ≈ 1–2 GPU-h | after U4's read | `status-C.md` "C10 U3", "C10 X5b" |
+| X19d | **The training counterfactual**: 160m (70m's turn is shallow) trained with OV kept non-repulsive (PSD symmetric part, or a penalty on negative real eigenvalues); what the optimizer builds instead (MLP centring? embedding isotropy?), whether induction forms, the loss cost | what the turn is *for* (the goal, read off its substitute) | GPU-days; a phase-sized design | the user (a ROADMAP candidate first) | ROADMAP §8 when promoted |
+| X19e | **Predictive power off the exploration rungs**: freeze X19a–b's predictions and register them before looking at an unseen model (Pythia-1b, or another family with public checkpoints) | whether the account predicts, not only describes | a design + forward passes | the user (registry) | `claims/registry.json` when registered |
+| X19f | **The bridge to C8′**: (s3m) puts the early excess in Adam's first moment at 256; does that carried m, projected on each head's W_O W_V, push the heads' attractive share down (the turn's direction)? On saved states, weights only | whether the optimizer-artifact rival (H2) and the turn are one event | CPU, ≈ 1 h | none | `status-C.md` "C8′ (s3m)", "C8′ (s3d)" |
+| X19g | **When the members' specific share vanishes**: U3's members' flip at 8000–54000 (1000, 4000 from U3; 143000 from X5b), against U2's recovery curve of the heads' attractive share | whether the 1–2 % fades with the turn's recovery or before it | ≈ 10 GPU-min | none (post hoc, beside U3) | `status-C.md` "C10 X5b" |
 
 ## 2 · Two to four weeks out, cheapest first
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
+| X6b | **Which part of m** ((s3m) Parked (i)): the MLP, attention and other groups' m swapped separately, or m's direction against its size | whether the carried direction is an MLP or an attention property (attention links it to C10's turn, X19f) | ≈ 1.5 GPU-h a pair of arms | none | `status-C.md` "C8′ (s3m)" |
+| X6c | **F256 / G256 split by m and v** ((s3m) Parked (ii)) | whether (s3f)/(s3g)'s 0.19 against 0.59 is their m's | ≈ 2.9 GPU-h | none | `status-C.md` "C8′ (s3m)" |
 | X6 | **Done 2026-12-15 as C8′ (s3m)**: "the pairing is in the first moment" (S_M 0.06, S_V 0.86 of E's); its Parked (which part of m; F256 / G256 by m and v) in `status-C.md` "C8′ (s3m)" | which part of Adam's state pairs with the weights | ≈ 2.9 GPU-h | — | `trackC_writeup/design-C8ps3m.md` |
 | X7 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 2 (b), the collapse's depth** (`c8p.py`, P-SCH11 "does not hold": B_K↑ has a transient with KU_min 1.095 above θ 0.648; the six other arms sort as U4's). The row was copied from ROADMAP §8 C8′'s first cell, whose text still reads "none scheduled" | | | | `trackC_writeup/status-C.md` "C8′ unit 2, (b)" (2026-11-30) |
 | X8 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 1 (a), the late-overshoot control** (R_late "early", tier 1: BKL has no transient at any gated τ at 77–92 % of B_K↑'s increment; late against a little smaller not separated). Carried on as (h)–(p⁗) | | | | `trackC_writeup/status-C.md` "C8′ (a)+(b) on one page" |
@@ -123,6 +137,18 @@ and stay in `STATE.md`.*
   line must find X in this file or the ROADMAP.)
 - Reading the series: the three piles C5 M1 splits a drop into (k = 1, k = 2, k ≥ 3) add to the whole series; the
   k ≥ 3 pile is structure, not a truncation error (k = 24 is the cut and its remainder is below 5·10⁻⁹).
+- **Why the OV turn (X19; in session 2026-12-15, nothing run).** **H1, subtracting the context:** while attention is
+  diffuse (before ≈ 1000), a head reads roughly its context's average, so an OV near −c·I on its subspace writes "my
+  token minus my context", a prediction-error (whitening) filter against attention's rank collapse. Fits, on record:
+  U3's all-heads flip turns subtraction into addition at every layer (NLL +4–6, the stream moved 4–12× the controls');
+  the floor (1000–2000) sits by the effective-rank peak (2000–4000, `PROJECT.md` §3.8.1); the recovery comes as
+  attention sharpens and copying (positive OV) pays; ALBERT, one layer's weights reused at every depth, is 100 %
+  repulsive (archived Phase 3). Co-location, not tested. **H2, the optimizer's:** Adam, the ramp and weight decay make
+  the turn whatever the loss wants (U2 (d): the flat twins turn less; (s3d)/(s3m): the early excess is momentum-led).
+  **H3, differentiation:** interchangeable heads pass through repulsion while they take roles. X19a–b test H1's
+  predictions, X19f bridges H2, X19d separates the goal from the route. **Undo standard (the user's):** a mechanism
+  is understood when it can be removed *and replaced* by a hand-written equivalent at no cost (X19c); a flip alone
+  only removes, and X5b shows that at 143000 even size-matched random edits break the model.
 
 ## 7 · Log of promotions and demotions
 
@@ -133,3 +159,4 @@ and stay in `STATE.md`.*
 | 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j, X3k, X3l | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
 | 2026-12-14 | X1b | done (C8′ (s3g)); X1c new; X6 re-read |
 | 2026-12-15 | X5, X6 | X5 done (C10 U3; X5b, X5c, X5d new); X6 → STATE "Active" as (s3m) | 
+| 2026-12-15 | X5b, X5d, X6; X5c; X19a–g, X6b, X6c | done (X5b, X5d by X5b; X6 as (s3m)); X5c running as U4; new: the OV turn's "why" (the user's question, evening) and (s3m)'s Parked |
