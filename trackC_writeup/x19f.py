@@ -155,6 +155,16 @@ def label_f3(lo: float, hi: float) -> str:
     return "no difference"
 
 
+def reading_f(f1: str, f3: str) -> str:
+    """The frozen rule (design-X19.md "X19f"): an (f3) "the other way" is "not linked at 256", not the no-difference
+    reading (CodeRabbit on #486; the first version sent it there)."""
+    if f1 == "toward the turn" and f3.startswith("the excess-carrying"):
+        return "one event"
+    if f1 == "toward the turn" and f3 == "no difference":
+        return "the step pushes toward the turn, but the excess's m no more than another's"
+    return "not linked at 256"
+
+
 def spearman_perm(x, y, rng, n=N_PERM) -> Tuple[float, float]:
     from scipy.stats import spearmanr
     x, y = np.ravel(x), np.ravel(y)
@@ -237,6 +247,15 @@ def _shape(W):
     return n_layers, int(cfg["num_attention_heads"])
 
 
+def geometry(W) -> list:
+    """[layers, heads, head width], refused unless the heads tile the residual width."""
+    n_layers, n_heads = _shape(W)
+    d = W[next(k for k in W if k.endswith("attention.dense.weight"))].shape[0]
+    if d % n_heads:
+        raise Refused(f"{n_heads} heads do not tile width {d}")
+    return [n_layers, n_heads, d // n_heads]
+
+
 def known(W, U, n_layers, n_heads) -> dict:
     """g against a central difference on every head; rho against a direct d x d route."""
     ks = attn_keys(n_layers)
@@ -282,7 +301,7 @@ def gate(a) -> int:
     norms = {k: float(np.linalg.norm(U["OWN"][k])) for k in keys}
     shapes = {k: W[k].shape for k in keys}
     res = {"code": code_sha(), "state_sha256_12": sha, "weights_sha256_12": weights_sha(W),
-           "known": known(W, U["OWN"], n_layers, n_heads)}
+           "geometry": geometry(W), "known": known(W, U["OWN"], n_layers, n_heads)}
     rm = rand_meds(W, norms, shapes, n_layers, n_heads, "rand", N_RAND)
     P = steepest(W, n_layers, n_heads)
     gp = g_all(W, P, n_layers, n_heads)
@@ -313,6 +332,8 @@ def read(a) -> int:
     # the read runs only on the states and weights the gate calibrated on (CodeRabbit on #485)
     if g.get("state_sha256_12") != sha or g.get("weights_sha256_12") != weights_sha(W):
         raise Refused("the gate was calibrated on other states or weights: run `gate` again")
+    if g.get("geometry") != geometry(W):                     # config.json is not in the weights' hash (CodeRabbit on #486)
+        raise Refused(f"the gate's head geometry {g.get('geometry')} is not this one's {geometry(W)}")
     keys = attn_keys(n_layers)
     norms = {k: float(np.linalg.norm(U["OWN"][k])) for k in keys}
     shapes = {k: W[k].shape for k in keys}
@@ -330,11 +351,7 @@ def read(a) -> int:
     res["f2_512_beside"] = {"r": r5, "p": p5}
     m, lo, hi = paired_ci(G["XM"] - G["OWN"], rng)
     res["f3"] = {"median": m, "ci": [lo, hi], "label": label_f3(lo, hi)}
-    if res["f1"]["OWN"]["label"] == "toward the turn":
-        res["reading"] = ("one event" if res["f3"]["label"].startswith("the excess-carrying")
-                          else "the step pushes toward the turn, but the excess's m no more than another's")
-    else:
-        res["reading"] = "not linked at 256"
+    res["reading"] = reading_f(res["f1"]["OWN"]["label"], res["f3"]["label"])
     S = {"OWN": 1.0, "XV": 0.86, "XM": 0.06, "XA": 0.09, "XF": 0.19, "XG": 0.59}
     res["beside"] = {
         "rank_by_median_g": sorted(G, key=lambda k: float(np.median(G[k]))),

@@ -162,7 +162,7 @@ def check(run: str) -> dict:
         raise C8ps3rRefused(f"{run}'s meta.json does not match its table: {json.dumps(m)[:500]}")
     if m.get("code") != tr.codes():
         raise C8ps3rRefused(f"{run} was trained by other code: {m.get('code')}")
-    if not rq.names_ok(m.get("swapped_names"), tr.RUNS[run][0]):
+    if not rq.names_ok(m.get("swapped_names"), tr.RUNS[run][0]) or set(m["swapped_names"]) != rq.model_names(tr.RUNS[run][0]):
         raise C8ps3rRefused(f"{run}: the swapped names are not the {tr.RUNS[run][0]} group's")
     lg = se._log(b)
     if sorted(lg) != list(range(tr.EARLY + 1, tr.UNTIL + 1)):
@@ -267,6 +267,11 @@ def f256_size() -> dict:
     from trackC_writeup import c4pdf_bk as bk
     from trackC_writeup import c8ps3f_beside as fb
     from trackC_writeup import c8ps3p_train as tp
+    from trackC_writeup import c8ps3m_train as tm
+    # the three sources are the design's pinned files now, not only when the runs were trained (CodeRabbit on #486)
+    tm.check_source(bk.REBUILD / "A0" / "resume.pt", tr.OWN_SHA)
+    for arm in ("XMf_3", "XMF_3"):
+        tm.check_source(*tr.source_of(arm))
     model = ct.build(torch.device("cpu"))
     opt = ct.make_opt(model)
     groups = tp.groups_of(fb.optimizer_names(model, opt), fb.group_of_name)

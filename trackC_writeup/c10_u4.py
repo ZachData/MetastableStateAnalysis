@@ -294,7 +294,8 @@ def gate_read(rec: Dict) -> Dict:
     z = (rec.get("match") or {}).get("z") or {}
     want = [f"z_ctl_{d}" for d in range(N_CTL) if (z.get("ctl") or {}).get(str(d), {}).get("matched")] \
         + [f"z_null_{j}" for j in range(N_NULL) if (z.get("null") or {}).get(str(j), {}).get("matched")]
-    if "ctl" not in z or "target" not in z or any(k not in c for k in ["z", "base", *want]):
+    have_all = all(str(d) in (z.get("ctl") or {}) for d in range(N_CTL))   # a calibration stopped part way (CodeRabbit on #486)
+    if not have_all or "target" not in z or any(k not in c for k in ["z", "base", *want]):
         # an unfinished calibration (e.g. saved by _open_step before a wiring refusal) is "not passed", not a KeyError
         # (CodeRabbit on #485 round 4)
         return {"pass": False, "refused": "the calibration record is unfinished (a match or a matched draw's config "
@@ -400,9 +401,10 @@ def read(out: Path) -> Dict:
     gp = out / f"gate_{GATE_STEP}.json"
     gb = gp.read_bytes()
     res = {"code": code_sha(), "records": {gp.name: hashlib.sha256(gb).hexdigest()[:12]},
-           "gate": gate_read(json.loads(gb)), "gate_as_stored": json.loads(gb)["gate"], "steps": {}}
+           "gate": gate_read(json.loads(gb)), "steps": {}}
     if not res["gate"].get("pass"):
         raise U4Error(f"the gate does not pass under the current rule: {res['gate']}")
+    res["gate_as_stored"] = json.loads(gb).get("gate")             # checked after the derived gate (CodeRabbit on #486)
     for step in STEPS:
         p = out / f"u4_{step}.json"
         if not p.exists():

@@ -217,7 +217,33 @@ def load_cell(out: Path, seed: int, step: int) -> List[dict]:
         raise Refused(f"{seed} {step}: K2 not within {K2_TOL} on {bad}")
     if sum(len(r["i"]) for r in recs) < MIN_PAIRS:
         raise Refused(f"{seed} {step}: fewer than {MIN_PAIRS} pairs")
+    check_text(recs)
     return recs
+
+
+def check_text(recs: List[dict]) -> None:
+    """Each record's pairs are the same-id pairs of its prompt's *current* text (CodeRabbit on #486: a prompt edited
+    under the same key would otherwise mix records). Tokenizes; the records carry `n`, `i`, `j`."""
+    from transformers import AutoTokenizer
+    from core.config import PROMPTS
+    from trackA_force.a5_seeds import MAX_TOKENS, TOKENIZER
+    from trackC_writeup import c5_m1u as m1u
+    tok = check_text.__dict__.setdefault("tok", None) or AutoTokenizer.from_pretrained(TOKENIZER[0], revision=TOKENIZER[1])
+    check_text.tok = tok
+    for r in recs:
+        ids = tok(PROMPTS[r["prompt"]], truncation=True, max_length=MAX_TOKENS)["input_ids"]
+        iu, ju, _ = m1u.same_pairs(ids)
+        k = iu >= 2
+        if len(ids) != r["n"] or iu[k].tolist() != r["i"] or ju[k].tolist() != r["j"]:
+            raise Refused(f"{r['prompt']}: the record's pairs are not its prompt's current same-id pairs")
+
+
+def cell_sha(out: Path, seed: int, step: int) -> str:
+    from trackA_force.a1a import V1
+    h = hashlib.sha256()
+    for p in V1:
+        h.update(rec_path(out, seed, step, p).read_bytes())
+    return h.hexdigest()[:12]
 
 
 def groups_of(recs: List[dict], key: str = "c_attn", layer: int = None) -> List[np.ndarray]:
@@ -277,7 +303,8 @@ def gate(a) -> int:
         for z in range(N_NULL):
             pn[z].append(np.mean(cnl[z], 0))
     m, lo, hi = strat_boot_median(pe, rng, 1000)
-    res = {"code": code_sha(), "pairs_equal_m1u": bool(pairs_ok), "planted": {"median": m, "ci": [lo, hi], "label": label(lo, hi)}}
+    res = {"code": code_sha(), "pairs_equal_m1u": bool(pairs_ok), "records_sha256": cell_sha(out, 0, 1000),
+           "planted": {"median": m, "ci": [lo, hi], "label": label(lo, hi)}}
     nl = [label(*strat_boot_median(g, rng, 1000)[1:]) for g in pn]
     res["null_not_separated"] = int(sum(x == "not separated" for x in nl))
     res["pass"] = bool(pairs_ok and res["planted"]["label"] == "away from own context" and res["null_not_separated"] >= 8)
@@ -291,6 +318,8 @@ def read(a) -> int:
     g = json.loads((out / "gate.json").read_text()) if (out / "gate.json").exists() else None
     if not g or not g.get("pass") or g.get("code") != code_sha():
         raise Refused("no passed gate from this code: run `gate` first")
+    if g.get("records_sha256") != cell_sha(out, 0, 1000):        # the records the gate checked (CodeRabbit on #486)
+        raise Refused("seed 0 step 1000's records are not the ones the gate checked: run `gate` again")
     rng = np.random.default_rng(SEED + 1)
     cells, labels = {}, {}
     for s in SEEDS:

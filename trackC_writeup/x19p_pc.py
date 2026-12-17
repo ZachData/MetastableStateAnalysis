@@ -47,6 +47,17 @@ def code_sha() -> str:
     return hashlib.sha256((REPO / "trackC_writeup/x19p_pc.py").read_bytes()).hexdigest()[:12]
 
 
+def meas_sha() -> str:
+    """The measurement's own code, x19a's shared helpers included (CodeRabbit on #486); records, gate and read all
+    carry it, so a change to the measurement refuses old records while a reader-only edit does not."""
+    import inspect
+    from core import pythia_weights as pw
+    from trackC_writeup import x19a
+    fns = (p_of, token_positions, directions_of, one_prompt, head_a, known_a, x19a.cosine_write, x19a.eff_B,
+           x19a.head_factors, x19a.directions, pw.split_qkv_from_layer)
+    return hashlib.sha256("\n".join(inspect.getsource(f) for f in fns).encode()).hexdigest()[:12]
+
+
 # ---------------------------------------------------------------- statistics (pure numpy; tested)
 
 
@@ -197,13 +208,16 @@ def head_a(model, pcs: np.ndarray, toks: np.ndarray, Vr: np.ndarray) -> Dict[str
     return {"a_pc": a_pc, "p_pc": p_pc, "p_tok": p_tok}
 
 
-def known_a(run: str, step: int, a_pc: np.ndarray) -> float:
+def known_a(run: str, step: int, a_pc: np.ndarray, p_pc: np.ndarray) -> Dict[str, float]:
+    """The design's three known answers against X19a's records: a(PC 1), p(PC 1) and the turned-head set
+    (p and the set added after CodeRabbit on #486; the first pass checked a only)."""
     r = json.loads((X19A / run / f"step{step}.json").read_text())
-    ref = np.asarray(r["a_pc"], float)                    # (L, H, P)
-    err = float(np.abs(a_pc[..., 0] - ref).max())
-    if err > A_TOL:
-        raise Refused(f"{run} {step}: a(PC 1) differs from X19a's by {err:.2e}")
-    return err
+    err_a = float(np.abs(a_pc[..., 0] - np.asarray(r["a_pc"], float)).max())          # (L, H, P)
+    err_p = float(np.abs(p_pc[..., 0] - np.asarray(r["p_pc"], float)).max())
+    same_set = bool(np.array_equal(np.asarray(r["e2"], float) < 0.5, turned(run, step)))
+    if err_a > A_TOL or err_p > A_TOL or not same_set:
+        raise Refused(f"{run} {step}: against X19a, a(PC 1) {err_a:.2e}, p(PC 1) {err_p:.2e}, turned set equal {same_set}")
+    return {"a_pc1_max_abs": err_a, "p_pc1_max_abs": err_p, "turned_set_equal": same_set}
 
 
 def run_pass(a) -> int:
@@ -221,7 +235,7 @@ def run_pass(a) -> int:
     device = torch.device("cuda")
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    write_record(out / "plan.json", {"design": "trackC_writeup/design-X19p.md \"X19a′\"", "code": code_sha(),
+    write_record(out / "plan.json", {"design": "trackC_writeup/design-X19p.md \"X19a′\"", "code": code_sha(), "meas": meas_sha(),
                  "runs": list(a.runs), "steps": list(STEPS), "prompts": list(V1), "k": K, "n_tok": N_TOK,
                  "dtype": "float32 forward, float64 statistics", "tf32": False,
                  "device": torch.cuda.get_device_name(0), "torch": torch.__version__}, require=["steps"])
@@ -231,8 +245,8 @@ def run_pass(a) -> int:
         for step in STEPS:
             f = rec_path(out, run, step)
             if f.exists():
-                if str(np.load(f)["code"]) != code_sha():
-                    raise Refused(f"{f} was written by other code")
+                if _meas_of(np.load(f)) != meas_sha():
+                    raise Refused(f"{f} was written by another measurement")
                 continue
             t0 = time.time()
             model = load_local(_snapshot(run, step), device)
@@ -245,20 +259,31 @@ def run_pass(a) -> int:
             model = model.to("cpu")
             torch.cuda.empty_cache()
             hd = head_a(model, pcs, toks, directions(pcs.shape[-1]))
-            ka = known_a(run, step, hd["a_pc"])
+            ka = known_a(run, step, hd["a_pc"], hd["p_pc"])
             for k, x in hd.items():
                 if x.size == 0 or not np.all(np.isfinite(x)):
                     raise Refused(f"{run} {step}: {k} empty or not finite")
             if keep:
                 np.savez(cov_path(out), **{f"S_{p}_{l}": svds[p][l][0] for p in range(len(V1)) for l in range(len(svds[p]))},
                          **{f"Vt_{p}_{l}": svds[p][l][1] for p in range(len(V1)) for l in range(len(svds[p]))})
-            np.savez_compressed(f, code=code_sha(), pcs=pcs, var=var, known_a=ka, **hd)
+            np.savez_compressed(f, code=code_sha(), meas=meas_sha(), pcs=pcs, var=var, known=json.dumps(ka), **hd)
             del model
             print(json.dumps({"run": run, "step": step, "known_a": ka, "s": round(time.time() - t0, 1)}), flush=True)
     return 0
 
 
 # ---------------------------------------------------------------- gate and read
+
+
+def _meas_of(r) -> str:
+    return str(r["meas"]) if "meas" in r.files else ""
+
+
+def load_rec(out: Path, run: str, step: int):
+    r = np.load(rec_path(out, run, step))
+    if _meas_of(r) != meas_sha():
+        raise Refused(f"{run} {step}: record not from this measurement ({meas_sha()})")
+    return r
 
 
 def turned(run: str, step: int) -> np.ndarray:
@@ -302,9 +327,9 @@ def synthetic(pcs: np.ndarray, mask: np.ndarray, kind: str, rng, dh: int = 64) -
 def gate(a) -> int:
     out = Path(a.out)
     rng = np.random.default_rng(SEED + 1)
-    r = np.load(rec_path(out, *CELL))
+    r = load_rec(out, *CELL)
     mask = turned(*CELL)
-    res = {"code": code_sha(), "inputs": gate_inputs(out), "n_heads": int(mask.sum())}
+    res = {"code": code_sha(), "meas": meas_sha(), "inputs": gate_inputs(out), "n_heads": int(mask.sum())}
     want = {"pc1": "PC 1 singled out", "sub": "a data subspace", "none": "PC 1 not targeted"}
     ok = {}
     for kind, lab in want.items():
@@ -358,7 +383,10 @@ def read_cell(r, mask: np.ndarray, rng) -> Dict:
     A = r["a_pc"].reshape(L * H, -1, K)[sel]
     out = {"n": int(sel.sum()), **rule(P, A, rng)}
     out["a_median_by_k"] = [float(np.median(A[:, :, k])) for k in range(K)]
-    out["var_share_median_by_k"] = [float(np.median(r["var"][:, :, k])) for k in range(K)]
+    # each layer's shares broadcast over its heads, then the same (head, prompt) population as A (CodeRabbit on #486)
+    V = np.broadcast_to(np.transpose(r["var"], (1, 0, 2))[:, None], (L, H) + r["var"].shape[:1] + (K,))
+    V = V.reshape(L * H, -1, K)[sel]
+    out["var_share_median_by_k"] = [float(np.median(V[:, :, k])) for k in range(K)]
     from scipy.stats import spearmanr
     out["spearman_a_vs_k"] = float(spearmanr(np.arange(K), out["a_median_by_k"])[0])
     out["p_tok_median"] = float(np.median(r["p_tok"].reshape(L * H, *r["p_tok"].shape[2:])[sel]))
@@ -368,18 +396,18 @@ def read_cell(r, mask: np.ndarray, rng) -> Dict:
 def read(a) -> int:
     out = Path(a.out)
     g = json.loads((out / "gate.json").read_text()) if (out / "gate.json").exists() else None
-    if not g or not g.get("pass") or g.get("code") != code_sha():
-        raise Refused("no passed gate from this code: run `gate` first")
+    if not g or not g.get("pass") or g.get("code") != code_sha() or g.get("meas") != meas_sha():
+        raise Refused("no passed gate from this code and measurement: run `gate` first")
     if g.get("inputs") != gate_inputs(out):
         raise Refused("the gate was calibrated on other inputs: run `gate` again")
     rng = np.random.default_rng(SEED + 2)
     res = {"code": code_sha(), "gate": "pass", "cells": {}}
     for run in RUNS:
         for step in STEPS:
-            r = np.load(rec_path(out, run, step))
+            r = load_rec(out, run, step)
             res["cells"][f"{run} {step}"] = read_cell(r, turned(run, step), rng)
     c = res["cells"][f"{CELL[0]} {CELL[1]}"]
-    r = np.load(rec_path(out, *CELL))
+    r = load_rec(out, *CELL)
     mask = turned(*CELL)
     target = float(np.median(r["a_pc"][mask][:, :, 0]))
     pl = plant(out, r, mask, target, rng)

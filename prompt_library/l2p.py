@@ -546,8 +546,10 @@ def read(a) -> int:
     meta = json.loads((out / "meta.json").read_text())
     code = meta["code"]
     u2meta = Path(a.u2_dir) / "meta.json"
-    if u2meta.exists() and json.loads(u2meta.read_text()).get("prompts_hash") != meta["prompts_hash"]:
-        raise L2pRefused("T5 U2's records are on other prompt texts than these records")
+    # fail closed: a U2 directory without its meta.json (or its prompts_hash) carries no prompt provenance
+    # (CodeRabbit on #486; U2's own meta.json records prompts_hash, 976b62d677bc)
+    if not u2meta.exists() or json.loads(u2meta.read_text()).get("prompts_hash") != meta["prompts_hash"]:
+        raise L2pRefused("T5 U2's records are on other or unrecorded prompt texts than these records")
     kn = gate(out / "known.json", meta)
     res = {"code": code, "reader": code_sha(), "library_hash": library.library_hash(SPLIT, a.k), "k": a.k,
            "gate": {"known": kn}}

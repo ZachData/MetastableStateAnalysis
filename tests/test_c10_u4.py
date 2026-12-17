@@ -149,3 +149,14 @@ def test_run_refuses_without_a_passed_gate(tmp_path):
 def test_placed_values_are_the_frozen_tables():
     assert (u.N_CTL, u.MATCH_TOL, u.MAX_EVAL, u.MIN_MATCHED, u.DAMAGE_FLOOR, u.N_NULL, u.NULL_MIN) == (20, 0.10, 8, 15, 0.005, 5, 4)
     assert u.STEPS == (1000, 4000, 143000) and u.GATE_STEP == 1000 and u.N_LAYERS * u.N_HEADS == 384
+
+
+def test_gate_read_refuses_a_calibration_stopped_before_its_last_control_match():
+    """CodeRabbit on #486: a checkpoint with match keys 0..N_CTL-2 only is unfinished, not a KeyError."""
+    ctl = list(np.linspace(7.0, 7.9, u.N_CTL))
+    r = _rec(3.0, ctl)
+    del r["match"]["z"]["ctl"][str(u.N_CTL - 1)]
+    g = u.gate_read(r)
+    assert g["pass"] is False and "unfinished" in g["refused"]
+    r = _rec(3.0, ctl, matched=[True] * (u.N_CTL - 1) + [False])     # present but unmatched: a completed attempt
+    assert u.gate_read(r)["pass"]

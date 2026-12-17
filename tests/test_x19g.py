@@ -31,3 +31,9 @@ def test_a_step_that_says_nothing_leaves_the_crossing_unresolved():
         assert x19g.reading(x19g.first_not_weakened(o), 4000).startswith("unresolved")
     # one after the crossing changes nothing
     assert x19g.first_not_weakened({2000: "weakened", 8000: "survives", 16000: "refused"}) == 8000
+
+
+def test_lost_is_continued_reduction_not_the_crossing():
+    """CodeRabbit on #486: "lost" lowers copying more than "weakened"; it is not evidence that the share vanished."""
+    assert x19g.first_not_weakened({2000: "weakened", 4000: "weakened", 8000: "lost", 16000: "survives"}) == 16000
+    assert x19g.first_not_weakened({2000: "lost", 8000: "lost"}) is None

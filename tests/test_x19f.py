@@ -59,3 +59,12 @@ def test_labels():
     assert x19f.label_f3(0.1, 0.2).startswith("the excess-carrying")
     assert x19f.label_f3(-0.2, -0.1) == "the other way"
     assert x19f.label_f3(-0.1, 0.1) == "no difference"
+
+
+def test_an_opposite_f3_is_not_linked_not_no_difference():
+    """CodeRabbit on #486: the frozen rule sends (f3) "the other way" to "not linked at 256"."""
+    T = "toward the turn"
+    assert x19f.reading_f(T, "the excess-carrying m pushes further toward the turn") == "one event"
+    assert x19f.reading_f(T, "no difference").startswith("the step pushes toward the turn")
+    assert x19f.reading_f(T, "the other way") == "not linked at 256"
+    assert x19f.reading_f("not separated", "no difference") == "not linked at 256"

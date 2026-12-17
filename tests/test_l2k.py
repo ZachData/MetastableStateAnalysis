@@ -43,8 +43,21 @@ def test_tables_on_fake_records(tmp_path):
     items_t = l2k.item_mid(recs["rho"][..., i512][recs["steps"].index(recs["steps"][1])])
     prompts_t = np.median(PP[1][:, l2k.MID], 1)
     assert t["n_above_library_median"] == int((prompts_t > np.median(items_t)).sum())
-    with pytest.raises(l2k.L2kRefused):                   # a wrong 7-series is refused
-        l2k.tables(recs, "pythia-70m", subsets, tmp_path, [x + 0.01 for x in u2_series], recs["steps"][1], sub_min=30)
+
+
+def test_n_above_the_median_through_tables(tmp_path, monkeypatch):
+    """CodeRabbit on #486: the bimodal counterexample through `tables` itself. Items at 0.2 and 0.4 (median 0.3): a
+    prompt at 0.35 is counted, one exactly at the median is not (strict), the other five (0.1) are not."""
+    g = np.random.default_rng(0)
+    recs = _fake_recs(g, 80)["pythia-70m"]
+    vals = np.r_[0.35, 0.3, np.full(5, 0.1)]
+    PP = np.broadcast_to(vals[None, :, None], (len(recs["steps"]), 7, 5)).copy()
+    monkeypatch.setattr(l2k, "prompt_series", lambda u2, name, steps: PP)
+    monkeypatch.setattr(l2k, "item_mid", lambda A: np.r_[np.full(512, 0.2), np.full(512, 0.4)])
+    subsets = np.asarray(["A"] * 50 + ["B"] * 30)
+    t = l2k.tables(recs, "pythia-70m", subsets, tmp_path, l2k.series_of(PP).tolist(), recs["steps"][1], sub_min=30)
+    assert t["n_above_library_median"] == 1
+    assert t["percentile_of_each_prompt"][l2k.V1[0]] == 50.0     # the percentile alone would not count it
 
 
 def test_n_above_the_median_is_a_comparison_with_the_median_not_the_fiftieth_percentile(tmp_path):

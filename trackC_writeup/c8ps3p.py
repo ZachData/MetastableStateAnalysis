@@ -66,6 +66,33 @@ def names_ok(names, group: str) -> bool:
     return len(names) == len(set(names)) == tp.GROUP_COUNTS[group] and all(fb.group_of_name(n) == group for n in names)
 
 
+def model_names(group: str) -> set:
+    """The pinned model's parameter names in ``group`` (CPU build, cached): a recorded name must be one of these, not
+    only classify into the group (CodeRabbit on #486: a typo'd or non-existent layer's name classifies as well)."""
+    cache = model_names.__dict__.setdefault("cache", {})
+    if not cache:
+        import torch
+        from trackC_writeup import c4_train as ct
+        from trackC_writeup import c8ps3f_beside as fb
+        model = ct.build(torch.device("cpu"))
+        for n in fb.optimizer_names(model, ct.make_opt(model)):
+            cache.setdefault(fb.group_of_name(n), set()).add(n)
+    return cache.get(group, set())
+
+
+def inputs(items) -> dict:
+    """The read's exact input set: the library's val prefix hash, the ordered item keys and their sha256 (S's arrays
+    are positional over these), and the environment (CodeRabbit on #485 round 4; CLAUDE.md "Name the input")."""
+    import platform
+    from core import library
+    from trackC_writeup import c8pn_rules as rn
+    import torch
+    return {"library": {"split": "val", "k": rn.K, "library_hash": library.library_hash("val", rn.K)},
+            "items": [[it.key, it.sha256] for it in items],
+            "env": {"python": platform.python_version(), "numpy": np.__version__, "torch": torch.__version__,
+                    "METS_DATA": str(s1.DATA), "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES")}}
+
+
 # ---------------------------------------------------------------- the wording (pure)
 
 def describe(Sa: float, Sl: float) -> str:
@@ -149,7 +176,7 @@ def check(run: str) -> dict:
         raise C8ps3pRefused(f"{run}'s meta.json does not match its table: {json.dumps(m)[:500]}")
     if m.get("code") != tp.codes():
         raise C8ps3pRefused(f"{run} was trained by other code: {m.get('code')}")
-    if not names_ok(m.get("swapped_names"), grp):
+    if not names_ok(m.get("swapped_names"), grp) or set(m["swapped_names"]) != model_names(grp):
         raise C8ps3pRefused(f"{run}: the swapped names are not the {grp} group's")
     lg = se._log(b)
     if sorted(lg) != list(range(tp.EARLY + 1, tp.UNTIL + 1)):
@@ -300,6 +327,7 @@ def read(a) -> int:
         "logs": _logs_beside(),
     }
     body = {"design": DESIGN, "code": code_sha(), "group_helper": group_helper_sha(), "tau": t, "split": "val", "k": len(items),
+            "inputs": inputs(items),
             "checks": {r: {k: v for k, v in chk[r].items() if k not in ("sources", "m_share")} for r in RUNS},
             "sources": chk["XMa_3"]["sources"], "calibration": cal["checks"], "S_E_cal": cal["S_E"],
             "summary": summ, "S": {"a": sa, "l": sl}, "beside": beside}

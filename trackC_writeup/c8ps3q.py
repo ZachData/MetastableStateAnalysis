@@ -71,17 +71,22 @@ def names_ok(names, group: str) -> bool:
     return len(names) == len(set(names)) == tq.GROUP_COUNTS[group] and all(fb.group_of_name(n) == group for n in names)
 
 
-def inputs(items) -> dict:
-    """The read's exact input set: the library's val prefix hash, the ordered item keys and their sha256 (S's arrays
-    are positional over these), and the environment (CodeRabbit on #485 round 4; CLAUDE.md "Name the input")."""
-    import platform
-    from core import library
-    from trackC_writeup import c8pn_rules as rn
-    import torch
-    return {"library": {"split": "val", "k": rn.K, "library_hash": library.library_hash("val", rn.K)},
-            "items": [[it.key, it.sha256] for it in items],
-            "env": {"python": platform.python_version(), "numpy": np.__version__, "torch": torch.__version__,
-                    "METS_DATA": str(s1.DATA), "CUDA_VISIBLE_DEVICES": os.environ.get("CUDA_VISIBLE_DEVICES")}}
+def model_names(group: str) -> set:
+    """The pinned model's parameter names in ``group`` (CPU build, cached): a recorded name must be one of these, not
+    only classify into the group (CodeRabbit on #486: a typo'd or non-existent layer's name classifies as well)."""
+    cache = model_names.__dict__.setdefault("cache", {})
+    if not cache:
+        import torch
+        from trackC_writeup import c4_train as ct
+        from trackC_writeup import c8ps3f_beside as fb
+        model = ct.build(torch.device("cpu"))
+        for n in fb.optimizer_names(model, ct.make_opt(model)):
+            cache.setdefault(fb.group_of_name(n), set()).add(n)
+    return cache.get(group, set())
+
+
+#: moved to c8ps3p so (s3p)'s read records it too (CodeRabbit on #486); s3q imports s3p, not the reverse
+inputs = rp.inputs
 
 
 # ---------------------------------------------------------------- the wording (pure)
@@ -170,7 +175,7 @@ def check(run: str) -> dict:
         raise C8ps3qRefused(f"{run}'s meta.json does not match its table: {json.dumps(m)[:500]}")
     if m.get("code") != tq.codes():
         raise C8ps3qRefused(f"{run} was trained by other code: {m.get('code')}")
-    if not names_ok(m.get("swapped_names"), tq.RUNS[run][0]):
+    if not names_ok(m.get("swapped_names"), tq.RUNS[run][0]) or set(m["swapped_names"]) != model_names(tq.RUNS[run][0]):
         raise C8ps3qRefused(f"{run}: the swapped names are not the {tq.RUNS[run][0]} group's")
     lg = se._log(b)
     if sorted(lg) != list(range(tq.EARLY + 1, tq.UNTIL + 1)):

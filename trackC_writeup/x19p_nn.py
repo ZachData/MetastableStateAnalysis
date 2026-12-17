@@ -43,6 +43,17 @@ def code_sha() -> str:
     return hashlib.sha256((REPO / "trackC_writeup/x19p_nn.py").read_bytes()).hexdigest()[:12]
 
 
+def meas_sha() -> str:
+    """The measurement's own code, the shared helpers included (CodeRabbit on #486): a record, the gate and the read
+    must all carry this, so a change to the measurement (here or in x19a's helpers) refuses old records; a reader-
+    only edit changes `code_sha` and not this."""
+    import inspect
+    from core import pythia_weights as pw
+    from trackC_writeup import x19a
+    fns = (e2_from_eigs, fro2, sym_eigs, stats, head_stats, x19a.head_factors, x19a.eff_B, pw.split_qkv_from_layer)
+    return hashlib.sha256("\n".join(inspect.getsource(f) for f in fns).encode()).hexdigest()[:12]
+
+
 # ---------------------------------------------------------------- statistics on factors (pure numpy; tested)
 
 
@@ -175,15 +186,16 @@ def run_pass(a) -> int:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     write_record(out / "plan.json", {"design": "trackC_writeup/design-X19p.md \"X19a″\"", "code": code_sha(),
-                 "runs": list(a.runs), "steps": list(POLY), "dtype": "float64 statistics on the stored weights"},
+                 "meas": meas_sha(), "runs": list(a.runs), "steps": list(POLY),
+                 "dtype": "float64 statistics on the stored weights"},
                  require=["steps"])
     for run in a.runs:
         (out / run).mkdir(exist_ok=True)
         for step in POLY:
             f = rec_path(out, run, step)
             if f.exists():
-                if json.loads(f.read_text()).get("code") != code_sha():
-                    raise Refused(f"{f} was written by other code")
+                if json.loads(f.read_text()).get("meas") != meas_sha():
+                    raise Refused(f"{f} was written by another measurement")
                 continue
             t0 = time.time()
             model = load_local(_snapshot(run, step), "cpu")
@@ -194,7 +206,7 @@ def run_pass(a) -> int:
                 x = np.asarray(hs[k], float)
                 if x.size == 0 or not np.all(np.isfinite(x)):
                     raise Refused(f"{run} {step}: {k} empty or not finite")
-            rec = {"run": run, "step": step, "code": code_sha(), "known": {"e2_max_abs": ke2}, **hs}
+            rec = {"run": run, "step": step, "code": code_sha(), "meas": meas_sha(), "known": {"e2_max_abs": ke2}, **hs}
             write_record(f, rec, require=(("eta",), ("e2_sym",)), indent=None)
             print(json.dumps({"run": run, "step": step, "known_e2": ke2, "s": round(time.time() - t0, 1)}), flush=True)
     return 0
@@ -214,10 +226,13 @@ def gate(a) -> int:
     out = Path(a.out)
     rng = np.random.default_rng(SEED)
     model = load_local(_snapshot("pythia-410m", 1000), "cpu")
-    res = {"code": code_sha(), "inputs": gate_inputs(out)}
+    res = {"code": code_sha(), "meas": meas_sha(), "inputs": gate_inputs(out)}
+    rec1000 = load(out, "pythia-410m")[1000]
     g1, g2, g3, schur_err, sym_err = [], [], [], [], []
+    e2_gate = []
     for layer in model.gpt_neox.layers:
         heads, _ = head_factors(layer, model.config.num_attention_heads)
+        e2_gate.append([stats(Oh, Vh)["e2"] for Oh, Vh in heads])
         O, V = heads[0]
         Q, _ = np.linalg.qr(O)
         g1.append(stats(*planted(Q, rng, 0.0)[:2]))
@@ -238,11 +253,14 @@ def gate(a) -> int:
     sym3 = np.array([s["e2_sym"] for s in g3])
     slo, shi = boot_median_ci(sym3, rng)
     res["g3"] = {"eta_ci": [lo, hi], "e2_sym_median": float(np.median(sym3)), "e2_sym_label": label_sym(slo, shi)}
-    res["known"] = {"schur_max": float(max(schur_err)), "sym_max_rel": float(max(sym_err))}
+    res["known"] = {"schur_max": float(max(schur_err)), "sym_max_rel": float(max(sym_err)),
+                    # the gate's checkpoint is the pass's: its E2 equals the record's head for head (CodeRabbit on #486)
+                    "same_weights_e2_max": float(np.abs(np.asarray(e2_gate) - np.asarray(rec1000["e2"])).max())}
     parts = {"g1": res["g1"]["eta_max"] <= 1e-9 and res["g1"]["e2_sym_max"] <= 1e-12 and res["g1"]["e2_max"] == 0.0,
              "g2": res["g2"]["eta_min"] >= ETA_NIL and 0.40 <= res["g2"]["e2_sym"][0] and res["g2"]["e2_sym"][1] <= 0.60,
              "g3": 0.55 <= lo and hi <= 0.65,
-             "known": res["known"]["schur_max"] <= SCHUR_TOL and res["known"]["sym_max_rel"] <= SYM_TOL}
+             "known": res["known"]["schur_max"] <= SCHUR_TOL and res["known"]["sym_max_rel"] <= SYM_TOL,
+             "same_weights": res["known"]["same_weights_e2_max"] <= 1e-12}
     res["parts"] = {k: bool(v) for k, v in parts.items()}
     res["pass"] = bool(all(parts.values()))
     write_record(out / "gate.json", res, require=(("g1",),))
@@ -261,8 +279,9 @@ def load(out: Path, run: str) -> Dict[int, dict]:
         if not f.exists():
             raise Refused(f"{run}: no record at {s}")
         recs[s] = json.loads(f.read_text())
-    if len({r["code"] for r in recs.values()}) != 1:
-        raise Refused(f"{run}: records from more than one code")
+    bad = sorted(s for s, r in recs.items() if r.get("meas") != meas_sha())
+    if bad:
+        raise Refused(f"{run}: records at {bad} not from this measurement ({meas_sha()})")
     return recs
 
 
@@ -291,8 +310,8 @@ def read_run(recs: Dict[int, dict], rng) -> dict:
 def read(a) -> int:
     out = Path(a.out)
     g = json.loads((out / "gate.json").read_text()) if (out / "gate.json").exists() else None
-    if not g or not g.get("pass") or g.get("code") != code_sha():
-        raise Refused("no passed gate from this code: run `gate` first")
+    if not g or not g.get("pass") or g.get("code") != code_sha() or g.get("meas") != meas_sha():
+        raise Refused("no passed gate from this code and measurement: run `gate` first")
     if g.get("inputs") != gate_inputs(out):
         raise Refused("the gate was calibrated on other inputs: run `gate` again")
     rng = np.random.default_rng(SEED + 1)

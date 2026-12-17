@@ -27,3 +27,10 @@ def test_reading():
     o2 = dict(o, c="lost")
     assert g.reading(o2, {"a": 0, "b": -0.02, "c": -0.02, "d": 0}, j) == "spread"
     assert g.reading({k: "survives" for k in o}, {k: 0 for k in o}, j) == "joint only"
+
+
+def test_an_unread_cell_is_not_read_whatever_its_outcome():
+    assert g.cell_outcome("weakened", True, True) == "weakened"
+    assert g.cell_outcome("weakened", False, True) == "not read"
+    assert g.cell_outcome("survives", False, True) == "not read"
+    assert g.cell_outcome("survives", True, False) == "not resolvable"

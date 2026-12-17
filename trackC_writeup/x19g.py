@@ -136,11 +136,16 @@ UNRESOLVED = "unresolved"
 UNKNOWN = ("refused", "not resolvable", "not read")
 
 
+#: outcomes that say the members' edit still lowers copying beyond its controls: "lost" is a larger reduction than
+#: "weakened", not evidence that the share vanished (CodeRabbit on #486)
+STILL = ("weakened", "lost")
+
+
 def first_not_weakened(outcomes: Dict[int, str]):
-    """The first step ≥ 2000 whose outcome is not "weakened"; UNRESOLVED when a step that says nothing comes first,
-    since the crossing could lie there."""
+    """The first step ≥ 2000 whose outcome is neither "weakened" nor "lost"; UNRESOLVED when a step that says nothing
+    comes first, since the crossing could lie there."""
     for s in sorted(outcomes):
-        if s < 2000 or outcomes[s] == "weakened":
+        if s < 2000 or outcomes[s] in STILL:
             continue
         return UNRESOLVED if outcomes[s] in UNKNOWN else s
     return None

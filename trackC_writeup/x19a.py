@@ -318,7 +318,7 @@ def run_pass(a) -> int:
         (out / run).mkdir(exist_ok=True)
         for step in a.steps:
             f = rec_path(out, run, step)
-            if f.exists():
+            if f.exists() and npz_path(out, run, step).exists():   # a resume hit needs both files (CodeRabbit on #486)
                 if json.loads(f.read_text()).get("code") != code_sha():
                     raise Refused(f"{f} was written by other code")
                 continue
@@ -391,6 +391,12 @@ def gate(a) -> int:
     means = dirs["means"]
     d = means.shape[-1]
     res = {"code": code_sha(), "inputs": gate_inputs(out)}
+    # the gate's checkpoint is the pass's: its per-head E2 equals the step-1000 record's (CodeRabbit on #486)
+    e2_now = np.asarray(weight_stats(model)["e2"], float)
+    e2_rec = np.asarray(json.loads(rec_path(out, "pythia-410m", 1000).read_text())["e2"], float)
+    res["same_weights_e2_max"] = float(np.abs(e2_now - e2_rec).max())
+    if res["same_weights_e2_max"] > 1e-9:
+        raise Refused(f"the step-1000 checkpoint is not the pass's (E2 differs by {res['same_weights_e2_max']:.2e})")
     # (1)
     rp, rg = [], []
     for li, layer in enumerate(model.gpt_neox.layers):
@@ -451,6 +457,23 @@ def gate(a) -> int:
     return 0 if res["pass"] else 2
 
 
+def timing(recs: Dict[int, dict]) -> dict:
+    """The design's last beside, per head (added 2026-12-17 after CodeRabbit on #486: the first read gave only per-step
+    medians, which cannot date single heads): the POLY interval of the steepest E2 rise and of the steepest entropy
+    fall, as interval indices (i: POLY[i] → POLY[i + 1]); the E2 fall (the turn) beside. Description, no rule."""
+    E = np.stack([np.asarray(recs[s]["e2"], float) for s in POLY]).reshape(len(POLY), -1)
+    Hs = np.stack([np.asarray(recs[s]["H"], float) for s in POLY]).reshape(len(POLY), -1)
+    dE, dH = np.diff(E, axis=0), np.diff(Hs, axis=0)
+    rise, fall, hfall = dE.argmax(0), dE.argmin(0), dH.argmin(0)
+    iv = [f"{POLY[i]}→{POLY[i + 1]}" for i in range(len(POLY) - 1)]
+    def summ(x):
+        d = x - hfall
+        return {"same_interval": float((d == 0).mean()), "within_one": float((np.abs(d) <= 1).mean()),
+                "median_offset": float(np.median(d)), "modal": iv[int(np.bincount(x).argmax())]}
+    return {"n_heads": int(E.shape[1]), "intervals": iv, "H_fall_modal": iv[int(np.bincount(hfall).argmax())],
+            "e2_rise_vs_H_fall": summ(rise), "e2_fall_vs_H_fall": summ(fall)}
+
+
 def read_run(recs: Dict[int, dict], rng, run: str) -> dict:
     E1000 = np.asarray(recs[1000]["e2"]).ravel()
     out = {"run": run}
@@ -492,6 +515,7 @@ def read_run(recs: Dict[int, dict], rng, run: str) -> dict:
     out["layers_1_2_rank_most_diffuse"] = [int(np.where(order == l)[0][0]) + 1 for l in (1, 2)]
     out["H_median_by_step"] = {s: float(np.median(np.asarray(recs[s]["H"]))) for s in POLY}
     out["e2_median_by_step"] = {s: float(np.median(np.asarray(recs[s]["e2"]))) for s in POLY}
+    out["timing_beside"] = timing(recs)
     return out
 
 

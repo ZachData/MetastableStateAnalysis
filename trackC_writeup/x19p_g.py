@@ -41,6 +41,18 @@ def code_sha() -> str:
     return h.hexdigest()[:12]
 
 
+def meas_sha() -> str:
+    """The measurement: U3's and S2's modules and this module's pass (CodeRabbit on #486). A completed step is reused,
+    and read, only if it carries this; a reader-only edit changes `code_sha` and not this."""
+    import inspect
+    h = hashlib.sha256()
+    for p in ("trackC_writeup/c10_u3_run.py", "trackC_writeup/c10_u3.py", "trackS_subspace/s2.py"):
+        h.update((REPO / p).read_bytes())
+    for f in (run, plan, layer_mates, catalogue, name):
+        h.update(inspect.getsource(f).encode())
+    return h.hexdigest()[:12]
+
+
 def name(l: int, h: int) -> str:
     return f"L{l}H{h}"
 
@@ -84,9 +96,13 @@ def run(out: Path) -> None:
     t0 = time.time()
     for step in STEPS:
         path = out / f"x19pg_{step}.json"
-        if path.exists() and json.loads(path.read_text()).get("done"):
-            continue
-        rec = s2._resume(path, {"code": code_sha(), "step": step, "configs": {}, "sizes": {}, "known": {}})
+        if path.exists():
+            old = json.loads(path.read_text())
+            if old.get("meas") != meas_sha():
+                raise X19pgError(f"{path} was written by another measurement ({old.get('meas')}); move it aside")
+            if old.get("done"):
+                continue
+        rec = s2._resume(path, {"code": code_sha(), "meas": meas_sha(), "step": step, "configs": {}, "sizes": {}, "known": {}})
         if rec.get("done") or rec.get("stopped"):
             continue
         model, tok = s2.load(step)
@@ -148,6 +164,14 @@ def reading(outcomes: Dict[str, str], excess: Dict[str, float], joint: float) ->
     return "one head's" if excess[hit[0]] <= 0.5 * joint else "graded"
 
 
+def cell_outcome(outcome: str, read: bool, resolvable: bool) -> str:
+    """W3 withholds a cell the wiring cannot resolve; S2 withholds one it reads "as its gain" (read False), whatever
+    its outcome, "survives" included (CodeRabbit on #486: the first version kept S2's outcome and dropped its flag)."""
+    if not resolvable:
+        return "not resolvable"
+    return outcome if read else "not read"
+
+
 def member_cell(c: Dict, m: Tuple[int, int], cat: set) -> Dict:
     from trackS_subspace.s2 import cell, r2_read
     t, g = c[f"t_{name(*m)}"], c[f"g_{name(*m)}"]
@@ -169,6 +193,8 @@ def read(out: Path) -> Dict:
         body = p.read_bytes()
         shas[str(s)] = hashlib.sha256(body).hexdigest()[:12]
         r = json.loads(body)
+        if r.get("meas") != meas_sha():
+            raise X19pgError(f"{p}: not from this measurement ({r.get('meas')} against {meas_sha()})")
         why = r.get("stopped") or u3.refusal({**r, "known": {k: x for k, x in r.get("known", {}).items() if k != "wiring"}})
         if why:
             rows[str(s)] = {"refused": why}
@@ -184,7 +210,7 @@ def read(out: Path) -> Dict:
             eff = abs(c[f"t_{name(*m)}"]["G"] - c["base"]["G"])
             res = bool(eff > 0 and gap < W3_FRAC * eff)
             mc["W3"] = {"gap": gap, "effect": eff, "resolvable": res}
-            mc["outcome_read"] = mc["outcome"] if res else "not resolvable"
+            mc["outcome_read"] = cell_outcome(mc["outcome"], mc.get("read", True), res)
             mc["e2"] = float(e2[m[0]][m[1]])
             mc["edit_sum"] = r["sizes"][f"t_{name(*m)}"]["edit_sum"]
             row[name(*m)] = mc
@@ -195,11 +221,11 @@ def read(out: Path) -> Dict:
         verdict = f"refused at {READ_STEP}: {r8['refused']}"
     else:
         outc = {name(*m): r8[name(*m)]["outcome_read"] for m in M}
-        if any(o == "not resolvable" for o in outc.values()):
-            verdict = "unresolved (a member's cell is not resolvable at 8000)"
+        if any(o in ("not resolvable", "not read") for o in outc.values()):
+            verdict = "unresolved (a member's cell is not resolvable or not read at 8000)"
         else:
             verdict = reading(outc, {k: r8[k]["excess"] for k in outc}, joint)
-    res = {"code": code_sha(), "records": shas, "post_hoc": True, "joint_excess_8000": joint, "rows": rows,
+    res = {"code": code_sha(), "meas": meas_sha(), "records": shas, "post_hoc": True, "joint_excess_8000": joint, "rows": rows,
            "reading": verdict}
     write_record(out / "readings.json", res, require=[("rows",)])
     return res
