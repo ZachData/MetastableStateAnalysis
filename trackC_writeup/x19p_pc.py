@@ -386,7 +386,7 @@ def read(a) -> int:
     res["plant"] = pl
     res["label"] = c["label"]
     res["reading"] = f"{c['label']}, {qualifier(c['label'], pl['label'])}"
-    write_record(out / "reading.json", res, require=(("reading",),))
+    write_record(out / "reading.json", res, require=(("cells",),))  # a numeric key: "reading" is text
     print(json.dumps(res, indent=1))
     return 0
 

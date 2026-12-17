@@ -2,7 +2,9 @@
 
 **Opened 2026-12-17** on the user's "continue from state for a minimum of 8hrs", from `docs/EXTENDED_STATE.md` §1
 rows X19a′, X19a″, X19g′ (X19's Parked items; STATE's "Next" names them after the Blocked S4′ U3 (234) and X19f (240)).
-X19 closed at its 5-unit budget; this is a **new thread with its own budget**, not more units of X19. Tier 1,
+X19 closed at its 5-unit budget; this is a **new thread with its own budget**, not more units of X19.
+**Closed 2026-12-17 at its budget** (all three read; `status-C.md` "X19′ on one page"). After output only the
+readers' `require=` key changed (a text key refused by `write_record`; `LESSONS.md` 2), each gate then re-run. Tier 1,
 exploratory, unregistered. Scan: `lit-X19p.md`. Hypotheses as X19 (`EXTENDED_STATE.md` §6).
 
 ## Thread exit and budget

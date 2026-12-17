@@ -781,3 +781,9 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 ## Active row, moved 2026-12-14
 
 | Active | Nothing running (12-13 15:41). **Closed 12-13** (PR #482): **Library L′ (a)**: the library sits below the 7 for their text, not their length; the span moves Δ ≤ 0.0044 (§3.148). **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (7 prompts); identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
+
+## Active row, moved 2026-12-17 06:40
+
+| Active | Nothing running. **Closed 12-16, C8′ (s3r)** (X6e): the flipped MLP swap doubles E's excess (1.98×, the swap's mirror); F256's m keeps 0.11 ("graded"); spike check 241. **(s3q)**: a random change of the swap's size keeps E's excess (1.09): content, not size. **Closed 12-16, X19** (the OV turn; 5-unit budget; readings in `status-C.md` "X19 on one page"): X19a H1 1 of 3, the top PC post hoc; X19f gate failed (240) |
+
+| Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-16 13:05 (your "continue from state for a minimum of 8hrs", 04:58–13:05: X19 closed (X19f blocked, 240); C8′ (s3p), (s3q), (s3r) read; PR #485). **Overwrite this line.**
+**Last updated:** 2026-12-17 06:40 (your "continue from state for a minimum of 8hrs", from 05:01: X19′ opened and closed (3 units read); PR #486). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running. **Closed 12-16, C8′ (s3r)** (X6e): the flipped MLP swap doubles E's excess (1.98×, the swap's mirror); F256's m keeps 0.11 ("graded"); spike check 241. **(s3q)**: a random change of the swap's size keeps E's excess (1.09): content, not size. **Closed 12-16, X19** (the OV turn; 5-unit budget; readings in `status-C.md` "X19 on one page"): X19a H1 1 of 3, the top PC post hoc; X19f gate failed (240) |
-| Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a′ the top-PC reading, X19g′ the members one at a time) |
-| Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
+| Active | Nothing running (12-17 06:40). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (PCs 1–10 alike; PC 1 not special: corrects X19a); X19g′ **"one head's"** (`L7H8`) |
+| Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a‴ the flat profile, X19g″ `L7H8` alone: each a new unit) |
+| Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:40" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -42,7 +42,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483 and #484 (12-15) are open; **this session's `claude/x19-1216`** (`Mets-work`, PR #485) branches from #484's tip, so it carries both: **merge only the newest (#485)**. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#485 open; **this session's `claude/x19p-1217`** (`Mets-work`, PR #486) branches from #485's tip, so it carries all four: **merge only the newest (#486)**. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -65,7 +65,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x19-1216`**; `s3r_queue.sh` has exited; never edit `c8ps3[pqr]_train.py` (hashes in `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x19p-1217`**; never edit `c8ps3[pqr]_train.py` (hashes in `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

@@ -300,7 +300,7 @@ def read(a) -> int:
     for run in a.runs:
         res[run] = read_run(load(out, run), rng)
     res["reading"] = res["pythia-410m"]["reading"]
-    write_record(out / "reading.json", res, require=(("reading",),))
+    write_record(out / "reading.json", res, require=(("pythia-410m",),))  # a numeric key: "reading" is text
     print(json.dumps(res, indent=1))
     return 0
 

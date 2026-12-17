@@ -3165,6 +3165,22 @@ existed, and its prediction failed.
 
 ---
 
+## 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against the data's span, not one direction (2026-12-17)
+
+**`trackC_writeup/status-C.md` "X19′ on one page"** holds the numbers. Tier 1, description; `pythia-410m` and
+`pythia-160m` seed 0; designs frozen before output (`trackC_writeup/design-X19p.md`). **(X19a″)** The project's
+"repulsive" has been spectral (C10's E2, the attractive share of OV's eigenvalues). The symmetric part of each head's
+map, which signs ⟨x, Mx⟩, turns too: its attractive share falls from 0.50 at init to 0.21 [0.20, 0.22] on the turned
+410m heads at 1000 (0.30 on 160m) and recovers with E2 (0.48 at 143000). So the turn holds as a field, about half as
+far as in the spectrum. The maps' large non-normal part (η 0.875) is the random init's (0.97), not built by training.
+**(X19a′)** At 1000 the turned heads write against PCs 1–10 of the tokens and single tokens alike; PC 1 is not special
+(corrects X19a's post hoc "top principal direction"); nothing is targeted at 2000. **(X19g′)** The induction members'
+late share of copying (X19g's 8000 peak) is one head's, `L7H8`, the member that stays repulsive. Why project-wide:
+it settles that the project's spectral "repulsive" is also repulsive in the quadratic-form sense, and fixes the family
+any replacement test of the turn (ROADMAP §2's "what does it achieve"; EXTENDED_STATE X19c) would use.
+
+---
+
 ## 3.149 Track C's C10 U3 closed: undoing every head's OV turn breaks 410m rather than removing copying in particular; the four induction members' own turn carries a specific 1–2 % of copying (2026-12-15)
 
 **`trackC_writeup/status-C.md` "C10 U3 on one page, the turn undone by a spectral flip (closed 2026-12-15)"** holds the

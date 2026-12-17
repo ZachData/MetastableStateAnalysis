@@ -1021,6 +1021,12 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   (the probes were kept; the read is seconds). The tests called `read_body`, never `main`. Rule as
   above, plus: **a new runner's test calls `main` end to end on planted input**, which is where
   `write_record` runs.
+- 2026-12-17, X19′ (`x19p_pc.py`, `x19p_nn.py`): the same rule broken a third time, twice in one
+  session: both reads named `require=(("reading",),)`, a text label, and `x19p_pc`'s read was refused
+  after its plant's bisection (≈ 10 CPU-min); the fix changed the code hash, so both gates were re-run.
+  X19a (12-16) had hit it too. The tests covered the statistics, not `read`. Prose rules have not held
+  three times, so the next step is mechanical: **a check that refuses a `require=` key naming a
+  string-valued field, run by the runner's tests**; parked in `docs/EXTENDED_STATE.md` §6, not built here.
 - 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Tu4 plain s2: `read` refused"): one of three
   parallel `cells` parts died of CUDA out-of-memory beside the trainer. The queue script never checked
   the parts' exit codes, and `read` refused loudly in the log at 10:36. But the session's watcher
