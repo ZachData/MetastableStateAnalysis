@@ -51,6 +51,19 @@ generic mixing").
 - **The page's cost line was wrong** (it assumed one extra text per pair would cost about one extra M1u pass); the
   estimate above replaces it.
 
+## Added 2026-12-17 14:47, before the read (`/challenge-pr` on #487, findings 1–3; the rule is unchanged)
+
+- **Step 0 is the reference for any label.** The first record (seed 0, step 0, untrained) has centred median G at
+  state 24 of 0.986 in-text against 0.825 cross, so R ≈ 0.08: an untrained network already reads "less". So the read
+  quotes each R_24 at 512 and 4000 **beside step 0's R on the same pairs and seed**, and leads with the dose curve.
+  If 512 and 4000 read "less", the label alone cannot tell trained parting from an untrained network's context
+  dependence; the comparison with step 0 can.
+- **The own-mean beside mixes two things.** It centres the cross member by its own rows 0 … j, while every other
+  frame uses A's mean over all n rows. So it carries an estimator difference as well as the mean difference. It is
+  reported under that label, or dropped; it does not enter the rule.
+- **The cost, measured.** Each sequence is passed at A's full length n (for K2's bit-for-bit shapes), so a
+  (seed, step) takes ≈ 4.5 GPU-min: ≈ 80 GPU-min in all, not the amendment's ≈ 40.
+
 ## Input and statistics (frozen)
 
 `pythia-410m`, the seeds of C5 M1u (0, 1, 4) at steps **0** (K3's untrained arm), 128, 512, 1000, 4000, 143000, float32, 25 states, raw and centred.
