@@ -2734,6 +2734,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   post hoc table's own extremes. `/challenge-pr` on #485 round 4 found all three. Rules: **before freezing a check, write what
   the simplest model already in hand predicts for each arm; an arm that model predicts is not evidence for the check. Every
   rule says at which estimate it is scored.**
+- 2026-12-17 (CodeRabbit on #486): **seven designs in a row froze without a `tools.design_preflight` report or an
+  argued omission**: C8′ (s3m), (s3p), (s3q), (s3r), C10's U3/U4, X19, X19′ (12-14 to 12-17). Before that the
+  omission was argued each time ((s3v), (s3f), C5 M1ae). Nothing checks for it; each design copied its predecessor's
+  sections, and the predecessor had dropped it. Dated notes were added to all seven, after output and marked as such.
+  Rule: **the design template's last section is "Preflight", filled or argued; a design without one is not frozen.**
+  A mechanical check (a `lint_repo.py` rule on `design-*.md` frozen after 12-17) is parked in `docs/EXTENDED_STATE.md` §6.
 
 ## 7. Literature found after the construction was built
 

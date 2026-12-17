@@ -130,3 +130,7 @@ whole state lowered the rise to 0.74 and kept 0.19; its m alone, with B_K's v, m
    points.
 3. **F256 rather than G256** for the same-age arm. F256's whole state kept less (0.19), so its m is the more likely
    to remove the excess on its own. If it does not, G256 would not either.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: the calibration reproducing (p)'s S and (p″)'s per-item S through the same reader. This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.

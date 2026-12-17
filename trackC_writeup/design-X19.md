@@ -38,7 +38,7 @@ eager attention; ≈ 15–25 GPU-min with loading.
 Beside (description, no rule): ρ at 0 and 143000, and ρ of M̃; per-head bunching B = |Σλ|² / (d_h Σ|λ|²) and imaginary share
 Σ(Im λ)² / Σ|λ|²; (2) on the top principal direction of the layer's centred normalised tokens; (2) at 512 and 2000;
 (3) pooled Spearman; per layer the mean H at 143000, and whether 410m's and 160m's layers 1–2 (0-indexed) rank
-among the most diffuse; the per-head date of the steepest E2 rise against the steepest entropy fall.
+among the most diffuse; the per-head date of the steepest E2 rise against the steepest entropy fall. *(The first read, 12-16, omitted this last beside: its per-step medians cannot date single heads. Added 2026-12-17 after CodeRabbit on #486 as `reading.json`'s `timing_beside`, with the E2 fall beside; `status-C.md` "X19a".)*
 
 **Reading against H1.** H1 predicts (1) projector-shaped or partial, (2) targets the shared component, (3) tracks.
 "Worth a causal test" (the row's decision) if at least two of the three read H1's way; otherwise H1 is not carried
@@ -178,3 +178,7 @@ median head's E2 by step; the members' induction score (U3's `member_ind`); v1 N
 is the median of four heads; G is S2's copying readout on v1's prompts; post hoc beside U3, nothing scored.
 
 **Budget.** 1 unit, ≈ 10–15 GPU-min. Code `trackC_writeup/x19g.py`; output `data/trackC/x19/2026-12-16-g/`.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: each unit's planted gate (null and effect) on the real step-1000 weights, refusing its read on a miss. This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.

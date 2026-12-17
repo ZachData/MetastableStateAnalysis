@@ -74,5 +74,5 @@ def test_meta_ok_and_its_refusals():
 
 
 def test_pins():
-    assert rr.S3P_READ == ("trackC/c8p/2026-12-16-s3p/read.json", "d4e15de32922")
+    assert rr.S3P_READ == ("trackC/c8p/2026-12-16-s3p/read.json", "54ca24b03c29")
     assert rr.OUT == "trackC/c8p/2026-12-16-s3r" and rr.RUNS == ("XMf_3", "XMF_3")

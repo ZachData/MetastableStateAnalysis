@@ -51,7 +51,7 @@ this budget buy arms. A random δ's own flat effect is therefore not measured; s
 - After the mix, the weights are A0's 256 bit for bit; v is B_K's bit for bit; step counters are 256.
 - Off the run's group, m is B_K's bit for bit.
 - XMo: on its group, m is T288_3's bit for bit, over 40 tensors.
-- XMr: on its group, m equals the mix rebuilt from the seed, bit for bit (24 tensors). Each ‖m_i − o_i‖ / ‖f_i − o_i‖ is within 1e-4 of 1, recorded with each tensor's cos(δ_i, f_i − o_i).
+- XMr: on its group, m equals the mix rebuilt from the seed, bit for bit (24 tensors). Each ‖m_i − o_i‖ / ‖f_i − o_i‖ is within 1e-4 of 1, recorded with each tensor's cos(δ_i, f_i − o_i). *(2026-12-17, CodeRabbit on #486: the output records the ratios' and cosines' ranges, the largest |cos| and the count, not each tensor's values. No tensor has ‖f_i − o_i‖ = 0 in either source, so no ratio is undefined: checked on the source files, minimum 2e-4.)*
 - Each run's lr is the table's at every logged update. The reader's independent check matches each run's 256 weights against A0's 256 file.
 
 Each run's `meta.json` records both sources' full sha256, the group, the mode, the parameter names, the seed and the
@@ -83,6 +83,8 @@ calibrated):
 | ≥ 2.50 | ≥ 2.50 | "the content of the swapped m matters, not its size, and the other tensors' swap keeps it: the pairing sits in the attention and MLP m" |
 | ≥ 2.50 | ≤ 0.50 | "the content of the swapped m matters, not its size, and the other tensors' m is needed too: every group's m must be 256's" |
 | otherwise | | "graded": S_r / S_E and S_o / S_E with their CIs |
+
+*Note 2026-12-17 (CodeRabbit on #486): S_r is counted against BK_3, not a flat run with the same random change, and there is one draw; the wordings above are read within that (`status-C.md` "C8′ (s3q)", Scope).*
 
 Beside the table:
 - the paired S_r − S_l (the random change against (s3p)'s swap, same tensors and sizes), with its CI;
@@ -119,3 +121,7 @@ XA 0.16–0.26), so δ rewrites the MLP update's direction for the window's firs
    *not* remove it there is the strongest evidence for content. Attention's 0.11 is closer to the bar.
 3. **Reading against BK_3 without flat controls.** This halves the cost. It is weakest for XMr, whose perturbation is
    new in kind.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: the calibration reproducing (p)'s S and (p″)'s per-item S through the same reader. This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.

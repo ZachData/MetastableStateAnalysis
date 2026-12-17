@@ -107,3 +107,7 @@ The basis is that C5 M1ae has the MLPs writing the raw drops. The attention grou
 1. **Two groups, not three.** Swapping "other" alone is a third pair of runs (≈ 1.5 GPU-h). It was left out to fit one session. "Neither" is worded so as not to over-read it.
 2. **Flat controls again.** In (s3m) both half-swaps' own flat excess was ≈ 0 (+0.004, +0.012). Reading against BK_3 would halve the cost. The controls were kept because a group swap mixes two states' m within one model, which (s3m) did not do.
 3. **The bars are (s3v)'s.** With S_M at 0.31, a group that carries the excess fully would read ≈ 0.3, and one that carries none would read ≈ 5. The placed bars sit far from both.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: the known answers on E and L through the same reader, as (s3v)'s and (s3f)'s argued omissions. This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.

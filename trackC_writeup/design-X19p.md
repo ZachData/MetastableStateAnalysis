@@ -136,3 +136,7 @@ across them (the 8000 reading uses four); a member's layer-mates are a smaller n
 
 **Budget.** 1 unit, ≈ 10–20 GPU-min. Code `trackC_writeup/x19p_g.py`, tests `tests/test_x19p_g.py`; output
 `data/trackC/x19p/2026-12-17-g/`.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: each unit's planted gate on the real design points (X19a″: a planted non-normal map and a nilpotent known answer; X19a′: the variance plant and a PC-targeting plant; X19g′: U3's gate and S2's rules unchanged), each refusing its read on a miss. This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.

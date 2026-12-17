@@ -279,6 +279,9 @@ unit plus close-out, ≈ 2 GPU-h; at the budget it closes at what it has (CLAUDE
 uses the repulsive part there, beyond damage; the reverse says it uses the attractive part (the literature's
 expectation); both or neither are written as such. It cannot say the turn *caused* copying (an edit of a trained
 state, not its history), and a band reading is about the 16 heads of 4 layers together, not one head.
+*Note 2026-12-17, after output (CodeRabbit on #486): the flip and the mirror are each read against their own
+controls (different control draws, and below the floor size- rather than damage-matched). "Uses the repulsive part"
+is this design's reading of the pattern, not a direct sign comparison, which no unit ran; results quote the pattern.*
 
 **Worth challenging.** Matching on v1 NLL uses the same prompts V is read on (G is on the probe, so G is not affected).
 Bands of 4 layers are a placed granularity. The mirror is not size-matched to the flip; each is compared only with
@@ -301,3 +304,7 @@ its own damage-matched controls, never with the other directly.
 **Worth challenging (frozen details).** The damage floor (0.005 nats) and the ±10 % match are placed. One scale c for
 the whole layer matches the layer's total damage, not each head's. The controls' span for the gate (each member's
 whole frame) differs from the arms' (col(B)), because zeroing has no span of its own.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: U3's and U4's calibration gates (a planted effect and null draws through S2's rules at the real steps). This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.

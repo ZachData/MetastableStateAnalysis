@@ -34,7 +34,7 @@ RUNS = tuple(tr.RUNS)
 ROOTS = {r: tr.ROOT / r for r in RUNS}
 OUT = "trackC/c8p/2026-12-16-s3r"
 STATES = s1.STATES                                # 288, 304, 320, 352
-S3P_READ = rq.S3P_READ                            # (s3p)'s per-item S_l, pinned d4e15de32922
+S3P_READ = rq.S3P_READ                            # (s3p)'s per-item S_l, pinned 54ca24b03c29 (12-17; first d4e15de32922)
 CARRY, NONE = cm.CARRY, cm.NONE                  # 2.50, 0.50: (s3v)'s placed bars
 #: the spike pattern, fixed from `c8p_spike`'s post hoc table (E's window rise 0.852 over BK_3) before any (s3r) update
 E_RISE = 0.852

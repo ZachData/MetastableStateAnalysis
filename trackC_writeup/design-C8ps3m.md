@@ -102,3 +102,7 @@ tensor, bit for bit (`c8ps3m.check_a0_256`).
 3. **Not a third copy.** `c8ps3m_train.py` takes its table as data, imports (s3v)'s helpers without editing them
    (so (s3v)'s run hashes stay valid), and binds each run to its sources' digests (#483's CodeRabbit findings 6–7,
    `/challenge-pr` finding 7). Its training loop is still (s3v)'s loop, re-written with the table as data.
+
+## No `tools.design_preflight` report (stated 2026-12-17, after output)
+
+None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: the known answers on E and L through the same reader, as (s3v)'s and (s3f)'s argued omissions. This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.
