@@ -47,6 +47,7 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
 - **A phase or thread opens with an exit condition and a unit budget** in its
   design. At the budget it closes at what it knows, unless the user extends it
   on the record. A new idea mid-phase goes into `docs/ROADMAP.md`, not a new phase.
+  A budget-closed thread's Parked rows wait for the user, even on "continue" (242 (b)).
 - **Close out before the next opens:** card current, a one-page "what it
   established", "not established" current, every Parked item *carried to X*
   or *dropped (why)*, every Blocked item decided or given a home.
