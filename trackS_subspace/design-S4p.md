@@ -298,3 +298,24 @@ plant B at dose 1 turns 0.79–1.00 of the open units wherever any are open, and
 most 0.017. So per transition the positive control is either always seen or never, and on a
 turnable transition the gate reduces to "≥ 20 units open" and the null. It does not say whether a
 drop the size of the real rise would have been seen.
+
+## Amended 2026-12-17, post hoc (Blocked 234 (b), 235 (b), 236 (c), the user's; written before S4′ U3)
+
+Post hoc: each change below was chosen after seeing Tu4's U2 runs (`status-S.md`). Decisions verbatim in
+`docs/state_log.md` "Decided 2026-12-17 09:33"; written here after #487's review (finding 3), so a U3 session reads
+them in the design.
+
+- **Induction's "no rise" floor (234 (b)).** Induction's date (the prefix-matching score, Q5′ and Qc′) reads "no
+  rise" if P_ind < **2 × the fresh inits' largest head** on that score (≈ 0.011 on Tu4; Q5′'s other clause), not
+  0.1. The transitions' drop-rate floor (Q1′, "P < 0.1") is unchanged. **Every reading is reported under both
+  floors**: the new floor's is the reading, and 0.1's sits beside it (the user's 12-17, on #487's review). On the U2 runs the
+  new floor turns plain s0 (0.066), random s0 (0.072) and random s1 (0.068) into rises; Hapax (0.0066–0.0069)
+  stays "no rise", so Q2′'s precondition is unchanged.
+- **Stability on each arm's own objective (235 (b)).** A run is stable or not on its own training objective: Hapax
+  on its kept targets, plain and the random mask on plain held-out loss. On U2, Hapax s0 is unstable (7.1 %) and s1
+  stable (2.4 %); s2 is not yet read on its own objective (`s4p_u2_heldout.py --all`, CPU minutes), and U3 reads it
+  first.
+- **Q2′ as description on the read rises (236 (c)).** The frozen rule's reading, "not asked" on every transition,
+  stays on the record. Beside it, Q2′'s comparison is described on the rises that were read. A run with "no rise" is
+  reported both ways, side by side: as **missing** (the pair dropped) and as **censored later than all** (placed
+  after every read rise). Nothing here is a registered or frozen reading.
