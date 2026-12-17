@@ -52,3 +52,40 @@ def test_planted_null_reads_no_split():
 def test_summarise_refuses_mismatched_shapes():
     with pytest.raises(t3.C8ps3tRefused):
         t3.summarise([1, 2], [1, 2], [1, 2], [1], [1, 2])
+
+
+def test_wording_with_the_rerun_allowance():
+    """Amended 2026-12-17: a share CI must clear 0.5 by the allowance to read m or v; inside it, a lean only."""
+    assert t3.describe([1.0, 3.0], [0.6, 0.9], allow=0.05) == t3.IN_M
+    assert t3.describe([1.0, 3.0], [0.55, 0.9], allow=0.09) == t3.IN_M_NOISE
+    assert t3.describe([1.0, 3.0], [0.1, 0.45], allow=0.09) == t3.IN_V_NOISE
+    assert t3.describe([1.0, 3.0], [0.1, 0.4], allow=0.09) == t3.IN_V
+    assert t3.describe([1.0, 3.0], [0.45, 0.55], allow=0.09) == t3.BOTH
+    assert t3.describe([-1.0, 3.0], [0.9, 1.0], allow=0.0) == t3.NO_SPLIT
+    with pytest.raises(t3.C8ps3tRefused):
+        t3.describe([1.0, 3.0], [0.6, 0.9], allow=float("nan"))
+
+
+def test_allowance_is_the_gap_over_D():
+    assert t3.allowance(0.18, 2.0) == pytest.approx(0.09)
+    assert t3.allowance(-0.18, -2.0) == pytest.approx(0.09)
+    for g, d in ((float("nan"), 2.0), (0.1, 0.0)):
+        with pytest.raises(t3.C8ps3tRefused):
+            t3.allowance(g, d)
+
+
+def test_planted_m_split_inside_a_large_rerun_gap_reads_as_noise():
+    """A planted m-heavy split (share 0.65) reads IN_M with no gap and IN_M_NOISE when the re-run gap is large."""
+    plain = t3.summarise(*_cells(0.65, n=4000))
+    assert plain["wording"] == t3.IN_M and plain["allowance"] == 0.0
+    wide = t3.summarise(*_cells(0.65, n=4000), gap=1.0)
+    assert wide["allowance"] == pytest.approx(1.0 / wide["D"])
+    assert wide["wording"] == t3.IN_M_NOISE
+    small = t3.summarise(*_cells(0.65, n=4000), gap=0.01)
+    assert small["wording"] == t3.IN_M
+
+
+def test_the_reader_keeps_the_rerun_apart_from_the_2x2():
+    assert t3.RUNS == ("XFG_3", "XFG0_3", "XGF_3", "XGF0_3")
+    assert t3.RERUN == ("XFF_3", "XFF0_3")
+    assert t3.CONTROL == {"XFG_3": "XFG0_3", "XGF_3": "XGF0_3", "XFF_3": "XFF0_3"}

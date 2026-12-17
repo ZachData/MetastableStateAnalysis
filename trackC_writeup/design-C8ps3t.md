@@ -1,6 +1,6 @@
 # Track C — design: C8′ (s3t), F256 / G256 split by m and v (X6c; X6's seventh and last unit)
 
-**Opened 2026-12-17 09:50** on the user's in-session answer to Blocked 241: "X6 extended to a 7th unit, on the record",
+**Opened 2026-12-17, pushed 09:42:17** (commit `0acbb386`; the first update at 09:42:23; times from the push log, corrected after #487 review 1) on the user's in-session answer to Blocked 241: "X6 extended to a 7th unit, on the record",
 and asked which, "X6c, start now". Tier 1, causal, **description**: no label is registered. Scan: none new
 (`lit-C8s.md`; (s3m)'s scan found no paper that swaps one Adam moment between checkpoints). Budget: **1 unit +
 close-out, then X6 closes; four runs (≈ 2.9 GPU-h) and their records (≈ 16 GPU-min); no re-runs, no patching.**
@@ -59,7 +59,7 @@ S(arm − its flat control): **S_FG** (XFG − XFG0), **S_GF** (XGF − XGF0); t
 
 Beside: I with its CI (an additive 2 × 2 puts it near 0); each cell's S / S_E (S_E (p)'s 5.00); each arm's own swap
 excess against BK_3 (XFG0 − BK_3, XGF0 − BK_3); per-state counts; each run's logged loss and pre-clip ‖g‖ over
-257–272 and 273–288 against XF's, XG's and E's. (The carried-direction cosine of each mixed state, as (s3g)'s beside, was listed here at 09:50 and **dropped at 10:20, before any record**: it needs (s3g)'s separate beside script; Parked.)
+257–272 and 273–288 against XF's, XG's and E's. (The carried-direction cosine of each mixed state, as (s3g)'s beside, was listed in the 09:42 push and **dropped in the reader's push (09:57:48), before any record**: it needs (s3g)'s separate beside script; Parked.)
 
 **Lean** (before any update; not a reading): mostly m 45 %, not separated 35 %, mostly v 10 %, no split read 10 %.
 
@@ -83,7 +83,33 @@ m" means "this m with this v"; the step counter is 256's in all four; two foreig
 4. **share_m against 0.5** is a placed bar (the midpoint), not calibrated; with D ≈ 2.0 and item CIs of ≈ ± 0.3 per
    cell, "not separated" is likely unless one moment carries most of it.
 
-## Reader, pushed 2026-12-17 10:20, before any record (training under way since 09:42)
+## Amended 2026-12-17: the diagonal re-run (the user's, on #487's review finding 4; before any record)
+
+The review noted that the read's CI resamples items only, while each cell is one run: a re-run pair on order R moved S
+by up to 0.18, which is ≈ ±0.09 in share_m at D ≈ 2, and the diagonal cells come from older trainers. Of the three
+options offered (a margin beside, a caveat only, a re-run), the user chose **re-running one diagonal pair**:
+
+- **XFF_3 / XFF0_3**: F256's whole Adam state on A0's 256 weights, (s3f)'s cell, trained by `c8ps3t_train`'s
+  own loop through `c8ps3u_train.py` (which adds the two rows at call time and leaves `c8ps3t_train` and its hash
+  untouched). Queued after the four runs; ≈ 1.4 GPU-h past X6c's 2.9.
+- **gap** = mean S_FF(re-run) − mean S_FF((s3f)): one re-run of one cell, so run noise plus the old trainer's code.
+- **Allowance** on share_m: a = |gap| / |D|. Δm weighs four cells by ½, so with independent noise of sd σ per cell
+  sd(Δm) = σ ≈ |gap|/√2. Taking |gap| is conservative by √2, and it also covers the code difference.
+- **Wording, amended (first match).** D's CI includes 0 → "no split" (unchanged). share_m's CI above 0.5 + a → "mostly in
+  their first moment"; below 0.5 − a → "mostly in their second moment"; above 0.5 but not by a → "leans to the first
+  moment on items, by less than the re-run allowance: not separated from run noise" (and the mirror for v);
+  otherwise "not separated: m and v each carry part". With a = 0 the table is the one above.
+- **Beside:** the gap with its item CI, and the whole summary with S_FF taken from the re-run instead of (s3f) (a
+  code-matched diagonal).
+
+Not established by it: one re-run is one draw of the run noise, and it is on F's cell only; G's cell and the
+off-diagonal cells are assumed to carry the same noise. A gap near 0 says the old and new code agree on this cell,
+not that run noise is small in general (on the same seed and order, the trainer may be close to deterministic).
+
+The reader also re-checks the library's `val` prefix hash in `read`, as `arm_records` does (#487 review finding 8:
+the diagonal is paired with the new cells by position).
+
+## Reader, pushed 2026-12-17 09:57:48, before any record (training under way since 09:42)
 
 `c8ps3t.py`, tests `tests/test_trackC_c8ps3t.py`: the rule's synthetic gate (a planted 2 × 2 with the spread all in
 m, all in v, and half each reads `IN_M`, `IN_V`, `BOTH`, with share_m within 0.1 of the plant and I's CI across 0;

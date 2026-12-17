@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 11:10 (your Blocked decisions 234–237, 240–242, asked as questions; X19f read; X6c = (s3t) training, read ≈ 12:55; X20 (OV's rotational part) queued; PR #487). **Overwrite this line.**
+**Last updated:** 2026-12-17 11:36 (your Blocked decisions 234–237, 240–244, asked as questions; X19f read; X6c = (s3t) training + a diagonal re-run, read ≈ 14:30; X20 (OV's rotational part) queued; PR #487, `/challenge-pr` answered). **Overwrite this line.**
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | Nothing running (12-17 08:58; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
-| Running | **X6c = C8′ (s3t)** (`design-C8ps3t.md`; the 2 × 2 of F256 / G256 by m and v): queue `Mets_hdd_storage/c8p/s3t_queue.sh`, started 09:42, 4 runs ≈ 43 min each → ≈ 12:35; then the reader (pushed before any record), records ≈ 16 GPU-min, read. Check: `pgrep -f '^bash ./s3t_queue'`, `tail Mets_hdd_storage/c8p/s3t_queue.log` |
+| Running | **X6c = C8′ (s3t)** (`design-C8ps3t.md`; the 2 × 2 of F256 / G256 by m and v): queue `Mets_hdd_storage/c8p/s3t_queue.sh`, started 09:42, 4 runs ≈ 43 min each → ≈ 12:35; then `s3t_after_queue.sh`: the diagonal re-run XFF_3 / XFF0_3 (243 (c), ≈ 1.4 GPU-h → ≈ 14:00), records for all 6 (≈ 24 GPU-min), read ≈ 14:30. Check: `pgrep -f '^bash ./s3t_'`, `tail Mets_hdd_storage/c8p/s3t_after_queue.log`. **Do not merge #487 before the read lands** (#487 review 5) |
 | Read 12-17 | **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
 | Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); **X3g** design (237 (a)); **X20**, OV's rotational part (yours 12-17, "whenever we're free": a design page (design-X20, not yet written) first; X20a is CPU, weights only, so it can run beside a GPU unit; `docs/EXTENDED_STATE.md` §1 "X20"). X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
@@ -34,7 +34,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
 - 238, 239 decided by you 12-15 (C10 X5b beside U4; U4 frozen with single layers): `state_log.md` "Decided 2026-12-15 16:30".
-- 234–237, 240–242 decided by you 12-17 09:40, in session (`state_log.md` "Decided 2026-12-17 09:40"): **234 (b)** floor amended post hoc to 2 × init (≈ 0.011); **235 (b)** each arm's own objective; **236 (c)** Q2′ on read rises as description, "no rise" reported both ways; **237 (a)** X3g designed as a unit; **240 (a)** X19f amended and read; **241 (b)** spike check at every corner, **X6 extended to a 7th unit: X6c**, then closes; **242 (b)** a budget-closed thread's Parked rows wait for you.
+- 243 (c) (s3t) re-runs one diagonal pair (its gap sets the read's allowance) and 244 (a) S4′ reports both floors: decided by you 12-17 by 11:28 (`state_log.md` "Decided 2026-12-17 by 11:28").
+- 234–237, 240–242 decided by you 12-17 by 09:33, in session (`state_log.md` "Decided 2026-12-17 09:33"): **234 (b)** floor amended post hoc to 2 × init (≈ 0.011); **235 (b)** each arm's own objective; **236 (c)** Q2′ on read rises as description, "no rise" reported both ways; **237 (a)** X3g designed as a unit; **240 (a)** X19f amended and read; **241 (b)** spike check at every corner, **X6 extended to a 7th unit: X6c**, then closes; **242 (b)** a budget-closed thread's Parked rows wait for you.
 - 232. **After C8′ (s3v):** (d), (a), and X6b, d, e taken on your "continue" ((s3d), (s3f) 0.19, (s3g) 0.59, (s3p)–(s3r)): **confirm**; (b) yours 12-15, read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
@@ -58,7 +59,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/decide-1217` and must stay on it (or a descendant) until the (s3t) queues end (≈ 13:00)**: both import code from it at each step. Never edit `c8ps3[pqrt]_train.py` or `c8ps3t.py` (hashes in `meta.json` and the read). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/decide-1217` and must stay on it (or a descendant) until the (s3t) queues end (≈ 14:30)**: both import code from it at each step. Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

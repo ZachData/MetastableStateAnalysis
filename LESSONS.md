@@ -620,6 +620,13 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   the same hour). A wrong time in a status file misorders a re-read against the run it pins. Rule: **a time
   written into a tracked doc comes from `date` or the record's mtime (`stat -c %y`), read in the same
   step**; never from a running estimate.
+- 2026-12-17, the decisions session (#487), **the same slip the next day, five times, every one late by 7–23 min**.
+  The design said it opened at 09:50, but training started at 09:42. The X19f amendment was stamped 09:55, but the read was written at 09:50.
+  The decisions were stamped 09:40, but the commit recording them was pushed at 09:33. Read literally, three of these put
+  an event after the thing it was meant to precede; the true order was fine. `/challenge-pr` caught it from the push
+  log. The rule above was known and not followed: the times were written from memory while drafting. Rule unchanged;
+  **a "pushed / read / opened" time is copied from `git log --date=format:%H:%M:%S` or `stat -c %y` output in the
+  same tool call**. A lint that compares written push times against the push log is a candidate (`docs/EXTENDED_STATE.md` §6).
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -2752,6 +2759,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   sections, and the predecessor had dropped it. Dated notes were added to all seven, after output and marked as such.
   Rule: **the design template's last section is "Preflight", filled or argued; a design without one is not frozen.**
   Built the same day: `tools/lint_repo.py` rule 13 (`design-preflight`), with the 39 older designs grandfathered.
+- 2026-12-17 (#486 review 3, Blocked 242): **X19 closed at its 5-unit budget, and the next "continue" opened its Parked
+  rows as a new thread, X19′, with its own budget.** The budget rule said when a thread closes. It said nothing about
+  whether "continue" could open its Parked rows straight away. So a budget could be renewed without the user saying so,
+  and it had no force as a stopping rule. The user chose 242 (b). Rule (`CLAUDE.md`, the phases section): **a
+  budget-closed thread's Parked rows wait for the user, even on "continue"; only an extension on the record reopens it.**
+  `/challenge-pr` on #487 found the first wording attached "then" to the extension; reworded the same day.
 
 ## 7. Literature found after the construction was built
 
@@ -3053,7 +3066,7 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   in `git status`; the entry was found among dangling commits (`git fsck`), checked against the diff, put back
   with `git stash store` and the file restored. Rule: **never `git stash` in a worktree to look at old versions;
   use `git show <rev>:<path>`. The stash list is shared by every worktree and session.**
-- 2026-12-17 09:50 (decisions session), **the same slip again, hours after the rule above was written**: to run
+- 2026-12-17 (decisions session, before 10:00), **the same slip again, hours after the rule above was written**: to run
   `check.sh` on the parent commit, Claude ran `git stash -q` on a clean tree and then `git stash pop`, popping the
   same `mutation-changepoint-scope` entry onto `pyproject.toml`; restored the same way (`git fsck`, matched diff,
   `git stash store`). The rule existed on the branch but was not in view: a rule in LESSONS does not stop a reflex.

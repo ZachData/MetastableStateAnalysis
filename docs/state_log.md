@@ -755,7 +755,12 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 
 
-## Decided 2026-12-17 09:40 (Blocked 234–237, 240–242 as STATE had them, each followed by the user's decision; in session, asked as questions)
+## Decided 2026-12-17 by 11:28 (Blocked 243 and 244, asked in session after `/challenge-pr` on #487)
+
+- 243. **(s3t)'s read and run noise** (#487 review, finding 4): the read compares share_m with 0.5 on an items-only CI, while each cell is one run (a re-run pair on order R moved S by up to 0.18 ≈ ±0.09 in share_m). (a) a re-run allowance beside, IN_M / IN_V worded "within run noise" unless the CI clears 0.5 by 0.18/D; (b) keep the rule, caveat the CI as items-only; (c) re-run one diagonal pair (XF_3 / XF0_3) under the new trainer, ≈ 1.4 GPU-h past X6c's budget. **Recommend (a).** *(Decided: **(c), against the recommendation**; the allowance is the re-run's gap over D, `design-C8ps3t.md` "Amended 2026-12-17: the diagonal re-run".)*
+- 244. **S4′ U3's floors** (#487 review, finding 3): design-S4p.md still read "no rise when P < 0.1". Report every reading under both the old 0.1 and the new 2 × init floor? (a) both, the new one as the reading; (b) the new floor only. **Recommend (a).** *(Decided: **(a)**, as recommended; written into `design-S4p.md` "Amended 2026-12-17".)*
+
+## Decided 2026-12-17 09:33 (the commit that recorded them; first written "09:40", corrected after #487 review 1; Blocked 234–237, 240–242 as STATE had them, each followed by the user's decision; in session, asked as questions)
 
 - 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).** *(Decided: **(b), against the recommendation**; the new floor, asked as a follow-up: **2 × the init's largest head (≈ 0.011)**, Q5′'s other clause. Post hoc, flagged as such. On the runs read: plain s0 0.066, random s0 0.072, random s1 0.068 become rises; Hapax 0.0066–0.0069 stays "no rise", so Q2′'s precondition is unchanged.)*
 - 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).** *(Decided: **(b)**, each arm read on its own objective; s0 stays unstable on its kept targets (7.1 %), s1 stable (2.4 %); s2 not yet read on its own objective (`s4p_u2_heldout.py --all`, CPU minutes; it goes into S4′ U3).)*
