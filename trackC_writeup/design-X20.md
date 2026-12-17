@@ -103,6 +103,8 @@ not calibrated against an alternative model.
 
 ## X20d: the two blocks, causally (frozen 2026-12-17 12:31, before any output)
 
+**Read 2026-12-17 14:32: "both"** at 1000 and 4000, unequal (transport 49 % / 65 % of copying, re-read ≈ 1 %); `status-C.md` "X20d on one page".
+
 **Question.** X20a split a turned head's map into a **re-read block** P_R M, which holds every eigenvalue and so the
 whole turn, and a **transport block** P_R⊥ M, which holds 84 % of the energy and no eigenvalue. Which does the forward
 pass need for copying: what the eigenvalue statistics see, or what they miss?
