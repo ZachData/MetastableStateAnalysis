@@ -245,7 +245,8 @@ def run(a) -> int:
     D0, D1 = draws(js_by, 0), draws(js_by, 1)
     check_draws(js_by, D0, lib)
     check_draws(js_by, D1, lib)
-    write_record(out / "plan.json", {"design": "trackC_writeup/design-C5x3g.md", "code": code_sha(), "seeds": list(SEEDS),
+    # one plan per invocation: seed 0's checkpoints and seeds 1 and 4's sit in different HF caches
+    write_record(out / f"plan_seeds{'-'.join(map(str, a.seeds))}.json", {"design": "trackC_writeup/design-C5x3g.md", "code": code_sha(), "seeds": list(SEEDS),
                  "steps": list(STEPS), "prompts": list(V1), "arms": list(ARMS), "doses": list(DOSES), "batch": BS,
                  "library": {"split": "val", "k": N_LIB, "hash": lib_hash, "tokens": LIB_LEN, "shortest": min(map(len, lib))},
                  "draw0": {p: D0[p].tolist() for p in V1}, "draw1": {p: D1[p].tolist() for p in V1},
