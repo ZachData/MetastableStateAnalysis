@@ -101,6 +101,48 @@ not calibrated against an alternative model.
 **Budget.** 1 unit, CPU minutes. Code `trackC_writeup/x20a.py`, tests `tests/test_x20a.py`; output
 `data/trackC/x20/2026-12-17-a/`.
 
+## X20d: the two blocks, causally (frozen 2026-12-17 12:31, before any output)
+
+**Question.** X20a split a turned head's map into a **re-read block** P_R M, which holds every eigenvalue and so the
+whole turn, and a **transport block** P_R⊥ M, which holds 84 % of the energy and no eigenvalue. Which does the forward
+pass need for copying: what the eigenvalue statistics see, or what they miss?
+
+**Cells.** `pythia-410m` seed 0, steps **1000 and 4000** (C10 U4's; 143000 left out, because its wiring check is X5b's).
+The heads are **C10 U3's four 7d members** (`c10_u3_run.members()`: L5H2, L7H8, L12H5, L8H6), edited together. The
+map is S2's frame core K = Bq Cqᵀ (the effective map, with LN's γ and centring, as C10 U3 and U4 edit it). R = col(Cq),
+what the head reads in frame coordinates; P_R = U_r U_rᵀ.
+
+| arm | edit (each member) | known answer (refuses) |
+|---|---|---|
+| **in** | K → P_R K (drop the transport block) | its nonzero eigenvalues equal K's (max |Δ| ≤ 1e-9 ‖K‖, sorted) |
+| **out** | K → P_R⊥ K (drop the re-read block, and with it every eigenvalue) | max |λ| ≤ 1e-9 ‖K‖ |
+
+Each arm is read against **20 damage-matched random edits** of the same four heads: C10 U4's `run_arm`, with the
+controls' direction drawn in each head's whole frame (as U4's gate), their v1 NLL rise matched to the arm's within
+±10 % by bisection; ≥ 15 matched or the cell refuses; size-matched below U4's 0.005-nat floor. Read on S2's G (copying:
+the NLL of a repeated sequence's first half minus its second).
+
+**Rule.** Per arm and step, S2's label of the arm's G against its matched controls: **"lower"** (below every one: the
+edit costs copying beyond random damage of its size), "higher", else "as its controls".
+
+**Reading.** Per step: "**copying needs the transport block**" if *in* reads "lower" and *out* does not; "**copying
+needs the re-read block**" if *out* reads "lower" and *in* does not; "**both**" if both read "lower"; "**neither,
+beyond damage**" if neither does. Beside: each arm's NLL rise and G against base, each member's ω and E2 in the frame,
+and V.
+
+**Calibration gate (at 1000, before any arm; refuses on a miss).** C10 U4's gate, re-run under this code with its own
+seeds: the four members zeroed against their 20 matched controls must read G "lower", and 5 further matched null
+draws must read "as its controls" in ≥ 4. Known answers before any arm, as U4: the wiring check, base V equal to S2's
+panel, the hook's read-back within `s2.READBACK_TOL`.
+
+**Not established by design.** Four heads, one seed. "Copying" is S2's G alone. The two edits differ greatly in size
+(the transport block carries 84 % of the raw energy), so damage matching, not edit size, makes them comparable. The
+re-read block's removal also removes its share of what later layers read. "Needs" means this edit at this damage, not
+a mechanism.
+
+**Budget.** 1 unit, ≈ 10–20 GPU-min after (s3t) frees the GPU. Code `trackC_writeup/x20d.py`, tests
+`tests/test_x20d.py`; output `data/trackC/x20/2026-12-17-d/`.
+
 ## Preflight (argued, not run)
 
 `tools.design_preflight` checks five shapes of a rule that cannot reject. Here: the counted bands (≤ 0.2, ≥ 0.5) sit
