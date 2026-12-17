@@ -59,7 +59,7 @@ S(arm − its flat control): **S_FG** (XFG − XFG0), **S_GF** (XGF − XGF0); t
 
 Beside: I with its CI (an additive 2 × 2 puts it near 0); each cell's S / S_E (S_E (p)'s 5.00); each arm's own swap
 excess against BK_3 (XFG0 − BK_3, XGF0 − BK_3); per-state counts; each run's logged loss and pre-clip ‖g‖ over
-257–272 and 273–288 against XF's, XG's and E's; the carried-direction cosine of each mixed state (as (s3g)'s beside).
+257–272 and 273–288 against XF's, XG's and E's. (The carried-direction cosine of each mixed state, as (s3g)'s beside, was listed here at 09:50 and **dropped at 10:20, before any record**: it needs (s3g)'s separate beside script; Parked.)
 
 **Lean** (before any update; not a reading): mostly m 45 %, not separated 35 %, mostly v 10 %, no split read 10 %.
 
@@ -82,3 +82,12 @@ m" means "this m with this v"; the step counter is 256's in all four; two foreig
    implements it and is reviewed against it.
 4. **share_m against 0.5** is a placed bar (the midpoint), not calibrated; with D ≈ 2.0 and item CIs of ≈ ± 0.3 per
    cell, "not separated" is likely unless one moment carries most of it.
+
+## Reader, pushed 2026-12-17 10:20, before any record (training under way since 09:42)
+
+`c8ps3t.py`, tests `tests/test_trackC_c8ps3t.py`: the rule's synthetic gate (a planted 2 × 2 with the spread all in
+m, all in v, and half each reads `IN_M`, `IN_V`, `BOTH`, with share_m within 0.1 of the plant and I's CI across 0;
+a planted null reads "no split"). The diagonal loads from the pinned records as S_FF 0.973 and S_GG 2.934 (the
+recorded 0.19 and 0.59 of S_E). The read itself also re-runs (s3v)'s calibration (E and L against BK_3) and
+refuses if it fails.
+
