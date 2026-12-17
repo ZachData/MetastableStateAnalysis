@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 09:45 (your Blocked decisions 234–237, 240–242, asked as questions; branch `claude/decide-1217` from #486's tip). **Overwrite this line.**
+**Last updated:** 2026-12-17 10:05 (your Blocked decisions 234–237, 240–242, asked as questions; X19f read; X6c = (s3t) training, read ≈ 12:55; PR #487). **Overwrite this line.**
 
 ## What this is
 
@@ -39,7 +39,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#485 open; **this session's `claude/x19p-1217`** (`Mets-work`, PR #486) branches from #485's tip, so it carries all four: **merge only the newest (#486)**. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#486 open; **this session's `claude/decide-1217`** (`Mets-work`, PR #487) branches from #486's tip, so it carries all five: **merge only the newest (#487)**; the (s3t) read lands on it as a later commit. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -58,7 +58,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x19p-1217`**; never edit `c8ps3[pqr]_train.py` (hashes in `meta.json`). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/decide-1217` and must stay on it (or a descendant) until the (s3t) queues end (≈ 13:00)**: both import code from it at each step. Never edit `c8ps3[pqrt]_train.py` or `c8ps3t.py` (hashes in `meta.json` and the read). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

@@ -3053,6 +3053,12 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   in `git status`; the entry was found among dangling commits (`git fsck`), checked against the diff, put back
   with `git stash store` and the file restored. Rule: **never `git stash` in a worktree to look at old versions;
   use `git show <rev>:<path>`. The stash list is shared by every worktree and session.**
+- 2026-12-17 09:50 (decisions session), **the same slip again, hours after the rule above was written**: to run
+  `check.sh` on the parent commit, Claude ran `git stash -q` on a clean tree and then `git stash pop`, popping the
+  same `mutation-changepoint-scope` entry onto `pyproject.toml`; restored the same way (`git fsck`, matched diff,
+  `git stash store`). The rule existed on the branch but was not in view: a rule in LESSONS does not stop a reflex.
+  Same session, lesson 2's 09-24 pipe: `./scripts/check.sh | tail && git commit` committed `ffb7683c` over a
+  CLAUDE.md line-cap error (fixed in `a5994640`). Every later commit captured `rc=$?` first.
 
 ## 9. Token cost: reading to orient instead of working
 
