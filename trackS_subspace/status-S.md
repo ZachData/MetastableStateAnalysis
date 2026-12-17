@@ -27,7 +27,8 @@
   - S2 unit 2 (Blocked 87 (a) and 88 (a), the user's): neither symmetrising every head's OV nor removing its rotation in the Schur planes takes the energy break back toward monotone at any scored step (R1 "not shown" under both; the symmetric part raises the violations beyond random edits of its size at 512 and 143000), and the one OV-only edit tried with a known destination does not either (every head given its step-128 map halves the violations at 512 and 1000 but leaves 29–61); in-context copying survives the rotation's removal at all four steps; the displacement guard was made description for R1 and R2 after it refused both planted effects (R3's guard is Blocked 89) — `trackS_subspace/status-S.md` "S2 unit 2"
   - S2 unit 1 (Blocked 86 (a) and (i), the user's: arm b in Schur planes, 3 units): the hook is the model at its base core and every arm's read-back is exact; at 8000, off the grid, both arms move the residual stream further than all 40 of their size-matched random edits, so the frozen displacement guard would leave their cells unread; arm a's random edits alone break most in-context copying; removing rotation in the Schur planes changes about a tenth of each head's map; the shared write space meets the shared read and key spaces from 512; the freeze is Blocked 87 — `trackS_subspace/status-S.md` "S2 unit 1"
   - S2 opened 2026-10-21 (Blocked 86 since decided (a) and (i)): every head's OV edited at once, (a) to its symmetric part and (b) with its rotation removed (recommended: in an orthonormal basis of each invariant plane, since λ → Re λ in the eigenbasis edits a head by 1.6× its size at 512), each against 40 random edits matched in size and in the edited head's norm, and read only beyond the gain change alone; reading the energy break, in-context copying and S1's shared rotation; no theorem predicts "monotone" for (a) — `trackS_subspace/design-S2.md`
-- **Superseded / wrong:** none
+- **Superseded / wrong:**
+  - S2's G0 checked its hook against the model only at 0 and 8000; at 143000 the hook reproduces the model to 5.15e-4, above G0's 1e-4 (C10 U3, 2026-12-15). S2's base counts there are unchanged. **C10 X5b (12-15 evening) measured the gap: float32 rounding, not wiring** (the float64 hook against the float64 model 1.5e-12; the float32 model itself is 5.0e-4 off float64), so S2's 143000 cells are wired right, with a float32 gap of 4.8e-6 on G — `trackS_subspace/status-S.md` "Corrections received"
 - **Registry:** none, because Track S is tier 1 on an exploration rung (`trackS_subspace/design-S1.md` "Fences")
 - **Depends on:** none
 - **Feeds:** C
@@ -38,7 +39,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-11 · body `4ea85fe2a2`
+- **Reviewed:** 2026-12-15 · body `e57c6d2f8a`
 <!-- /phase-card -->
 
 ## Units
@@ -76,6 +77,15 @@
   measured: on a leave-the-layer-out S they read as before from 512, so the bias moves none of
   S1's readings there; before 512 `ov_neg`'s and `ov_pos`'s outside-Haar `share` layers (up to 11)
   were the bias (0–2 on S₋ₗ). "S2 unit 3" below.
+- 2026-12-15, C10 U3 (Track C): S2's hook was checked against the model only at 0 and 8000 (G0's
+  `WIRING_STEPS`). At 143000 the same hook at the base core differs from the model by up to 5.15e-4
+  relative (every feed, logits and hidden states), above G0's placed 1e-4; at 512–4000 it is 2–4e-6.
+  S2's base V at 143000 equals the panel (70), so base counts are unchanged; how far the gap moves
+  S2's 143000 arm cells is unmeasured. `trackC_writeup/status-C.md` "C10 U3 on one page", Parked (iii).
+- 2026-12-15 evening, C10 X5b (Track C): the 2026-12-15 line above is resolved. In float64 the hook at the base core
+  reproduces the float64 model at 143000 to 1.5e-12 (every feed, logits and hidden states), and the float32 model is
+  itself 5.0e-4 from float64 there, so the 5.15e-4 is float32 rounding at the trained step, not a wrong hook; on the
+  readouts the gap is 4.8e-6 on G (V unchanged). S2's 143000 cells stand as wired. `trackC_writeup/status-C.md` "C10 X5b".
 
 ## S4′ unit 2, the arms (2026-12-10 to 12-11, closed at its done-when)
 

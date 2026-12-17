@@ -1,5 +1,7 @@
 """Library L′ (a) (`prompt_library/l2p.py`, design-L.md "L′ (a)"): prefix statistics from cumulative sums
 equal the direct formula; the share's arithmetic recovers a planted share and can fail."""
+import json
+
 import numpy as np
 import pytest
 
@@ -106,11 +108,16 @@ def test_planted_gate_passes_and_can_fail():
     assert not bad["pass"], bad
 
 
-def test_known_gate_refuses_other_code(tmp_path):
+def test_known_gate_refuses_other_code_k_library_span_or_texts(tmp_path):
+    meta = {"code": "aaa", "k": 1024, "library_hash": "L", "span_sha": "S", "prompts_hash": "P"}
     p = tmp_path / "known.json"
-    p.write_text('{"pass": true, "code": "aaa"}')
-    assert l2p.gate(p, "bbb")["pass"] is False and l2p.gate(p, "aaa")["pass"] is True
-    assert l2p.gate(tmp_path / "nope.json", "aaa")["pass"] is False
+    p.write_text(json.dumps({"pass": True, **meta}))
+    assert l2p.gate(p, meta)["pass"] is True
+    for key, other in (("code", "bbb"), ("k", 8), ("library_hash", "M"), ("span_sha", "T"), ("prompts_hash", "Q")):
+        assert l2p.gate(p, {**meta, key: other})["pass"] is False, key
+    assert l2p.gate(tmp_path / "nope.json", meta)["pass"] is False
+    p.write_text('{"pass": true, "code": "aaa"}')              # a known.json from before these fields: refused
+    assert l2p.gate(p, meta)["pass"] is False
 
 
 def _fake_recs(g, n_items=60):
@@ -139,8 +146,10 @@ def test_reading_and_k4_run_on_fake_records():
     u2 = {n: {"series": {"rho_mid": [0.8, 0.5, 0.3, 0.6], "rho_mid_no0": [0.8, 0.5, 0.3, 0.6]}} for n in recs}
     res = l2p.reading(recs, u2)
     for n, v in res.items():
-        assert v["q1"]["G"] == pytest.approx(0.8 - l2p.t5c.mid_series(recs[n]["rho"][..., recs[n]["prefix_set"].index(512)])[0], abs=1e-9) \
-            or v["q1"]["share"] is not None or v["q1"]["label"] == "no gap to explain"
+        sL = l2p.t5c.mid_series(recs[n]["rho"][..., recs[n]["prefix_set"].index(512)])
+        gap = np.asarray(u2[n]["series"]["rho_mid"]) - sL
+        assert v["q1"]["G"] == pytest.approx(float(gap.max()), abs=1e-12)
+        assert v["q1"]["t_star_step"] == recs[n]["steps"][int(np.argmax(gap))]
     q = res["pythia-70m"]["q2"]
     assert q["dd"] == pytest.approx(0.05, abs=0.01) and q["label"] == "length matters"
     assert res["dodecahedron-32m"]["q2"] is None

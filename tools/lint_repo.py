@@ -768,6 +768,212 @@ def rule_json_writer(lint: Linter) -> None:
                        + ("remove the entry" if have == 0 else f"lower it to {have}") + " (the list only shrinks)")
 
 
+# ---------------------------------------------------------------------------
+# Rule 12 — a `require=` key that the same function fills with text
+# ---------------------------------------------------------------------------
+
+RULE_12_WHY = """\
+LESSONS.md 2 (2026-12-05, 12-07, 12-16, 12-17). core.records.write_record's
+`require=` checks that each named path holds numbers. Four runners named a key
+whose value is a text label ("reading", "label"); each read was refused only at
+the end, after its computation, and the fix changed the code hash, so a gate
+was re-run each time. The prose rule ("name numeric counts") broke three times.
+This rule reads each write_record call's `require=` keys and refuses one that
+the same function assigns, on the record it writes, a string, an f-string,
+a call to a function of the module annotated `-> str`, or a value read
+from another record's text-like key (reading, label, verdict, ...). Escape: `# require: <reason>` on the
+call's first line."""
+
+_TEXTY_KEYS = frozenset({"reading", "label", "verdict", "qualifier", "outcome"})
+
+
+def _const_str(node) -> str | None:
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _required_keys(call: ast.Call) -> list[str]:
+    """The top-level keys a write_record call's `require=` names (a str, a tuple of str, or a sequence of those)."""
+    for kw in call.keywords:
+        if kw.arg != "require":
+            continue
+        out = []
+        items = kw.value.elts if isinstance(kw.value, (ast.Tuple, ast.List)) else [kw.value]
+        for it in items:
+            if isinstance(it, (ast.Tuple, ast.List)) and it.elts:       # a tuple path: its components are literal keys
+                s = _const_str(it.elts[0])
+                if s is not None:
+                    out.append(s)
+                continue
+            s = _const_str(it)                                         # a dotted string path: split on dots
+            if s is not None:
+                out.append(s.split(".")[0])
+        return out
+    return []
+
+
+def _texty(value: ast.AST, str_fns: frozenset = frozenset()) -> bool:
+    if _const_str(value) is not None or isinstance(value, ast.JoinedStr):
+        return True
+    if isinstance(value, ast.Call):
+        f = value.func
+        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+        return name in str_fns
+    if isinstance(value, ast.Subscript):                  # x["...", ...]["reading"]: a text field read elsewhere
+        return _const_str(value.slice) in _TEXTY_KEYS
+    return False
+
+
+def _top_keys(d: ast.Dict, into: dict) -> None:
+    for k, v in zip(d.keys, d.values):
+        if k is None and isinstance(v, ast.Dict):              # {**other}: not followed
+            continue
+        if _const_str(k) is not None:
+            into.setdefault(_const_str(k), []).append(v)
+
+
+def _own_nodes(fn: ast.AST):
+    """The nodes of ``fn``'s own scope: nested functions, lambdas and classes are not entered (they are their own
+    scopes, checked on their own; CodeRabbit on #486, round 2)."""
+    stack = list(ast.iter_child_nodes(fn))
+    while stack:
+        node = stack.pop()
+        yield node
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            stack.extend(ast.iter_child_nodes(node))
+
+
+def _reaching_sets(fn: ast.AST, name: str, before: int) -> dict:
+    """Key → values set on record ``name`` by assignments in ``fn``'s own scope above line ``before``, in line order; a
+    rebinding of ``name`` discards what came before (CodeRabbit on #486, round 2). Straight-line approximation: an
+    assignment later in a loop body is not seen as reaching an earlier call."""
+    sets: dict = {}
+    assigns = sorted((n for n in _own_nodes(fn) if isinstance(n, ast.Assign) and n.lineno < before),
+                     key=lambda n: (n.lineno, n.col_offset))
+    for node in assigns:
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id == name:
+                sets = {}
+                if isinstance(node.value, ast.Dict):
+                    _top_keys(node.value, sets)
+            elif (isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == name
+                  and _const_str(t.slice) is not None):
+                sets.setdefault(_const_str(t.slice), []).append(node.value)
+    return sets
+
+
+def require_text_keys(text: str) -> list[tuple[int, str]]:
+    """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
+    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return []
+    lines = text.splitlines()
+    str_fns = frozenset(f.name for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+                        and isinstance(f.returns, ast.Name) and f.returns.id == "str")
+    out = []
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for call in _own_nodes(fn):
+            if not (isinstance(call, ast.Call) and (getattr(call.func, "id", None) == "write_record"
+                                                    or getattr(call.func, "attr", None) == "write_record")):
+                continue
+            if "# require:" in lines[call.lineno - 1] or len(call.args) < 2:
+                continue
+            keys = _required_keys(call)
+            if not keys:
+                continue
+            rec, sets = call.args[1], {}
+            if isinstance(rec, ast.Dict):
+                _top_keys(rec, sets)
+            elif isinstance(rec, ast.Name):
+                sets = _reaching_sets(fn, rec.id, call.lineno)
+            for key in keys:
+                if any(_texty(v, str_fns) for v in sets.get(key, [])):
+                    out.append((call.lineno, key))
+    return out
+
+
+def rule_require_text_keys(lint: Linter) -> None:
+    for py in _project_py_files():
+        if "tests" in py.parts:
+            continue
+        try:
+            text = py.read_text(encoding="utf-8")
+        except UnicodeDecodeError:               # pragma: no cover - defensive
+            continue
+        for line, key in require_text_keys(text):
+            lint.error("require-text-key", py, line,
+                       f"`require=` names {key!r}, which this function sets to text; write_record refuses a "
+                       "path with no numbers, after the computation (LESSONS.md 2). Name a numeric key, or "
+                       "mark the call `# require: <reason>`")
+
+
+# ---------------------------------------------------------------- rule 13: a frozen design names its preflight
+
+RULE_13_WHY = """A design that freezes cites its `python -m tools.design_preflight` report's sha256 or argues its omission
+(CLAUDE.md "Calibration gate"). Seven designs in a row (2026-12-14 to 12-17) froze with neither, unnoticed until a
+review (LESSONS.md 6, 2026-12-17): each copied its predecessor's sections. A `design-*.md` that says "frozen" must
+mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks."""
+
+#: frozen designs that name no preflight, as of 2026-12-17 (most predate the 2026-12-03 rule); only shrinks
+_PREFLIGHT_GRANDFATHERED = frozenset({
+    "archive/p3_crosscoder/design-3.md",
+    "archive/p4_mstate_features/design-4.md",
+    "p10_cluster_function/design-10.md",
+    "p1d_cluster_ensemble/design-1d.md",
+    "p1e_energy_field/design-1e.md",
+    "p2_eigenspectra/design-2.md",
+    "p7_motifs/design-7.md",
+    "p8_scale_ladder/design-8.md",
+    "trackA_force/design-A2.md",
+    "trackA_force/design-A3.md",
+    "trackA_force/design-A.md",
+    "trackB_circuit/design-B2a.md",
+    "trackB_circuit/design-B2.md",
+    "trackB_circuit/design-B3.md",
+    "trackB_circuit/design-B7.md",
+    "trackB_circuit/design-B7pc.md",
+    "trackB_circuit/design-B7pcp.md",
+    "trackB_circuit/design-B7pd.md",
+    "trackB_circuit/design-B7p.md",
+    "trackB_circuit/design-B.md",
+    "trackC_writeup/design-C4.md",
+    "trackC_writeup/design-C4pc.md",
+    "trackC_writeup/design-C4pdf.md",
+    "trackC_writeup/design-C4peg.md",
+    "trackC_writeup/design-C4p.md",
+    "trackC_writeup/design-C5m1.md",
+    "trackC_writeup/design-C6.md",
+    "trackC_writeup/design-C7.md",
+    "trackC_writeup/design-C8.md",
+    "trackC_writeup/design-C8pj.md",
+    "trackC_writeup/design-C8p.md",
+    "trackC_writeup/design-C8ps1e.md",
+    "trackC_writeup/design-C9.md",
+    "trackN_neurons/design-N1.md",
+    "trackS_subspace/design-S4.md",
+    "trackS_subspace/design-S4p.md",
+    "trackT_timaeus/design-T2.md",
+    "trackT_timaeus/design-T5.md",
+    "trackT_timaeus/design-T5p.md",
+})
+
+
+def rule_design_preflight(lint: Linter) -> None:
+    for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/", 1)[0] in ("archive", "data") or rel in _PREFLIGHT_GRANDFATHERED:
+            continue
+        text = p.read_text(encoding="utf-8")
+        if re.search(r"frozen", text, re.I) and "design_preflight" not in text:
+            lint.error("design-preflight", p, 1,
+                       "a frozen design names no `tools.design_preflight` report and argues no omission "
+                       "(CLAUDE.md \"Calibration gate\"; LESSONS.md 6). Cite the report's sha256, or add a "
+                       "\"No `tools.design_preflight` report\" section saying why")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -780,6 +986,8 @@ RULES = [
     ("pyproject-packages",    rule_pyproject_packages,       RULE_9_WHY),
     ("lit-index-row",         rule_lit_index_rows,           RULE_10_WHY),
     ("json-writer",           rule_json_writer,              RULE_11_WHY),
+    ("require-text-key",      rule_require_text_keys,        RULE_12_WHY),
+    ("design-preflight",      rule_design_preflight,         RULE_13_WHY),
 ]
 
 
