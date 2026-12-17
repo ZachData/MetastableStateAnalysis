@@ -58,3 +58,15 @@ def test_labels():
     assert nn.reading_of("indefinite") == "spectral only"
     assert nn.reading_of("repulsive as a quadratic form") == "a repulsive field"
     assert nn.reading_of("not separated") == "not separated"
+
+
+def test_weights_sha_reads_contents_not_names(tmp_path):
+    """CodeRabbit on #486, round 2: the gate binds to the checkpoint's bytes, not only to equal E2."""
+    (tmp_path / "config.json").write_text("{}")
+    (tmp_path / "model.safetensors").write_bytes(b"\x00" * 64)
+    a = nn.weights_sha(tmp_path)
+    (tmp_path / "model.safetensors").write_bytes(b"\x00" * 63 + b"\x01")
+    assert nn.weights_sha(tmp_path) != a
+    (tmp_path / "model.safetensors").unlink()
+    with pytest.raises(nn.Refused):
+        nn.weights_sha(tmp_path)

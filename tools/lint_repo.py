@@ -799,9 +799,12 @@ def _required_keys(call: ast.Call) -> list[str]:
         out = []
         items = kw.value.elts if isinstance(kw.value, (ast.Tuple, ast.List)) else [kw.value]
         for it in items:
-            if isinstance(it, (ast.Tuple, ast.List)) and it.elts:
-                it = it.elts[0]
-            s = _const_str(it)
+            if isinstance(it, (ast.Tuple, ast.List)) and it.elts:       # a tuple path: its components are literal keys
+                s = _const_str(it.elts[0])
+                if s is not None:
+                    out.append(s)
+                continue
+            s = _const_str(it)                                         # a dotted string path: split on dots
             if s is not None:
                 out.append(s.split(".")[0])
         return out
@@ -828,6 +831,36 @@ def _top_keys(d: ast.Dict, into: dict) -> None:
             into.setdefault(_const_str(k), []).append(v)
 
 
+def _own_nodes(fn: ast.AST):
+    """The nodes of ``fn``'s own scope: nested functions, lambdas and classes are not entered (they are their own
+    scopes, checked on their own; CodeRabbit on #486, round 2)."""
+    stack = list(ast.iter_child_nodes(fn))
+    while stack:
+        node = stack.pop()
+        yield node
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            stack.extend(ast.iter_child_nodes(node))
+
+
+def _reaching_sets(fn: ast.AST, name: str, before: int) -> dict:
+    """Key → values set on record ``name`` by assignments in ``fn``'s own scope above line ``before``, in line order; a
+    rebinding of ``name`` discards what came before (CodeRabbit on #486, round 2). Straight-line approximation: an
+    assignment later in a loop body is not seen as reaching an earlier call."""
+    sets: dict = {}
+    assigns = sorted((n for n in _own_nodes(fn) if isinstance(n, ast.Assign) and n.lineno < before),
+                     key=lambda n: (n.lineno, n.col_offset))
+    for node in assigns:
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id == name:
+                sets = {}
+                if isinstance(node.value, ast.Dict):
+                    _top_keys(node.value, sets)
+            elif (isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == name
+                  and _const_str(t.slice) is not None):
+                sets.setdefault(_const_str(t.slice), []).append(node.value)
+    return sets
+
+
 def require_text_keys(text: str) -> list[tuple[int, str]]:
     """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
     function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text."""
@@ -842,7 +875,7 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
     for fn in ast.walk(tree):
         if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
-        for call in ast.walk(fn):
+        for call in _own_nodes(fn):
             if not (isinstance(call, ast.Call) and (getattr(call.func, "id", None) == "write_record"
                                                     or getattr(call.func, "attr", None) == "write_record")):
                 continue
@@ -855,15 +888,7 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
             if isinstance(rec, ast.Dict):
                 _top_keys(rec, sets)
             elif isinstance(rec, ast.Name):
-                for node in ast.walk(fn):
-                    if not isinstance(node, ast.Assign):
-                        continue
-                    for t in node.targets:
-                        if isinstance(t, ast.Name) and t.id == rec.id and isinstance(node.value, ast.Dict):
-                            _top_keys(node.value, sets)
-                        elif (isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == rec.id
-                              and _const_str(t.slice) is not None):
-                            sets.setdefault(_const_str(t.slice), []).append(node.value)
+                sets = _reaching_sets(fn, rec.id, call.lineno)
             for key in keys:
                 if any(_texty(v, str_fns) for v in sets.get(key, [])):
                     out.append((call.lineno, key))

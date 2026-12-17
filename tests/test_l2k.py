@@ -43,6 +43,8 @@ def test_tables_on_fake_records(tmp_path):
     items_t = l2k.item_mid(recs["rho"][..., i512][recs["steps"].index(recs["steps"][1])])
     prompts_t = np.median(PP[1][:, l2k.MID], 1)
     assert t["n_above_library_median"] == int((prompts_t > np.median(items_t)).sum())
+    with pytest.raises(l2k.L2kRefused):                   # a wrong 7-series is refused (restored: CodeRabbit on #486)
+        l2k.tables(recs, "pythia-70m", subsets, tmp_path, np.asarray(u2_series) + 0.01, recs["steps"][1], sub_min=30)
 
 
 def test_n_above_the_median_through_tables(tmp_path, monkeypatch):

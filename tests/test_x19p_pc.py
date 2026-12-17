@@ -61,3 +61,13 @@ def test_token_positions_fixed_and_in_range():
     a, b = pc.token_positions(300, 2), pc.token_positions(300, 2)
     assert np.array_equal(a, b) and a.min() >= pc.T_FROM and len(a) == pc.N_TOK
     assert len(pc.token_positions(20, 0)) == 4
+
+
+def test_the_measurement_fingerprint_covers_its_configuration(monkeypatch):
+    """CodeRabbit on #486, round 2: a changed position or sampling constant must change `meas`, so old records refuse."""
+    m0 = pc.meas_sha()
+    for name, v in (("N_TOK", pc.N_TOK + 1), ("T_FROM", pc.T_FROM + 1), ("SEED", pc.SEED + 1), ("K", pc.K + 1)):
+        monkeypatch.setattr(pc, name, v)
+        assert pc.meas_sha() != m0, name
+        monkeypatch.undo()
+    assert pc.meas_sha() == m0

@@ -51,7 +51,23 @@ def meas_sha() -> str:
     from core import pythia_weights as pw
     from trackC_writeup import x19a
     fns = (e2_from_eigs, fro2, sym_eigs, stats, head_stats, x19a.head_factors, x19a.eff_B, pw.split_qkv_from_layer)
-    return hashlib.sha256("\n".join(inspect.getsource(f) for f in fns).encode()).hexdigest()[:12]
+    conf = repr({"keys": KEYS})              # the measurement's configuration too (CodeRabbit on #486, round 2)
+    return hashlib.sha256(("\n".join(inspect.getsource(f) for f in fns) + conf).encode()).hexdigest()[:12]
+
+
+def weights_sha(src: Path) -> str:
+    """The checkpoint's contents: sha256 over its config and weight files, in name order (CodeRabbit on #486, round 2:
+    equal E2 does not show equal weights; a head rescaled as O R, R⁻¹ V keeps E2 and changes eta)."""
+    h = hashlib.sha256()
+    files = sorted(p for p in Path(src).iterdir() if p.name == "config.json" or p.suffix in (".safetensors", ".bin"))
+    if not any(p.suffix in (".safetensors", ".bin") for p in files):
+        raise Refused(f"{src}: no weight file")
+    for p in files:
+        h.update(p.name.encode())
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 24), b""):
+                h.update(chunk)
+    return h.hexdigest()[:16]
 
 
 # ---------------------------------------------------------------- statistics on factors (pure numpy; tested)
@@ -198,6 +214,7 @@ def run_pass(a) -> int:
                     raise Refused(f"{f} was written by another measurement")
                 continue
             t0 = time.time()
+            wsha = weights_sha(_snapshot(run, step))
             model = load_local(_snapshot(run, step), "cpu")
             hs = head_stats(model)
             ke2 = known_e2(run, step, hs["e2"])
@@ -206,7 +223,8 @@ def run_pass(a) -> int:
                 x = np.asarray(hs[k], float)
                 if x.size == 0 or not np.all(np.isfinite(x)):
                     raise Refused(f"{run} {step}: {k} empty or not finite")
-            rec = {"run": run, "step": step, "code": code_sha(), "meas": meas_sha(), "known": {"e2_max_abs": ke2}, **hs}
+            rec = {"run": run, "step": step, "code": code_sha(), "meas": meas_sha(), "weights_sha256": wsha,
+                   "known": {"e2_max_abs": ke2}, **hs}
             write_record(f, rec, require=(("eta",), ("e2_sym",)), indent=None)
             print(json.dumps({"run": run, "step": step, "known_e2": ke2, "s": round(time.time() - t0, 1)}), flush=True)
     return 0
@@ -255,12 +273,13 @@ def gate(a) -> int:
     res["g3"] = {"eta_ci": [lo, hi], "e2_sym_median": float(np.median(sym3)), "e2_sym_label": label_sym(slo, shi)}
     res["known"] = {"schur_max": float(max(schur_err)), "sym_max_rel": float(max(sym_err)),
                     # the gate's checkpoint is the pass's: its E2 equals the record's head for head (CodeRabbit on #486)
-                    "same_weights_e2_max": float(np.abs(np.asarray(e2_gate) - np.asarray(rec1000["e2"])).max())}
+                    "same_weights_e2_max": float(np.abs(np.asarray(e2_gate) - np.asarray(rec1000["e2"])).max()),
+                    "same_weights_sha": weights_sha(_snapshot("pythia-410m", 1000)) == rec1000.get("weights_sha256")}
     parts = {"g1": res["g1"]["eta_max"] <= 1e-9 and res["g1"]["e2_sym_max"] <= 1e-12 and res["g1"]["e2_max"] == 0.0,
              "g2": res["g2"]["eta_min"] >= ETA_NIL and 0.40 <= res["g2"]["e2_sym"][0] and res["g2"]["e2_sym"][1] <= 0.60,
              "g3": 0.55 <= lo and hi <= 0.65,
              "known": res["known"]["schur_max"] <= SCHUR_TOL and res["known"]["sym_max_rel"] <= SYM_TOL,
-             "same_weights": res["known"]["same_weights_e2_max"] <= 1e-12}
+             "same_weights": res["known"]["same_weights_sha"] and res["known"]["same_weights_e2_max"] <= 1e-12}
     res["parts"] = {k: bool(v) for k, v in parts.items()}
     res["pass"] = bool(all(parts.values()))
     write_record(out / "gate.json", res, require=(("g1",),))
@@ -315,7 +334,7 @@ def read(a) -> int:
     if g.get("inputs") != gate_inputs(out):
         raise Refused("the gate was calibrated on other inputs: run `gate` again")
     rng = np.random.default_rng(SEED + 1)
-    res = {"code": code_sha(), "gate": "pass"}
+    res = {"code": code_sha(), "meas": meas_sha(), "gate": "pass"}
     for run in a.runs:
         res[run] = read_run(load(out, run), rng)
     res["reading"] = res["pythia-410m"]["reading"]

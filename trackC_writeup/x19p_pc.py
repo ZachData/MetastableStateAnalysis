@@ -55,7 +55,9 @@ def meas_sha() -> str:
     from trackC_writeup import x19a
     fns = (p_of, token_positions, directions_of, one_prompt, head_a, known_a, x19a.cosine_write, x19a.eff_B,
            x19a.head_factors, x19a.directions, pw.split_qkv_from_layer)
-    return hashlib.sha256("\n".join(inspect.getsource(f) for f in fns).encode()).hexdigest()[:12]
+    # the configuration as well as the code (CodeRabbit on #486, round 2): positions, sampling and directions
+    conf = repr({"K": K, "N_TOK": N_TOK, "T_FROM": T_FROM, "SEED": SEED, "x19a": [x19a.N_DIR, x19a.SEED, x19a.T_MIN]})
+    return hashlib.sha256(("\n".join(inspect.getsource(f) for f in fns) + conf).encode()).hexdigest()[:12]
 
 
 # ---------------------------------------------------------------- statistics (pure numpy; tested)
@@ -401,7 +403,7 @@ def read(a) -> int:
     if g.get("inputs") != gate_inputs(out):
         raise Refused("the gate was calibrated on other inputs: run `gate` again")
     rng = np.random.default_rng(SEED + 2)
-    res = {"code": code_sha(), "gate": "pass", "cells": {}}
+    res = {"code": code_sha(), "meas": meas_sha(), "gate": "pass", "cells": {}}
     for run in RUNS:
         for step in STEPS:
             r = load_rec(out, run, step)

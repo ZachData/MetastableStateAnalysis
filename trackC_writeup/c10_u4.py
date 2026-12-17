@@ -294,7 +294,9 @@ def gate_read(rec: Dict) -> Dict:
     z = (rec.get("match") or {}).get("z") or {}
     want = [f"z_ctl_{d}" for d in range(N_CTL) if (z.get("ctl") or {}).get(str(d), {}).get("matched")] \
         + [f"z_null_{j}" for j in range(N_NULL) if (z.get("null") or {}).get(str(j), {}).get("matched")]
-    have_all = all(str(d) in (z.get("ctl") or {}) for d in range(N_CTL))   # a calibration stopped part way (CodeRabbit on #486)
+    # a calibration stopped part way, at a control or a null draw, is unfinished (CodeRabbit on #486, rounds 1 and 2)
+    have_all = (all(str(d) in (z.get("ctl") or {}) for d in range(N_CTL))
+                and all(str(j) in (z.get("null") or {}) for j in range(N_NULL)))
     if not have_all or "target" not in z or any(k not in c for k in ["z", "base", *want]):
         # an unfinished calibration (e.g. saved by _open_step before a wiring refusal) is "not passed", not a KeyError
         # (CodeRabbit on #485 round 4)
@@ -404,7 +406,7 @@ def read(out: Path) -> Dict:
            "gate": gate_read(json.loads(gb)), "steps": {}}
     if not res["gate"].get("pass"):
         raise U4Error(f"the gate does not pass under the current rule: {res['gate']}")
-    res["gate_as_stored"] = json.loads(gb).get("gate")             # checked after the derived gate (CodeRabbit on #486)
+    res["gate_as_stored"] = json.loads(gb).get("gate")   # recorded beside, not compared: the derived gate decides (#486)
     for step in STEPS:
         p = out / f"u4_{step}.json"
         if not p.exists():

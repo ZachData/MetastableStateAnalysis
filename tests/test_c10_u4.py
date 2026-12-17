@@ -160,3 +160,7 @@ def test_gate_read_refuses_a_calibration_stopped_before_its_last_control_match()
     assert g["pass"] is False and "unfinished" in g["refused"]
     r = _rec(3.0, ctl, matched=[True] * (u.N_CTL - 1) + [False])     # present but unmatched: a completed attempt
     assert u.gate_read(r)["pass"]
+    r = _rec(3.0, ctl)
+    del r["match"]["z"]["null"][str(u.N_NULL - 1)]                  # stopped before the last null draw (round 2)
+    g = u.gate_read(r)
+    assert g["pass"] is False and "unfinished" in g["refused"]

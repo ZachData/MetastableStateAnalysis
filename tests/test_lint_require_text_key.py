@@ -77,3 +77,25 @@ def test_the_repo_is_clean():
     lint = lint_repo.Linter()
     lint_repo.rule_require_text_keys(lint)
     assert [f.render() for f in lint.findings] == []
+
+
+def test_round_2_cases():
+    """CodeRabbit on #486, round 2: a tuple component keeps its dots; a nested function's record is its own; a
+    record rebound before the call drops the old values; a text value after the call does not reach it."""
+    src = '''
+def a(p):
+    write_record(p, {"score": "label", "score.v1": 1}, require=(("score.v1",),))
+    write_record(p, {"score": "label"}, require=("score.v1",))
+def b(p):
+    def helper():
+        res = {"reading": "label"}
+        write_record(p, res, require=(("reading",),))
+    res = {"reading": 1}
+    write_record(p, res, require=(("reading",),))
+def c(p):
+    res = {"reading": "label"}
+    res = {"reading": 1}
+    write_record(p, res, require=(("reading",),))
+    res["reading"] = "later"
+'''
+    assert F(src) == [(4, "score"), (8, "reading")]
