@@ -707,6 +707,12 @@ well-formed but empty/zero result. It looks exactly like a real result.
   initializer: 8 jobs in 21 s against 124 s, values within 3e-11. Rule: a pool sets one BLAS
   thread *inside* the worker, and a pilot checks the load (≈ the worker count) and one job's
   time before the estimate is quoted; "GPU" in an estimate names the step that uses it.
+- 2026-12-17, C5 X3g: the proposed page's cost (≈ 15 GPU-min, "M1u's 1.5 min × the extra
+  texts") went through review on #483 and a freeze, but the design gives each of 10 657 pairs
+  its own text: 3.3M tokens per arm per cell, ≈ 5.5 GPU-h with the dose curve. Found while
+  coding, before any run; the user chose one text per (prompt, j) (≈ 40–80 GPU-min). Rule: a
+  cost line counts the passes (sequences × length × cells) the design asks for, not a multiple of
+  an earlier unit's wall time.
 - 2026-10-14, Track B B1, the converse: the populated check refused any σ = 0, and the first step
   (1000) was refused, rightly, but on a real zero. `L5H2`'s attention weight a few tokens back is
   ~1e-7–1e-10, so the ± change there is under float32 resolution and A is exactly 0. (The first

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 11:36 (your Blocked decisions 234–237, 240–244, asked as questions; X19f read; X6c = (s3t) training + a diagonal re-run, read ≈ 14:30; X20 (OV's rotational part) queued; PR #487, `/challenge-pr` answered). **Overwrite this line.**
+**Last updated:** 2026-12-17 14:29 (your "keep going until 4pm": (s3t) read; X20a read; X20d and X3g on the GPU; X3g frozen by you with two amendments; Hapax s2 stable; PR #487). **Overwrite this line.**
 
 ## What this is
 
@@ -21,9 +21,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | Nothing running (12-17 08:58; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
-| Running | **X6c = C8′ (s3t)** (`design-C8ps3t.md`; the 2 × 2 of F256 / G256 by m and v): queue `Mets_hdd_storage/c8p/s3t_queue.sh`, started 09:42, 4 runs ≈ 43 min each → ≈ 12:35; then `s3t_after_queue.sh`: the diagonal re-run XFF_3 / XFF0_3 (243 (c), ≈ 1.4 GPU-h → ≈ 14:00), records for all 6 (≈ 24 GPU-min), read ≈ 14:30. Check: `pgrep -f '^bash ./s3t_'`, `tail Mets_hdd_storage/c8p/s3t_after_queue.log`. **Do not merge #487 before the read lands** (#487 review 5) |
-| Read 12-17 | **X20a** (your rotation question): **"the antisymmetric part is not rotation; it is transport between subspaces"**: a turned head's eigenvalues are nearly real (rotation share 0.06), 84 % of its write lands outside the space it reads; ‖A‖/‖M‖ is a function of η and ρ (`status-C.md` "X20a on one page"). **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
-| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); **X3g** (frozen by you 12-17, `design-C5x3g.md`: code, run); **X20d** (`design-X20.md`: the turned heads' re-read block against their transport block, at matched damage; GPU after (s3t); X20b dropped, X20c not opened). X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
+| Running | **X20d** then **X3g** (queue `Mets_hdd_storage/c8p/gpu_after_s3t.sh`, from 14:27 at `431bf05c`; log `gpu_after_s3t.log`): X20d's gate passed 14:29, run then read; X3g ≈ 80 GPU-min after (`design-C5x3g.md`, amended 14:10). Check: `pgrep -f gpu_after_s3t`. **`Mets-work` stays on this branch until it exits; never edit `x20d.py` or `c5_x3g.py` meanwhile** |
+| Read 12-17 | **C8′ (s3t)** (X6c; X6 closed at its 7th unit): **"mostly in their first moment"**, share_m 0.72 [0.67, 0.76]; not additive (I −0.73); the diagonal re-run differs by −0.09 per item, a noise floor for C8′'s counts (`status-C.md` "C8′ (s3t)"). **X20a** (your rotation question): **"the antisymmetric part is not rotation; it is transport between subspaces"**: a turned head's eigenvalues are nearly real (rotation share 0.06), 84 % of its write lands outside the space it reads; ‖A‖/‖M‖ is a function of η and ρ (`status-C.md` "X20a on one page"). **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
+| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); X20d's and X3g's reads (running); X6's one-page close-out (owed). X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -40,7 +40,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#486 open; **this session's `claude/decide-1217`** (`Mets-work`, PR #487) branches from #486's tip, so it carries all five: **merge only the newest (#487)**; the (s3t) read lands on it as a later commit. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#486 open; **this session's `claude/decide-1217`** (`Mets-work`, PR #487) branches from #486's tip, so it carries all five: **merge only the newest (#487)**; the (s3t) read landed on it (14:27). Merge it after X20d and X3g land or after their queue is stopped: the queue imports from this branch. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -59,7 +59,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/decide-1217` and must stay on it (or a descendant) until the (s3t) queues end (≈ 14:30)**: both import code from it at each step. Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/decide-1217` and must stay on it until `gpu_after_s3t.sh` exits** (it imports code from it at each step). Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
