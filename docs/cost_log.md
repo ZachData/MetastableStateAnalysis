@@ -824,6 +824,7 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-16 | + C8′ (s3q) design, run and read (12-16 04:58–11:05; supersedes #485's second row; the session continues to ≥ 12:58) · subagents: general-purpose opus-5-5 3.1M, web-fetch haiku-5-5 14k | 389 | 365k | 84.0M | 228k | #485 |
 | 2026-12-16 | + C8′ (s3r) design, run and read (12-16 04:58–13:05; supersedes #485's third row; with (s3r)'s `/challenge-pr` round 4 and its answers; the session's final row) · subagents: general-purpose opus-5-5 6.5M, web-fetch haiku-5-5 14k | 521 | 365k | 105.9M | 289k | #485 |
 | 2026-12-17 | X19′ (X19a″, X19a′, X19g′ + close-out; 12-17 05:01–06:15, before `/challenge-pr`; the session continues to ≥ 13:02) · subagents: web-fetch haiku-5-5 19k | 111 | 252k | 19.0M | 56k | #486 |
+| 2026-12-17 | X19′ + `/challenge-pr` + CodeRabbit rounds 1–3 (12-17 05:01–08:57; supersedes the row above; the session continues to ≥ 13:02) · subagents: general-purpose opus-5-5 1.1M, web-fetch haiku-5-5 76k | 348 | 366k | 74.4M | 145k | #486 |
 
 - #484's first row is 3.4× the 9.4M running median: two units (a frozen run with its runner and reader, and a second design with trainer, reader and tests) in one context that also passed through a compaction; `status-C.md`'s long sections were re-read for each card edit.
 - #485's first row is 2.8× the 9.4M running median: four units (three designs with their passes, gates and reads, and X19f's gate diagnostic) in one context, and `status-C.md`'s card and long sections read four times to place the write-ups.
@@ -832,3 +833,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - #485's fourth row (105.9M, 11.3× the 9.4M median) has the same cause again: C8′ (s3r) and a fourth `/challenge-pr` round in the same session, which ran to the 8 hours.
 
 - #486's first row (19.0M, 2.0× the 9.4M median): one thread of three units with three runs in parallel and their waits in one session (the user's 8-hour minimum); a later row will supersede it.
+- #486's second row (74.4M, 7.9× the 9.4M median): the same session answered 33 + 11 + 5 CodeRabbit findings across the four-PR stack, in three rounds, each with re-runs (three queues) and diffs, through a compaction. Most of the context is the stack's breadth: #483–#485's code entered review here because #486 carries it.

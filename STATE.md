@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 08:23 (your "continue from state for a minimum of 8hrs", 05:01–: X19′ opened, closed; CodeRabbit's two rounds (33 + 11) answered, every edited reader re-run, no reading moved; PR #486). **Overwrite this line.**
+**Last updated:** 2026-12-17 08:58 (your "continue from state for a minimum of 8hrs", 05:01–: X19′ opened, closed; CodeRabbit's three rounds (33 + 11 + 5) answered, every edited reader re-run, no reading moved; PR #486). **Overwrite this line.**
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-17 08:23; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
+| Active | Nothing running (12-17 08:58; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
 | Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a‴ the flat profile, X19g″ `L7H8` alone: each a new unit) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
