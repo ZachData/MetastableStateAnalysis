@@ -758,6 +758,7 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 ## Decided 2026-12-17 by 14:00 (X3g's freeze, asked in session; Blocked 237 (a)'s follow-up)
 
 - **X3g's design** (`trackC_writeup/design-C5x3g.md`, proposed 12-14 on `claude/x3g-design-proposed`): freeze as written (recommended), freeze with the unrelated texts drawn from the prompt library, or not yet. *(Decided: **freeze with wider texts**: B from the library's `val` split; frozen 14:00, "Amended at the freeze"; code and run next.)*
+- **X3g's draws and dose curve** (cost found while coding: per-pair draws ≈ 5.5 GPU-h): one B per (prompt, j) (recommended), per pair as frozen, or per pair for the main arm only; the dose curve's reading. *(Decided 14:10: **one B per (prompt, j)**; **the nearest d tokens replaced**; `design-C5x3g.md` "Amended 2026-12-17 14:10".)*
 
 ## Decided 2026-12-17 by 11:28 (Blocked 243 and 244, asked in session after `/challenge-pr` on #487)
 

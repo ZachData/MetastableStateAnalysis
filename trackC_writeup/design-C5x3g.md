@@ -38,6 +38,19 @@ generic mixing").
 - **Everything else as proposed**, including the second draw, the dose curve's shared-prefix lengths and the
   bootstrap over the seven v1 prompts (the units that carry the pairs; B's texts are a nuisance draw, not units).
 
+## Amended 2026-12-17 14:10, before code and before any output (the user's two answers, asked in session)
+
+- **One B per (prompt, j), not per pair** (asked: "One B per (prompt, j)"). A cross pair's second member depends only
+  on (B, j, w), and w = A[j], so one cross pass per (prompt, j) serves every pair whose later position is j. That is
+  1 483 passes against 10 657 (0.37M tokens per arm per (seed, step) against 3.3M; ≈ 40 GPU-min for every arm against
+  ≈ 5.5 h). The cost: pairs that share j share one draw of B, so the draws are not independent across those pairs.
+  Medians over pairs and the bootstrap over prompts are unchanged. The second draw (seed 1) is per (prompt, j) too.
+- **The dose curve replaces the nearest d tokens** (asked: "Nearest d replaced"). For d ∈ {1, 4, 16, all}, the cross
+  sequence is A[:j+1] with positions j−d … j−1 taken from B (clipped at position 0). d = all is the main cross arm, and
+  d = 0 is K2's planted null. The neighbour changes first, then the context grows outward.
+- **The page's cost line was wrong** (it assumed one extra text per pair would cost about one extra M1u pass); the
+  estimate above replaces it.
+
 ## Input and statistics (frozen)
 
 `pythia-410m`, the seeds of C5 M1u (0, 1, 4) at steps **0** (K3's untrained arm), 128, 512, 1000, 4000, 143000, float32, 25 states, raw and centred.
