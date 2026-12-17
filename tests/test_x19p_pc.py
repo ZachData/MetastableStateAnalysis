@@ -71,3 +71,8 @@ def test_the_measurement_fingerprint_covers_its_configuration(monkeypatch):
         assert pc.meas_sha() != m0, name
         monkeypatch.undo()
     assert pc.meas_sha() == m0
+    from trackC_writeup import x19a                       # x19a's direction constants are in it too (round 3)
+    for name, v in (("N_DIR", x19a.N_DIR + 1), ("SEED", x19a.SEED + 1), ("T_MIN", x19a.T_MIN + 1)):
+        monkeypatch.setattr(x19a, name, v)
+        assert pc.meas_sha() != m0, f"x19a.{name}"
+        monkeypatch.undo()

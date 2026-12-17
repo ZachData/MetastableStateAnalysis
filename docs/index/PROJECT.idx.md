@@ -81,7 +81,7 @@ Indent marks depth: none = `##`, `·` = `###`, `··` = `####`; a bold **A.** ro
 | 3113 | 16 | 259 | 3.82 Track S's S4 closed: on HAPAX's pair the energy counts rise with or without induction; the count does not fit the one healthy released… |
 | 3129 | 18 | 333 | 3.83 Track C's C7 (i) closed: on Pythia-410m, no terminal escape from clustering by Isobe et al.'s own criterion, and their Assumption 3.1 … |
 | 3147 | 21 | 374 | 3.84 Track C's C4 closed: with the LR ramp removed on 70m the registered prediction fails; the dates are not fixed in steps, and the flat a… |
-| 3168 | 17 | 408 | 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against the data's span, n… |
+| 3168 | 17 | 413 | 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against PCs 1–10 and sampl… |
 | 3185 | 22 | 531 | 3.149 Track C's C10 U3 closed: undoing every head's OV turn breaks 410m rather than removing copying in particular; flipping the four induc… |
 | 3207 | 6 | 390 | 3.148 The prompt library sits below the 7 v1 prompts because of their text, not their length; Dodecahedron's shorter span does not move the… |
 | 3213 | 6 | 261 | 3.147 Track C's C5 M1ae closed: the raw break's drops are MLP-written at 1000 and not additive at 512; the centred drops are early and atte… |

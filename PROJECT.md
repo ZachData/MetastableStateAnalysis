@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against the data's span, not one direction (2026-12-17)
+## 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against PCs 1–10 and sampled tokens alike, not one direction (2026-12-17)
 
 **`trackC_writeup/status-C.md` "X19′ on one page"** holds the numbers. Tier 1, description; `pythia-410m` and
 `pythia-160m` seed 0; designs frozen before output (`trackC_writeup/design-X19p.md`). **(X19a″)** The project's
