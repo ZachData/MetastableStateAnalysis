@@ -34,3 +34,10 @@ def test_an_unread_cell_is_not_read_whatever_its_outcome():
     assert g.cell_outcome("weakened", False, True) == "not read"
     assert g.cell_outcome("survives", False, True) == "not read"
     assert g.cell_outcome("survives", True, False) == "not resolvable"
+
+
+def test_the_fingerprint_covers_n_heads(monkeypatch):
+    """CodeRabbit on #486, round 2: N_HEADS sets the layer-mate controls, so it is part of the measurement."""
+    m0 = g.meas_sha()
+    monkeypatch.setattr(g, "N_HEADS", 12)
+    assert g.meas_sha() != m0

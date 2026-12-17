@@ -88,3 +88,15 @@ def test_labels():
     assert x19a.label_track(0.2, 0.01) == "recovery tracks sharpening"
     assert x19a.label_track(0.2, 0.2) == "not tracked"
     assert x19a.label_track(-0.2, 0.01) == "not tracked"
+
+
+def test_weights_sha_reads_contents(tmp_path):
+    """CodeRabbit on #486, round 2: the gate binds to the checkpoint's bytes; equal E2 is only a cross-check."""
+    (tmp_path / "config.json").write_text("{}")
+    (tmp_path / "model.safetensors").write_bytes(b"\x00" * 64)
+    a = x19a.weights_sha(tmp_path)
+    (tmp_path / "config.json").write_text('{"x": 1}')
+    assert x19a.weights_sha(tmp_path) != a
+    (tmp_path / "model.safetensors").unlink()
+    with pytest.raises(x19a.Refused):
+        x19a.weights_sha(tmp_path)

@@ -50,6 +50,7 @@ def meas_sha() -> str:
         h.update((REPO / p).read_bytes())
     for f in (run, plan, layer_mates, catalogue, name):
         h.update(inspect.getsource(f).encode())
+    h.update(repr({"N_HEADS": N_HEADS, "STEPS": STEPS}).encode())   # its configuration too (CodeRabbit on #486, round 2)
     return h.hexdigest()[:12]
 
 

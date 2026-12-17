@@ -134,7 +134,8 @@ def one_pass(model, tok, prompt: str, device) -> dict:
     hs = {l: o.hidden_states[l][0].double().cpu().numpy() for l in list(LAYERS) + [max(LAYERS) + 1, CUM_AT]}
     k2 = max(float(np.abs((hs[l + 1] - hs[l]) - (A[l] + Mo[l])).max() / np.abs(hs[l + 1]).max()) for l in LAYERS)
     kb = baseline_partner(ids, iu, ju)
-    rec = {"prompt": prompt, "n": len(ids), "i": iu.tolist(), "j": ju.tolist(), "k": kb.tolist(), "k2_rel": k2,
+    rec = {"prompt": prompt, "n": len(ids), "ids_sha256": ids_sha(ids), "i": iu.tolist(), "j": ju.tolist(),
+           "k": kb.tolist(), "k2_rel": k2,
            "c_attn": [], "c_mlp": [], "c_base": []}
     for l in LAYERS:
         U = hs[l] / np.linalg.norm(hs[l], axis=1, keepdims=True)
@@ -180,6 +181,9 @@ def run_pass(a) -> int:
     for seed in a.seeds:
         (out / f"seed{seed}").mkdir(exist_ok=True)
         for step in a.steps:
+            done = [json.loads(rec_path(out, seed, step, p).read_text()) for p in V1 if rec_path(out, seed, step, p).exists()]
+            if done:
+                check_text(done)                          # a resume reuses only records on the current text (round 2)
             todo = [p for p in V1 if not rec_path(out, seed, step, p).exists()]
             if not todo:
                 continue
@@ -221,6 +225,12 @@ def load_cell(out: Path, seed: int, step: int) -> List[dict]:
     return recs
 
 
+def ids_sha(ids) -> str:
+    """The token ids a record was computed on (CodeRabbit on #486, round 2: equal pair lists do not show an equal
+    context; [10, 11, 12, 12] and [10, 99, 12, 12] share their one pair)."""
+    return hashlib.sha256(json.dumps([int(x) for x in ids]).encode()).hexdigest()[:16]
+
+
 def check_text(recs: List[dict]) -> None:
     """Each record's pairs are the same-id pairs of its prompt's *current* text (CodeRabbit on #486: a prompt edited
     under the same key would otherwise mix records). Tokenizes; the records carry `n`, `i`, `j`."""
@@ -236,6 +246,8 @@ def check_text(recs: List[dict]) -> None:
         k = iu >= 2
         if len(ids) != r["n"] or iu[k].tolist() != r["i"] or ju[k].tolist() != r["j"]:
             raise Refused(f"{r['prompt']}: the record's pairs are not its prompt's current same-id pairs")
+        if r.get("ids_sha256") != ids_sha(ids):
+            raise Refused(f"{r['prompt']}: the record was not computed on its prompt's current token ids")
 
 
 def cell_sha(out: Path, seed: int, step: int) -> str:

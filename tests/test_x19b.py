@@ -58,3 +58,24 @@ def test_type_boot_wider_than_pair_boot_when_pairs_share_a_type():
     _, lo_p, hi_p = x19b.strat_boot_median([vals], rng, 500)
     _, lo_t, hi_t = x19b.type_boot_median([vals], [types], rng, 500)
     assert (hi_t - lo_t) > 2 * (hi_p - lo_p)
+
+
+def test_a_record_is_bound_to_its_token_ids_not_only_its_pairs(monkeypatch):
+    """CodeRabbit on #486, round 2: an edit that keeps the pair list ([.., 11, ..] → [.., 99, ..]) is refused."""
+    from core import config
+    from trackC_writeup import c5_m1u as m1u
+    ids = [5, 6, 7, 8, 7, 9, 8, 11]
+    iu, ju, _ = m1u.same_pairs(ids)
+    k = iu >= 2
+    rec = {"prompt": "fake", "n": len(ids), "ids_sha256": x19b.ids_sha(ids), "i": iu[k].tolist(), "j": ju[k].tolist()}
+    cur = {"ids": ids}
+    monkeypatch.setitem(config.PROMPTS, "fake", "text")
+    monkeypatch.setattr(x19b.check_text, "tok", lambda text, **kw: {"input_ids": cur["ids"]}, raising=False)
+    x19b.check_text([rec])                                      # the same ids pass
+    cur["ids"] = ids[:-1] + [99]                                # same pairs, other context
+    assert m1u.same_pairs(cur["ids"])[0][k].tolist() == rec["i"]
+    with pytest.raises(x19b.Refused, match="token ids"):
+        x19b.check_text([rec])
+    cur["ids"] = ids
+    with pytest.raises(x19b.Refused, match="token ids"):        # a record from before the digest is refused too
+        x19b.check_text([{k_: v for k_, v in rec.items() if k_ != "ids_sha256"} | {"n": len(ids)}])

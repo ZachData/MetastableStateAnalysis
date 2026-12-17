@@ -324,6 +324,7 @@ def run_pass(a) -> int:
                 continue
             t0 = time.time()
             src = _snapshot(run, step)
+            wsha = weights_sha(src)                          # before the load: the bytes the model is built from
             model = load_local(src, device)
             ws = weight_stats(model)
             ke2 = known_e2(run, step, ws["e2"])
@@ -338,7 +339,8 @@ def run_pass(a) -> int:
             del model
             torch.cuda.empty_cache()
             np.savez_compressed(npz_path(out, run, step), means=means, pcs=pcs)
-            rec = {"run": run, "step": step, "code": code_sha(), "src": str(src), "n_tokens": ns,
+            rec = {"run": run, "step": step, "code": code_sha(), "src": str(src), "weights_sha256": wsha,
+                   "n_tokens": ns,
                    "known": {"e2_max_abs": ke2, "mean_max_rel": km}, **ws,
                    "H": np.mean(ents, 0).tolist(), "H_prompt": np.array(ents).tolist(), **hd}
             check_populated(rec)
@@ -373,6 +375,21 @@ def SR(recs: Dict[int, dict]) -> Tuple[np.ndarray, np.ndarray]:
     return H1000 - H143, R
 
 
+def weights_sha(src) -> str:
+    """The checkpoint's contents: sha256 over its config and weight files, in name order (CodeRabbit on #486, round 2:
+    equal E2 does not show equal weights, e.g. a LayerNorm change). As `x19p_nn.weights_sha`."""
+    h = hashlib.sha256()
+    files = sorted(p for p in Path(src).iterdir() if p.name == "config.json" or p.suffix in (".safetensors", ".bin"))
+    if not any(p.suffix in (".safetensors", ".bin") for p in files):
+        raise Refused(f"{src}: no weight file")
+    for p in files:
+        h.update(p.name.encode())
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(1 << 24), b""):
+                h.update(chunk)
+    return h.hexdigest()[:16]
+
+
 def gate_inputs(out: Path) -> Dict[str, str]:
     """The identities of what the gate calibrates on: the 410m step-1000 directions and the 410m records whose
     entropies give (3)'s ranks (CodeRabbit on #485: the read accepts a gate only on these same inputs)."""
@@ -393,8 +410,12 @@ def gate(a) -> int:
     res = {"code": code_sha(), "inputs": gate_inputs(out)}
     # the gate's checkpoint is the pass's: its per-head E2 equals the step-1000 record's (CodeRabbit on #486)
     e2_now = np.asarray(weight_stats(model)["e2"], float)
-    e2_rec = np.asarray(json.loads(rec_path(out, "pythia-410m", 1000).read_text())["e2"], float)
-    res["same_weights_e2_max"] = float(np.abs(e2_now - e2_rec).max())
+    r1000 = json.loads(rec_path(out, "pythia-410m", 1000).read_text())
+    e2_rec = np.asarray(r1000["e2"], float)
+    if weights_sha(_snapshot("pythia-410m", 1000)) != r1000.get("weights_sha256"):    # the bytes (round 2)
+        raise Refused("the step-1000 checkpoint's bytes are not the pass's (or the record predates the digest)")
+    res["same_weights_sha"] = True
+    res["same_weights_e2_max"] = float(np.abs(e2_now - e2_rec).max())                # a numerical cross-check
     if res["same_weights_e2_max"] > 1e-9:
         raise Refused(f"the step-1000 checkpoint is not the pass's (E2 differs by {res['same_weights_e2_max']:.2e})")
     # (1)
