@@ -1025,8 +1025,10 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   session: both reads named `require=(("reading",),)`, a text label, and `x19p_pc`'s read was refused
   after its plant's bisection (≈ 10 CPU-min); the fix changed the code hash, so both gates were re-run.
   X19a (12-16) had hit it too. The tests covered the statistics, not `read`. Prose rules have not held
-  three times, so the next step is mechanical: **a check that refuses a `require=` key naming a
-  string-valued field, run by the runner's tests**; parked in `docs/EXTENDED_STATE.md` §6, not built here.
+  three times, so the next step is mechanical: **`tools/lint_repo.py` rule 12, `require-text-key`**
+  (built the same day, #486): a `write_record` call whose `require=` key the function sets, on the record it
+  writes, to a string, an f-string, a `-> str` call or another record's text field is a tier-0 error, before any
+  run. It finds both X19′ readers as first pushed, and nothing else in the repo.
 - 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Tu4 plain s2: `read` refused"): one of three
   parallel `cells` parts died of CUDA out-of-memory beside the trainer. The queue script never checked
   the parts' exit codes, and `read` refused loudly in the log at 10:36. But the session's watcher
@@ -3027,6 +3029,12 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   records the new ones made (`gh pr view 482 --json headRefOid` is the check; the commit time of `d3590405` precedes the merge, so it was
   committed but not pushed in time). The SessionStart hook's "MERGED WITHOUT ITS TIP" line caught it; both were cherry-picked clean onto a fresh branch (#483).
   Rule: **before telling the user a PR is ready, push the tip and read `headRefOid`; after they merge, run `git log origin/main..<branch>`**, and carry any remainder in a new PR the same day.
+- 2026-12-17 (X19′, building rule 12): to diff two old file versions, Claude ran `git stash -q -- <paths>` on
+  paths with no changes (nothing stashed) and then `git stash pop`, which popped the **only** entry in the
+  shared stash list: another session's 12-03 `mutation-changepoint-scope`, onto `pyproject.toml`. Seen at once
+  in `git status`; the entry was found among dangling commits (`git fsck`), checked against the diff, put back
+  with `git stash store` and the file restored. Rule: **never `git stash` in a worktree to look at old versions;
+  use `git show <rev>:<path>`. The stash list is shared by every worktree and session.**
 
 ## 9. Token cost: reading to orient instead of working
 

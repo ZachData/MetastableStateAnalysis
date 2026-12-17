@@ -768,6 +768,123 @@ def rule_json_writer(lint: Linter) -> None:
                        + ("remove the entry" if have == 0 else f"lower it to {have}") + " (the list only shrinks)")
 
 
+# ---------------------------------------------------------------------------
+# Rule 12 — a `require=` key that the same function fills with text
+# ---------------------------------------------------------------------------
+
+RULE_12_WHY = """\
+LESSONS.md 2 (2026-12-05, 12-07, 12-16, 12-17). core.records.write_record's
+`require=` checks that each named path holds numbers. Four runners named a key
+whose value is a text label ("reading", "label"); each read was refused only at
+the end, after its computation, and the fix changed the code hash, so a gate
+was re-run each time. The prose rule ("name numeric counts") broke three times.
+This rule reads each write_record call's `require=` keys and refuses one that
+the same function assigns, on the record it writes, a string, an f-string,
+a call to a function of the module annotated `-> str`, or a value read
+from another record's text-like key (reading, label, verdict, ...). Escape: `# require: <reason>` on the
+call's first line."""
+
+_TEXTY_KEYS = frozenset({"reading", "label", "verdict", "qualifier", "outcome"})
+
+
+def _const_str(node) -> str | None:
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _required_keys(call: ast.Call) -> list[str]:
+    """The top-level keys a write_record call's `require=` names (a str, a tuple of str, or a sequence of those)."""
+    for kw in call.keywords:
+        if kw.arg != "require":
+            continue
+        out = []
+        items = kw.value.elts if isinstance(kw.value, (ast.Tuple, ast.List)) else [kw.value]
+        for it in items:
+            if isinstance(it, (ast.Tuple, ast.List)) and it.elts:
+                it = it.elts[0]
+            s = _const_str(it)
+            if s is not None:
+                out.append(s.split(".")[0])
+        return out
+    return []
+
+
+def _texty(value: ast.AST, str_fns: frozenset = frozenset()) -> bool:
+    if _const_str(value) is not None or isinstance(value, ast.JoinedStr):
+        return True
+    if isinstance(value, ast.Call):
+        f = value.func
+        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+        return name in str_fns
+    if isinstance(value, ast.Subscript):                  # x["...", ...]["reading"]: a text field read elsewhere
+        return _const_str(value.slice) in _TEXTY_KEYS
+    return False
+
+
+def _top_keys(d: ast.Dict, into: dict) -> None:
+    for k, v in zip(d.keys, d.values):
+        if k is None and isinstance(v, ast.Dict):              # {**other}: not followed
+            continue
+        if _const_str(k) is not None:
+            into.setdefault(_const_str(k), []).append(v)
+
+
+def require_text_keys(text: str) -> list[tuple[int, str]]:
+    """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
+    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return []
+    lines = text.splitlines()
+    str_fns = frozenset(f.name for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+                        and isinstance(f.returns, ast.Name) and f.returns.id == "str")
+    out = []
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for call in ast.walk(fn):
+            if not (isinstance(call, ast.Call) and (getattr(call.func, "id", None) == "write_record"
+                                                    or getattr(call.func, "attr", None) == "write_record")):
+                continue
+            if "# require:" in lines[call.lineno - 1] or len(call.args) < 2:
+                continue
+            keys = _required_keys(call)
+            if not keys:
+                continue
+            rec, sets = call.args[1], {}
+            if isinstance(rec, ast.Dict):
+                _top_keys(rec, sets)
+            elif isinstance(rec, ast.Name):
+                for node in ast.walk(fn):
+                    if not isinstance(node, ast.Assign):
+                        continue
+                    for t in node.targets:
+                        if isinstance(t, ast.Name) and t.id == rec.id and isinstance(node.value, ast.Dict):
+                            _top_keys(node.value, sets)
+                        elif (isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == rec.id
+                              and _const_str(t.slice) is not None):
+                            sets.setdefault(_const_str(t.slice), []).append(node.value)
+            for key in keys:
+                if any(_texty(v, str_fns) for v in sets.get(key, [])):
+                    out.append((call.lineno, key))
+    return out
+
+
+def rule_require_text_keys(lint: Linter) -> None:
+    for py in _project_py_files():
+        if "tests" in py.parts:
+            continue
+        try:
+            text = py.read_text(encoding="utf-8")
+        except UnicodeDecodeError:               # pragma: no cover - defensive
+            continue
+        for line, key in require_text_keys(text):
+            lint.error("require-text-key", py, line,
+                       f"`require=` names {key!r}, which this function sets to text; write_record refuses a "
+                       "path with no numbers, after the computation (LESSONS.md 2). Name a numeric key, or "
+                       "mark the call `# require: <reason>`")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -780,6 +897,7 @@ RULES = [
     ("pyproject-packages",    rule_pyproject_packages,       RULE_9_WHY),
     ("lit-index-row",         rule_lit_index_rows,           RULE_10_WHY),
     ("json-writer",           rule_json_writer,              RULE_11_WHY),
+    ("require-text-key",      rule_require_text_keys,        RULE_12_WHY),
 ]
 
 

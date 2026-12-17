@@ -143,9 +143,7 @@ and stay in `STATE.md`.*
 - A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not
   here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
   line must find X in this file or the ROADMAP.)
-- **A mechanical `require=` check** (`LESSONS.md` 2, 2026-12-17: the prose rule broke a third time, in X19′): a helper the
-  runners' tests call with a planted record, refusing a `require=` key whose value holds no number. About 1 unit; it
-  would have saved two gate re-runs on 12-17 and one on 12-16. Not built (no decision needed; not this thread's).
+- **Done 2026-12-17: a mechanical `require=` check**: `tools/lint_repo.py` rule 12 (`require-text-key`, tier 0; `LESSONS.md` 2).
 - **The earlier C8′ readers do not record their input set** ((s3v), (s3f), (s3g), (s3m), (s3p): library hash, item
   keys and sha256, environment; CodeRabbit on #485 round 4 found it in (s3q), fixed there and in (s3r) with
   `c8ps3q.inputs`). Their S arrays are positional over `c8pn2._items()`, and each per-record check binds the item
