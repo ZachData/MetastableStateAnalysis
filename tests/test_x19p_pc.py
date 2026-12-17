@@ -1,0 +1,63 @@
+"""X19a′'s rule, plant algebra and gate on constructed inputs (no model, no data)."""
+import numpy as np
+import pytest
+
+from trackC_writeup import x19p_pc as pc
+
+pytestmark = pytest.mark.pure
+
+
+def test_label():
+    T = [True] + [False] * 9
+    assert pc.label(T, -0.1) == "PC 1 singled out"
+    assert pc.label(T, 0.1) == "graded"
+    assert pc.label([True] * 6 + [False] * 4, 0.1) == "a data subspace"
+    assert pc.label([True] * 6 + [False] * 4, -0.1) == "a data subspace"
+    assert pc.label([True, True, True, False] + [False] * 6, -0.1) == "PC 1 singled out"
+    assert pc.label([True] * 4 + [False] * 6, -0.1) == "graded"
+    assert pc.label([False] * 10, -0.5) == "PC 1 not targeted"
+    assert pc.qualifier("graded", "graded") == "as variance alone gives"
+    assert pc.qualifier("PC 1 singled out", "graded") == "beyond variance"
+
+
+def test_a_of_beta_equals_direct():
+    rng = np.random.default_rng(0)
+    d, n = 50, 7
+    U = rng.standard_normal((d, n))
+    U /= np.linalg.norm(U, axis=0)
+    Cm = rng.standard_normal((d, d)); Cm = Cm @ Cm.T
+    G = rng.standard_normal((d, d))
+    x, y = Cm @ U, G @ U
+    for beta in (0.0, 0.3, 5.0):
+        W = -beta * x + y
+        direct = (U * W).sum(0) / np.linalg.norm(W, axis=0)
+        assert np.allclose(pc.a_of_beta(pc.cos_parts(U, x, y), beta), direct, atol=1e-12)
+
+
+def test_match_beta():
+    f = lambda b: -b / (1 + b)
+    b = pc.match_beta(-0.5, f)
+    assert abs(b - 1.0) < 1e-6
+    with pytest.raises(pc.Refused):
+        pc.match_beta(-2.0, f)
+
+
+def _pcs(P=7, L=3, d=128, seed=1):
+    rng = np.random.default_rng(seed)
+    return np.stack([[np.linalg.qr(rng.standard_normal((d, pc.K)))[0].T for _ in range(L)] for _ in range(P)])
+
+
+def test_gate_plants_read_as_planted():
+    pcs = _pcs()
+    mask = np.ones((3, 12), bool)
+    rng = np.random.default_rng(2)
+    want = {"pc1": "PC 1 singled out", "sub": "a data subspace", "none": "PC 1 not targeted"}
+    for kind, lab in want.items():
+        a, p = pc.synthetic(pcs, mask, kind, rng, dh=8)
+        assert pc.rule(p, a, rng)["label"] == lab, kind
+
+
+def test_token_positions_fixed_and_in_range():
+    a, b = pc.token_positions(300, 2), pc.token_positions(300, 2)
+    assert np.array_equal(a, b) and a.min() >= pc.T_FROM and len(a) == pc.N_TOK
+    assert len(pc.token_positions(20, 0)) == 4
