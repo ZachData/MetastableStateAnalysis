@@ -142,7 +142,9 @@ and stay in `STATE.md`.*
   ROADMAP §8 is the place for the design's history; this file keeps only the one-line version.
 - A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not
   here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
-  line must find X in this file or the ROADMAP.)
+  line must find X in this file or the ROADMAP.) *Surveyed 2026-12-17: 183 "carried to" pointers in status and handoff
+  files, with free-form targets (a unit, a phase, "the user", a section, "the close-out"); a rule would mostly misfire
+  until pointers take a fixed form (e.g. "carried to EXTENDED_STATE X19a‴"). Not built; the form is a convention choice.*
 - **Done 2026-12-17: a mechanical `require=` check**: `tools/lint_repo.py` rule 12 (`require-text-key`, tier 0; `LESSONS.md` 2).
 - **Done 2026-12-17: a preflight-section check**: `tools/lint_repo.py` rule 13 (`design-preflight`, tier 0; `LESSONS.md` 6):
   a design saying "frozen" must mention `design_preflight`; the 39 frozen before it without one are listed, and the list only shrinks.
@@ -153,7 +155,7 @@ and stay in `STATE.md`.*
 - **C8′ records bound to checkpoint contents** (CodeRabbit on #486, `c8ps3p.py:182`): per-item records name the checkpoint
   path, not its digest. Not retrofittable to the recorded runs (a digest taken now proves nothing about then). For the
   next producer: record the step-352 checkpoint's sha256 once per arm and check it on resume and read.
-- **The earlier C8′ readers do not record their input set** ((s3v), (s3f), (s3g), (s3m), (s3p): library hash, item
+- **The earlier C8′ readers do not record their input set** ((s3v), (s3f), (s3g), (s3m); (s3p) done 2026-12-17, CodeRabbit on #486: library hash, item
   keys and sha256, environment; CodeRabbit on #485 round 4 found it in (s3q), fixed there and in (s3r) with
   `c8ps3q.inputs`). Their S arrays are positional over `c8pn2._items()`, and each per-record check binds the item
   sha256, so nothing is unidentified in practice. A sweep re-reads each in order, re-pinning every later unit's pin of
