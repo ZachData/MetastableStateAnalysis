@@ -787,3 +787,7 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 | Active | Nothing running. **Closed 12-16, C8′ (s3r)** (X6e): the flipped MLP swap doubles E's excess (1.98×, the swap's mirror); F256's m keeps 0.11 ("graded"); spike check 241. **(s3q)**: a random change of the swap's size keeps E's excess (1.09): content, not size. **Closed 12-16, X19** (the OV turn; 5-unit budget; readings in `status-C.md` "X19 on one page"): X19a H1 1 of 3, the top PC post hoc; X19f gate failed (240) |
 
 | Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
+
+## Blocked 232, moved 2026-12-17 (verbatim; STATE's cap)
+
+- 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, read as (s3m): "in the first moment"**; X6b, d, e taken on "continue" as (s3p)–(s3r) (**confirm**; their Parked are yours) (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".

@@ -3173,11 +3173,12 @@ existed, and its prediction failed.
 map, which signs ⟨x, Mx⟩, turns too: its attractive share falls from 0.50 at init to 0.21 [0.20, 0.22] on the turned
 410m heads at 1000 (0.30 on 160m) and recovers with E2 (0.48 at 143000). So the turn holds as a field, about half as
 far as in the spectrum. The maps' large non-normal part (η 0.875) is the random init's (0.97), not built by training.
-**(X19a′)** At 1000 the turned heads write against PCs 1–10 of the tokens and single tokens alike; PC 1 is not special
-(corrects X19a's post hoc "top principal direction"); nothing is targeted at 2000. **(X19g′)** The induction members'
+**(X19a′)** On 410m at 1000 the turned heads write against PCs 1–10 of the tokens and single tokens alike; PC 1 is not
+special (corrects X19a's post hoc "top principal direction" there; at 512 PC 1 still leads slightly on both sizes);
+nothing is targeted at 2000. **(X19g′)** The induction members'
 late share of copying (X19g's 8000 peak) is one head's, `L7H8`, the member that stays repulsive. Why project-wide:
-it settles that the project's spectral "repulsive" is also repulsive in the quadratic-form sense, and fixes the family
-any replacement test of the turn (ROADMAP §2's "what does it achieve"; EXTENDED_STATE X19c) would use.
+it settles that the project's spectral "repulsive" is also repulsive in the quadratic-form sense, and narrows the family a replacement test of the turn (ROADMAP §2's "what does it achieve"; EXTENDED_STATE X19c, the
+user's design) would start from.
 
 ---
 

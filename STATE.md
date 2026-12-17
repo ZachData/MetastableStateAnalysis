@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 06:40 (your "continue from state for a minimum of 8hrs", from 05:01: X19′ opened and closed (3 units read); PR #486). **Overwrite this line.**
+**Last updated:** 2026-12-17 06:40 (your "continue from state for a minimum of 8hrs", 05:01–: X19′ opened, closed; PR #486). **Overwrite this line.**
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (12-17 06:40). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (PCs 1–10 alike; PC 1 not special: corrects X19a); X19g′ **"one head's"** (`L7H8`) |
+| Active | Nothing running (12-17 06:40). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
 | Next | S4′ U3 once you decide 234; X19f once you decide 240; then `docs/EXTENDED_STATE.md` §1 (X19a‴ the flat profile, X19g″ `L7H8` alone: each a new unit) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:40" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -38,7 +38,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.**
 - 240. **X19f's gate failed its null check** (7 of 10, rule ≥ 8): against its 20 fixed reference draws "away" fires 18.5 %, "toward the turn" 3.5 % (200 null draws; no state read). (a) amend (f1) to the 200-draw null's 2.5 / 97.5 % quantiles, normalise by u's V and O parts (#485 review 4), and read; (b) read as frozen, "away" flagged; (c) close refused. **Recommend (a).**
 - 241. **C8′ (s3r)'s spike check, and X6's budget** (#485 review 4): score it (a) at the point (both hold) or (b) at every CI corner, like the wordings (XMF fails); and X6's budget before a 7th unit. **Recommend (b); close X6 at six.**
-- 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, read as (s3m): "in the first moment"**; X6b, d, e taken on "continue" as (s3p)–(s3r) (**confirm**; their Parked are yours) (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".
+- 242. **X19′ opened on "continue"** after X19 closed at its budget (its rows said a unit is yours to open; #486 review 3): own 4-unit budget, ≈ 1.5 GPU-h. (a) accept it; (b) accept it, and from now a budget-closed thread's Parked rows wait for you; (c) treat its readings as unasked. **Recommend (b).**
+- 232. **After C8′ (s3v):** (d), (a), and X6b, d, e taken on your "continue" ((s3d), (s3f) 0.19, (s3g) 0.59, (s3p)–(s3r)): **confirm**; (b) yours 12-15, read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
 
