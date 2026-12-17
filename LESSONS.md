@@ -1046,6 +1046,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   refusal function, not from the flag the writer happened to set; and a gate names the input digests it ran on,
   which the read compares.** Also this session: `cd513f72` was committed without `./scripts/check.sh` (a lit scan
   left `docs/lit_ledger.md` stale; fixed in the next commit): `check.sh && git commit` is the only commit form.
+- 2026-12-17 (#486, CodeRabbit round 1): to insert a test, Claude replaced the text from a function header to the next
+  `\n\n\ndef ` with a script. The span also held the tail of the previous test (its `pytest.raises` refusal case), so the
+  refusal case was deleted and the suite stayed green. CodeRabbit's round 2 caught it. Rule: **an edit by span (from A
+  to the next B) is checked with `git diff` for lines removed outside the intended block before committing; prefer an
+  anchored insert after a unique line.**
 
 ## 3. The input changes underneath code that assumed it was fixed
 
@@ -1253,6 +1258,13 @@ not fixed).
   and the reader would have refused the mixed set; reverted within a minute (all 36 records share `c5fab6281e0c`). **A runner that
   hashes its own source per record freezes that file until it exits; queue reader fixes for after.** (ii) X19b's seeds 1 and 4
   exist only in the HDD cache (`HF_HOME`), which C5 M1u's `plan.json` records; the pass failed loudly at the first load.
+- 2026-12-17 (#486, CodeRabbit rounds 1–3): records were bound to **names**, not **contents**, four ways. A checkpoint by
+  path (X19a's gate compared E2, which a LayerNorm or an O R, R⁻¹ V rescaling leaves equal); a prompt by key and pair
+  positions (an edit keeping the pairs passed); measurement code by source but not its constants (N_TOK, N_HEADS); and
+  a step file skipped as "done" without its fingerprint. Each fix bound the bytes (checkpoint sha256, token ids'
+  sha256, a fingerprint over code and configuration) and was re-run; no value moved. Rule: **a record names what it
+  was computed from by content digest (weights, token ids, configuration), and every reuse (resume, gate, read)
+  checks the digest, not the name.**
 
 ## 4. Tests that assert a property of the machine, not of the code
 
