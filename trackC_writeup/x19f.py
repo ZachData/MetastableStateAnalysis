@@ -23,7 +23,8 @@ REPO = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("METS_DATA", REPO / "data"))
 OUT = DATA / "trackC" / "x19" / "2026-12-16-f"
 A0_ROOT = Path("/run/media/system/HDD_1TB/mets_data/c4/A0/ckpt")
-N_RAND = 20
+N_RAND = 200             # Blocked 240 (a), the user's 2026-12-17: 200 reference draws, read at their 2.5 / 97.5 % quantiles
+Q_LO, Q_HI = 0.025, 0.975
 N_NULL = 10
 N_BOOT = 5000
 N_PERM = 5000
@@ -81,8 +82,9 @@ def rho_grads(V, O) -> Tuple[np.ndarray, np.ndarray]:
 
 
 def g_all(W: Dict[str, np.ndarray], U: Dict[str, np.ndarray], n_layers: int, n_heads: int) -> np.ndarray:
-    """(layers, heads) of d rho along U, divided by U's norm on the attention weights."""
-    nrm = np.sqrt(sum(float((U[k] ** 2).sum()) for k in attn_keys(n_layers)))
+    """(layers, heads) of d rho along U, divided by U's norm on the V and O parts of the attention weights (the parts
+    rho depends on; Q and K left out: Blocked 240 (a), `/challenge-pr` on #485 finding 4)."""
+    nrm = np.sqrt(vo_sq_norm(U, n_layers, n_heads))
     out = np.zeros((n_layers, n_heads))
     for li in range(n_layers):
         q, o = attn_keys(n_layers)[2 * li], attn_keys(n_layers)[2 * li + 1]
@@ -90,6 +92,15 @@ def g_all(W: Dict[str, np.ndarray], U: Dict[str, np.ndarray], n_layers: int, n_h
         for h, ((V, O), (dV, dO)) in enumerate(zip(hw, hu)):
             out[li, h] = grad_rho_VO(V, O, dV, dO) / nrm
     return out
+
+
+def vo_sq_norm(U: Dict[str, np.ndarray], n_layers: int, n_heads: int) -> float:
+    """Squared norm of U on every head's V rows (in the fused qkv) and on the dense (O) weights."""
+    tot = 0.0
+    for li in range(n_layers):
+        q, o = attn_keys(n_layers)[2 * li], attn_keys(n_layers)[2 * li + 1]
+        tot += sum(float((dV ** 2).sum()) + float((dO ** 2).sum()) for dV, dO in heads(U[q], U[o], n_heads))
+    return tot
 
 
 def attn_keys(n_layers: int) -> List[str]:
@@ -136,9 +147,11 @@ def random_like(norms: Dict[str, float], shapes: Dict[str, tuple], seed: str) ->
 
 
 def label_f1(med: float, rand_meds: np.ndarray) -> str:
-    if med < rand_meds.min():
+    """Against the reference draws' 2.5 / 97.5 % quantiles (Blocked 240 (a); was their min / max over 20 draws)."""
+    lo, hi = np.quantile(np.asarray(rand_meds, float), [Q_LO, Q_HI])
+    if med < lo:
         return "toward the turn"
-    if med > rand_meds.max():
+    if med > hi:
         return "away"
     return "not separated"
 

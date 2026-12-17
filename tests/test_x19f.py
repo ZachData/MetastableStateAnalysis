@@ -68,3 +68,27 @@ def test_an_opposite_f3_is_not_linked_not_no_difference():
     assert x19f.reading_f(T, "no difference").startswith("the step pushes toward the turn")
     assert x19f.reading_f(T, "the other way") == "not linked at 256"
     assert x19f.reading_f("not separated", "no difference") == "not linked at 256"
+
+
+def test_vo_norm_ignores_q_and_k():
+    """Blocked 240 (a): g is divided by U's norm on V and O only, so Q and K parts change nothing."""
+    qkv, dense, H, dh = _w(5)
+    W = {"gpt_neox.layers.0.attention.query_key_value.weight": qkv, "gpt_neox.layers.0.attention.dense.weight": dense}
+    rng = np.random.default_rng(6)
+    U = {k: rng.standard_normal(v.shape) for k, v in W.items()}
+    U2 = {k: v.copy() for k, v in U.items()}
+    q = "gpt_neox.layers.0.attention.query_key_value.weight"
+    for h in range(H):
+        U2[q][h * 3 * dh: h * 3 * dh + 2 * dh] *= 7.0          # the head's Q and K rows only
+    assert np.isclose(x19f.vo_sq_norm(U, 1, H), x19f.vo_sq_norm(U2, 1, H))
+    assert np.allclose(x19f.g_all(W, U, 1, H), x19f.g_all(W, U2, 1, H))
+    vo = sum(float((U[q][x19f.v_rows(h, dh)] ** 2).sum()) for h in range(H)) + float((U[
+        "gpt_neox.layers.0.attention.dense.weight"] ** 2).sum())
+    assert np.isclose(x19f.vo_sq_norm(U, 1, H), vo)
+
+
+def test_label_f1_reads_the_quantiles_not_the_extremes():
+    r = np.linspace(-1, 1, 201)                               # 2.5 % / 97.5 % quantiles at ±0.95
+    assert x19f.label_f1(-0.97, r) == "toward the turn"       # inside the extremes, outside the quantile
+    assert x19f.label_f1(0.97, r) == "away"
+    assert x19f.label_f1(0.9, r) == "not separated"

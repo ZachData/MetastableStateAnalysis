@@ -112,6 +112,14 @@ OV map is not the turn's cause (X19d would be).
 **Budget.** 1 unit, CPU, minutes. Code `trackC_writeup/x19f.py`, tests `tests/test_x19f.py`; output
 `data/trackC/x19/2026-12-16-f/`.
 
+**Amended 2026-12-17 09:55, Blocked 240 (a), the user's, after the failed gate and before any state's output.**
+(i) (f1)'s reference: **200** random directions (seeds `x19f-rand-<k>`, k < 200; the first 20 are the old ones), and
+the cell reads against their **2.5 % / 97.5 % quantiles**, not their min / max ("toward the turn" below the 2.5 %,
+"away" above the 97.5 %). (ii) Each g is divided by ‖u‖ on the **V and O parts** only (every head's V rows in the
+fused qkv, and the dense weights), not on all 12 attention tensors: ρ does not depend on Q or K (`/challenge-pr` on
+#485, finding 4). Everything else as frozen; the gate re-runs under the amended code before any read, and its
+planted null (≥ 8 of 10) still applies. Post hoc in the sense that the gate's failure prompted it; no state was read.
+
 ## X19b: the sign test on identical tokens' parting (frozen 2026-12-16, before any output)
 
 **Question.** C5 M1y: attention at layers 3–5 is needed for identical tokens to part (steps 512–1000). H1 says each
