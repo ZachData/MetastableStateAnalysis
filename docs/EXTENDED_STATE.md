@@ -144,8 +144,8 @@ and stay in `STATE.md`.*
   here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
   line must find X in this file or the ROADMAP.)
 - **Done 2026-12-17: a mechanical `require=` check**: `tools/lint_repo.py` rule 12 (`require-text-key`, tier 0; `LESSONS.md` 2).
-- **A preflight-section check** (`LESSONS.md` 6, 2026-12-17: seven designs froze without one): a `lint_repo.py` rule refusing a
-  `design-*.md` with "frozen" in a heading after 2026-12-17 and no `design_preflight` mention. ≈ 0.5 unit; no decision needed.
+- **Done 2026-12-17: a preflight-section check**: `tools/lint_repo.py` rule 13 (`design-preflight`, tier 0; `LESSONS.md` 6):
+  a design saying "frozen" must mention `design_preflight`; the 39 frozen before it without one are listed, and the list only shrinks.
 - **Trainer metadata before completion** (CodeRabbit on #486, `c8ps3[mpqr]_train.py`): a resume at the last step returns
   done before checking `meta.json`; a per-tensor NaN would drop out of `delta_stats`' extremes. Not fixed: the trainers'
   hashes are in every run's `meta.json`, so an edit would make the readers refuse the recorded runs; the reader still

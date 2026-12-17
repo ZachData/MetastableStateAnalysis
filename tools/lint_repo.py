@@ -885,6 +885,70 @@ def rule_require_text_keys(lint: Linter) -> None:
                        "mark the call `# require: <reason>`")
 
 
+# ---------------------------------------------------------------- rule 13: a frozen design names its preflight
+
+RULE_13_WHY = """A design that freezes cites its `python -m tools.design_preflight` report's sha256 or argues its omission
+(CLAUDE.md "Calibration gate"). Seven designs in a row (2026-12-14 to 12-17) froze with neither, unnoticed until a
+review (LESSONS.md 6, 2026-12-17): each copied its predecessor's sections. A `design-*.md` that says "frozen" must
+mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks."""
+
+#: frozen designs that name no preflight, as of 2026-12-17 (most predate the 2026-12-03 rule); only shrinks
+_PREFLIGHT_GRANDFATHERED = frozenset({
+    "archive/p3_crosscoder/design-3.md",
+    "archive/p4_mstate_features/design-4.md",
+    "p10_cluster_function/design-10.md",
+    "p1d_cluster_ensemble/design-1d.md",
+    "p1e_energy_field/design-1e.md",
+    "p2_eigenspectra/design-2.md",
+    "p7_motifs/design-7.md",
+    "p8_scale_ladder/design-8.md",
+    "trackA_force/design-A2.md",
+    "trackA_force/design-A3.md",
+    "trackA_force/design-A.md",
+    "trackB_circuit/design-B2a.md",
+    "trackB_circuit/design-B2.md",
+    "trackB_circuit/design-B3.md",
+    "trackB_circuit/design-B7.md",
+    "trackB_circuit/design-B7pc.md",
+    "trackB_circuit/design-B7pcp.md",
+    "trackB_circuit/design-B7pd.md",
+    "trackB_circuit/design-B7p.md",
+    "trackB_circuit/design-B.md",
+    "trackC_writeup/design-C4.md",
+    "trackC_writeup/design-C4pc.md",
+    "trackC_writeup/design-C4pdf.md",
+    "trackC_writeup/design-C4peg.md",
+    "trackC_writeup/design-C4p.md",
+    "trackC_writeup/design-C5m1.md",
+    "trackC_writeup/design-C6.md",
+    "trackC_writeup/design-C7.md",
+    "trackC_writeup/design-C8.md",
+    "trackC_writeup/design-C8pj.md",
+    "trackC_writeup/design-C8p.md",
+    "trackC_writeup/design-C8ps1e.md",
+    "trackC_writeup/design-C9.md",
+    "trackN_neurons/design-N1.md",
+    "trackS_subspace/design-S4.md",
+    "trackS_subspace/design-S4p.md",
+    "trackT_timaeus/design-T2.md",
+    "trackT_timaeus/design-T5.md",
+    "trackT_timaeus/design-T5p.md",
+})
+
+
+def rule_design_preflight(lint: Linter) -> None:
+    for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/", 1)[0] in ("archive", "data") or rel in _PREFLIGHT_GRANDFATHERED:
+            continue
+        text = p.read_text(encoding="utf-8")
+        if re.search(r"frozen", text, re.I) and "design_preflight" not in text:
+            lint.error("design-preflight", p, 1,
+                       "a frozen design names no `tools.design_preflight` report and argues no omission "
+                       "(CLAUDE.md \"Calibration gate\"; LESSONS.md 6). Cite the report's sha256, or add a "
+                       "\"No `tools.design_preflight` report\" section saying why")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -898,6 +962,7 @@ RULES = [
     ("lit-index-row",         rule_lit_index_rows,           RULE_10_WHY),
     ("json-writer",           rule_json_writer,              RULE_11_WHY),
     ("require-text-key",      rule_require_text_keys,        RULE_12_WHY),
+    ("design-preflight",      rule_design_preflight,         RULE_13_WHY),
 ]
 
 

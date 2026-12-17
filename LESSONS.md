@@ -2739,7 +2739,7 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   omission was argued each time ((s3v), (s3f), C5 M1ae). Nothing checks for it; each design copied its predecessor's
   sections, and the predecessor had dropped it. Dated notes were added to all seven, after output and marked as such.
   Rule: **the design template's last section is "Preflight", filled or argued; a design without one is not frozen.**
-  A mechanical check (a `lint_repo.py` rule on `design-*.md` frozen after 12-17) is parked in `docs/EXTENDED_STATE.md` §6.
+  Built the same day: `tools/lint_repo.py` rule 13 (`design-preflight`), with the 39 older designs grandfathered.
 
 ## 7. Literature found after the construction was built
 
