@@ -19,6 +19,11 @@ WHAT IT SHOWS
    Its antisymmetric half is not a rotation: it is transport from the read subspace into a different write
    subspace, split equally between S and A.
 
+5. (added 2026-12-17 after X20a's read, post hoc) **The spectrum lives in the re-read block.** With P_R the projector
+   onto row(V) (what the head reads), V P_R = V, so M's nonzero eigenvalues are those of V O = V P_R O: the eigenvalues
+   of P_R M. The rest of the write, P_R⊥ M, is invisible to every eigenvalue statistic. With ω = ‖P_R M‖² / ‖M‖² and
+   η_in the re-read block's own departure from normality, **η = (1 − ω) + ω η_in** exactly.
+
 WHAT IT DOES NOT PROVE
 ----------------------
 - What the non-normal part does in the forward pass, or whether the dynamics feel it (the token term in X20e).
@@ -76,5 +81,21 @@ assert np.max(np.abs(np.linalg.eigvals(V @ O))) < 1e-10
 # --- 5. the turned heads' window: η 0.875 confines φ to [0.4375, 0.5625] --------------------------------
 assert (1 - (1 - 0.875)) / 2 == 0.4375 and (1 + (1 - 0.875)) / 2 == 0.5625
 
+# --- 6. fact 5: spec(P_R M) = spec(M) and η = (1 − ω) + ω η_in ---------------------------------------------
+for _ in range(10):
+    O, V = g.standard_normal((200, 10)), g.standard_normal((10, 200))
+    Mn = O @ V
+    Qr, _ = np.linalg.qr(V.T)
+    Min = Qr @ Qr.T @ Mn
+    lam = np.linalg.eigvals(V @ O)
+    a2 = float(np.sum(np.abs(lam) ** 2))
+    eta = 1 - a2 / float(np.sum(Mn ** 2))
+    om = float(np.sum(Min ** 2)) / float(np.sum(Mn ** 2))
+    eta_in = 1 - a2 / float(np.sum(Min ** 2))
+    lam_in = np.linalg.eigvals(Min)
+    lam_in = lam_in[np.argsort(-np.abs(lam_in))][:10]
+    assert abs(eta - ((1 - om) + om * eta_in)) < 1e-12
+    assert np.allclose(np.sort_complex(lam_in), np.sort_complex(lam), atol=1e-8)
+
 print("x20_antisym_share: ‖A‖² = ½(‖M‖² − tr M²); 1 − 2φ = (1 − η)(1 − 2ρ); |1 − 2φ| ≤ 1 − η; read ⟂ write gives "
-      "η = 1, φ = ½ — all hold")
+      "η = 1, φ = ½; spec(P_R M) = spec(M), η = (1 − ω) + ω η_in — all hold")

@@ -24,6 +24,11 @@ between S and A.
 So the rows' question becomes: **is the turned heads' non-normal (and so antisymmetric) energy transport from what
 the head reads into a different subspace, or a shear within the subspace it reads?** That is X20a below.
 
+**X20a read 2026-12-17 12:25** (`status-C.md` "X20a on one page"): "the antisymmetric part is not rotation; it is
+transport between subspaces, built toward re-read". After it, X20b is dropped by the identity (the S/A energy dynamics
+are those of ‖M‖² and Re Σλ²), X20c does not open (ρ "small"), and X20d becomes the two blocks' causal test. The
+budget below drops to 3 units (X20a, X20d, close-out).
+
 ## Thread exit and budget
 
 | | |
