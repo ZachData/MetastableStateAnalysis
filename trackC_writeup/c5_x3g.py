@@ -202,8 +202,9 @@ def check_populated(rec: dict) -> None:
         raise Refused("no pairs")
     for k in ("in_raw", "in_cen", "x0_raw", "x0_cen", "x0_own"):
         G = rec[k]
-        if G.shape != (T, P) or not np.all(np.isfinite(G)) or np.abs(G).max() > 1 + 1e-9:
-            raise Refused(f"{k}: {G.shape}, finite {np.all(np.isfinite(G))}")
+        # rows are normalised in float32, so a cosine can exceed 1 by a few float32 ulps (M1u's bound: 1e-6)
+        if G.shape != (T, P) or not np.all(np.isfinite(G)) or np.abs(G).max() > 1 + 1e-6:
+            raise Refused(f"{k}: {G.shape}, finite {np.all(np.isfinite(G))}, max |G| − 1 {np.abs(G).max() - 1:.2e}")
     for arm in ARMS[1:]:
         for fr in ("raw", "cen"):
             if rec[f"{arm}_{fr}"].shape != (1, P) or not np.all(np.isfinite(rec[f"{arm}_{fr}"])):
