@@ -20,10 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | X3g running (below). **Closed 12-17:** X20 (3 units), X6 (7 units), X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
-| Running | **X3g** (queue `Mets_hdd_storage/c8p/x3g_queue.sh`, from 14:40 at `db582e84` (after two fixes); ≈ 80 GPU-min (measured); log `x3g_queue.log`; `design-C5x3g.md`, amended 14:10). Check: `pgrep -f x3g_queue`. **`Mets-work` stays on this branch until it exits; never edit `c5_x3g.py` meanwhile** |
+| Active | Nothing running (X3g stopped 15:47, below). **Closed 12-17:** X20 (3 units), X6 (7 units), X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
+| Running | Nothing. **X3g stopped on your word 12-17 15:47** with 112 of 126 records, all loading; seed 4's steps 4000 and 143000 are missing. Resume: `Mets_hdd_storage/c8p/x3g_queue.sh` skips records already written. Its code stays `db582e84`'s `c5_x3g.py` (it hashes itself into every record): don't edit it before the run finishes |
 | Read 12-17 | **X20d**: **"both"** (the re-read arm's "lower" is thin: its controls moved less), unequal: copying loses 49–65 % without the transport block and ≈ 1 % without the re-read block, which holds every eigenvalue and the turn (`status-C.md` "X20d on one page"). **C8′ (s3t)** (X6c; X6 closed at 7 units): **"mostly in their first moment"**, share_m 0.72 [0.67, 0.76]; not additive; a re-run differs by −0.09 per item (noise floor) (`status-C.md` "C8′ (s3t)"). **X20a** (your rotation question): **"not rotation; transport between subspaces"**: 84 % of a turned head's write leaves the space it reads (`status-C.md` "X20a on one page"). **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
-| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); X3g's read (running). **X6 and X20 closed** (`status-C.md` "X20 on one page"); X20e–g queued. X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
+| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); X3g: resume its last 14 records, then the read. **X6 and X20 closed** (`status-C.md` "X20 on one page"); X20e–g queued. X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
