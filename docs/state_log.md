@@ -755,6 +755,10 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 
 
+## Decided 2026-12-17 by 14:00 (X3g's freeze, asked in session; Blocked 237 (a)'s follow-up)
+
+- **X3g's design** (`trackC_writeup/design-C5x3g.md`, proposed 12-14 on `claude/x3g-design-proposed`): freeze as written (recommended), freeze with the unrelated texts drawn from the prompt library, or not yet. *(Decided: **freeze with wider texts**: B from the library's `val` split; frozen 14:00, "Amended at the freeze"; code and run next.)*
+
 ## Decided 2026-12-17 by 11:28 (Blocked 243 and 244, asked in session after `/challenge-pr` on #487)
 
 - 243. **(s3t)'s read and run noise** (#487 review, finding 4): the read compares share_m with 0.5 on an items-only CI, while each cell is one run (a re-run pair on order R moved S by up to 0.18 ≈ ±0.09 in share_m). (a) a re-run allowance beside, IN_M / IN_V worded "within run noise" unless the CI clears 0.5 by 0.18/D; (b) keep the rule, caveat the CI as items-only; (c) re-run one diagonal pair (XF_3 / XF0_3) under the new trainer, ≈ 1.4 GPU-h past X6c's budget. **Recommend (a).** *(Decided: **(c), against the recommendation**; the allowance is the re-run's gap over D, `design-C8ps3t.md` "Amended 2026-12-17: the diagonal re-run".)*
