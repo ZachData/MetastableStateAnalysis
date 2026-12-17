@@ -141,7 +141,7 @@ def _rows(model, seqs: np.ndarray, js: np.ndarray, own: bool, device):
             chunk = np.concatenate([chunk, np.repeat(chunk[:1], BS - m, 0)])
         ids = torch.as_tensor(chunk, device=device)
         with torch.no_grad():
-            hs = model(input_ids=ids, output_hidden_states=True).hidden_states
+            hs = model.gpt_neox(input_ids=ids, output_hidden_states=True).hidden_states       # the base model: no logits (they OOM at BS 16)
         ar = torch.arange(m, device=device)
         jt = torch.as_tensor(jc, device=device)
         r, mu = [], []
@@ -165,7 +165,7 @@ def one_prompt(model, a_ids: list, lib_ids: list, dr0, dr1, device) -> dict:
     iu, ju, cnt = same_pairs(a)
     js = np.unique(ju)
     with torch.no_grad():
-        hs = model(input_ids=torch.as_tensor(np.repeat(a[None], BS, 0), device=device), output_hidden_states=True).hidden_states
+        hs = model.gpt_neox(input_ids=torch.as_tensor(np.repeat(a[None], BS, 0), device=device), output_hidden_states=True).hidden_states
     UA = np.stack([torch.nn.functional.normalize(h.to(torch.float32), p=2, dim=-1)[0].double().cpu().numpy() for h in hs])   # (T, n, d)
     del hs
     meanA = UA.mean(1)                                                                     # (T, d)
