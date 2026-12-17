@@ -755,6 +755,10 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
 
 
+## Active row, moved 2026-12-17 14:54 (verbatim)
+
+| Active | Nothing running (12-17 08:58; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
+
 ## Decided 2026-12-17 by 14:00 (X3g's freeze, asked in session; Blocked 237 (a)'s follow-up)
 
 - **X3g's design** (`trackC_writeup/design-C5x3g.md`, proposed 12-14 on `claude/x3g-design-proposed`): freeze as written (recommended), freeze with the unrelated texts drawn from the prompt library, or not yet. *(Decided: **freeze with wider texts**: B from the library's `val` split; frozen 14:00, "Amended at the freeze"; code and run next.)*

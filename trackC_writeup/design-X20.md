@@ -29,6 +29,8 @@ transport between subspaces, built toward re-read". After it, X20b is dropped by
 are those of ‖M‖² and Re Σλ²), X20c does not open (ρ "small"), and X20d becomes the two blocks' causal test. The
 budget below drops to 3 units (X20a, X20d, close-out).
 
+**Closed 2026-12-17 at its exit** (X20a, X20d, the close-out; Parked carried to X20e–g): `status-C.md` "X20 on one page".
+
 ## Thread exit and budget
 
 | | |
