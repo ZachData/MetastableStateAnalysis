@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 10:05 (your Blocked decisions 234–237, 240–242, asked as questions; X19f read; X6c = (s3t) training, read ≈ 12:55; PR #487). **Overwrite this line.**
+**Last updated:** 2026-12-17 11:10 (your Blocked decisions 234–237, 240–242, asked as questions; X19f read; X6c = (s3t) training, read ≈ 12:55; X20 (OV's rotational part) queued; PR #487). **Overwrite this line.**
 
 ## What this is
 
@@ -23,7 +23,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | Active | Nothing running (12-17 08:58; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
 | Running | **X6c = C8′ (s3t)** (`design-C8ps3t.md`; the 2 × 2 of F256 / G256 by m and v): queue `Mets_hdd_storage/c8p/s3t_queue.sh`, started 09:42, 4 runs ≈ 43 min each → ≈ 12:35; then the reader (pushed before any record), records ≈ 16 GPU-min, read. Check: `pgrep -f '^bash ./s3t_queue'`, `tail Mets_hdd_storage/c8p/s3t_queue.log` |
 | Read 12-17 | **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
-| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); **X3g** design (237 (a)). X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
+| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); **X3g** design (237 (a)); **X20**, OV's rotational part (yours 12-17, "whenever we're free": a design page (design-X20, not yet written) first; X20a is CPU, weights only, so it can run beside a GPU unit; `docs/EXTENDED_STATE.md` §1 "X20"). X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
