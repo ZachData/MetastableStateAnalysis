@@ -825,3 +825,5 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 
 - 238, 239 decided by you 12-15 (C10 X5b beside U4; U4 frozen with single layers): `state_log.md` "Decided 2026-12-15 16:30".
 - 243 (c) (s3t) re-runs one diagonal pair (its gap sets the read's allowance) and 244 (a) S4′ reports both floors: decided by you 12-17 by 11:28 (`state_log.md` "Decided 2026-12-17 by 11:28").
+
+- 234–237, 240–242 decided by you 12-17 by 09:33, in session (`state_log.md` "Decided 2026-12-17 09:33"): **234 (b)** floor amended post hoc to 2 × init (≈ 0.011); **235 (b)** each arm's own objective; **236 (c)** Q2′ on read rises as description, "no rise" reported both ways; **237 (a)** X3g designed as a unit; **240 (a)** X19f amended and read; **241 (b)** spike check at every corner, **X6 extended to a 7th unit: X6c**, then closes; **242 (b)** a budget-closed thread's Parked rows wait for you.

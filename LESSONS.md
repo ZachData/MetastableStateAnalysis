@@ -4010,6 +4010,15 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   I wrote the headline from the reading I favoured, not from what the two numbers allow.
   **A headline uses the frozen table's words only for the outcome they name. Before it goes into STATE, check it against the section's own "not established".**
 
+- 2026-12-18, `/challenge-pr` on #488: **I read a cross term as a distance.** X20e's beside statistic m (A's part of
+  d⟨x̂_i, x̂_k⟩ on same-id pairs) was positive, and I wrote "A pulls identical tokens together" into the page, the card,
+  STATE and EXTENDED_STATE. A pair's distance also moves with each token's own term (same order here); the distance rate
+  (one function, 1 GPU-min) reads the opposite: A moves them apart from 512. Same review: "comparable" had no reference
+  (step 0 reads 0.59), and X20f's "lands in keys/queries" held for every head of the layer. Twice in the session I also
+  wrote a time I had not read from the clock (a freeze "06:05" that was 05:50; "07:00" at 06:08). Rules: **a sign claim
+  about pairs is read on the pair's distance (or the quantity C5 measures), not on one term of its rate; a size gets a
+  reference (step 0, peers) before it gets an adjective; a timestamp in a doc comes from `date`.**
+
 ## 12. Deleted, then needed
 
 **What happens.** Something is deleted (a branch, a file, a run directory) and

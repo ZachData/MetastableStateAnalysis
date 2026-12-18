@@ -41,7 +41,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-18 · body `c2abf5dd30`
+- **Reviewed:** 2026-12-18 · body `c7f134dfdd`
 <!-- /phase-card -->
 
 ## Units
@@ -120,8 +120,9 @@ separable pairs 684–20314 per class; sinks found in 0–13 of 64 items. The fr
 this toy" (no kept pairs). With plant (i) unable to pass, "content" here is not separated from "the positional term is
 too flat to pick anything", so it is not a reading.
 
-**Process slip (disclosed).** The code's QUICK check (6 items, 12-18 05:20) printed per-class tables before the gate
-ran. Nothing was changed after it; any amendment to plant (i) now would be post hoc on two counts.
+**Process slip (disclosed).** The code's QUICK checks (12-18 05:36–05:38, after the code's push at 05:34:53 in
+`5bd92463`: the gate's quick mode on 4 items, then a table print on 6) printed per-class tables before the full gate
+ran. *(Time corrected 12-18 06:19; it read "05:20", `/challenge-pr` on #488, finding 5.)* Nothing was changed after it; any amendment to plant (i) now would be post hoc on two counts.
 
 **The rest of U3 (design D5 and the 12-17 amendments), read:**
 
