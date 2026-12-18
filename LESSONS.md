@@ -1279,6 +1279,12 @@ not fixed).
   was computed from by content digest (weights, token ids, configuration), and every reuse (resume, gate, read)
   checks the digest, not the name.**
 
+- 2026-12-18 (X20g, S4′ U3b): **I started a second GPU job beside one whose peak I knew.** X20g's S2 pass at step 4000
+  needs ≈ 7.9 GB of the 3080's 10 (X20d hit the same wall on 12-15); S4′ U3b's toy gate took 1.9 GB, and X20g died of
+  CUDA out of memory at its step 4000's first arm. Nothing was lost (S2's pass resumes per step) and the resume re-ran
+  under the same code. Rule: **before a second GPU job, read `nvidia-smi` against the first one's known peak; S2-pass
+  jobs (C10 U3/U4, X20d, X20g) run alone on the card.**
+
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**

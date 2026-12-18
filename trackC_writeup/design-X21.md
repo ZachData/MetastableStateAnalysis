@@ -3,6 +3,7 @@
 **Opened 2026-12-18** on the user's "continue from state for a minimum of 10hrs" (STATE "Next": "X20e–g queued";
 `docs/EXTENDED_STATE.md` rows X20e, X20f, X20g, blocker "none" for X20f). X20 closed 12-17 at its exit, so its Parked
 rows open here as their own thread. Tier 1, exploratory, unregistered; one seed (410m seed 0), as X20.
+**Closed 2026-12-18 at its exit (4 of 4 units)**: `status-C.md` "X21 on one page".
 
 ## What X20 left (`status-C.md` "X20 on one page")
 
