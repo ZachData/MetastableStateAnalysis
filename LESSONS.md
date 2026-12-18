@@ -1069,8 +1069,9 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   run before any output hit the refusal (`meas` missing). (2) The gate's writer recorded the null arm's λ as `None` (by
   design it has none), and `write_record` refused the whole gate after ≈ 10 CPU-min of correct output; the writer was
   changed and the gate re-run. Rules: **a new reader of another unit's records takes their path from that unit's
-  "records of record" line, not from the module's default; a writer omits a key that has no value rather than writing
-  `None`.**
+  "records of record" line, not from the module's default; a value that is absent by design (its own recorded label
+  says why, e.g. "not targeted" has no λ) is omitted rather than written `None`; any other missing value stays `None`,
+  so the writer's guard still refuses it** (narrowed after `/challenge-pr` on #488 round 4, finding 4).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
