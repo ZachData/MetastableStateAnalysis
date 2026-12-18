@@ -834,3 +834,7 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 *(Decided: **(b)**, "Temperature-scaled P plant".)*
 - 246. **X20g's freeze** (`design-X21.md` "X20g", proposed 12-18 06:08): X20d's two arms read on the energy break's V and C5's parting. D1 (c) both, V counted; D2 (a) S2's labeller; D3 (b) + 512; D4 (b) no key-read sibling now; D5 X20f's record: (a) "mixed" as read, (b) "refused" (its rule is defective; `/challenge-pr` on #488, 4). **Note:** V at 1000/4000 is already in X20d's records, unread (`design-X21.md` "X20g"): freeze before anyone opens it. **Recommend as listed, D5 (b)** (≈ 6 GPU-min; harness and gate ready, 12-18).
 *(Decided: **freeze as proposed**, D5 (b).)*
+
+## Moved 2026-12-18 (STATE byte cap)
+
+Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows toward an unrelated context's and stays below it: **not more than generic context dependence**; no arm reaches 1.25 (`status-C.md` "C5 X3g on one page").

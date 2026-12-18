@@ -350,3 +350,8 @@ bars 15 %.
 **Preflight (argued, not run).** No `tools.design_preflight` report: the gate has no null band. Its effect side is the
 plant itself, and τ is set so that the plant cannot be invisible for flatness, the failure U3 met. What is not
 covered is the sink rule (above); it is reported per head.
+
+**Note 07:00 (2026-12-18, after U3b's output; `/challenge-pr` round 2 on #488, finding 1).** The Qc′ gate, as frozen
+on 12-10 and kept here, cannot fail once a plant is evaluable: a planted head's kept partner is its own score's argmax,
+so a P plant has no content-only pairs and a C plant no position-only pairs (35 of 35 scored P plants, cover and share
+1.0). The gate tests that the pipeline finds partners, not that the table separates position from content. Blocked 247.

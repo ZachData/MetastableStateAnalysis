@@ -157,6 +157,10 @@ Gate at 1000 (`data/trackC/x21/2026-12-18-g/gate_1000.json`, 48156265402d), X20d
 identical tokens slightly *more* than the base; an arm's "higher" needs reading against that. If frozen, X20g runs
 ≈ 3 × 2 GPU-min (42 configurations a step; the gate's 27 took 65 s).
 
+**Note 07:00 (after X20g's output; `/challenge-pr` round 2 on #488, finding 2).** The calibration gate above checked
+G's and P's null sides, not V's, though V is the counted statistic and its null draws were in the same record: V
+61, 59, 57, 59, 62 against controls 60–66, so 3 of 5 read "lower" and V's null fails G's bar. Blocked 248.
+
 Known answers as X20d's (the hook reproduces the model at 1e-6 relative; the zeroed members read G "lower"). Lean, if
 frozen as recommended: re-read block "as its controls" on V (it carries ≈ 1 % of copying and ≈ 15 % of K's energy)
 55 %; "lower" 30 %. Cost ≈ 6 GPU-min (measured at the gate).

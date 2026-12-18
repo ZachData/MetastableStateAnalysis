@@ -2795,6 +2795,14 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   plant is run once at one step before the freeze to see that it makes the objects the gate types; a rule that ranks
   classes puts them in one unit and is shown to name each class's plant.**
 
+- 2026-12-18 (`/challenge-pr` round 2 on #488): **two gates that could not do their job, again.** (1) S4′ Qc′'s plant
+  gate cannot fail once a plant has pairs: the plant's partner is its own argmax by construction, so its bars are
+  1.0 / 1.0 always (35 of 35); it was frozen 12-10, passed U3b's sharpened plant, and was quoted as making "content" a
+  reading. (2) X20g's gate checked the null sides of G and P but not of V, the counted statistic, whose null draws sat
+  in the same record and fail (3 of 5 "lower"). Rules: **a gate's plant must be able to fail: write the plant's
+  expected table and ask what would make it fail; a gate checks the null side of the statistic that is counted, by
+  name.**
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
