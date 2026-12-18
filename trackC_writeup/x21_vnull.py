@@ -55,6 +55,9 @@ def main() -> int:
     for s in (512, 1000, 2000, 4000, 143000):
         p = C10 / "2026-12-15-u3" / f"u3_{s}.json"
         c = json.loads(p.read_text())["configs"]
+        if "ctl_40" not in c:                      # 143000 was refused before any control (C10 U3's wiring)
+            res.setdefault("skipped", []).append(f"c10_u3 {s}: no controls recorded")
+            continue
         ctl = [c[f"ctl_{i}"] for i in range(40)]
         rows.append({"step": s, "V": labels([c["ctl_40"]], ctl, "V"), "G": labels([c["ctl_40"]], ctl, "G"),
                      "null_V": [c["ctl_40"]["V"]], "ctl_V": [min(x["V"] for x in ctl), max(x["V"] for x in ctl)]})
