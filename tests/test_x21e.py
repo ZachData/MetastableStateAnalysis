@@ -64,3 +64,15 @@ def test_bootstrap_interval_brackets_median():
     lo, hi = xe.boot_median_by_prompt(vals, 0, n=500)
     med = np.median([v for vs in vals.values() for v in vs])
     assert lo <= med <= hi
+
+
+def test_distance_rate_matches_brute_force_and_ignores_centring():
+    from trackC_writeup import x21e_beside as b
+    rng = np.random.default_rng(5)
+    X, Y, M = xe.ln_hat(rng.standard_normal((10, 8)), 1e-5), rng.standard_normal((10, 8)), rng.standard_normal((8, 8))
+    i, k = np.array([1, 2, 3]), np.array([5, 7, 9])
+    brute = [2 * (X[a] - X[c]) @ (M @ Y[a] - M @ Y[c]) for a, c in zip(i, k)]
+    assert np.allclose(b.dist_rates(X, Y, M, i, k), brute)
+    assert np.allclose(b.dist_rates(X - X.mean(0), Y - Y.mean(0), M, i, k), brute)
+    S, A = xe.sym_anti(M)
+    assert np.allclose(b.dist_rates(X, Y, S, i, k) + b.dist_rates(X, Y, A, i, k), brute)
