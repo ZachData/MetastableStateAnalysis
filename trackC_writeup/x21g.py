@@ -34,6 +34,7 @@ from trackC_writeup import x20d
 OUT = u1.DATA / "trackC" / "x21" / "2026-12-18-g"
 STEPS = (512, 1000, 4000)
 GATE_STEP = 1000
+READ_STEP = 1000                     # the frozen reading's step (512 and 4000 beside)
 STATE_T = 24                         # C5's read state (X3g's R_24)
 NULL_AS_CTL_MIN = 4                  # placed (proposal): of the gate's 5 null draws, ≥ 4 read P "as its controls"
 DESIGN = Path(__file__).resolve().parent / "design-X21.md"
@@ -72,6 +73,22 @@ def frozen(design_text: str) -> bool:
     """True once the design's X20g section carries a "**Frozen" line (written by the user's decision on 246)."""
     m = re.search(r"^## X20g.*?(?=^## |\Z)", design_text, re.S | re.M)
     return bool(m and re.search(r"^\*\*Frozen", m.group(0), re.M))
+
+
+def moves(lab: Optional[str]) -> bool:
+    return lab in ("lower", "higher")
+
+
+def reading_of(lab_in: Optional[str], lab_out: Optional[str]) -> str:
+    """The frozen rule (`design-X21.md` "X20g", 12-18 06:32): arm ``in`` drops the transport, ``out`` the re-read block."""
+    mi, mo = moves(lab_in), moves(lab_out)
+    if mo and not mi:
+        return "the energy break needs the re-read block"
+    if mi and not mo:
+        return "the energy break needs the transport block"
+    if mi and mo:
+        return "both"
+    return "neither, beyond damage"
 
 
 def null_check(labels: List[str]) -> Dict:
@@ -207,8 +224,14 @@ def read(out: Path) -> Dict:
             cells[kind] = {**u4.read_cell(rec, kind), "P": p_cell(rec, kind)}
         res["steps"][str(step)] = {"cells": cells, "base_V": rec["configs"]["base"]["V"],
                                    "base_P": rec["configs"]["base"]["P"]}
+    for v in res["steps"].values():
+        for k in ("V", "P"):
+            labs = {a: ((v["cells"].get(a) or {}).get(k) or {}).get("raw") for a in x20d.ARMS}
+            v["reading_" + k] = reading_of(labs["in"], labs["out"]) if all(labs.values()) else "refused"
+    res["reading"] = res["steps"][str(READ_STEP)]["reading_V"]
     res["n_steps"] = len(res["steps"])
     write_record(out / "readings.json", res, require=["n_steps"])
+    print("READING (V, step 1000):", res["reading"])
     for s, v in res["steps"].items():
         print(s, json.dumps({k: {"V": (c.get("V") or {}).get("raw"), "P": (c.get("P") or {}).get("raw")}
                              for k, c in v["cells"].items()}))

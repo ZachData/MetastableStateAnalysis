@@ -39,3 +39,10 @@ def test_frozen_reads_only_the_x20g_section():
 def test_null_check():
     assert xg.null_check(["as its controls"] * 4 + ["lower"])["pass"]
     assert not xg.null_check(["as its controls"] * 3 + ["lower", "higher"])["pass"]
+
+
+def test_reading_of_the_frozen_rule():
+    assert xg.reading_of("as its controls", "higher") == "the energy break needs the re-read block"
+    assert xg.reading_of("lower", "as its controls") == "the energy break needs the transport block"
+    assert xg.reading_of("lower", "higher") == "both"
+    assert xg.reading_of("as its controls", "as its controls") == "neither, beyond damage"

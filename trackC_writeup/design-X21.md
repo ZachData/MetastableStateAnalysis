@@ -118,6 +118,14 @@ that); other heads and seeds.
 
 X20d's two edits read on C10's energy statistic instead of copying, at matched damage. Proposed after X20f.
 
+**Frozen 2026-12-18 06:32 by the user** (Blocked 246, "Freeze as proposed", in session): D1 (c), D2 (a), D3 (b), D4 (b),
+D5 (b). **The rule, written at the freeze, before any arm's output:** per arm and step, V's label is S2's against the
+arm's matched controls (`s2.cell` → "lower" / "higher" than every one, else "as its controls"; R1's text, displacement
+beside); an arm **moves V** if it reads "lower" or "higher". Per step: **"the energy break needs the re-read block"** if
+arm `out` moves V and arm `in` does not; "**… the transport block**" the reverse; "**both**"; else "**neither, beyond
+damage**". X20g's reading is the label at **1000**; 512 and 4000 beside. P (the parting) is read the same way, beside,
+not counted. X20f's record becomes **"refused: its rule mixes units"** (D5 (b)); its page keeps the numbers.
+
 **Proposed 2026-12-18 06:08 (not frozen; the freeze is the user's).** X20d's arms unchanged (drop the transport block
 P_R⊥ K; drop the re-read block P_R K; the four 7d members; 20 damage-matched random edits per arm, C10 U4's `run_arm`,
 ±10 % on v1 NLL, ≥ 15 matched or refuse). New readouts, from the same passes:
