@@ -129,6 +129,14 @@ P_R⊥ K; drop the re-read block P_R K; the four 7d members; 20 damage-matched r
 | D3 steps | (a) 1000 and 4000 (X20d's); (b) + 512 (the energy break's window, members half turned) | **(b)**: the break dates 128–512 |
 | D4 the sibling (X20f Parked (i)) | (a) also drop only the transport's projection on later heads' key reads (copying, G); (b) not now | **(b)**: X20f named no class |
 
+**Found 12-18 06:22, before any freeze: V at 1000 and 4000 already exists, unread.** S2's pass records V (and G, D,
+NLL) for every configuration, so X20d's records `data/trackC/x20/2026-12-17-d/x20d_{1000,4000}.json` hold V for both
+arms and all their damage-matched controls. X20d's `readings.json` even holds S2's V label per arm (`u4.read_cell`,
+written but never printed or put on the page, which says "S2's G only"). I listed the keys only, not the values;
+whether the 12-17 session opened them is not recorded. So: D1 (a) at 1000 and 4000 is a re-read of recorded passes (no
+GPU), and the freeze must come before anyone opens those fields. The parting (D1 (b)) is not recorded: it needs a new
+pass with hidden states at every configuration. Step 512 (D3 (b)) needs a new run of everything.
+
 Known answers as X20d's (the hook reproduces the model at 1e-6 relative; the zeroed members read G "lower"). Lean, if
 frozen as recommended: re-read block "as its controls" on V (it carries ≈ 1 % of copying and ≈ 15 % of K's energy)
 55 %; "lower" 30 %. Cost ≈ 25 GPU-min (512 adds a third).
