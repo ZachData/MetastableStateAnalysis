@@ -319,3 +319,34 @@ them in the design.
   stays on the record. Beside it, Q2′'s comparison is described on the rises that were read. A run with "no rise" is
   reported both ways, side by side: as **missing** (the pair dropped) and as **censored later than all** (placed
   after every read rise). Nothing here is a registered or frozen reading.
+
+## Amended 2026-12-18 06:35, post hoc twice (Blocked 245 (b), the user's): U3b, the gate's positional plant sharpened
+
+**Why.** U3's gate refused on all three seeds because plant (i), a head scored by its positional part P alone, never
+forms a B7 partner: P's softmax rows top out at 0.13–0.25 (B7 condenses a row above 0.5), so the plant has no kept pairs
+to type (`status-S.md` "S4′ unit 3"). Post hoc twice: after U3's gate refusal, and after U3's QUICK check and tables
+printed every class "content". Spent from S4′'s reserve unit, on the user's record (245 (b)).
+
+**The change (plant (i) only).** The planted head's score is τ · P / √e instead of P / √e. Plant (ii), the bars
+(cover 0.95, main 0.5), MIN_SEP 50, the planted layers 1–3, the items, B7 and B7′'s sink rule are unchanged; plant (ii)'s
+checks are U3's, read from its `gate.json` (same code, `501366e68a7d`). **τ is fixed per planted head from the weights
+alone**, before any planted pass: P depends on positions only (math check fact 3), so τ cannot see the data. τ is the
+smallest of 1, 2, 4, …, 4096 at which the median over rows i = 16 … n − 1 (B7's ROW_FROM) of the row's top softmax
+weight of τ · P_i,≤i / √e is ≥ **0.8** (placed: well clear of B7's 0.5, so the plant condenses on most rows), with n the
+run's longest item. A head that does not reach 0.8 at 4096 is "not condensable" and not evaluable. The argmax of a row,
+which types the table, does not depend on τ > 0, so the plant still asks the frozen question: does the pipeline type a
+head that is positional by construction as "position only or both".
+
+**What it can and cannot say.** If every seed's sharpened plant passes, U3's tables (already seen: every class
+"content" on every seed and step) become Qc′'s reading, with this amendment and both post hoc steps named beside it. A
+sharp positional head may send most rows to one key (position 0 or self) and trip B7′'s sink rule; then it has no pairs
+and the gate refuses again, which is the recorded answer. **Known answers:** K2 (the planted pattern equals softmax of
+τ · P / √e, 1e-12) and the τ rule's own check (the recorded median top at the chosen τ ≥ 0.8, at τ / 2 < 0.8).
+Code `trackS_subspace/s4p_u3b.py` (imports `s4p_u3.py` unchanged); output `Mets_hdd_storage/s4p/u3/2026-12-18/<run>/gate_tau.json`.
+
+**Lean (before output).** The sharpened plant passes on all three seeds 60 %; refuses on sinks 25 %; refuses on the
+bars 15 %.
+
+**Preflight (argued, not run).** No `tools.design_preflight` report: the gate has no null band. Its effect side is the
+plant itself, and τ is set so that the plant cannot be invisible for flatness, the failure U3 met. What is not
+covered is the sink rule (above); it is reported per head.

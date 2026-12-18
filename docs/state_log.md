@@ -827,3 +827,10 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 - 243 (c) (s3t) re-runs one diagonal pair (its gap sets the read's allowance) and 244 (a) S4′ reports both floors: decided by you 12-17 by 11:28 (`state_log.md` "Decided 2026-12-17 by 11:28").
 
 - 234–237, 240–242 decided by you 12-17 by 09:33, in session (`state_log.md` "Decided 2026-12-17 09:33"): **234 (b)** floor amended post hoc to 2 × init (≈ 0.011); **235 (b)** each arm's own objective; **236 (c)** Q2′ on read rises as description, "no rise" reported both ways; **237 (a)** X3g designed as a unit; **240 (a)** X19f amended and read; **241 (b)** spike check at every corner, **X6 extended to a 7th unit: X6c**, then closes; **242 (b)** a budget-closed thread's Parked rows wait for you.
+
+## Decided 2026-12-18 06:32 (verbatim, Blocked 245 and 246 as STATE had them; the user's answers in session)
+
+- 245. **S4′ Qc′'s gate refuses** (`status-S.md` "S4′ unit 3"): the positional plant never condenses into a B7 partner on Tu4 (P's rows top ≤ 0.25 vs 0.5), so Qc′ cannot be read. (a) accept: Qc′ refused, tables beside as description, S4′ to its close-out; (b) a temperature-scaled P plant re-gated from the reserve unit (post hoc twice: after output, after a QUICK print); (c) another positional test (random-token inputs, design D4 (b)). **Recommend (a).**
+*(Decided: **(b)**, "Temperature-scaled P plant".)*
+- 246. **X20g's freeze** (`design-X21.md` "X20g", proposed 12-18 06:08): X20d's two arms read on the energy break's V and C5's parting. D1 (c) both, V counted; D2 (a) S2's labeller; D3 (b) + 512; D4 (b) no key-read sibling now; D5 X20f's record: (a) "mixed" as read, (b) "refused" (its rule is defective; `/challenge-pr` on #488, 4). **Note:** V at 1000/4000 is already in X20d's records, unread (`design-X21.md` "X20g"): freeze before anyone opens it. **Recommend as listed, D5 (b)** (≈ 6 GPU-min; harness and gate ready, 12-18).
+*(Decided: **freeze as proposed**, D5 (b).)*
