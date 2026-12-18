@@ -845,3 +845,8 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 *(Decided: **(c)**, "Graded plant, new unit".)*
 - 248. **X20g's V null fails at its gate** (3 of 5 null draws "lower" vs ≥ 4 of 5 "as its controls"; `status-C.md` "X21 X20g"): (a) X20g refused on calibration for V, the parting kept as description; (b) keep "both" with the caveat. **Recommend (a).** Also: C10 U3/U4's V labels were never null-checked; re-check from records (CPU minutes)?
 *(Decided: **(a)**, "Refused on V; parting kept", with the C10 U3/U4 re-check.)*
+
+## Decided 2026-12-18 09:13 (verbatim, Blocked 249 as STATE had it; the user's answer in session)
+
+- 249. **S4′ U3c** (247 (c); `design-S4p.md` "U3c, proposed"): a graded plant cannot fail either (its table is a function of the plant's own argmaxes). (a) none, Qc′ described; (b) split the content term by source (embedding vs earlier heads' writes), with a check that can refuse; (c) the graded plant as a code check. **Recommend (b).**
+*(Decided: **(b)**, "Source split of C (Recommended)": "I freeze it as written … and run it".)*

@@ -377,3 +377,30 @@ pair the content picks of U3's table are re-typed by which part's argmax picks k
 
 If (b): "previous-token pairs picked by content" splits into "by token identity" and "by what an earlier head wrote", and
 the second is where an earlier head's positional choice would sit.
+
+**Frozen 2026-12-18 09:13 by the user (Blocked 249 (b), "Source split of C", in session).** Fixed before any U3c
+output, at 09:15; nothing below changes what (b) computes:
+
+- *Correction to the proposal's table.* A head scored by C_emb alone has its partner at argmax C_emb by construction,
+  so "reads embedding on ≥ 0.95" **cannot fail either** (the 247 / 249 argument). The plants run as a **code check**
+  (labels not swapped, the split wired to the right head): every head of layers 1–3, both kinds, seed 0's last step;
+  a planted head with ≥ 50 kept pairs must have its own part pick k on ≥ 0.95 of them, and an evaluable failure
+  refuses (a bug). **The check that can fail is the disagreement rule** (below).
+- *Split.* h = LN(x), x = e + a (e the token's embedding row, a = x − e every earlier layer's write, b_O included):
+  h = w⊙(e − ē)/σ + w⊙(a − ā)/σ + β, σ the full stream's. C_emb_ij = h_i M h_E,jᵀ + u·h_E,j, C_wr likewise with h_W
+  (u = W_K b_Q); C − C_emb − C_wr is constant along each row (**K3**: its spread along j ≤ 1e-9 × C's scale, every
+  item, head and step, else refuse).
+- *Pairs.* U3's kept pairs (entering heads, h*, sinks, rows), unchanged; **K4**: the pass reproduces U3's recorded
+  per-item P/C table at every step exactly, else refuse. Typed: the pairs whose C picks k (U3's con_only + both),
+  by whether C_emb's and C_wr's argmaxes (U3's allowed keys) equal k: emb_only, wr_only, both, neither.
+- *Reading* per class (self, prev, other), pooled over layer pairs, per step, U3's machinery: f_W = wr_only /
+  (emb_only + wr_only), delete-one-item jackknife; **"written"** if the interval's lower edge > 0.8, **"embedding"** if
+  its upper edge < 0.2, "mixed" otherwise; "not separable" under U3's rules (< 50 separable, both > ½).
+- *Disagreement rule (can refuse).* Per run and step, pooled over classes and layer pairs: (emb_only + wr_only) ≥ 0.10
+  of the content pairs, else every class at that step reads **"not separable by source"**.
+- *Where.* Tu4 plain s0 (the reading), s1 and s2 beside, at U3's amended-floor steps (`steps.json`), U3's 64 val
+  items. Description, tier 1; Qc′ stays description (247). GPU, float64, alone on the card (LESSONS 3).
+- *Lean, before output:* self "embedding" (55 %); prev "written" (50 %); other "mixed" (45 %); the disagreement rule
+  passes at every step (70 %).
+- *Preflight* (`design_preflight`, argued): the instrument is U3's (tested, recorded); the new parts are the split
+  (K3, an identity) and the typing (pure tests on planted matrices), and K4 ties the pass to U3's records.

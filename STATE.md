@@ -35,7 +35,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245, 246 decided by you 12-18 06:32 in session: **245 (b)** a temperature-scaled P plant from S4′'s reserve unit (U3b); **246 frozen as proposed** (X20g runs; X20f recorded "refused"). Texts: `state_log.md` "Decided 2026-12-18 06:32".
 - 247, 248 decided by you 12-18 ~08:05 in session: **247 (c)** a graded plant as a new unit (U3c; proposal first, see Next); **248 (a)** X20g refused on calibration for V, the parting kept; C10 U3/U4's V labels re-checked from records. Texts: `state_log.md` "Decided 2026-12-18 08:05".
-- 249. **S4′ U3c** (247 (c); `design-S4p.md` "U3c, proposed"): a graded plant cannot fail either (its table is a function of the plant's own argmaxes). (a) none, Qc′ described; (b) split the content term by source (embedding vs earlier heads' writes), with a check that can refuse; (c) the graded plant as a code check. **Recommend (b).**
+- 249 decided by you 12-18 09:13: **(b)** split C by source (U3c, frozen; `design-S4p.md` "U3c"). Text: `state_log.md` "Decided 2026-12-18 09:13".
 - 232. **After C8′ (s3v):** (d), (a), and X6b, d, e taken on your "continue" ((s3d), (s3f) 0.19, (s3g) 0.59, (s3p)–(s3r)): **confirm**; (b) yours 12-15, read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
