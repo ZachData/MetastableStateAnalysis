@@ -92,7 +92,9 @@ def test_slq_fast_lanczos_matches_the_slow_one():
     from trackC_writeup import c8ps3s as s3s
     torch.manual_seed(1)
     Q, _ = torch.linalg.qr(torch.randn(12, 12))
-    eig = torch.tensor([30.0, 9, 4, 2, 1, 0.5, 0, 0, -0.3, -1, -3, -7])
+    # δ·λ_top = 0.01 × 30 = 0.3: no planted eigenvalue within 0.2 of ±0.3. It once held −0.3, exactly
+    # on the threshold, so ν₋ flipped (0.228 / 0.310) on rounding, by runner (smoke 2026-12-18).
+    eig = torch.tensor([30.0, 9, 4, 2, 1, 0.5, 0, 0, -0.6, -1, -3, -7])
     A = Q @ torch.diag(eig) @ Q.T
     op = lambda v: [(A @ v[0].reshape(-1)).reshape(3, 4)]
     a1, b1 = s3.lanczos(op, [torch.zeros(3, 4)], m=12)
