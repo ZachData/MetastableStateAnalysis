@@ -132,3 +132,18 @@ P_R⊥ K; drop the re-read block P_R K; the four 7d members; 20 damage-matched r
 Known answers as X20d's (the hook reproduces the model at 1e-6 relative; the zeroed members read G "lower"). Lean, if
 frozen as recommended: re-read block "as its controls" on V (it carries ≈ 1 % of copying and ≈ 15 % of K's energy)
 55 %; "lower" 30 %. Cost ≈ 25 GPU-min (512 adds a third).
+
+## Preflight (argued, not run; **written 2026-12-18 06:25, after X20f's and X20e's output**)
+
+No `tools.design_preflight` report was run, and this section was missing at both freezes (the lint's rule 13 found it
+at check.sh; `LESSONS.md` 6, 12-18). Argued now, after output, and marked so:
+
+- **X20f.** The null is in the run (2000 Haar frames per member), so "receives" has a floor (the 99.9th percentile)
+  and no band nearly everything leaves (the null's own shares sit inside it by construction). What a preflight would
+  have caught, and this design did not test, is **whether the rule names the class it is given**: one plant per class
+  (a write placed in that class's read space, at the member's norm) should read "routed to <class>". The unit-mixing
+  defect (shares against gains, summed over unequal reader counts) is the shape such a plant check finds. Not run.
+- **X20e.** The bands (0.2, 0.5) lie inside the range the math check's random weights reach (0.14 at
+  self-dominated attention, 0.7–0.9 at uniform), so each label is reachable; there is no null distribution of R on
+  real activations, so the bands are placed, not calibrated (`status-C.md` "X21 X20e", not established (d)).
+- **X20g** (proposed): its arms and controls are X20d's, whose preflight is argued in `design-X20.md` "Preflight".

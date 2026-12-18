@@ -820,3 +820,8 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 
 | Running | Nothing. **X3g stopped on your word 12-17 15:47** with 112 of 126 records, all loading; seed 4's steps 4000 and 143000 are missing. Resume: `Mets_hdd_storage/c8p/x3g_queue.sh` skips records already written. Its code stays `db582e84`'s `c5_x3g.py` (it hashes itself into every record): don't edit it before the run finishes |
 | Read 12-17 | **X20d**: **"both"** (the re-read arm's "lower" is thin: its controls moved less), unequal: copying loses 49–65 % without the transport block and ≈ 1 % without the re-read block, which holds every eigenvalue and the turn (`status-C.md` "X20d on one page"). **C8′ (s3t)** (X6c; X6 closed at 7 units): **"mostly in their first moment"**, share_m 0.72 [0.67, 0.76]; not additive; a re-run differs by −0.09 per item (noise floor) (`status-C.md` "C8′ (s3t)"). **X20a** (your rotation question): **"not rotation; transport between subspaces"**: 84 % of a turned head's write leaves the space it reads (`status-C.md` "X20a on one page"). **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
+
+## Blocked pointers, moved 2026-12-18 06:20 (verbatim; STATE byte cap)
+
+- 238, 239 decided by you 12-15 (C10 X5b beside U4; U4 frozen with single layers): `state_log.md` "Decided 2026-12-15 16:30".
+- 243 (c) (s3t) re-runs one diagonal pair (its gap sets the read's allowance) and 244 (a) S4′ reports both floors: decided by you 12-17 by 11:28 (`state_log.md` "Decided 2026-12-17 by 11:28").

@@ -2778,6 +2778,16 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   and it had no force as a stopping rule. The user chose 242 (b). Rule (`CLAUDE.md`, the phases section): **a
   budget-closed thread's Parked rows wait for the user, even on "continue"; only an extension on the record reopens it.**
   `/challenge-pr` on #487 found the first wording attached "then" to the extension; reworded the same day.
+- 2026-12-18 (S4′ U3, X21): **three rules that could not do their job, found only on output.** (1) Qc′'s gate plant
+  (i) scores a head by its positional part alone and needs its kept pairs typed; but a B7 partner needs a row above 0.5,
+  and the positional rows top out at 0.13–0.25 on every seed and step, so the plant had no pairs and could never pass
+  (`status-S.md` "S4′ unit 3"). One read of P's row maxima before the freeze shows it: "a largest plant the design cannot
+  see". (2) X20f's rule picked the class with the largest summed excess, comparing shares with gains over unequal reader
+  counts; the winner moves with the normalisation (`status-C.md` "X21 X20f"). A plant per class would have shown it.
+  (3) `design-X21.md` froze X20f and X20e with no preflight section, a day after rule 13 was built: the lint runs at
+  check.sh, after the freeze's commit. Rules: **run `python tools/lint_repo.py` before committing a freeze; a gate's
+  plant is run once at one step before the freeze to see that it makes the objects the gate types; a rule that ranks
+  classes puts them in one unit and is shown to name each class's plant.**
 
 ## 7. Literature found after the construction was built
 

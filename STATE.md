@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-18 05:47 (your "continue from state for a minimum of 10hrs", 05:19–≥ 15:19: X3g resumed and read; smoke's red fixed; S4′ U3 coded). **Overwrite this line.**
+**Last updated:** 2026-12-18 06:20 (your "continue from state for a minimum of 10hrs", 05:19–≥ 15:19: X3g read; smoke fixed; S4′ U3 refused by its gate (245); X21 opened: X20f, X20e read, X20g proposed (246)). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **S4′ U3** (Qc′; code `trackS_subspace/s4p_u3.py`, written 12-18 before any output). **Closed 12-17:** X20 (3 units), X6 (7 units), X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54"); 12-17's reads: `state_log.md` "Running and Read 12-17 rows, moved 2026-12-18 05:45" |
-| Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). Step 0 reads 0.07, so the parting grows toward an unrelated context's and stays below it: **not more than generic context dependence**; no arm reaches 1.25 (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4) |
-| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)): its gate, then Qc′ on Tu4 plain s0–s2. **X6 and X20 closed** (`status-C.md` "X20 on one page"); X20e–g queued. X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
+| Active | Nothing running (12-18 06:20). **X21** (X20's Parked rows; `design-X21.md`, budget 4: X20f, X20e, X20g, close-out) waits on X20g's freeze (246). **S4′** waits on 245 for its close-out. **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
+| Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). Step 0 reads 0.07, so the parting grows toward an unrelated context's and stays below it: **not more than generic context dependence**; no arm reaches 1.25 (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4). **S4′ U3**: **Qc′ refused by its gate on all 3 seeds** (a head scored by position alone never forms a partner; content plant 22 / 22); tables "content" beside, not a reading; K-composition seen in weights (ω 0.30–0.59, Haar max 0.08) (`status-S.md` "S4′ unit 3"). **X21 X20f "mixed"** (the rule mixes units, mine; not to later value reads at 1000, to keys/queries); **X20e "comparable"**: A's part of the pair rate 0.69 of S's at 1000, and it pulls same-id pairs *together* (`status-C.md` "X21 X20f", "X21 X20e") |
+| Next | **246 (X20g's freeze)** then X20g and X21's close-out; **245** then S4′'s close-out. Then `docs/EXTENDED_STATE.md` §1: its open rows are yours to open (X1c, X3s, X3t; X19a‴, X19g″ under 242 (b)) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -32,14 +32,14 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
-- 238, 239 decided by you 12-15 (C10 X5b beside U4; U4 frozen with single layers): `state_log.md` "Decided 2026-12-15 16:30".
-- 243 (c) (s3t) re-runs one diagonal pair (its gap sets the read's allowance) and 244 (a) S4′ reports both floors: decided by you 12-17 by 11:28 (`state_log.md` "Decided 2026-12-17 by 11:28").
 - 234–237, 240–242 decided by you 12-17 by 09:33, in session (`state_log.md` "Decided 2026-12-17 09:33"): **234 (b)** floor amended post hoc to 2 × init (≈ 0.011); **235 (b)** each arm's own objective; **236 (c)** Q2′ on read rises as description, "no rise" reported both ways; **237 (a)** X3g designed as a unit; **240 (a)** X19f amended and read; **241 (b)** spike check at every corner, **X6 extended to a 7th unit: X6c**, then closes; **242 (b)** a budget-closed thread's Parked rows wait for you.
+- 245. **S4′ Qc′'s gate refuses** (`status-S.md` "S4′ unit 3"): the positional plant never condenses into a B7 partner on Tu4 (P's rows top ≤ 0.25 vs 0.5), so Qc′ cannot be read. (a) accept: Qc′ refused, tables beside as description, S4′ to its close-out; (b) a temperature-scaled P plant re-gated from the reserve unit (post hoc twice: after output, after a QUICK print); (c) another positional test (random-token inputs, design D4 (b)). **Recommend (a).**
+- 246. **X20g's freeze** (`design-X21.md` "X20g", proposed 12-18 06:08): X20d's two arms read on the energy break's V and C5's parting. D1 (c) both, V counted; D2 (a) S2's labeller; D3 (b) + 512; D4 (b) no key-read sibling now. **Recommend as listed** (≈ 25 GPU-min).
 - 232. **After C8′ (s3v):** (d), (a), and X6b, d, e taken on your "continue" ((s3d), (s3f) 0.19, (s3g) 0.59, (s3p)–(s3r)): **confirm**; (b) yours 12-15, read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
 
-#483–#487 open; **this session's `claude/x3g-1218`** (`Mets-work`) branches from #487's tip, so it carries all six: **merge only the newest (this session's PR)**. No queue imports from any branch now (X3g finished 12-18 05:30). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#487 open; **this session's PR #488** (`claude/x3g-1218`, `Mets-work`) branches from #487's tip, so it carries all six: **merge only #488**. No queue running. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -58,7 +58,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x3g-1218`**; S4′ U3's queue (when it runs) imports `s4p_u3.py` from it, which hashes itself into every record: don't edit it mid-run. Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x3g-1218`**; `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

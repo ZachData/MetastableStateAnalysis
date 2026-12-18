@@ -836,3 +836,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 
 - #486's first row (19.0M, 2.0× the 9.4M median): one thread of three units with three runs in parallel and their waits in one session (the user's 8-hour minimum); a later row will supersede it.
 - #486's second row (74.4M, 7.9× the 9.4M median): the same session answered 33 + 11 + 5 CodeRabbit findings across the four-PR stack, in three rounds, each with re-runs (three queues) and diffs, through a compaction. Most of the context is the stack's breadth: #483–#485's code entered review here because #486 carries it.
+| 2026-12-18 | X3g read; smoke fix; S4′ U3 (Qc′ refused by its gate, 245), D5 atlas, Q2′/Q5′ re-reads; X21: X20f, X20e read, X20g proposed (246) (12-18 05:19–06:22, before /challenge-pr) | 200 | 362k | 38.8M | 117k | #488 |
+- #488's first row (38.8M, 4.0× the 9.8M median): the user's 10-hour minimum; one session carried X3g's read, the smoke fix, S4′ U3 (three seeds' queue watched) and X21's two units with their runs in parallel; a later row will supersede it.
