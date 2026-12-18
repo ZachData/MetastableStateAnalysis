@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-18 09:58 (your "continue from state for a minimum of 10hrs", 05:19–≥ 15:19: X3g; smoke fixed; S4′ closed + U3c; X21 closed, X20g refused on V; round 3 answered; **X1c proposed (250), its rebuild started**). **Overwrite this line.**
+**Last updated:** 2026-12-18 11:45 (your "continue from state for a minimum of 10hrs", 05:19–≥ 15:19, then after /clear "continue … until 3pm": X3g; smoke fixed; S4′ closed + U3c; X21 closed, X20g refused on V; round 3 answered; **X1c frozen (250), its queue running**). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (06:51). **Closed 12-18:** S4′ (at its exit; `status-S.md` "S4′ on one page"), X21 (4 of 4; `status-C.md` "X21 on one page"). **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
+| Active | **X1c's queue** (GPU, from 09:59; `pgrep -f '^bash ./s3h_queue'`). **Closed 12-18:** S4′ (at its exit; `status-S.md` "S4′ on one page"), X21 (4 of 4; `status-C.md` "X21 on one page"). **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
 | Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). **Not more than generic context dependence** (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4). **S4′ U3** refused by its gate; **U3b** (245 (b)) sharpened it: passes on 3 of 3, the rule outputs "content", but that gate cannot fail (247, description); **U3c (249 (b), frozen by you): the content pick runs through the written path** (earlier heads' writes; f_W ≥ 0.991, every class, step, seed); what they relay is one layer down; K-composition seen in weights (ω 0.30–0.59, Haar max 0.08) (`status-S.md` "S4′ unit 3"). **X21**: X20f refused, X20e generic (`state_log.md` "Moved 2026-12-18 09:57"); **X20g refused on V** (248 (a); 20 extra draws later read its gate's null failure as chance; it stays refused); the parting (null passes) falls when the transport block is dropped, 512–4000 (`status-C.md` "X21 on one page") |
-| Next | **X1c** (your pick 12-18 09:55; `design-C8ps3h.md`): the rebuild H256 runs (`Mets_hdd_storage/c8p/s3h_logs/`); the arms wait for your freeze (250). Then `docs/EXTENDED_STATE.md` §1's open rows are yours (X3s, X3t; X19a‴, X19g″) |
+| Next | **X1c** (frozen by you 12-18 11:40, 250; `design-C8ps3h.md`): queue `Mets_hdd_storage/c8p/s3h_queue.sh` (H256 → gate → `c8ps3h predict` → XH_3, XH0_3 → records → read; logs `s3h_logs/`). **X19a‴** (opened by you, 250's answer): design first. X3s, X3t, X19g″ stay yours |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -34,7 +34,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
-- 250. **X1c's freeze** (`design-C8ps3h.md`, proposed): s3g's runs with order seed 5 (`c8pforeign_train.py`, parameterised, state digest bound, gate write-once); R_h as s3g's, plus a **rank rule** fixed now: c_H (carried-direction cosine) computed before the arms predicts S_H's interval among S_A / S_F / S_G. The rebuild (≈ 1.9 GPU-h) runs before the freeze. **Recommend freeze as proposed.**
+- 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
 - 232. **After C8′ (s3v):** (d), (a), and X6b, d, e taken on your "continue" ((s3d), (s3f) 0.19, (s3g) 0.59, (s3p)–(s3r)): **confirm**; (b) yours 12-15, read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches

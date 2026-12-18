@@ -851,6 +851,11 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 - 249. **S4′ U3c** (247 (c); `design-S4p.md` "U3c, proposed"): a graded plant cannot fail either (its table is a function of the plant's own argmaxes). (a) none, Qc′ described; (b) split the content term by source (embedding vs earlier heads' writes), with a check that can refuse; (c) the graded plant as a code check. **Recommend (b).**
 *(Decided: **(b)**, "Source split of C (Recommended)": "I freeze it as written … and run it".)*
 
+## Decided 2026-12-18 11:40 (verbatim, Blocked 250 as STATE had it; the user's answer in session)
+
+- 250. **X1c's freeze** (`design-C8ps3h.md`, proposed): s3g's runs with order seed 5 (`c8pforeign_train.py`, parameterised, state digest bound, gate write-once); R_h as s3g's, plus a **rank rule** fixed now: c_H (carried-direction cosine) computed before the arms predicts S_H's interval among S_A / S_F / S_G. The rebuild (≈ 1.9 GPU-h) runs before the freeze. **Recommend freeze as proposed.**
+*(Decided: **frozen as proposed**, "Freeze as proposed (Recommended)". Same answer: of the open §1 rows the user opened **X19a‴** only; X3s, X3t, X19g″ stay theirs.)*
+
 ## Moved 2026-12-18 09:57 (STATE byte cap; Read 12-18 row, verbatim)
 
  **X21 X20f refused** (its rule mixes units, mine; 246 D5 (b); keys/queries over values, as the layers' other heads: not specific); **X20e "comparable"** (A's part 0.69 of S's at 1000, but generic: 0.59 at step 0); beside, A moves same-id pairs *apart* from 512 ;
