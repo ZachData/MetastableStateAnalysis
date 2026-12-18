@@ -838,3 +838,10 @@ Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eige
 ## Moved 2026-12-18 (STATE byte cap)
 
 Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows toward an unrelated context's and stays below it: **not more than generic context dependence**; no arm reaches 1.25 (`status-C.md` "C5 X3g on one page").
+
+## Decided 2026-12-18 08:05 (verbatim, Blocked 247 and 248 as STATE had them; the user's answers in session)
+
+- 247. **Qc′'s gate cannot fail once a plant is evaluable** (`/challenge-pr` r2 on #488; `status-S.md` "S4′ unit 3b"): a plant's partner is its own argmax by construction (0 content-only pairs in all 35). (a) record Qc′ as described, not read ("content" = the residual-stream term); (b) keep "read, post hoc twice"; (c) a graded plant (P + c·C mixes) as a new unit. **Recommend (a).**
+*(Decided: **(c)**, "Graded plant, new unit".)*
+- 248. **X20g's V null fails at its gate** (3 of 5 null draws "lower" vs ≥ 4 of 5 "as its controls"; `status-C.md` "X21 X20g"): (a) X20g refused on calibration for V, the parting kept as description; (b) keep "both" with the caveat. **Recommend (a).** Also: C10 U3/U4's V labels were never null-checked; re-check from records (CPU minutes)?
+*(Decided: **(a)**, "Refused on V; parting kept", with the C10 U3/U4 re-check.)*

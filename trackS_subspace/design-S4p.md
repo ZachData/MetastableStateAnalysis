@@ -355,3 +355,25 @@ covered is the sink rule (above); it is reported per head.
 on 12-10 and kept here, cannot fail once a plant is evaluable: a planted head's kept partner is its own score's argmax,
 so a P plant has no content-only pairs and a C plant no position-only pairs (35 of 35 scored P plants, cover and share
 1.0). The gate tests that the pipeline finds partners, not that the table separates position from content. Blocked 247.
+
+## U3c, proposed 2026-12-18 08:07 (Blocked 247 (c), the user's: "a graded plant, new unit"; not frozen)
+
+**A graded plant cannot fail either, so it is not proposed as asked.** The table types a kept partner k′ by whether
+argmax P and argmax C equal it. A planted head scored by P + c·C has partner argmax(P + c·C), so its table is a
+deterministic function of the same two argmaxes: as c grows, f_P falls from 1 to 0 by construction, and no setting of c
+can make the gate disagree with the plant. Like the pure plants, it would check the code (no swapped labels, a sound
+causal mask and sink rule), which the pure plants already do.
+
+**What can fail, and answers the open confound** (`/challenge-pr` round 2, finding 3: "content" is the residual-stream
+term, which may carry earlier heads' positional choices). On this attention-only toy the next head's key-side input is
+h_j = LN(x_j), with x_j = the token's embedding e_j plus the earlier attention layers' writes a_j. Split the content
+term on the key side by source, C_ij = h_i M (s_j e_j)ᵀ + h_i M (s_j a_j)ᵀ (s_j the LN scale, centring folded in; LN's
+bias β gives a row-constant part, which no argmax sees; an exact identity checked to 1e-10): **C_emb** (token identity) and **C_wr** (what earlier heads wrote). For each kept
+pair the content picks of U3's table are re-typed by which part's argmax picks k′.
+
+| decision | options | recommend |
+|---|---|---|
+| U3c | (a) none: record Qc′ as described (247 (a)); (b) **the source split** above, as description on U3's steps and seeds (≈ 15 GPU-min; a planted check that can fail: a head scored by C_emb alone must read "embedding" on ≥ 0.95, and one scored by C_wr alone must read "written" on ≥ 0.95, **and on unplanted heads the two parts must disagree on ≥ 10 % of content pairs**, or the split cannot separate them and refuses); (c) the graded plant as asked (a code check only) | **(b)** |
+
+If (b): "previous-token pairs picked by content" splits into "by token identity" and "by what an earlier head wrote", and
+the second is where an earlier head's positional choice would sit.
