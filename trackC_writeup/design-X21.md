@@ -21,7 +21,13 @@ the token geometry** C10 measures, at matched damage (X20g). X20e (A's term in t
 | budget | **4 units**: X20f, X20e, X20g, close-out. A unit that refuses on a known answer spends its unit |
 | exit | each unit read under its own rule or refused with its reason; a one-page "what X21 established" in `status-C.md` |
 
-## X20f: where the transport goes (frozen 2026-12-18 06:05, before any output)
+## X20f: where the transport goes (frozen 2026-12-18 05:50 at `082be226`, before any output)
+
+*Corrected after the first output (12-18 05:56): the freeze time read "06:05", a guess; the commit is 05:50. And a
+defect of the rule, found on the first member rows: it compares the classes' excesses in different units (head reads:
+summed share above k/(d − 1) over ≈ 300 readers; MLP and unembedding: summed gain above 1 over ≤ 19). The frozen
+reading stands on the record; a unit-free comparison (each reader's value relative to its own null mean, Σ (s / s₀ − 1)
+and Σ (g − 1)) is reported beside, labelled post hoc.*
 
 **Question.** For each member h (layer l), is its transport block's write read by later components *more than a random
 write of the same size would be*, and by which: later heads' value, key or query reads, later MLPs, or the unembedding?
@@ -69,11 +75,44 @@ against a random write of its size.
 **Cost.** CPU minutes, weights only (two snapshots already on disk for X20d). Code `trackC_writeup/x21f.py`, tests
 `tests/test_x21f.py`; output `data/trackC/x21/2026-12-18-f/`.
 
-## X20e: A in the token dynamics (to be frozen before its output)
+## X20e: A in the token dynamics (frozen 2026-12-18 at this section's commit, before any output)
 
 The math check is done (`tools/math_checks/x20e_token_term.py`, 12-17): A's term in d⟨x_i, x_k⟩ is ⟨x_k, A y_i⟩ +
-⟨x_i, A y_k⟩, zero for every pair only when every context is the same multiple of its token, and it grows with mixing.
-Its section (the activations, the pairs, the rule) is written and frozen before its output.
+⟨x_i, A y_k⟩, zero for every pair only when every context is the same multiple of its token, and it grows with mixing
+(≈ 0.14 of S's at self-dominated attention, 0.7–0.9 at uniform attention, random weights).
+
+**Question.** On real activations, how large is A's part of the pair rate at the turned heads, against S's, and does
+it push same-id pairs apart (C5's parting)?
+
+**Input.** pythia-410m seed 0 at steps **512, 1000, 2000** (the row's window), 4000 beside; the four 7d members; A1a's
+7 v1 prompts (C5's). One float32 forward pass per (step, prompt) with hidden states and eager attention.
+
+**Objects.** For member h at layer l: the layer's input x_j (hidden state l), its LayerNorm-normalised form
+x̂_j = (x_j − mean)/√(var + ε) (no gain, no bias), the head's attention P (n × n) and the context ŷ_i = Σ_j P_ij x̂_j.
+The map M = Q K Qᵀ (S2's frame: Π W_O W_V diag(γ) Π), S = (M + Mᵀ)/2, A = (M − Mᵀ)/2. Over pairs i < k with i ≥ 1
+(position 0 left out): s_ik = ⟨x̂_k, S ŷ_i⟩ + ⟨x̂_i, S ŷ_k⟩ and a_ik = ⟨x̂_k, A ŷ_i⟩ + ⟨x̂_i, A ŷ_k⟩. This linearises
+the head's write; LayerNorm's Jacobian, the other heads and the MLPs are left out (the check's fence).
+
+**Statistics.** Per (member, prompt, step): r = ‖a‖₂ / ‖s‖₂ over all pairs; r_same over same-id pairs (C5's: equal
+token ids, i < k); and the signed same-id push m = mean(a_ik) / mean(|s_ik|) over same-id pairs (negative: A moves
+identical tokens apart). Beside: each token's self-weight P_ii and cos(ŷ_i, x̂_i), the diagonal a_ii / s_ii.
+
+**Reading (rule, placed).** Per step, R = the median of r over (member, prompt): **"A's part is small"** if R < 0.2,
+**"comparable"** if R > 0.5, **"intermediate"** otherwise. The thread's X20e outcome is the label at **1000** (the
+turn), with 512 and 2000 beside. Beside, not counted: R_same, and m's median with a percentile bootstrap over the 7
+prompts (2000 draws, seed `seed_for("X21", "e", step)`): "A parts same-id pairs" if its interval lies wholly below 0.
+
+**Known answers (refuse otherwise).** K1: s + a equals the full rate ⟨x̂_k, M ŷ_i⟩ + ⟨x̂_i, M ŷ_k⟩ to 1e-10 relative to
+‖s‖ (float64). K2: with ŷ_i := x̂_i (no mixing), every a_ik = 0 to 1e-10 relative to ‖s‖. K3: Q K Qᵀ equals
+Π W_O,h W_V,h diag(γ) Π computed directly, to 1e-10 relative.
+
+**Lean (before output).** The members copy, so their contexts sit on earlier tokens far from their own: "comparable"
+45 %, "intermediate" 40 %, "small" 15 %. A parting push on same-id pairs: 50 / 50.
+
+**Not covered.** The nonlinear dynamics (LayerNorm, MLPs, other heads); the actual displacement of pairs (C5 measured
+that); other heads and seeds.
+
+**Cost.** ≈ 5 GPU-min. Code `trackC_writeup/x21e.py`, tests `tests/test_x21e.py`; output `data/trackC/x21/2026-12-18-e/`.
 
 ## X20g: the turn's block and the token geometry (the user's freeze)
 
