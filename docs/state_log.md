@@ -850,3 +850,13 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 
 - 249. **S4′ U3c** (247 (c); `design-S4p.md` "U3c, proposed"): a graded plant cannot fail either (its table is a function of the plant's own argmaxes). (a) none, Qc′ described; (b) split the content term by source (embedding vs earlier heads' writes), with a check that can refuse; (c) the graded plant as a code check. **Recommend (b).**
 *(Decided: **(b)**, "Source split of C (Recommended)": "I freeze it as written … and run it".)*
+
+## Moved 2026-12-18 09:57 (STATE byte cap; Read 12-18 row, verbatim)
+
+ **X21 X20f refused** (its rule mixes units, mine; 246 D5 (b); keys/queries over values, as the layers' other heads: not specific); **X20e "comparable"** (A's part 0.69 of S's at 1000, but generic: 0.59 at step 0); beside, A moves same-id pairs *apart* from 512 ;
+
+## Blocked pointers, moved 2026-12-18 09:58 (verbatim)
+
+- 245, 246 decided by you 12-18 06:32 in session: **245 (b)** a temperature-scaled P plant from S4′'s reserve unit (U3b); **246 frozen as proposed** (X20g runs; X20f recorded "refused"). Texts: `state_log.md` "Decided 2026-12-18 06:32".
+- 247, 248 decided by you 12-18 ~08:05 in session: **247 (c)** a graded plant as a new unit (U3c; proposal first, see Next); **248 (a)** X20g refused on calibration for V, the parting kept; C10 U3/U4's V labels re-checked from records. Texts: `state_log.md` "Decided 2026-12-18 08:05".
+- 249 decided by you 12-18 09:13: **(b)** split C by source (U3c, frozen; `design-S4p.md` "U3c"). Text: `state_log.md` "Decided 2026-12-18 09:13".
