@@ -137,9 +137,20 @@ whether the 12-17 session opened them is not recorded. So: D1 (a) at 1000 and 40
 GPU), and the freeze must come before anyone opens those fields. The parting (D1 (b)) is not recorded: it needs a new
 pass with hidden states at every configuration. Step 512 (D3 (b)) needs a new run of everything.
 
+**Harness and calibration gate, before the freeze (12-18 06:29; no arm run).** Code `trackC_writeup/x21g.py`
+(`b483cda5`; `run` and `read` refuse until this section has a "**Frozen" line). It adds P to S2's pass: the median over
+v1's same-id pairs (10657, pooled over the 7 prompts) of 1 − cos at hidden state 24, the cloud centred over tokens.
+Gate at 1000 (`data/trackC/x21/2026-12-18-g/gate_1000.json`, 48156265402d), X20d's gate draws: wiring and base V
+(56 = panel) pass; G's gate passes as X20d's (members zeroed 3.40 against 20 matched controls ≥ 6.28; 5 / 5 null draws
+"as its controls"); **P's null side passes** (5 / 5 null draws "as its controls", P 0.445–0.458 against the controls'
+0.440–0.465), and **P sees the planted effect**: the members zeroed read P 0.391, "lower" than every control
+(displacement "less"). Beside: base P (0.439) sits just below the controls' minimum, so damage-matched random edits part
+identical tokens slightly *more* than the base; an arm's "higher" needs reading against that. If frozen, X20g runs
+≈ 3 × 2 GPU-min (42 configurations a step; the gate's 27 took 65 s).
+
 Known answers as X20d's (the hook reproduces the model at 1e-6 relative; the zeroed members read G "lower"). Lean, if
 frozen as recommended: re-read block "as its controls" on V (it carries ≈ 1 % of copying and ≈ 15 % of K's energy)
-55 %; "lower" 30 %. Cost ≈ 25 GPU-min (512 adds a third).
+55 %; "lower" 30 %. Cost ≈ 6 GPU-min (measured at the gate).
 
 ## Preflight (argued, not run; **written 2026-12-18 06:25, after X20f's and X20e's output**)
 
