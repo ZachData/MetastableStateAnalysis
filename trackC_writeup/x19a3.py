@@ -27,6 +27,7 @@ REPO = xp.REPO
 DATA = xp.DATA
 HDD = DATA / "trackC" / "x19a3" / "2026-12-18" / "records"     # ≈ 0.3 GB a cell; WDS_500 (SSUNG_1TB is at 79 %)
 OUT = DATA / "trackC" / "x19a3" / "2026-12-18"
+XP_REC = DATA / "trackC" / "x19p" / "2026-12-17-pc3"     # X19a′'s records of record (status-C "Re-runs after CodeRabbit on #486")
 STEP = 1000
 RUNS = ("pythia-410m",) + tuple(f"pythia-410m-seed{i}" for i in range(1, 10))
 K = xp.K
@@ -143,7 +144,7 @@ def run_pass(a) -> int:
         hd = xp.head_a(model, pcs, toks, directions(pcs.shape[-1]))
         known = None
         if run == "pythia-410m":                    # the known answer: X19a′'s stored record of this cell
-            r0 = xp.load_rec(xp.OUT, run, STEP)
+            r0 = xp.load_rec(XP_REC, run, STEP)
             ea = float(np.abs(hd["a_pc"] - r0["a_pc"]).max())
             ep = float(np.abs(hd["p_pc"] - r0["p_pc"]).max())
             if ea > xp.A_TOL or ep > xp.A_TOL:
@@ -309,7 +310,7 @@ def read(a) -> int:
     res["reading"] = reading(labels)
     lams = [s["lambda"] for s in res["seeds"].values() if "lambda" in s]
     br = [s["B_real"] for s in res["seeds"].values() if "B_real" in s]
-    r512 = xp.load_rec(xp.OUT, "pythia-410m", 512)
+    r512 = xp.load_rec(XP_REC, "pythia-410m", 512)
     m512 = xp.turned("pythia-410m", 512)
     a5, _, v5 = real_of(r512, m512)
     res["beside"] = {"lambda_median": float(np.median(lams)) if lams else None,
