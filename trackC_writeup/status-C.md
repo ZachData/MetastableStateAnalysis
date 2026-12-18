@@ -431,6 +431,94 @@ against B4 0.80): what the evidence supports is "XA follows the last momentum di
 retraces T288's path" (`/challenge-pr` round 2 on #479, finding 4). A whole-window cosine cannot date a
 recovery; the per-update replay is the reading.
 
+## X21 X20f on one page: where the transport block's write goes (read 2026-12-18)
+
+Thread X21 (`design-X21.md` "X20f", frozen at `082be226` before any output). Code `trackC_writeup/x21f.py`; records
+`data/trackC/x21/2026-12-18-f/` step1000.json (e1f04d66b0f5), step4000.json (760e5c59e01b), readings.json
+(ee4c019fc996); beside, post hoc: `x21f_beside.py` → beside_relative.json (465ef76de405). Weights only, pythia-410m
+seed 0; null 2000 Haar centred frames per member (GPU float32).
+
+**Reading (frozen rule): "mixed" at both steps.** Members' readings 1000: L5H2 key, L7H8 query, L12H5 query, L8H6 MLP;
+4000: key, query, MLP, query. No class gets ≥ 3 of 4. Lean ("value" 35 %, "key/query" 25 %): value failed (see below).
+
+**A defect in the rule, found on the first output rows** (design note of 05:56): it compares summed share excess (head
+reads, ≈ 160–290 readers per class) with summed gain excess (MLP, ≤ 18 readers; unembedding, 1), so a class's
+excess carries its unit and its reader count. The winner moves with the normalisation, so no class is named:
+
+| summary (step 1000 / 4000) | L5H2 | L7H8 | L12H5 | L8H6 | outcome |
+|---|---|---|---|---|---|
+| frozen: Σ share − k/(d−1); Σ gain − 1 | key / key | query / query | query / MLP | MLP / query | mixed / mixed |
+| post hoc: Σ (s/s₀ − 1); Σ (g − 1) | key / key | query / query | query / query | query / query | query / query |
+| post hoc: per-reader mean of the same | key / key | unembed / query | unembed / MLP | unembed / query | unembed (3 of 4) / mixed |
+
+**What holds under all three.** (a) **Not to value at 1000:** the value reads' mean relative excess is −0.014 … +0.004
+per reader (summed share below its null mean on 3 of 4 members); at 4000 L7H8 and L8H6 gain value excess (+0.12, +0.15).
+(b) Key and query reads receive: above the null's 99.9th percentile in 44–139 head reads per class per member at 1000
+(L8H6: 3 key, 20 query), 53–212 at 4000. L5H2's transport lands in later keys at shares up to 0.33 (1000) and 0.61
+(4000) against a null of 0.07. (c) It grows 1000 → 4000 on every class but the unembedding.
+(d) Not member-specific beyond L5H2's keys: against the other 15 heads of its layer (analytic null, `readings.json`
+"beside_rank_among_layer_peers"), a member's class excess ranks 0.0–1.0, L5H2's key excess 1.0 at both steps.
+
+Known answers: K1 ≤ 5.6e-16, K2 ≤ 6.7e-16 (every member and step). K3 (the null's mean value share against
+k/(d − 1)): 5.5e-5 and 1.6e-4 relative. *The code checked K3 against a 2 % relative bar, not the design's "3 standard
+errors"; the observed gap (≤ 1.0e-5 absolute) is below one reader's standard error (≈ 2e-4 at 2000 draws), so it passes
+either way.* The transport block holds 0.82–0.93 of K's energy at 1000 and 0.74–0.93 at 4000 (X20d: ≈ 85 %). Beside,
+the re-read block's excess is small at 1000 (≤ 0.91, L5H2) and grows at 4000.
+
+**What it says.** The turned heads' transport write is not read by later value maps more than a random write of its
+size at the turn: it lands in later key and query read spaces (K- and Q-composition) and, per reader, the unembedding.
+Which of these dominates is not decidable from this statistic: it depends on how a share and a gain are put on one
+scale. That is a defect of the design (mine), not a reading.
+
+**Not established.** (a) Use: a share is geometry, isotropic in the input; X20d's causal arm is what ties copying to
+this block. (b) One seed. (c) A unit-free class comparison was not fixed before output; the two beside rows are post hoc.
+
+**Re-run.** `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=<main>/data/hf python -m trackC_writeup.x21f run` (CPU +
+GPU null, ≈ 15 min), then `… read`, then `python -m trackC_writeup.x21f_beside`.
+**Parked:** (i) a causal read of the key/query landing: ablate the transport block's projection onto later heads' key
+reads and measure copying (≈ 10 GPU-min; would say whether K-composition carries X20d's 49–65 %); it is X20g's sibling
+and waits with it for the user.
+
+## X21 X20e on one page: A's part of the pair rate on real activations (read 2026-12-18)
+
+Thread X21 (`design-X21.md`, opened 12-18; budget 4 units). Frozen at `b77fdd32` before any output; code
+`trackC_writeup/x21e.py` (record sha `code` in each step file); readings `data/trackC/x21/2026-12-18-e/readings.json`
+(sha256 c44e491fdc5a). Input: pythia-410m seed 0, the four 7d members, A1a's 7 v1 prompts, one float32 forward each
+(GPU, eager, TF32 off); statistics float64. Linearised: x̂ = the layer input LayerNorm-normalised without gain/bias,
+ŷ_i = Σ_j P_ij x̂_j, M = Q K Qᵀ (S2's frame); pairs i < k, i ≥ 1.
+
+**Reading (frozen rule, at 1000): "comparable"** (R = median ‖a‖/‖s‖ over member × prompt = 0.687 > 0.5).
+Lean "comparable" 45 %: held.
+
+| step | R | label | R by member (L5H2 / L7H8 / L12H5 / L8H6) | R_same (beside) | self-weight | cos(ŷ, x̂) |
+|---|---|---|---|---|---|---|
+| 512 | 0.469 | intermediate | 0.70 / 0.38 / 0.49 / 0.38 | 0.544 | 0.006 | 0.60 |
+| **1000** | **0.687** | **comparable** | 0.96 / 0.34 / 0.66 / 0.77 | 0.638 | 0.011 | 0.43 |
+| 2000 | 0.773 | comparable | 0.93 / 0.32 / 0.51 / 0.99 | 0.891 | 0.038 | 0.43 |
+| 4000 | 0.764 | comparable | 0.93 / 0.66 / 0.33 / 0.91 | 0.725 | 0.049 | 0.39 |
+
+| beside: A's signed push on same-id pairs, m = mean(a) / mean(\|s\|) | 512 | 1000 | 2000 | 4000 |
+|---|---|---|---|---|
+| median over member × prompt | +0.18 | +0.08 | +0.29 | +0.32 |
+| 95 % prompt bootstrap | [0.02, 0.23] | [0.02, 0.24] | [0.23, 0.39] | [0.25, 0.44] |
+| "A parts same-id pairs" (interval wholly < 0) | no | no | no | no |
+
+Known answers: K1 (s + a = full rate) ≤ 1.1e-15, K2 (no mixing → a = 0) ≤ 5.5e-16, K3 (Q K Qᵀ = Π W_O W_V diag γ Π) passed
+at load (< 1e-10). The math check's random-weight range (0.14 self-dominated, 0.7–0.9 uniform) brackets what is seen:
+the members put ≈ 1–5 % of attention on themselves, so their contexts sit far from their tokens (cos 0.4–0.6).
+
+**What it says.** In the linearised head write, A is not a small correction on the turned heads: its part of the pair
+rate is about 0.7 of S's at the turn, rising from 0.47 at 512. On identical-token pairs A's part is *positive* on
+average: it pulls them together, against C5's parting, which therefore comes from S's part or from what the
+linearisation leaves out. Phase 6's withdrawn "A is dynamically neutral" is now measured false for these heads.
+
+**Not established.** (a) The nonlinear dynamics: LayerNorm's Jacobian, the other heads, the MLPs (C5 M1y: MLPs write
+the parting at ≤ 1000) are left out. (b) Displacement: a rate is not a moved pair; m's sign is A's, not the net.
+(c) One seed; 7 prompts; four heads. (d) The bands 0.2 / 0.5 were placed, not calibrated on a null.
+
+**Re-run.** `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 python -m trackC_writeup.x21e run`
+then `… read` (GPU, ≈ 1 min). **Parked:** none.
+
 ## C5 X3g on one page, identical tokens' parting against a cross-context baseline (closed 2026-12-18)
 
 **Run and read 2026-12-17 14:40 – 2026-12-18 05:30** (queue `Mets_hdd_storage/c8p/x3g_queue.sh`; stopped 12-17 15:47 on the user's word at 112 of 126 records, resumed 12-18 05:21 under the same code: `c5_x3g.py` `485534b3ebbd` at `157f5b94`; GPU; records `data/trackC/x3g/2026-12-17/`, `results.json` sha256 `89302151d013`). Design `design-C5x3g.md` (frozen by the user 12-17 14:00; amended 14:10 before code; step 0 made the reference 14:47, before the read). Tier 1, description and one placed rule; nothing registered.

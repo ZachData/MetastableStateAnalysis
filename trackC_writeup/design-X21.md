@@ -117,3 +117,18 @@ that); other heads and seeds.
 ## X20g: the turn's block and the token geometry (the user's freeze)
 
 X20d's two edits read on C10's energy statistic instead of copying, at matched damage. Proposed after X20f.
+
+**Proposed 2026-12-18 06:08 (not frozen; the freeze is the user's).** X20d's arms unchanged (drop the transport block
+P_R⊥ K; drop the re-read block P_R K; the four 7d members; 20 damage-matched random edits per arm, C10 U4's `run_arm`,
+±10 % on v1 NLL, ≥ 15 matched or refuse). New readouts, from the same passes:
+
+| decision | options | recommend |
+|---|---|---|
+| D1 the statistic | (a) S2's V (the energy break's violations on v1's 7 prompts); (b) C5's same-id parting (centred G²⁴ on v1's same-id pairs, X3g's); (c) both, V counted, parting beside | **(c)** |
+| D2 the rule | (a) S2's labeller: "lower"/"higher" than every matched control, else "as its controls"; (b) a percentile band (below the 5th) | **(a)**, as X20d |
+| D3 steps | (a) 1000 and 4000 (X20d's); (b) + 512 (the energy break's window, members half turned) | **(b)**: the break dates 128–512 |
+| D4 the sibling (X20f Parked (i)) | (a) also drop only the transport's projection on later heads' key reads (copying, G); (b) not now | **(b)**: X20f named no class |
+
+Known answers as X20d's (the hook reproduces the model at 1e-6 relative; the zeroed members read G "lower"). Lean, if
+frozen as recommended: re-read block "as its controls" on V (it carries ≈ 1 % of copying and ≈ 15 % of K's energy)
+55 %; "lower" 30 %. Cost ≈ 25 GPU-min (512 adds a third).

@@ -41,8 +41,8 @@ def main() -> int:
     write_record(xf.OUT / "beside_relative.json", res, require=["n_steps"])
     for s, x in res["steps"].items():
         print(f"step {s}: post hoc outcome {x['outcome']} (frozen {x['frozen_outcome']}); "
-              + "; ".join(f"{m} {v['reading']} [{', '.join(f'{c} {v['relative_excess'][c]:.1f}' for c in xf.CLASSES)}]"
-                          for m, v in x["members"].items()))
+              + "; ".join(m + " " + v["reading"] + " [" + ", ".join("%s %.1f" % (c, v["relative_excess"][c]) for c in xf.CLASSES)
+                          + "]" for m, v in x["members"].items()))
     return 0
 
 
