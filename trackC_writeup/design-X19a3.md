@@ -4,6 +4,7 @@
 design and a rule fixed before output; answer: "X19a‴ flat profile"). From `status-C.md` "X19a′ on one page",
 Parked (i). **Frozen at its first commit, before any output** (the pass, the gate and the read come after it).
 Tier 1, exploratory, unregistered. Scan: none new (`lit-X19p.md`; a shape-of-spectrum read on stored directions).
+**Closed 2026-12-18 13:55 at its budget: "uniform span", 10 of 10 seeds** (`status-C.md` "X19a‴ on one page").
 **Budget: 1 unit + close-out.** Exit: the reading below, or the gate refuses, or the known answer fails.
 
 ## The question

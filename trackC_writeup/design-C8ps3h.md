@@ -1,5 +1,6 @@
 # Track C — design: C8′ (s3h), a third foreign-but-matched Adam state (EXTENDED_STATE X1c)
 
+**Closed 2026-12-18 13:27 at its budget: R_h "keeps" (robust), rank rule "rank broken"** (`status-C.md` "C8′ (s3h)").
 **Opened 2026-12-18 09:57** on the user's choice in session ("X1c third foreign state"). **Frozen as proposed by the user
 2026-12-18 ~11:40 (Blocked 250, "Freeze as proposed"), H256 at step ≈ 220, before the gate and before any arm.** The
 reader and rank rule are `c8ps3h.py` (written after the freeze, before the gate; `predict` writes `predict.json` once,

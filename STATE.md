@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-18 11:45 (your "continue from state for a minimum of 10hrs", 05:19–≥ 15:19, then after /clear "continue … until 3pm": X3g; smoke fixed; S4′ closed + U3c; X21 closed, X20g refused on V; round 3 answered; **X1c frozen (250), its queue running**). **Overwrite this line.**
+**Last updated:** 2026-12-18 13:55 (your "continue from state for a minimum of 10hrs", 05:19–, then after /clear "continue … at least until 3pm": X3g; smoke fixed; S4′ closed + U3c; X21 closed; round 3 answered; **X1c closed (250): "keeps", "rank broken"; X19a‴ closed: "uniform span"**). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **X1c's queue** (GPU, from 09:59; `pgrep -f '^bash ./s3h_queue'`). **Closed 12-18:** S4′ (at its exit; `status-S.md` "S4′ on one page"), X21 (4 of 4; `status-C.md` "X21 on one page"). **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
-| Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). **Not more than generic context dependence** (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4). **S4′ U3** refused by its gate; **U3b** (245 (b)) sharpened it: passes on 3 of 3, the rule outputs "content", but that gate cannot fail (247, description); **U3c (249 (b), frozen by you): the content pick runs through the written path** (earlier heads' writes; f_W ≥ 0.991, every class, step, seed); what they relay is one layer down; K-composition seen in weights (ω 0.30–0.59, Haar max 0.08) (`status-S.md` "S4′ unit 3"). **X21**: X20f refused, X20e generic (`state_log.md` "Moved 2026-12-18 09:57"); **X20g refused on V** (248 (a); 20 extra draws later read its gate's null failure as chance; it stays refused); the parting (null passes) falls when the transport block is dropped, 512–4000 (`status-C.md` "X21 on one page") |
-| Next | **X1c** (frozen by you 12-18 11:40, 250; `design-C8ps3h.md`): queue `Mets_hdd_storage/c8p/s3h_queue.sh` (H256 → gate → `c8ps3h predict` → XH_3, XH0_3 → records → read; logs `s3h_logs/`). **X19a‴** (opened by you, 250's answer): design first. X3s, X3t, X19g″ stay yours |
+| Active | Nothing running (13:55). **Closed 12-18:** X1c, X19a‴ (below), S4′ (at its exit; `status-S.md` "S4′ on one page"), X21 (4 of 4; `status-C.md` "X21 on one page"). **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
+| Read 12-18 | **X1c, C8′ (s3h)** (250, frozen by you): a third rebuilt Adam state **"keeps"** (S 3.17 = 0.63 of E's, robust); its carried-direction cosine (0.37, written before the arms) predicted [0.46, 0.97]: **"rank broken"**; neither closeness measure orders the four states (`status-C.md` "C8′ (s3h)"). **X19a‴** (opened by you): the turned heads' profile over PCs 1–10 is a **uniform span**, 10 of 10 seeds of 410m at 1000 (λ 0.00–0.09 from span to variance plant; `status-C.md` "X19a‴ on one page"). Earlier 12-18 reads (X3g, smoke, S4′ U3–U3c, X21): `state_log.md` "Moved 2026-12-18 13:40" |
+| Next | Yours: Blocked 251 (which Parked row next, if any). Then `docs/EXTENDED_STATE.md` §1's open rows (X3s, X3t, X19g″) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -35,6 +35,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
+- 251. **After X1c and X19a‴, which Parked row (each closed at its budget):** (a) X19a‴'s span reach (PCs 11–50, K = 50 pass, GPU minutes; sets X19c's rank k); (b) (s3h) m against v on H (≈ 2.9 GPU-h); (c) a fifth state or a re-run (≈ 3.5 GPU-h, a noise floor for the rank); (d) none. **Recommend (a)**: cheapest, and it feeds X19c directly.
 - 232. **After C8′ (s3v):** (d), (a), and X6b, d, e taken on your "continue" ((s3d), (s3f) 0.19, (s3g) 0.59, (s3p)–(s3r)): **confirm**; (b) yours 12-15, read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
@@ -58,7 +59,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x3g-1218`**; `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x3g-1218`**; `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.

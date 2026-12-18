@@ -856,6 +856,10 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 - 250. **X1c's freeze** (`design-C8ps3h.md`, proposed): s3g's runs with order seed 5 (`c8pforeign_train.py`, parameterised, state digest bound, gate write-once); R_h as s3g's, plus a **rank rule** fixed now: c_H (carried-direction cosine) computed before the arms predicts S_H's interval among S_A / S_F / S_G. The rebuild (≈ 1.9 GPU-h) runs before the freeze. **Recommend freeze as proposed.**
 *(Decided: **frozen as proposed**, "Freeze as proposed (Recommended)". Same answer: of the open §1 rows the user opened **X19a‴** only; X3s, X3t, X19g″ stay theirs.)*
 
+## Moved 2026-12-18 13:40 (STATE byte cap; Read 12-18 row, verbatim)
+
+| Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). **Not more than generic context dependence** (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4). **S4′ U3** refused by its gate; **U3b** (245 (b)) sharpened it: passes on 3 of 3, the rule outputs "content", but that gate cannot fail (247, description); **U3c (249 (b), frozen by you): the content pick runs through the written path** (earlier heads' writes; f_W ≥ 0.991, every class, step, seed); what they relay is one layer down; K-composition seen in weights (ω 0.30–0.59, Haar max 0.08) (`status-S.md` "S4′ unit 3"). **X21**: X20f refused, X20e generic (`state_log.md` "Moved 2026-12-18 09:57"); **X20g refused on V** (248 (a); 20 extra draws later read its gate's null failure as chance; it stays refused); the parting (null passes) falls when the transport block is dropped, 512–4000 (`status-C.md` "X21 on one page") |
+
 ## Moved 2026-12-18 09:57 (STATE byte cap; Read 12-18 row, verbatim)
 
  **X21 X20f refused** (its rule mixes units, mine; 246 D5 (b); keys/queries over values, as the layers' other heads: not specific); **X20e "comparable"** (A's part 0.69 of S's at 1000, but generic: 0.59 at step 0); beside, A moves same-id pairs *apart* from 512 ;

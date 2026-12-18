@@ -1064,6 +1064,13 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   refusal case was deleted and the suite stayed green. CodeRabbit's round 2 caught it. Rule: **an edit by span (from A
   to the next B) is checked with `git diff` for lines removed outside the intended block before committing; prefer an
   anchored insert after a unique line.**
+- 2026-12-18 (X19a‴): two refusals that worked and still cost time. (1) The new reader pointed its known answer at
+  `x19p_pc.OUT` (the module default, `pc`), which `status-C.md` says is refused; the record of record is `pc3`. A smoke
+  run before any output hit the refusal (`meas` missing). (2) The gate's writer recorded the null arm's λ as `None` (by
+  design it has none), and `write_record` refused the whole gate after ≈ 10 CPU-min of correct output; the writer was
+  changed and the gate re-run. Rules: **a new reader of another unit's records takes their path from that unit's
+  "records of record" line, not from the module's default; a writer omits a key that has no value rather than writing
+  `None`.**
 
 ## 3. The input changes underneath code that assumed it was fixed
 
