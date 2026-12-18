@@ -2801,7 +2801,8 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   reading. (2) X20g's gate checked the null sides of G and P but not of V, the counted statistic, whose null draws sat
   in the same record and fail (3 of 5 "lower"). Rules: **a gate's plant must be able to fail: write the plant's
   expected table and ask what would make it fail; a gate checks the null side of the statistic that is counted, by
-  name.**
+  name.** The same day U3c's proposal (249) repeated (1) for a C_emb plant; caught at the freeze, before output, by
+  asking "what would make it fail".
 
 ## 7. Literature found after the construction was built
 
