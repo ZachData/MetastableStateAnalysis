@@ -1541,6 +1541,57 @@ Lean was "mostly m" 45 %, "not separated" 35 %: it landed on the lean.
 
 **X6 closes here at its budget** (7 units, extended on the record in Blocked 241; its units are (s3m), (s3p), (s3q), (s3r) and this one, each with its own section above, plus the spike check beside (s3q)). This unit's addition: the spread between the two matched foreign states (s3f's 0.19, s3g's 0.59 of E's) sits mostly in their first moment, with a negative interaction. **Not established here:** whether the spread generalises past these two states; the mixed states' carried-direction cosine (dropped at the reader's push, Parked). The thread's close-out is "X6 on one page" above.
 
+## C8′ (s3h), X1c: a third foreign-but-matched Adam state and the rank rule (closed 2026-12-18)
+
+**Run and read 2026-12-18 09:59–13:27.** Design `design-C8ps3h.md`, **frozen by the user 11:40 (Blocked 250)**, with the
+rebuild at step ≈ 220 and before the gate; reader `c8ps3h.py` and tests pushed at `fa32cce2` before the gate. Queue
+`Mets_hdd_storage/c8p/s3h_queue.sh` (logs `s3h_logs/`). Trainer `c8pforeign_train.py --state H` (order seed 5).
+Records: `data/trackC/c8p/2026-12-18-s3h/predict.json` sha256 `e866fd23f13c` (written 11:53:54, before XH_3's
+`meta.json`; the reader checks the order), `read.json` `17a4641d3495` (read code `beefcfc5dc40`); H256 `state256.pt`
+`f609d5c3ec48`, bound in the gate and both arms' `meta.json`. Not addressed: the shared record producer `c8pn2` still does
+not write the checkpoint's digest into each record (#483 finding 9).
+**Checks pass:** the gate (Σ√v 1.004, group medians MLP 1.004 / attention 1.003, loss difference 0.009); both swaps
+bit-equal (152 m, v tensors, step 256); calibration reproduces (p)'s 5.00 and (p″)'s 0.086.
+
+**The prediction (before either arm):** c_H = **0.374** (MLP 0.067 / attention 0.594 / other 0.463), between XA's 0.21 and
+XF's 0.51, no tie, so S_H ∈ **[0.46, 0.97]** (S_A, S_F).
+**Reading (frozen): R_h "keeps", robust; rank rule "rank broken".** S_H = **3.17** [2.78, 3.58] = **0.63** of S_E (5.00),
+wholly above the predicted interval.
+
+| state (order seed) | c (carried-direction cosine) | √v correlation | S per item | of S_E |
+|---|---|---|---|---|
+| XA (T288_3 at 288) | 0.21 | 0.80 | 0.46 | 0.09 |
+| XF (3) | 0.51 | 0.94 | 0.97 | 0.19 |
+| XG (4) | 0.55 | 0.93 | 2.93 | 0.59 |
+| **XH (5; this unit)** | **0.37** | **0.95** | **3.17** [2.78, 3.58] | **0.63** |
+| XH − XG, paired over items | | | +0.23 [0.03, 0.45] | |
+| XH0 − BK_3 (the swap's own excess, flat) | | | −0.02 [−0.05, 0.02] | |
+
+Beside: S at τ 1e-4 3.15, at 3e-4 2.32; XH's mean count at 288 / 304 / 320 / 352 0.94 / 0.54 / 0.92 / 0.96 against XH0's
+0.03–0.09; 74 % of items above 0; S(XH − BK_3) 3.15 [2.77, 3.57]. Window loss XH 7.174 against its flat 6.580 (rise
+0.59; XG 0.76, XF 0.77, XA 0.54); pre-clip ‖g‖ 3.36 against 4.62; the 16 after: loss 6.10, ‖g‖ 0.54.
+
+**What it says (description).** The carried-direction cosine does not order S over four states: XH is the second-farthest
+by that measure and lets the most through. Its MLP cosine is 0.07 where XF's and XG's are 0.37–0.38, so the MLP part of
+the carried direction is not what lets the excess through either. √v correlation orders XH first (0.946), and S too, but
+it puts XF (0.942) above XG (0.928), which S does not: neither closeness measure tried orders the four. Three of four
+matched foreign states of A0's age keep most of E's excess (0.59, 0.63) or a fifth of it (0.19); **(s3g)'s reading "the
+amount through depends on the state" stands, and the carried direction does not say which state.** The loss excursion
+in the window again does not follow S (XH's rise 0.59 is the smallest of the three rebuilt states, its S the largest).
+The lean was "graded" 55 % and "rank holds" 35 %; both missed.
+
+**Not established, by design:** three rebuilt states (orders 3, 4, 5) and XA's: a rank of four, not a distribution;
+m and v together; one order and one factor for the arms; run noise on these arms unmeasured (order R's re-run pair moved S
+by 11 %; XH − XG is +0.23, about 7 % of S, near that floor); **what does order S**, if anything measured on the state
+(the rank rule tested one summary, fixed after three points).
+**Re-run:** `Mets_hdd_storage/c8p/s3h_queue.sh` (≈ 3.5 GPU-h; do not edit `c8pforeign_train.py`, whose hash is in every
+run's `meta.json`; `predict` is write-once and refuses once an arm has started).
+**Parked:** (i) **XF0/XG0/XH0 as m against v on H**: why: XH carries S with a near-orthogonal MLP direction, so (s3t)'s
+"mostly in the first moment" (0.72) may not hold for every state / cost ≈ 2.9 GPU-h ((s3t)'s design on H) / could change
+whether "the pairing is in m" is a property of the overshoot or of F and G. (ii) **a fifth state, or a re-run of one**:
+why: a four-point rank with no noise floor / cost ≈ 3.5 GPU-h / could change whether S has any state-level predictor
+worth a design. Both the user's (X6 closed at its budget; X1c at its).
+
 ## C8′ (s3g), a second foreign-but-matched Adam state (closed 2026-12-14)
 
 **Run and read 2026-12-14** (queue `Mets_hdd_storage/c8p/s3g_queue.sh`, 05:07–08:33; read code `44a1d827e87f` (re-run after review with identical numbers: the first read ran at `6aea78d63fa5`, sha `a517a0856d1b`; the edits were a docstring and the pinned reads' split / k checks); record `data/trackC/c8p/2026-12-14-s3g/read.json` sha256 `5abe228112d9`;

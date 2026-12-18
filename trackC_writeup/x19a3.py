@@ -275,10 +275,10 @@ def gate(a) -> int:
             else:
                 a_pc, p_pc, _ = plant_a(*fake[kind], target)
             rr = read_seed(run, a_pc, p_pc, var, refs, rng)
-            got[kind] = {"label": rr["label"], "lambda": rr.get("lambda"), "ci_lambda": rr.get("ci_lambda"),
-                         "ok": rr["label"] == lab}
+            got[kind] = {"label": rr["label"], "ok": rr["label"] == lab,   # no λ when not targeted: omitted, not None
+                         **{k: rr[k] for k in ("lambda", "ci_lambda") if k in rr}}
         res["seeds"][run] = {**got, "pass": all(g["ok"] for g in got.values())}
-        print(json.dumps({run: {k: (v["label"], v["lambda"]) for k, v in got.items()}}), flush=True)
+        print(json.dumps({run: {k: (v["label"], v.get("lambda")) for k, v in got.items()}}), flush=True)
     res["n_pass"] = sum(s["pass"] for s in res["seeds"].values())
     res["pass"] = res["n_pass"] >= MIN_SEEDS
     write_record(OUT / "gate.json", res, require=(("seeds",),))
