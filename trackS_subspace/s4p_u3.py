@@ -468,7 +468,7 @@ def cmd_gate(a) -> int:
            "items": items, "library_hash": lhash, "checks": checks, "verdict": v,
            "rule": {"min_sep": MIN_SEP, "cover": GATE_COVER, "main": GATE_MAIN, "layers": list(PLANT_LAYERS)}}
     write_record(out / ("gate.json" if not a.items else f"gate_items{a.items}.json"), _clean(rec),
-                 require=["checks"], allow_constant={"checks": "a plant's bars are by construction near 1"})
+                 require=["verdict"], allow_constant={"verdict": "counts and flags; may repeat"})
     print(f"gate {'PASSED' if v['passed'] else 'REFUSED'}: {json.dumps({k: v[k] for k in ('P', 'C')})}")
     return 0 if v["passed"] else 3
 
@@ -515,11 +515,11 @@ def cmd_table(a) -> int:
         w = _weights(run, s, None, cfg["arm"], device)
         rec = _one_step(w, ids, items, device, L, run.name, s)
         rec.update(code=code_sha(), run=run.name, items=items, library_hash=lhash, gate_passed=gate["verdict"]["passed"])
-        write_record(f, _clean(rec), require=["reading"])
+        write_record(f, _clean(rec), require=["per_item"], allow_constant={"per_item": "an item may hold no pair of a class"})
         print(f"{run.name} step {s}: " + "; ".join(
             f"{c} {r['reading']} (sep {r['n_separable']}, f_P {r['f_P'] if r['f_P'] is None else round(r['f_P'], 3)})"
             for c, r in rec["reading"].items()) + f"; sinks in {rec['sink']['items_with_sinks']} items", flush=True)
-    write_record(out / "steps.json", {"code": code_sha(), **st}, require=["amended"])
+    write_record(out / "steps.json", {"code": code_sha(), **st}, require=["init_head_max"])
     return 0
 
 
@@ -535,7 +535,7 @@ def cmd_inits(a) -> int:
         w = _weights(run, None, k, cfg["arm"], device)
         rec = _one_step(w, ids, items, device, L, f"init{k}", 0, b7_beside=False)
         rec.update(code=code_sha(), arm=cfg["arm"], init_seed=k, items=items, library_hash=lhash)
-        write_record(f, _clean(rec), require=["reading"])
+        write_record(f, _clean(rec), require=["per_item"], allow_constant={"per_item": "an init may hold no kept pair"})
         print(f"init {k}: " + "; ".join(f"{c} {r['reading']} (kept {r['n_kept']}, sep {r['n_separable']})"
                                         for c, r in rec["reading"].items()), flush=True)
     return 0
@@ -568,7 +568,8 @@ def cmd_read(a) -> int:
             r["floors"][fl] = {"rise": st[fl]["rise"], "steps": steps,
                                "reading": rows if gate["verdict"]["passed"] else "refused by its gate"}
         res["runs"][name] = r
-    write_record(out / "read.json", res, require=["runs"])
+    res["n_runs"] = len(res["runs"])
+    write_record(out / "read.json", _clean(res), require=["n_runs"])
     for name, r in res["runs"].items():
         for fl, x in r["floors"].items():
             if isinstance(x["reading"], str):
