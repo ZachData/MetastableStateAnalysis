@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-17 14:29 (your "keep going until 4pm": (s3t) read; X20a read; X20d and X3g on the GPU; X3g frozen by you with two amendments; Hapax s2 stable; PR #487). **Overwrite this line.**
+**Last updated:** 2026-12-18 05:47 (your "continue from state for a minimum of 10hrs", 05:19–≥ 15:19: X3g resumed and read; smoke's red fixed; S4′ U3 coded). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (X3g stopped 15:47, below). **Closed 12-17:** X20 (3 units), X6 (7 units), X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
-| Running | Nothing. **X3g stopped on your word 12-17 15:47** with 112 of 126 records, all loading; seed 4's steps 4000 and 143000 are missing. Resume: `Mets_hdd_storage/c8p/x3g_queue.sh` skips records already written. Its code stays `db582e84`'s `c5_x3g.py` (it hashes itself into every record): don't edit it before the run finishes |
-| Read 12-17 | **X20d**: **"both"** (the re-read arm's "lower" is thin: its controls moved less), unequal: copying loses 49–65 % without the transport block and ≈ 1 % without the re-read block, which holds every eigenvalue and the turn (`status-C.md` "X20d on one page"). **C8′ (s3t)** (X6c; X6 closed at 7 units): **"mostly in their first moment"**, share_m 0.72 [0.67, 0.76]; not additive; a re-run differs by −0.09 per item (noise floor) (`status-C.md` "C8′ (s3t)"). **X20a** (your rotation question): **"not rotation; transport between subspaces"**: 84 % of a turned head's write leaves the space it reads (`status-C.md` "X20a on one page"). **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
-| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)); X3g: resume its last 14 records, then the read. **X6 and X20 closed** (`status-C.md` "X20 on one page"); X20e–g queued. X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
+| Active | **S4′ U3** (Qc′; code `trackS_subspace/s4p_u3.py`, written 12-18 before any output). **Closed 12-17:** X20 (3 units), X6 (7 units), X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54"); 12-17's reads: `state_log.md` "Running and Read 12-17 rows, moved 2026-12-18 05:45" |
+| Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). Step 0 reads 0.07, so the parting grows toward an unrelated context's and stays below it: **not more than generic context dependence**; no arm reaches 1.25 (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4) |
+| Next | **S4′ U3** (234 (b) floor 2 × init, 235 (b), 236 (c)): its gate, then Qc′ on Tu4 plain s0–s2. **X6 and X20 closed** (`status-C.md` "X20 on one page"); X20e–g queued. X19a‴ and X19g″ are X19's Parked rows: yours to open (242 (b)) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -40,7 +39,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#486 open; **this session's `claude/decide-1217`** (`Mets-work`, PR #487) branches from #486's tip, so it carries all five: **merge only the newest (#487)**; the (s3t) read landed on it (14:27). Merge it after X20d and X3g land or after their queue is stopped: the queue imports from this branch. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#487 open; **this session's `claude/x3g-1218`** (`Mets-work`) branches from #487's tip, so it carries all six: **merge only the newest (this session's PR)**. No queue imports from any branch now (X3g finished 12-18 05:30). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -59,7 +58,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/decide-1217` and must stay on it until `x3g_queue.sh` exits** (it imports code from it at each step). Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/x3g-1218`**; S4′ U3's queue (when it runs) imports `s4p_u3.py` from it, which hashes itself into every record: don't edit it mid-run. Never edit `c8ps3[pqrtu]_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
