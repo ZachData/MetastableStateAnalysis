@@ -4033,6 +4033,9 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   wrote a time I had not read from the clock (a freeze "06:05" that was 05:50; "07:00" at 06:08). Rules: **a sign claim
   about pairs is read on the pair's distance (or the quantity C5 measures), not on one term of its rate; a size gets a
   reference (step 0, peers) before it gets an adjective; a timestamp in a doc comes from `date`.**
+- 2026-12-18 09:47 (`x21_vnull_extra.py`): **a guessed timestamp again**, "fixed before output (12-18 10:05)" written at
+  09:47, into a hashed docstring, hours after the rule "timestamps from `date`" landed. Kept (editing it stales the
+  record's hash); the page states the real time. Rule: **run `date` in the same call that writes a time.**
 
 ## 12. Deleted, then needed
 
