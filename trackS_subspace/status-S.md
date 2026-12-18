@@ -7,6 +7,9 @@
 - **Question:** Do the 384 heads of `pythia-410m` share directions of the residual stream, per subspace family (OV write / read, QK query / key, OV's negative / positive / complex invariant subspaces), beyond a random arrangement of the same subspaces, how does that change over training, and what do the attention layers do inside the shared space (push, rotate, collapse)?
 - **Inputs:** `pythia-410m` weights at steps 0, 128, 256, 512, 1000, 2000, 4000, 143000 (and 8000 off the grid for the preflight and the gate); tokens only for unit 3's residual check (v1's 7 scored prompts, `trackB_circuit/b0_gate.py` `V1_SCORED`); code `trackS_subspace/s1.py`; records `data/trackS/s1/` (main tree) — `trackS_subspace/design-S1.md` "Objects, fixed here". S2: the same weights at 0, 256, 512, 1000, 2000, 4000, 143000 (8000 for the preflight) under a per-head OV hook, v1's 7 prompts for V and 7d's 16 repeated-random-token sequences for G; code `trackS_subspace/s2.py`; records `data/trackS/s2/` (main tree) — `trackS_subspace/design-S2.md` "Steps and readouts"
 - **Results:**
+  - **S4′ closed 2026-12-18 at its exit** (4 units + the reserve; tier 1, one toy family): Q1′ dates or refuses every transition on 11 runs; Q2′ "not asked" (Hapax s0 unstable), its precondition holds (Hapax suppresses induction on 3 of 3 seeds) and, described on the read rises, nothing moves beyond the seed spread; Q5′ induction forms on the tied toy; Qc′'s rule outputs "content" for every class, step and seed (U3b, post hoc twice), **but its gate cannot fail once evaluable, so it is description (247)**; **U3c (249 (b)): the content pick runs through the written path** (earlier heads' writes, not the key's direct embedding; paths, not kinds of information), f_W ≥ 0.991 every class, step and seed (C_emb spans ≤ 0.18 of C's row range); what the writes relay is one layer down (carried); D5: K-composition visible in weights (ω 0.30–0.59 vs Haar ≤ 0.08) — `trackS_subspace/status-S.md` "S4′ on one page"
+  - **S4′ U3 done 2026-12-18 at its done-when: Qc′ refused by its gate on all three seeds**: a head scored by its positional part alone never forms a B7 partner (P's rows top 0.004–0.007, max 0.13–0.25 against B7's 0.5), so plant (i) has nothing to type; the content plant passes 22 / 22. The tables (all "content") sit beside as description. Under the amended floor induction rises on plain s0 and random s0–s1, Hapax still suppresses it; Q2′ described on the rises moves nothing beyond the seed spread; D5: QK keys most shared (ρ 0.54–0.62), and the induction head's keys read the previous-token head's write at ω 0.30–0.59 against Haar's max 0.08. Close-out waits on Blocked 245 (the plant) — `trackS_subspace/status-S.md` "S4′ unit 3"
+  - S4′ U3's first item (2026-12-17; Blocked 234 (b), 235 (b), 236 (c) written into `design-S4p.md` "Amended 2026-12-17", post hoc): Hapax s2 is stable on its own objective (kept targets 3.4 %), so under 235 (b) one Hapax seed (s0) is unstable and none is retrained; U3 itself not opened — `trackS_subspace/status-S.md` "S4′ unit 2, the arms (2026-12-10 to 12-11, closed at its done-when)" (row "Hapax s2 on its own objective")
   - **S4′ U2 closed 2026-12-11 at its done-when** (11 runs trained and read under one reader code; stopped 12-10 20:30 on the user's word, resumed 12-11 05:00): **Q2′'s precondition holds (Hapax suppresses induction on all 3 seeds, P_ind ≤ 0.0069 against ≥ 0.066), and Q2′ reads "not asked" on every transition** (Hapax s0 unstable; each of t1–t3 lacks one more stable rise; t0 never rises), with the paired differences beside (t1: Hapax 12–16 grid positions earlier where read); **Q5′: induction forms on the tied arm** (17700, 17400). Beside, post hoc (revised after `/challenge-pr` on #480, finding 1): on the three Tu4 runs that form induction (plain s1, s2; random s2) the heads end at 0.13–0.42 of peak by 40,000. At a fixed lag they hold 0.76–0.81 at +2,500 steps after the peak against Tu2's 1.00, and 0.41–0.74 at +12,400 against Tu2's 0.93 (one seed). Tt4 peaks too late (37,500, 39,300) to read a fade (the final figure; earlier ranges were on 6 and 9 runs, and mixed in runs without a rise). U3 waits on Blocked 234 (Tu4 plain s0 has no rise under the 0.1 floor) — `trackS_subspace/status-S.md` "S4′ unit 2"
   - S4′ U1 closed 2026-12-10 at its exit (the user's freeze, Blocked 224): known answers (i)–(v) pass and R2's dry run goes; (iv) Tu2, trained on our pool, forms induction at 14700 against R2's 14146; U2's 11 trained arms are next — `trackS_subspace/status-S.md` "S4′ unit 1, the harness closed"
   - S4′ U1's harness, before the freeze (2026-12-06, on the user's "continue"; nothing trained): the per-transition gate's dry run on R2 goes on the run's own 451-step grid (transition 1's rise read at 946, post hoc; transition 0 refuses on "seen" at every step, as S4 found); known answers (i)–(iii) and (v) (the training path on R2's weights) pass, (i) under the proposed 8.84 only (it fails the drafted 8.52) = ln V + σ²/2, since the drafted 8.52 rested on a wrong premise; runs set to 40,000 steps by θ; the freeze is still Blocked 224 — `trackS_subspace/status-S.md` "S4′ unit 1a, U1's harness before the freeze (2026-12-06)"
@@ -27,7 +30,8 @@
   - S2 unit 2 (Blocked 87 (a) and 88 (a), the user's): neither symmetrising every head's OV nor removing its rotation in the Schur planes takes the energy break back toward monotone at any scored step (R1 "not shown" under both; the symmetric part raises the violations beyond random edits of its size at 512 and 143000), and the one OV-only edit tried with a known destination does not either (every head given its step-128 map halves the violations at 512 and 1000 but leaves 29–61); in-context copying survives the rotation's removal at all four steps; the displacement guard was made description for R1 and R2 after it refused both planted effects (R3's guard is Blocked 89) — `trackS_subspace/status-S.md` "S2 unit 2"
   - S2 unit 1 (Blocked 86 (a) and (i), the user's: arm b in Schur planes, 3 units): the hook is the model at its base core and every arm's read-back is exact; at 8000, off the grid, both arms move the residual stream further than all 40 of their size-matched random edits, so the frozen displacement guard would leave their cells unread; arm a's random edits alone break most in-context copying; removing rotation in the Schur planes changes about a tenth of each head's map; the shared write space meets the shared read and key spaces from 512; the freeze is Blocked 87 — `trackS_subspace/status-S.md` "S2 unit 1"
   - S2 opened 2026-10-21 (Blocked 86 since decided (a) and (i)): every head's OV edited at once, (a) to its symmetric part and (b) with its rotation removed (recommended: in an orthonormal basis of each invariant plane, since λ → Re λ in the eigenbasis edits a head by 1.6× its size at 512), each against 40 random edits matched in size and in the edited head's norm, and read only beyond the gain change alone; reading the energy break, in-context copying and S1's shared rotation; no theorem predicts "monotone" for (a) — `trackS_subspace/design-S2.md`
-- **Superseded / wrong:** none
+- **Superseded / wrong:**
+  - S2's G0 checked its hook against the model only at 0 and 8000; at 143000 the hook reproduces the model to 5.15e-4, above G0's 1e-4 (C10 U3, 2026-12-15). S2's base counts there are unchanged. **C10 X5b (12-15 evening) measured the gap: float32 rounding, not wiring** (the float64 hook against the float64 model 1.5e-12; the float32 model itself is 5.0e-4 off float64), so S2's 143000 cells are wired right, with a float32 gap of 4.8e-6 on G — `trackS_subspace/status-S.md` "Corrections received"
 - **Registry:** none, because Track S is tier 1 on an exploration rung (`trackS_subspace/design-S1.md` "Fences")
 - **Depends on:** none
 - **Feeds:** C
@@ -38,7 +42,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-11 · body `4ea85fe2a2`
+- **Reviewed:** 2026-12-18 · body `a20d9eb8d0`
 <!-- /phase-card -->
 
 ## Units
@@ -65,6 +69,9 @@
 | S4′ 1a. U1's harness before the freeze (on "continue from state"; nothing trained) | **done 2026-12-06: R2's dry run goes on the run's own grid (transition 1's rise read at 946, gated at 904; post hoc); (i) corrected to 8.84 (proposed); pool built; known answers (i)–(iii) and θ below; (iv) waits for 224** | "S4′ unit 1a" below; `s4p.py dryrun`, `s4p_data.py`, `s4p_train.py known`, `theta` |
 | S4′ U1, the harness (224 frozen 2026-12-10, the user's; 226 (b)) | **closed 2026-12-10 at its exit: (i)–(v) pass, the dry run goes; (iv) Tu2's induction rises at 14700 against R2's 14146 (×1.04; band ×2)** | "S4′ unit 1, the harness closed" below; `s4p_known4.py` |
 | S4′ U2, the arms | **closed 2026-12-11 at its done-when: Q2′ "not asked" on every transition (precondition holds: Hapax suppresses induction); Q5′: induction forms on Tt4; Q1′ dated or refused on all 11 runs** | "S4′ unit 2" below; `s4p_u2.py`, `s4p_u2_fig.py` |
+| S4′ U3, Qc′ (234 (b), 235 (b), 236 (c)) | **done 2026-12-18 at its done-when: Qc′ refused by its gate on all 3 seeds (the positional plant never condenses into a partner; the content plant passes 22 / 22); tables beside, all "content", not a reading; floors, Q2′ described, D5 atlas read; the plant is Blocked 245** | "S4′ unit 3" below; `s4p_u3.py`, `s4p_u3_q.py`, `s4p_u3_atlas.py` |
+| S4′ U3b, the reserve (245 (b), the user's) | **done 2026-12-18: the sharpened positional plant passes on all 3 seeds; the rule outputs "content" (post hoc twice); the gate cannot fail once evaluable (247)** | "S4′ unit 3b" below; `s4p_u3b.py` |
+| S4′ close-out | **done 2026-12-18** (writing only; exit met; 4 units + reserve spent) | "S4′ on one page" below |
 
 ## Corrections received
 
@@ -76,6 +83,206 @@
   measured: on a leave-the-layer-out S they read as before from 512, so the bias moves none of
   S1's readings there; before 512 `ov_neg`'s and `ov_pos`'s outside-Haar `share` layers (up to 11)
   were the bias (0–2 on S₋ₗ). "S2 unit 3" below.
+- 2026-12-15, C10 U3 (Track C): S2's hook was checked against the model only at 0 and 8000 (G0's
+  `WIRING_STEPS`). At 143000 the same hook at the base core differs from the model by up to 5.15e-4
+  relative (every feed, logits and hidden states), above G0's placed 1e-4; at 512–4000 it is 2–4e-6.
+  S2's base V at 143000 equals the panel (70), so base counts are unchanged; how far the gap moves
+  S2's 143000 arm cells is unmeasured. `trackC_writeup/status-C.md` "C10 U3 on one page", Parked (iii).
+- 2026-12-15 evening, C10 X5b (Track C): the 2026-12-15 line above is resolved. In float64 the hook at the base core
+  reproduces the float64 model at 143000 to 1.5e-12 (every feed, logits and hidden states), and the float32 model is
+  itself 5.0e-4 from float64 there, so the 5.15e-4 is float32 rounding at the trained step, not a wrong hook; on the
+  readouts the gap is 4.8e-6 on G (V unchanged). S2's 143000 cells stand as wired. `trackC_writeup/status-C.md` "C10 X5b".
+
+## S4′ on one page (closed 2026-12-18 at its exit; 4 units + the reserve, all spent)
+
+Opened 2026-12-05 (Blocked 223 (a)); frozen 2026-12-10 (Blocked 224); amended 2026-12-17 (234 (b), 235 (b), 236 (c)) and
+2026-12-18 (245 (b)), both post hoc and the user's. Units: U0 (scan, design, math check), U1a / U1 (harness), U2 (11
+trained arms), U3 (Qc′, refused by its gate), U3b (the reserve: the sharpened gate), this close-out. Tier 1, one toy
+family (attention-only Shortformer, d 256), three seeds a side at most; nothing registered.
+
+**Exit, met:** every Tu4 and Tt4 transition carries a rise and a fall read or refused by the gate (U2); Q2′ "not asked"
+with its reason (U2); Qc′ read (U3b, post hoc twice). The ROADMAP done-when ("a toy instrument whose positive control
+passes at the steps it dates") is met by Q1′ on Tu2 (transition 1's rise 2330 and fall 13500, read).
+
+| question | what it established | where |
+|---|---|---|
+| Q1′, the per-transition count | Dated or refused on all 11 runs: t0 never rises (refused on "seen"); t1–t3 read on most runs, with seed spreads of 10–100× in step | "S4′ unit 2" |
+| Q2′, does removing copying's gradient move a transition? | **Not asked** by its frozen rule (Hapax s0 unstable). Its precondition holds: **Hapax suppresses induction on all three seeds** (P_ind ≤ 0.0069 vs ≥ 0.066). Described on the read rises (236 (c)): **no transition separates Hapax from plain beyond the seed spread**, read either way | "S4′ unit 2", "S4′ unit 3" |
+| Q5′, does induction form on the tied toy? | **Yes** on both Tt4 seeds (rises 17700, 17400) | "S4′ unit 2" |
+| Qc′, are kept partners picked by content or position? | The rule's output is **"content"** for every class, step and seed (f_P ≤ 0.065), post hoc twice; **but its gate cannot fail once a plant is evaluable** (`/challenge-pr` round 2), so it is description (247) | "S4′ unit 3b" |
+| U3c, which source does the content pick come from? (249 (b)) | **"Written"** for every class, step and seed (f_W ≥ 0.991; disagreement rule passes, 0.85–0.99): the pick runs through the key's **written path**, not its direct embedding path (paths, not kinds of information: a write can relay the key's own token). Beside (post hoc): C_wr spans 0.93–1.00 of C's range along a row, C_emb 0.02–0.18 | "S4′ unit 3c" |
+| D5, S1's atlas on Tu4 (description) | Every family more shared than Haar (QK keys most: ρ 0.54–0.62); **K-composition visible in weights**: the induction head's keys read the previous-token head's write at ω 0.30–0.59 vs Haar's max 0.08, from the rise on | "S4′ unit 3" |
+| Floors (234 (b)) | Under 2 × init, induction rises on plain s0 and random s0–s1 too; Hapax still not | "S4′ unit 3" |
+
+**Not established.** (a) Q2′'s question itself: whether copying's gradient moves any transition's date (one Hapax seed
+unstable; the description moves nothing beyond seed spread, which is not "no effect"). (b) Why Tt4's middle transitions
+differ tenfold between seeds, and why Tu4's induction is weak on 3 of 6 plain / random runs (depth, seed or length).
+(c) Qc′ for weak positional heads (the plant is sharp), and anything about rotary models (410m). (d) One toy family.
+(e) Whether what earlier heads wrote was chosen by position: U3c moves Qc′'s question one layer down without answering it.
+
+**Parked after U3c (2026-12-18):** the chain one layer down: at layer 0 the stream is the embedding alone, so layer 0's
+heads pick by P + C_emb; typing layer 0's own partners (U3's table at l = 0, recording the offset each attends to) and
+following which layer-0 head wrote the key's C_wr would tell three outcomes apart: the key's own token relayed (a
+self-attending layer-0 head), another token relayed by content, or a positional choice relayed (a previous-token
+layer-0 head). (Content read directly is already excluded by U3c.) Why: the open half of round 2's finding 3; cost
+≈ 1 unit; it could change "content" to "position, relayed". **Carried** to ROADMAP §7a's S4′ row.
+
+**Parked, disposed at close:**
+- U2 "four separate layers weaken induction" and "the figure: lifetime, not only size": **carried** to ROADMAP §7a's
+  S4′ row as one line (a depth / tying comparison on more seeds; no decision waits on it).
+- U2 "`q2` / `q5` without `allow_constant`": **dropped** (both aggregates are written; a re-run that met equal peaks
+  would refuse loudly, which is the safe failure; editing `s4p_u2.py` would stale every cached step's hash).
+- U2 "Tu4 plain s0 has no rise under 0.1": **done** by 234 (b) (U3).
+- U1 Parked (1) a torch E₁ (cost only) and (2) the probes' cost: **dropped** / **done** (U2 measured it).
+- `lit-S4p.md` Parked 1 (the order of previous-token, self and induction): **done** in U2 (orders per run).
+
+## S4′ unit 3c: Qc′'s content picks split by source (2026-12-18, Blocked 249 (b), frozen by the user 09:13)
+
+Design: `design-S4p.md` "U3c" (frozen; the proposal's plant claim corrected before output). Code
+`trackS_subspace/s4p_u3c.py` (3d7f38caa3a5, commit bc923bff; imports `s4p_u3.py` unchanged), tests
+`tests/test_s4p_u3c.py` (5). Records `Mets_hdd_storage/s4p/u3/2026-12-18/`: `Tu4_plain_s<k>/steps_src/step<s>.json`,
+`Tu4_plain_s0/plants_src.json` (a3007e750ef7), `read_src.json` (dad352f49245); beside `beside_src_spread.json`
+(ea4804d9fe1d; `s4p_u3c_beside.py`, post hoc, committed 4d10959e before it ran). Queue `Mets_hdd_storage/s4p/u3c_queue.sh`,
+log `u3c_queue.log`; 09:19–09:35, alone on the GPU.
+
+**Known answers:** K0 (≤ 0) and K1 (≤ 5e-14) as U3's; K3 (C − C_emb − C_wr constant along rows) ≤ 5e-15 of C's scale;
+**K4: U3's recorded per-item (P, C) table reproduced exactly** at all 12 steps. Plants (a code check): every C_wr plant
+with kept pairs passes (4 of 4 evaluable); **no C_emb plant holds a kept pair** (C_emb is too flat to condense, as U3's
+P plant was), so the E label is checked by the pure tests only.
+
+| run | step | disagreement | self f_W | prev f_W | other f_W |
+|---|---|---|---|---|---|
+| s0 (the reading) | 3600 / 7194 / 14400 / 40000 | 0.99 / 0.97 / 0.97 / 0.95 | 0.997–0.999 | 0.997–1.000 | 0.999–1.000 |
+| s1 (beside) | 2700 / 5400 / 10800 / 40000 | 0.85 / 0.89 / 0.93 / 0.94 | 0.998–1.000 | 0.995–0.997 | 0.998–0.999 |
+| s2 (beside) | 2400 / 4800 / 9600 / 40000 | 0.97 / 0.96 / 0.99 / 0.93 | 0.996–1.000 | 0.991–0.999 | 0.996–1.000 |
+
+Every cell reads **"written"** (the jackknife interval's lower edge > 0.8). Separable pairs 716–21631 per class and step; the lowest interval edge 0.988.
+Lean: self "embedding" (55 %) **failed**; prev "written" (50 %) held; other "mixed" (45 %) failed; disagreement passes
+(70 %) held.
+
+**What it says** *(reworded after `/challenge-pr` round 3, finding 2)*. On this toy, when the content part of the next
+head's score picks a kept pair's partner, it does so **through the key's written path** (what earlier attention layers
+added to its stream), not through the key's direct embedding path, for self, previous-token and other pairs alike. This
+separates **paths, not kinds of information**: a layer-0 head attending to the key token itself writes that token's
+identity in another basis, so "written" can still be the key's own token, relayed. And since C_emb spans only
+0.02–0.18 of C's range along a row (beside, post hoc; C_wr 0.93–1.00), f_W ≥ 0.99 nearly follows from the spreads: the
+direct embedding path barely varies along keys. The review's point stays open: whether the written path relays the key's
+own token, another token, or a positional choice is one layer down (Parked, carried, three outcomes).
+
+**K2 for the plants** (round 3, finding 3; `s4p_u3c_k2.py`, `Tu4_plain_s0/plants_src_k2.json`): U3c's plant passes
+skipped U3's K2. Run apart (U3c's code unchanged, 3d7f38caa3a5): every head of layers 1–3, both kinds, 4 items: a planted
+head's pattern equals softmax of its planted score exactly (0.0), and the plant moves the pattern by ≥ 0.21.
+
+**Not established.** Which earlier head's write carries the pick; whether its own choice was positional; anything
+beyond this toy family. Description, tier 1.
+
+## S4′ unit 3b, the reserve: Qc′ read with the positional plant sharpened (2026-12-18, Blocked 245 (b))
+
+The user chose 245 (b) at 06:32 in session; amendment `design-S4p.md` "Amended 2026-12-18 06:35" (written before any
+output, post hoc twice: after U3's refusal and after its tables printed). Code `trackS_subspace/s4p_u3b.py`
+(384e5ed4ae8c, commit `0a6ee55e`; imports `s4p_u3.py` unchanged, so U3's tables stand under their code). Run 06:38–06:49
+(queue `Mets_hdd_storage/s4p/u3b_queue.sh`); records `Mets_hdd_storage/s4p/u3/2026-12-18/`: Tu4_plain_s0/gate_tau.json
+b892fd7e54b9, s1 39b8f826cca7, s2 36e8d314bb71, read_tau.json 0ce4a0c788b9.
+
+**The sharpened gate passes on all three seeds.** τ per planted head from the weights alone (median row top ≥ 0.8;
+32–1024; every head condensable; at τ/2 every head's median top is below 0.8, so the rule's own check holds). K2 exact.
+
+| seed | positional plant (τ P): evaluable / passed (layers 1 / 2 / 3) | content plant (U3's): evaluable / passed |
+|---|---|---|
+| s0 | 9 / 9 (8 / 0 / 1) | 10 / 10 |
+| s1 | 12 / 12 (8 / 0 / 4) | 5 / 5 |
+| s2 | 14 / 14 (8 / 0 / 6) | 7 / 7 |
+
+Every evaluable positional plant's kept pairs read position-only or both on 1.0 of them. Layer 2's plants have no kept
+pairs on any seed (cause not examined; non-evaluable plants are allowed by the rule); sinks found in 0–32 items per plant.
+
+**The rule's output (post hoc twice; tier 1; see the correction below): Qc′ "content" for every class (self, previous, other) at every step on all
+three seeds, under both floors** (s0 under 0.1 is "not placed": no rise). The numbers are U3's tables (`S4′ unit 3`
+below: f_P self 0.002–0.065, prev 0.002–0.016, other 0.000–0.008; 684–20314 separable pairs per class). Lean
+("passes on all three" 60 %) held.
+
+**Corrected 06:59 after `/challenge-pr` round 2 on #488 (findings 1, 3): the gate cannot fail once a plant is evaluable,
+so the label above is the rule's output, not a calibrated reading (Blocked 247).** A planted head's kept partner is its
+own score's argmax by construction, so every scored positional plant reads 0 content-only pairs (cover 1.0, position
+share 1.0 on all 35) and every content plant 0 position-only pairs. The gate shows the pipeline's parts agree; it does
+not show the table can tell a positional head from a content one. U3b changed nothing on the real heads (U3's tables).
+
+**What it says.** On the depth-4 Shortformer toy, the next head's partner for a kept pair agrees with the argmax of
+its **residual-stream term** C (h_i M h_jᵀ) far more often than with its positional term P (the positional fraction of
+separable pairs stays below 0.07), including self and previous-token pairs. "Content" here means "the residual-stream
+term": h carries what earlier heads copied, and that copying may itself be chosen by position (U3's D5 sees
+K-composition in the weights), so this does not say the toy's previous-token pairs are found without position.
+
+**Not established.** (a) The gate's positional plant is sharpened by τ ≤ 1024, far beyond the toy's own positional
+scale (its rows top at 0.13–0.25): the gate shows the pipeline types a *sharp* positional head; whether it would type a
+head that mixes weak position with content correctly is not tested. (b) Argmax agreement is not a decomposition
+(design fence); the cross term X is not called. (c) Post hoc twice: the plant was changed after the refusal and after
+the tables were printed. (d) A toy whose position enters only the scores; 410m (rotary) is not this toy.
+
+**Re-run.** `bash Mets_hdd_storage/s4p/u3b_queue.sh` (≈ 11 GPU-min) after U3's queue. **Parked:** none.
+
+## S4′ unit 3, Qc′: refused by its gate (2026-12-18, at its done-when)
+
+Run 12-18 05:38–06:08 under one code (`s4p_u3.py` 501366e68a7d, commit 64f96195; queue
+`Mets_hdd_storage/s4p/u3_queue.sh`, log `u3_queue.log`); records `Mets_hdd_storage/s4p/u3/2026-12-18/`:
+read.json 1bae62bab275, floors.json 27bca624c37c, q2d.json 00022d54f15c, atlas.json 63e6eb35baaf (code
+`s4p_u3_q.py`, `s4p_u3_atlas.py`). Steps per seed from the amended floor (234 (b), 2 × the inits' largest head =
+0.0114): s0 rise 7194 → 3600 / 7194 / 14400 / 40000; s1 5400 → 2700 / 5400 / 10800 / 40000; s2 4800 → 2400 / 4800 /
+9600 / 40000. GPU float64 forward; known answers K0 (vs `s4.toy_forward`) 0, K1 (softmax(C + X + P) = the pattern)
+3.8e-14, K2 (planted pattern) ≤ 1e-12.
+
+**Reading: Qc′ refused by its gate on all three seeds, under both floors** (s0 under 0.1 is "not placed": no rise).
+
+| seed | positional plant (i): heads evaluable / passed | content plant (ii): evaluable / passed |
+|---|---|---|
+| s0 | 0 / 0 | 10 / 10 |
+| s1 | 0 / 0 | 5 / 5 |
+| s2 | 0 / 0 | 7 / 7 |
+
+**Why the positional plant is never evaluable (a design-level defect, not a bug; K2 passes).** A head whose score is
+its positional part P alone never condenses enough to form a B7 partner (B7's TOP 0.5): measured from the weights at
+2700 / 7194 / 40000 on all three seeds, P's softmax rows have median top share 0.004–0.007 and largest row 0.13–0.25,
+so no row ever reaches 0.5, and the plant has no kept pairs to type. On this toy the positional term is flat; the
+gate's plant (i) could not have passed at any step. The design assumed a positional plant would make partners.
+
+**Beside, description only (the gate refused): the 2 × 2 tables.** Every class reads "content" at every step on every
+seed: f_P (the positional fraction of separable pairs) is self 0.002–0.065, prev 0.002–0.016, other 0.000–0.008;
+separable pairs 684–20314 per class; sinks found in 0–13 of 64 items. The fresh inits: every class "not separable on
+this toy" (no kept pairs). With plant (i) unable to pass, "content" here is not separated from "the positional term is
+too flat to pick anything", so it is not a reading.
+
+**Process slip (disclosed).** The code's QUICK checks (12-18 05:36–05:38, after the code's push at 05:34:53 in
+`5bd92463`: the gate's quick mode on 4 items, then a table print on 6) printed per-class tables before the full gate
+ran. *(Time corrected 12-18 06:19; it read "05:20", `/challenge-pr` on #488, finding 5.)* Nothing was changed after it; any amendment to plant (i) now would be post hoc on two counts.
+
+**The rest of U3 (design D5 and the 12-17 amendments), read:**
+
+- **Floors (234 (b)).** Under 2 × init, plain s0 (7194), random s0 (6600) and random s1 (11400) rise; Hapax does not
+  (0.0066–0.0069). Q5′ (Tt4) "induction forms" under both floors. Q2′'s precondition holds under both.
+- **Stability on each arm's own objective (235 (b)).** Stable: all runs except Hapax s0 (7.1 % on its kept targets).
+- **Q2′ as description (236 (c); q2d.json).** No transition separates Hapax from plain beyond the seed spread, read
+  either way (missing / censored): t1 Hapax earlier by 2 steps against a spread of 14 (paired −12, −16); t2 Hapax later
+  by 65 against 128; t3 Hapax vs random separated (2 > 1) but not vs plain, so "not moved"; t0 no rises.
+- **D5, S1's atlas on Tu4 (atlas.json; description).** R1′ (r = 16, d = 256, 32 heads): every family's participation
+  ratio is below the Haar band (172.9–176.2, PR₀ 174.3) at every step: ρ ov_write 0.85–0.97, ov_read 0.73–0.85,
+  qk_query 0.68–0.79, qk_key 0.54–0.62 (QK's keys the most shared, as S1 found for 410m's QK); the fresh init sits on
+  PR₀ (ρ 1.00). **Composition:** the previous-token head's write inside the induction head's key read space, ω =
+  0.30–0.59 from the rise on (s0 0.41 / 0.41 at 14400 / 40000; s1 0.30–0.43; s2 0.43–0.59) against a Haar null of
+  mean 0.0626, max 0.080 over 2000 draws: "beyond Haar" on all 9 cells where the pair is in layer order. At the earliest
+  step on each seed and at s0's 7194 the named heads are not in layer order, so "not a composition pair". LN's gain
+  folded in barely moves ω.
+
+**What it establishes.** Qc′ cannot be read on this toy with this instrument: the positional plant never condenses.
+Under the amended floors, induction rises on 2 more plain/random seeds and Hapax still suppresses it; Q2′ described on
+the rises moves nothing beyond the seed spread. The trained toys' induction heads read the previous-token head's write
+in their keys well beyond a random arrangement (K-composition, the textbook mechanism), seen in weights alone.
+
+**Not established.** Content against position for Tu4's partners (the question). Whether a sharper positional plant
+(e.g. P scaled by a temperature until rows condense) would pass: that changes the plant after output (Blocked 245).
+
+**Re-run.** From the worktree with `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=/run/media/system/HDD_1TB/mets_data/hf
+HF_HUB_OFFLINE=1`: `bash Mets_hdd_storage/s4p/u3_queue.sh` (≈ 30 GPU-min), then `python -m trackS_subspace.s4p_u3_q
+floors`, `… q2d`, `python -m trackS_subspace.s4p_u3_atlas`. **Parked:** none (the plant's question is Blocked 245).
 
 ## S4′ unit 2, the arms (2026-12-10 to 12-11, closed at its done-when)
 
@@ -115,6 +322,7 @@ Now said ("mine to launch on your next continue"). Each run's Q1′ transitions 
 | **Tu4 plain s2: `read` refused at 10:36** (a defect of the reader's queue, found 13:05) | Part 1 of the 3 parallel `cells` processes died of CUDA out-of-memory (the trainer, then on Hapax s2, shared the 10 GB card; log `u2_read/Tu4_plain_s2.part1.log`), so 219 of 323 steps were cached and `read` refused loudly ("step13.json missing"); the queue went on, as written. Nothing was overwritten. `queue_u2_read.sh` does not check the parts' exit codes (and its `tail -1` over several files is invalid GNU syntax, so their last lines were not printed). Re-run from 13:07 under the same code (`44d5769ba7c8`, cached steps reused), one process beside random s2's cells, then `read`, then `q2` (`Mets_hdd_storage/s4p/fix_plain_s2.sh`; cells log `u2_read/Tu4_plain_s2.fix.log`) | — |
 | **Stopped 2026-12-10 20:30** (the user's "cut all computations") | `Mets_hdd_storage/s4p/stop_all.sh` (log `stop_all.log`): the (s3d) launcher, both queue loops, then the trainer 2 s after a `resume.pt` write, so nothing was cut mid-write. Trained and read: Tu4 plain s0, hapax s0, random s0, Tt4 s0, Tu4 plain s1. Stopped: **Tu4 hapax s1 at step 25200** (`resume.pt` loads, checked). Left: hapax s1 (rest), random s1, Tt4 s1, Tu4 × 3 for s2, then `q2`, `q5`, about 9 GPU-h with the reader. **Resume:** `Mets_hdd_storage/s4p/resume_all.sh` (both queues with logs appended, then the (s3d) launcher, which waits for both) | `stop_all.sh`, `resume_all.sh` |
 | **Beside: what "unstable" reads on Hapax** (16:00, corrected 16:31; `s4p_u2_heldout.py`, a new module so the queue's hashes stay; CPU; records `u2_read/beside_heldout/Tu4_{plain,hapax}_s0.all.json` sha256 `68d6a1c95b6f`, `fbe3b7adad61`, code `68ebdf297412`, on all 322 saved checkpoints; the producer reproduces the logged held-out loss to 1.1e-6) | The rule's held-out loss is plain CE over every target, and Hapax never trains on the 29 % of held-out targets whose bigram occurred earlier. The rule's statistic (largest rise over the running minimum before 20,000) on **Hapax s0: plain held-out 12.5 % (first over 5 % at 7194), kept targets 7.1 % (first at 8100), dropped targets 28 %**; plain s0: 2.8 %, 2.5 %, 4.1 %, never over 5 %. **So Hapax s0 is "unstable" on its own objective too**; the dropped targets make it larger, not the label. Its training loss falls throughout (4.48 at 2000–3000 → 3.83 at 30000–40000), so the held-out swings are generalisation, not divergence. **Corrected:** a first read on 16 sampled checkpoints gave the kept targets 2.6 % and called the run stable on its own objective; the sampled points missed the spikes (CodeRabbit on #479 round 3 asked for exactly this qualifier). Blocked 235 restated | — |
+| **Hapax s2 on its own objective** (2026-12-17 12:36–12:39, CPU; Blocked 235 (b): each arm's stability on its own objective, s2's read first in U3, `design-S4p.md` "Amended 2026-12-17"; `s4p_u2_heldout.py --all`, code `68ebdf297412`, all 322 saved checkpoints, record `u2_read/beside_heldout/Tu4_hapax_s2.all.json` sha256 `0925e15612c1`) | **Stable on its own objective**: the rule's statistic is **3.4 % on kept targets** (never over 5 % before 20,000), 4.3 % on plain held-out, 9.7 % on dropped targets (over 5 % from 293). So under 235 (b) the Hapax seeds read s0 unstable (7.1 %), s1 stable (2.4 %), s2 stable (3.4 %): one unstable seed, so no retrain at lr 3e-4 (the rule needs two). U3's Q2′ description runs on s1 and s2 | — |
 | **Parked (from the first four runs)** | Why: with four separate layers (Tu4) the prefix peak (plain 0.066, random 0.072) is about a third of the depth-4 arm that applies one block four times (Tt4, 0.206) and of the 2-layer Tu2 (0.232), so four separate layers may weaken induction on this toy, not only date it (one seed each). **Revised 20:20:** Tu4 plain s1 peaks at 0.165 and rises at 5400, so seed 0's weak head is at least partly seed spread / cost: none until seeds 1–2 land; then a description row / could change: how Q2′ and Q5′ are read (the floor, Blocked 234) | — |
 | **Beside: the role scores across runs** (2026-12-11 05:10; `s4p_u2_fig.py`, a new module; conda; figure and series `u2_read/beside_fig/roles_0511.{png,json}`, json sha256 `b67073b0c033` (via `write_record`); input the 6 `reading.json` of the runs read by then, shas in the json) | Each run's max-over-heads score on its own grid, 3-point median (the series `s4.rise_fall` dates; every plotted peak equals its reading's `peak`, checked). **Post hoc, description:** the Tu4 prefix heads fade. At 40,000 Tu4 plain s0, s1 and random s0 hold 0.48, 0.42 and 0.44 of their peaks; Tt4 s0 and Tu2 hold 0.96 and 0.93. Hapax s0's previous-token score also stays lowest (0.096 at the end, the others 0.15–0.27); **corrected 06:20: Hapax s1's ends at 0.183**, inside the others' range, so that was seed 0's alone (figure re-drawn with 7 runs, `roles_0620.{png,json}`, json `9918fd96718f`). **09:16, 9 runs** (`roles_0916`, json `8ffa31d7a52c`): Tu4 random s1 holds 0.73 of its peak (it peaks late, at 25500), so Tu4's fade reads 0.42–0.73 against Tt4's 0.96, 0.98 on both seeds. Q2′ reads the peak and Q5′ the rise, so neither reads the fade | — |
 | **Confound (review of `q2` against the design, 2026-12-11 05:10; no code changed)** | Q2′'s rule needs all 9 rises read on *stable* runs, and the stability rule retrains an arm only when 2 or more of its seeds are unstable. **Hapax s0 is unstable, so with one unstable seed Q2′ reads at best "not asked" (at most 8 of 9 rises; `q2_transition` reports each transition's exact count) on every transition**, provided the Hapax precondition holds (otherwise every transition reads "not compared"). The design's text (`design-S4p.md` "Q2′'s rule", "Stability rule") gives exactly this, and `q2_transition` implements it. Hapax s1 is stable (2.8 % before 20,000, from its log at 05:05; the reader's label comes when it is read). So Q2′ is asked only if **Hapax s2 is also unstable**: the arm then retrains at lr 3e-4 and may come back with 3 stable seeds. **Updated 07:55, after random s1:** every transition already misses a read rise on a *stable* run: t0 none anywhere, t1 none on random s1, t2 none on Hapax s1, t3 refused on plain s0. So, under the precondition, Q2′ is "not asked" on all four on the runs read by 07:55. **Revised 13:20 (CodeRabbit on #480):** that held whatever Hapax s2 did only if a retrain's readings could not stand in for the stable runs' missing rises, and the design does not say whether they replace or add to the originals. Hapax s2 then read stable (12:06), so no retrain is triggered and the question does not arise on this run set; a fourth seed added to the existing ones would not rescue the missing rises. Transition 0 already has no rise on every run read, and transition 3 is refused on plain s0, so at most 1–2 transitions could have been asked anyway. Also: `q2_precondition` takes every Hapax seed's peak, the unstable one included. The design says unstable runs "do not enter Q2′", and the precondition is part of Q2′; on s0's 0.0066 both readings agree so far. Blocked 236 | `s4p_u2.py` `q2_transition`, `q2_precondition`; readings' `stability` |

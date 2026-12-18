@@ -66,7 +66,16 @@ def code_sha() -> str:
     for f in ("prompt_library/l2p.py", "prompt_library/l2.py", "core/library.py", "trackT_timaeus/t5c.py",
               "trackT_timaeus/t5.py", "trackT_timaeus/t2.py", "trackC_writeup/c2_aniso.py"):
         h.update((REPO / f).read_bytes())
+    h.update(prompts_hash().encode())                   # the 7 v1 texts the mix of lengths comes from
     return h.hexdigest()[:12]
+
+
+def prompts_hash() -> str:
+    """T5 U2's hash of the 7 v1 prompt texts (`t5.prompts_hash`); a run refuses unless it is T5 U2's own."""
+    h = t5c.t5.prompts_hash()
+    if h != t5c.t5.PROMPTS_HASH:
+        raise L2pRefused(f"prompts_hash {h} != {t5c.t5.PROMPTS_HASH}: the seven texts changed")
+    return h
 
 
 # ---------------------------------------------------------------- prefix statistics (pure numpy)
@@ -102,6 +111,10 @@ def prefix_set_of(seven: Sequence[int]) -> List[int]:
     return sorted({*GRID, MAX_TOKENS, *(min(int(n), MAX_TOKENS) for n in seven)})
 
 
+def span_sha(n_c: Sequence[int]) -> str:
+    return hashlib.sha256(json.dumps([int(n) for n in n_c]).encode()).hexdigest()[:12]
+
+
 def span_of(neox_ends: Sequence[int], cut: int) -> int:
     """The number of NeoX tokens whose end offset is ≤ ``cut`` (the end of Dodecahedron's 512th token)."""
     return int(sum(1 for e in neox_ends if e <= cut))
@@ -135,10 +148,16 @@ def share_of(F: np.ndarray, M: np.ndarray, s7: float, C: np.ndarray) -> dict:
     share = (sM - sL) / G
     bF = np.median(np.einsum("bn,ns->bs", C, np.asarray(F, np.float64))[:, 1:-1], -1)
     bM = np.median(np.einsum("bn,ns->bs", C, np.asarray(M, np.float64))[:, 1:-1], -1)
-    sh = (bM - bF) / G
+    sh = (bM - bF) / G                                        # the interval is conditional on the point G and t*
     p5, p95 = (float(x) for x in np.percentile(sh, [5, 95]))
+    Gb = s7 - bF                                              # beside: the ratio bootstrap, G retaken in each resample
+    ok = Gb >= GAP_MIN
+    ratio = None
+    if ok.sum() >= 0.9 * ok.size:
+        r5, r95 = (float(x) for x in np.percentile((bM - bF)[ok] / Gb[ok], [5, 95]))
+        ratio = {"p5": r5, "p95": r95, "kept": float(ok.mean()), "label": share_label(r5, r95)}
     return {"G": G, "sL": sL, "sM": sM, "share": float(share), "p5": p5, "p95": p95,
-            "label": share_label(p5, p95)}
+            "label": share_label(p5, p95), "ratio_bootstrap_beside": ratio}
 
 
 def share_label(p5: float, p95: float) -> str:
@@ -335,7 +354,8 @@ def known(a) -> int:
             k2[f"{name}@{s}"] = worst
             del m
             torch.cuda.empty_cache()
-    res = {"code": code_sha(), "K1_7_max_diff": k1_7, "K1_library_max_diff": k1_lib, "K1_tol": KNOWN_TOL,
+    res = {"code": code_sha(), "k": a.k, "library_hash": library.library_hash(SPLIT, a.k),
+           "span_sha": span_sha(sp32["n_c"]), "prompts_hash": prompts_hash(), "K1_7_max_diff": k1_7, "K1_library_max_diff": k1_lib, "K1_tol": KNOWN_TOL,
            "K2_max_diff": k2, "K2_tol": CAUSAL_TOL, "K3": k3,
            "pass": max(k1_7.values()) <= KNOWN_TOL and max(k1_lib.values()) <= KNOWN_TOL
                    and max(k2.values()) <= CAUSAL_TOL and k3["pass"]}
@@ -359,8 +379,8 @@ def run(a) -> int:
             "library_hash": library.library_hash(SPLIT, a.k), "max_tokens": MAX_TOKENS, "dtype": "float32",
             "stats_dtype": "float64", "tf32": False, "device": torch.cuda.get_device_name(0),
             "torch": torch.__version__, "transformers": transformers.__version__, "hf_roots": list(roots),
-            "grid": list(GRID), "span_sha": hashlib.sha256(json.dumps(sp["n_c"]).encode()).hexdigest()[:12]}
-    same = ("code", "library_hash", "k", "device", "torch", "transformers", "span_sha")
+            "grid": list(GRID), "span_sha": span_sha(sp["n_c"]), "prompts_hash": prompts_hash()}
+    same = ("code", "library_hash", "k", "device", "torch", "transformers", "span_sha", "prompts_hash")
     if (out / "meta.json").exists():
         prev = json.loads((out / "meta.json").read_text())
         diff = {k: (prev.get(k), meta[k]) for k in same if prev.get(k) != meta[k]}
@@ -427,10 +447,13 @@ def collect(out: Path, k: int) -> Dict[str, dict]:
     return recs
 
 
-def gate(known_path: Path, code: str) -> dict:
+def gate(known_path: Path, meta: dict) -> dict:
+    """The known answer counts only if it ran on the records' code, k, library, span and seven texts
+    (`/challenge-pr` on #482 round 7 and CodeRabbit, round 5: a known answer for a shorter library prefix or other texts is refused)."""
     kn = json.loads(known_path.read_text()) if known_path.exists() else {"pass": False, "missing": str(known_path)}
-    if kn.get("code") != code:
-        kn = {**kn, "pass": False, "refused": f"known.json is from code {kn.get('code')}, the records from {code}"}
+    bad = {k: (kn.get(k), meta.get(k)) for k in ("code", "k", "library_hash", "span_sha", "prompts_hash") if kn.get(k) != meta.get(k)}
+    if bad:
+        kn = {**kn, "pass": False, "refused": f"known.json differs from the records in {bad}"}
     return kn
 
 
@@ -520,8 +543,14 @@ def k4(res: Dict[str, dict], recs: Dict[str, dict], C: np.ndarray, u2_reading: d
 def read(a) -> int:
     out = Path(a.out)
     recs = collect(out, a.k)
-    code = json.loads((out / "meta.json").read_text())["code"]
-    kn = gate(out / "known.json", code)
+    meta = json.loads((out / "meta.json").read_text())
+    code = meta["code"]
+    u2meta = Path(a.u2_dir) / "meta.json"
+    # fail closed: a U2 directory without its meta.json (or its prompts_hash) carries no prompt provenance
+    # (CodeRabbit on #486; U2's own meta.json records prompts_hash, 976b62d677bc)
+    if not u2meta.exists() or json.loads(u2meta.read_text()).get("prompts_hash") != meta["prompts_hash"]:
+        raise L2pRefused("T5 U2's records are on other or unrecorded prompt texts than these records")
+    kn = gate(out / "known.json", meta)
     res = {"code": code, "reader": code_sha(), "library_hash": library.library_hash(SPLIT, a.k), "k": a.k,
            "gate": {"known": kn}}
     if kn.get("pass"):
