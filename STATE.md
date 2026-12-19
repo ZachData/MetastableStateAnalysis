@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-19 14:31 (your "continue from state for a minimum of 10hrs", from 14:16: **X19g″ closed: `L7H8` is a repeated-bigram head**; #489 round 1 answered). **Overwrite this line.**
+**Last updated:** 2026-12-19 15:00 (your "continue from state for a minimum of 10hrs", from 14:16: **X19g″ closed: `L7H8` is a repeated-bigram head**; #489 round 1 answered; **lint rule 14** (written commit times); **X19h closed: the IOI floor and the OV turn's floor fall together, "same window"**). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (14:31). **Closed 12-19:** X19g″ (below). **Closed 12-18:** X1c, X19a‴, S4′ (at its exit; `status-S.md` "S4′ on one page"), X21 (4 of 4; `status-C.md` "X21 on one page"). **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
-| Read 12-19 | **X19g″** (an open §1 row, no decision; `design-X19g2.md`): `L7H8` reads **"neither (attends: dup)"** at 8000; its probe mass on i − 96 is 0.92–0.95 from 4000 (0.38 at 2000, 0.02 at 1000), but a shuffled probe and the text split (post hoc, #489 round 1) show it matches the token **with its predecessor**: a **repeated-bigram head**, not a duplicate-token head. Its direct write is neutral on its token's logit (median rank ≈ chance). The rule's OV bar misses every known head (copiers and the suppressor `L12H12`; LESSONS 6). `status-C.md` "X19g″ on one page". 12-18's reads: `state_log.md` "Moved 2026-12-19 14:31" |
-| Next | Yours: Blocked 251, and X19g″'s Parked rows X19g‴, X19h (`EXTENDED_STATE.md` §1, yours). Then §1's open rows (X3s, X3t: yours) |
+| Active | Nothing running (15:00). **Closed 12-19:** X19g″, lint rule 14, X19h (below). **Closed 12-18:** X1c, X19a‴, S4′ (at its exit; `status-S.md` "S4′ on one page"), X21 (4 of 4; `status-C.md` "X21 on one page"). **Closed 12-17:** X20, X6, X19′ (`docs/state_log.md` "Active row, moved 2026-12-17 14:54") |
+| Read 12-19 | **X19g″**: `L7H8` is a **repeated-bigram head** (matches the token with its predecessor), its direct write neutral; the frozen rule read "neither (attends: dup)" and its OV bar misses every known head (`status-C.md` "X19g″ on one page"; full text `state_log.md` "Moved 2026-12-19 15:00"). **X19h** (an open row, opened on your "continue"; `design-X19h.md`): arXiv 2610.04119's IOI floor replicates on our set (accuracy 0.42 [0.37, 0.47] at 1000) and falls with the OV turn's floor (median E2 0.0 at 1000–3000): **"same window"**; beside, the 17 copying heads turn back first as IOI recovers (3000–5000), the suppressor `L12H12` stays repulsive (`status-C.md` "X19h on one page"). 12-18's reads: `state_log.md` "Moved 2026-12-19 14:31" |
+| Next | Yours: Blocked 251; X19g″'s and X19h's Parked rows X19g‴, X19h′ (`EXTENDED_STATE.md` §1, yours). Then §1's open rows (X3s, X3t: yours) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -40,7 +40,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#488 open; **this session's branch `claude/x19g2-1219`** (`Mets-work`) branches from #488's tip, so its PR carries all seven: **merge only the newest**. **CodeRabbit did not review #488** (asked twice; it answers "Verify needs a billing update"; #487 was reviewed): yours. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#488 open; **this session's branch `claude/x19g2-1219`** (`Mets-work`) branches from #488's tip, so its PR carries all seven: **merge only the newest**. **CodeRabbit skips #489** (over its 100-file limit, as #488). **CodeRabbit did not review #488** (asked twice; it answers "Verify needs a billing update"; #487 was reviewed): yours. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

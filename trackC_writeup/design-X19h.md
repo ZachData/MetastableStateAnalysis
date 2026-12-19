@@ -6,6 +6,7 @@ closed thread)". No Blocked item or reviewer hold reserves it, though, and a new
 is how X19′, X20 and X21 opened on "continue". So it opens here; the label is corrected in the row. **Frozen at its
 first commit, before any output** except the pre-freeze control and preflight below, which read no scored cell.
 Tier 1, exploratory, unregistered. **Budget: 1 unit.** Exit: the reading below, or the replication gate refuses it.
+**Closed 2026-12-19 at its budget: "same window"** (both floors at 1000; `status-C.md` "X19h on one page").
 
 ## The question
 

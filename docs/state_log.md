@@ -873,3 +873,7 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 ## Moved 2026-12-19 14:31 (STATE byte cap; Read 12-18 row, verbatim)
 
 | Read 12-18 | **X1c, C8′ (s3h)** (250, frozen by you): a third rebuilt Adam state **"keeps"** (S 3.17 = 0.63 of E's, robust); its carried-direction cosine (0.37, written before the arms) predicted [0.46, 0.97]: **"rank broken"**; neither closeness measure orders the four states (`status-C.md` "C8′ (s3h)"). **X19a‴** (opened by you): the turned heads' profile over PCs 1–10 is a **uniform span**, 10 of 10 seeds of 410m at 1000 (λ 0.00–0.09 by cosine; beside, the against-strength sits 0.09–0.22 toward the variance plant; `status-C.md` "X19a‴ on one page"). Earlier 12-18 reads (X3g, smoke, S4′ U3–U3c, X21): `state_log.md` "Moved 2026-12-18 13:40" |
+
+## Moved 2026-12-19 15:00 (STATE byte cap; Read 12-19 row's X19g″ text, verbatim)
+
+**X19g″** (an open §1 row, no decision; `design-X19g2.md`): `L7H8` reads **"neither (attends: dup)"** at 8000; its probe mass on i − 96 is 0.92–0.95 from 4000 (0.38 at 2000, 0.02 at 1000), but a shuffled probe and the text split (post hoc, #489 round 1) show it matches the token **with its predecessor**: a **repeated-bigram head**, not a duplicate-token head. Its direct write is neutral on its token's logit (median rank ≈ chance). The rule's OV bar misses every known head (copiers and the suppressor `L12H12`; LESSONS 6). `status-C.md` "X19g″ on one page".
