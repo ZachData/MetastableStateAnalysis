@@ -2853,6 +2853,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   The addendum also called itself fixed "before its output", though the 2000 split was already on record. Rule:
   **a by-group split reports the shared part (the mean) and the group part (half the difference) before naming a
   group; "fixed before output" names what was already on record.**
+- 2026-12-19 (X19a⁗, #489 round 4): **a gate whose plants live in the measurement's own basis.** The planted spans
+  were built from the same per-prompt PCs the measure reads, so a planted edge always read sharp, and a smooth real fade
+  was written up as "no edge". Planted in a basis shared across prompts and read on the left-out prompt, a sharp edge
+  fades the same way. A second slip: the advice to X19c ("not a small k") rested on counting PCs equally, a
+  weighting the design never fixed (variance-weighted, PCs 1–50 carry 88 %). Rules: **a claim about a profile's shape
+  is gated by plants built outside the basis it is read in; advice to a downstream design names the weighting it
+  assumes.**
 
 ## 7. Literature found after the construction was built
 
