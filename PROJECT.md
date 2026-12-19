@@ -3165,6 +3165,21 @@ existed, and its prediction failed.
 
 ---
 
+## 3.152 Track C's C8′ (c) closed: Adam's preconditioned sharpness on 32 rows reads high wherever a token sits in one sequence; BP2's restart peak is real curvature (2026-12-19)
+
+**`trackC_writeup/status-C.md` "C8′ (c) on one page"** holds the numbers. Tier 1 at most, description; U2's
+instrument unchanged on U2's re-run states; design frozen before output (`design-C8pc.md`). C8 U2 found λ_P (Adam's
+preconditioned sharpness) highest at each re-run's start, and left open whether that was the instrument's
+(near-zero v). At the frozen floor (√v̂ under 1/100 of the median) it is not: masking those coordinates leaves both
+early peaks (Q1 "curvature"). But on post hoc besides, F2's 156× at step 20 (and BP2 280's 18×) sit on the embedding
+rows of tokens concentrated in one sequence of the 32-row batch. Another 32 rows read 113×, and 64 rows 78×. The
+settled 2–3× is 1.6–1.9× on 64 rows (Q2 "minibatch-inflated"). BP2's 523× at 257 is attention/MLP and the same on every
+batch (517–523×): real curvature at the restart. Why project-wide: it qualifies how C8 U2's registered P-SCH9 result
+is explained (its scoring is not reopened), and it says a 32-row Hessian is not a safe sharpness instrument early in
+training. Re-asking (ii) is STATE Blocked 252 (the user's).
+
+---
+
 ## 3.151 Track C's X19h and X19h′ closed: 410m's below-chance IOI floor lies inside the OV turn's plateau, a co-location with a published behavioural measure that a flip of the copying heads at recovery does not connect; `L7H8` is a repeated-bigram head (2026-12-19)
 
 **`trackC_writeup/status-C.md` "X19h on one page", "X19g″ on one page"** hold the numbers. Tier 1, description;
