@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-19 16:28 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, lint rule 14, X19h, X19h′, X19a⁗ closed; **X19g‴ closed: "not `L7H8`'s"**). **Overwrite this line.**
+**Last updated:** 2026-12-19 16:32 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, lint rule 14, X19h, X19h′, X19a⁗, X19g‴ closed; **X19h's order beside: the 2000 floor is BABA's**). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (16:28). **Closed 12-19:** X19g″, lint rule 14, X19h, **X19h′**, **X19a⁗**, **X19g‴** (below). **Closed 12-18:** X1c, X19a‴, S4′, X21. Older: `docs/state_log.md` "Active row, moved 2026-12-17 14:54" |
-| Read 12-19 | **X19g″**: `L7H8` is a repeated-bigram head. **X19h** (opening confirmed 15:43): the IOI floor (0.42 at 1000) lies inside the OV turn's plateau, "same window" by the earliest tie. **X19h′** (your pick): flipping the 17 copying heads, or 17 floor-selected heads, fully attractive at 3000–5000 reads **"inside"** both nulls (N2 not size-matched; post hoc, size-matched, the floor set lowers IOI at 4000); at recovery the co-location stays a co-location (`status-C.md` "X19h on one page", "X19h′ on one page", "X19g″ on one page"). **X19a⁗** (your pick; Blocked 251 (a)): the turned heads' span at 1000 **"reaches 50"** (10/10 seeds), fading smoothly to ≈ 0.5 by PCs 51–100: X19c's k is of order 100, not small (`status-C.md` "X19a⁗ on one page"). **X19g‴** (your pick): `L7H8` does not part identical tokens (R ≤ 0.006; `status-C.md` "X19g‴ on one page"). Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
-| Next | **Your 15:46 picks, remaining:** ABBA/BABA beside on X19h. Then yours: X19h″, X3s, X3t (`EXTENDED_STATE.md` §1) |
+| Active | Nothing running (16:32). **Closed 12-19:** X19g″, lint rule 14, X19h, **X19h′**, **X19a⁗**, **X19g‴**, X19h's order beside (below). **Closed 12-18:** X1c, X19a‴, S4′, X21. Older: `docs/state_log.md` "Active row, moved 2026-12-17 14:54" |
+| Read 12-19 | **X19g″**: `L7H8` is a repeated-bigram head. **X19h** (opening confirmed 15:43): the IOI floor (0.42 at 1000) lies inside the OV turn's plateau, "same window" by the earliest tie. **X19h′** (your pick): flipping the 17 copying heads, or 17 floor-selected heads, fully attractive at 3000–5000 reads **"inside"** both nulls (N2 not size-matched; post hoc, size-matched, the floor set lowers IOI at 4000); at recovery the co-location stays a co-location (`status-C.md` "X19h on one page", "X19h′ on one page", "X19g″ on one page"). **X19a⁗** (your pick; Blocked 251 (a)): the turned heads' span at 1000 **"reaches 50"** (10/10 seeds), fading smoothly to ≈ 0.5 by PCs 51–100: X19c's k is of order 100, not small (`status-C.md` "X19a⁗ on one page"). **X19g‴** (your pick): `L7H8` does not part identical tokens (R ≤ 0.006; `status-C.md` "X19g‴ on one page"). **Order beside**: the 1000 floor is symmetric; the 2000 floor is BABA's (0.35 vs ABBA 0.54). Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
+| Next | Your 15:46 picks are all done. Yours: X19h″, X3s, X3t (`EXTENDED_STATE.md` §1); Blocked 251 (b), (c) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
