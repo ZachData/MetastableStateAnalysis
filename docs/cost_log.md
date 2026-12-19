@@ -846,3 +846,5 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 - The 13:55 row (21.5M, 2.2× the 9.8M median): two units with GPU runs watched in-session (X1c ≈ 3.5 h, X19a‴), plus a round-4 review fork (2.4M) and its post hoc size check.
 | 2026-12-19 | X19g″ (L7H8: duplicate-token head); before /challenge-pr · subagents: web-fetch haiku-5-5 350k | 72 | 200k | 9.8M | 45k | #489 |
 | 2026-12-19 | X19g″ + /challenge-pr round 1 answered (repeated-bigram beside) (supersedes the row above) · subagents: general-purpose opus-5-5 1.2M, web-fetch haiku-5-5 350k | 89 | 225k | 13.4M | 49k | #489 |
+| 2026-12-19 | + lint rule 14, X19h (same window); before /challenge-pr round 2 (supersedes the rows above) · subagents: general-purpose opus-5-5 1.2M, web-fetch haiku-5-5 350k | 131 | 294k | 24.5M | 57k | #489 |
+- The 12-19 15:04 row (24.5M, 2.5× the 9.8M median): three units (X19g″ with a post hoc beside, lint rule 14, X19h) and a review round in one session, by the user's "minimum of 10hrs"; context grows with each unit (LESSONS 9).
