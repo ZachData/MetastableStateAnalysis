@@ -1,8 +1,10 @@
 # X19a⁗ — how far the turned heads' span reaches (design)
 
-**Opened 2026-12-19 16:14** on the user's 15:46 pick "Blocked 251 (a) span reach" (`docs/state_log.md` "Decided
+**Opened 2026-12-19, frozen at 16:13:02 (`6e13a66c`)** <!-- time: ok --> on the user's 15:46 pick "Blocked 251 (a) span reach" (`docs/state_log.md` "Decided
 2026-12-19 15:46"); X19a‴'s Parked (i). Tier 1, unregistered. **Frozen before any output** (this file's first commit).
 Budget: 1 unit (CPU ≈ 1 h; the directions are on disk); exit: the reading across seeds, or a gate refusal.
+
+**Closed 2026-12-19 at its budget: "reaches 50"** on 10 of 10 seeds, fading smoothly (`status-C.md` "X19a⁗ on one page").
 
 ## The question
 

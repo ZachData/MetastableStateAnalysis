@@ -631,6 +631,9 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   written beside a commit hash must match git's committer time (committed: the same minute; pushed: 0–5 min after).
   It checks only times written next to a hash (8 in the repo when built, all matching); "the decisions were stamped
   09:40" with no hash on the line is still the rule above's, not the lint's.
+  **Again 2026-12-19 (X19a⁗):** the design was written "Opened 2026-12-19 16:14" from no clock; its freeze commit
+  `6e13a66c` is 16:13:02, so the written opening came after the freeze. No hash on the line, so rule 14 could not
+  see it. Corrected to the commit's time at the close. The rule stands: read `date` in the same call.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files

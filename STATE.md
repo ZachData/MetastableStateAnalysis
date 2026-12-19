@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-19 16:00 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, lint rule 14, X19h closed; your answers of 15:43/15:46; **X19h′ closed: "inside" for both sets**). **Overwrite this line.**
+**Last updated:** 2026-12-19 16:21 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, lint rule 14, X19h, X19h′ closed; **X19a⁗ closed: the span "reaches 50", fading smoothly**). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (16:00). **Closed 12-19:** X19g″, lint rule 14, X19h, **X19h′** (below). **Closed 12-18:** X1c, X19a‴, S4′, X21. Older: `docs/state_log.md` "Active row, moved 2026-12-17 14:54" |
-| Read 12-19 | **X19g″**: `L7H8` is a repeated-bigram head. **X19h** (opening confirmed 15:43): the IOI floor (0.42 at 1000) lies inside the OV turn's plateau, "same window" by the earliest tie. **X19h′** (your pick): flipping the 17 copying heads, or 17 floor-selected heads, fully attractive at 3000–5000 reads **"inside"** both nulls (N2 not size-matched; post hoc, size-matched, the floor set lowers IOI at 4000); at recovery the co-location stays a co-location (`status-C.md` "X19h on one page", "X19h′ on one page", "X19g″ on one page"). Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
-| Next | **Your 15:46 picks, in order:** Blocked 251 (a) span reach; X19g‴ (`L7H8` and parting; lifts C5's stop for that unit); ABBA/BABA beside on X19h. Then yours: X19h″, X3s, X3t (`EXTENDED_STATE.md` §1) |
+| Active | Nothing running (16:21). **Closed 12-19:** X19g″, lint rule 14, X19h, **X19h′**, **X19a⁗** (below). **Closed 12-18:** X1c, X19a‴, S4′, X21. Older: `docs/state_log.md` "Active row, moved 2026-12-17 14:54" |
+| Read 12-19 | **X19g″**: `L7H8` is a repeated-bigram head. **X19h** (opening confirmed 15:43): the IOI floor (0.42 at 1000) lies inside the OV turn's plateau, "same window" by the earliest tie. **X19h′** (your pick): flipping the 17 copying heads, or 17 floor-selected heads, fully attractive at 3000–5000 reads **"inside"** both nulls (N2 not size-matched; post hoc, size-matched, the floor set lowers IOI at 4000); at recovery the co-location stays a co-location (`status-C.md` "X19h on one page", "X19h′ on one page", "X19g″ on one page"). **X19a⁗** (your pick; Blocked 251 (a)): the turned heads' span at 1000 **"reaches 50"** (10/10 seeds), fading smoothly to ≈ 0.5 by PCs 51–100: X19c's k is of order 100, not small (`status-C.md` "X19a⁗ on one page"). Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
+| Next | **Your 15:46 picks, remaining:** X19g‴ (`L7H8` and parting; lifts C5's stop for that unit); ABBA/BABA beside on X19h. Then yours: X19h″, X3s, X3t (`EXTENDED_STATE.md` §1) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -35,7 +35,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
-- 251. **After X1c and X19a‴:** (a) span reach **taken on your 15:46 pick**; (b) (s3h) m against v on H; (c) a fifth state; X19a‴'s freeze and X19h's opening **confirmed** (15:46, 15:43). Full text: `state_log.md` "Moved 2026-12-19 16:00".
+- 251. **After X1c and X19a‴:** (a) span reach **taken on your 15:46 pick, closed: "reaches 50"**; (b) (s3h) m against v on H; (c) a fifth state; X19a‴'s freeze and X19h's opening **confirmed** (15:46, 15:43). Full text: `state_log.md` "Moved 2026-12-19 16:00".
 - 232. **After C8′ (s3v):** (d), (a), X6b, d, e **confirmed** (your 15:46 answer); (b) read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
