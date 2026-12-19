@@ -91,7 +91,7 @@ comparison is underpowered, by the preflight).
 
 ## Addendum, post hoc beside: the order split (the user's 15:46 pick; fixed before its output)
 
-Description only; no label, no rule, and X19h's reading does not move. On the stored per-prompt ld at every one of the
+Description only; no label, no rule, and X19h's reading does not move. *(#489 round 4: the 2000 split itself was already on record (`reading.json`, the Parked line) when this was fixed; the per-step split was not.)* On the stored per-prompt ld at every one of the
 16 cells (`ioi/step<s>.json`), split the 400 prompts by order (ABBA: IO first in the pair, 200; BABA, 200): accuracy and
 mean ld per order, and the difference ABBA − BABA in accuracy with a 95 % bootstrap CI (2000 resamples within each order,
 seed 19126). Beside it, the same split per template (8 × 2 cells of 25) at the floor (1000, 2000) only. Code

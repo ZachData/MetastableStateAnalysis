@@ -2847,6 +2847,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   size-matched: random heads are more repulsive than the copying set from 3000 (X19h's own result), so their flip
   edits 1.4–2× more, and the write-up read "N2 lowers it as much" as "the layers', not the set's" (#489 round 3).
   Rule: **a null that changes which heads are edited matches the edit's size, or the design says why it cannot.**
+- 2026-12-19 (X19h's order beside, #489 round 4): **a split read as "one side's" when the average is the quantity.**
+  "The 2000 floor is BABA's" read accuracy per order; overall accuracy is their mean, and the shared part of the
+  logit difference was as low at 2000 as at 1000, so both orders shared the floor and an order preference rode on it.
+  The addendum also called itself fixed "before its output", though the 2000 split was already on record. Rule:
+  **a by-group split reports the shared part (the mean) and the group part (half the difference) before naming a
+  group; "fixed before output" names what was already on record.**
 
 ## 7. Literature found after the construction was built
 
