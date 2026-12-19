@@ -869,3 +869,7 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 - 245, 246 decided by you 12-18 06:32 in session: **245 (b)** a temperature-scaled P plant from S4′'s reserve unit (U3b); **246 frozen as proposed** (X20g runs; X20f recorded "refused"). Texts: `state_log.md` "Decided 2026-12-18 06:32".
 - 247, 248 decided by you 12-18 ~08:05 in session: **247 (c)** a graded plant as a new unit (U3c; proposal first, see Next); **248 (a)** X20g refused on calibration for V, the parting kept; C10 U3/U4's V labels re-checked from records. Texts: `state_log.md` "Decided 2026-12-18 08:05".
 - 249 decided by you 12-18 09:13: **(b)** split C by source (U3c, frozen; `design-S4p.md` "U3c"). Text: `state_log.md` "Decided 2026-12-18 09:13".
+
+## Moved 2026-12-19 14:31 (STATE byte cap; Read 12-18 row, verbatim)
+
+| Read 12-18 | **X1c, C8′ (s3h)** (250, frozen by you): a third rebuilt Adam state **"keeps"** (S 3.17 = 0.63 of E's, robust); its carried-direction cosine (0.37, written before the arms) predicted [0.46, 0.97]: **"rank broken"**; neither closeness measure orders the four states (`status-C.md` "C8′ (s3h)"). **X19a‴** (opened by you): the turned heads' profile over PCs 1–10 is a **uniform span**, 10 of 10 seeds of 410m at 1000 (λ 0.00–0.09 by cosine; beside, the against-strength sits 0.09–0.22 toward the variance plant; `status-C.md` "X19a‴ on one page"). Earlier 12-18 reads (X3g, smoke, S4′ U3–U3c, X21): `state_log.md` "Moved 2026-12-18 13:40" |

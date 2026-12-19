@@ -5,6 +5,8 @@ row X19g″ (X19g′ Parked (i); its "Blocked on" column reads "a new unit", no 
 its own budget**, not more units of X19 or X19′ (both closed at their budgets). **Frozen at its first commit, before
 any output** (the pass, the gate and the read come after it). Tier 1, exploratory, unregistered.
 **Budget: 1 unit.** Exit: the reading below at 8000, or the gate refuses it, or a known answer fails.
+**Closed 2026-12-19 at its budget: "neither (attends: dup)"**, a duplicate-token head; the positive control stays
+under the placed bar (`status-C.md` "X19g″ on one page"; `LESSONS.md` 6, 2026-12-19).
 
 ## The question
 

@@ -2812,6 +2812,16 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   name.** The same day U3c's proposal (249) repeated (1) for a C_emb plant; caught at the freeze, before output, by
   asking "what would make it fail".
 
+- 2026-12-19 (X19g″, `design-X19g2.md`): **a bar placed against all-or-nothing plants, with a positive control on
+  hand and unread.** The suppression bar S− ≥ 0.25 was checked only against plants at S− = 1 and 0; the design named an
+  external positive control (`L12H12`, arXiv 2610.04119) and quoted it "beside". On output the control sits at
+  S− 0.056–0.092 from 8000 on (400× chance, the most suppressive of 20 heads) and reads "neither" at every step, so
+  the rule cannot call the one known suppressor in the model. The target's own numbers (S− ≤ 0.0007) carry the
+  reading, not the bar. The attention plants (all mass on one class) also pass by construction, the 12-18 pattern.
+  Rule: **when a positive control exists, read it once before the freeze, on the real inputs, and place the bar
+  against it**; reading a control is not reading the target. A bar that the control misses is a refusal shape, not
+  a placement.
+
 ## 7. Literature found after the construction was built
 
 **Instances.** §3.22's self-repair framing turned out to be CoAx (published
