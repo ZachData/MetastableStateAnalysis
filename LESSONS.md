@@ -2816,7 +2816,10 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   hand and unread.** The suppression bar S− ≥ 0.25 was checked only against plants at S− = 1 and 0; the design named an
   external positive control (`L12H12`, arXiv 2610.04119) and quoted it "beside". On output the control sits at
   S− 0.056–0.092 from 8000 on (400× chance, the most suppressive of 20 heads) and reads "neither" at every step, so
-  the rule cannot call the one known suppressor in the model. The target's own numbers (S− ≤ 0.0007) carry the
+  the rule cannot call the one known suppressor in the model; nor the in-design induction heads (`L8H6`, `L7H1`:
+  S+ 0.07–0.20, median own-id rank 48–49 k of 50 k), so all 140 head-steps read "neither" (`/challenge-pr` on #489
+  finding 1, which the first version of this entry missed). The same review found the probe could not tell a
+  duplicate-token head from a prefix-matcher (a verbatim repeat matches both); a shuffled probe showed the latter. The target's own numbers (S− ≤ 0.0007) carry the
   reading, not the bar. The attention plants (all mass on one class) also pass by construction, the 12-18 pattern.
   Rule: **when a positive control exists, read it once before the freeze, on the real inputs, and place the bar
   against it**; reading a control is not reading the target. A bar that the control misses is a refusal shape, not
