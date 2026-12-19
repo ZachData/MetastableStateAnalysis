@@ -152,10 +152,9 @@ and stay in `STATE.md`.*
 
 ## 6 · Notes and ideas that are not yet rows
 
-- A lint for written times (#487 review 1; LESSONS 1, 12-16 and 12-17): a tracked doc's "pushed HH:MM" or
-  "opened HH:MM" for a commit on the branch must match `git log`'s committer time to the minute. The slip recurred
-  on consecutive days despite the rule. Cost: a `tools/lint_repo.py` rule, about an hour. It would turn a reviewer's catch into a
-  check-time error.
+- **Done 2026-12-19: a lint for written times**: `tools/lint_repo.py` rule 14 (`written-commit-time`, tier 0;
+  `LESSONS.md` 1): "committed HH:MM" beside a commit hash must be the commit's minute, "pushed HH:MM" 0–5 min after
+  it. Not covered: "opened" / "read" times, and times with no hash on the line (those stay the written rule's).
 - The ROADMAP's §8 rows are single paragraphs of 1–3 KB each. When an item here is promoted, its row in
   ROADMAP §8 is the place for the design's history; this file keeps only the one-line version.
 - A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not

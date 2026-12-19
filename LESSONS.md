@@ -627,6 +627,10 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   log. The rule above was known and not followed: the times were written from memory while drafting. Rule unchanged;
   **a "pushed / read / opened" time is copied from `git log --date=format:%H:%M:%S` or `stat -c %y` output in the
   same tool call**. A lint that compares written push times against the push log is a candidate (`docs/EXTENDED_STATE.md` §6).
+  **Built 2026-12-19:** `tools/lint_repo.py` rule 14 (`written-commit-time`, tier 0): a "committed / pushed HH:MM"
+  written beside a commit hash must match git's committer time (committed: the same minute; pushed: 0–5 min after).
+  It checks only times written next to a hash (8 in the repo when built, all matching); "the decisions were stamped
+  09:40" with no hash on the line is still the rule above's, not the lint's.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files

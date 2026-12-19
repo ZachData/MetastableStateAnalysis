@@ -974,6 +974,99 @@ def rule_design_preflight(lint: Linter) -> None:
                        "\"No `tools.design_preflight` report\" section saying why")
 
 
+# ---------------------------------------------------------------- rule 14: a written commit time matches git
+
+RULE_14_WHY = """A time written into a tracked doc next to a commit hash ("`0acbb386` ... pushed 09:42:17",
+"committed at 10:58 (`b0edd75`)") is checked against that commit's committer time. Written times were guessed,
+not read off the clock, on 2026-12-16 (three times) and again on 12-17 (five times, every one late by 7-23 min);
+read literally, three put an event after the thing it was meant to precede (LESSONS.md 1). "committed" must equal
+the commit's minute; "pushed" must fall 0-5 min after it (recorded pushes came 1-2 s after their commits; the
+slips were 7-23 min late; a push genuinely delayed is marked). The written time is read in
+the commit's own offset unless it carries `Z` or an explicit +/-HH:MM. A hash git cannot resolve (another repo, a
+rewritten branch) is skipped; so is a line marked `<!-- time: ok -->`."""
+
+_HASH_RE = re.compile(r"`([0-9a-f]{7,40})`")
+_TIME_RE = re.compile(r"\b(committed|pushed)(?: at)?(?: `([0-9a-f]{7,40})`[,;]?)? \(?([0-2]\d):([0-5]\d)"
+                      r"(?::([0-5]\d))?(?:\s*(Z|[+−-]\d{2}:\d{2}))?")
+PUSH_WINDOW_MIN = 5                      # placed: recorded pushes came 1-2 s after their commits; 12-17's slips were 7-23 min
+
+
+def written_commit_times(text: str) -> list[tuple[int, str, str, int, int | None, str | None]]:
+    """(line, hash, verb, minute-of-day, second or None, zone or None) for each written committed/pushed time,
+    paired with the hash written between the verb and the time ("pushed at `abc1234`, 09:42") or else the
+    backticked hash nearest it on the same line."""
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if "<!-- time: ok -->" in line:
+            continue
+        hashes = [(m.start(), m.group(1)) for m in _HASH_RE.finditer(line)]
+        if not hashes:
+            continue
+        for m in _TIME_RE.finditer(line):
+            h = m.group(2) or min(hashes, key=lambda t: abs(t[0] - m.start()))[1]
+            hh, mm = int(m.group(3)), int(m.group(4))
+            ss = int(m.group(5)) if m.group(5) else None
+            zone = m.group(6).replace("−", "-") if m.group(6) else None
+            out.append((n, h, m.group(1), hh * 60 + mm, ss, zone))
+    return out
+
+
+def time_matches(verb: str, written_min: int, written_sec: int | None, actual_sec_of_day: int) -> bool:
+    """`committed`: the written minute is the commit's (or within 60 s when seconds are written); `pushed`: the
+    written time is 0-PUSH_WINDOW_MIN minutes after the commit's minute. Days wrap."""
+    actual_min = actual_sec_of_day // 60
+    if verb == "committed":
+        if written_sec is not None:
+            d = (written_min * 60 + written_sec - actual_sec_of_day + 43200) % 86400 - 43200
+            return abs(d) <= 60
+        return written_min == actual_min
+    d = (written_min - actual_min + 720) % 1440 - 720
+    return 0 <= d <= PUSH_WINDOW_MIN
+
+
+def _commit_clock(h: str, zone: str | None) -> int | None:
+    """The commit's committer time as seconds of day, in ``zone`` (Z, +/-HH:MM) or its own offset; None if git
+    cannot resolve it."""
+    try:
+        out = subprocess.run(["git", "show", "-s", "--format=%ct %cI", h + "^{commit}"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if len(out) != 2:
+        return None
+    ts, iso = int(out[0]), out[1]
+    off = zone if zone else iso[-6:]
+    if off == "Z" or off in ("+00:00", "-00:00"):
+        sec = 0
+    else:
+        sign = -1 if off[0] == "-" else 1
+        sec = sign * (int(off[1:3]) * 3600 + int(off[4:6]) * 60)
+    return (ts + sec) % 86400
+
+
+def rule_written_commit_times(lint: Linter) -> None:
+    tracked = _tracked()
+    files = [p for p in tracked if p.suffix == ".md"] if tracked is not None else list(ROOT.rglob("*.md"))
+    for p in files:
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/", 1)[0] in ("archive", "data") or rel == "LESSONS.md":
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):    # pragma: no cover - defensive
+            continue
+        for line, h, verb, wmin, wsec, zone in written_commit_times(text):
+            actual = _commit_clock(h, zone)
+            if actual is None or time_matches(verb, wmin, wsec, actual):
+                continue
+            a = f"{actual // 3600:02d}:{actual // 60 % 60:02d}:{actual % 60:02d}"
+            lint.error("written-commit-time", p, line,
+                       f"`{h}` {verb} {wmin // 60:02d}:{wmin % 60:02d} but git has it committed at {a} "
+                       f"({'same minute' if verb == 'committed' else f'0-{PUSH_WINDOW_MIN} min after'} expected; "
+                       "LESSONS.md 1). Copy the time from `git log --date=format:%H:%M:%S`, or mark the line "
+                       "`<!-- time: ok -->` with a reason")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -988,6 +1081,7 @@ RULES = [
     ("json-writer",           rule_json_writer,              RULE_11_WHY),
     ("require-text-key",      rule_require_text_keys,        RULE_12_WHY),
     ("design-preflight",      rule_design_preflight,         RULE_13_WHY),
+    ("written-commit-time",   rule_written_commit_times,     RULE_14_WHY),
 ]
 
 
