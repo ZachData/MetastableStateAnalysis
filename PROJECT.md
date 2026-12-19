@@ -3165,6 +3165,26 @@ existed, and its prediction failed.
 
 ---
 
+## 3.151 Track C's X19h closed: 410m's below-chance IOI floor lies inside the OV turn's plateau, a co-location with a published behavioural measure; `L7H8` is a repeated-bigram head (2026-12-19)
+
+**`trackC_writeup/status-C.md` "X19h on one page", "X19g″ on one page"** hold the numbers. Tier 1, description;
+`pythia-410m` seed 0; designs frozen before output (`design-X19h.md`, `design-X19g2.md`). **(X19h)** Dahiya and
+Blondin (arXiv 2610.04119) report that Pythia prefers the repeated name on IOI, below chance, at a floor at step 2000
+on 410M. On our own 400 prompts the floor replicates (accuracy 0.42 [0.37, 0.47] at 1000, 0.44 at 2000), and it lies
+inside the plateau where the median head's OV is fully repulsive (median E2 exactly 0 at 1000–3000). The frozen rule
+reads "same window" by its earliest-tie choice ("apart" by the latest; the turn's date was already on record, so this
+tested the IOI side only). IOI recovers at 3000–5000 while the median head is still at 0. The paper's 17 copying heads
+are less repulsive than random head sets from 3000 on (p ≤ 0.006). E2 is not copying, though: an induction head copies
+at E2 0. Their selection step is also unstated. So this is a co-location of dates, not a mechanism. Their suppressor
+`L12H12` is fully repulsive from 512 to 143000. **(X19g″)** `L7H8`, the member whose repulsive spectrum carried the
+members' late share of copying, matches the current token *with its predecessor* (a repeated-bigram head: 0.46–0.48
+of its text attention against 0.08–0.11 for the same token after another one). Its direct write is neutral on the
+token's logit, and it stays repulsive to 143000. Why project-wide: it gives the OV turn its first behavioural face measured
+by an independent group, an H4 candidate for X19 ("why the turn"). The causal test (flip the copying heads back at
+3000–5000, read IOI) is EXTENDED_STATE X19h′, the user's. Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
+
+---
+
 ## 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against PCs 1–10 and sampled tokens alike, not one direction (2026-12-17)
 
 **`trackC_writeup/status-C.md` "X19′ on one page"** holds the numbers. Tier 1, description; `pythia-410m` and
