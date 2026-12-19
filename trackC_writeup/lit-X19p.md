@@ -16,3 +16,15 @@ principal component; negative OV eigenvalues and suppression heads.
 **Not found:** a measurement of the OV map's departure from normality, or of its symmetric part's sign, over
 training; a test of whether repulsive heads target the top principal direction beyond other data directions. So
 X19a′ and X19a″ do not repeat a known result as far as these abstracts show. Ledger line: `docs/lit_ledger.md`.
+
+## X19g″ addendum (2026-12-19, before `design-X19g2.md` froze)
+
+Two web searches (standard mode: copy suppression / anti-induction in Pythia; anti-induction heads), and one paper's
+HTML read through a fetch agent, which quoted the head labels and step numbers below verbatim on a second pass. Mark [H].
+
+| source | what it does | bears on |
+|---|---|---|
+| Dahiya and Blondin, arXiv 2610.04119 [H] (Oct 2026, EMNLP Findings), "Copying Before Suppression: What Drives a Below-Chance Dip During Language Model Training?" | on IOI, Pythia 160M/410M/1B prefer the repeated name below chance at a floor ("step 2000 for the released 160M and 410M models", 1000 at 1B) while a frozen set of copying heads (17 of 384 at 410M, App. D.1) leads; recovery comes as a suppressing head engages: "L12H12 at 410M" (attention to S2 0.336, direct projection −2.105 at maturity; "at step 3000 they are 0.722 and −0.246"). No OV spectra | X19g″'s **positive control** (`L12H12`); the floor sits in the OV turn's window (1000–2000): a co-location worth one row (`EXTENDED_STATE.md` §6), not tested. Of the 7d members only `L11H14` is in their copying set |
+| McDougall et al., arXiv 2310.04625 [S] (again) | its appendix links copy suppression to Olsson et al.'s anti-induction ("anti-copying prefix search") heads; L10H7 scores highest on both | X19g″'s rule orders "copy suppression" before "anti-induction" for this reason |
+
+**Not found:** a training-time census of anti-induction or copy-suppression heads in Pythia-410m that names `L7H8`.

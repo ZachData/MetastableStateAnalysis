@@ -78,7 +78,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X19f | **Done 2026-12-17 as read on 240 (a): "not linked at 256"**: every state's step pushes toward the turn ((f1), and (f2) r 0.74 with where heads turn), but 288's excess-removing m pushes further than A0's own ((f3) "the other way") | whether the optimizer-artifact rival (H2) and the turn are one event | CPU, minutes | — | `status-C.md` "X19f" |
 | X19g | **Done 2026-12-16: "after"**: the members' specific share of copying peaks at 8000 (−2.9 %, three of four members above E2 0.5) and is gone by 16000 ("survives"), after their median E2 passed 0.25 at 4000 | | | | `status-C.md` "X19g on one page" |
 | X19g′ | **Done 2026-12-17 (X19′)**: "one head's": the 8000 share is `L7H8`'s (−3.2 %, joint −2.9 %; the four add up), the member that never turns back; `L8H6` adds at 4000 | | | | `status-C.md` "X19g′ on one page" |
-| X19g″ | **`L7H8` alone** (X19g′ Parked (i)): its attention pattern and OV readout at 4000–143000 (copy suppression beside the induction head?) | "the members' share" as a named function | ≈ 10 GPU-min | a new unit | `status-C.md` "X19g′ on one page" |
+| X19g″ | **Opened 2026-12-19 (`design-X19g2.md`, frozen before output): `L7H8` alone** (X19g′ Parked (i)): its attention pattern and OV readout at 1000–143000 (copy suppression beside the induction head?); positive control `L12H12` (arXiv 2610.04119) | "the members' share" as a named function | ≈ 10 GPU-min | — | `design-X19g2.md` |
 
 **X20 · The rotational (antisymmetric) part of OV** (the user's 2026-12-17 question, added on their word: "test them whenever we're free next"). Per head M = O_h V_h = S + A, with S = (M + Mᵀ)/2 and A = (M − Mᵀ)/2. Every Track C statistic reads S. E2 classes eigenvalues by the sign of Re λ (|Im λ| is only a weight); E2_sym is S's; ρ's numerator is tr S, with A only in the norm; X19f's g = dρ is likewise; C10 U3's flip holds |Im λ| fixed. Phase 2b's one rotation test was withdrawn as a Gram-invariance identity (`p2b_imaginary/math-2b.md` §3); its §3.4 tests never ran; Phase 7 writes `rotational_channel: "absent"` (P6-R2 waits on `p7_io.rotational_channel_from_blocks`); the φ question (`p6_subspace/lit-6.md` §4.1, `p8_scale_ladder/design-8.md`) is unanswered. **Order: X20a first (CPU, weights only; it can run beside a GPU unit), then X20b–c, X20d once the GPU is free; X20e needs X20a's sympy check.** It opens as a thread with a design page (design-X20, not yet written: an exit condition, a unit budget, a calibration gate on a planted rotation and a planted null) before any output.
 
@@ -161,6 +161,11 @@ and stay in `STATE.md`.*
   line must find X in this file or the ROADMAP.) *Surveyed 2026-12-17: 183 "carried to" pointers in status and handoff
   files, with free-form targets (a unit, a phase, "the user", a section, "the close-out"); a rule would mostly misfire
   until pointers take a fixed form (e.g. "carried to EXTENDED_STATE X19a‴"). Not built; the form is a convention choice.*
+- **The IOI floor and the OV turn share a window** (scan 2026-12-19, `lit-X19p.md` X19g″ addendum): Dahiya and Blondin
+  (arXiv 2610.04119) put 410M's below-chance IOI floor at step 2000, with copying heads leading and the suppressor
+  `L12H12` engaging by 3000; the OV turn's floor is 1000–2000. Whether the repulsive turn and their copying-before-
+  suppression imbalance are one event: untested. Cost: their IOI set on our checkpoints plus C10 U1's E2 per head,
+  ≈ 1 GPU-h. Could change X19's hypothesis list (an H4: the turn as the copy/suppress imbalance's weight-space face).
 - **Done 2026-12-17: a mechanical `require=` check**: `tools/lint_repo.py` rule 12 (`require-text-key`, tier 0; `LESSONS.md` 2).
 - **Done 2026-12-17: a preflight-section check**: `tools/lint_repo.py` rule 13 (`design-preflight`, tier 0; `LESSONS.md` 6):
   a design saying "frozen" must mention `design_preflight`; the 39 frozen before it without one are listed, and the list only shrinks.
