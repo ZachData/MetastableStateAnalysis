@@ -844,3 +844,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-18 | #488 after /clear (11:00–13:55; transcript `f8626458`): X1c frozen (250) and read (keeps, rank broken); X19a‴ designed, run, read (uniform span, 10 seeds); before /challenge-pr | 98 | 236k | 15.6M | 53k | #488 |
 | 2026-12-18 | #488 after /clear to 13:55: + /challenge-pr round 4 answered (X19a‴ write-size beside) (supersedes the row above) · subagents: general-purpose opus-5-5 2.4M | 121 | 272k | 21.5M | 63k | #488 |
 - The 13:55 row (21.5M, 2.2× the 9.8M median): two units with GPU runs watched in-session (X1c ≈ 3.5 h, X19a‴), plus a round-4 review fork (2.4M) and its post hoc size check.
+| 2026-12-19 | X19g″ (L7H8: duplicate-token head); before /challenge-pr · subagents: web-fetch haiku-5-5 350k | 72 | 200k | 9.8M | 45k | #489 |

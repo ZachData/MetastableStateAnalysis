@@ -113,3 +113,38 @@ def test_heads_cover_layer_and_control():
     assert x.TARGET in x.HEADS and x.CONTROL in x.HEADS
     assert sum(h.startswith("L7H") for h in x.HEADS) == 16
     assert x.parse("L12H12") == (12, 12)
+
+
+def test_probe_dup_position_is_the_earlier_copy():
+    """#489 finding 4: the dup class reads i − 96, the same id's first occurrence on S2's [s, s] probe."""
+    n = 2 * x.P_REP
+    A = np.zeros((n, n))
+    A[:x.P_REP + 1, 0] = 1.0
+    for i in range(x.P_REP + 1, n):
+        A[i, i - x.P_REP] = 1.0
+    c = x.probe_classes(A)
+    assert c["dup"] == pytest.approx(1.0) and x.att_class(c) == "dup"
+
+
+def test_dup_beside_separates_token_from_context():
+    from trackC_writeup import x19g2_dup as d
+    base = np.arange(2 * 10).reshape(2, 10) + 100
+    sp, perms = d.shuffled_probe(base, seed=0)
+    rep = 5
+    assert (np.sort(sp[:, rep:], axis=1) == np.sort(sp[:, :rep], axis=1)).all()
+    p = perms[0]
+    A = np.zeros((10, 10))
+    for k in range(1, rep):
+        A[rep + k, p[k]] = 1.0                       # a pure token-matcher
+    dup, ctx, n = d.shuffled_masses(A, p)
+    assert dup == pytest.approx(1.0) and d.label(dup, ctx) == "token"
+    B = np.zeros((10, 10))
+    for k in range(1, rep):
+        B[rep + k, p[k - 1] + 1] = 1.0               # a pure context-matcher (induction-like)
+    dup, ctx, _ = d.shuffled_masses(B, p)
+    assert ctx > 0.5 and d.label(dup, ctx) == "context"
+    ids = np.array([9, 1, 2, 3, 2, 4, 2])
+    T = np.zeros((7, 7))
+    T[6, 2] = 1.0                                    # id 2 at 2 follows 1; destination 6's id 2 follows 4
+    m = d.text_masses(T, ids)
+    assert m["diff_pred"] > 0 and m["n_diff"] >= 1
