@@ -49,3 +49,13 @@ def test_set_statistic_null_and_plant():
 def test_heads_parse():
     assert x.head_index("L0H0") == 0 and x.head_index("L12H12") == 12 * 16 + 12
     assert len(x.COPYING) == 17 and x.SUPPRESSOR not in x.COPYING
+
+
+def test_rule_on_a_tied_plateau_takes_the_earliest():
+    """#489 round 2: the shape that occurred, a 1000–3000 plateau at 0; the frozen rule takes the earliest tie, and
+    the latest tie would read "apart" (recorded in `status-C.md` "X19h on one page")."""
+    acc = {512: (0.46, 0.41, 0.51), 1000: (0.42, 0.37, 0.47), 2000: (0.44, 0.39, 0.49), 3000: (0.72, 0.68, 0.77)}
+    med = {512: 0.09, 1000: 0.0, 2000: 0.0, 3000: 0.0}
+    assert x.floor_step(med) == 1000
+    assert x.rule(acc, med)["reading"] == "same window"
+    assert x.colocation(1000, 3000) == "apart"

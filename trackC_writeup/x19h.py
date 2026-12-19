@@ -240,7 +240,10 @@ def run_e2(out: Path) -> None:
 
 
 def load_e2(out: Path, step: int) -> np.ndarray:
+    """One cell's E2, refused unless written by this measurement (`/challenge-pr` on #489 round 2)."""
     rec = json.loads((out / "e2" / f"step{step}.json").read_text())
+    if rec.get("meas") != meas_sha() or rec.get("step") != step:
+        raise X19hError(f"e2 step {step}: written by another measurement ({rec.get('meas')}) or step")
     return np.ravel(rec["e2"])
 
 

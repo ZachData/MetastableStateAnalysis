@@ -2828,6 +2828,13 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   Rule: **when a positive control exists, read it once before the freeze, on the real inputs, and place the bar
   against it**; reading a control is not reading the target. A bar that the control misses is a refusal shape, not
   a placement.
+- 2026-12-19 (X19h, `/challenge-pr` round 2 on #489): **a date rule whose one side was on record, and a tie on a
+  plateau.** The OV turn's floor was already dated by C10 U1's records (median E2 0 from 1000), so the frozen rule
+  could read "apart" only if IOI's floor fell elsewhere; and the floor is a plateau (exactly 0.0 at 1000–3000), so the
+  frozen "earliest tie" chose the label (the latest tie reads "apart"). The PR then called the label "robust to the
+  tie-break", which it is not. Rules: **a statistic already fixed by records on disk is named as such in the design
+  (the test is then of the other side only); a rule that takes an argmin states what it does on a plateau and is
+  tested on that shape before the freeze.**
 
 ## 7. Literature found after the construction was built
 
