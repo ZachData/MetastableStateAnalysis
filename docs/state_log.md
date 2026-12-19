@@ -877,3 +877,15 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 ## Moved 2026-12-19 15:00 (STATE byte cap; Read 12-19 row's X19g″ text, verbatim)
 
 **X19g″** (an open §1 row, no decision; `design-X19g2.md`): `L7H8` reads **"neither (attends: dup)"** at 8000; its probe mass on i − 96 is 0.92–0.95 from 4000 (0.38 at 2000, 0.02 at 1000), but a shuffled probe and the text split (post hoc, #489 round 1) show it matches the token **with its predecessor**: a **repeated-bigram head**, not a duplicate-token head. Its direct write is neutral on its token's logit (median rank ≈ chance). The rule's OV bar misses every known head (copiers and the suppressor `L12H12`; LESSONS 6). `status-C.md` "X19g″ on one page".
+
+## Decided 2026-12-19 15:43 (the user's answers in session, to two questions asked 15:21)
+
+- "Which should I run next in this 10-hour session?" → **"X19h′ causal flip (Recommended)"**: flip the 17 copying heads' repulsive eigenvalues back at 3000–5000 (C10 U3's arm) and read IOI accuracy, with a head set selected at the floor beside the paper's; a design frozen before output.
+- "Do you confirm that opening [of X19h], so its frozen label stands, or should its label be treated as description?" → **"Confirm the opening"**: X19h's design counts as frozen; "same window" stands as its reading, with the tie caveat.
+
+## Decided 2026-12-19 15:46 (the user's answers in session, a batch asked before their absence)
+
+- X19h′'s nulls → **"Both nulls (Recommended)"**: 20 size-matched random edits on the same 17 heads (U3's ctl) and the flip on 20 random 17-head sets; steps 3000, 4000, 5000 read, 2000 beside.
+- X19h′'s floor set → **"Direct logit at 2000 (Recommended)"**: the 17 heads whose direct write at END most favours S over IO on our IOI set at 2000.
+- After X19h′ (multi-select) → **"Blocked 251 (a) span reach", "X19g‴: L7H8 and parting", "ABBA/BABA beside on X19h"** (X19g‴ lifts C5's written stop for that one unit only).
+- Old confirmations → **"Confirm both (Recommended)"**: X19a‴'s freeze stands; Blocked 232's items taken on "continue" ((s3d), (s3f), (s3g), (s3p)–(s3r)) are confirmed.
