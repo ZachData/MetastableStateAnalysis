@@ -852,3 +852,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-19 | X19h′ (flip the copying heads at 3000–5000; inside) · subagents: general-purpose opus-5-5 2.7M, web-fetch haiku-5-5 623k | 196 | 366k | 40.1M | 91k | #489 |
 | 2026-12-19 | X19a⁗ (span reach; reaches 50) + #489 round 3 · subagents: general-purpose opus-5-5 4.1M, web-fetch haiku-5-5 623k | 225 | 366k | 45.3M | 106k | #489 |
 - 2026-12-19: the X19h′ (40.1M) and X19a⁗ rows are cumulative over one 10-hour session holding five units and three review rounds (your "minimum of 10hrs"), not one unit's cost.
+| 2026-12-19 | X19g‴ (L7H8 and parting; not L7H8's) · subagents: general-purpose opus-5-5 4.1M, web-fetch haiku-5-5 623k | 238 | 366k | 48.4M | 114k | #489 |

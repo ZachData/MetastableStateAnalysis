@@ -5,6 +5,8 @@ one unit only** (`docs/state_log.md` "Decided 2026-12-19 15:46"); X19g″ Parked
 **Frozen before any output** (this file's first commit). Budget: 1 unit (≈ 10 GPU-min); exit: the reading, or a known
 answer refusing.
 
+**Closed 2026-12-19 at its budget: "not `L7H8`'s"** at all three steps (`status-C.md` "X19g‴ on one page").
+
 ## The question
 
 X19g″ found `L7H8` (410m seed 0) to be a repeated-bigram head: at a token's later occurrence it attends to the earlier
