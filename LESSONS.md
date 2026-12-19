@@ -2840,7 +2840,10 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   logits (the top one a paper head), against mean ld 0.77–2.18 at the read steps, so "floor-selected" barely selects.
   The selection runs before any scored output, so its scores could have been read and a strength floor placed
   before the freeze. Rule: **a design that selects a set by a score states a minimum for the score (or a rank
-  test of the selection against random sets) and the selection pass is read before the freeze.**
+  test of the selection against random sets) and the selection pass is read before the freeze.** The same design's second null (the flip on other heads) was not
+  size-matched: random heads are more repulsive than the copying set from 3000 (X19h's own result), so their flip
+  edits 1.4–2× more, and the write-up read "N2 lowers it as much" as "the layers', not the set's" (#489 round 3).
+  Rule: **a null that changes which heads are edited matches the edit's size, or the design says why it cannot.**
 
 ## 7. Literature found after the construction was built
 

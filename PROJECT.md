@@ -3165,7 +3165,7 @@ existed, and its prediction failed.
 
 ---
 
-## 3.151 Track C's X19h and X19h′ closed: 410m's below-chance IOI floor lies inside the OV turn's plateau, a co-location with a published behavioural measure that a flip of the copying heads does not connect; `L7H8` is a repeated-bigram head (2026-12-19)
+## 3.151 Track C's X19h and X19h′ closed: 410m's below-chance IOI floor lies inside the OV turn's plateau, a co-location with a published behavioural measure that a flip of the copying heads at recovery does not connect; `L7H8` is a repeated-bigram head (2026-12-19)
 
 **`trackC_writeup/status-C.md` "X19h on one page", "X19g″ on one page"** hold the numbers. Tier 1, description;
 `pythia-410m` seed 0; designs frozen before output (`design-X19h.md`, `design-X19g2.md`). **(X19h)** Dahiya and
@@ -3182,7 +3182,8 @@ of its text attention against 0.08–0.11 for the same token after another one).
 token's logit, and it stays repulsive to 143000. Why project-wide: it gives the OV turn its first behavioural face measured
 by an independent group, an H4 candidate for X19 ("why the turn"). **(X19h′, same day)** The causal test, flipping the copying heads (or 17 heads selected
 at the floor) fully attractive at 3000–5000, reads "inside" both nulls (same-size random edits; the flip on other
-same-layer heads): the co-location is not shown to be a mechanism. Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
+same-layer heads, which edits 1.4–2× more): at recovery, the co-location is not shown to be a mechanism. Post hoc, against
+a size-matched second null, the floor-selected set's flip lowers IOI at 4000 (one cell of six); the floor (1000–2000) was not tested. Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
 
 ---
 

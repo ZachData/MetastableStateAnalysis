@@ -42,3 +42,16 @@ def test_set_reading():
 
 def test_by_length_groups_without_padding():
     assert m.by_length([5, 7, 5, 6, 7]) == [[0, 2], [1, 4], [3]]
+
+
+def test_scaled_cores_scale_the_summed_edit():
+    from trackC_writeup.x19hp_n2s import scaled_cores
+    rng = np.random.default_rng(0)
+    frames = [[{"K": rng.normal(size=(4, 4))} for _ in range(2)]]
+    arms = {(0, h): {"Kp": frames[0][h]["K"] + rng.normal(size=(4, 4))} for h in range(2)}
+    _, full = scaled_cores(frames, arms, {(0, 0), (0, 1)}, 1.0)
+    cores, half = scaled_cores(frames, arms, {(0, 0), (0, 1)}, 0.5)
+    assert abs(half - 0.5 * full) < 1e-12
+    _, one = scaled_cores(frames, arms, {(0, 1)}, 1.0)
+    assert np.array_equal(scaled_cores(frames, arms, {(0, 1)}, 1.0)[0][0][0], frames[0][0]["K"])
+    assert one < full

@@ -35,7 +35,7 @@ All under S2's hook (`trackS_subspace.s2.Hook`, every head's V path written in i
   on the set's 17 heads; every other head at base.
 - **N1, same heads, random edit** (20 draws): `kind="ctl"` on the same 17 heads, an edit of the same two norms in the
   same span (U3's control; its norms are known answer (iv)).
-- **N2, same flip, other heads** (20 draws): t on 17 heads drawn per draw within the set's own layers (one head of
+- **N2, same flip, other heads** (20 draws; *not size-matched: its edits are 1.4–2× the flip's, #489 round 3 finding 1; a size-matched N2 is a post hoc beside, `status-C.md` "X19h′ on one page"*): t on 17 heads drawn per draw within the set's own layers (one head of
   each member's layer, outside the set, without replacement; `seed_for("x19hp-rnd", set, i)`); the same draws at
   every step.
 
@@ -45,7 +45,7 @@ Per config, on the 400 read prompts: ld = logit(IO) − logit(S) at END, and **�
 with base the hooked base cores. Per (step, set):
 
 - **"raises"** if Δ_t is above every one of the 40 null Δs (N1 and N2); **"lowers"** if below every one;
-  otherwise **"inside"**. Under exchangeability each side's false-positive rate is ≤ 1/41 for the pooled draws.
+  otherwise **"inside"**. Under exchangeability each side's false-positive rate is ≤ 1/41 for the pooled draws. *(Corrected after the read, #489 round 3 finding 2: N1 and N2 are different distributions, so the bound is ≤ 1/21 per side, from either null alone; no label changes.)*
 - **The reading per set**, over 3000, 4000, 5000: "raises" if ≥ 2 cells raise and none lowers; "lowers" likewise;
   "inside" if ≥ 2 are inside; otherwise "mixed".
 - "inside" is read as **not separated from the nulls**, never as "no effect": the rule's power is not measured
@@ -67,7 +67,7 @@ as U3's all-head flip did); Δ_t's rank among N1 and N2 separately; the 2000 cel
 
 ## No `tools.design_preflight` report (argued before the freeze)
 
-The rule is a rank against 40 exchangeable draws; its null rate is fixed by construction (≤ 1/41 per side), so
+The rule is a rank against 40 exchangeable draws; its null rate is fixed by construction (≤ 1/41 per side; ≤ 1/21 as corrected, see "The rule"), so
 there is no null band to calibrate. A planted dose would need an edit whose IOI effect is known, and none is: the
 preflight's power would rest on an invented dose. So power is not claimed: "inside" is "not separated", and a
 "raises"/"lowers" stands on the rank alone. This is the omission CLAUDE.md "Calibration gate" asks to argue; the
