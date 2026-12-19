@@ -88,3 +88,11 @@ comparison is underpowered, by the preflight).
 
 `trackC_writeup/x19h.py` (`e2` CPU, `ioi` GPU, `gate`, `read` CPU), tests `tests/test_x19h.py`; records
 `data/trackC/x19h/2026-12-19/` (main tree, untracked).
+
+## Addendum, post hoc beside: the order split (the user's 15:46 pick; fixed before its output)
+
+Description only; no label, no rule, and X19h's reading does not move. On the stored per-prompt ld at every one of the
+16 cells (`ioi/step<s>.json`), split the 400 prompts by order (ABBA: IO first in the pair, 200; BABA, 200): accuracy and
+mean ld per order, and the difference ABBA − BABA in accuracy with a 95 % bootstrap CI (2000 resamples within each order,
+seed 19126). Beside it, the same split per template (8 × 2 cells of 25) at the floor (1000, 2000) only. Code
+`trackC_writeup/x19h_order.py`; record `data/trackC/x19h/2026-12-19/beside_order.json`.
