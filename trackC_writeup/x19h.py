@@ -272,7 +272,7 @@ def preflight(a) -> int:
     del members
     p = Path(a.out) / "preflight_values.json"
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(json.dumps(vals))
+    p.write_text(json.dumps(vals))   # json-writer: tools.design_preflight's input, not a record
     print(p)
     return 0
 

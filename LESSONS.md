@@ -3135,6 +3135,11 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   `git stash store`). The rule existed on the branch but was not in view: a rule in LESSONS does not stop a reflex.
   Same session, lesson 2's 09-24 pipe: `./scripts/check.sh | tail && git commit` committed `ffb7683c` over a
   CLAUDE.md line-cap error (fixed in `a5994640`). Every later commit captured `rc=$?` first.
+- 2026-12-19 (X19h's freeze): **the pipe again**, a third form: `./scripts/check.sh 2>&1 | grep -E '^ERROR'; git fetch
+  && git add … && git commit` printed a `json-writer` error and committed `f0c73a30` anyway (the `;` after the grep;
+  the hazard line in STATE says "never `;`"). Pushed; fixed in the next commit (a `# json-writer:` mark on the
+  preflight tool's input, which is not a record). Earlier commits this session used `check.sh >/dev/null && …`. Rule
+  unchanged: **the commit is gated by `check.sh`'s own exit status; a display pipe is a separate command.**
 
 ## 9. Token cost: reading to orient instead of working
 
