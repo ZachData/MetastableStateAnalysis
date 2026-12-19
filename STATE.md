@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-19 17:39 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, rule 14, X19h, X19h′, X19a⁗, X19g‴, X19h order closed; **C8′ (c) closed: λ_P's F2 peak is one rare token's row; the settled 2–3× is the batch's**). **Overwrite this line.**
+**Last updated:** 2026-12-19 17:39 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, rule 14, X19h, X19h′, X19a⁗, X19g‴, X19h order closed; **C8′ (c) closed: λ_P's F2 peak and the settled 2–3× are few-sequence effects; BP2's 523× is real**). **Overwrite this line.**
 
 ## What this is
 
@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | Nothing running (17:39). **Closed 12-19:** X19g″, lint rule 14, X19h, **X19h′**, **X19a⁗**, **X19g‴**, X19h's order beside, **C8′ (c)** (below). **Closed 12-18:** X1c, X19a‴, S4′, X21. Older: `docs/state_log.md` "Active row, moved 2026-12-17 14:54" |
-| Read 12-19 | X19g″ (`L7H8` a repeated-bigram head); X19h (IOI floor inside the OV turn's plateau, "same window"); X19h′ (flipping the copying heads: "inside"); X19a⁗ (span "reaches 50"); X19g‴ ("not `L7H8`'s"); X19h order (a shared floor plus a flipping order preference); C8′ (c) (F2's λ_P peak is one rare token's row; settled 2–3× minibatch-inflated). Each: `status-C.md` "<unit> on one page"; full row `state_log.md` "Moved 2026-12-19 17:39". Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
+| Read 12-19 | X19g″ (`L7H8` a repeated-bigram head); X19h (IOI floor inside the OV turn's plateau, "same window"); X19h′ (flipping the copying heads: "inside"); X19a⁗ (span "reaches 50"); X19g‴ ("not `L7H8`'s"); X19h order (a shared floor plus a flipping order preference); C8′ (c) (F2's λ_P peak sits on tokens concentrated in one sequence; settled 2–3× is a few-sequences effect). Each: `status-C.md` "<unit> on one page"; full row `state_log.md` "Moved 2026-12-19 17:39". Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
 | Next | Your 15:46 picks are all done. Yours: X19h″, X3s, X3t (`EXTENDED_STATE.md` §1); Blocked 251 (b), (c) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -36,6 +36,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
 - 251. **After X1c and X19a‴:** (a) span reach **taken on your 15:46 pick, closed: "reaches 50"**; (b) (s3h) m against v on H; (c) a fifth state; X19a‴'s freeze and X19h's opening **confirmed** (15:46, 15:43). Full text: `state_log.md` "Moved 2026-12-19 16:00".
+- 252. **C8 (ii), re-ask after C8′ (c)?** (U2's Parked: "whether (ii) is re-asked … with a relative bar or a v floor"). F2's peaks and the settled level are few-sequence effects (another 32 rows: 113×, 3.1–3.7×; 64 rows: 1.6–1.9×); BP2's 523× is real; F2's first crossing (step 4) is 2.2× on 64 rows, still over the 1.18 bar, so a v floor alone would not change U2's label. (a) don't re-ask: P-SCH9 and U2's reading stand, C8′ (c) recorded beside; (b) re-ask (ii) on a many-sequence batch as a new rule (tier 1, ≈ 1 GPU-h). **Recommend (a).**
 - 232. **After C8′ (s3v):** (d), (a), X6b, d, e **confirmed** (your 15:46 answer); (b) read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches

@@ -2843,7 +2843,11 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   logits (the top one a paper head), against mean ld 0.77–2.18 at the read steps, so "floor-selected" barely selects.
   The selection runs before any scored output, so its scores could have been read and a strength floor placed
   before the freeze. Rule: **a design that selects a set by a score states a minimum for the score (or a rank
-  test of the selection against random sets) and the selection pass is read before the freeze.** The same design's second null (the flip on other heads) was not
+  test of the selection against random sets) and the selection pass is read before the freeze.**
+  **Again the same afternoon (C8′ (c), #489 round 5):** the near-zero-v floor (1/100 of the median √v̂) was placed
+  without looking at √v̂'s distribution, though √v̂ is an input, not the outcome. The rows that mattered sat at
+  0.04–0.08×, between the floor and 1×, so the frozen Q1 read "curvature" while the beside found the effect. Rule, as
+  above: **an input's distribution is read before a threshold on it freezes.** The same design's second null (the flip on other heads) was not
   size-matched: random heads are more repulsive than the copying set from 3000 (X19h's own result), so their flip
   edits 1.4–2× more, and the write-up read "N2 lowers it as much" as "the layers', not the set's" (#489 round 3).
   Rule: **a null that changes which heads are edited matches the edit's size, or the design says why it cannot.**
