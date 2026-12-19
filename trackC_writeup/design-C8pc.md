@@ -6,6 +6,8 @@ U2's Parked item (`status-C.md` "C8 unit 2"). Tier 1 at most, description; nothi
 reopened. **Frozen before any output** (this file's first commit). Budget: 1 unit (≈ 1.5 GPU-h); exit: the labels
 below, or a known answer refusing.
 
+**Closed 2026-12-19 at its budget: Q1 "curvature", Q2 "minibatch-inflated"** (`status-C.md` "C8′ (c) on one page").
+
 ## The question
 
 C8 U2 found Adam's preconditioned sharpness λ_P highest at each re-run's start (F2 156× the threshold 38/η at step 20,
