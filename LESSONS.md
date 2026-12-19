@@ -2835,6 +2835,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   tie-break", which it is not. Rules: **a statistic already fixed by records on disk is named as such in the design
   (the test is then of the other side only); a rule that takes an argmin states what it does on a plateau and is
   tested on that shape before the freeze.**
+- 2026-12-19 (X19h′, `design-X19hp.md`): **a selected head set whose selection strength was never looked at.** The
+  floor set was the 17 heads whose direct S − IO write was largest at 2000; those writes turned out to be 0.007–0.068
+  logits (the top one a paper head), against mean ld 0.77–2.18 at the read steps, so "floor-selected" barely selects.
+  The selection runs before any scored output, so its scores could have been read and a strength floor placed
+  before the freeze. Rule: **a design that selects a set by a score states a minimum for the score (or a rank
+  test of the selection against random sets) and the selection pass is read before the freeze.**
 
 ## 7. Literature found after the construction was built
 

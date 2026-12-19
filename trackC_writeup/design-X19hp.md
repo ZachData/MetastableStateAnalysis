@@ -5,6 +5,8 @@ the steps are the user's answers of 15:46 (`docs/state_log.md` "Decided 2026-12-
 unregistered; `pythia-410m` seed 0. **Frozen before any output** (this file's first commit). Budget: 1 unit
 (≈ 1 GPU-h); exit: the four cells' labels, or a gate refusal.
 
+**Closed 2026-12-19 at its budget: "inside" for both sets** (`status-C.md` "X19h′ on one page").
+
 ## The question
 
 X19h found 410m's below-chance IOI floor (1000–2000) inside the plateau where the median head's OV is fully repulsive,

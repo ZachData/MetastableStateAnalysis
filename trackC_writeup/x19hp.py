@@ -277,9 +277,8 @@ def gate(out: Path) -> int:
     ok = res["select_known"]
     for s in STEPS:
         r = load_step(out, s)
-        k = {n: bool(v.get("pass")) for n, v in r["known"].items()}
-        res["steps"][str(s)] = k
-        ok = ok and all(k.values())
+        res["steps"][str(s)] = r["known"]               # the measured values, not only the flags
+        ok = ok and all(bool(v.get("pass")) for v in r["known"].values())
     res["pass"] = bool(ok)
     write_record(out / "gate.json", res, require=(("steps",),))
     print(json.dumps(res))

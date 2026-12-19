@@ -849,3 +849,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-19 | + lint rule 14, X19h (same window); before /challenge-pr round 2 (supersedes the rows above) · subagents: general-purpose opus-5-5 1.2M, web-fetch haiku-5-5 350k | 131 | 294k | 24.5M | 57k | #489 |
 - The 12-19 15:02 row (24.5M, 2.5× the 9.8M median): three units (X19g″ with a post hoc beside, lint rule 14, X19h) and a review round in one session, by the user's "minimum of 10hrs"; context grows with each unit (LESSONS 9).
 | 2026-12-19 | + /challenge-pr round 2 answered (X19h tie, E2 not copying) (supersedes the rows above) · subagents: general-purpose opus-5-5 2.7M, web-fetch haiku-5-5 623k | 140 | 307k | 27.2M | 58k | #489 |
+| 2026-12-19 | X19h′ (flip the copying heads at 3000–5000; inside) · subagents: general-purpose opus-5-5 2.7M, web-fetch haiku-5-5 623k | 196 | 366k | 40.1M | 91k | #489 |
