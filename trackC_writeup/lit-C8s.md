@@ -39,3 +39,15 @@ The LLC per layer then asks whether the layers that carry it changed degeneracy.
 | 1705.07774 (Balles & Hennig), 2304.13960 (Kunstner et al.) | Adam as sign descent: per-coordinate sign flips |
 
 To be checked against their abstracts before (s2)'s design freezes.
+
+## Added 2026-12-16 for (s3p), which part of m (two web searches; search summaries only, no paper read)
+
+| id | what it is for here |
+|---|---|
+| 2304.13013 (Wortsman et al., stable low-precision CLIP training) | spikes when the **second** moment is out of date for early layers, mainly the (patch) embedding: a v-side, "other"-group mechanism; (s3m) found v's swap keeps the excess, so it is a rival only for the "other" tensors (s3p) does not swap |
+| 2501.06842 (SPAM, momentum reset) | spiked gradients accumulate in the momentum terms: the m-side picture (s3m) read; not per layer type |
+| 2506.04805 (Bai et al., adaptive preconditioners trigger spikes) | spikes from Adam's own state dynamics, not the landscape alone; whole-model |
+| 2304.09871 (Molybog et al.) | update vector large and uncorrelated with descent; whole-model |
+
+No source found that swaps or resets one layer type's Adam moment, or splits a spike's cause between attention and MLP
+optimiser state. (s3p) is not a replication.

@@ -768,6 +768,305 @@ def rule_json_writer(lint: Linter) -> None:
                        + ("remove the entry" if have == 0 else f"lower it to {have}") + " (the list only shrinks)")
 
 
+# ---------------------------------------------------------------------------
+# Rule 12 — a `require=` key that the same function fills with text
+# ---------------------------------------------------------------------------
+
+RULE_12_WHY = """\
+LESSONS.md 2 (2026-12-05, 12-07, 12-16, 12-17). core.records.write_record's
+`require=` checks that each named path holds numbers. Four runners named a key
+whose value is a text label ("reading", "label"); each read was refused only at
+the end, after its computation, and the fix changed the code hash, so a gate
+was re-run each time. The prose rule ("name numeric counts") broke three times.
+This rule reads each write_record call's `require=` keys and refuses one that
+the same function assigns, on the record it writes, a string, an f-string,
+a call to a function of the module annotated `-> str`, or a value read
+from another record's text-like key (reading, label, verdict, ...). Escape: `# require: <reason>` on the
+call's first line."""
+
+_TEXTY_KEYS = frozenset({"reading", "label", "verdict", "qualifier", "outcome"})
+
+
+def _const_str(node) -> str | None:
+    return node.value if isinstance(node, ast.Constant) and isinstance(node.value, str) else None
+
+
+def _required_keys(call: ast.Call) -> list[str]:
+    """The top-level keys a write_record call's `require=` names (a str, a tuple of str, or a sequence of those)."""
+    for kw in call.keywords:
+        if kw.arg != "require":
+            continue
+        out = []
+        items = kw.value.elts if isinstance(kw.value, (ast.Tuple, ast.List)) else [kw.value]
+        for it in items:
+            if isinstance(it, (ast.Tuple, ast.List)) and it.elts:       # a tuple path: its components are literal keys
+                s = _const_str(it.elts[0])
+                if s is not None:
+                    out.append(s)
+                continue
+            s = _const_str(it)                                         # a dotted string path: split on dots
+            if s is not None:
+                out.append(s.split(".")[0])
+        return out
+    return []
+
+
+def _texty(value: ast.AST, str_fns: frozenset = frozenset()) -> bool:
+    if _const_str(value) is not None or isinstance(value, ast.JoinedStr):
+        return True
+    if isinstance(value, ast.Call):
+        f = value.func
+        name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
+        return name in str_fns
+    if isinstance(value, ast.Subscript):                  # x["...", ...]["reading"]: a text field read elsewhere
+        return _const_str(value.slice) in _TEXTY_KEYS
+    return False
+
+
+def _top_keys(d: ast.Dict, into: dict) -> None:
+    for k, v in zip(d.keys, d.values):
+        if k is None and isinstance(v, ast.Dict):              # {**other}: not followed
+            continue
+        if _const_str(k) is not None:
+            into.setdefault(_const_str(k), []).append(v)
+
+
+def _own_nodes(fn: ast.AST):
+    """The nodes of ``fn``'s own scope: nested functions, lambdas and classes are not entered (they are their own
+    scopes, checked on their own; CodeRabbit on #486, round 2)."""
+    stack = list(ast.iter_child_nodes(fn))
+    while stack:
+        node = stack.pop()
+        yield node
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+            stack.extend(ast.iter_child_nodes(node))
+
+
+def _reaching_sets(fn: ast.AST, name: str, before: int) -> dict:
+    """Key → values set on record ``name`` by assignments in ``fn``'s own scope above line ``before``, in line order; a
+    rebinding of ``name`` discards what came before (CodeRabbit on #486, round 2). Straight-line approximation: an
+    assignment later in a loop body is not seen as reaching an earlier call."""
+    sets: dict = {}
+    assigns = sorted((n for n in _own_nodes(fn) if isinstance(n, ast.Assign) and n.lineno < before),
+                     key=lambda n: (n.lineno, n.col_offset))
+    for node in assigns:
+        for t in node.targets:
+            if isinstance(t, ast.Name) and t.id == name:
+                sets = {}
+                if isinstance(node.value, ast.Dict):
+                    _top_keys(node.value, sets)
+            elif (isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == name
+                  and _const_str(t.slice) is not None):
+                sets.setdefault(_const_str(t.slice), []).append(node.value)
+    return sets
+
+
+def require_text_keys(text: str) -> list[tuple[int, str]]:
+    """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
+    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text."""
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return []
+    lines = text.splitlines()
+    str_fns = frozenset(f.name for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+                        and isinstance(f.returns, ast.Name) and f.returns.id == "str")
+    out = []
+    for fn in ast.walk(tree):
+        if not isinstance(fn, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        for call in _own_nodes(fn):
+            if not (isinstance(call, ast.Call) and (getattr(call.func, "id", None) == "write_record"
+                                                    or getattr(call.func, "attr", None) == "write_record")):
+                continue
+            if "# require:" in lines[call.lineno - 1] or len(call.args) < 2:
+                continue
+            keys = _required_keys(call)
+            if not keys:
+                continue
+            rec, sets = call.args[1], {}
+            if isinstance(rec, ast.Dict):
+                _top_keys(rec, sets)
+            elif isinstance(rec, ast.Name):
+                sets = _reaching_sets(fn, rec.id, call.lineno)
+            for key in keys:
+                if any(_texty(v, str_fns) for v in sets.get(key, [])):
+                    out.append((call.lineno, key))
+    return out
+
+
+def rule_require_text_keys(lint: Linter) -> None:
+    for py in _project_py_files():
+        if "tests" in py.parts:
+            continue
+        try:
+            text = py.read_text(encoding="utf-8")
+        except UnicodeDecodeError:               # pragma: no cover - defensive
+            continue
+        for line, key in require_text_keys(text):
+            lint.error("require-text-key", py, line,
+                       f"`require=` names {key!r}, which this function sets to text; write_record refuses a "
+                       "path with no numbers, after the computation (LESSONS.md 2). Name a numeric key, or "
+                       "mark the call `# require: <reason>`")
+
+
+# ---------------------------------------------------------------- rule 13: a frozen design names its preflight
+
+RULE_13_WHY = """A design that freezes cites its `python -m tools.design_preflight` report's sha256 or argues its omission
+(CLAUDE.md "Calibration gate"). Seven designs in a row (2026-12-14 to 12-17) froze with neither, unnoticed until a
+review (LESSONS.md 6, 2026-12-17): each copied its predecessor's sections. A `design-*.md` that says "frozen" must
+mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks."""
+
+#: frozen designs that name no preflight, as of 2026-12-17 (most predate the 2026-12-03 rule); only shrinks
+_PREFLIGHT_GRANDFATHERED = frozenset({
+    "archive/p3_crosscoder/design-3.md",
+    "archive/p4_mstate_features/design-4.md",
+    "p10_cluster_function/design-10.md",
+    "p1d_cluster_ensemble/design-1d.md",
+    "p1e_energy_field/design-1e.md",
+    "p2_eigenspectra/design-2.md",
+    "p7_motifs/design-7.md",
+    "p8_scale_ladder/design-8.md",
+    "trackA_force/design-A2.md",
+    "trackA_force/design-A3.md",
+    "trackA_force/design-A.md",
+    "trackB_circuit/design-B2a.md",
+    "trackB_circuit/design-B2.md",
+    "trackB_circuit/design-B3.md",
+    "trackB_circuit/design-B7.md",
+    "trackB_circuit/design-B7pc.md",
+    "trackB_circuit/design-B7pcp.md",
+    "trackB_circuit/design-B7pd.md",
+    "trackB_circuit/design-B7p.md",
+    "trackB_circuit/design-B.md",
+    "trackC_writeup/design-C4.md",
+    "trackC_writeup/design-C4pc.md",
+    "trackC_writeup/design-C4pdf.md",
+    "trackC_writeup/design-C4peg.md",
+    "trackC_writeup/design-C4p.md",
+    "trackC_writeup/design-C5m1.md",
+    "trackC_writeup/design-C6.md",
+    "trackC_writeup/design-C7.md",
+    "trackC_writeup/design-C8.md",
+    "trackC_writeup/design-C8pj.md",
+    "trackC_writeup/design-C8p.md",
+    "trackC_writeup/design-C8ps1e.md",
+    "trackC_writeup/design-C9.md",
+    "trackN_neurons/design-N1.md",
+    "trackS_subspace/design-S4.md",
+    "trackS_subspace/design-S4p.md",
+    "trackT_timaeus/design-T2.md",
+    "trackT_timaeus/design-T5.md",
+    "trackT_timaeus/design-T5p.md",
+})
+
+
+def rule_design_preflight(lint: Linter) -> None:
+    for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/", 1)[0] in ("archive", "data") or rel in _PREFLIGHT_GRANDFATHERED:
+            continue
+        text = p.read_text(encoding="utf-8")
+        if re.search(r"frozen", text, re.I) and "design_preflight" not in text:
+            lint.error("design-preflight", p, 1,
+                       "a frozen design names no `tools.design_preflight` report and argues no omission "
+                       "(CLAUDE.md \"Calibration gate\"; LESSONS.md 6). Cite the report's sha256, or add a "
+                       "\"No `tools.design_preflight` report\" section saying why")
+
+
+# ---------------------------------------------------------------- rule 14: a written commit time matches git
+
+RULE_14_WHY = """A time written into a tracked doc next to a commit hash ("`0acbb386` ... pushed 09:42:17",
+"committed at 10:58 (`b0edd75`)") is checked against that commit's committer time. Written times were guessed,
+not read off the clock, on 2026-12-16 (three times) and again on 12-17 (five times, every one late by 7-23 min);
+read literally, three put an event after the thing it was meant to precede (LESSONS.md 1). "committed" must equal
+the commit's minute; "pushed" must fall 0-5 min after it (recorded pushes came 1-2 s after their commits; the
+slips were 7-23 min late; a push genuinely delayed is marked). The written time is read in
+the commit's own offset unless it carries `Z` or an explicit +/-HH:MM. A hash git cannot resolve (another repo, a
+rewritten branch) is skipped; so is a line marked `<!-- time: ok -->`."""
+
+_HASH_RE = re.compile(r"`([0-9a-f]{7,40})`")
+_TIME_RE = re.compile(r"\b(committed|pushed)(?: at)?(?: `([0-9a-f]{7,40})`[,;]?)? \(?([0-2]\d):([0-5]\d)"
+                      r"(?::([0-5]\d))?(?:\s*(Z|[+−-]\d{2}:\d{2}))?")
+PUSH_WINDOW_MIN = 5                      # placed: recorded pushes came 1-2 s after their commits; 12-17's slips were 7-23 min
+
+
+def written_commit_times(text: str) -> list[tuple[int, str, str, int, int | None, str | None]]:
+    """(line, hash, verb, minute-of-day, second or None, zone or None) for each written committed/pushed time,
+    paired with the hash written between the verb and the time ("pushed at `abc1234`, 09:42") or else the
+    backticked hash nearest it on the same line."""
+    out = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if "<!-- time: ok -->" in line:
+            continue
+        hashes = [(m.start(), m.group(1)) for m in _HASH_RE.finditer(line)]
+        if not hashes:
+            continue
+        for m in _TIME_RE.finditer(line):
+            h = m.group(2) or min(hashes, key=lambda t: abs(t[0] - m.start()))[1]
+            hh, mm = int(m.group(3)), int(m.group(4))
+            ss = int(m.group(5)) if m.group(5) else None
+            zone = m.group(6).replace("−", "-") if m.group(6) else None
+            out.append((n, h, m.group(1), hh * 60 + mm, ss, zone))
+    return out
+
+
+def time_matches(verb: str, written_min: int, written_sec: int | None, actual_sec_of_day: int) -> bool:
+    """`committed`: the written minute is the commit's (or within 60 s when seconds are written); `pushed`: the
+    written time is 0-PUSH_WINDOW_MIN minutes after the commit's minute. Days wrap."""
+    actual_min = actual_sec_of_day // 60
+    if verb == "committed":
+        if written_sec is not None:
+            d = (written_min * 60 + written_sec - actual_sec_of_day + 43200) % 86400 - 43200
+            return abs(d) <= 60
+        return written_min == actual_min
+    d = (written_min - actual_min + 720) % 1440 - 720
+    return 0 <= d <= PUSH_WINDOW_MIN
+
+
+def _commit_clock(h: str, zone: str | None) -> int | None:
+    """The commit's committer time as seconds of day, in ``zone`` (Z, +/-HH:MM) or its own offset; None if git
+    cannot resolve it."""
+    try:
+        out = subprocess.run(["git", "show", "-s", "--format=%ct %cI", h + "^{commit}"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if len(out) != 2:
+        return None
+    ts, iso = int(out[0]), out[1]
+    off = zone if zone else iso[-6:]
+    if off == "Z" or off in ("+00:00", "-00:00"):
+        sec = 0
+    else:
+        sign = -1 if off[0] == "-" else 1
+        sec = sign * (int(off[1:3]) * 3600 + int(off[4:6]) * 60)
+    return (ts + sec) % 86400
+
+
+def rule_written_commit_times(lint: Linter) -> None:
+    tracked = _tracked()
+    files = [p for p in tracked if p.suffix == ".md"] if tracked is not None else list(ROOT.rglob("*.md"))
+    for p in files:
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/", 1)[0] in ("archive", "data") or rel == "LESSONS.md":
+            continue
+        try:
+            text = p.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):    # pragma: no cover - defensive
+            continue
+        for line, h, verb, wmin, wsec, zone in written_commit_times(text):
+            actual = _commit_clock(h, zone)
+            if actual is None or time_matches(verb, wmin, wsec, actual):
+                continue
+            a = f"{actual // 3600:02d}:{actual // 60 % 60:02d}:{actual % 60:02d}"
+            lint.error("written-commit-time", p, line,
+                       f"`{h}` {verb} {wmin // 60:02d}:{wmin % 60:02d} but git has it committed at {a} "
+                       f"({'same minute' if verb == 'committed' else f'0-{PUSH_WINDOW_MIN} min after'} expected; "
+                       "LESSONS.md 1). Copy the time from `git log --date=format:%H:%M:%S`, or mark the line "
+                       "`<!-- time: ok -->` with a reason")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -780,6 +1079,9 @@ RULES = [
     ("pyproject-packages",    rule_pyproject_packages,       RULE_9_WHY),
     ("lit-index-row",         rule_lit_index_rows,           RULE_10_WHY),
     ("json-writer",           rule_json_writer,              RULE_11_WHY),
+    ("require-text-key",      rule_require_text_keys,        RULE_12_WHY),
+    ("design-preflight",      rule_design_preflight,         RULE_13_WHY),
+    ("written-commit-time",   rule_written_commit_times,     RULE_14_WHY),
 ]
 
 

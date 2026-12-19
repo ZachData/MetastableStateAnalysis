@@ -3165,6 +3165,65 @@ existed, and its prediction failed.
 
 ---
 
+## 3.151 Track C's X19h closed: 410m's below-chance IOI floor lies inside the OV turn's plateau, a co-location with a published behavioural measure; `L7H8` is a repeated-bigram head (2026-12-19)
+
+**`trackC_writeup/status-C.md` "X19h on one page", "X19g″ on one page"** hold the numbers. Tier 1, description;
+`pythia-410m` seed 0; designs frozen before output (`design-X19h.md`, `design-X19g2.md`). **(X19h)** Dahiya and
+Blondin (arXiv 2610.04119) report that Pythia prefers the repeated name on IOI, below chance, at a floor at step 2000
+on 410M. On our own 400 prompts the floor replicates (accuracy 0.42 [0.37, 0.47] at 1000, 0.44 at 2000), and it lies
+inside the plateau where the median head's OV is fully repulsive (median E2 exactly 0 at 1000–3000). The frozen rule
+reads "same window" by its earliest-tie choice ("apart" by the latest; the turn's date was already on record, so this
+tested the IOI side only). IOI recovers at 3000–5000 while the median head is still at 0. The paper's 17 copying heads
+are less repulsive than random head sets from 3000 on (p ≤ 0.006). E2 is not copying, though: an induction head copies
+at E2 0. Their selection step is also unstated. So this is a co-location of dates, not a mechanism. Their suppressor
+`L12H12` is fully repulsive from 512 to 143000. **(X19g″)** `L7H8`, the member whose repulsive spectrum carried the
+members' late share of copying, matches the current token *with its predecessor* (a repeated-bigram head: 0.46–0.48
+of its text attention against 0.08–0.11 for the same token after another one). Its direct write is neutral on the
+token's logit, and it stays repulsive to 143000. Why project-wide: it gives the OV turn its first behavioural face measured
+by an independent group, an H4 candidate for X19 ("why the turn"). The causal test (flip the copying heads back at
+3000–5000, read IOI) is EXTENDED_STATE X19h′, the user's. Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
+
+---
+
+## 3.150 Track C's X19′ closed: the OV turn is a turn of each head's field, not only of its spectrum, and it writes against PCs 1–10 and sampled tokens alike, not one direction (2026-12-17)
+
+**`trackC_writeup/status-C.md` "X19′ on one page"** holds the numbers. Tier 1, description; `pythia-410m` and
+`pythia-160m` seed 0; designs frozen before output (`trackC_writeup/design-X19p.md`). **(X19a″)** The project's
+"repulsive" has been spectral (C10's E2, the attractive share of OV's eigenvalues). The symmetric part of each head's
+map, which signs ⟨x, Mx⟩, turns too: its attractive share falls from 0.50 at init to 0.21 [0.20, 0.22] on the turned
+410m heads at 1000 (0.30 on 160m) and recovers with E2 (0.48 at 143000). So the turn holds as a field, about half as
+far as in the spectrum. The maps' large non-normal part (η 0.875) is the random init's (0.97), not built by training.
+**(X19a′)** On 410m at 1000 the turned heads write against PCs 1–10 of the tokens and the sampled single tokens alike; PC 1 is not
+special (corrects X19a's post hoc "top principal direction" there; at 512 PC 1 still leads slightly on both sizes);
+at 2000 no PC among 1–10 is targeted (only PCs 1–10 and sampled token directions were measured). **(X19g′)** The induction members'
+late share of copying (X19g's 8000 peak) is one head's, `L7H8`, the member that stays repulsive. Why project-wide:
+it settles that the project's spectral "repulsive" is also repulsive in the quadratic-form sense, and narrows the family a replacement test of the turn (ROADMAP §2's "what does it achieve"; EXTENDED_STATE X19c, the
+user's design) would start from.
+
+---
+
+## 3.149 Track C's C10 U3 closed: undoing every head's OV turn breaks 410m rather than removing copying in particular; flipping the four induction members lowers copying 1–2 % beyond the tested same-layer draws (2026-12-15)
+
+**`trackC_writeup/status-C.md` "C10 U3 on one page, the turn undone by a spectral flip (closed 2026-12-15)"** holds the
+numbers. Tier 1; frozen by the user (Blocked 233; `trackC_writeup/design-C10.md` "U3: frozen", pushed before any
+forward pass); `pythia-410m` seed 0, S2's hook, controls and labeller. Every head's OV restricted to its column space
+has each eigenvalue's negative real part flipped (imaginary part kept, the basis-free spectral flip). At 1000–4000 the
+flip reads copying "lost" and the energy break's violations "lower" (1–23 against 31–64 for size-matched random
+edits), but it also raises v1's NLL by 4.2–6.1 nats (controls ≤ 0.49) and moves the residual stream 4–12× as far:
+**flipping every head's sign at once damages the model far beyond random edits of the same size**, so this edit
+cannot say what the turn does for copying or the break in particular (whether a few heads or many carry the damage is
+open; CodeRabbit on #484). Flipping only the four 7d members (`L5H2`, `L7H8`, `L12H5`, `L8H6`) lowers the repeat
+gain by 1.0–1.9 %, below every one of 40 flips of four same-layer heads that mostly edit more: **flipping the
+four members lowers copying beyond the tested same-layer draws** (scoped 2026-12-17 after CodeRabbit on #486: the draws
+flip other heads, so this does not separate the members' sign from other effects of editing them; whether copying
+*needs* them is not established either: the draws are layer-matched, not size-matched). Step 143000 is refused: S2's hook reproduces the
+model there only to 5.15e-4 (2–4e-6 elsewhere), which S2 had never checked (a correction to S2's 143000 cells,
+`trackS_subspace/status-S.md` "Corrections received"). Why project-wide: it is the first causal test of the
+weight-level repulsive turn (ROADMAP §2's "what does it achieve"), and it says that removing the turn wholesale is
+not a targeted edit.
+
+---
+
 ## 3.148 The prompt library sits below the 7 v1 prompts because of their text, not their length; Dodecahedron's shorter span does not move the Pythia-tokenised models (2026-12-13)
 
 **`prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"** holds the numbers. Tier 1, description; frozen design (`prompt_library/design-L.md` "L′ (a)", pushed before any output); T5 U2's six trajectories (180 checkpoints) on the library's `val` split (1024 items) with ρ_mid kept at every prefix length, 57 min on the GPU. Reading each item at the 7 prompts' own lengths removes −1 % to 8 % of the gap between the 7 and the library at its largest step, on all six trajectories ("text"); reading the Pythia-tokenised models on the span Dodecahedron's 512 tokens cover moves their Δ by at most 0.0044 ("length does not matter"); no T5 U2 label moves at any prefix of 32 or more tokens. So a Dodecahedron-against-Pythia difference on the library is a difference of model, not of how much text each read, and a library reader may drop the span reading (the convention in `docs/battery_consumers.md` stays, since it costs nothing to keep). Which text (X11b, CPU, from the same records): at the step of the largest gap the 7 sit above the library's median in 6–7 of 7 on every trajectory, the library's prose subsets lie 0.02–0.21 below them and its code and mathematics subsets within about 0.1; no Pile subset is the nearest on 5 of 6 trajectories for more than two prompts. Not shown: why the prose falls more, or short prefixes below 32 tokens.

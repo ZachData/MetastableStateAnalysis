@@ -20,6 +20,11 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-15 (asking the user which Blocked items to take): I quoted 232 (b) as "two arms, about 1.5 GPU-h,
+  needs no new design freeze", copied from STATE's and EXTENDED_STATE's X6 row. Written out, it needed a new
+  design (no (s3v) text fixes which moment goes where) and two flat controls ((s3v)'s own rule), so 2.9 GPU-h.
+  The user ticked it on the quoted terms; the design states the change. Rule: **a cost or scope put to the user
+  for a decision is checked against the design it would run under, not the queue row's estimate.**
 - 2026-12-13 (opening the next unit from `docs/EXTENDED_STATE.md`): rows X7 (C8′ (b), the collapse's depth) and X8 (C8′ (a), the late-overshoot control) were queued as open, "≈ 10 GPU-min" and "≈ 1 GPU-h"; both closed on 2026-11-30 (`status-C.md` "C8′ unit 2, (b)": P-SCH11 does not hold; "C8′ (a)+(b) on one page": R_late "early"). The queue copied the lettered list in ROADMAP §8 C8′'s first cell, which still says "none scheduled", and nobody grepped `status-C.md`. Found before any run (the check `CLAUDE.md` Start 3 asks for: grep the status file for the item's name); rows now say done. Rule: **a queue row quotes its item's last status line, not the roadmap's first cell; before opening a unit, grep `status-*.md` for its name.**
 - 2026-12-04 (drafting P-I5 on `L0H3`, Blocked 2): `status-8.md` and `PROJECT.md` §3.26 gave
   `L0H3`'s ΔNLL as −0.839, "ablating it improves the readout", with no mode; it is the
@@ -609,6 +614,23 @@ findings 1 and 2). A claim about what a file reads is checked by opening the fil
   changed; only its words were cut. A user reading STATE alone would have seen a decision with no
   recommendation. Rule: **an edit that shortens a Blocked line keeps its "Recommend X" clause
   whole**; cut the evidence, not the recommendation.
+- 2026-12-16, C8′ (s3p), (s3q) (one 8-hour session). Times written into docs were guessed, not read off the
+  clock, three times. Two re-reads were stamped "≈ 10:00" and "≈ 10:10" when they ran at 09:35 and 09:37
+  (fixed in `66f315af`). A post hoc beside was stamped "11:40" when its record was written at 11:13 (fixed
+  the same hour). A wrong time in a status file misorders a re-read against the run it pins. Rule: **a time
+  written into a tracked doc comes from `date` or the record's mtime (`stat -c %y`), read in the same
+  step**; never from a running estimate.
+- 2026-12-17, the decisions session (#487), **the same slip the next day, five times, every one late by 7–23 min**.
+  The design said it opened at 09:50, but training started at 09:42. The X19f amendment was stamped 09:55, but the read was written at 09:50.
+  The decisions were stamped 09:40, but the commit recording them was pushed at 09:33. Read literally, three of these put
+  an event after the thing it was meant to precede; the true order was fine. `/challenge-pr` caught it from the push
+  log. The rule above was known and not followed: the times were written from memory while drafting. Rule unchanged;
+  **a "pushed / read / opened" time is copied from `git log --date=format:%H:%M:%S` or `stat -c %y` output in the
+  same tool call**. A lint that compares written push times against the push log is a candidate (`docs/EXTENDED_STATE.md` §6).
+  **Built 2026-12-19:** `tools/lint_repo.py` rule 14 (`written-commit-time`, tier 0): a "committed / pushed HH:MM"
+  written beside a commit hash must match git's committer time (committed: the same minute; pushed: 0–5 min after).
+  It checks only times written next to a hash (8 in the repo when built, all matching); "the decisions were stamped
+  09:40" with no hash on the line is still the rule above's, not the lint's.
 
 **The rule now.** One startup file, `STATE.md`, capped at 150 lines and
 **overwritten** each time (never appended). Each fact has one home; other files
@@ -625,6 +647,17 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-15, C10 U3: S2's hook (Track S, 2026-10-21) was checked against the model only at steps 0 and 8000,
+  and every later unit using it (S2's own arms at 143000 among them) trusted it at the other steps. C10 U3
+  re-ran the wiring check at each of its steps: at 143000 the hook reproduces the model only to 5.15e-4, above
+  the placed 1e-4 (2–4e-6 at 512–4000), so the step refused. Separately, the same runner overwrote its arm's
+  per-head size summary with the plan loop's edit sum (`rec["sizes"]["t"]`), silently; the medians survive
+  only in the weights-only `order.json`. Rule: **an instrument's known answer is re-run at every design point
+  a new unit reads, not inherited from the steps where it was first checked; a record key is written once.**
+  Then (CodeRabbit on #484): the frozen G1 ("at most 2 of the 8 cells") never said how a refused step's cells
+  count, and the first reader applied it to the 6 it saw; it held here only because 0 + 2 unseen ≤ 2. Rule: **a
+  gate over a fixed grid states, when it is frozen, what a refused cell counts as (here: labelled, the worst
+  case); the runner refuses a step and goes on, not the whole run.**
 - 2026-12-10, the session's stop script (`Mets_hdd_storage/s4p/stop_all.sh`): `pgrep -f "s4p_train train"`
   matched a lingering shell wrapper of this session, whose command text quoted that string, before the
   real trainer; the script would have killed the wrong process and left the trainer running. Found by
@@ -678,6 +711,12 @@ well-formed but empty/zero result. It looks exactly like a real result.
   initializer: 8 jobs in 21 s against 124 s, values within 3e-11. Rule: a pool sets one BLAS
   thread *inside* the worker, and a pilot checks the load (≈ the worker count) and one job's
   time before the estimate is quoted; "GPU" in an estimate names the step that uses it.
+- 2026-12-17, C5 X3g: the proposed page's cost (≈ 15 GPU-min, "M1u's 1.5 min × the extra
+  texts") went through review on #483 and a freeze, but the design gives each of 10 657 pairs
+  its own text: 3.3M tokens per arm per cell, ≈ 5.5 GPU-h with the dose curve. Found while
+  coding, before any run; the user chose one text per (prompt, j) (≈ 40–80 GPU-min). Rule: a
+  cost line counts the passes (sequences × length × cells) the design asks for, not a multiple of
+  an earlier unit's wall time.
 - 2026-10-14, Track B B1, the converse: the populated check refused any σ = 0, and the first step
   (1000) was refused, rightly, but on a real zero. `L5H2`'s attention weight a few tokens back is
   ~1e-7–1e-10, so the ± change there is under float32 resolution and A is exactly 0. (The first
@@ -999,6 +1038,14 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   (the probes were kept; the read is seconds). The tests called `read_body`, never `main`. Rule as
   above, plus: **a new runner's test calls `main` end to end on planted input**, which is where
   `write_record` runs.
+- 2026-12-17, X19′ (`x19p_pc.py`, `x19p_nn.py`): the same rule broken a third time, twice in one
+  session: both reads named `require=(("reading",),)`, a text label, and `x19p_pc`'s read was refused
+  after its plant's bisection (≈ 10 CPU-min); the fix changed the code hash, so both gates were re-run.
+  X19a (12-16) had hit it too. The tests covered the statistics, not `read`. Prose rules have not held
+  three times, so the next step is mechanical: **`tools/lint_repo.py` rule 12, `require-text-key`**
+  (built the same day, #486): a `write_record` call whose `require=` key the function sets, on the record it
+  writes, to a string, an f-string, a `-> str` call or another record's text field is a tier-0 error, before any
+  run. It finds both X19′ readers as first pushed, and nothing else in the repo.
 - 2026-12-11, S4′ U2 (`trackS_subspace/status-S.md` "Tu4 plain s2: `read` refused"): one of three
   parallel `cells` parts died of CUDA out-of-memory beside the trainer. The queue script never checked
   the parts' exit codes, and `read` refused loudly in the log at 10:36. But the session's watcher
@@ -1007,6 +1054,28 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   **a watcher waits for the step to end (its log's next marker or the process exiting), not for its
   success file, and a background timer runs beside it as a fallback; a queue that runs parts in
   parallel checks each part's exit code before the step that needs them all.**
+- 2026-12-16, X19g (CodeRabbit on #485): the reader took a record as good when it had no `stopped` and had `done`,
+  but U3's runner records a failed known answer without `stopped` and X19g's own runner kept going past one (54000's
+  wiring 1.3e-4 against U3's 1e-4) and wrote `done`. Here the design had said "wiring recorded, not gated", so the
+  reading stood (re-read, unchanged), but nothing in the reader would have caught a failed (iii) or (v) either. The
+  same review found three other readers (X19a, X19b, X19f) that accepted a passed gate without checking it was
+  computed on the inputs being read. Rule: **a reader re-derives "is this record usable" from the producer's own
+  refusal function, not from the flag the writer happened to set; and a gate names the input digests it ran on,
+  which the read compares.** Also this session: `cd513f72` was committed without `./scripts/check.sh` (a lit scan
+  left `docs/lit_ledger.md` stale; fixed in the next commit): `check.sh && git commit` is the only commit form.
+- 2026-12-17 (#486, CodeRabbit round 1): to insert a test, Claude replaced the text from a function header to the next
+  `\n\n\ndef ` with a script. The span also held the tail of the previous test (its `pytest.raises` refusal case), so the
+  refusal case was deleted and the suite stayed green. CodeRabbit's round 2 caught it. Rule: **an edit by span (from A
+  to the next B) is checked with `git diff` for lines removed outside the intended block before committing; prefer an
+  anchored insert after a unique line.**
+- 2026-12-18 (X19a‴): two refusals that worked and still cost time. (1) The new reader pointed its known answer at
+  `x19p_pc.OUT` (the module default, `pc`), which `status-C.md` says is refused; the record of record is `pc3`. A smoke
+  run before any output hit the refusal (`meas` missing). (2) The gate's writer recorded the null arm's λ as `None` (by
+  design it has none), and `write_record` refused the whole gate after ≈ 10 CPU-min of correct output; the writer was
+  changed and the gate re-run. Rules: **a new reader of another unit's records takes their path from that unit's
+  "records of record" line, not from the module's default; a value that is absent by design (its own recorded label
+  says why, e.g. "not targeted" has no λ) is omitted rather than written `None`; any other missing value stays `None`,
+  so the writer's guard still refuses it** (narrowed after `/challenge-pr` on #488 round 4, finding 4).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
@@ -1192,6 +1261,42 @@ Status per file: `docs/battery_consumers.md` (audit 2026-09-29; P-I5 and
 `run_7.py` fixed, `CLAIM-C`'s growth is the user's call, three tier-1 files
 not fixed).
 
+- 2026-12-13, CodeRabbit on #482 (Library L′ (a)): `known.json` was accepted when its `code` matched the records' (the pattern's rule, applied
+  to code only): it named no `k`, no library hash, no span identity, and `code_sha()` hashed no prompt texts, so a known answer on 8 items could
+  stand for 1024 and a changed `hdbscan_code` would not have changed any hash. My own read of the gate and `/challenge-pr` rounds 1–7 did
+  not see it. Fixed before the result was cited: the gate compares `code`, `k`, `library_hash`, `span_sha` and T5 U2's `prompts_hash`
+  (`tests/test_l2p.py`), and the whole run was repeated on the corrected code (`2026-12-13-r2`) and compared with the first. **A gate names every
+  input its answer depends on, not just the code; "what would have to change for this known answer to be about other data?" is the question.**
+- 2026-12-15, C10 X5b: the smoke test ran W1's float64 pass on the CPU (W1 1.5e-12) and the queue ran it on the 3080, where 410m in
+  float64 with `output_attentions=True` and float64 logits ran out of memory 13 s in (7.96 GiB held, 1.15 GiB more asked). The queue
+  stopped at its first failure, so U4 did not start either; it sat idle ≈ 45 min until the session looked. Nothing was written
+  (the record is saved only after W1). Fixed by running W1–W2 on the CPU, the smoke test's own device (`30f4347f`; float64 on either
+  device, the 1e-9 test unchanged). Rule (the 2026-10-07 rule's sibling): **a smoke test runs on the device and dtype of the run it
+  stands for, or the design says which path it did not cover**; a float64 forward pass of 410m with attentions does not fit the 3080.
+  The same evening U4 finished step 1000 (18 min) and died loading 4000: the loop freed `model` but the hook, the pass and the base
+  cores still held it (`bdc02b3e`; the 2026-10-07 instance again). The smoke test ran one step. **A multi-step runner's smoke test
+  runs two steps in one process.**
+- 2026-12-16, X19g: the rule above was not followed. X19g reused U3's `_Pass` without a smoke test; step 8000 finished and 16000
+  ran out of GPU memory at its first pass, because the loop deleted `model` but the previous `_Pass` still held its base hidden
+  states (`7ef46ca0`; the third instance). Cost ≈ 3 min, nothing lost. The same morning two further mechanics: (i) editing
+  `x19a.py` while its pass ran: `code_sha()` re-reads the file for every record, so the next record would have carried a new code
+  and the reader would have refused the mixed set; reverted within a minute (all 36 records share `c5fab6281e0c`). **A runner that
+  hashes its own source per record freezes that file until it exits; queue reader fixes for after.** (ii) X19b's seeds 1 and 4
+  exist only in the HDD cache (`HF_HOME`), which C5 M1u's `plan.json` records; the pass failed loudly at the first load.
+- 2026-12-17 (#486, CodeRabbit rounds 1–3): records were bound to **names**, not **contents**, four ways. A checkpoint by
+  path (X19a's gate compared E2, which a LayerNorm or an O R, R⁻¹ V rescaling leaves equal); a prompt by key and pair
+  positions (an edit keeping the pairs passed); measurement code by source but not its constants (N_TOK, N_HEADS); and
+  a step file skipped as "done" without its fingerprint. Each fix bound the bytes (checkpoint sha256, token ids'
+  sha256, a fingerprint over code and configuration) and was re-run; no value moved. Rule: **a record names what it
+  was computed from by content digest (weights, token ids, configuration), and every reuse (resume, gate, read)
+  checks the digest, not the name.**
+
+- 2026-12-18 (X20g, S4′ U3b): **I started a second GPU job beside one whose peak I knew.** X20g's S2 pass at step 4000
+  needs ≈ 7.9 GB of the 3080's 10 (X20d hit the same wall on 12-15); S4′ U3b's toy gate took 1.9 GB, and X20g died of
+  CUDA out of memory at its step 4000's first arm. Nothing was lost (S2's pass resumes per step) and the resume re-ran
+  under the same code. Rule: **before a second GPU job, read `nvidia-smi` against the first one's known peak; S2-pass
+  jobs (C10 U3/U4, X20d, X20g) run alone on the card.**
+
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**
@@ -1342,6 +1447,13 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
   what is free; do not change the recipe to fit a guess.**
 - 2026-12-13, C5 M1u (K2) and M1v (K3): both known answers were written as an identity checked at 1e-6 *relative to a quantity that is small in the cases that matter*, and both **refused the first read** on float32 rounding: M1u's compared a share (a ratio whose denominator, the transition's total, was 3.9e-4 against a pair part of −1.0e-2: share −26), M1v's an inner-product identity relative to |d|² when |d| ≪ |h| (the error is |d|·|e|, |e| ≈ 1e-7·|h|). Each refusal was diagnosed from the records, not the statistics, and the tolerance restated on the arithmetic (M1u: raw in units of the float32 rounding scale 2·6e-8·2Σ(|h′|+|h′|)/n²; M1v: relative to |d|·|h|), with a revision note in the design before any statistic was read; M1u's first restatement was also refused (the scale was the pair part, which can nearly cancel). Rule: **a known-answer tolerance for an identity is written as a multiple of the rounding scale of its own terms (eps × the sum of the absolute terms), not as a fixed relative number**; compute that scale in the check, and say in the design which quantity the tolerance is relative to.
 - 2026-12-13, C5 M1z (K5) and M1aa (K6, K5): a *structural* known answer (a size match, "the draws differ", a bar on how much of the real patch the placebo covers) was written from what the draw should do and **refused the first read**, three times in two units, each time from a count nobody had made: M1z's size bar 0.9 against a free pool of half the real members (ρ = 0.57); M1aa's "distinct position sets" against a prompt whose pool is used up whole (the positions repeat, the grouping does not), and its ρ bar 0.5 against 0.495 under a random group order (my lean note had the sign wrong), with the code also reading ρ per prompt where the design meant per cell. Each was diagnosed from member counts and equality tests, restated in a numbered revision note before any statistic. Rule (same lesson): **before a structural known answer freezes, count the quantity it bounds on the real inputs** (the free pool against the members, the number of distinct draws, ρ under the actual draw order), the way a numerical one is checked against its rounding scale; the preflight report names the count.
+- 2026-12-18, nightly smoke: `test_slq_fast_lanczos_matches_the_slow_one` (C8′ (s2″)) failed once
+  (ν₋ 0.310 against 0.228) on the commit and torch (2.16.0) that had passed the night before. The planted
+  spectrum held −0.3 and the threshold is δ·λ_top = 0.01 × 30 = 0.3, so one eigenvalue sat *exactly* on
+  the cut and counted or not on the runner's last bit; under 1e-7 perturbations of the planted matrix the
+  float64 reference flipped too. Moved to −0.6 (8 of 8 perturbed draws agree). Rule (this lesson): **a
+  planted value in a test sits well clear of every threshold the statistic applies** (here ≥ 0.2 from ±δ·λ_top);
+  compute the threshold from the planted values when writing the test.
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
@@ -1429,6 +1541,12 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-15, C10 U4's calibration gate (caught by a CPU smoke test before any GPU pass): the planted
+  null read each of the 20 matched controls against the other 19 and asked for ≥ 18 "as its controls".
+  The smallest and largest of 20 values are always extreme, so that count is always exactly 18: the
+  null could not fail. It was replaced by 5 further matched draws with their own seeds, each read
+  against the 20 (≥ 4 of 5). Rule: **a planted null is a draw the controls did not include; reading
+  controls against each other measures only their order.**
 - 2026-12-06, C8′ (p) (`/challenge-pr` on #469, finding 1): the dose curve's rule read "graded"
   when the new midpoint dose's S fell between the two bracketing doses' S plus or minus the bar. Those
   two were already on record (0.53, 2.33), so "graded" covered about 79 % of the possible midpoints,
@@ -2651,6 +2769,72 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   error of the null's m₁) refused on the centred cloud, whose m₁ is ≈ 1e-5 by construction, and was amended after being read. Rules:
   **run the planted null through the whole readout before the thresholds are placed (not only the effect); a gate on a quantity
   the frame zeroes is absolute, not relative, and says so before the run.**
+- 2026-12-16, X19f: the rule "below (above) all 20 random draws' medians" has a 1/21 false-positive rate per side only
+  *unconditionally*; X19f fixed its 20 reference draws once (seeded) and the gate's null asked 10 more draws to land inside them in
+  ≥ 8. They landed inside in 7 (a ≈ 6 % event even when exchangeable), and 200 further null draws showed why: against these 20
+  references "away" fires 18.5 %, "toward" 3.5 %. The gate did its job (no state's direction was read, Blocked 240), but the
+  design should have measured the fixed reference set's conditional rates before freezing, and a 10-draw check at ≥ 8 had a
+  ≈ 6 % failure rate by construction. Rule: **a rank rule against a fixed reference set is calibrated against that set (many null
+  draws, each side's rate), not by the unconditional 1/(N+1); and a gate's own failure rate under a true null is written down
+  beside its bar.**
+- 2026-12-16, C8′ (s3r): the design fixed an out-of-sample "spike check", but (1) one of its two arms, the flipped swap, was
+  nearly a mirror of an arm already in the table, so it could fail only through a strong nonlinearity (a linear response
+  predicted 1.973, and it read 1.981); and (2) it never said whether the check is scored at the point or at every CI corner,
+  as the wordings are. The other arm passed at the point and failed at the upper corner (Blocked 241). The cut-offs were the
+  post hoc table's own extremes. `/challenge-pr` on #485 round 4 found all three. Rules: **before freezing a check, write what
+  the simplest model already in hand predicts for each arm; an arm that model predicts is not evidence for the check. Every
+  rule says at which estimate it is scored.**
+- 2026-12-17 (CodeRabbit on #486): **seven designs in a row froze without a `tools.design_preflight` report or an
+  argued omission**: C8′ (s3m), (s3p), (s3q), (s3r), C10's U3/U4, X19, X19′ (12-14 to 12-17). Before that the
+  omission was argued each time ((s3v), (s3f), C5 M1ae). Nothing checks for it; each design copied its predecessor's
+  sections, and the predecessor had dropped it. Dated notes were added to all seven, after output and marked as such.
+  Rule: **the design template's last section is "Preflight", filled or argued; a design without one is not frozen.**
+  Built the same day: `tools/lint_repo.py` rule 13 (`design-preflight`), with the 39 older designs grandfathered.
+- 2026-12-17 (#486 review 3, Blocked 242): **X19 closed at its 5-unit budget, and the next "continue" opened its Parked
+  rows as a new thread, X19′, with its own budget.** The budget rule said when a thread closes. It said nothing about
+  whether "continue" could open its Parked rows straight away. So a budget could be renewed without the user saying so,
+  and it had no force as a stopping rule. The user chose 242 (b). Rule (`CLAUDE.md`, the phases section): **a
+  budget-closed thread's Parked rows wait for the user, even on "continue"; only an extension on the record reopens it.**
+  `/challenge-pr` on #487 found the first wording attached "then" to the extension; reworded the same day.
+- 2026-12-18 (S4′ U3, X21): **three rules that could not do their job, found only on output.** (1) Qc′'s gate plant
+  (i) scores a head by its positional part alone and needs its kept pairs typed; but a B7 partner needs a row above 0.5,
+  and the positional rows top out at 0.13–0.25 on every seed and step, so the plant had no pairs and could never pass
+  (`status-S.md` "S4′ unit 3"). One read of P's row maxima before the freeze shows it: "a largest plant the design cannot
+  see". (2) X20f's rule picked the class with the largest summed excess, comparing shares with gains over unequal reader
+  counts; the winner moves with the normalisation (`status-C.md` "X21 X20f"). A plant per class would have shown it.
+  (3) `design-X21.md` froze X20f and X20e with no preflight section, a day after rule 13 was built: the lint runs at
+  check.sh, after the freeze's commit. Rules: **run `python tools/lint_repo.py` before committing a freeze; a gate's
+  plant is run once at one step before the freeze to see that it makes the objects the gate types; a rule that ranks
+  classes puts them in one unit and is shown to name each class's plant.**
+
+- 2026-12-18 (`/challenge-pr` round 2 on #488): **two gates that could not do their job, again.** (1) S4′ Qc′'s plant
+  gate cannot fail once a plant has pairs: the plant's partner is its own argmax by construction, so its bars are
+  1.0 / 1.0 always (35 of 35); it was frozen 12-10, passed U3b's sharpened plant, and was quoted as making "content" a
+  reading. (2) X20g's gate checked the null sides of G and P but not of V, the counted statistic, whose null draws sat
+  in the same record and fail (3 of 5 "lower"). Rules: **a gate's plant must be able to fail: write the plant's
+  expected table and ask what would make it fail; a gate checks the null side of the statistic that is counted, by
+  name.** The same day U3c's proposal (249) repeated (1) for a C_emb plant; caught at the freeze, before output, by
+  asking "what would make it fail".
+
+- 2026-12-19 (X19g″, `design-X19g2.md`): **a bar placed against all-or-nothing plants, with a positive control on
+  hand and unread.** The suppression bar S− ≥ 0.25 was checked only against plants at S− = 1 and 0; the design named an
+  external positive control (`L12H12`, arXiv 2610.04119) and quoted it "beside". On output the control sits at
+  S− 0.056–0.092 from 8000 on (400× chance, the most suppressive of 20 heads) and reads "neither" at every step, so
+  the rule cannot call the one known suppressor in the model; nor the in-design induction heads (`L8H6`, `L7H1`:
+  S+ 0.07–0.20, median own-id rank 48–49 k of 50 k), so all 140 head-steps read "neither" (`/challenge-pr` on #489
+  finding 1, which the first version of this entry missed). The same review found the probe could not tell a
+  duplicate-token head from a prefix-matcher (a verbatim repeat matches both); a shuffled probe showed the latter. The target's own numbers (S− ≤ 0.0007) carry the
+  reading, not the bar. The attention plants (all mass on one class) also pass by construction, the 12-18 pattern.
+  Rule: **when a positive control exists, read it once before the freeze, on the real inputs, and place the bar
+  against it**; reading a control is not reading the target. A bar that the control misses is a refusal shape, not
+  a placement.
+- 2026-12-19 (X19h, `/challenge-pr` round 2 on #489): **a date rule whose one side was on record, and a tie on a
+  plateau.** The OV turn's floor was already dated by C10 U1's records (median E2 0 from 1000), so the frozen rule
+  could read "apart" only if IOI's floor fell elsewhere; and the floor is a plateau (exactly 0.0 at 1000–3000), so the
+  frozen "earliest tie" chose the label (the latest tie reads "apart"). The PR then called the label "robust to the
+  tie-break", which it is not. Rules: **a statistic already fixed by records on disk is named as such in the design
+  (the test is then of the other side only); a rule that takes an argmin states what it does on a plateau and is
+  tested on that shape before the freeze.**
 
 ## 7. Literature found after the construction was built
 
@@ -2941,6 +3125,28 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   pushed a red check (STATE 2 bytes over its cap), the 5th time: redirecting check.sh's output to a log
   and echoing its exit code hides that `;` does not stop on failure. Fixed in the next commit. The
   `PreToolUse` hook (STATE Blocked, yours) would have refused it.
+- 2026-12-14: #482 was merged (`72fc6076`, 16:46 on 12-13) with its head at `24d2dfe2`, so two commits made after it (`d3590405`, 16:06,
+  CodeRabbit round 5's code fixes to `l2p.py` and `l2k.py`; `15603228`, 17:08, the re-run on them) never reached `main`, which held the old modules beside
+  records the new ones made (`gh pr view 482 --json headRefOid` is the check; the commit time of `d3590405` precedes the merge, so it was
+  committed but not pushed in time). The SessionStart hook's "MERGED WITHOUT ITS TIP" line caught it; both were cherry-picked clean onto a fresh branch (#483).
+  Rule: **before telling the user a PR is ready, push the tip and read `headRefOid`; after they merge, run `git log origin/main..<branch>`**, and carry any remainder in a new PR the same day.
+- 2026-12-17 (X19′, building rule 12): to diff two old file versions, Claude ran `git stash -q -- <paths>` on
+  paths with no changes (nothing stashed) and then `git stash pop`, which popped the **only** entry in the
+  shared stash list: another session's 12-03 `mutation-changepoint-scope`, onto `pyproject.toml`. Seen at once
+  in `git status`; the entry was found among dangling commits (`git fsck`), checked against the diff, put back
+  with `git stash store` and the file restored. Rule: **never `git stash` in a worktree to look at old versions;
+  use `git show <rev>:<path>`. The stash list is shared by every worktree and session.**
+- 2026-12-17 (decisions session, before 10:00), **the same slip again, hours after the rule above was written**: to run
+  `check.sh` on the parent commit, Claude ran `git stash -q` on a clean tree and then `git stash pop`, popping the
+  same `mutation-changepoint-scope` entry onto `pyproject.toml`; restored the same way (`git fsck`, matched diff,
+  `git stash store`). The rule existed on the branch but was not in view: a rule in LESSONS does not stop a reflex.
+  Same session, lesson 2's 09-24 pipe: `./scripts/check.sh | tail && git commit` committed `ffb7683c` over a
+  CLAUDE.md line-cap error (fixed in `a5994640`). Every later commit captured `rc=$?` first.
+- 2026-12-19 (X19h's freeze): **the pipe again**, a third form: `./scripts/check.sh 2>&1 | grep -E '^ERROR'; git fetch
+  && git add … && git commit` printed a `json-writer` error and committed `f0c73a30` anyway (the `;` after the grep;
+  the hazard line in STATE says "never `;`"). Pushed; fixed in the next commit (a `# json-writer:` mark on the
+  preflight tool's input, which is not a record). Earlier commits this session used `check.sh >/dev/null && …`. Rule
+  unchanged: **the commit is gated by `check.sh`'s own exit status; a display pipe is a separate command.**
 
 ## 9. Token cost: reading to orient instead of working
 
@@ -3843,6 +4049,30 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   its labels) saw it. The tests planted a state *and* the names from the same list. Rule: **an index into an
   optimiser's state maps to names through `opt.param_groups`, never `named_parameters()`; a test of a
   grouped statistic plants a state whose groups differ.**
+
+- 2026-12-13, my answer to `/challenge-pr` round 7 on #482: I wrote "tier 1 and tier 3 had finished on the previous head" without
+  looking; `gh run list` showed those runs cancelled by the next push (a push cancels the run in flight; of the last seven heads,
+  four had their runs cancelled by the next push, within minutes of it). I posted a correction and stopped pushing until the run on the current head finished.
+  **Before a sentence says what CI did, read `gh run list` for that sha; and a push inside ten minutes of the last cancels its checks.**
+- 2026-12-16, `/challenge-pr` round 2 on #485 (C8′ (s3p)). I headlined the result "neither group carries the pairing
+  alone" in STATE, EXTENDED_STATE and status-C. Two things were wrong with it:
+  - The design's own table uses "neither" for the opposite outcome, in which both swaps *keep* the excess.
+  - "Needs 256's m in both groups" claimed a location that the same section's "not established" said the unit could not separate from fragility.
+
+  I wrote the headline from the reading I favoured, not from what the two numbers allow.
+  **A headline uses the frozen table's words only for the outcome they name. Before it goes into STATE, check it against the section's own "not established".**
+
+- 2026-12-18, `/challenge-pr` on #488: **I read a cross term as a distance.** X20e's beside statistic m (A's part of
+  d⟨x̂_i, x̂_k⟩ on same-id pairs) was positive, and I wrote "A pulls identical tokens together" into the page, the card,
+  STATE and EXTENDED_STATE. A pair's distance also moves with each token's own term (same order here); the distance rate
+  (one function, 1 GPU-min) reads the opposite: A moves them apart from 512. Same review: "comparable" had no reference
+  (step 0 reads 0.59), and X20f's "lands in keys/queries" held for every head of the layer. Twice in the session I also
+  wrote a time I had not read from the clock (a freeze "06:05" that was 05:50; "07:00" at 06:08). Rules: **a sign claim
+  about pairs is read on the pair's distance (or the quantity C5 measures), not on one term of its rate; a size gets a
+  reference (step 0, peers) before it gets an adjective; a timestamp in a doc comes from `date`.**
+- 2026-12-18 09:47 (`x21_vnull_extra.py`): **a guessed timestamp again**, "fixed before output (12-18 10:05)" written at
+  09:47, into a hashed docstring, hours after the rule "timestamps from `date`" landed. Kept (editing it stales the
+  record's hash); the page states the real time. Rule: **run `date` in the same call that writes a time.**
 
 ## 12. Deleted, then needed
 

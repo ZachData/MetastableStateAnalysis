@@ -753,3 +753,139 @@ Blocked lines these replace, verbatim from STATE 2026-12-09 21:55: see "STATE.md
 - 226. *(224 frozen 12-10, so (b), S4′'s runs, by its own recommendation; say if not.)*
 
 - 220–223 (taken), decisions of 12-10 05:15 (yours): `docs/state_log.md`, "Moved from Blocked 2026-12-10 14:45".
+
+
+## Active row, moved 2026-12-17 14:54 (verbatim)
+
+| Active | Nothing running (12-17 08:58; X19′'s records of record are now the round-2 re-runs, `status-C.md` "Re-runs after CodeRabbit on #486"). **Closed 12-17, X19′** (X19's open rows; 4-unit budget; `status-C.md` "X19′ on one page"): X19a″ **"a repulsive field"** (the symmetric part turns too, E2_sym 0.50 → 0.21; non-normality is the init's); X19a′ **"a data subspace"** (410m 1000: PCs 1–10 alike, PC 1 not special: corrects X19a there); X19g′ **"one head's"** (`L7H8`) |
+
+## Decided 2026-12-17 by 14:00 (X3g's freeze, asked in session; Blocked 237 (a)'s follow-up)
+
+- **X3g's design** (`trackC_writeup/design-C5x3g.md`, proposed 12-14 on `claude/x3g-design-proposed`): freeze as written (recommended), freeze with the unrelated texts drawn from the prompt library, or not yet. *(Decided: **freeze with wider texts**: B from the library's `val` split; frozen 14:00, "Amended at the freeze"; code and run next.)*
+- **X3g's draws and dose curve** (cost found while coding: per-pair draws ≈ 5.5 GPU-h): one B per (prompt, j) (recommended), per pair as frozen, or per pair for the main arm only; the dose curve's reading. *(Decided 14:10: **one B per (prompt, j)**; **the nearest d tokens replaced**; `design-C5x3g.md` "Amended 2026-12-17 14:10".)*
+
+## Decided 2026-12-17 by 11:28 (Blocked 243 and 244, asked in session after `/challenge-pr` on #487)
+
+- 243. **(s3t)'s read and run noise** (#487 review, finding 4): the read compares share_m with 0.5 on an items-only CI, while each cell is one run (a re-run pair on order R moved S by up to 0.18 ≈ ±0.09 in share_m). (a) a re-run allowance beside, IN_M / IN_V worded "within run noise" unless the CI clears 0.5 by 0.18/D; (b) keep the rule, caveat the CI as items-only; (c) re-run one diagonal pair (XF_3 / XF0_3) under the new trainer, ≈ 1.4 GPU-h past X6c's budget. **Recommend (a).** *(Decided: **(c), against the recommendation**; the allowance is the re-run's gap over D, `design-C8ps3t.md` "Amended 2026-12-17: the diagonal re-run".)*
+- 244. **S4′ U3's floors** (#487 review, finding 3): design-S4p.md still read "no rise when P < 0.1". Report every reading under both the old 0.1 and the new 2 × init floor? (a) both, the new one as the reading; (b) the new floor only. **Recommend (a).** *(Decided: **(a)**, as recommended; written into `design-S4p.md` "Amended 2026-12-17".)*
+
+## Decided 2026-12-17 09:33 (the commit that recorded them; first written "09:40", corrected after #487 review 1; Blocked 234–237, 240–242 as STATE had them, each followed by the user's decision; in session, asked as questions)
+
+- 234. **S4′'s 0.1 induction floor** reads Tu4 plain s0's weak head (0.066) as "no rise" (s1: 0.165, a rise); Q5′ ("either clause") and U3's Qc′ lean on it. Amend it after one run? (a) keep, describe beside; (b) amend post hoc. **Recommend (a).** *(Decided: **(b), against the recommendation**; the new floor, asked as a follow-up: **2 × the init's largest head (≈ 0.011)**, Q5′'s other clause. Post hoc, flagged as such. On the runs read: plain s0 0.066, random s0 0.072, random s1 0.068 become rises; Hapax 0.0066–0.0069 stays "no rise", so Q2′'s precondition is unchanged.)*
+- 235. **S4′'s stability rule on Hapax:** Tu4 hapax s0 is "unstable" on plain held-out loss (12.5 %) and on its own kept targets too (7.1 %; `status-S.md`), so it leaves Q2′; 2 such seeds → a retrain at lr 3e-4. (a) keep the rule; (b) read each arm's own objective (same answer on s0). **Recommend (a).** *(Decided: **(b)**, each arm read on its own objective; s0 stays unstable on its kept targets (7.1 %), s1 stable (2.4 %); s2 not yet read on its own objective (`s4p_u2_heldout.py --all`, CPU minutes; it goes into S4′ U3).)*
+- 236. **S4′ Q2′ reads "not asked" on every transition** if its Hapax precondition holds: each of t0–t3 lacks a read rise on a stable run, and Hapax s2 is stable, so no retrain (`status-S.md` "Confound"). (a) as frozen, the paired differences beside; (c) Q2′ on the read rises as description (needs a "no rise" rule: t1 Hapax earlier, t2 later). **Recommend (a).** *(Decided: **(c)**, description; the "no rise" rule, asked as a follow-up: **report both**, "missing" (the pair dropped) and "censored later than all", side by side.)*
+- 237. **C5's X3g** (`docs/EXTENDED_STATE.md`): a duplicate-preserving null, to say whether same-id parting exceeds generic context mixing; needs a rule for how much they part under a generic dynamics (a naive copy holds cosine 1). (a) design it as a unit; (b) drop it. **Recommend (a), before more mechanism units.** *(Decided: **(a)**, as recommended; a draft is on branch `claude/x3g-design-proposed`.)*
+- 240. **X19f's gate failed its null check** (7 of 10, rule ≥ 8): against its 20 fixed reference draws "away" fires 18.5 %, "toward the turn" 3.5 % (200 null draws; no state read). (a) amend (f1) to the 200-draw null's 2.5 / 97.5 % quantiles, normalise by u's V and O parts (#485 review 4), and read; (b) read as frozen, "away" flagged; (c) close refused. **Recommend (a).** *(Decided: **(a)**, as recommended.)*
+- 241. **C8′ (s3r)'s spike check, and X6's budget** (#485 review 4): score it (a) at the point (both hold) or (b) at every CI corner, like the wordings (XMF fails); and X6's budget before a 7th unit. **Recommend (b); close X6 at six.** *(Decided: **(b)** for the spike check (it fails at XMF's upper corner; the spike reading stays a hypothesis); **X6 extended to a 7th unit, against the recommendation, on the record**: the 7th is **X6c** (F256 / G256 split by m and v), then X6 closes.)*
+- 242. **X19′ opened on "continue"** after X19 closed at its budget (its rows said a unit is yours to open; #486 review 3): own 4-unit budget, ≈ 1.5 GPU-h. (a) accept it; (b) accept it, and from now a budget-closed thread's Parked rows wait for you; (c) treat its readings as unasked. **Recommend (b).** *(Decided: **(b)**, as recommended. New rule: a budget-closed thread's Parked rows wait for the user, even on "continue" (`LESSONS.md` 6).)*
+
+## Decided 2026-12-15 16:30 (verbatim, Blocked 238 and 239 as STATE had them; cap)
+
+- 238. **After C10 U3:** (a) stop C10 here; (b) X5b, 143000 under a wiring tolerance calibrated on the trained step (post hoc, beside, ≈ 15 GPU-min); (c) X5c, a partial-flip design (layer by layer, or to E2 = ½) **with a mirror control and damage-matched controls** (#484 review, finding 1: without them it reads damage again). **Decided by you 12-15 15:45 ("follow your recommendation"): (c), with (b) beside.** (b) is X5b (`design-C10.md` "X5b", rule fixed 16:00; runs after (s3m)); (c) is drafted as C10 U4, its freeze yours.
+- 239. **C10 U4's freeze: decided by you 12-15 16:05: D1 (b) single layers, D2–D5 as recommended** (`design-C10.md` "U4: frozen"; ≈ 2.5–3.5 GPU-h, queued after (s3m) and X5b). (Asked in session: "As recommended" (6 bands of 4 layers), "Single layers instead", "Flip only", "Not yet"; the user chose single layers.)
+
+## Moved 2026-12-15 19:20 (verbatim; the Last closed row and the Active row's U3 text; cap)
+
+Active, C10 U3: **C10 U3** (233, yours): flipping every head's repulsive OV eigenvalues **breaks 410m** (v1 NLL +4.2–6.1 nats; copying "lost", V "lower", not specific); the four induction members' own flip costs **1.0–1.9 %** of copying (small, but beyond all 40 same-layer draws); 143000 refused (S2's hook reproduces the model to 5.15e-4 there, a correction to S2; §3.149)
+
+| Last closed | 2026-12-14: **C8′ (s3g)** "keeps", 0.59 of E's (a second matched foreign state; the first's 0.19 was one state's). Older: `docs/state_log.md` "Moved 2026-12-15 15:00" |
+
+## Moved 2026-12-15 15:00 (verbatim; the Active row and the decided Blocked 233, 232's old text; cap)
+
+| Active | Nothing running (12-14 08:45). **Closed 12-14** (PR #483): **C8′ (s3g)** (X1b, taken on `continue`): a second matched foreign state reads **"keeps"**, 0.59 of E's excess (the first's 0.19 was one state's; `status-C.md` "C8′ (s3g)"; page https://claude.ai/artifact/4aj7HTbPrbYn9GV9B5M8Jp). **Carried:** #482's two unmerged commits (`l2p`/`l2k` fixes and the re-run, LESSONS 8). **Offered, not run:** a design page for 237 on branch `claude/x3g-design-proposed` (no PR). Earlier (12-13: Library L′ (a), the C5 chain): `state_log.md` "Active row, moved 2026-12-14" |
+| Last closed | 2026-12-11: **S4′ U2** (Q2′'s precondition holds, every transition "not asked", 236; Q5′: induction forms on Tt4; §3.127); **C8′ (s3d)** "momentum-led, not recovering": alignment with the carried direction fades by 272, the turn stays (§3.128). 12-10's: `docs/state_log.md` "Last closed, moved 2026-12-11 05:10" |
+
+- 233. **C10 U3's freeze** (`design-C10.md` "U3 (proposed)"): D1 the edit (a) residual-metric flip on 410m / (b) head swap F→A0 on 70m / (c) step-128 transplant; D2 heads (a) all / (b) the four 7d members against 4 random / (c) both; D3 S2's rules, or a placed lean; D4 410m only, or + 160m; D5 1 unit + close-out, or 2. **Recommend D1 (a-eig: the Schur flip is not unique), D2 (c), D3 (a), D4 (a), D5 (a).** GPU after S4′ U2 frees it. *(Decided 2026-12-15 14:30, the user's, in session: D1 (a-eig), D2 (c), D3 (a), D4 (a), D5 (a), as recommended. C10 U3 ran and closed the same afternoon.)*
+- 232. (the text before 12-15) **After C8′ (s3v)** ("both needed", not robust; post hoc, XA's step is 0.89 of E's and turned ≈ 50°, so the label may read step size, #478 round 2): (d) the direction: **taken on your "continue" as recommended; (s3d) read 12-11: momentum-led, not recovering (confirm)**; (a) a foreign-but-matched control (256's weights with another order's 256 Adam state; **taken on your "continue" as recommended; (s3f) 12-13: "graded", 0.19; (s3g) 12-14, a second state: "keeps", 0.59; XA's 0.09 (confirm)**); (b) m against v (2 arms; v differs ≈ 4 % on the MLPs, so likely uninformative); (c) neither. **(b)'s "likely uninformative" is weaker now (S differs 3× between two states with near-equal √v), but the m-or-v attribution rests on three points.** **Recommend (b), read as description.** *(12-15 14:30: (b) taken by the user in session, "as recommended, read as description"; run as C8′ (s3m).)*
+
+## Active row, moved 2026-12-16 05:50
+
+| Active | Nothing running (20:07). **Closed 12-15:** **C10 U4** (239): one layer at a time at matched damage, the flip cuts copying beyond random damage in 13 / 9 / 12 of 24 layers (1000 / 4000 / 143000), the mirror at chance: **copying uses the repulsive sign** (layers 7–12 early, up to −6 % at almost no loss; L4 −48 % at 143000; `status-C.md` "C10 U4"). **C10 X5b** (post hoc): the hook is wired right at 143000 (1.5e-12; U3's refusal was float32 rounding, S2 corrected back); there the all-heads flip is no worse than random edits of its size, and the members' flip "survives" (G −0.1 %): U3's specific 1–2 % is absent in the trained model (`status-C.md` "C10 X5b"). **C8′ (s3m)** (232 (b)): **"the pairing is in the first moment"**: 288's v with 256's own m keeps 0.86 of E's excess, 288's m with 256's own v leaves 0.06 (below the whole swap's 0.09); the window's loss spike splits the same way (`status-C.md` "C8′ (s3m)"). **C10 U3** (233, yours; §3.149; text in `state_log.md` "Moved 2026-12-15 19:20") |
+
+## Active row, moved 2026-12-14
+
+| Active | Nothing running (12-13 15:41). **Closed 12-13** (PR #482): **Library L′ (a)**: the library sits below the 7 for their text, not their length; the span moves Δ ≤ 0.0044 (§3.148). **C8′ (s3f)** (232 (a)). **The C5 chain** (X2–X3r; `status-C.md` "C5 on one page"): the centred excess sits in same-id token pairs (7 prompts); identical tokens part (cosine 1 → 0.4–0.85), from step 256–512 on, early attention (layers 3–5) then MLPs (6–23) each needed at steps ≤ 1000 (M1y; placebo M1z/M1aa: not separable from collateral at 4000); forcing them equal removes the *centred* falling, **not the raw break** (M1ad), which the MLPs write at 1000 (M1ae) |
+
+## Active row, moved 2026-12-17 06:20
+
+| Active | Nothing running. **Closed 12-16, C8′ (s3r)** (X6e): the flipped MLP swap doubles E's excess (1.98×, the swap's mirror); F256's m keeps 0.11 ("graded"); spike check 241. **(s3q)**: a random change of the swap's size keeps E's excess (1.09): content, not size. **Closed 12-16, X19** (the OV turn; 5-unit budget; readings in `status-C.md` "X19 on one page"): X19a H1 1 of 3, the top PC post hoc; X19f gate failed (240) |
+
+| Last closed | 12-15's (C10 U4, X5b, C8′ (s3m), U3): `docs/state_log.md` "Active row, moved 2026-12-16 05:50" |
+
+## Blocked 232, moved 2026-12-17 (verbatim; STATE's cap)
+
+- 232. **After C8′ (s3v):** (d) and (a) taken on your "continue" ((s3d) momentum-led; (s3f) 0.19, (s3g) 0.59: **confirm**); **(b) taken by you 12-15, read as (s3m): "in the first moment"**; X6b, d, e taken on "continue" as (s3p)–(s3r) (**confirm**; their Parked are yours) (four runs, 2.9 GPU-h, not the 1.5 quoted: flat controls, LESSONS 1). Full text: `state_log.md` "Moved 2026-12-15 15:00".
+
+## Running and Read 12-17 rows, moved 2026-12-18 05:45 (verbatim; X3g finished)
+
+| Running | Nothing. **X3g stopped on your word 12-17 15:47** with 112 of 126 records, all loading; seed 4's steps 4000 and 143000 are missing. Resume: `Mets_hdd_storage/c8p/x3g_queue.sh` skips records already written. Its code stays `db582e84`'s `c5_x3g.py` (it hashes itself into every record): don't edit it before the run finishes |
+| Read 12-17 | **X20d**: **"both"** (the re-read arm's "lower" is thin: its controls moved less), unequal: copying loses 49–65 % without the transport block and ≈ 1 % without the re-read block, which holds every eigenvalue and the turn (`status-C.md` "X20d on one page"). **C8′ (s3t)** (X6c; X6 closed at 7 units): **"mostly in their first moment"**, share_m 0.72 [0.67, 0.76]; not additive; a re-run differs by −0.09 per item (noise floor) (`status-C.md` "C8′ (s3t)"). **X20a** (your rotation question): **"not rotation; transport between subspaces"**: 84 % of a turned head's write leaves the space it reads (`status-C.md` "X20a on one page"). **X19f** (240 (a)): **"not linked at 256"**: every state's step pushes the heads toward the turn (and the way each turns, r 0.74), but the excess-removing m pushes further than A0's own (`status-C.md` "X19f") |
+
+## Blocked pointers, moved 2026-12-18 06:20 (verbatim; STATE byte cap)
+
+- 238, 239 decided by you 12-15 (C10 X5b beside U4; U4 frozen with single layers): `state_log.md` "Decided 2026-12-15 16:30".
+- 243 (c) (s3t) re-runs one diagonal pair (its gap sets the read's allowance) and 244 (a) S4′ reports both floors: decided by you 12-17 by 11:28 (`state_log.md` "Decided 2026-12-17 by 11:28").
+
+- 234–237, 240–242 decided by you 12-17 by 09:33, in session (`state_log.md` "Decided 2026-12-17 09:33"): **234 (b)** floor amended post hoc to 2 × init (≈ 0.011); **235 (b)** each arm's own objective; **236 (c)** Q2′ on read rises as description, "no rise" reported both ways; **237 (a)** X3g designed as a unit; **240 (a)** X19f amended and read; **241 (b)** spike check at every corner, **X6 extended to a 7th unit: X6c**, then closes; **242 (b)** a budget-closed thread's Parked rows wait for you.
+
+## Decided 2026-12-18 06:32 (verbatim, Blocked 245 and 246 as STATE had them; the user's answers in session)
+
+- 245. **S4′ Qc′'s gate refuses** (`status-S.md` "S4′ unit 3"): the positional plant never condenses into a B7 partner on Tu4 (P's rows top ≤ 0.25 vs 0.5), so Qc′ cannot be read. (a) accept: Qc′ refused, tables beside as description, S4′ to its close-out; (b) a temperature-scaled P plant re-gated from the reserve unit (post hoc twice: after output, after a QUICK print); (c) another positional test (random-token inputs, design D4 (b)). **Recommend (a).**
+*(Decided: **(b)**, "Temperature-scaled P plant".)*
+- 246. **X20g's freeze** (`design-X21.md` "X20g", proposed 12-18 06:08): X20d's two arms read on the energy break's V and C5's parting. D1 (c) both, V counted; D2 (a) S2's labeller; D3 (b) + 512; D4 (b) no key-read sibling now; D5 X20f's record: (a) "mixed" as read, (b) "refused" (its rule is defective; `/challenge-pr` on #488, 4). **Note:** V at 1000/4000 is already in X20d's records, unread (`design-X21.md` "X20g"): freeze before anyone opens it. **Recommend as listed, D5 (b)** (≈ 6 GPU-min; harness and gate ready, 12-18).
+*(Decided: **freeze as proposed**, D5 (b).)*
+
+## Moved 2026-12-18 (STATE byte cap)
+
+Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows toward an unrelated context's and stays below it: **not more than generic context dependence**; no arm reaches 1.25 (`status-C.md` "C5 X3g on one page").
+
+## Decided 2026-12-18 08:05 (verbatim, Blocked 247 and 248 as STATE had them; the user's answers in session)
+
+- 247. **Qc′'s gate cannot fail once a plant is evaluable** (`/challenge-pr` r2 on #488; `status-S.md` "S4′ unit 3b"): a plant's partner is its own argmax by construction (0 content-only pairs in all 35). (a) record Qc′ as described, not read ("content" = the residual-stream term); (b) keep "read, post hoc twice"; (c) a graded plant (P + c·C mixes) as a new unit. **Recommend (a).**
+*(Decided: **(c)**, "Graded plant, new unit".)*
+- 248. **X20g's V null fails at its gate** (3 of 5 null draws "lower" vs ≥ 4 of 5 "as its controls"; `status-C.md` "X21 X20g"): (a) X20g refused on calibration for V, the parting kept as description; (b) keep "both" with the caveat. **Recommend (a).** Also: C10 U3/U4's V labels were never null-checked; re-check from records (CPU minutes)?
+*(Decided: **(a)**, "Refused on V; parting kept", with the C10 U3/U4 re-check.)*
+
+## Decided 2026-12-18 09:13 (verbatim, Blocked 249 as STATE had it; the user's answer in session)
+
+- 249. **S4′ U3c** (247 (c); `design-S4p.md` "U3c, proposed"): a graded plant cannot fail either (its table is a function of the plant's own argmaxes). (a) none, Qc′ described; (b) split the content term by source (embedding vs earlier heads' writes), with a check that can refuse; (c) the graded plant as a code check. **Recommend (b).**
+*(Decided: **(b)**, "Source split of C (Recommended)": "I freeze it as written … and run it".)*
+
+## Decided 2026-12-18 11:40 (verbatim, Blocked 250 as STATE had it; the user's answer in session)
+
+- 250. **X1c's freeze** (`design-C8ps3h.md`, proposed): s3g's runs with order seed 5 (`c8pforeign_train.py`, parameterised, state digest bound, gate write-once); R_h as s3g's, plus a **rank rule** fixed now: c_H (carried-direction cosine) computed before the arms predicts S_H's interval among S_A / S_F / S_G. The rebuild (≈ 1.9 GPU-h) runs before the freeze. **Recommend freeze as proposed.**
+*(Decided: **frozen as proposed**, "Freeze as proposed (Recommended)". Same answer: of the open §1 rows the user opened **X19a‴** only; X3s, X3t, X19g″ stay theirs.)*
+
+## Moved 2026-12-18 13:40 (STATE byte cap; Read 12-18 row, verbatim)
+
+| Read 12-18 | **C5 X3g** (237 (a), frozen by you): **"less than baseline"**: identical tokens in one text part less than after an unrelated text (centred R_24 0.24–0.28 at 512, 0.64–0.65 at 4000; all six cells). **Not more than generic context dependence** (`status-C.md` "C5 X3g on one page"). **Smoke red 12-18 was a test**: a planted eigenvalue on the SLQ threshold; fixed (LESSONS 4). **S4′ U3** refused by its gate; **U3b** (245 (b)) sharpened it: passes on 3 of 3, the rule outputs "content", but that gate cannot fail (247, description); **U3c (249 (b), frozen by you): the content pick runs through the written path** (earlier heads' writes; f_W ≥ 0.991, every class, step, seed); what they relay is one layer down; K-composition seen in weights (ω 0.30–0.59, Haar max 0.08) (`status-S.md` "S4′ unit 3"). **X21**: X20f refused, X20e generic (`state_log.md` "Moved 2026-12-18 09:57"); **X20g refused on V** (248 (a); 20 extra draws later read its gate's null failure as chance; it stays refused); the parting (null passes) falls when the transport block is dropped, 512–4000 (`status-C.md` "X21 on one page") |
+
+## Moved 2026-12-18 09:57 (STATE byte cap; Read 12-18 row, verbatim)
+
+ **X21 X20f refused** (its rule mixes units, mine; 246 D5 (b); keys/queries over values, as the layers' other heads: not specific); **X20e "comparable"** (A's part 0.69 of S's at 1000, but generic: 0.59 at step 0); beside, A moves same-id pairs *apart* from 512 ;
+
+## Blocked pointers, moved 2026-12-18 09:58 (verbatim)
+
+- 245, 246 decided by you 12-18 06:32 in session: **245 (b)** a temperature-scaled P plant from S4′'s reserve unit (U3b); **246 frozen as proposed** (X20g runs; X20f recorded "refused"). Texts: `state_log.md` "Decided 2026-12-18 06:32".
+- 247, 248 decided by you 12-18 ~08:05 in session: **247 (c)** a graded plant as a new unit (U3c; proposal first, see Next); **248 (a)** X20g refused on calibration for V, the parting kept; C10 U3/U4's V labels re-checked from records. Texts: `state_log.md` "Decided 2026-12-18 08:05".
+- 249 decided by you 12-18 09:13: **(b)** split C by source (U3c, frozen; `design-S4p.md` "U3c"). Text: `state_log.md` "Decided 2026-12-18 09:13".
+
+## Moved 2026-12-19 14:31 (STATE byte cap; Read 12-18 row, verbatim)
+
+| Read 12-18 | **X1c, C8′ (s3h)** (250, frozen by you): a third rebuilt Adam state **"keeps"** (S 3.17 = 0.63 of E's, robust); its carried-direction cosine (0.37, written before the arms) predicted [0.46, 0.97]: **"rank broken"**; neither closeness measure orders the four states (`status-C.md` "C8′ (s3h)"). **X19a‴** (opened by you): the turned heads' profile over PCs 1–10 is a **uniform span**, 10 of 10 seeds of 410m at 1000 (λ 0.00–0.09 by cosine; beside, the against-strength sits 0.09–0.22 toward the variance plant; `status-C.md` "X19a‴ on one page"). Earlier 12-18 reads (X3g, smoke, S4′ U3–U3c, X21): `state_log.md` "Moved 2026-12-18 13:40" |
+
+## Moved 2026-12-19 15:00 (STATE byte cap; Read 12-19 row's X19g″ text, verbatim)
+
+**X19g″** (an open §1 row, no decision; `design-X19g2.md`): `L7H8` reads **"neither (attends: dup)"** at 8000; its probe mass on i − 96 is 0.92–0.95 from 4000 (0.38 at 2000, 0.02 at 1000), but a shuffled probe and the text split (post hoc, #489 round 1) show it matches the token **with its predecessor**: a **repeated-bigram head**, not a duplicate-token head. Its direct write is neutral on its token's logit (median rank ≈ chance). The rule's OV bar misses every known head (copiers and the suppressor `L12H12`; LESSONS 6). `status-C.md` "X19g″ on one page".
+
+## Decided 2026-12-19 15:43 (the user's answers in session, to two questions asked 15:21)
+
+- "Which should I run next in this 10-hour session?" → **"X19h′ causal flip (Recommended)"**: flip the 17 copying heads' repulsive eigenvalues back at 3000–5000 (C10 U3's arm) and read IOI accuracy, with a head set selected at the floor beside the paper's; a design frozen before output.
+- "Do you confirm that opening [of X19h], so its frozen label stands, or should its label be treated as description?" → **"Confirm the opening"**: X19h's design counts as frozen; "same window" stands as its reading, with the tie caveat.
+
+## Decided 2026-12-19 15:46 (the user's answers in session, a batch asked before their absence)
+
+- X19h′'s nulls → **"Both nulls (Recommended)"**: 20 size-matched random edits on the same 17 heads (U3's ctl) and the flip on 20 random 17-head sets; steps 3000, 4000, 5000 read, 2000 beside.
+- X19h′'s floor set → **"Direct logit at 2000 (Recommended)"**: the 17 heads whose direct write at END most favours S over IO on our IOI set at 2000.
+- After X19h′ (multi-select) → **"Blocked 251 (a) span reach", "X19g‴: L7H8 and parting", "ABBA/BABA beside on X19h"** (X19g‴ lifts C5's written stop for that one unit only).
+- Old confirmations → **"Confirm both (Recommended)"**: X19a‴'s freeze stands; Blocked 232's items taken on "continue" ((s3d), (s3f), (s3g), (s3p)–(s3r)) are confirmed.
