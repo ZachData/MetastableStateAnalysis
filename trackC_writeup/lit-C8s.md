@@ -56,11 +56,20 @@ optimiser state. (s3p) is not a replication.
 
 | id | what it is for here |
 |---|---|
-| 2207.14484 (Cohen et al., adaptive EoS) [S] | Adam's stability is set by the **preconditioned** sharpness (threshold 38/η, which U2 already uses), not the raw one. So K1's raw d ᵀ H d may be the wrong metric. Amendment: K1′, the same quotient under the foreign state's own preconditioner, goes beside |
-| 2609.18314 (*Beyond quadratic loss: the stability phase diagram of Adam*) [S] | spikes when an update crosses the quadratic core into a steeper wall: the overshoot depends on the step's length along high curvature. This supports the framing of K1 and K3; it is a whole-model account, with no foreign state |
+| 2207.14484 (Cohen et al., adaptive EoS) [H] | Adam's stability is set by the **preconditioned** sharpness (threshold 38/η, which U2 already uses), not the raw one. So K1's raw d ᵀ H d may be the wrong metric. Amendment: K1′, the same quotient under the foreign state's own preconditioner, goes beside |
+| 2609.18314 (*Beyond quadratic loss: the stability phase diagram of Adam*) [H] | spikes when an update crosses the quadratic core into a steeper wall: the overshoot depends on the step's length along high curvature. This supports the framing of K1 and K3; it is a whole-model account, with no foreign state |
 | 2403.08763 (Ibrahim et al.) [S] | keeping or discarding Adam's state barely matters in continual pretraining: with high β the old state decays fast. Consistent with an effect confined to the 16-step window; no swap between runs |
 | 2501.06842 (SPAM), 2304.09871 (Molybog et al.) [S] | already above: m-side accumulation; an update uncorrelated with descent (K2's quantity, read whole-model) |
 
 No source found that predicts how much of a learning-rate overshoot passes through a *foreign* optimiser state, or
 that relates it to the curvature or descent of that state's step at the receiving weights. (s3x) would not be a
-replication. All [S]: read 2207.14484 §3 and 2609.18314's abstract before the freeze.
+replication.
+**Read 2026-12-20 [H]** (one fetch each, first ≈ 40k characters verbatim, the rest summarised): 2609.18314's
+criterion is spectral. Lemma 1 (§3) puts instability at "(1−β1)/(1+β1) λmax(D_t H_t) > 2/η", with D_t = diag[(√v̂+ε)⁻¹].
+A directional slice along d̂ = D g / ‖D^½ g‖ (§4, Eq. 9) measures the core–wall landscape and is not a stability test.
+It treats no learning-rate change and no state swap. In 2207.14484 the 38/η threshold is derived for full-batch,
+frozen-preconditioner Adam (§4); in minibatch runs the preconditioned sharpness "never rises more than a bit beyond"
+it (§5); a sudden learning-rate raise is not studied (only warmup, §5, Fig. 7); Rayleigh quotients along the step
+are not computed. **For (s3x):** both criteria depend on the state only through v (D). (s3t) and (s3w) put the spread
+mostly in m, so neither criterion alone can be what sets S. The step-direction candidates (K1–K3) stay primary, and
+the foreign-preconditioned top eigenvalue λmax(D_X H) is the natural v-side beside.

@@ -4,7 +4,7 @@
 "continue … until at least 4pm". **Proposal only: the freeze is the user's (Blocked 255).** Nothing in it has been
 computed. Tier 1. Scan: `lit-C8s.md` "Added 2026-12-20 for (s3x)" (three searches, summaries only). It found no
 source on a foreign optimiser state's pass-through, so this is not a replication. It argues for the preconditioned
-metric (K1′ beside, below). Two papers are to be read before the freeze.
+metric (K1′ beside, below). The two papers were then read ([H]): both criteria are v-only (see the λmax(D_X H) beside).
 Budget: **Stage 1: 1 unit (≈ 30 GPU-min + CPU); Stage 2, only if the user opens it after Stage 1: 1 unit +
 close-out (two rebuilds and their arms, ≈ 7 GPU-h).** Exit: Stage 1's table written, or a check refuses.
 
@@ -44,7 +44,10 @@ finite and has the same parameter order as the weights; E's d is A0's own saved 
 **Beside:** K1–K3 by group (MLP, attention, other); ‖d_X‖ / ‖d_E‖; **K1′**, K1 under the foreign state's own
 preconditioner (d_Xᵀ P_X^½ H P_X^½ d_X / d_Xᵀ d_X, P_X = 1 / (√v̂_X + ε)). Adam's stability is set by the
 preconditioned sharpness (Cohen et al. 2207.14484; scan `lit-C8s.md` 2026-12-20). K1′ is beside, not a fourth
-candidate, to keep the count at three. **The user may prefer K1′ as K1**: the scan argues for it.
+candidate, to keep the count at three. Also beside: **λmax(D_X H)**, the foreign-preconditioned sharpness that both
+scanned papers use as Adam's stability criterion (2609.18314 Lemma 1; 2207.14484 §4), from 20 Lanczos steps. It
+depends on the state only through v, and (s3t) and (s3w) put the spread mostly in m. So it is the v-side control:
+if it orders S where K1–K3 do not, the m-reading needs a second look.
 
 ## Stage 2 (the user's, after Stage 1)
 
