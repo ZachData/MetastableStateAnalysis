@@ -254,11 +254,16 @@ def read(a) -> int:
         print("READING (raw, 1000)", k, v)
     for k, cs in res["p_cells"].items():
         print("P", k, res["p_sentences"][k], " | ".join(
-            f"s{sd}: {c['n_base']}→{c['n_real']} " + ("thin" if c["thin"] else f"Rm {c['Rm_real']:+.2f} plc {c['Rm_placebo_median']:+.2f}")
+            f"s{sd}: {c['n_base']}→{c['n_real']} " + ("thin" if c["thin"] else f"Rm {_f(c['Rm_real'])} plc {_f(c['Rm_placebo_median'])}")
             for sd, c in cs.items()))
     for k, cs in res["z_cells"].items():
-        print("Z", k, " | ".join(f"s{sd}: {c['n_base']}→{c['n_z']} Rm {c['Rm']:+.2f}" for sd, c in cs.items()))
+        print("Z", k, " | ".join(f"s{sd}: {c['n_base']}→{c['n_z']} Rm {_f(c['Rm'])}" for sd, c in cs.items()))
     return 0
+
+
+def _f(x) -> str:
+    """A printed Rm: n/a where the cell has no base fall (Rm None; code review on #490)."""
+    return "n/a" if x is None else f"{x:+.2f}"
 
 
 if __name__ == "__main__":
