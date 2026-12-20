@@ -1079,6 +1079,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   "records of record" line, not from the module's default; a value that is absent by design (its own recorded label
   says why, e.g. "not targeted" has no λ) is omitted rather than written `None`; any other missing value stays `None`,
   so the writer's guard still refuses it** (narrowed after `/challenge-pr` on #488 round 4, finding 4).
+- 2026-12-20 (C8′ (c) spectrum, stand-in review on #491): `c8p_c_spec.py` defined `KNOWN_TOL = 5e-3` for its known
+  answer (top Ritz value = the published tops) and never compared against it; 4 of 21 cells exceeded it (up to 1.7 %),
+  and the write-up explained the gap, but the code would have written a wrong operator's records just as quietly.
+  The gaps were all upward (a better-converged top), so the records stand. Rule: **a constant named for a known
+  answer is used in a refusal or does not exist; "reported, not gated" is stated in the docstring and the record.**
 
 ## 3. The input changes underneath code that assumed it was fixed
 
