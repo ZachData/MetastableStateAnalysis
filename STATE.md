@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **Nothing running; GPU free** (16:45). **Closed 12-20:** C8′ (s3x) Stage 1 (below); earlier today C8′ (s3i), (s3w), C5 M1af, M1ag, X19h″, C10 U2r (`state_log.md` "Moved 2026-12-20 16:50") |
-| Read 12-20 | **C8′ (s3x) Stage 1** (255 (b), frozen 16:15): **"none orders"**: at A0's 256 weights neither the foreign step's curvature (K1), descent (K2) nor one-step ΔL (K3) orders S over the six states (largest \|ρ\| 0.49, rule ≥ 0.9); the v-only λmax(D_X H) neither (−0.26). **The C8′ foreign-state line closes at "a spread nothing measured predicts"** (the design's exit; Stage 2 not proposed). Beside: 0.94–0.96 of every carried step's ‖d‖² sits in embeddings/unembedding/LayerNorms. `status-C.md` "C8′ (s3x)" |
+| Read 12-20 | **C8′ (s3x) Stage 1** (255 (b), frozen 16:15): **"none orders"**: at A0's 256 weights neither the foreign step's curvature (K1), descent (K2) nor second-order ΔL (K3; out of its range at ‖ηd‖ ≈ 4, so ≈ K1: #492 challenge) orders S over the six states (largest \|ρ\| 0.49, rule ≥ 0.9); the v-only λmax(D_X H) neither (−0.26); beside, post hoc, the **actual** one-step ΔL neither over six (+0.20) but **−1.00 over the four rebuilt** (a lean; 257). **The C8′ foreign-state line closes at "a spread nothing measured predicts"** (the design's exit; Stage 2 not proposed). `status-C.md` "C8′ (s3x)" |
 | Next | **X19c** (frozen 16:15 as recommended; ≈ 1.5 GPU-h; `design-X19c.md`): a fresh session (its runner is new code). After it, every open §1 row (X19d, X19e) is yours |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -32,7 +32,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–255 decided by you (12-17 to 12-20; 231, 251, 253, 254, 255 at 16:15): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15".
-- 256. **(s3x)'s η, confirm the reading:** the design's "η = 1.58 × A0's lr at 257" was read as the bumped arms' rate (1.58 × peak = 1.58e-3), fixed before any output; A0's own 1.58 × `lr_pythia(256)` (2.8e-4) gives the same ranks (ρ 0.26), so no reading moves. (a) confirm; (b) swap the scored column. **Recommend (a).**
+- 256. **(s3x)'s η, confirm the reading:** the design's "η = 1.58 × A0's lr at 257" was read as the bumped arms' rate (1.58 × peak = 1.58e-3), fixed before any output; A0's own 1.58 × `lr_pythia(256)` (2.8e-4) gives the same ranks (ρ 0.26), so no reading moves. (a) confirm; (b) swap the scored column. **Recommend (a)** (the arms ran at 1.58e-3: `c8ps3v_train.py:224`, the #492 challenge).
+- 257. **(s3x)'s post hoc lean:** the actual one-step loss rise orders the four matched rebuilds inversely (F > I > G > H, ρ −1.00; not E, XA: ρ +0.20 over six). (a) leave it as a lean, the line closed; (b) a held-out test: freeze "larger ΔL → lower S" on matched rebuilds, then two new rebuilds (order seeds 7, 8) and their arms (≈ 7 GPU-h). **Recommend (a):** one of ≈ 8 columns read on four points (each ±1 by chance 1/12), so the lean is weak against its cost.
 
 ## Open PRs and branches
 
