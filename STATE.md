@@ -21,7 +21,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **GPU chain, one queue after another** (`Mets_hdd_storage/c8p/*.log`, `c5m1af_ag_queue.log`): **C8′ (s3w)** training (251 (b), `design-C8ps3w.md`; 05:15 → ≈ 08:10) → **X19h″** (`design-X19h2.md`) → **C5 M1af** (X3s) and **M1ag** (X3t) → (s3w) records and read → **C8′ (s3i)** (251 (c), `design-C8ps3i.md`; ≈ 3.5 GPU-h). Each design frozen on your 05:07 opening (confirm). **Closed 12-20:** C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
-| Read 12-20 | **C10 U2r** (231 (b), (e); description): a paired readability rule passes its planted null on the released grid at the bar (0.050) and fails it on the harness grid (0.068), so L3 stays "unread"; F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
+| Read 12-20 | **C10 U2r** (231 (b), (e); description): L3 stays "unread" under a paired rule (seed 1 unreadable; the rule's null sits at the bar, #490 review); F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
 | Next | The queue above; then X19c's design draft (your spare-time pick: proposal only, the freeze yours) and the session's stand-in review |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -31,7 +31,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 *Open items only, one line each; full texts in `docs/state_log.md` (decided items, and the pre-rewrite copy). Numbers stay stable.*
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
-- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. (b) and (e) **run on your 12-20 05:07 spare-time pick as C10 U2r (closed, description)**: the paired rule fails its null on the harness grid, so L3 stays "unread"; F½'s dip is real. Nothing of 231 is left open: close it?
+- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. (b) and (e) **run on your 12-20 05:07 spare-time pick as C10 U2r (closed, description)**: L3 stays "unread" (seed 1); F½'s dip is real. Nothing of 231 is left open: close it?
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".

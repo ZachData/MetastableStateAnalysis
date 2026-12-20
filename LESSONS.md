@@ -1551,6 +1551,14 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-20, C10 U2r (`/challenge-pr` on #490, findings 1–3): a planted null took its step noise from
+  "the flat start" (steps ≤ 64), pooled over runs, two of which (F, F′) have their dip inside that window.
+  The pooled noise was 18× A0's, and the null "failed" (0.068) because of it; with A0's noise it passed.
+  Both rates sat within Monte Carlo error of the bar anyway. The record's label also named the null rather
+  than the run that actually made L3 unread. Then the design, code and record went into one commit, so
+  "written before any number" could not be checked. Rules: **a noise window must exclude every run's
+  effect, not just the typical run's; at a bar, report the Monte Carlo error before calling pass or fail;
+  commit the design before running even for a post hoc CPU read.**
 - 2026-12-15, C10 U4's calibration gate (caught by a CPU smoke test before any GPU pass): the planted
   null read each of the 20 matched controls against the other 19 and asked for ≥ 18 "as its controls".
   The smallest and largest of 20 values are always extreme, so that count is always exactly 18: the
