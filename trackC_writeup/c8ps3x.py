@@ -20,7 +20,7 @@ that orders is nominated for Stage 2, which is the user's.
 
 Known answers (each refuses): the HVP's symmetry |vᵀHu − uᵀHv| / ‖Hu‖ ≤ 1e-3 (U2's definition, unit u, v); the HVP
 against a central difference of the gradient along each unit d (fp32, step FD_EPS) within 1 %; g finite and equal
-over two micro-batch splits (1 row and 8 rows) within 1e-4; every d finite and shaped as its parameter, every
+over two micro-batch splits (1 row and 2 rows; 8 rows ran out of GPU memory) within 1e-4; every d finite and shaped as its parameter, every
 parameter mapped once; the state files at their step, H's and I's sha256 equal to their arms' `meta.json`; S read
 from the reads' pinned records. Beside (not gated): K1–K3 by group, ‖d‖/‖d_E‖, K1′ under the state's own
 preconditioner, λmax(D_X H) from 20 Lanczos steps (U2's operator and `power`), K3 at A0's own rate.
@@ -293,7 +293,7 @@ def run(out: Path) -> None:
     g = grad(1)
     if not all(bool(torch.isfinite(t).all()) for t in g):
         raise C8ps3xRefused("g is not finite")
-    g8 = grad(8)
+    g8 = grad(2)
     g_rel = nrm([a - b for a, b in zip(g, g8)]) / nrm(g)
     del g8
     if g_rel > G_TOL:
