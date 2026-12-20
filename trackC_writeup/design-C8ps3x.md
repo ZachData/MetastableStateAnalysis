@@ -2,8 +2,9 @@
 
 **Proposed 2026-12-20 14:10** by Claude, from (s3i)'s Parked item ("what in m sets the amount"), during the user's
 "continue … until at least 4pm". **Proposal only: the freeze is the user's (Blocked 255).** Nothing in it has been
-computed. Tier 1. Scan: (s3m)'s scan found no paper that swaps one Adam moment between checkpoints; a scan for
-"optimizer state transfer / curvature of the update direction" is owed before the freeze (`lit-C8s.md`).
+computed. Tier 1. Scan: `lit-C8s.md` "Added 2026-12-20 for (s3x)" (three searches, summaries only). It found no
+source on a foreign optimiser state's pass-through, so this is not a replication. It argues for the preconditioned
+metric (K1′ beside, below). Two papers are to be read before the freeze.
 Budget: **Stage 1: 1 unit (≈ 30 GPU-min + CPU); Stage 2, only if the user opens it after Stage 1: 1 unit +
 close-out (two rebuilds and their arms, ≈ 7 GPU-h).** Exit: Stage 1's table written, or a check refuses.
 
@@ -40,7 +41,10 @@ relative); it matches a central finite difference of the gradient along each d_X
 within 1 %); g is finite and equals the autograd gradient of the same loss; every d_X is
 finite and has the same parameter order as the weights; E's d is A0's own saved state (sha256 matched to the arms').
 
-**Beside:** K1–K3 by group (MLP, attention, other); ‖d_X‖ / ‖d_E‖.
+**Beside:** K1–K3 by group (MLP, attention, other); ‖d_X‖ / ‖d_E‖; **K1′**, K1 under the foreign state's own
+preconditioner (d_Xᵀ P_X^½ H P_X^½ d_X / d_Xᵀ d_X, P_X = 1 / (√v̂_X + ε)). Adam's stability is set by the
+preconditioned sharpness (Cohen et al. 2207.14484; scan `lit-C8s.md` 2026-12-20). K1′ is beside, not a fourth
+candidate, to keep the count at three. **The user may prefer K1′ as K1**: the scan argues for it.
 
 ## Stage 2 (the user's, after Stage 1)
 
