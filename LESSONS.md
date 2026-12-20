@@ -1084,6 +1084,9 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   and the write-up explained the gap, but the code would have written a wrong operator's records just as quietly.
   The gaps were all upward (a better-converged top), so the records stand. Rule: **a constant named for a known
   answer is used in a refusal or does not exist; "reported, not gated" is stated in the docstring and the record.**
+  Scope (after `/challenge-pr` on #492, finding 1): code written from 2026-12-20 on. `c8p_c_spec.py` predates it and
+  keeps the constant, because an edit stales its records' `code` hash; its "reported, not gated" is stated in
+  `status-C.md` "C8′ (c) on one page", caveat (i). The user may prefer the edit and a re-stamped hash instead.
 
 ## 3. The input changes underneath code that assumed it was fixed
 
