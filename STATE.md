@@ -37,8 +37,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
 - 251. **After X1c and X19a‴:** (a) closed 12-19; **(b) and (c) opened on your 05:07 pick "(b) or (c)"**, read as both, (b) first: **confirm the reading** (else (s3i) is stopped before its arms). Full text: `state_log.md` "Moved 2026-12-19 16:00".
 - 252 decided by you 12-20 05:07: **(a)**, don't re-ask (`state_log.md` "Decided 2026-12-20 05:07").
-- 253. **Confirm the five 12-20 freezes** (frozen on your opening, before any output): `design-C8ps3w.md`, `design-X19h2.md`, `design-C5m1af.md` (adds an all-token mean ablation beside, no label: the literal row cannot answer its own question, M1ad), `design-C5m1ag.md`, `design-C8ps3i.md` (no rank rule; R_i plus a four-state statement). Else their labels are description.
-- 232. **After C8′ (s3v):** (d), (a), X6b, d, e **confirmed** (your 15:46 answer); (b) read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
+- 254. **X19c's freeze** (`design-X19c.md`, proposed 12-20; undo the turn by a span-projection replacement; D1–D6, ≈ 1.5 GPU-h). **Recommend D1 (a), D2 (c), D3 (a), D4 (a), D5 (c), D6 as written.** Full text: `state_log.md` "Blocked 253–254, 2026-12-20".
+- 253. **Confirm the five 12-20 freezes** (s3w, X19h″, M1af, M1ag, s3i; frozen on your opening, before any output). Full text: same section.
+- 232 confirmed (15:46): `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
 
