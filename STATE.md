@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-20 10:35 (your request: the sharpness artifact explained and its eigenvalues mapped; s3i relaunched 10:18). **Overwrite this line.**
+**Last updated:** 2026-12-20 12:00 (your "continue … until at least 4pm": #491 stand-in review; C8′ (s3w) written up; (s3i) running). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU chain** (`Mets_hdd_storage/c8p/*.log`): (s3w) read done 08:44 → **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h), **died of CUDA OOM at 08:45 beside this session's Lanczos job, relaunched 10:18** (partial run kept as `s3i/I256.oom-0845`; LESSONS 3). **Done 10:35 (your request):** C8′ (c)'s top 12 eigenpairs, head map, PCA / t-SNE / UMAP (`status-C.md` "C8′ (c) on one page"). Designs frozen on your 05:07 opening (Blocked 253). **Closed 12-20:** C5 M1af, M1ag, X19h″, C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
-| Read 12-20 | **C5 M1af** (X3s): "does not remove them" (every MLP window, raw, 1000). **C5 M1ag** (X3t): "draw-dependent" (matched placebo 0.24–0.52 of R). **X19h″**: "not shown" (OV flip/half flip at IOI's floor inside the same-head null on 8 of 8 cells; beside, above every size-matched other-head draw on 7). **C10 U2r** (231 (b), (e); description): L3 stays "unread" under a paired rule (seed 1 unreadable; the rule's null sits at the bar, #490 review); F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
-| Next | The queue above; then X19c's design draft (your spare-time pick: proposal only, the freeze yours) and the session's stand-in review |
+| Active | **GPU chain** (`Mets_hdd_storage/c8p/s3i_queue.log`): **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h), relaunched 10:18 after a CUDA OOM beside the 12-20 spectrum job (partial run kept as `s3i/I256.oom-0845`; LESSONS 3); read expected ≈ 14:00. **Closed 12-20:** C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
+| Read 12-20 | **C8′ (s3w)** ((s3h) Parked (i)): F/H's spread is "mostly in their first moment", share_m 0.86 [0.82, 0.90] (F/G's 0.72); not additive (I −0.80); with H's m in place its v adds −0.09 (`status-C.md` "C8′ (s3w)"). C5 M1af "does not remove them"; M1ag "draw-dependent"; X19h″ "not shown"; C10 U2r: L3 "unread", F½'s dip real (each its `status-C.md` page; the row's longer text: `state_log.md` "Moved 2026-12-20 12:00") |
+| Next | (s3i)'s read and write-up (the four-state statement); then the queue in `docs/EXTENDED_STATE.md` §1, whose open rows wait on you (X19c's freeze, 254; X19d, X19e) |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -43,7 +43,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#489 open; `claude/x19h2-1220` is #490 (carries #483–#489). **`claude/spec-1220`** (`Mets-work`, the 12-20 10:35 session; same tree as #490 plus the spectrum beside) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#491 open; `claude/spec-1220` is #491 (carries #483–#490; the nightly smoke's red on `main` is the Lanczos test fixed in #488, so it clears on the merge). **`claude/s3i-1220`** (`Mets-docs`, this session: #491's stand-in review, (s3w), (s3i)) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -63,7 +63,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/x19g2-1219`**; `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- **`../Mets-work` holds `claude/spec-1220`** (the s3i queue runs from it; `../Mets-docs` holds `claude/s3i-1220`, this session's); `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
