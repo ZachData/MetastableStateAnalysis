@@ -1597,6 +1597,54 @@ The thread asked which part of the 256 Adam state, paired with the 256 weights, 
 **Not established.** Which directions of m carry it; one order and one seed; counts on 256 items; whether any of this holds past the 256 / 288 window. Two runs of one arm differ by ≈ 0.09 per item, so differences below that are not read.
 **Parked, carried or dropped:** (s3r)'s flip on BK_3 (≈ 45 GPU-min; whether the 1.98× is the pairing's sign or an out-of-range m) is **carried**: it stays Parked in `docs/EXTENDED_STATE.md` row X6e, with the window-only intervention, the user's to open since X6 is closed. Which directions of m carry the excess is **not a row**: no design names a measurement yet. The mixed states' carried-direction cosine ((s3t)'s reader push) is **dropped**: (s3g)'s beside measures it for whole states, and mixed states would add a description only.
 
+## C8′ (s3x) Stage 1, what the foreign step does at A0's weights: "none orders"; the foreign-state line closes (closed 2026-12-20; 255 (b))
+
+**Run 2026-12-20 16:26–16:45, read 16:46** (log `Mets_hdd_storage/c8p/s3x.log`; a first launch at 16:20 ran out of
+GPU memory in g's 8-row split check before any record, `s3x.log.oom-1`; the split became 2 rows, `8a75a054`). Design
+`design-C8ps3x.md`, Stage 1 frozen by the user at 16:15 with "orders" = |ρ| ≥ 0.9 over six (bound 0.05,
+`tools/math_checks/s3x_orders_bound.py`). Code `c8ps3x.py` `0006a3f5ac5b`; records
+`data/trackC/c8p/2026-12-20-s3x/{common,E,XA,F,G,H,I,preflight}.json`, `read.json` sha256 `aded04817741`. Input:
+A0's 256 weights (`c4pdf_train.C4_ROOT` A0 step 256, bit-equal to `_sd`), U2's 64 held rows (batch sha256
+`d0ff874597d7`), fp32 eager; S from the four reads, sha256-pinned; H's and I's state files match their arms' `meta.json`.
+**Checks pass (each refuses):** HVP symmetry 1.4e-11 (≤ 1e-3); central difference along each d 1.4e-5 – 1.4e-4 (≤ 1e-2);
+g over 1- and 2-row splits 6.7e-7 (≤ 1e-4); planted-order preflight ρ = 1, closed forms to 2e-15; 20-step Lanczos
+converged on all six. η = 1.58e-3, **read as the arms' rate at 257** (1.58 × peak; the design said "1.58 × A0's lr at
+257"; the user to confirm): K3 at A0's own 1.58 × `lr_pythia(256)` = 2.8e-4 gives the same ranks (ρ 0.26), so the
+reading does not depend on it.
+
+**Reading (frozen): none of K1–K3 orders S** (largest |ρ| over six 0.49, K2). Stage 2 is not proposed; by the design,
+**the C8′ foreign-state line closes at "a spread nothing measured predicts"**.
+
+| state | S | K1 dᵀHd/dᵀd | K2 −cos(g, d) | K3 ΔL (η 1.58e-3) | K1′ | λmax(D_X H) / (38/η) | ‖d‖/‖d_E‖ |
+|---|---|---|---|---|---|---|---|
+| XA | 0.46 | 0.099 | +0.0051 | 0.60 | 636 | 8.1 | 0.83 |
+| F | 0.97 | 0.506 | +0.0092 | 4.59 | 3014 | 7.5 | 1.02 |
+| I | 1.64 | 0.228 | −0.0073 | 1.96 | 1413 | 13.1 | 1.01 |
+| G | 2.93 | 0.192 | −0.0093 | 1.55 | 1212 | 12.7 | 0.98 |
+| H | 3.17 | 0.212 | −0.0020 | 1.82 | 1294 | 7.2 | 1.00 |
+| E | 5.00 | 0.280 | −0.0029 | 2.41 | 1704 | 8.0 | 1.00 |
+| **ρ over six** | | **+0.26** | **−0.49** | **+0.26** | +0.26 | −0.26 | +0.09 |
+| ρ over the four rebuilt (beside) | | −0.8 | −0.4 | −0.8 | −0.8 | −0.4 | −0.8 |
+
+Beside: by group the MLP and attention columns rank as the totals (ρ six +0.26 / −0.49 / +0.26; four −0.8); "other"
+(embeddings, unembedding, LayerNorms) carries **0.94–0.96 of every ‖d‖²**, so all six carried steps are mostly
+embedding-coordinate steps; its ρ over six K1 +0.37, K2 −0.60, K3 −0.43. The v-only control λmax(D_X H) does not order
+S either (−0.26), so neither the m-side nor the v-side summary tried here predicts. K2 is tiny for every state
+(|cos| ≤ 0.009): the carried step is nearly orthogonal to the held gradient, so K3 is ranked by its curvature term.
+Over the four rebuilt states, F (highest curvature, lowest S) makes K1 and K3 read −0.8, one adjacent swap from a
+perfect inverse order: a lean, post hoc and on four points (chance of |ρ| ≥ 0.8 on four 1/3), not a reading.
+
+**What it says (description).** At A0's own weights the six foreign steps differ in curvature (0.10–0.51), descent and
+predicted one-step loss change, and none of these orders the amount they let through; nor does the v-only stability
+number. With (s3f)–(s3i) and (s3t)/(s3w), the foreign-state line ends with: matched states let through 0.19–0.63 of
+E's excess, the spread is mostly in m, and no state-level summary measured (two closeness measures, three local-step
+quantities, one stability number) predicts it. **Not established, by design:** a first- and second-order view of one
+step only (the bump lasts 16 steps, Adam's moments change during it); H on 64 held rows, not the arms' batches; six
+points with known S; one recipe and age; weight decay left out of d. **Re-run:** `METS_DATA=<main>/data python -m
+trackC_writeup.c8ps3x run` then `read` (≈ 20 GPU-min; resumable per state). **Parked:** none. Which coordinates of m
+carry the excess (the embedding share above suggests where to look) is **dropped** with the line: the design's own exit
+closes it, and reopening it is the user's.
+
 ## C8′ (s3i), a fourth rebuilt foreign state: "graded", so the four states "split" (closed 2026-12-20; 251 (c))
 
 **Run and read 2026-12-20 10:18–13:45** (queue `Mets_hdd_storage/c8p/s3i_queue.sh`, logs `s3i_logs/`; relaunched
@@ -1640,7 +1688,8 @@ Mets_hdd_storage/c8p/s3i_queue.sh` (≈ 3.5 GPU-h; never edit `c8pforeign_train.
 is real and mostly in m, and no summary tried orders it / cost: a design first (candidates computed on the five stored
 states, CPU-minutes each; the carried-direction cosine and √v correlation are already out) / could change
 whether "the amount through" has a state-level predictor worth a run). The user's. **Carried** to EXTENDED_STATE X1f:
-a design proposed 12-20 (`design-C8ps3x.md`, Blocked 255), nothing computed.
+a design proposed 12-20 (`design-C8ps3x.md`, Blocked 255), nothing computed; **run as C8′ (s3x) Stage 1 (12-20, "none
+orders"; the section above).**
 
 ## C8′ (s3w), F256 / H256 split by m and v (closed 2026-12-20; Blocked 251 (b), (s3h) Parked (i))
 

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-20 16:25 (your 16:15 answers recorded: 231, 251, 253 closed; X19c and C8′ (s3x) Stage 1 frozen; then "continue from state"; PR #492). **Overwrite this line.**
+**Last updated:** 2026-12-20 16:55 (your 16:15 answers recorded; "continue from state": C8′ (s3x) Stage 1 run and closed, "none orders"; the foreign-state line closes; PR #492). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Nothing running; GPU free** (14:05). **Closed 12-20:** C8′ (s3i), C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
-| Read 12-20 | **C8′ (s3i)** ((s3h) Parked (ii)): a fourth rebuilt state reads "graded" (S_I 1.64 = 0.33 of E's, robust), so the four states **"split"** (0.19, 0.33, 0.59, 0.63: two low, two high; nothing tried orders them). **C8′ (s3w)** ((s3h) Parked (i)): F/H's spread is "mostly in their first moment", share_m 0.86 [0.82, 0.90] (F/G's 0.72), not additive. Both: `status-C.md`, their sections. C5 M1af "does not remove them"; M1ag "draw-dependent"; X19h″ "not shown"; C10 U2r: L3 "unread", F½'s dip real (each its `status-C.md` page; the row's longer text: `state_log.md` "Moved 2026-12-20 12:00") |
-| Next | **C8′ (s3x) Stage 1** (frozen 16:15 with "orders" = \|ρ\| ≥ 0.9 over six; ≈ 30 GPU-min; `design-C8ps3x.md`), then **X19c** (frozen as recommended; ≈ 1.5 GPU-h; `design-X19c.md`). After them, every open §1 row (X19d, X19e; (s3x) Stage 2) is yours |
+| Active | **Nothing running; GPU free** (16:45). **Closed 12-20:** C8′ (s3x) Stage 1 (below); earlier today C8′ (s3i), (s3w), C5 M1af, M1ag, X19h″, C10 U2r (`state_log.md` "Moved 2026-12-20 16:50") |
+| Read 12-20 | **C8′ (s3x) Stage 1** (255 (b), frozen 16:15): **"none orders"**: at A0's 256 weights neither the foreign step's curvature (K1), descent (K2) nor one-step ΔL (K3) orders S over the six states (largest \|ρ\| 0.49, rule ≥ 0.9); the v-only λmax(D_X H) neither (−0.26). **The C8′ foreign-state line closes at "a spread nothing measured predicts"** (the design's exit; Stage 2 not proposed). Beside: 0.94–0.96 of every carried step's ‖d‖² sits in embeddings/unembedding/LayerNorms. `status-C.md` "C8′ (s3x)" |
+| Next | **X19c** (frozen 16:15 as recommended; ≈ 1.5 GPU-h; `design-X19c.md`): a fresh session (its runner is new code). After it, every open §1 row (X19d, X19e) is yours |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -32,10 +32,11 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–255 decided by you (12-17 to 12-20; 231, 251, 253, 254, 255 at 16:15): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15".
+- 256. **(s3x)'s η, confirm the reading:** the design's "η = 1.58 × A0's lr at 257" was read as the bumped arms' rate (1.58 × peak = 1.58e-3), fixed before any output; A0's own 1.58 × `lr_pythia(256)` (2.8e-4) gives the same ranks (ρ 0.26), so no reading moves. (a) confirm; (b) swap the scored column. **Recommend (a).**
 
 ## Open PRs and branches
 
-#483–#491 open; `claude/spec-1220` is #491 (carries #483–#490; the nightly smoke's red on `main` is the Lanczos test fixed in #488, so it clears on the merge). **`claude/s3i-1220`** (`Mets-docs`, this session: #491's stand-in review, (s3w), (s3i)) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#491 open; `claude/spec-1220` is #491 (carries #483–#490; the nightly smoke's red on `main` is the Lanczos test fixed in #488, so it clears on the merge). **`claude/s3i-1220`** (`Mets-docs`, PR #492: #491's stand-in review, (s3w), (s3i); then the 16:15 answers and C8′ (s3x)) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 

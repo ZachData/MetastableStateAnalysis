@@ -1120,6 +1120,10 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   step (08:45). Relaunched after the job exited (partial run moved to `I256.oom-0845`); cost ≈ 1.5 h of the
   queue. Rule: **before a GPU job, read STATE's Active row and `ls -t Mets_hdd_storage/*/*queue*.log`
   for a queue waiting on the GPU; a backward pass (HVP, Lanczos) counts as training here.**
+- 2026-12-20, C8′ (s3x): a known-answer check (g over two micro-batch splits) used an 8-row split at 1024
+  context without sizing it; the fp32 logits alone are 8 × 1024 × 50304 × 4 B = 1.6 GB, and it died of CUDA
+  OOM before any record (16:20). The split became 2 rows (`8a75a054`); cost ≈ 5 min. Rule: **a check's batch
+  is sized like the measurement's (rows × ctx × vocab × 4 B for the logits) before launch, not guessed.**
 - 2026-10-23, C5 unit 1: `c5_massive.code_sha()` hashed the source files each time it was
   called, and pass 1 (a 27-minute run) stamped each record with it. Freezing τ_p and adding a
   `--seeds` flag mid-run changed the file, so the running process, still executing the code it
