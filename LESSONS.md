@@ -1101,6 +1101,12 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   OOM'd segment logged no update); cost ≈ 1 h of wall time. Rule: **a batch copies the export
   line of the last batch that ran** (`HDD_1TB/mets_data/c4pdf/u3b_batch.sh` now has it), and
   **two trainings never share the 3080**; forward-pass work (records, heads) can.
+- 2026-12-20, C8′ (c) top-12 spectrum: launched on the user's request while `s3i_queue.sh` was waiting for
+  the s3w queue to free the GPU. The queue's guard polls only named queue scripts, so it started C8′ (s3i)'s
+  `train I256` a minute later beside the Lanczos job (6.5 GB of HVP state) and died of CUDA OOM at its first
+  step (08:45). Relaunched after the job exited (partial run moved to `I256.oom-0845`); cost ≈ 1.5 h of the
+  queue. Rule: **before a GPU job, read STATE's Active row and `ls -t Mets_hdd_storage/*/*queue*.log`
+  for a queue waiting on the GPU; a backward pass (HVP, Lanczos) counts as training here.**
 - 2026-10-23, C5 unit 1: `c5_massive.code_sha()` hashed the source files each time it was
   called, and pass 1 (a 27-minute run) stamped each record with it. Freezing τ_p and adding a
   `--seeds` flag mid-run changed the file, so the running process, still executing the code it

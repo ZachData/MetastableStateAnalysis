@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-20 05:55 (your "continue from state for a minimum of 10hrs", from 05:05, to ≥ 15:05: your 05:07 picks opened as five units, all frozen and pushed before output, all queued on the GPU; **C10 U2r closed**). **Overwrite this line.**
+**Last updated:** 2026-12-20 10:35 (your request: the sharpness artifact explained and its eigenvalues mapped; s3i relaunched 10:18). **Overwrite this line.**
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU chain** (`Mets_hdd_storage/c8p/*.log`, `c5m1af_ag_queue.log`): (s3w) records and read (from 08:26) → **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h). Designs frozen on your 05:07 opening (Blocked 253). **Closed 12-20:** C5 M1af, M1ag, X19h″, C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
+| Active | **GPU chain** (`Mets_hdd_storage/c8p/*.log`): (s3w) read done 08:44 → **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h), **died of CUDA OOM at 08:45 beside this session's Lanczos job, relaunched 10:18** (partial run kept as `s3i/I256.oom-0845`; LESSONS 3). **Done 10:35 (your request):** C8′ (c)'s top 12 eigenpairs, head map, PCA / t-SNE / UMAP (`status-C.md` "C8′ (c) on one page"). Designs frozen on your 05:07 opening (Blocked 253). **Closed 12-20:** C5 M1af, M1ag, X19h″, C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
 | Read 12-20 | **C5 M1af** (X3s): "does not remove them" (every MLP window, raw, 1000). **C5 M1ag** (X3t): "draw-dependent" (matched placebo 0.24–0.52 of R). **X19h″**: "not shown" (OV flip/half flip at IOI's floor inside the same-head null on 8 of 8 cells; beside, above every size-matched other-head draw on 7). **C10 U2r** (231 (b), (e); description): L3 stays "unread" under a paired rule (seed 1 unreadable; the rule's null sits at the bar, #490 review); F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
 | Next | The queue above; then X19c's design draft (your spare-time pick: proposal only, the freeze yours) and the session's stand-in review |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
@@ -43,7 +43,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#489 open; **this session's branch `claude/x19h2-1220`** (`Mets-work`) branches from #489's tip, so its PR carries all eight: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#489 open; `claude/x19h2-1220` is #490 (carries #483–#489). **`claude/spec-1220`** (`Mets-work`, the 12-20 10:35 session; same tree as #490 plus the spectrum beside) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -51,6 +51,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - Pages: X19 and X19′, C8′ below; older ones (overview, repulsive phases, C5 chain, prompt library, C10 U3) in `docs/EXTENDED_STATE.md` §4.
 - X19, the OV turn (12-16): https://claude.ai/artifact/1uAPhjkM7s2yKEETgzNaQn; X19′ (12-17): https://claude.ai/artifact/RB3GMZ5xdM4jro1QantU2M
 - X19g″ and X19h, the IOI floor inside the OV turn (12-19): https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
+- C8′ (c), early sharpness: plain-words explainer, top-12 spectrum, head map, PCA / t-SNE / UMAP (12-20): https://claude.ai/artifact/LYURYBvERpXmMmRb5NL3oJ
 - Registry: 52 entries; one adjudication (P-A5); P-SCH1–12 scored in their notes (5 held, 7 failed); `claims/EVALUABILITY.md`; CLAIM-C withdrawn 2026-11-01.
 - Mutation testing: scores and reasons in `docs/state_log.md` "Mutation testing, per module" and the slimming entry of 2026-12-09.
 - Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
