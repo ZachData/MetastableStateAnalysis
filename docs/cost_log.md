@@ -855,3 +855,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-19 | X19g‴ (L7H8 and parting; not L7H8's) · subagents: general-purpose opus-5-5 4.1M, web-fetch haiku-5-5 623k | 238 | 366k | 48.4M | 114k | #489 |
 | 2026-12-19 | C8′ (c) + X19g‴ + X19h order + #489 round 4 · subagents: general-purpose opus-5-5 6.0M, web-fetch haiku-5-5 623k | 283 | 366k | 61.2M | 128k | #489 |
 | 2026-12-19 | #489 round 5 + scan + code review (K4, δ_ref) · subagents: general-purpose opus-5-5 8.7M, web-fetch haiku-5-5 623k | 338 | 366k | 72.3M | 142k | #489 |
+| 2026-12-20 | C10 U2r (231 (b), (e)) + five designs opened (s3w, X19h″, M1af, M1ag, s3i) | 116 | 363k | 23.9M | 93k | #490 |

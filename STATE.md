@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-19 17:39 (your "continue from state for a minimum of 10hrs", from 14:16: X19g″, rule 14, X19h, X19h′, X19a⁗, X19g‴, X19h order closed; **C8′ (c) closed: λ_P's F2 peak and the settled 2–3× are few-sequence effects; BP2's 523× is real**). **Overwrite this line.**
+**Last updated:** 2026-12-20 05:55 (your "continue from state for a minimum of 10hrs", from 05:05, to ≥ 15:05: your 05:07 picks opened as five units, all frozen and pushed before output, all queued on the GPU; **C10 U2r closed**). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running (17:39). **Closed 12-19:** X19g″, lint rule 14, X19h, **X19h′**, **X19a⁗**, **X19g‴**, X19h's order beside, **C8′ (c)** (below). **Closed 12-18:** X1c, X19a‴, S4′, X21. Older: `docs/state_log.md` "Active row, moved 2026-12-17 14:54" |
-| Read 12-19 | X19g″ (`L7H8` a repeated-bigram head); X19h (IOI floor inside the OV turn's plateau, "same window"); X19h′ (flipping the copying heads: "inside"); X19a⁗ (span "reaches 50"); X19g‴ ("not `L7H8`'s"); X19h order (a shared floor plus a flipping order preference); C8′ (c) (F2's λ_P peak sits on tokens concentrated in one sequence; settled 2–3× is a few-sequences effect). Each: `status-C.md` "<unit> on one page"; full row `state_log.md` "Moved 2026-12-19 17:39". Page: https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM |
-| Next | Your 15:46 picks are all done. Yours: X19h″, X3s, X3t (`EXTENDED_STATE.md` §1); Blocked 251 (b), (c) |
+| Active | **GPU chain, one queue after another** (`Mets_hdd_storage/c8p/*.log`, `c5m1af_ag_queue.log`): **C8′ (s3w)** training (251 (b), `design-C8ps3w.md`; 05:15 → ≈ 08:10) → **X19h″** (`design-X19h2.md`) → **C5 M1af** (X3s) and **M1ag** (X3t) → (s3w) records and read → **C8′ (s3i)** (251 (c), `design-C8ps3i.md`; ≈ 3.5 GPU-h). Each design frozen on your 05:07 opening (confirm). **Closed 12-20:** C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
+| Read 12-20 | **C10 U2r** (231 (b), (e); description): a paired readability rule passes its planted null on the released grid at the bar (0.050) and fails it on the harness grid (0.068), so L3 stays "unread"; F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
+| Next | The queue above; then X19c's design draft (your spare-time pick: proposal only, the freeze yours) and the session's stand-in review |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -31,17 +31,18 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 *Open items only, one line each; full texts in `docs/state_log.md` (decided items, and the pre-rewrite copy). Numbers stay stable.*
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
-- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. Open: (b) L3 under another readability rule (post hoc; a paired bootstrap, #478 review 3); (e) F½'s dip at 384 (half-rate flat dips about as deep as A0, earlier; post hoc, U2 Parked).
+- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. (b) and (e) **run on your 12-20 05:07 spare-time pick as C10 U2r (closed, description)**: the paired rule fails its null on the harness grid, so L3 stays "unread"; F½'s dip is real. Nothing of 231 is left open: close it?
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
-- 251. **After X1c and X19a‴:** (a) span reach **taken on your 15:46 pick, closed: "reaches 50"**; (b) (s3h) m against v on H; (c) a fifth state; X19a‴'s freeze and X19h's opening **confirmed** (15:46, 15:43). Full text: `state_log.md` "Moved 2026-12-19 16:00".
-- 252. **C8 (ii), re-ask after C8′ (c)?** (U2's Parked: "whether (ii) is re-asked … with a relative bar or a v floor"). F2's peaks and the settled level are few-sequence effects (another 32 rows: 113×, 3.1–3.7×; 64 rows: 1.6–1.9×); BP2's 523× is real; F2's first crossing (step 4) is 2.2× on 64 rows, still over the 1.18 bar, so a v floor alone would not change U2's label. (a) don't re-ask: P-SCH9 and U2's reading stand, C8′ (c) recorded beside; (b) re-ask (ii) on a many-sequence batch as a new rule (tier 1, ≈ 1 GPU-h). **Recommend (a).**
+- 251. **After X1c and X19a‴:** (a) closed 12-19; **(b) and (c) opened on your 05:07 pick "(b) or (c)"**, read as both, (b) first: **confirm the reading** (else (s3i) is stopped before its arms). Full text: `state_log.md` "Moved 2026-12-19 16:00".
+- 252 decided by you 12-20 05:07: **(a)**, don't re-ask (`state_log.md` "Decided 2026-12-20 05:07").
+- 253. **Confirm the five 12-20 freezes** (frozen on your opening, before any output): `design-C8ps3w.md`, `design-X19h2.md`, `design-C5m1af.md` (adds an all-token mean ablation beside, no label: the literal row cannot answer its own question, M1ad), `design-C5m1ag.md`, `design-C8ps3i.md` (no rank rule; R_i plus a four-state statement). Else their labels are description.
 - 232. **After C8′ (s3v):** (d), (a), X6b, d, e **confirmed** (your 15:46 answer); (b) read as (s3m). Full text: `state_log.md` "Blocked 232, moved 2026-12-17".
 
 ## Open PRs and branches
 
-#483–#488 open; **this session's branch `claude/x19g2-1219`** (`Mets-work`) branches from #488's tip, so its PR carries all seven: **merge only the newest**. **CodeRabbit skips #489** (over its 100-file limit, as #488). **CodeRabbit did not review #488** (asked twice; it answers "Verify needs a billing update"; #487 was reviewed): yours. Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#489 open; **this session's branch `claude/x19h2-1220`** (`Mets-work`) branches from #489's tip, so its PR carries all eight: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
