@@ -858,3 +858,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-20 | C10 U2r (231 (b), (e)) + five designs opened (s3w, X19h″, M1af, M1ag, s3i) | 116 | 363k | 23.9M | 93k | #490 |
 | 2026-12-20 | X19h″ + U2r + #490 review and challenge · subagents: general-purpose opus-5-5 5.9M | 171 | 363k | 31.6M | 115k | #490 |
 | 2026-12-20 | C8′ (c) top-12 spectrum beside + artifact (user request) | 66 | 216k | 10.1M | 142k | #491 |
+| 2026-12-20 | #491 stand-in review; C8′ (s3w), (s3i) written up; #492 challenge answered; #488 stand-in code review · subagents: general-purpose opus-5-5 3.3M | 116 | 219k | 16.8M | 55k | #492 |

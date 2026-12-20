@@ -1087,6 +1087,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   Scope (after `/challenge-pr` on #492, finding 1): code written from 2026-12-20 on. `c8p_c_spec.py` predates it and
   keeps the constant, because an edit stales its records' `code` hash; its "reported, not gated" is stated in
   `status-C.md` "C8′ (c) on one page", caveat (i). The user may prefer the edit and a re-stamped hash instead.
+- 2026-12-20 (stand-in `/code-review` of #488, two days after its results were read): `s4p_u3c.cmd_read` checked the
+  plants' code hash but not their verdict, and `x21g.read` did not require `done`. Both records were fine (plants
+  passed; every step `done`), so nothing changed, but the 2026-12-16 rule above was written before #488 and not applied
+  to it. Cause: #488 was over CodeRabbit's 100 files, and its `/challenge-pr` rounds read intent, not lines. Rule: **a
+  PR CodeRabbit skips gets a line-level stand-in before its results are written up, not after.**
 
 ## 3. The input changes underneath code that assumed it was fixed
 
