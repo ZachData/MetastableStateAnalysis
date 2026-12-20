@@ -951,3 +951,26 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
 - 252 decided by you 12-20 05:07: **(a)**, don't re-ask (`state_log.md` "Decided 2026-12-20 05:07").
 - 232 confirmed (15:46): `state_log.md` "Blocked 232, moved 2026-12-17".
+
+## Decided 2026-12-20 16:15 (the user's answers in session, asked as one batch from the 14:20 stop's list)
+
+- **255, C8′ (s3x)** → **(b) amend**, then "Loosen 'orders'" (of: score the v-only control, loosen, fewer candidates,
+  change the states) → **"|ρ| ≥ 0.9 over six"** (the recommended of: |ρ| ≥ 0.9 over six; ρ = ±1 on the four rebuilt;
+  |ρ| ≥ 0.8 over six). Stage 1 frozen with that one change; candidates, states and the beside controls as proposed;
+  Stage 2 stays the user's. Bound 3 × 12/720 = 0.05 (`tools/math_checks/s3x_orders_bound.py`; the question quoted
+  |ρ| ≥ 0.8's bound as "0.1–0.15", the exact is 0.175, for the option not taken).
+- **253 / 251** → **"Confirm all, close 251"**: the five 12-20 freezes (s3w, X19h″, M1af, M1ag, s3i) confirmed; the
+  reading of the 05:07 pick as both (b) and (c), and the readings (s3w) "mostly m", (s3i) "split", confirmed. 251 closed.
+- **254, X19c** → **"Freeze as recommended"**: D1 (a), D2 (c), D3 (a), D4 (a), D5 (c), D6 as written.
+- **KNOWN_TOL scope** (LESSONS, 2026-12-20, the #491 stand-in review) → **"Keep as scoped"**: `c8p_c_spec.py` and its
+  records stay; `status-C.md` "C8′ (c) on one page" caveat (i) covers it.
+- **231** → **"Close 231"**: (a)/(d) confirmed as taken; nothing left open.
+- Then: "write these into state and then continue from state" (the next units: (s3x) Stage 1 and X19c, both now frozen).
+
+## Blocked, moved 2026-12-20 16:20 (decided at 16:15; STATE's lines before the answers, verbatim)
+
+- 231. **C10 after U2:** (a) and (d) **taken on your "continue" as recommended (C10 U2, closed; confirm)**. (c) **run as C10 U3 (frozen by you, closed 12-15; 238)**. (b) and (e) **run on your 12-20 05:07 spare-time pick as C10 U2r (closed, description)**: L3 stays "unread" (seed 1); F½'s dip is real. Nothing of 231 is left open: close it?
+- 251. **After X1c and X19a‴:** (a) closed 12-19; **(b) and (c) opened on your 05:07 pick "(b) or (c)"**, read as both, both **closed 12-20** ((s3w) "mostly m"; (s3i) "split"): **confirm the reading**, then 251 closes. Full text: `state_log.md` "Moved 2026-12-19 16:00".
+- 254. **X19c's freeze** (`design-X19c.md`, proposed 12-20; undo the turn by a span-projection replacement; D1–D6, ≈ 1.5 GPU-h). **Recommend D1 (a), D2 (c), D3 (a), D4 (a), D5 (c), D6 as written.** Full text: `state_log.md` "Blocked 253–254, 2026-12-20".
+- 253. **Confirm the five 12-20 freezes** (s3w, X19h″, M1af, M1ag, s3i; frozen on your opening, before any output). Full text: same section.
+- 255. **C8′ (s3x)'s freeze** (`design-C8ps3x.md`, proposed 12-20 14:10, nothing computed; (s3i)'s Parked): does what the foreign step does at A0's weights (curvature K1, descent K2, one-step ΔL K3) order S over six states? Stage 1 ≈ 30 GPU-min, description; Stage 2 (two held-out rebuilds, ≈ 7 GPU-h) only if one orders. (a) freeze Stage 1 as written; (b) amend; (c) close the line at "nothing measured predicts". **Recommend (a).**

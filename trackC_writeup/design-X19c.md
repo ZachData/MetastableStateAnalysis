@@ -1,7 +1,10 @@
-# X19c — undo the turn by replacement, not deletion (design, PROPOSED)
+# X19c — undo the turn by replacement, not deletion (design, FROZEN 2026-12-20 16:20)
+
+**Frozen by the user 2026-12-20 ≈ 16:15 (Blocked 254), as recommended: D1 (a), D2 (c), D3 (a), D4 (a), D5 (c), D6 as
+written** (`docs/state_log.md` "Decided 2026-12-20 16:15"). No run, no output, no code at the freeze.
 
 **Drafted 2026-12-20** on the user's 05:07 spare-time pick "Draft X19c design" (`docs/state_log.md` "Decided 2026-12-20
-05:07"). **Proposed, not frozen: the freeze is the user's (Blocked 254).** No run, no output, no code yet. Tier 1,
+05:07"). Tier 1,
 unregistered. Proposed budget: 1 unit + close-out (≈ 1–2 GPU-h on the 3080). Exit: the reading at the scored cell(s), or a
 known answer or the gate refuses.
 

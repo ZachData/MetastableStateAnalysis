@@ -1,8 +1,11 @@
-# Track C — design (PROPOSED, not frozen): C8′ (s3x), what in the foreign state sets the amount through
+# Track C — design (Stage 1 FROZEN 2026-12-20 16:20, amended): C8′ (s3x), what in the foreign state sets the amount through
+
+**Frozen (Stage 1) by the user 2026-12-20 ≈ 16:15, Blocked 255 (b), with one amendment before anything was computed:
+"orders" is |ρ_s| ≥ 0.9 over all six states, not ρ_s = ±1** (`docs/state_log.md` "Decided 2026-12-20 16:15";
+bound checked in `tools/math_checks/s3x_orders_bound.py`). Everything else stands as proposed. Stage 2 stays the user's.
 
 **Proposed 2026-12-20 14:10** by Claude, from (s3i)'s Parked item ("what in m sets the amount"), during the user's
-"continue … until at least 4pm". **Proposal only: the freeze is the user's (Blocked 255).** Nothing in it has been
-computed. Tier 1. Scan: `lit-C8s.md` "Added 2026-12-20 for (s3x)" (three searches, summaries only). It found no
+"continue … until at least 4pm". Nothing in it had been computed at the freeze. Tier 1. Scan: `lit-C8s.md` "Added 2026-12-20 for (s3x)" (three searches, summaries only). It found no
 source on a foreign optimiser state's pass-through, so this is not a replication. It argues for the preconditioned
 metric (K1′ beside, below). The two papers were then read ([H]): both criteria are v-only (see the λmax(D_X H) beside).
 Budget: **Stage 1: 1 unit (≈ 30 GPU-min + CPU); Stage 2, only if the user opens it after Stage 1: 1 unit +
@@ -32,8 +35,11 @@ count (`c8ps3f_beside.direction`, unchanged), as one vector over all parameters.
 | **K3** | ΔL_X = −η gᵀ d_X + ½ η² d_Xᵀ H d_X, η = 1.58 × A0's lr at 257 | the second-order loss change of one bumped step |
 
 **Read:** Spearman's ρ of each candidate with S over the six states, and over the four rebuilt ones. A candidate
-**"orders"** if ρ = 1 (or −1) over all six. **Three candidates on six points:** under exchangeability the chance one of
-them orders all six is ≤ 3 × 2 / 720 ≈ 0.008, but this is post hoc, because all six S values are known. So Stage 1 is
+**"orders"** if **|ρ| ≥ 0.9 over all six** (the user's amendment at the freeze; on six points that allows exactly one
+adjacent swap, ρ = 33/35 ≈ 0.943; two swaps give 0.886 and fail; was ρ = ±1). **Three candidates on six points:** under
+exchangeability the chance one of them orders all six is ≤ 3 × 12 / 720 = 0.05 (was 3 × 2 / 720 ≈ 0.008; exact count in
+`tools/math_checks/s3x_orders_bound.py`), but this is post hoc, because all six S values are known. ρ = ±1 is reported
+beside. So Stage 1 is
 description: it can only nominate a candidate for Stage 2.
 
 **Known answers (each refuses):** the HVP is symmetric (uᵀHv = vᵀHu for two seeded random u, v, within 1e-3
