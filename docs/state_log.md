@@ -943,3 +943,11 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 | Active | **GPU chain** (`Mets_hdd_storage/c8p/s3i_queue.log`): **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h), relaunched 10:18 after a CUDA OOM beside the 12-20 spectrum job (partial run kept as `s3i/I256.oom-0845`; LESSONS 3); read expected ≈ 14:00. **Closed 12-20:** C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
 | Next | (s3i)'s read and write-up (the four-state statement); then the queue in `docs/EXTENDED_STATE.md` §1, whose open rows wait on you (X19c's freeze, 254; X19d, X19e) |
 - 251. **After X1c and X19a‴:** (a) closed 12-19; **(b) and (c) opened on your 05:07 pick "(b) or (c)"**, read as both, (b) first: **confirm the reading** (else (s3i) is stopped before its arms). Full text: `state_log.md` "Moved 2026-12-19 16:00".
+
+## Blocked pointers, moved 2026-12-20 14:15 (decided items; STATE keeps one line; verbatim)
+
+- 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
+- 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
+- 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
+- 252 decided by you 12-20 05:07: **(a)**, don't re-ask (`state_log.md` "Decided 2026-12-20 05:07").
+- 232 confirmed (15:46): `state_log.md` "Blocked 232, moved 2026-12-17".
