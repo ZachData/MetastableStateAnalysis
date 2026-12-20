@@ -308,3 +308,26 @@ whole frame) differs from the arms' (col(B)), because zeroing has no span of its
 ## No `tools.design_preflight` report (stated 2026-12-17, after output)
 
 None was produced and the omission was not argued before the freeze, as `CLAUDE.md` requires (CodeRabbit on #486). What stood in its place, before any output: U3's and U4's calibration gates (a planted effect and null draws through S2's rules at the real steps). This note is written after the output and is not pre-freeze evidence; the lapse is `LESSONS.md` 6, 2026-12-17.
+
+## U2r: the two residuals of Blocked 231, (b) and (e) (the user's 2026-12-20 05:07 pick of spare time; description, post hoc)
+
+**Written 2026-12-20, before any U2r number was computed.** The user picked "C10 residuals 231 (b)/(e)" for spare time,
+described as post hoc description. Tier 1, nothing registered, no label moves U1's or U2's. Input: U1's stored E2
+records only (code `893b86238b7f`, read-only); CPU seconds. Reader `trackC_writeup/c10_u2r.py`, record
+`data/trackC/c10/2026-12-20-u2r/read.json`. Bootstrap: 5000 draws over heads, `np.random.default_rng([20261220, part,
+run index])`. **Budget: 1 unit. Exit:** both parts written, or a known answer refuses.
+
+**(b) L3 under a paired readability rule** (#478 review finding 3). A run's date s\* (U1's: the first minimum of the
+median) is **readable (paired)** iff the paired head-bootstrap 95 % interval of median_h(E2_h(s\*) − E2_h(0)) lies
+wholly below 0 (heads resampled once for both steps). L3's (i) and (ii) are then read exactly as U1's `leans` with
+this rule in place of U1's. **Calibration, fixed now:** because s\* is the minimum over the grid, the paired interval at
+s\* is selected; on 1000 planted nulls per grid (each head a persistent offset N(0.5, 0.05) plus independent step
+noise whose SD is the run family's median within-head SD over steps 0–64; no dip), the share read "readable (paired)"
+is reported. If that share exceeds 0.05 on a grid, the paired rule is **not usable on that grid** and its L3 cells are
+"unread (rule fails its null)".
+
+**(e) F½'s dip at 384.** On F½ (`Fh`, D grid): the median E2 at 352 and 384 with the paired interval of the change
+from step 0; the per-layer medians at 384 against step 0; A0's at 384 and 1000 on the same heads' layers; the paired
+F½ − A0 median Δ at 384 (U2's (d) said "not separated"). Description; no rule.
+
+**Not established by design:** a post hoc rule after U1's read; one planted-null family; (e) is one run.
