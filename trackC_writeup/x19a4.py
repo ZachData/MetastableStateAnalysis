@@ -73,6 +73,10 @@ def block_state(ci: Sequence[float], bar: float = BAR) -> str:
 def seed_label(ref_ci: Sequence[float], rho_cis: Sequence[Sequence[float]]) -> str:
     if ref_ci[0] <= 0 <= ref_ci[1]:
         return "not targeted"
+    if ref_ci[1] < 0:
+        # Added after #489's code review (not in the frozen rule): ρ is a ratio to δ_ref, so a negative δ_ref flips
+        # every block's sign; such a seed is not read, like "not targeted". No seed of the 10 had it (δ_ref CI > 0.058).
+        return "reference negative"
     for j, ci in enumerate(rho_cis):
         s = block_state(ci)
         if s == "not reached":
@@ -83,7 +87,7 @@ def seed_label(ref_ci: Sequence[float], rho_cis: Sequence[Sequence[float]]) -> s
 
 
 def reading(labels: Dict[str, str]) -> str:
-    read = [x for x in labels.values() if x not in ("unclear", "not targeted")]
+    read = [x for x in labels.values() if x not in ("unclear", "not targeted", "reference negative")]
     if len(read) < MIN_SEEDS:
         return "too few"
     for lab in set(read):

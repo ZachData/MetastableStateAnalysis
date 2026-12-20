@@ -31,3 +31,9 @@ def test_reading():
     labs = {**{str(i): "stops by 20" for i in range(4)}, **{str(i + 4): "stops by 30" for i in range(4)}}
     assert m.reading(labs) == "mixed"
     assert m.reading({str(i): "unclear" for i in range(10)}) == "too few"
+
+
+def test_negative_reference_is_not_read():
+    # #489 code review: a δ_ref CI wholly below 0 would flip ρ's sign and read as a stop
+    assert m.seed_label([-0.05, -0.02], [[-3.0, -2.0]] * 4) == "reference negative"
+    assert m.reading({str(i): "reference negative" for i in range(10)}) == "too few"

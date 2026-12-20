@@ -95,11 +95,18 @@ def forward(model, enc, device, mem, first, spec=None, capture: Optional[list] =
             for h in heads:
                 sl = slice(h * k, (h + 1) * k)
                 x[0, memt, sl] = x[0, firstt, sl]
-            if capture is not None:
-                capture.append(max([0.0] + [float((x[0, memt, h * k:(h + 1) * k] - x[0, firstt, h * k:(h + 1) * k]).abs().max())
-                                            for h in heads]))
             return (x,) + tuple(args[1:])
+
+        def chk(m, args):
+            # K4, registered after ``pre``: reads what ``dense`` actually receives, so a copy that did not reach it
+            # shows; one entry per call, so a hook that never fired leaves ``capture`` empty (refused in one_prompt).
+            # (#489 code review: the first K4 read the copy's own tensor, 0 by construction.)
+            x = args[0]
+            capture.append(max([0.0] + [float((x[0, memt, h * k:(h + 1) * k] - x[0, firstt, h * k:(h + 1) * k]).abs().max())
+                                        for h in heads]))
         hooks.append(dense.register_forward_pre_hook(pre))
+        if capture is not None:
+            hooks.append(dense.register_forward_pre_hook(chk))
         try:
             with torch.no_grad():
                 o = model(**{kk: v.to(device) for kk, v in enc.items()}, output_hidden_states=True)
@@ -131,8 +138,10 @@ def one_prompt(model, tok, prompt: str, device) -> Dict:
         cap: list = []
         hs = forward(model, enc, device, mem, first, spec, capture=cap)
         raw, cen, _ = m1y.pair_cos(hs, iu, ju, base_mu=bmu)
+        if spec[0] == "head" and not cap:
+            raise Refused(f"{prompt} {name}: the head hook never fired")
         rec["runs"][name] = {"raw": {str(t): raw[t].tolist() for t in TS}, "cen": {str(t): cen[t].tolist() for t in TS},
-                             "k4": max(cap) if cap else 0.0}
+                             "k4": max(cap) if cap else 0.0, "k4_calls": len(cap)}
     return rec
 
 

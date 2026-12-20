@@ -1468,6 +1468,12 @@ its notice "does not receive automatic reviews because it has fewer than 10
 stars", while `CLAUDE.md` said "CodeRabbit reviews PRs". Found by `/challenge-pr`
 on #68. Rule: comment `@coderabbitai review` on every PR (Stop step 8).
 
+2026-12-19: **CodeRabbit skipped #489 whole** ("Review skipped: 132 files exceed the limit of 100", reply at
+14:35 local, 20:35:07Z, to the trigger). #489 carried #483–#488 plus seven units, so the per-PR trigger above ran but reviewed
+nothing, and nobody read the reply until 18:05 local. Found at the end of the session. A local `/code-review` (medium)
+of the session's nine new modules stood in, recorded on the PR. Rule: **after the trigger, read CodeRabbit's reply**.
+A "skipped" reply means no review: split the PR under 100 files, or record the stand-in on the PR.
+
 2026-09-22: #63 (the py3.10 matrix) merged without the re-run STATE.md asked
 for after #61; the first py3.10 run with #61 in was on `main` itself (green).
 
