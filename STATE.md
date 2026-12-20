@@ -20,8 +20,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU chain** (`Mets_hdd_storage/c8p/*.log`, `c5m1af_ag_queue.log`): **C5 M1af** (X3s) and **M1ag** (X3t) from 08:13 → (s3w) records and read (its training done 08:06) → **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h). Designs frozen on your 05:07 opening (Blocked 253). **Closed 12-20:** X19h″, C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
-| Read 12-20 | **X19h″**: "not shown" (OV flip/half flip at IOI's floor inside the same-head null on 8 of 8 cells; beside, above every size-matched other-head draw on 7). **C10 U2r** (231 (b), (e); description): L3 stays "unread" under a paired rule (seed 1 unreadable; the rule's null sits at the bar, #490 review); F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
+| Active | **GPU chain** (`Mets_hdd_storage/c8p/*.log`, `c5m1af_ag_queue.log`): (s3w) records and read (from 08:26) → **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h). Designs frozen on your 05:07 opening (Blocked 253). **Closed 12-20:** C5 M1af, M1ag, X19h″, C10 U2r (below). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
+| Read 12-20 | **C5 M1af** (X3s): "does not remove them" (every MLP window, raw, 1000). **C5 M1ag** (X3t): "draw-dependent" (matched placebo 0.24–0.52 of R). **X19h″**: "not shown" (OV flip/half flip at IOI's floor inside the same-head null on 8 of 8 cells; beside, above every size-matched other-head draw on 7). **C10 U2r** (231 (b), (e); description): L3 stays "unread" under a paired rule (seed 1 unreadable; the rule's null sits at the bar, #490 review); F½ turns at 384 (0.43), nearly as deep as A0 at 1000 and deepest in layer 4 as A0 (`status-C.md` "C10 U2r on one page") |
 | Next | The queue above; then X19c's design draft (your spare-time pick: proposal only, the freeze yours) and the session's stand-in review |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
