@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Nothing running; the GPU is free** (14:05). **Closed 12-20:** C8′ (s3i), C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
+| Active | **Nothing running; GPU free** (14:05). **Closed 12-20:** C8′ (s3i), C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
 | Read 12-20 | **C8′ (s3i)** ((s3h) Parked (ii)): a fourth rebuilt state reads "graded" (S_I 1.64 = 0.33 of E's, robust), so the four states **"split"** (0.19, 0.33, 0.59, 0.63; F not an outlier; neither closeness measure orders them; `status-C.md` "C8′ (s3i)"). **C8′ (s3w)** ((s3h) Parked (i)): F/H's spread is "mostly in their first moment", share_m 0.86 [0.82, 0.90] (F/G's 0.72), not additive (`status-C.md` "C8′ (s3w)"). C5 M1af "does not remove them"; M1ag "draw-dependent"; X19h″ "not shown"; C10 U2r: L3 "unread", F½'s dip real (each its `status-C.md` page; the row's longer text: `state_log.md` "Moved 2026-12-20 12:00") |
 | Next | Yours: every open row of `docs/EXTENDED_STATE.md` §1 waits on a decision (X19c's freeze, 254; X19d, X19e; X1e's Parked "what in m sets the amount") |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |

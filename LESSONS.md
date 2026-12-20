@@ -3202,6 +3202,10 @@ actually landed under the worktree path before doing any more. Status: 📋 `CLA
   the hazard line in STATE says "never `;`"). Pushed; fixed in the next commit (a `# json-writer:` mark on the
   preflight tool's input, which is not a record). Earlier commits this session used `check.sh >/dev/null && …`. Rule
   unchanged: **the commit is gated by `check.sh`'s own exit status; a display pipe is a separate command.**
+- 2026-12-20 ((s3i)'s write-up, #492): the same again, with a pipe instead of a `;`: `check.sh | grep … | tail -3
+  && git commit` committed and pushed `0c79c9f1` past a `startup-doc-cap` ERROR (STATE 8807 bytes against 8800), because
+  `tail`'s status gated the commit. Fixed in the next commit. Form to use: `./scripts/check.sh > log 2>&1 && git commit
+  …; tail log` (or `set -o pipefail`).
 
 ## 9. Token cost: reading to orient instead of working
 
