@@ -118,6 +118,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | C7 | `trackC_writeup/lit-C7.md` | Scan 2026-11-09, before C7 (i)'s design froze (Isobe et al.'s depth profile on 410m) |
 | C9 | `trackC_writeup/lit-C9.md` | Scan 2026-11-25: does the developmental order hold across models and seeds |
 | C10 | `trackC_writeup/lit-C10.md` | Scan 2026-12-10: what turns the heads' operator repulsive; no per-checkpoint OV-sign series found |
+| C8′ (c) | `trackC_writeup/lit-C8pc.md` | Scan 2026-12-19, **post hoc** (after the unit closed), every row [S]: 2207.14484, 2412.20553, 2610.27321; a minibatch Hessian's top eigenvalue exceeding the full loss's is known (2412.20553), the one-sequence embedding rows were not found |
 | X19′ | `trackC_writeup/lit-X19p.md` | Scan 2026-12-17, before `design-X19p.md` froze: no OV non-normality or top-PC targeting over training found |
 | S1 | `trackS_subspace/lit-S1.md` | Scan 2026-10-20, before S1's design froze (the shared-subspace atlas) |
 | S2 | `trackS_subspace/lit-S2.md` | Scan 2026-10-21, before S2's design froze (what rotation does) |
