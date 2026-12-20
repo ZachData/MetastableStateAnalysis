@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-20 12:00 (your "continue … until at least 4pm": #491 stand-in review; C8′ (s3w) written up; (s3i) running). **Overwrite this line.**
+**Last updated:** 2026-12-20 14:05 (your "continue … until at least 4pm": #491 stand-in review; C8′ (s3w), (s3i) closed; PR #492). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **GPU chain** (`Mets_hdd_storage/c8p/s3i_queue.log`): **C8′ (s3i)** (251 (c); ≈ 3.5 GPU-h), relaunched 10:18 after a CUDA OOM beside the 12-20 spectrum job (partial run kept as `s3i/I256.oom-0845`; LESSONS 3); read expected ≈ 14:00. **Closed 12-20:** C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
-| Read 12-20 | **C8′ (s3w)** ((s3h) Parked (i)): F/H's spread is "mostly in their first moment", share_m 0.86 [0.82, 0.90] (F/G's 0.72); not additive (I −0.80); with H's m in place its v adds −0.09 (`status-C.md` "C8′ (s3w)"). C5 M1af "does not remove them"; M1ag "draw-dependent"; X19h″ "not shown"; C10 U2r: L3 "unread", F½'s dip real (each its `status-C.md` page; the row's longer text: `state_log.md` "Moved 2026-12-20 12:00") |
-| Next | (s3i)'s read and write-up (the four-state statement); then the queue in `docs/EXTENDED_STATE.md` §1, whose open rows wait on you (X19c's freeze, 254; X19d, X19e) |
+| Active | **Nothing running; the GPU is free** (14:05). **Closed 12-20:** C8′ (s3i), C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
+| Read 12-20 | **C8′ (s3i)** ((s3h) Parked (ii)): a fourth rebuilt state reads "graded" (S_I 1.64 = 0.33 of E's, robust), so the four states **"split"** (0.19, 0.33, 0.59, 0.63; F not an outlier; neither closeness measure orders them; `status-C.md` "C8′ (s3i)"). **C8′ (s3w)** ((s3h) Parked (i)): F/H's spread is "mostly in their first moment", share_m 0.86 [0.82, 0.90] (F/G's 0.72), not additive (`status-C.md` "C8′ (s3w)"). C5 M1af "does not remove them"; M1ag "draw-dependent"; X19h″ "not shown"; C10 U2r: L3 "unread", F½'s dip real (each its `status-C.md` page; the row's longer text: `state_log.md` "Moved 2026-12-20 12:00") |
+| Next | Yours: every open row of `docs/EXTENDED_STATE.md` §1 waits on a decision (X19c's freeze, 254; X19d, X19e; X1e's Parked "what in m sets the amount") |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
@@ -35,7 +35,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 234–237, 240–244 decided by you 12-17: `state_log.md` "Decided 2026-12-17 09:33", "Blocked pointers, moved 2026-12-18 06:20".
 - 245–249 decided by you 12-18 in session (245 (b), 246 frozen, 247 (c), 248 (a), 249 (b)): `state_log.md` "Decided 2026-12-18 06:32", "… 08:05", "… 09:13", "Blocked pointers, moved 2026-12-18 09:58".
 - 250 decided by you 12-18 11:40: **frozen as proposed** (X1c runs); of §1's open rows you opened **X19a‴** only. Text: `state_log.md` "Decided 2026-12-18 11:40".
-- 251. **After X1c and X19a‴:** (a) closed 12-19; **(b) and (c) opened on your 05:07 pick "(b) or (c)"**, read as both, (b) first: **confirm the reading** (else (s3i) is stopped before its arms). Full text: `state_log.md` "Moved 2026-12-19 16:00".
+- 251. **After X1c and X19a‴:** (a) closed 12-19; **(b) and (c) opened on your 05:07 pick "(b) or (c)"**, read as both, both **closed 12-20** ((s3w) "mostly m"; (s3i) "split"): **confirm the reading**, then 251 closes. Full text: `state_log.md` "Moved 2026-12-19 16:00".
 - 252 decided by you 12-20 05:07: **(a)**, don't re-ask (`state_log.md` "Decided 2026-12-20 05:07").
 - 254. **X19c's freeze** (`design-X19c.md`, proposed 12-20; undo the turn by a span-projection replacement; D1–D6, ≈ 1.5 GPU-h). **Recommend D1 (a), D2 (c), D3 (a), D4 (a), D5 (c), D6 as written.** Full text: `state_log.md` "Blocked 253–254, 2026-12-20".
 - 253. **Confirm the five 12-20 freezes** (s3w, X19h″, M1af, M1ag, s3i; frozen on your opening, before any output). Full text: same section.
