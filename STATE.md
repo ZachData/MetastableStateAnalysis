@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-21 (your "continue … 10hrs": X19c closed, refused at its gate; Blocked 258; PR on `claude/x19c-1221`). **Overwrite this line.**
+**Last updated:** 2026-12-21 (your "continue … 10hrs": X19c closed, refused at its gate, Blocked 258; X18 closed; PR #493). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Nothing running; GPU free.** **Closed 12-21: X19c** (below). 12-20's: C8′ (s3x) Stage 1, (s3i), (s3w), C5 M1af, M1ag, X19h″, C10 U2r (`state_log.md` "Moved 2026-12-21", "Moved 2026-12-20 16:50") |
+| Active | **Nothing running; GPU free.** **Closed 12-21: X19c** (below), **X18** (the joint timeline after A3, frozen by Claude, delegated: every row re-reads from its record; by 512 the break and the turn's onset, at 1000 the turn's bottom on 10 of 10 seeds, induction and IOI's floor, after 1000 copying's rows; B5 covered, B4 still open; `status-C.md` "X18 on one page", page https://claude.ai/artifact/PWEYoSUwn37xTZzAF9Afh8). 12-20's: `state_log.md` "Moved 2026-12-21" |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
-| Next | In your order (12-20 20:35): **X18** (B4/B5/A3, the joint timeline), **X19d** (design drafted only, as a ROADMAP §8 candidate; not frozen or run), **X1e Parked** (what in m sets the amount; reopens C8′ on your word), **X13** (C8′ (d)–(g)). Each opens with a design (exit, budget, calibration gate) |
+| Next | In your order (12-20 20:35): ~~X18~~ (done 12-21), **X19d** (design drafted only, as a ROADMAP §8 candidate; not frozen or run), **X1e Parked** (what in m sets the amount; reopens C8′ on your word), **X13** (C8′ (d)–(g)). Each opens with a design (exit, budget, calibration gate) |
 | Delegation (20:35, until you are back) | **Claude may freeze a design at its own recommendation and run it**, recorded "frozen by Claude, delegated" and listed for your review in `state_log.md` "Delegated freezes". Limits: tier 1 only; never the registry; never a choice a Blocked item reserves for you; X19d draft only; no GPU cap; stop when the queue above is dry |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |

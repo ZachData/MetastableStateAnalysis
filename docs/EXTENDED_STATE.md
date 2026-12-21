@@ -127,7 +127,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X15 | **Library L′ (b)**: near-duplicates of `val` and `test` against the Pile's train split (CPU hours, 335 GB streamed), before a registry entry names `test` | ROADMAP §5 "Library L′" |
 | X16 | **Training symmetry**: 11 analytic questions and 5 weights-only tests (`MATH_TRAINING_SYMMETRY.md`); what the step-0 nulls of Tracks A/B/S are | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
 | X17 | **C1** (a null-model audit of "what counts as a token cluster?"), **C3** (after B4), **C6**, **C7**, **C9** U0/U1 | ROADMAP §8 rows |
-| X18 | **B4, B5, A3** (the joint timeline of the energy break, the induction set's formation and the OV turn, which nobody has put on one axis) | ROADMAP §2 "Where A and B meet", §9 |
+| X18 | **Done 2026-12-21** (`design-X18.md`, frozen by Claude, delegated): the joint timeline after A3, every row re-read from its record (`status-C.md` "X18 on one page"; page https://claude.ai/artifact/PWEYoSUwn37xTZzAF9Afh8); B5 covered by B1 and A3's E3; **B4 still open** (phase-sized, its own design). Was: **B4, B5, A3** (the joint timeline of the energy break, the induction set's formation and the OV turn, which nobody has put on one axis) | ROADMAP §2 "Where A and B meet", §9 |
 
 ## 4 · Writing and pages (not experiments)
 

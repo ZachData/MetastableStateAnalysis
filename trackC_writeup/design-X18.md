@@ -51,6 +51,12 @@ turn on the seeds, B1, X19's copying and IOI rows, U4), on one axis, each one re
   1000 (no checkpoint), and the new content is after 1000: copying's specific share at 8000, `L7H8` from 2000–4000,
   IOI's recovery from 3000.
 
+## No `tools.design_preflight` report
+
+There is no statistic and no scored cell: every row keeps the rule (or the description) its own phase froze, and X18
+only re-reads records. The preflight tool's inputs (a statistic's nulls, a planted dose, a trained population) have
+nothing to act on here; K1 and K2 are the checks.
+
 ## Not established by design
 
 Anything between Pythia's checkpoints (512 → 1000 → 2000); a shared cause against the LR warmup (every row from 128 to
