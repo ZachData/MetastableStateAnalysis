@@ -1006,6 +1006,17 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 | Read 12-20 | **C8′ (s3x) Stage 1** (255 (b), frozen 16:15): **"none orders"**: at A0's 256 weights neither the foreign step's curvature (K1), descent (K2) nor second-order ΔL (K3; out of its range at ‖ηd‖ ≈ 4, so ≈ K1: #492 challenge) orders S over the six states (largest \|ρ\| 0.49, rule ≥ 0.9); the v-only λmax(D_X H) neither (−0.26); beside, post hoc, the **actual** one-step ΔL neither over six (+0.20) but **−1.00 over the four rebuilt** (a lean; 257). **The C8′ foreign-state line closes at "a spread nothing measured predicts"** (the design's exit; Stage 2 not proposed). `status-C.md` "C8′ (s3x)" |
 | Next | **X19c** (frozen 16:15 as recommended; ≈ 1.5 GPU-h; `design-X19c.md`): a fresh session (its runner is new code). Then, in your order (20:35): **X18** (B4/B5/A3, the joint timeline), **X19d** (design drafted only, as a ROADMAP §8 candidate; not frozen or run), **X1e Parked** (what in m sets the amount; reopens C8′ on your word), **X13** (C8′ (d)–(g)). Each opens with a design (exit, budget, calibration gate) |
 
+## Blocked 259, 2026-12-21 (full text; STATE keeps one line)
+
+- 259. **X19d, the training counterfactual, drafted, not opened** (`trackC_writeup/design-X19d.md`; the user's 12-20 queue
+  said "draft only"). Train 160m with every head's OV core projected to a PSD symmetric part after each step (no
+  repulsive energy; `tools/math_checks/x19d_psd_projection.py`), beside an A0 arm of our own. Read the loss cost against
+  the released seeds' spread and a static projection, induction's date, and the substitute (the MLPs' context write, the
+  same-id cosine, effective rank, the energy break). Open it? If so: **D1** the constraint, (a) Π from 0, (b) spectral,
+  (c) Π from A0's 128, (d) a penalty; **D2** (a) 160m only, (b) a 70m pilot (≈ 8 h) first; **D3** (a) our own A0, (b)
+  the released run beyond 256; **D4** horizon (a) 2000, (b) 4000; **D5** (a) tier 1, (b) register R1. **Recommend: open
+  after 258, D1 (a)+(c), D2 (b), D3 (a), D4 (a), D5 (a).** Cost ≈ 5 GPU-days, ≈ 60 GB on WDS_500 (HDD_1TB is 98 % full).
+
 ## Blocked 258, 2026-12-21 (full text; STATE keeps one line)
 
 - 258. **X19c refused at its gate** (`status-C.md` "X19c on one page"): the random-span nulls (same rank, same c) return 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so the frozen bars cannot read "partly"; beside, the data's top-50 span returns 0.915 (beyond all nulls by 0.06, at about twice their data energy), the attractive sign −0.23. (a) leave X19c closed at the refusal, the beside as description; (b) **X19c′**, one unit (≈ 15 min GPU, a design first): nulls drawn outside the data's span (at k = 50 a random span shares ≈ 39 % of it: #493 challenge, finding 2) and matched on the data's energy rather than on c, an isotropic repulsive shrink K′ − c·I on each head's 2k frame, the arms compared along a dose curve over c at equal data energy (the return is not linear in strength), with a gate whose planted null is a draw the bars did not include; it says whether "the span" adds anything to "the sign". **Recommend (b)**: cheap, and it is the turn's explanation (your "undo it completely to prove nothing else is going on"); not run here because it is a new unit outside the 12-20 queue.

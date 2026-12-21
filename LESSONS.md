@@ -20,6 +20,13 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-21 (working the user's 12-20 20:35 queue): the queue offered "**X1e Parked** (what in m sets the amount;
+  reopens C8′)", copied from EXTENDED_STATE's X1e row. That row's Parked text had been carried to X1f at 16:15 and
+  answered by C8′ (s3x) Stage 1 at 16:46 ("none orders"; the line closes), and 257 (a), in the same 20:35 batch, kept
+  the line closed with no held-out rebuilds. The X1e row never pointed to X1f, so the user picked a done item. Nothing
+  was run: any new candidate on the six stored states could only be tested on rebuilds that 257 (a) rules out. Rule:
+  **when a Parked item is carried to another row, the source row says "carried to Xn" in the same commit; an option
+  put to the user is checked against the rows it was carried to.**
 - 2026-12-15 (asking the user which Blocked items to take): I quoted 232 (b) as "two arms, about 1.5 GPU-h,
   needs no new design freeze", copied from STATE's and EXTENDED_STATE's X6 row. Written out, it needed a new
   design (no (s3v) text fixes which moment goes where) and two flat controls ((s3v)'s own rule), so 2.9 GPU-h.

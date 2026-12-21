@@ -1,0 +1,134 @@
+# X19d — the training counterfactual: train with the heads kept non-repulsive (design, DRAFT 2026-12-21)
+
+**Draft only; not frozen, nothing run.** Written by Claude on the user's 12-20 20:35 queue ("X19d (design drafted
+only, as a ROADMAP §8 candidate)"). The delegation in STATE excludes X19d from Claude's freezes. Opening it, its
+budget and every D below are the user's. The ROADMAP row is §8 C11 (candidate). The row it comes from is
+`docs/EXTENDED_STATE.md` X19d: "160m … trained with OV kept non-repulsive …; what the optimizer builds instead …, whether
+induction forms, the loss cost".
+
+**Before it can freeze** (CLAUDE.md "Literature scans", "Calibration gate"): a scan (a new lit-X19d file, not written yet: spectral or
+PSD constraints on attention's value/output maps during training, Lipschitz and "symmetric V" attention, Geshkovski et
+al.'s V = ±I, attention-sink and centring substitutes), and a `tools.design_preflight` report, or the argued omission
+that this draft gives below.
+
+## The question
+
+X19 asked why the OV turn happens. The rows read so far describe the turn (C10, X19a–X19a⁗), remove it (U3, U4) or
+replace it by hand (X19c, refused at its gate). None of them can say what the turn is **for**, because the model that
+was trained with it is the only one there is. X19d trains a model that **cannot** turn. It then reads three things:
+what the loss costs, whether induction still forms and when, and what the network builds in the turn's place.
+
+| hypothesis (`EXTENDED_STATE` §6) | predicts, in the constrained arm Π against A0 |
+|---|---|
+| **H1, subtracting the context** (the turn is the cheapest way to write "token minus context" while attention is diffuse) | a loss cost while attention is diffuse (to ≈ 2000), shrinking as copying takes over; **a substitute**: the MLPs or LayerNorm write against the context mean (the C5 M1ae write grows; the same-id cosine still parts) |
+| **H2, the optimizer's route** (Adam, the ramp and weight decay make the turn wherever the loss allows it) | little or no loss cost; no substitute beyond A0's own; the turn's energy goes elsewhere in the heads (the skew part, or Re λ ≈ 0) |
+| **H3, differentiation** (interchangeable heads pass through repulsion while they take roles) | the heads' roles (previous-token, induction) form **later** in Π; the loss gap sits at the formation steps, not across the window |
+
+The three are not exclusive. The design reads all three outcomes, and a pattern can be H1 with H3.
+
+## The constraint (`tools/math_checks/x19d_psd_projection.py`)
+
+Each head's core is C = V_h O_h (C9 U2's `head_cores`, raw weights, dh × dh). C9's E2, the producer C10 reads, is the
+energy share of eigenvalues with Re λ > 0.
+
+- **Π, a projection after every optimizer step.** Split sym(C) = P − N into PSD parts with PN = 0. Set O_h ← O_h +
+  pinv(V_h) N. Then V_h O_h = C + N, whose symmetric part P is PSD. The check proves three things: a PSD symmetric part
+  gives Re λ ≥ 0 for every eigenvalue, so no repulsive energy; C + N is the Frobenius-nearest core with a PSD symmetric
+  part, with the skew part unchanged; and pinv(V_h) N is the minimum-norm change of O_h. Adam's moments are left as
+  they are, as in ordinary projected gradient descent.
+- **It is stricter than "no repulsive eigenvalue".** A core can have every Re λ > 0 while its symmetric part is
+  indefinite (the check's 2 × 2 counterexample). A spectral projection (clip Re λ on the eigenvectors) would be the
+  exact constraint. It is ill-conditioned on non-normal cores, though, and X19a″ found η ≈ 0.97 at init. D1 names both.
+- **The init confound.** On a Pythia-like random init (dh 64, d 768, sd 0.02), projecting removes a median 0.25 of
+  each core's energy (check 4), so Π cannot start from Pythia's own init. Π's step 0 is A0's step 0 projected once, and
+  the static projection (K2 below) measures what that alone costs.
+
+## The arms (160m unless D2 says otherwise; C4's harness, `c4_train.py`, extended to 160m's config)
+
+| arm | what | to step |
+|---|---|---|
+| **A0** | Pythia's own recipe from seed 0's released init on Pythia's data order (C4's A0, at 160m) | the horizon (D4) |
+| **Π** | A0 with every head projected after every step, and once at step 0 | the horizon |
+| Π₁₂₈ (D1 (c)) | A0 to 128, then Π: the turn's onset on released 160m is 256–512 (m 0.43 → 0.23), so 128 starts before the turn, from the trained state | the horizon |
+| Pen (D1 (d)) | A0 plus λ Σ_h ‖N_h‖²_F in the loss (soft; λ placed at freeze from a 16-step sweep on the loss scale) | the horizon |
+
+The checkpoints are saved on Pythia's grid, plus 1250, 1500, 3000 and 3500 as C4's A0 did.
+
+## Readouts (the family is fixed at freeze; leans are not readings)
+
+| # | readout | producer | its own noise bar |
+|---|---|---|---|
+| R0 | manipulation check: every head's E2 = 1 − (energy at Re λ = 0) at every saved step of Π; A0's E2 median against released 160m seed 0's (d 0.476) | `c10_u1` | — |
+| **R1 (primary)** | **the cost**: held-out loss Π − A0 at the horizon, and its curve over the grid | `c4_train h4` | the released 160m seeds 0–9 at that step (seed spread, no training) and A0 against released seed 0 (harness gap) |
+| R2 | **induction**: A3's E3 (`L·H` induction at +1, top heads), dated by A3's half-point on each arm's grid | `a3.rows_e3_e4` on the arm's checkpoints | A3's bootstrap σ |
+| R3 | **the substitute**: (a) the MLPs' write along the context mean (C5 M1ae's producer); (b) the same-id cosine (C5 M1u, raw and centred); (c) effective rank (E5); (d) the energy break (E1) | as named | released seeds (a–d) |
+| R4 | where the heads' energy went: the skew share of the core, and the energy at Re λ ≈ 0 | `x19p_nn` | — |
+
+**Readings (to fix at freeze; the draft's proposal):** R1 "costs" if Π − A0 exceeds the larger of the seeds' spread and
+the harness gap at the horizon. R2 "later" if Π's E3 date is a grid step or more after A0's, and "absent" if E3 never
+passes A3's floor by the horizon. R3 is description, each row against the seed spread. The H1/H2/H3 mapping above is
+the interpretation, not a rule.
+
+## Known answers and calibration (each refuses)
+
+- **K1, the harness at 160m:** H1 (step 0 bit-equal to the released init), H3 (the bias increments' sign agreement at 2
+  and 4, ≥ 0.95) and H4 (A0's held-out loss at 1000 within 2 % of the released run), as C4 at 70m.
+- **K2, the static projection (the positive control; no training):** project released 160m seed 0 at 128, 512, 1000
+  and 2000 once and read R1–R3. This is what removing the turn costs **without** the network adapting. Π's recovered
+  share, (L_static − L_Π) / (L_static − L_A0), is read against it.
+- **K3, the projection's known answer:** after each projection, every head's min eig(sym C) ≥ −1e-6·‖C‖ and
+  ‖V_h ΔO_h − N_h‖ ≤ 1e-5·‖N_h‖ (float64 on the GPU). The run refuses a step that fails.
+- **K4, the planted null for R1–R3:** released seed 0 against seeds 1–9 at every step. Two runs of one recipe differ by
+  this much, so no Π − A0 difference inside it is read.
+- **The pilot (D2 (b)):** Π on 70m to 1000 against C4's A0 (on disk to 4000, the same harness, H1–H4 passed). It tests
+  K3 and a stable run before any 160m GPU-day. 70m's turn is shallow (d 0.098 on A0, 0.14 released), so the pilot's
+  R1–R3 are not the answer.
+
+**Preflight (argued now; the report is due at freeze).** R1's statistic is a difference of two runs. Its null (K4) is
+the released seeds, and K2 is the positive control. The preflight tool's synthetic population has no training run to
+stand in for, so the omission will likely be argued again at freeze.
+
+## Decisions (the user's; recommendations first)
+
+| D | choice | recommend |
+|---|---|---|
+| D1 the constraint | (a) Π from step 0; (b) the spectral projection (exact, ill-conditioned); (c) Π₁₂₈, from A0's 128; (d) the penalty Pen | **(a) and (c)**: (a) is the clean counterfactual, and (c) separates "never turned" from "the init confound" |
+| D2 model | (a) 160m only; (b) a 70m pilot (one Π arm to 1000, ≈ 8 h) first, then 160m | **(b)** |
+| D3 control | (a) an A0 arm at 160m to the horizon; (b) only A0 to 256 for K1, with the released seed 0 as the control beyond | **(a)**: precision (bf16 against Pythia's fp16) and the harness gap are only measured on a run of our own |
+| D4 horizon | (a) 2000 (past the floor, 1000–2000 on 160m); (b) 4000 (the recovery starts, m 0.125) | **(a)**, extended to (b) only if R2 reads "absent" at 2000 |
+| D5 registration | (a) tier 1, description; (b) register R1's reading after K1–K4 and the pilot, before Π passes step 256 | **(a)**; (b) is open to the user if R1 is to be cited |
+
+## Cost and data
+
+Throughput is unmeasured at 160m. C4 measured 70m at 28 s an update (micro-batch 2). 160m is ≈ 2.3× 70m's parameters
+and ≈ 3× its attention FLOPs, so the estimate is ≈ 65–70 s an update, ≈ 19 h to 1000 and ≈ 38 h to 2000 per arm.
+`c4_train theta` measures it first. Under the recommendations: the pilot ≈ 8 h, A0 + Π + Π₁₂₈ to 2000 ≈ 4–5 GPU-days,
+and K2 is forward passes only (≈ 1 h). **Storage:** ≈ 650 MB a float32 checkpoint, ≈ 25 checkpoints and a resume file
+an arm, so ≈ 20 GB an arm and ≈ 60 GB in all. HDD_1TB is 98 % full and Mets_hdd_storage is at 82 %, over the ≈ 80 %
+target. **WDS_500 (215 GB free) is the place**, unless the user frees one of the others.
+
+## Exit and budget (proposed)
+
+Exit: R0–R4 read on A0 and Π at the horizon, with K1–K4 passing, one table and a page. Budget: **5 units + close-out**
+(U0: the scan, the preflight, the harness at 160m, theta, K2; U1: the pilot; U2–U3: the 160m arms; U4: the read), and
+≈ 5 GPU-days. At the budget it closes at what it knows.
+
+## Lean (placed by Claude at drafting, before any output)
+
+| | P |
+|---|---|
+| Π trains stably to 2000 (K3 holds, no divergence) | 0.80 |
+| R1 "costs" at 2000 | 0.65 |
+| Π's recovered share against K2 ≥ 0.5 | 0.60 |
+| induction forms by 2000 in Π | 0.70; later than A0: 0.55 |
+| a visible substitute in R3 (a) | 0.40 |
+| the energy break (E1) still at A0's step | 0.60 (C5 M1ae: the MLPs write the raw break) |
+
+## Not established by design
+
+- What the turn is for in models other than 160m, or on other data orders (one seed and one order).
+- Which part of the cost is the constraint's strictness (it forbids some attractive non-normal cores) and which is the
+  turn itself. The spectral projection, D1 (b), separates them only if it runs stably.
+- Causation in the original run. A substitute that appears under the constraint shows what the network can use, not
+  what the unconstrained network used.
+- Anything after the horizon (160m's late reversal from 4000 to 143000).
