@@ -979,3 +979,22 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 
 | Active | **Nothing running; GPU free** (14:05). **Closed 12-20:** C8′ (s3i), C8′ (s3w), C5 M1af, M1ag, X19h″, C10 U2r (below); C8′ (c)'s spectrum beside (`status-C.md` "C8′ (c) on one page", with the #491 stand-in review's caveats). 12-19's: `state_log.md` "Moved 2026-12-20 05:55" |
 | Read 12-20 | **C8′ (s3i)** ((s3h) Parked (ii)): a fourth rebuilt state reads "graded" (S_I 1.64 = 0.33 of E's, robust), so the four states **"split"** (0.19, 0.33, 0.59, 0.63: two low, two high; nothing tried orders them). **C8′ (s3w)** ((s3h) Parked (i)): F/H's spread is "mostly in their first moment", share_m 0.86 [0.82, 0.90] (F/G's 0.72), not additive. Both: `status-C.md`, their sections. C5 M1af "does not remove them"; M1ag "draw-dependent"; X19h″ "not shown"; C10 U2r: L3 "unread", F½'s dip real (each its `status-C.md` page; the row's longer text: `state_log.md` "Moved 2026-12-20 12:00") |
+
+## Decided 2026-12-20 20:35 (the user's answers before an absence, asked as one batch: "any questions to answer so we can continue from state for a long period with no interruptions?")
+
+- **256** → **(a) confirm**: η read as the bumped arms' rate (1.58e-3) stands.
+- **257** → **(a)**: the inverse ΔL order over the four rebuilds stays a lean; the C8′ foreign-state line stays closed; no held-out rebuilds.
+- **After X19c**, the queue in the user's order (multi-select, read in listed order): **X18** (B4/B5/A3 joint timeline), **X19d** (the option read "draft only; GPU-days, phase-sized, needs a ROADMAP candidate first"), **X1e Parked** (what in m sets the amount; reopens the closed C8′ line on the user's word), **X13** (C8′ (d)–(g)). Not picked: X19e, X12, X14–X17 (still the user's).
+- **Freezes while away** → **"Yes, no GPU cap"**: Claude may freeze a design at its own recommendation and run it, recorded "frozen by Claude, delegated". Kept from the offered bounded option: tier 1 only; never the registry; never a choice already in a Blocked item; every delegated freeze listed below for review. X19d stays draft-only (its option's text).
+- **Budget** → **"Until the queue is dry"**: no cap beyond the queue above and the freeze limits.
+- Also asked of the user (actions, not choices): merge #492 alone, then pull the main tree (on 2026-11-07's `main`); `Mets_hdd_storage` at 82 % (over ≤ 80 %).
+- Checked at the same time: the three worktrees (`Mets` main 11-07, `Mets-work` #491 10:35, `Mets-docs` #492 16:55, clean = pushed tip); nothing local is newer than #492. The hook's two "merged without its tip" warnings are carried on #492's branch as patch-equivalent cherry-picks (`git cherry`).
+
+### Delegated freezes (Claude's, for the user's review; one line each: date, unit, design file, what was chosen, PR)
+
+- (none yet)
+
+## Blocked, moved 2026-12-20 20:40 (decided at 20:35; STATE's lines before the answers, verbatim)
+
+- 256. **(s3x)'s η, confirm the reading:** the design's "η = 1.58 × A0's lr at 257" was read as the bumped arms' rate (1.58 × peak = 1.58e-3), fixed before any output; A0's own 1.58 × `lr_pythia(256)` (2.8e-4) gives the same ranks (ρ 0.26), so no reading moves. (a) confirm; (b) swap the scored column. **Recommend (a)** (the arms ran at 1.58e-3: `c8ps3v_train.py:224`, the #492 challenge).
+- 257. **(s3x)'s post hoc lean:** the actual one-step loss rise orders the four matched rebuilds inversely (F > I > G > H, ρ −1.00; not E, XA: ρ +0.20 over six). (a) leave it as a lean, the line closed; (b) a held-out test: freeze "larger ΔL → lower S" on matched rebuilds, then two new rebuilds (order seeds 7, 8) and their arms (≈ 7 GPU-h). **Recommend (a):** one of ≈ 8 columns read on four points (each ±1 by chance 1/12), so the lean is weak against its cost.
