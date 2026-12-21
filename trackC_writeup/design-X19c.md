@@ -1,5 +1,10 @@
 # X19c — undo the turn by replacement, not deletion (design, FROZEN 2026-12-20 16:20)
 
+**Closed 2026-12-21: refused at the gate** (the planted half K′ + ½D, ρ_NLL 0.786, reads "not replaced" because the
+random-span nulls return 0.84–0.86; beside, the data's span 0.915, the attractive sign −0.23): `status-C.md` "X19c on one
+page". The code placed what this design left open (calibration set, PC centring, null seeds) in
+`trackC_writeup/x19c.py`'s docstring before any output.
+
 **Frozen by the user 2026-12-20 ≈ 16:15 (Blocked 254), as recommended: D1 (a), D2 (c), D3 (a), D4 (a), D5 (c), D6 as
 written** (`docs/state_log.md` "Decided 2026-12-20 16:15"). No run, no output, no code at the freeze.
 

@@ -1574,6 +1574,15 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-21, X19c (frozen 12-20, read 12-21): **a null that is itself an effect, and a planted null that cannot
+  fail.** The design's nulls (a repulsive projection on a random span, same rank and same c as the arm) were meant to
+  show what "no span" returns; they returned 0.84–0.86 of the flip's NLL, more than the planted half-undo (0.79), so the
+  gate refused and the frozen bars could not be read. Nobody had run one null before the freeze, though it costs one
+  0.8 s pass. The same gate's planted null read each of 20 draws against the other 19 and asked for 19 "not replaced":
+  at most one draw can beat the other 19, so it passes by construction, the 12-15 U4 pattern below, written again three
+  designs later. Rules: **before a design freezes a bar "beyond all nulls", run one null and one planted
+  intermediate effect and check the effect clears the null (an input read, not an output); a planted null is a draw
+  the reference set did not include.**
 - 2026-12-20, C10 U2r (`/challenge-pr` on #490, findings 1–3): a planted null took its step noise from
   "the flat start" (steps ≤ 64), pooled over runs, two of which (F, F′) have their dip inside that window.
   The pooled noise was 18× A0's, and the null "failed" (0.068) because of it; with A0's noise it passed.

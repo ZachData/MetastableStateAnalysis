@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-20 20:40 (your 20:35 answers before an absence: 256, 257 (a); the queue after X19c; delegated freezes until the queue is dry; PR #492). **Overwrite this line.**
+**Last updated:** 2026-12-21 (your "continue … 10hrs": X19c closed, refused at its gate; Blocked 258; PR on `claude/x19c-1221`). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Nothing running; GPU free** (16:45). **Closed 12-20:** C8′ (s3x) Stage 1 (below); earlier today C8′ (s3i), (s3w), C5 M1af, M1ag, X19h″, C10 U2r (`state_log.md` "Moved 2026-12-20 16:50") |
-| Read 12-20 | **C8′ (s3x) Stage 1** (255 (b), frozen 16:15): **"none orders"**: at A0's 256 weights neither the foreign step's curvature (K1), descent (K2) nor second-order ΔL (K3; out of its range at ‖ηd‖ ≈ 4, so ≈ K1: #492 challenge) orders S over the six states (largest \|ρ\| 0.49, rule ≥ 0.9); the v-only λmax(D_X H) neither (−0.26); beside, post hoc, the **actual** one-step ΔL neither over six (+0.20) but **−1.00 over the four rebuilt** (a lean; 257). **The C8′ foreign-state line closes at "a spread nothing measured predicts"** (the design's exit; Stage 2 not proposed). `status-C.md` "C8′ (s3x)" |
-| Next | **X19c** (frozen 16:15 as recommended; ≈ 1.5 GPU-h; `design-X19c.md`): a fresh session (its runner is new code). Then, in your order (20:35): **X18** (B4/B5/A3, the joint timeline), **X19d** (design drafted only, as a ROADMAP §8 candidate; not frozen or run), **X1e Parked** (what in m sets the amount; reopens C8′ on your word), **X13** (C8′ (d)–(g)). Each opens with a design (exit, budget, calibration gate) |
+| Active | **Nothing running; GPU free.** **Closed 12-21: X19c** (below). 12-20's: C8′ (s3x) Stage 1, (s3i), (s3w), C5 M1af, M1ag, X19h″, C10 U2r (`state_log.md` "Moved 2026-12-21", "Moved 2026-12-20 16:50") |
+| Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. Beside: the data's top-50 span returns **0.915** at 1000 (beyond all nulls), 0.67 at 4000 (within them), the attractive sign **−0.23**: **the sign carries the return, the span little** (258). `status-C.md` "X19c on one page" |
+| Next | In your order (12-20 20:35): **X18** (B4/B5/A3, the joint timeline), **X19d** (design drafted only, as a ROADMAP §8 candidate; not frozen or run), **X1e Parked** (what in m sets the amount; reopens C8′ on your word), **X13** (C8′ (d)–(g)). Each opens with a design (exit, budget, calibration gate) |
 | Delegation (20:35, until you are back) | **Claude may freeze a design at its own recommendation and run it**, recorded "frozen by Claude, delegated" and listed for your review in `state_log.md` "Delegated freezes". Limits: tier 1 only; never the registry; never a choice a Blocked item reserves for you; X19d draft only; no GPU cap; stop when the queue above is dry |
 | Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
@@ -33,12 +33,13 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
-- Merge **#492 alone** (it carries #483–#491; clears the smoke's red), then pull the main tree: it is on 2026-11-07's `main`, so only the newest branch holds the current STATE.
+- 258. **X19c refused at its gate** (random-span nulls return nearly as much as the data's span): (a) leave it; (b) X19c′, one ≈ 15 min GPU unit: data-energy-matched nulls, an isotropic shrink, a dose curve. **Recommend (b).** Full text `state_log.md` "Blocked 258".
+- Merge **the newest PR alone** (this session's; it carries #483–#492; clears the smoke's red), then pull the main tree: it is on 2026-11-07's `main`, so only the newest branch holds the current STATE.
 - `Mets_hdd_storage` is at 82 % by `df` (12-20 20:30), over your ≤ 80 %: what to free is yours.
 
 ## Open PRs and branches
 
-#483–#491 open; `claude/spec-1220` is #491 (carries #483–#490; the nightly smoke's red on `main` is the Lanczos test fixed in #488, so it clears on the merge). **`claude/s3i-1220`** (checked out in `Mets`, PR #492: #491's stand-in review, (s3w), (s3i); then the 16:15 answers and C8′ (s3x)) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **One folder, `Mets`** (worktrees `Mets-work`, `Mets-docs` removed 2026-12-20 20:55, the user's rule: CLAUDE.md Start 4); do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#492 open, each carrying the ones before. **This session: `claude/x19c-1221`** (checked out in `Mets`), branched from #492's tip, so its PR carries #483–#492 and this session's units as commits: **merge only the newest** (the nightly smoke's red on `main` is the Lanczos test fixed in #488; it clears on the merge). CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **One folder, `Mets`** (the user's rule: CLAUDE.md Start 4); do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
