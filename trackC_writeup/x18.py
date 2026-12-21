@@ -182,10 +182,10 @@ LANES = (  # (id, group, label, marker key) in the figure's order
     ("E2", "located", "OV turn: attractive fraction falls (E2)", None), ("E8", "located", "ESD tail α falls (E8)", None),
     ("E3", "located", "induction at +1, L8H6 + L11H14 (E3)", None), ("E4", "located", "L5H2 previous-token (E4)", None),
     ("E10", "located", "LR schedule (E10, the confound)", None), ("E7", "located", "weight change (E7, censored)", None),
-    ("b1", "band", "L5H2's signature on (B1; 1 = on)", "first_on"), ("m1u", "band", "identical tokens' cosine (C5 M1u, raw)", None),
-    ("c10", "band", "OV turn, seed 0's median E2 (C10 U1; bottom 1000 on 10 of 10 seeds)", "bottom"),
+    ("b1", "band", "L5H2's signature on (B1's on/off rule; 1 = on; A3's E4 half-point: 1000)", "first_on"), ("m1u", "band", "identical tokens' cosine (C5 M1u, raw)", None),
+    ("c10", "band", "OV turn, seed 0's median E2 (C10 U1; 0.0 at 1000 and 2000 on 10 of 10 seeds; first minimum 1000)", "bottom"),
     ("x19h", "band", "IOI accuracy (X19h; chance 0.5)", "min_step"), ("x19g2", "band", "L7H8's repeated-bigram attention share (X19g″)", None),
-    ("x19g", "band", "members' specific copying share (X19g; more negative = more)", "peak_step"),
+    ("x19g", "band", "members' specific copying share (X19g; more negative = more; ≈ 0 from 16000)", "peak_step"),
     ("u4", "band", "layers whose flip costs copying beyond controls (U4, of 24)", None),
 )
 
@@ -204,6 +204,10 @@ def page_rows(t: Dict) -> Dict:
         else:
             b = t["bands"][lid]
             status, rec, sha = b["status"], b["record"], b.get("sha")
+            if "series" not in b:                  # a "doc only (record missing)" band: listed, not drawn (#493 challenge)
+                lanes.append({"lane": lid, "order": order, "group": group, "label": label, "date": "doc only",
+                              "status": status, "record": rec.replace(str(DATA), "data"), "sha256": sha})
+                continue
             if lid == "b1":
                 ser = {int(s): 1.0 if v == "on" else 0.0 for s, v in b["series"].items()}
             elif lid == "m1u":

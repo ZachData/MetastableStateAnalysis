@@ -992,7 +992,7 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 
 ### Delegated freezes (Claude's, for the user's review; one line each: date, unit, design file, what was chosen, PR)
 
-- 2026-12-21, **X18**, `trackC_writeup/design-X18.md`: scoped to "the timeline after A3" (A3 already did the joint axis; B5 covered by B1 and A3's E3); A3's rows re-derived, later findings as bands from their records, no new locator; B4 left out (phase-sized). PR #493.
+- 2026-12-21, **X18**, `trackC_writeup/design-X18.md`: scoped to "the timeline after A3" (A3 already did the joint axis; B5 tracked by B1 and A3's E3, two dates for `L5H2` by two rules); A3's rows re-derived, later findings as bands from their records, no new locator; B4 left out (phase-sized). PR #493.
 
 ## Blocked, moved 2026-12-20 20:40 (decided at 20:35; STATE's lines before the answers, verbatim)
 
