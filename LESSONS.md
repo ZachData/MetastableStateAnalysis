@@ -20,6 +20,12 @@ If a new mistake fits no pattern, start a new numbered lesson.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-21 (C8′ (d)'s design): I wrote "≈ 12 GPU-h" from F⅒'s log's `wall_s` 14319 at step 1000 and over-rode the
+  ROADMAP row's ≈ 7.7 h per 1000. `wall_s` restarts at a resume, and F⅒ had resumed at 480, so 14319 s was 520 updates
+  (27.5 s each). The row was right; the run takes ≈ 22 h. The same session launched it with the tool's background
+  runner, which ends with the session; it was stopped before its first `resume.pt` and relaunched with `setsid nohup`.
+  Rules: **a rate read off a log divides by the updates since that segment's start** (its `segment` line); **a run
+  longer than the session is launched detached from its first update.**
 - 2026-12-21 (working the user's 12-20 20:35 queue): the queue offered "**X1e Parked** (what in m sets the amount;
   reopens C8′)", copied from EXTENDED_STATE's X1e row. That row's Parked text had been carried to X1f at 16:15 and
   answered by C8′ (s3x) Stage 1 at 16:46 ("none orders"; the line closes), and 257 (a), in the same 20:35 batch, kept

@@ -992,7 +992,7 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 
 ### Delegated freezes (Claude's, for the user's review; one line each: date, unit, design file, what was chosen, PR)
 
-- 2026-12-21, **C8′ (d)** (X13's first), `trackC_writeup/design-C8pd.md`: horizon **4000, not the row's 2000** (the registered d2 rule puts F⅒'s dose band at 2048–4000, so 2000 could not read "dose"; ≈ 12 GPU-h, not 7.7); grid E; readings R1 (rule T's extent), R2 (d2's bar and bands, post hoc to P-SCH8, not rescoring it), R3 (C10's d, s*); an interim description at 2000. PR #493.
+- 2026-12-21, **C8′ (d)** (X13's first), `trackC_writeup/design-C8pd.md`: horizon **4000, not the row's 2000** (the registered d2 rule puts F⅒'s dose band at 2048–4000, so 2000 could not read "dose"; ≈ 22 GPU-h); grid E; readings R1 (rule T's extent), R2 (d2's bar and bands, post hoc to P-SCH8, not rescoring it), R3 (C10's d, s*); an interim description at 2000. PR #493.
 - 2026-12-21, **X18**, `trackC_writeup/design-X18.md`: scoped to "the timeline after A3" (A3 already did the joint axis; B5 tracked by B1 and A3's E3, two dates for `L5H2` by two rules); A3's rows re-derived, later findings as bands from their records, no new locator; B4 left out (phase-sized). PR #493.
 
 ## Blocked, moved 2026-12-20 20:40 (decided at 20:35; STATE's lines before the answers, verbatim)

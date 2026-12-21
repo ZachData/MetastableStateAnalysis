@@ -3,7 +3,8 @@
 **Frozen by Claude under the user's 12-20 20:35 delegation** ("Claude may freeze a design at its own recommendation
 and run it"; listed in `docs/state_log.md` "Delegated freezes"). Tier 1, description against frozen labels; nothing
 registered. The item is X13's first (`docs/EXTENDED_STATE.md` X13; ROADMAP §8 C8′ (d); C8's Parked 9). Frozen
-before any update past 1000 and before any record past 1000.
+before any update past 1000 and before any record past 1000. **K1 passed and K3 passed exactly** at launch (12-21; the
+run is detached, `mets_ckpt/c8pd/train.log`).
 
 ## The question
 
@@ -73,7 +74,9 @@ outside {T1, T2}.
 
 ## Cost, exit and budget
 
-≈ 12 GPU-h of training (F⅒ ran at 14.3 s an update with its saves), then ≈ 1 h of records, heads and E2.
+**≈ 22 GPU-h of training** (≈ 27 s an update, measured at launch), then ≈ 1 h of records, heads and E2. The
+frozen text said ≈ 12 h, from F⅒'s log's `wall_s` 14319 at 1000, but that counts only its segment resumed at 480 (520
+updates, 27.5 s each). Corrected at launch, before any state past 1000; the ROADMAP row's ≈ 7.7 h per 1000 was right.
 **Exit:** R1–R3 read at 4000, with K1–K4 passing, one table on `status-C.md`. **Budget: 1 unit + close-out.** If the
 run refuses (divergence, a failed K), the unit closes on the refusal.
 
