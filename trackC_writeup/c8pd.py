@@ -239,6 +239,24 @@ def records(a) -> int:
     return 0
 
 
+def beside_log(d: Path, upto: int) -> dict:
+    """Beside (design "Readings"): Ft4's loss and pre-clip gradient norm, the last logged line per update."""
+    by = {}
+    for line in (d / "train_log.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if "step" in r:
+            by[int(r["step"])] = (float(r["loss"]), float(r["grad_norm"]))
+    want = range(t.FROM + 1, upto + 1)
+    if any(s not in by for s in want):
+        raise C8pdReadRefused(f"Ft4's log misses updates in {t.FROM + 1}–{upto}")
+    def win(a, b):
+        L = np.array([by[s][0] for s in range(a, b + 1)])
+        G = np.array([by[s][1] for s in range(a, b + 1)])
+        return {"loss_median": float(np.median(L)), "loss_last": float(L[-1]), "grad_norm_median": float(np.median(G))}
+    return {"at_states": {str(s): list(by[s]) for s in t.GRID_E if s <= upto},
+            "windows": {f"{a}-{b}": win(a, b) for a, b in ((1001, 2000), (2001, 4000)) if b <= upto}}
+
+
 def known_answers(arms: Sequence[str], out: Path = OUT) -> dict:
     """K0 (refuses): on F⅒'s own series to 1000, rule T gives U3c's transient at every τ arm, and C10's reader
     gives C10 U1's d and s*."""
@@ -279,6 +297,8 @@ def read(a) -> int:
     date = rl.bar_date(top, states, g["G-I"]["b"])
     prev = rl.previous(states, date) if date else None
     r2 = {**rl.label_induction(date, rl.RATES["Ft"], upto, prev=prev), "b": g["G-I"]["b"],
+          "beside_no_crossing": (f"no crossing by {upto}" + (", the dose band's end" if upto == 4000 else ""))
+          if date is None else None,
           "top_head_at_upto": list(map(int, np.unravel_index(int(np.argmax(hs[upto])), hs[upto].shape))),
           "beside_top_series": top}
     E = e2_series(states, out)
@@ -288,7 +308,7 @@ def read(a) -> int:
            "input": {"gate": str(GATE), "gate_sha256": _sha(GATE), "u3c": str(U3C), "out": str(out),
                      "ft4": str(d), "k3_sha256": _sha(out / "k3.json")},
            "K0": k0, "R1": {"per_tau": r1, "joint": joint({k: v["label"] for k, v in r1.items()})},
-           "R2": r2, "R3": r3}
+           "R2": r2, "R3": r3, "beside_log": beside_log(d, upto)}
     write_record(out / f"reading_{upto}.json", res, require=(("R1",), ("R3", "m")))
     print(json.dumps({"upto": upto, "R1": res["R1"]["joint"], "R2": r2["label"], "R3": {"d": r3["d"],
                       "s_star": r3["s_star"], "readable": r3["readable"]}}), flush=True)

@@ -11,7 +11,7 @@ pytestmark = pytest.mark.pure
 def test_joined_states():
     s2, s4 = r.joined_states(2000), r.joined_states(4000)
     assert s2[:77] == list(rl.GRID_D) and s2[-1] == 2000 and len(s2) == 77 + 32
-    assert s4[-1] == 4000 and len(s4) == 77 + 64 and s4 == sorted(set(s4))
+    assert s4[-1] == 4000 and len(s4) == 77 + 65 and 2048 in s4 and s4 == sorted(set(s4))
     with pytest.raises(r.C8pdReadRefused):
         r.joined_states(3000)
 

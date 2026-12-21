@@ -31,7 +31,10 @@ Trainer `trackC_writeup/c8pd_train.py`, committed before its first update. Its d
 `/run/media/system/WDS_500/mets_ckpt/c8pd/Ft4`: HDD_1TB is 98 % full and Mets_hdd_storage is at 82 %.
 
 **Grid E** (placed): every 32 updates from 1032 to 1992 and 2000 (as F⅒'s grid D from 688, which ends 976, 1000); every
-64 from 2064 to 3984 and 4000. That is 64 states, ≈ 18 GB. The divergence detector (`c4_train.diverged`) runs over F⅒'s logged losses 1–1000 followed by the
+64 from 2064 to 3984 and 4000, **and 2048**. That is 65 states, ≈ 18 GB. **Amended 2026-12-21, before any state past
+1000 was saved or read** (`/challenge-pr` on #493, round 3, finding 1): 2048 is the dose band's lower edge, and without it a
+date first seen at 2064 would read "neither" for an event that may lie inside the band. The trainer was stopped at ≈ 1028
+and restarted from F⅒'s 1000 under the amended code; the first launch is kept aside (`Ft4.aborted-grid`). The divergence detector (`c4_train.diverged`) runs over F⅒'s logged losses 1–1000 followed by the
 continuation's, and the window is kept in the resume state (`core/train_guard.py`'s note). A refusal is marked and
 stays refused.
 
@@ -56,10 +59,12 @@ three (`9.61e-05`, `0.0001`, `0.0003`).
   qualifying runs are listed. The joint reading is the label when all three τ arms agree, else "mixed".
 - **R2, induction** (`bar_date` with the gate's b, then `label_induction` at r = 0.1 with horizon 4000): "step",
   "dose", "neither" (a date outside both bands, e.g. 1000–2048), or, if no date, the rule's own "not step" (at 4000
-  the dose band's end is not passed, so "slower than the dose" cannot be read). Beside: the top head's (layer, head)
+  the dose band's end is not passed, so "slower than the dose" cannot be read). **Beside, in that case** (finding 2):
+  "no crossing by 4000, the dose band's end", with the top head's value at 4000 against b. Beside: the top head's (layer, head)
   and its series. This is post hoc to P-SCH8, which was scored at 1000. It does not rescore that entry.
 - **R3, the OV turn** (C10 U1's `read_run` on the joined E2 series, 0–4000): d, s*, readable. Description.
 - **Interim at 2000** (description, not a reading): R1–R3 computed on the series cut at 2000, labelled "interim".
+  `done.json` covers a state only after the run finishes, so the interim is computed then, not at 2000 (finding 5).
 
 Beside (no label): the loss and pre-clip gradient norm over 1000–4000; each τ arm's per-state count of transitions
 outside {T1, T2}.

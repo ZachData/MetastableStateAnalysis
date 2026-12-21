@@ -35,8 +35,10 @@ ROOT = Path("/run/media/system/WDS_500/mets_ckpt/c8pd")
 ARM = "Ft4"
 FROM, UNTIL = 1000, 4000
 FACTOR = 0.1                                      # F⅒'s (c4pdf_rules.RATES["Ft"])
-#: grid E (placed, design "The arm"): every 32 from 1032 to 2000, every 64 from 2064 to 4000
-GRID_E = tuple(sorted(set(range(1032, 2001, 32)) | {2000} | set(range(2064, 4001, 64)) | {4000}))
+#: grid E (placed, design "The arm"): every 32 from 1032 to 2000, every 64 from 2064 to 4000, and 2048, the dose
+#: band's lower edge (added 2026-12-21 at ≈ 1028, before any state past 1000 was saved or read: `/challenge-pr` on
+#: #493, round 3, finding 1: a date first seen at 2064 would straddle the edge and read "neither")
+GRID_E = tuple(sorted(set(range(1032, 2001, 32)) | {2000, 2048} | set(range(2064, 4001, 64)) | {4000}))
 FT_CODE = {"c4pdf_train": "84662428cf73", "c4_train": "1c1e1d2df083", "c4pdf_rules": "284f0d10f5ba"}
 DIVERGE_EVERY = 50
 

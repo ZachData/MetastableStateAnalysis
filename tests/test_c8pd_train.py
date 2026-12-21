@@ -11,9 +11,9 @@ pytestmark = pytest.mark.pure
 
 def test_grid_e():
     g = t.GRID_E
-    assert len(g) == 64 and g[0] == 1032 and g[-1] == 4000 and 2000 in g
+    assert len(g) == 65 and g[0] == 1032 and g[-1] == 4000 and 2000 in g and 2048 in g
     assert all(b - a == 32 for a, b in zip(g, g[1:]) if b < 2000)   # 1992 -> 2000 is 8: 2000 is off the 32-grid
-    assert all(b - a == 64 for a, b in zip(g, g[1:]) if a >= 2000 and b < 4000)   # 3984 -> 4000 is 16
+    assert all(b - a == 64 for a, b in zip(g, g[1:]) if a >= 2064 and b < 4000)   # 2000, 2048, 2064; 3984 -> 4000 is 16
 
 
 def test_ft_losses_last_line_per_update(tmp_path):
