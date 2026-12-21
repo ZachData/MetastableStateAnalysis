@@ -34,7 +34,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
 - 258. **X19c refused at its gate** (random-span nulls, sharing part of the span, return nearly as much as the data's span): (a) leave it; (b) X19c′, one ≈ 15 min GPU unit: nulls outside the span, matched on data energy, an isotropic shrink, compared along a dose curve. **Recommend (b).** Full text `state_log.md` "Blocked 258".
-- 259. **X19d drafted** (`design-X19d.md`, ROADMAP §8 C11 candidate): open it? If so D1 the constraint, D2 a 70m pilot first, D3 the control, D4 the horizon, D5 tier. ≈ 5 GPU-days at 160m. **Recommend opening it after 258, with D1 (a)+(c), D2 (b), D3 (a), D4 (a), D5 (a).** Full text `state_log.md` "Blocked 259".
+- 259. **X19d drafted** (`design-X19d.md`, ROADMAP §8 C11 candidate): open it? If so D1 the constraint, D2 a 70m pilot first, D3 the control, D4 the horizon, D5 tier. ≈ 5 GPU-days at 160m. **Recommend opening it after 258, with D1 (e), D2 (b), D3 (a), D4 (a), D5 (a).** Full text `state_log.md` "Blocked 259".
 - Merge **the newest PR alone** (this session's; it carries #483–#492; clears the smoke's red), then pull the main tree: it is on 2026-11-07's `main`, so only the newest branch holds the current STATE.
 - `Mets_hdd_storage` is at 82 % by `df` (12-20 20:30), over your ≤ 80 %: what to free is yours.
 

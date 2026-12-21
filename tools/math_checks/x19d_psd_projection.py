@@ -28,6 +28,9 @@ WHAT IT DOES NOT PROVE
 - Anything about the residual-metric version of the core (LayerNorm's gamma folded in). C9's E2 is computed on the
   raw weights, and so is this check.
 - That projecting only O_h, not V_h, is the right split of the edit. It is one choice, and the draft names it.
+- That the constraint is a property of the head. It is not: a head-internal G (V -> G V, O -> O G^-1) keeps the map
+  and the eigenvalues but can flip sym(C)'s sign (`/challenge-pr` on #493, round 3, finding 3). Only the spectral
+  version is similarity-invariant; the draft's D1 (e) penalises E2's repulsive energy instead.
 """
 from __future__ import annotations
 

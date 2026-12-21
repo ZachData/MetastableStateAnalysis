@@ -1016,7 +1016,8 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
   same-id cosine, effective rank, the energy break). Open it? If so: **D1** the constraint, (a) Π from 0, (b) spectral,
   (c) Π from A0's 128, (d) a penalty; **D2** (a) 160m only, (b) a 70m pilot (≈ 8 h) first; **D3** (a) our own A0, (b)
   the released run beyond 256; **D4** horizon (a) 2000, (b) 4000; **D5** (a) tier 1, (b) register R1. **Recommend: open
-  after 258, D1 (a)+(c), D2 (b), D3 (a), D4 (a), D5 (a).** Cost ≈ 5 GPU-days, ≈ 60 GB on WDS_500 (HDD_1TB is 98 % full).
+  after 258, D1 (e) (an invariant penalty on E2's repulsive energy; revised after #493 round 3: the PSD-core
+  projection depends on the head's internal basis), D2 (b), D3 (a), D4 (a), D5 (a).** Cost ≈ 5 GPU-days, ≈ 60 GB on WDS_500 (HDD_1TB is 98 % full).
 
 ## Blocked 258, 2026-12-21 (full text; STATE keeps one line)
 

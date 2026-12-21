@@ -39,6 +39,14 @@ energy share of eigenvalues with Re λ > 0.
 - **It is stricter than "no repulsive eigenvalue".** A core can have every Re λ > 0 while its symmetric part is
   indefinite (the check's 2 × 2 counterexample). A spectral projection (clip Re λ on the eigenvectors) would be the
   exact constraint. It is ill-conditioned on non-normal cores, though, and X19a″ found η ≈ 0.97 at init. D1 names both.
+- **The constraint depends on the head's internal basis** (`/challenge-pr` on #493, round 3, finding 3). V_h → G V_h,
+  O_h → O_h G⁻¹ leaves the head's map O_h V_h unchanged and turns C into G C G⁻¹: the eigenvalues (and so E2) stay, but
+  "sym(C) PSD" can flip (the reviewer's G on the check's 2 × 2 moves min eig sym from −0.45 to +0.21). So Π in the stored
+  basis also constrains the parametrisation. The residual-stream version, sym(O_h V_h) ⪰ 0, is basis-free but much
+  stronger: on a rank-dh map it forces O_h's columns onto V_h's rows, so it forbids far more than repulsion (with
+  O = e₁, V = e₂ᵀ, sym has eigenvalues ±½). **The similarity-invariant options are spectral:** D1 (b), the projection
+  of Re λ, or **D1 (e), a penalty on E2's own repulsive energy**, Σ_h Σ_{Re λ<0} |λ|² / Σ |λ|², differentiable away from
+  repeated eigenvalues.
 - **The init confound.** On a Pythia-like random init (dh 64, d 768, sd 0.02), projecting removes a median 0.25 of
   each core's energy (check 4), so Π cannot start from Pythia's own init. Π's step 0 is A0's step 0 projected once, and
   the static projection (K2 below) measures what that alone costs.
@@ -92,7 +100,7 @@ stand in for, so the omission will likely be argued again at freeze.
 
 | D | choice | recommend |
 |---|---|---|
-| D1 the constraint | (a) Π from step 0; (b) the spectral projection (exact, ill-conditioned); (c) Π₁₂₈, from A0's 128; (d) the penalty Pen | **(a) and (c)**: (a) is the clean counterfactual, and (c) separates "never turned" from "the init confound" |
+| D1 the constraint | (a) Π from step 0 (basis-dependent); (b) the spectral projection (invariant, ill-conditioned); (c) Π₁₂₈, from A0's 128; (d) the penalty Pen on N (basis-dependent); (e) a penalty on E2's repulsive energy (invariant) | **(e), with (a) as the 70m pilot's comparator** (revised after round 3's finding 3: the first draft recommended (a) and (c), before the basis dependence was found) |
 | D2 model | (a) 160m only; (b) a 70m pilot (one Π arm to 1000, ≈ 8 h) first, then 160m | **(b)** |
 | D3 control | (a) an A0 arm at 160m to the horizon; (b) only A0 to 256 for K1, with the released seed 0 as the control beyond | **(a)**: precision (bf16 against Pythia's fp16) and the harness gap are only measured on a run of our own |
 | D4 horizon | (a) 2000 (past the floor, 1000–2000 on 160m); (b) 4000 (the recovery starts, m 0.125) | **(a)**, extended to (b) only if R2 reads "absent" at 2000 |
@@ -101,7 +109,8 @@ stand in for, so the omission will likely be argued again at freeze.
 ## Cost and data
 
 Throughput is unmeasured at 160m. C4 measured 70m at 28 s an update (micro-batch 2). 160m is ≈ 2.3× 70m's parameters
-and ≈ 3× its attention FLOPs, so the estimate is ≈ 65–70 s an update, ≈ 19 h to 1000 and ≈ 38 h to 2000 per arm.
+and ≈ 3× its attention FLOPs, so the estimate is ≈ 65–85 s an update (the round-3 review estimates 75–85), ≈ 19–24 h to 1000 and ≈ 38–47 h to
+2000 per arm.
 `c4_train theta` measures it first. Under the recommendations: the pilot ≈ 8 h, A0 + Π + Π₁₂₈ to 2000 ≈ 4–5 GPU-days,
 and K2 is forward passes only (≈ 1 h). **Storage:** ≈ 650 MB a float32 checkpoint, ≈ 25 checkpoints and a resume file
 an arm, so ≈ 20 GB an arm and ≈ 60 GB in all. HDD_1TB is 98 % full and Mets_hdd_storage is at 82 %, over the ≈ 80 %
