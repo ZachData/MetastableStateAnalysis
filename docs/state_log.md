@@ -1007,6 +1007,10 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 | Read 12-20 | **C8′ (s3x) Stage 1** (255 (b), frozen 16:15): **"none orders"**: at A0's 256 weights neither the foreign step's curvature (K1), descent (K2) nor second-order ΔL (K3; out of its range at ‖ηd‖ ≈ 4, so ≈ K1: #492 challenge) orders S over the six states (largest \|ρ\| 0.49, rule ≥ 0.9); the v-only λmax(D_X H) neither (−0.26); beside, post hoc, the **actual** one-step ΔL neither over six (+0.20) but **−1.00 over the four rebuilt** (a lean; 257). **The C8′ foreign-state line closes at "a spread nothing measured predicts"** (the design's exit; Stage 2 not proposed). `status-C.md` "C8′ (s3x)" |
 | Next | **X19c** (frozen 16:15 as recommended; ≈ 1.5 GPU-h; `design-X19c.md`): a fresh session (its runner is new code). Then, in your order (20:35): **X18** (B4/B5/A3, the joint timeline), **X19d** (design drafted only, as a ROADMAP §8 candidate; not frozen or run), **X1e Parked** (what in m sets the amount; reopens C8′ on your word), **X13** (C8′ (d)–(g)). Each opens with a design (exit, budget, calibration gate) |
 
+## Moved 2026-12-21 12:40 (a STATE row, verbatim, for the byte cap)
+
+| Last closed | 12-16's (X19, C8′ (s3p)–(s3r)): `docs/state_log.md` "Active row, moved 2026-12-17 06:20" |
+
 ## Blocked 259, 2026-12-21 (full text; STATE keeps one line)
 
 - 259. **X19d, the training counterfactual, drafted, not opened** (`trackC_writeup/design-X19d.md`; the user's 12-20 queue
