@@ -1582,7 +1582,13 @@ needs the user to enable it on GitHub.
   at most one draw can beat the other 19, so it passes by construction, the 12-15 U4 pattern below, written again three
   designs later. Rules: **before a design freezes a bar "beyond all nulls", run one null and one planted
   intermediate effect and check the effect clears the null (an input read, not an output); a planted null is a draw
-  the reference set did not include.**
+  the reference set did not include.** Its `/challenge-pr` on #493 added three: the random nulls shared ≈ 39 % of the
+  span they were the null for (a rank-50 draw in a 128-dimensional frame), so **a null for "this subspace" is drawn
+  outside it or its overlap is stated**; the write-up compared arms "per unit of energy" when the return is not linear
+  in strength (the half-undo, a quarter of the energy, returned 0.79), so **arms at different strengths are compared on
+  a dose curve, not by a ratio**; and the code that placed the design's open choices was committed with its records,
+  not before (the 12-20 U2r rule, "commit before running", missed again a day later; the hash in the records showed the
+  choices were in the run's code). Rule: **commit the runner before its first GPU pass.**
 - 2026-12-20, C10 U2r (`/challenge-pr` on #490, findings 1–3): a planted null took its step noise from
   "the flat start" (steps ≤ 64), pooled over runs, two of which (F, F′) have their dip inside that window.
   The pooled noise was 18× A0's, and the null "failed" (0.068) because of it; with A0's noise it passed.
