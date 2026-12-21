@@ -38,7 +38,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-#483–#491 open; `claude/spec-1220` is #491 (carries #483–#490; the nightly smoke's red on `main` is the Lanczos test fixed in #488, so it clears on the merge). **`claude/s3i-1220`** (`Mets-docs`, PR #492: #491's stand-in review, (s3w), (s3i); then the 16:15 answers and C8′ (s3x)) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **Do not switch `Mets-work`'s branch while the GPU chain runs** (every queue runs from that tree). Worktrees on disk: `Mets-work`, `Mets-docs`. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+#483–#491 open; `claude/spec-1220` is #491 (carries #483–#490; the nightly smoke's red on `main` is the Lanczos test fixed in #488, so it clears on the merge). **`claude/s3i-1220`** (checked out in `Mets`, PR #492: #491's stand-in review, (s3w), (s3i); then the 16:15 answers and C8′ (s3x)) stacks on it, so its PR carries all: **merge only the newest**. CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **One folder, `Mets`** (worktrees `Mets-work`, `Mets-docs` removed 2026-12-20 20:55, the user's rule: CLAUDE.md Start 4); do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -54,14 +54,13 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Machine
 
-Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/python`); an RTX 3080 the scripts hide (`CUDA_VISIBLE_DEVICES=""`), used for new forward passes and torch sweeps (`docs/compute_profile.md` "The GPU"). Env: `HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 HF_HUB_DISABLE_XET=1 METS_RESULTS_DIR=<main>/data/phase12`, plus `METS_REPO=$PWD METS_DATA=<main>/data` from a worktree. Storage: `Mets_hdd_storage` (→ `SSUNG_1TB`; ≤ 80 % full by `df`, yours 12-08), `HDD_1TB/mets_data`. pdfLaTeX `~/.local/bin/pdflatex`.
+Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/python`); an RTX 3080 the scripts hide (`CUDA_VISIBLE_DEVICES=""`), used for new forward passes and torch sweeps (`docs/compute_profile.md` "The GPU"). Env: `HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 HF_HUB_DISABLE_XET=1 METS_RESULTS_DIR=<main>/data/phase12`. Storage: `Mets_hdd_storage` (→ `SSUNG_1TB`; ≤ 80 % full by `df`, yours 12-08), `HDD_1TB/mets_data`. pdfLaTeX `~/.local/bin/pdflatex`.
 
 ## Hazards (history: `LESSONS.md`)
 
-- **`../Mets-work` holds `claude/spec-1220`** (the s3i queue runs from it; `../Mets-docs` holds `claude/s3i-1220`, this session's); `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
-- From a worktree set `METS_DATA=<main>/data`; untracked files (PDFs, `data/`) live only in the main tree.
 - `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
 - PRs target `main`; confirm a merge with `git merge-base --is-ancestor <tip> origin/main`; after merging main into a branch run `python scripts/merge_drops.py`; resolve conflicts locally, never in GitHub's editor.
 - Open the first output and check it is populated before a batch; check the tree before trusting a doc.

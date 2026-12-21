@@ -3012,6 +3012,14 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
 ## 8. Git and PR mechanics
 
 **Instances.**
+- 2026-12-20 (found by the user): three folders (`Mets` on 2026-11-07's `main`, `Mets-work` on
+  #491, `Mets-docs` on #492) and no merge since 12-13 left the current `STATE.md` in one worktree
+  only; the hook printed `main`'s, a week old, and the user had to ask where the newest one was.
+  Worktrees had already cost: imports from the main tree (09-24), an empty `data/` (LESSONS 1),
+  an uncommitted STATE stranded in one, a whitelisted file whose only copy was in another.
+  Rule (the user's): **one folder, branches instead of worktrees; a second folder only on the
+  user's word, for one experiment, removed when it ends.** Both worktrees removed (their
+  branches pushed and clean; `Mets-work/mutants/` moved into `Mets`). Status: 📋 `CLAUDE.md` Start 4.
 - 2026-11-22 (C4′ (c) U3): two guards that "count only when tracked and committed" were both
   ignored by `.gitignore`'s deny-by-default allowlist: U3's pin `c4pc_gate3500.json`, and U1's
   `c4pc_declined.json` (#362). So a decline could never have been committed without `-f`. U1's

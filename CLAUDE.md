@@ -14,8 +14,8 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
    nightly smoke and open PRs. Report any red.
 3. Verify any claim from `STATE.md` you are about to act on against the tree
    (merged? exists? populated?). Docs have been wrong about all three.
-4. Work in the task worktree `../Mets-work` on a fresh branch from
-   `origin/main`. The main tree stays on `main`; another session may be in it.
+4. **One folder, `Mets`: a fresh branch from `origin/main`, never a worktree or clone** (the user's, 2026-12-20; `LESSONS.md` 8). One session at a time;
+   no branch switch while a run executes from it. A second folder only on the user's word, for one experiment, named in STATE, removed after.
 
 ## While working
 
@@ -108,7 +108,7 @@ the end of the session.
 - `git fetch` and recheck HEAD before every commit.
 - Push with the default SSH key. Never set `GIT_SSH_COMMAND`.
 - **Never `git add` under `data/`.** The user merges on GitHub. After a merge:
-  `git worktree remove ../Mets-work` and delete the branch.
+  `git switch main && git pull --ff-only`, then delete the branch.
 
 ## Literature scans and the registry
 
