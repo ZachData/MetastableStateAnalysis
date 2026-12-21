@@ -860,3 +860,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-20 | C8′ (c) top-12 spectrum beside + artifact (user request) | 66 | 216k | 10.1M | 142k | #491 |
 | 2026-12-20 | #491 and #488 stand-in reviews; C8′ (s3w), (s3i) written up; #492 challenge answered; (s3x) proposed + scan; page · subagents: general-purpose opus-5-5 3.3M, web-fetch haiku-5-5 52k | 147 | 283k | 24.7M | 77k | #492 |
 | 2026-12-20 | 16:15 answers recorded (231/251/253 closed, X19c + (s3x) frozen); C8′ (s3x) Stage 1 run and closed; #492 challenge answered (actual ΔL beside) · subagents: general-purpose opus-5-5 1.2M | 99 | 251k | 15.8M | 61k | #492 |
+| 2026-12-21 | X19c run, read, written up; #493 challenge answered · subagents: challenge-pr fork (not in this transcript) | 37 | 118k | 3.3M | 23k | #493 |
