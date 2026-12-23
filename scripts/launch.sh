@@ -42,11 +42,12 @@ if [ "$fg" = 0 ] && [ -z "${METS_LAUNCHED:-}" ]; then
   flags=()
   [ "$gpu" = 0 ] && flags+=(--cpu)
   [ "$dirty" = 1 ] && flags+=(--dirty)
-  METS_LAUNCHED=1 setsid nohup "$0" "$run" ${flags[@]+"${flags[@]}"} -- "$@" > "$run/launch.out" 2>&1 < /dev/null &
+  METS_LAUNCHED=1 setsid nohup bash "$root/scripts/launch.sh" "$run" ${flags[@]+"${flags[@]}"} -- "$@" > "$run/launch.out" 2>&1 < /dev/null &
   echo "launch: detached, logs in $run/ (pid in $run/launcher.pid)"
   exit 0
 fi
 
+unset METS_LAUNCHED   # a stage that launches again gets its own check and detach
 note() { echo "$(date '+%F %T') $*" >> "$run/exit.log"; }
 echo "$$" > "$run/launcher.pid"   # the chain's own pid (setsid may fork, so the parent's $! can be wrong)
 note "start HEAD $(git rev-parse --short HEAD 2>/dev/null || echo '?') stages $#"

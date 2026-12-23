@@ -96,6 +96,18 @@ def test_launch_waits_for_the_gpu_lock(tmp_path):
     assert p.wait(timeout=30) == 0 and (out / "1.log").read_text().endswith("ran\n")
 
 
+def test_launch_detaches_from_any_folder_and_leaks_nothing(tmp_path):
+    sh = repo_with_launcher(tmp_path)
+    r = subprocess.run(["bash", "launch.sh", "out", "--cpu", "--", "echo [${METS_LAUNCHED:-unset}]"],
+                       cwd=sh.parent, capture_output=True, text=True)
+    out = tmp_path / "out"
+    for _ in range(200):
+        if (out / "exit.log").exists() and "done" in (out / "exit.log").read_text():
+            break
+        time.sleep(0.05)
+    assert r.returncode == 0 and (out / "1.log").read_text().endswith("[unset]\n")
+
+
 def test_rate_is_per_segment():
     rows = [{"segment": {"from": 0}}] + [{"step": s, "wall_s": 10.0 * s} for s in (1, 2, 3)]
     rows += [{"segment": {"from": 3}}] + [{"step": s, "wall_s": 30.0 * (s - 3)} for s in (4, 5)]

@@ -175,3 +175,13 @@ def test_prints_a_newer_unmerged_state_and_says_so(repos, monkeypatch):
     head, _, body = run(repos).partition("\n\n")
     assert body.strip() == "ahead state"
     assert "origin/ahead" in head and "UNMERGED" in head
+
+
+def test_a_merged_branch_used_again_counts(repos, monkeypatch):
+    up = repos.parent / "up"
+    git(up, "switch", "-q", "merged")
+    (up / "STATE.md").write_text("reused state\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2030-01-01T00:00:00")
+    git(up, "commit", "-qam", "reused"); git(up, "push", "-q", "origin", "merged")
+    head, _, body = run(repos).partition("\n\n")
+    assert body.strip() == "reused state" and "origin/merged" in head

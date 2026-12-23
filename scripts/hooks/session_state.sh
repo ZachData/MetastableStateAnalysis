@@ -26,15 +26,16 @@ fi
 
 # The newest STATE may be on an unmerged branch (LESSONS 1, 2026-12-23: main's was ten days old while the work
 # sat twelve PRs ahead). Take the unmerged branch whose last STATE.md commit is newest and newer than main's;
-# a merged branch's leftover commits are not a candidate.
+# on a merged branch only a STATE commit made after its merge counts (the branch was reused), not a leftover.
 if [ "$have_main" = 1 ]; then
   best=$(git log -1 --format=%ct origin/main -- STATE.md 2>/dev/null); best=${best:-0}
   newest=""
   for b in $(git branch -r --no-merged origin/main --format='%(refname:short)' 2>/dev/null); do
     name=${b#origin/}
     [ "$name" = "HEAD" ] && continue
-    [ -n "$(git log origin/main --merges -1 --format=%h --grep="from [^ ]*/$name\$" 2>/dev/null)" ] && continue
+    merged=$(git log origin/main --merges -1 --format=%ct --grep="from [^ ]*/$name\$" 2>/dev/null)
     t=$(git log -1 --format=%ct "origin/main..$b" -- STATE.md 2>/dev/null)
+    [ -n "$merged" ] && [ "${t:-0}" -le "$merged" ] && continue
     if [ -n "$t" ] && [ "$t" -gt "$best" ] && git cat-file -e "$b:STATE.md" 2>/dev/null; then best=$t; newest=$b; fi
   done
   if [ -n "$newest" ]; then
