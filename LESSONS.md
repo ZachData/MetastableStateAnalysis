@@ -1105,6 +1105,10 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   passed; every step `done`), so nothing changed, but the 2026-12-16 rule above was written before #488 and not applied
   to it. Cause: #488 was over CodeRabbit's 100 files, and its `/challenge-pr` rounds read intent, not lines. Rule: **a
   PR CodeRabbit skips gets a line-level stand-in before its results are written up, not after.**
+- 2026-12-23 (C8′ (d)'s close): K3 ran at launch, the reader and trainer were then amended (state 2048, a readout),
+  and `records` accepted the old `k3.json` because it checks `pass`, not `code`. Nothing moved (the diff leaves
+  `k3()` alone; re-run under the final code: identical). Rule: a gate record is accepted only with its producer's
+  current code hash, or re-run after an amendment.
 
 ## 3. The input changes underneath code that assumed it was fixed
 

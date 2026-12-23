@@ -122,7 +122,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 | ID | What | Where |
 |---|---|---|
-| X13 | **(d) running since 12-21** (`design-C8pd.md`, frozen by Claude, delegated: to 4000, the dose band's end; ≈ 22 h). **C8′ (d)** F⅒ continued 1000 → 2000 (≈ 7.7 h); **(e)** the (i) gate re-run on a trend-relative baseline; **(f)** what the transient does (attention against MLP split; previous-token heads' date); **(g)** (iv)'s other arms | ROADMAP §8 C8′ |
+| X13 | **(d) done 2026-12-23** (`status-C.md` "C8′ (d) on one page"). **Parked from (d):** the second run at the last transition from 1768, against F and A0 at the same records (CPU; could change which transition (f) splits). **(e)** the (i) gate re-run on a trend-relative baseline; **(f)** what the transient does (attention against MLP split; previous-token heads' date); **(g)** (iv)'s other arms | ROADMAP §8 C8′ |
 | X14 | **C4′'s seven candidates** (none scheduled; each one design with its rule fixed before its output) | ROADMAP §8 C4′, §10 item 17 |
 | X15 | **Library L′ (b)**: near-duplicates of `val` and `test` against the Pile's train split (CPU hours, 335 GB streamed), before a registry entry names `test` | ROADMAP §5 "Library L′" |
 | X16 | **Training symmetry**: 11 analytic questions and 5 weights-only tests (`MATH_TRAINING_SYMMETRY.md`); what the step-0 nulls of Tracks A/B/S are | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
