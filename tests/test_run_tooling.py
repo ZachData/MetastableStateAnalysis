@@ -1,8 +1,11 @@
 """The run tooling: `core/record_load.py` (refuse a stale record), `scripts/launch.sh` (gate, lock,
 exit log) and `tools/rate.py` (seconds per update, per segment)."""
+import fcntl
 import json
+import os
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -59,6 +62,38 @@ def test_launch_stops_at_a_failed_stage(tmp_path):
 def test_launch_goes_on_past_a_soft_stage(tmp_path):
     rc, log = launch(tmp_path, "-exit 3", "echo after")
     assert rc == 0 and "stage 2 exit 0" in log and log.rstrip().endswith("done")
+
+
+def repo_with_launcher(tmp_path):
+    (tmp_path / "scripts").mkdir()
+    sh = tmp_path / "scripts" / "launch.sh"
+    sh.write_text((ROOT / "scripts" / "launch.sh").read_text())
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    for a in (("add", "scripts"), ("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x")):
+        subprocess.run(["git", "-C", str(tmp_path), *a], check=True)
+    return sh
+
+
+def test_launch_refuses_an_untracked_runner(tmp_path):
+    sh = repo_with_launcher(tmp_path)
+    (tmp_path / "new_runner.py").write_text("x = 1\n")
+    r = subprocess.run(["bash", str(sh), "out", "--cpu", "--foreground", "--", "true"], capture_output=True, text=True)
+    assert r.returncode == 1 and "untracked" in r.stderr and not (tmp_path / "out" / "exit.log").exists()
+
+
+def test_launch_waits_for_the_gpu_lock(tmp_path):
+    sh = repo_with_launcher(tmp_path)
+    lock, out = tmp_path / "gpu.lock", tmp_path / "out"
+    env = dict(os.environ, METS_GPU_LOCK=str(lock))
+    with lock.open("w") as held:
+        fcntl.flock(held, fcntl.LOCK_EX)
+        p = subprocess.Popen(["bash", str(sh), str(out), "--dirty", "--foreground", "--", "echo ran"], env=env)
+        for _ in range(200):
+            if (out / "exit.log").exists() and "waiting" in (out / "exit.log").read_text():
+                break
+            time.sleep(0.05)
+        assert p.poll() is None and not (out / "1.log").exists()
+    assert p.wait(timeout=30) == 0 and (out / "1.log").read_text().endswith("ran\n")
 
 
 def test_rate_is_per_segment():

@@ -40,6 +40,11 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 **Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X1, X1b, X1c\*, X1d\*, X1e\*, X1f, X2, X3, X3b, X3c, X3d, X3e, X3h, X3i\*, X3j\*, X3k\*, X3r, X3q, X3p, X3o, X3n, X3m, X3l, X3s\*, X3t\*, X3g, X3f, X4, X5, X5b, X5c, X5d, X19a, X19a′, X19a″, X19a‴\*, X19a⁗, X19b, X19c\*, X19f, X19g, X19g′, X19g″, X19g‴, X19h, X19h′, X19h order, X19h″\*, X20a, X20b, X20c, X20d, X20e, X20f\*, X20g.
 
+Still open from those (all yours to open; X19c′ is Blocked 258 in STATE):
+- X19a‴: how far the data's span reaches (PCs 11–50; X19c read k = 10 and 50 behind a refused gate).
+- X19h″: the other variants its row listed (a turn-sized edit on IOI; a head set by the ablation criterion; seed 1).
+- X20f: a causal key-read ablation.
+
 ## 2 · Two to four weeks out, cheapest first
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
@@ -48,6 +53,8 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X12 | **Registry outcome column**: an `outcome` field (held / does not hold / falsifier met) and a column in `claims/EXPERIMENTS.md` | how the paper and a reader cite the 52 registered entries | small; a schema change | the user's schema decision; before the paper cites the entries | ROADMAP §5 "Registry outcome column" |
 
 **Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X6e\*, X6d, X6b, X6c, X6\*, X7, X8, X9, X11, X11b.
+
+Still open from those: X6e, the sign flip on BK_3 as a window-only intervention.
 
 ## 3 · Later, unscheduled
 
@@ -60,6 +67,8 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | X17 | **C1** (a null-model audit of "what counts as a token cluster?"), **C3** (after B4), **C6**, **C7**, **C9** U0/U1 | ROADMAP §8 rows |
 
 **Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X18\*.
+
+Still open from that: **B4** (phase-sized, its own design).
 
 ## 4 · Writing and pages (not experiments)
 

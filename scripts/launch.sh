@@ -9,7 +9,7 @@
 #   - detaches (setsid nohup), so the session ending does not end the run;
 #   - holds the GPU lock while it runs, so two launched jobs queue instead of running out of
 #     memory together (--cpu skips it). Jobs started by other means are not seen by the lock;
-#   - refuses if a tracked .py file has uncommitted changes (--dirty overrides), and records HEAD;
+#   - refuses if a .py file is uncommitted or untracked (--dirty overrides), and records HEAD;
 #   - writes RUN_DIR/N.log per stage and one line per stage end to RUN_DIR/exit.log.
 # Do not switch branches or edit the run's code while it runs: later stages import it afresh.
 set -u
@@ -33,8 +33,8 @@ cd "$root" || exit 1
 mkdir -p "$run" || exit 1
 
 if [ -z "${METS_LAUNCHED:-}" ]; then
-  if [ "$dirty" = 0 ] && ! git diff --quiet HEAD -- '*.py' 2>/dev/null; then
-    echo "launch: tracked .py files have uncommitted changes; commit, or pass --dirty" >&2; exit 1
+  if [ "$dirty" = 0 ] && [ -n "$(git status --porcelain --untracked-files=all -- '*.py' ':!data' 2>/dev/null)" ]; then
+    echo "launch: .py files are uncommitted or untracked, so HEAD cannot rebuild the run; commit, or pass --dirty" >&2; exit 1
   fi
 fi
 
@@ -43,12 +43,12 @@ if [ "$fg" = 0 ] && [ -z "${METS_LAUNCHED:-}" ]; then
   [ "$gpu" = 0 ] && flags+=(--cpu)
   [ "$dirty" = 1 ] && flags+=(--dirty)
   METS_LAUNCHED=1 setsid nohup "$0" "$run" ${flags[@]+"${flags[@]}"} -- "$@" > "$run/launch.out" 2>&1 < /dev/null &
-  echo "launch: detached, pid $!, logs in $run/"
-  echo "$!" > "$run/launcher.pid"
+  echo "launch: detached, logs in $run/ (pid in $run/launcher.pid)"
   exit 0
 fi
 
 note() { echo "$(date '+%F %T') $*" >> "$run/exit.log"; }
+echo "$$" > "$run/launcher.pid"   # the chain's own pid (setsid may fork, so the parent's $! can be wrong)
 note "start HEAD $(git rev-parse --short HEAD 2>/dev/null || echo '?') stages $#"
 
 if [ "$gpu" = 1 ]; then

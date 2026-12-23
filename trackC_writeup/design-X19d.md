@@ -157,6 +157,17 @@ on 160m, which is not frozen. Scan: `lit-X19d.md`. Producer: `x19d_train.py`.
 | P1 | manipulation | Pi: K3 holds at every update (share 0 by construction). Pen: median share ≤ half of A0's at each saved step from 128 on |
 | P2 | stability | no divergence (`c4_train.diverged`) or non-finite loss in either arm |
 | P3 | cost in GPU time | measured, for the 160m budget |
+| P4 | **still learning** (added 12-23 16:10, below) | each arm's loss at 1000 is below A0's at 500; Pen's is at most 5 % above Pi's |
+
+**P4, added after the freeze and before any Pen or sweep output** (`/challenge-pr` on #494 at `4d00c8f`, findings
+1–2): P1–P3 all pass for an arm that stops learning. Losses are means over updates 985–1000 (A0: 4.93 at 500, 3.68 at
+1000; both bars placed, not calibrated). It was written with Pi's first 49 losses seen (they match A0's: 9.567 against
+9.567). An arm that fails P4 has no reading taken as the constraint's effect, and 160m does not follow without the
+user's call. The same review: λ‖∇penalty‖ is ≈ 0.5–0.9 at λ = 0.03 and 5–9 at λ = 0.3, against A0's loss gradient of
+0.5–2.8, so from λ ≈ 0.3 the O and V weights follow the penalty. **Read `sweep.json` (`lam`, `met`) before Pen's
+result.** Before 160m: Pi and Pen have no sham (a same-size constraint that does not target the repulsive sign), and
+forbidding repulsion from step 0 removes far more than the turn (median share 0.49 at init, 0.60 at 1000), so a loss
+cost cannot yet be attributed to the sign.
 
 Beside, as description only: each arm's training loss against A0's on the same rows (paired), and R1–R4 at the saved
 steps. 70m's turn is shallow (d 0.098), so none of these is read as X19d's answer.
