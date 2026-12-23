@@ -1108,7 +1108,8 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
 - 2026-12-23 (C8′ (d)'s close): K3 ran at launch, the reader and trainer were then amended (state 2048, a readout),
   and `records` accepted the old `k3.json` because it checks `pass`, not `code`. Nothing moved (the diff leaves
   `k3()` alone; re-run under the final code: identical). Rule: a gate record is accepted only with its producer's
-  current code hash, or re-run after an amendment.
+  current code hash, or re-run after an amendment. The same for cached outputs: `c8pd records` reuses head scores and
+  record files without checking their code (stand-in review on #494; this run wrote them all in one pass).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
@@ -4184,6 +4185,9 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
 - 2026-12-18 09:47 (`x21_vnull_extra.py`): **a guessed timestamp again**, "fixed before output (12-18 10:05)" written at
   09:47, into a hashed docstring, hours after the rule "timestamps from `date`" landed. Kept (editing it stales the
   record's hash); the page states the real time. Rule: **run `date` in the same call that writes a time.**
+- 2026-12-23 (`/challenge-pr` on #494): C8′ (d)'s post hoc note dated one τ arm's later run onto all of them and named
+  one of the first window's two transitions, written from a printout sampled at a few states. Rule: a sentence about
+  "the run" or "the transition" is computed over every state and every arm before it is written.
 
 ## 12. Deleted, then needed
 

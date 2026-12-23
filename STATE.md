@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | Nothing running. **Closed 12-23: C8′ (d)** (F⅒ 1000 → 4000): its window's first run ends by (1256, 1288] (a later run at the last layer lasts to 4000); induction at (1288, 1320], "neither" step nor dose; OV turn unreadable. `status-C.md` "C8′ (d) on one page". 12-21's (X18, X19c refused at its gate): `state_log.md` "Moved 2026-12-23" |
+| Active | Nothing running. **Closed 12-23: C8′ (d)** (F⅒ 1000 → 4000): its window's first run ends by (1256, 1288] (violations do not drop after it; a later run at the last transition lasts to 4000); induction at (1288, 1320], "neither" step nor dose; OV turn unreadable. `status-C.md` "C8′ (d) on one page". 12-21's (X18, X19c refused at its gate): `state_log.md` "Moved 2026-12-23" |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
 | Next | Yours to pick: X19c′ (258), X19d (259), or X13 (e)–(g), next in your 12-20 order (each opens with a design: exit, budget, calibration gate) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
