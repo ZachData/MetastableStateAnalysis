@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-22 12:07 (C8′ (d) resumed on your word; 12-21: X19c refused at its gate (258); X18 closed; X19d drafted (259); PR #493). **Overwrite this line.**
+**Last updated:** 2026-12-23 05:28 (C8′ (d) resumed after a reboot; 12-21: X19c refused at its gate (258); X18 closed; X19d drafted (259); PR #493). **Overwrite this line.**
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Running (resumed 12-22 11:59, detached): C8′ (d)** (X13's first; `design-C8pd.md`, frozen by Claude, delegated): F⅒ continued 1000 → 4000, from `resume.pt` at 2025 (`WDS_500/mets_ckpt/c8pd/Ft4`); K1, K3 pass; training ends ≈ 12-23 03:00, then `after.sh` (queued) reads, ≈ 1 h → `after.exit`. If cut: `python -m trackC_writeup.c8pd_train train` resumes. **Closed 12-21: X19c** (below), **X18** (the joint timeline after A3, frozen by Claude, delegated; every row re-reads; the later rows sit in one 1000–4000 window; `status-C.md` "X18 on one page", page https://claude.ai/artifact/PWEYoSUwn37xTZzAF9Afh8). 12-20's: `state_log.md` "Moved 2026-12-21" |
+| Active | **Running (resumed 12-23 05:20, detached): C8′ (d)** (X13's first; `design-C8pd.md`, frozen by Claude, delegated): F⅒ continued 1000 → 4000, from `resume.pt` at 2729 (`WDS_500/mets_ckpt/c8pd/Ft4`); K1, K3 pass; training ends ≈ 12-23 15:00, then `after.sh` (queued) reads, ≈ 1 h → `after.exit`. If cut: `python -m trackC_writeup.c8pd_train train` resumes. **Closed 12-21: X19c** (below), **X18** (the joint timeline after A3, frozen by Claude, delegated; every row re-reads; the later rows sit in one 1000–4000 window; `status-C.md` "X18 on one page", page https://claude.ai/artifact/PWEYoSUwn37xTZzAF9Afh8). 12-20's: `state_log.md` "Moved 2026-12-21" |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
 | Next | In your order (12-20 20:35): ~~X18~~ (done 12-21), ~~X19d~~ (drafted 12-21, `design-X19d.md`; 259), ~~X1e Parked~~ (already done as C8′ (s3x); nothing run: `EXTENDED_STATE` X1e), **X13** (C8′ (d) running; (e)–(g) after). Each opens with a design (exit, budget, calibration gate) |
 | Delegation (20:35, until you are back) | **Claude may freeze a design at its own recommendation and run it**, recorded "frozen by Claude, delegated" and listed for your review in `state_log.md` "Delegated freezes". Limits: tier 1 only; never the registry; never a choice a Blocked item reserves for you; X19d draft only; no GPU cap; stop when the queue above is dry |
