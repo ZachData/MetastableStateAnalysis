@@ -1,6 +1,6 @@
-# X19d — the training counterfactual: train with the heads kept non-repulsive (design, DRAFT 2026-12-21)
+# X19d — the training counterfactual: train with the heads kept non-repulsive (design, 2026-12-21; 70m pilot frozen 12-23)
 
-**Draft only; not frozen, nothing run.** Written by Claude on the user's 12-20 20:35 queue ("X19d (design drafted
+**The 70m pilot is frozen ("The 70m pilot, frozen" below); everything about 160m stays a draft.** Written by Claude on the user's 12-20 20:35 queue ("X19d (design drafted
 only, as a ROADMAP §8 candidate)"). The delegation in STATE excludes X19d from Claude's freezes. Opening it, its
 budget and every D below are the user's. The ROADMAP row is §8 C11 (candidate). The row it comes from is
 `docs/EXTENDED_STATE.md` X19d: "160m … trained with OV kept non-repulsive …; what the optimizer builds instead …, whether
@@ -132,6 +132,43 @@ Exit: R0–R4 read on A0 and Π at the horizon, with K1–K4 passing, one table 
 | induction forms by 2000 in Π | 0.70; later than A0: 0.55 |
 | a visible substitute in R3 (a) | 0.40 |
 | the energy break (E1) still at A0's step | 0.60 (C5 M1ae: the MLPs write the raw break) |
+
+## The 70m pilot, frozen 2026-12-23 (before any training output)
+
+**The user's choices (12-23):** open X19d; run the 70m pilot; D1 "penalty + projection" ((e) with (a) as
+comparator). Kept as recommended: D2 (b), D3 (a), D4 (a) (2000 at 160m), D5 (a) (tier 1, no registry). D3 to D5 bear
+on 160m, which is not frozen. Scan: `lit-X19d.md`. Producer: `x19d_train.py`.
+
+| arm | what | to step |
+|---|---|---|
+| control | C4's **A0** on disk (same init, rows, optimizer, precision, `n_micro`, compile) | 1000 of its 4000 |
+| **Pi** | A0, with every head projected after every update and once at step 0 | 1000 |
+| **Pen** | A0 with λ Σ_h (repulsive share of head h, Re λ < 0) added to the loss; the sum of loss and penalty gradients is clipped at 1.0 | 1000 |
+
+- **Gate (`check`):** 8 unconstrained updates reproduce A0's logged losses within 1e-3 relative, else nothing runs.
+- **λ (`sweep`):** from A0's resume state (step 4000), 16 updates on rows 0–15 at each λ ∈ {0, 0.003, 0.03, 0.3, 3}.
+  Among λ whose loss (mean of the last 4) stays within 5 % of λ = 0's, **the smallest that at least halves the median
+  repulsive share**; if none does, the largest within the bound, recorded as not met. The run order is Pi, sweep, Pen.
+
+**What the pilot reads** (it decides whether 160m runs, not what the turn is for):
+
+| # | reading | passes if |
+|---|---|---|
+| P1 | manipulation | Pi: K3 holds at every update (share 0 by construction). Pen: median share ≤ half of A0's at each saved step from 128 on |
+| P2 | stability | no divergence (`c4_train.diverged`) or non-finite loss in either arm |
+| P3 | cost in GPU time | measured, for the 160m budget |
+
+Beside, as description only: each arm's training loss against A0's on the same rows (paired), and R1–R4 at the saved
+steps. 70m's turn is shallow (d 0.098), so none of these is read as X19d's answer.
+
+**Preflight omitted, argued:** the pilot has no count rule and `tools.design_preflight`'s synthetic population has no
+training run to stand in for; its known answers are the gate, K3 and `tests/test_x19d_train.py`.
+
+**Known limits:** λ is calibrated at step 4000 and applied from step 0; the penalty changes the global-norm clip's
+factor (logged: `pen_grad_norm`, `grad_norm`); Pi's constraint depends on the head's basis (above); one seed, one order.
+
+**Lean (placed by Claude, before any output):** Pi stable to 1000, 0.85; Pen meets P1, 0.60; Pi's training loss above
+A0's at 1000, 0.65. **Data:** `data/trackC/x19d/` (WDS_500), ≈ 10 GB an arm; ≈ 7.3 h an arm at 26 s an update.
 
 ## Not established by design
 
