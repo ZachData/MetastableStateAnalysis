@@ -131,7 +131,8 @@ what the numbers mean.
 
 ## The report
 
-Your final message is this block and nothing else (at most 30 lines):
+Your final message is this block and nothing else. Keep it short: the main
+session pays to read every line.
 
 ```
 STATUS: OK | ESCALATE
@@ -143,7 +144,7 @@ EDITS: <file:line, what changed>[ [NUMERIC]] | none
 NUMERIC EDITS: <n>
 ESCALATE TO: sonnet | main           (ESCALATE only; routing above)
 ESCALATE BECAUSE: <one line>          (ESCALATE only)
-LAST ERROR:                           (ESCALATE only, at most 12 lines, verbatim)
+LAST ERROR:                           (ESCALATE only: the end of the traceback, verbatim, enough to show the error and where it was raised)
 <traceback tail>
 ```
 

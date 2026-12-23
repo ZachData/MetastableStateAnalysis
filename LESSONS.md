@@ -12,6 +12,24 @@ If a new mistake fits no pattern, start a new numbered lesson.
 **Status key:** ✅ enforced by a tool (lint/test/hook) · 📋 written in `CLAUDE.md` ·
 ⚠️ known, not yet enforced.
 
+## What keeps recurring, and what stops it
+
+Rule (2026-12-23, the user's): **a third instance of one mistake gets code (a check, a tool, a test), not another
+sentence.** Update this table when an instance is added.
+
+| mistake | lesson | what stops it now | still open |
+|---|---|---|---|
+| A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
+| A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
+| A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
+| An empty or degenerate record reads as a result | 2 | ✅ `core/records.write_record`, lint `json-writer` | runners written before them |
+| `require=` names a text key | 2 | ✅ lint `require-text-key` | |
+| A record is reused after its code or inputs changed | 2, 3 | 📋 `core/record_load.py` (12-23) | ⚠️ no lint forces it; older runners |
+| A run dies with the session, or two jobs exhaust the GPU | 2, 3 | 📋 `scripts/launch.sh` (12-23) | jobs started any other way |
+| A red CI goes unseen | 5 | 📋 `scripts/status.sh` at session start | |
+| A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
+| A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
+
 ---
 
 ## 1. Handoff documents go stale, and the next session trusts them
@@ -1344,6 +1362,10 @@ not fixed).
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**
+- 2026-12-23 (`tests/test_x19d_train.py`, first version): the tests built a "tiny NeoX" from `transformers`, which
+  `tests/conftest.py` replaces with a stub. One test passed by looping over no layers; two others failed, which is how
+  it showed. Rule: **a torch test builds its model from plain tensors (or is a `smoke` test), and a loop over a
+  model's parts asserts how many it saw.**
 - 2026-11-23, C4′ (d)+(f) U1 (H-d): the design asked F¹, a re-run of C4's flat arm on the same
   harness, to equal F bit for bit, on the strength of "the first re-trained step's loss
   reproduced to every digit" (C4′ (c) U2). That was a one-update check. F¹'s update-1 loss does

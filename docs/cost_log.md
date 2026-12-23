@@ -864,3 +864,4 @@ Over 2× the median: a new instrument and gate (two modules, tests), one gate la
 | 2026-12-21 | X18 built and closed; #493 challenges 2 and 3 answered; X19d drafted; X1e found done; C8′ (d) designed, launched (whole transcript, so it includes the X19c row's 37 calls) · subagents: general-purpose opus-5-5 4.6M | 219 | 365k | 46.7M | 149k | #493 |
 | 2026-12-23 | C8′ (d) read and closed; #494 reviews answered · subagents: general-purpose sonnet-5-6 2.0M | 20 | 135k | 2.1M | 36k | #494 |
 Over 2× the median: one long session on the user's "minimum of 10hrs" (X19c, X18 with its page, X19d) through a compaction; the context re-read every call is the cost (`LESSONS.md` 9).
+| 2026-12-23 | Instruction audit, X19d pilot launch, run tooling, PR collapse · subagents: general-purpose sonnet-5-6 2.0M | 98 | 360k | 19.4M | 165k | #494 |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SessionStart hook: print the newest STATE.md, not the main tree's checkout.
+# SessionStart hook: print the newest STATE.md (origin/main's, or a newer unmerged branch's), not the checkout's.
 # The main tree often lags origin/main (another session may be using it, so it
 # is not pulled), and the hook used to print its stale copy (LESSONS 1, six
 # instances 2026-11-01 .. 11-03). This fetches, prints origin/main's STATE.md,
@@ -22,6 +22,26 @@ else
   src="the working tree (no origin/main:STATE.md)"
   show() { { python3 "$hookdir/state_digest.py" "$1" < STATE.md || cat STATE.md; } 2>/dev/null || echo 'STATE.md missing: say so before starting work (CLAUDE.md, Start step 1).'; }
   have_main=0
+fi
+
+# The newest STATE may be on an unmerged branch (LESSONS 1, 2026-12-23: main's was ten days old while the work
+# sat twelve PRs ahead). Take the unmerged branch whose last STATE.md commit is newest and newer than main's;
+# a merged branch's leftover commits are not a candidate.
+if [ "$have_main" = 1 ]; then
+  best=$(git log -1 --format=%ct origin/main -- STATE.md 2>/dev/null); best=${best:-0}
+  newest=""
+  for b in $(git branch -r --no-merged origin/main --format='%(refname:short)' 2>/dev/null); do
+    name=${b#origin/}
+    [ "$name" = "HEAD" ] && continue
+    [ -n "$(git log origin/main --merges -1 --format=%h --grep="from [^ ]*/$name\$" 2>/dev/null)" ] && continue
+    t=$(git log -1 --format=%ct "origin/main..$b" -- STATE.md 2>/dev/null)
+    if [ -n "$t" ] && [ "$t" -gt "$best" ] && git cat-file -e "$b:STATE.md" 2>/dev/null; then best=$t; newest=$b; fi
+  done
+  if [ -n "$newest" ]; then
+    src="$newest $(git log -1 --format='%h %cs' "$newest"), UNMERGED (a proposal until merged; origin/main's STATE is older)"
+    export STATE_REF="$newest"
+    show() { git show "$newest:STATE.md" | python3 "$hookdir/state_digest.py" "$1" 2>/dev/null || git show "$newest:STATE.md"; }
+  fi
 fi
 
 pre() {

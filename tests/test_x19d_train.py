@@ -25,7 +25,9 @@ def tiny(dtype=torch.float32):
 
 
 def test_cores_are_c9s():
-    for layer in tiny().gpt_neox.layers:
+    layers = tiny().gpt_neox.layers
+    assert len(layers) == 2
+    for layer in layers:
         want = np.stack(head_cores(layer, "neox", 4))
         np.testing.assert_allclose(t.cores(layer)[2].detach().numpy(), want, rtol=1e-12, atol=1e-15)
 

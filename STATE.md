@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-23 15:55 (X19d 70m pilot launched 15:47, running; 259 opened by you). **Overwrite this line.**
+**Last updated:** 2026-12-23 16:01 (X19d pilot running; instruction audit and lesson fixes applied; #483–#493 folded into #494). **Overwrite this line.**
 
 ## What this is
 
@@ -33,11 +33,11 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 - 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
 - 258. **X19c refused at its gate** (random-span nulls, sharing part of the span, return nearly as much as the data's span): (a) leave it; (b) X19c′, one ≈ 15 min GPU unit: nulls outside the span, matched on data energy, an isotropic shrink, compared along a dose curve. **Recommend (b).** Full text `state_log.md` "Blocked 258".
 - 259. **X19d: opened 12-23, your choices**: 70m pilot, penalty + projection (frozen, running). Still yours: 160m after the pilot (≈ 5 GPU-days).
-- Merge **the newest PR alone** (this session's; it carries #483–#493; clears the smoke's red), then pull the main tree.
+- Merge **#494** (the only open PR; it carries #483–#493 and this session), then pull `main`.
 
 ## Open PRs and branches
 
-#483–#494 open, each carrying the ones before (#494 CI green 12-23). **This session: `claude/x19d-1223`** (checked out in `Mets`, no PR yet), from #494's tip (`claude/c8pd-1223`): **merge only the newest** (the nightly smoke's red on `main` is the Lanczos test fixed in #488; it clears on the merge). CodeRabbit skips PRs over 100 files (#488, #489; stand-in local reviews recorded on them). **One folder, `Mets`** (the user's rule: CLAUDE.md Start 4); do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+**One PR: #494**, everything since #482 (#483–#493 closed 12-23 as folded in; their reviews stay on them). Pushed from `claude/x19d-1223` (checked out in `Mets`) to #494's branch `claude/c8pd-1223`. CodeRabbit skips PRs over 100 files. **One folder, `Mets`**; do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -58,7 +58,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 ## Hazards (history: `LESSONS.md`)
 
 - `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
-- While a PR is unmerged the hook prints `main`'s STATE; read the PR tip's (`LESSONS.md` 1; hook fix yours).
+- The hook prints the newest STATE, unmerged branches included (12-23). Start long runs with `scripts/launch.sh`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
 - PRs target `main`; confirm a merge with `git merge-base --is-ancestor <tip> origin/main`; after merging main into a branch run `python scripts/merge_drops.py`; resolve conflicts locally, never in GitHub's editor.

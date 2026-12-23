@@ -320,13 +320,27 @@ value.' archive/UPDATE_PLAN.md §5.7 is why: Q_k cannot be compared against a fi
 E[Q_k] = 1/n exactly for i.i.d. points, so every large-n configuration reads as
 a spherical design under an absolute threshold. An unlabelled threshold gives a
 reader no way to tell a measured cut from a guessed one. Warning-level: the
-retrofit across existing constants is its own chunk."""
+retrofit across existing constants is its own chunk. The constants unlabelled on
+2026-12-23 are frozen in tools/threshold_baseline.cfg (84 standing warnings were
+read by nobody), so a warning now means a new one; the list may only shrink."""
 
 _THRESHOLD_NAME = re.compile(r"^\s*([A-Z_][A-Z0-9_]*(?:THRESHOLD|TOL|CUTOFF|_MIN|_MAX))\s*=")
 _LABELLED = re.compile(r"\b(placed|calibrated|derived\s+from)\b", re.IGNORECASE)
 
 
+THRESHOLD_BASELINE = ROOT / "tools" / "threshold_baseline.cfg"
+
+
+def threshold_baseline() -> set:
+    """`path:NAME` lines."""
+    if not THRESHOLD_BASELINE.is_file():
+        return set()
+    return {l.strip() for l in THRESHOLD_BASELINE.read_text().splitlines()
+            if l.strip() and not l.startswith("#")}
+
+
 def rule_threshold_provenance(lint: Linter) -> None:
+    known, seen = threshold_baseline(), set()
     for py in _project_py_files():
         if py.parts and "tests" in py.parts:
             continue
@@ -340,11 +354,17 @@ def rule_threshold_provenance(lint: Linter) -> None:
                 continue
             context = "\n".join(lines[max(0, i - 4): i + 3])
             if not _LABELLED.search(context):
-                lint.warn(
-                    "threshold-provenance", py, i,
-                    f"{m.group(1)} has no 'placed' / 'calibrated' label within "
-                    f"3 lines (standing rule 6)",
-                )
+                key = f"{Linter._rel(py)}:{m.group(1)}"
+                seen.add(key)
+                if key not in known:
+                    lint.warn(
+                        "threshold-provenance", py, i,
+                        f"{m.group(1)} has no 'placed' / 'calibrated' label within "
+                        f"3 lines (standing rule 6)",
+                    )
+    for key in sorted(known - seen):
+        lint.warn("threshold-provenance", THRESHOLD_BASELINE, 0,
+                  f"{key} is no longer unlabelled: remove its baseline line")
 
 
 # ---------------------------------------------------------------------------

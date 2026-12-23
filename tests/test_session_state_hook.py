@@ -164,3 +164,14 @@ def test_whole_if_fits_counts_the_hooks_own_lines():
     out = sd.digest(STATE)
     assert out.startswith(STATE.rstrip()) and "whole STATE.md" in out.splitlines()[-1]
     assert "whole STATE.md" not in sd.digest(STATE, budget=len(STATE) + 200, reserve=150)
+
+
+def test_prints_a_newer_unmerged_state_and_says_so(repos, monkeypatch):
+    up = repos.parent / "up"
+    git(up, "switch", "-qc", "ahead", "main")
+    (up / "STATE.md").write_text("ahead state\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2030-01-01T00:00:00")
+    git(up, "commit", "-qam", "ahead"); git(up, "push", "-q", "origin", "ahead")
+    head, _, body = run(repos).partition("\n\n")
+    assert body.strip() == "ahead state"
+    assert "origin/ahead" in head and "UNMERGED" in head
