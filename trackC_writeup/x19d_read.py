@@ -73,19 +73,33 @@ def seconds_per_update(lines: Sequence[dict]) -> float:
     return float(np.median(d))
 
 
-def p1_pen(pen: Dict[int, float], a0: Dict[int, float]) -> Dict:
-    """Pen's median repulsive share ≤ half of A0's at each saved step from FROM_SHARE on."""
-    at = sorted(s for s in a0 if s >= FROM_SHARE)
-    if not at or any(s not in pen for s in at):
-        raise X19dReadError(f"Pen lacks a saved step among {at}")
+def p1_steps(save_steps: Sequence[int]) -> List[int]:
+    """The saved steps P1 is asked at: from the trainer's schedule, not from what an arm happens to hold."""
+    return sorted(s for s in save_steps if FROM_SHARE <= s <= UNTIL)
+
+
+def p1_pen(pen: Dict[int, float], a0: Dict[int, float], at: Sequence[int]) -> Dict:
+    """Pen's median repulsive share ≤ half of A0's at each of ``at``."""
+    if not at or any(s not in pen or s not in a0 for s in at):
+        raise X19dReadError(f"Pen or A0 lacks a saved step among {list(at)}")
     rows = {s: {"pen": pen[s], "a0": a0[s], "ok": bool(pen[s] <= 0.5 * a0[s])} for s in at}
     return {"steps": rows, "pass": all(r["ok"] for r in rows.values())}
 
 
-def p4(arm_loss: float, a0_500: float, pi_loss: Optional[float] = None) -> Dict:
+def p1_pi(steps: Dict[int, dict], refusal) -> Dict:
+    """K3 at every update up to the last one the pilot runs to: an arm still running has not passed."""
+    eig = [r["min_eig_ratio"] for s, r in steps.items() if s <= UNTIL]
+    done = bool(len(eig) == UNTIL)
+    return {"updates": len(eig), "worst_min_eig_ratio": float(min(eig)), "done": done,
+            "pass": bool(done and min(eig) >= -1e-6 and refusal is None)}
+
+
+def p4(arm: str, arm_loss: float, a0_500: float, pi_loss: Optional[float] = None) -> Dict:
     out = {"loss_985_1000": arm_loss, "a0_485_500": a0_500, "below_a0_500": bool(arm_loss < a0_500)}
     out["pass"] = out["below_a0_500"]
-    if pi_loss is not None:
+    if arm == "Pen" and pi_loss is None:                # P4 has two parts for Pen: without Pi it cannot pass
+        out.update(over_pi=None, **{"pass": False}, why="Pi has not reached the last window")
+    elif arm == "Pen":
         out["over_pi"] = arm_loss / pi_loss
         out["pass"] = bool(out["pass"] and out["over_pi"] <= PEN_OVER_PI)
     return out
@@ -132,9 +146,7 @@ def read_arm(arm: str, a0: Dict[int, dict]) -> Dict:
         out["P2"].update(done=True, **{"pass": bool(bad is None and finite)})
     out["P3_s_per_update"] = seconds_per_update(lines)
     if arm == "Pi":
-        eig = [r["min_eig_ratio"] for r in steps.values()]
-        out["P1"] = {"updates": len(eig), "worst_min_eig_ratio": float(min(eig)),
-                     "pass": bool(len(eig) == max(steps) and min(eig) >= -1e-6 and refusal is None)}
+        out["P1"] = p1_pi(steps, refusal)
     out["beside_paired_loss"] = {str(s): [mean_loss(steps, range(s - 15, s + 1)), mean_loss(a0, range(s - 15, s + 1))]
                                  for s in BESIDE_AT if s <= max(steps)}
     out["_steps"], out["_lines"] = steps, lines
@@ -154,16 +166,16 @@ def read(arms: Sequence[str]) -> Dict:
             res["arms"][arm] = read_arm(arm, a0)
     pen = res["arms"].get("Pen")
     if pen is not None and pen["last_step"] >= UNTIL:
-        have = saved_shares(pen["_lines"])
-        pen["P1"] = p1_pen(have, a0_shares(sorted(s for s in have if FROM_SHARE <= s <= UNTIL)))
-    pi_loss = None
-    for arm in ("Pi", "Pen"):
-        v = res["arms"].get(arm)
-        if v is None or v["last_step"] < UNTIL:
-            continue
-        loss = mean_loss(v["_steps"], LAST)
-        v["P4"] = p4(loss, a0_500, pi_loss if arm == "Pen" else None)
-        pi_loss = loss if arm == "Pi" else pi_loss
+        from trackC_writeup import c4_train as ct
+        at = p1_steps(ct.SAVE_STEPS)
+        pen["P1"] = p1_pen(saved_shares(pen["_lines"]), a0_shares(at), at)
+    pi_loss = None                                        # read from Pi's log whatever --arms names
+    if (ROOT / "Pi" / "train_log.jsonl").exists():
+        pi = by_step(lines_of(ROOT / "Pi"))
+        pi_loss = mean_loss(pi, LAST) if max(pi) >= UNTIL else None
+    for arm, v in res["arms"].items():
+        if v["last_step"] >= UNTIL:
+            v["P4"] = p4(arm, mean_loss(v["_steps"], LAST), a0_500, pi_loss)
     for v in res["arms"].values():
         del v["_steps"], v["_lines"]
     res["values"] = [a0_500] + [v["P3_s_per_update"] for v in res["arms"].values()]

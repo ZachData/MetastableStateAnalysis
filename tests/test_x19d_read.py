@@ -32,14 +32,26 @@ def test_seconds_per_update_does_not_span_a_resume():
 
 def test_p1_needs_half_of_a0_at_every_saved_step_from_128():
     a0 = {64: 0.5, 128: 0.5, 512: 0.6}
-    assert r.p1_pen({128: 0.25, 512: 0.3}, a0)["pass"]                 # 64 is not asked
-    assert not r.p1_pen({128: 0.26, 512: 0.1}, a0)["pass"]
+    at = r.p1_steps([0, 64, 128, 512, 1250])
+    assert at == [128, 512]                                            # 64 is not asked
+    assert r.p1_pen({128: 0.25, 512: 0.3}, a0, at)["pass"]
+    assert not r.p1_pen({128: 0.26, 512: 0.1}, a0, at)["pass"]
     with pytest.raises(r.X19dReadError):
-        r.p1_pen({128: 0.1}, a0)
+        r.p1_pen({128: 0.1}, a0, at)                                   # a missing later step is not skipped
 
 
 def test_p4_an_arm_that_stops_learning_fails():
-    assert r.p4(3.7, 4.93)["pass"]
-    assert not r.p4(4.95, 4.93)["pass"]                                 # no better than A0 at 500
-    assert r.p4(3.85, 4.93, pi_loss=3.7)["pass"]                        # within 5 % of Pi
-    assert not r.p4(3.9, 4.93, pi_loss=3.7)["pass"]
+    assert r.p4("Pi", 3.7, 4.93)["pass"]
+    assert not r.p4("Pi", 4.95, 4.93)["pass"]                           # no better than A0 at 500
+    assert r.p4("Pen", 3.85, 4.93, pi_loss=3.7)["pass"]                 # within 5 % of Pi
+    assert not r.p4("Pen", 3.9, 4.93, pi_loss=3.7)["pass"]
+    assert not r.p4("Pen", 3.7, 4.93, pi_loss=None)["pass"]             # no Pi, no pass
+
+
+def test_an_arm_still_running_has_not_passed_p1():
+    steps = {s: {"min_eig_ratio": -1e-9} for s in range(1, 201)}
+    assert not r.p1_pi(steps, None)["pass"]
+    steps = {s: {"min_eig_ratio": -1e-9} for s in range(1, r.UNTIL + 1)}
+    assert r.p1_pi(steps, None)["pass"]
+    steps[7]["min_eig_ratio"] = -1e-3
+    assert not r.p1_pi(steps, None)["pass"]
