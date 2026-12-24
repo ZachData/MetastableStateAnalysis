@@ -1132,3 +1132,42 @@ moves matters to the loss.
 
 **Re-run:** `python -m tools.ts_invariants run` (CPU, resumes per step) then `… read`; `… toy` alone. Tests
 `tests/test_ts_invariants.py`.
+
+## 14. Q9's toy: does the imbalance move induction's onset? (design, 2026-12-24; written and pushed before any
+rescaled run)
+
+X16 is the user's pick of 2026-12-24; Q9 is its open toy (8.1: "D5 only … the softmax toy is not done"). Frozen by
+Claude, delegated. Tier 1, description of a toy; nothing here is about Pythia. Budget: 1 unit. Exit: the reading, or a
+failed gate.
+
+**The toy** (`tools/ts_q9_toy.py`). Attention only, 2 layers × 4 heads, d 64, d_h 16, learned positions, no LayerNorm,
+no weight decay, so F1 is exact: each head's loss sees (W_V, W_O) only through W_V W_O, and gradient flow conserves
+Ψ_OV. Data: 8 random tokens from 32, repeated; the loss is on the repeat. **Onset:** the first checked step (every 25)
+whose repeat loss is below ½ ln 32 and whose next check is too.
+
+**The manipulation.** Every head's W_V ← α W_V and W_O ← W_O / α at init, α ∈ {¼, 1, 4}. The function at step 0 is
+unchanged, so any difference in onset comes from the parametrisation alone. Seeds 0–4 per α.
+
+**Predicted by the scalar case** (`tools/math_checks/q9_toy_speedup.py`): the rescaled product starts
+(α² + α⁻²)/2 = 8.03 × as fast under gradient descent, and (α + α⁻¹)/2 = 2.125 × under sign steps, for α = 4 and ¼
+alike. The circuit also needs its QK to move, which is not rescaled, so the onset ratio is expected below the factor.
+
+**Rates, placed from balanced seed-0 pilots only** (no rescaled run seen): SGD 0.1, Adam 10⁻⁴. SGD pilots at 0.5 and
+0.25 formed at 1500 and 2950 (onset ∝ 1/lr, gradient flow's scaling); Adam at 3 × 10⁻⁴ and 10⁻⁴ formed at 350 and 900;
+SGD 1.0 diverged.
+
+**Rule, per optimizer.** A condition is **"faster"** than balanced if all 5 of its onsets precede all 5 balanced
+onsets (one-sided p = 1/252 under exchangeability), **"slower"** if all follow, else **"not shown"**; a run that never
+forms counts as the cap (60 000). The median onset ratio beside.
+
+**Gates, per optimizer** (a failed gate refuses that optimizer's words):
+1. **Planted effect:** balanced at twice the rate reads "faster".
+2. **Planted null:** balanced seeds 5–9 against seeds 0–4 read "not shown". Planted null fails if seed noise alone
+   separates two sets of five.
+3. **SGD only:** the median δ (|ΔΨ| over the sides' scale, X16's E1) of the balanced runs at onset is ≤ 0.05, so the
+   SGD runs are near gradient flow.
+
+`tools.design_preflight` not run: the rule is complete separation of two sets of five, its null is gate 2.
+
+**Lean (placed by Claude, before any rescaled run):** SGD: both α "faster" 0.8, median ratio between 1.5 and 4: 0.6.
+Adam: "faster" 0.5; its ratio below SGD's 0.8.
