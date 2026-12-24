@@ -40,3 +40,19 @@ def test_onset_needs_two_checks_and_compare_needs_complete_separation():
 def test_every_condition_is_listed_once():
     names = [n for n, *_ in q.conditions()]
     assert len(names) == len(set(names)) == 2 * (3 * 5 + 5 + 5)
+
+
+def test_a_run_that_diverges_after_onset_keeps_its_onset(monkeypatch):
+    monkeypatch.setattr(q, "ONSET", 10.0)                     # every finite loss counts as formed
+    monkeypatch.setattr(q, "EVERY", 1)
+    real = q.second_loss
+    n = {"k": 0}
+
+    def loss(logits, ids):
+        n["k"] += 1
+        out = real(logits, ids)
+        return out * float("nan") if n["k"] > 10 and torch.is_grad_enabled() else out
+
+    monkeypatch.setattr(q, "second_loss", loss)
+    r = q.train(0, 1.0, "sgd", 0.1, max_steps=200)
+    assert r["diverged_at"] is not None and r["onset"] is not None

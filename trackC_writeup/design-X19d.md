@@ -181,6 +181,28 @@ factor (logged: `pen_grad_norm`, `grad_norm`); Pi's constraint depends on the he
 **Lean (placed by Claude, before any output):** Pi stable to 1000, 0.85; Pen meets P1, 0.60; Pi's training loss above
 A0's at 1000, 0.65. **Data:** `data/trackC/x19d/` (WDS_500), ≈ 10 GB an arm; ≈ 7.3 h an arm at 26 s an update.
 
+## A sham arm for 160m (draft by Claude, 2026-12-24; not frozen, the user's to take or drop)
+
+Why: forbidding repulsion from step 0 removes about half of each core, so a loss cost in Pi cannot be attributed to the
+**sign** without an arm under a constraint of the same size that does not target it.
+
+**Pi_R.** As Pi, after every update and once at step 0, but on a rotated core: C' = Rᵀ proj(R C), R one fixed random
+orthogonal dh × dh matrix per head (drawn once, recorded by seed). `tools/math_checks/x19d_rotated_sham.py` shows: C' is
+the nearest core with sym(R C) ⪰ 0; a core satisfying it can be wholly repulsive; on a Gaussian init it removes the same
+share as Pi in distribution. It is the same code as Pi with V_h read as R V_h.
+
+| reading (proposed) | what it would mean |
+|---|---|
+| Pi costs more than Pi_R by more than the seed spread and the harness gap | the cost is in forbidding the **sign** |
+| Pi_R costs as much as Pi | the cost is a constraint of that size, whatever it forbids |
+| Pi_R costs more than Pi | the rotated cone is the harder one: the sham is not neutral, no reading |
+
+**Not matched:** the two are equal in size at the init only. The per-update removed share is logged by both
+(`removed_med`), and a gap between them over training limits the comparison; a head can rotate V_h's basis to absorb R
+(both constraints are basis-dependent). Cost: one more 160m arm, ≈ 40 h to 2000. The alternative shams (random noise of
+Pi's per-update size; the mirror constraint that forbids attraction) are weaker: noise is not a constraint the
+optimizer pushes against, and the mirror removes the sign the trained model uses to copy.
+
 ## Not established by design
 
 - What the turn is for in models other than 160m, or on other data orders (one seed and one order).

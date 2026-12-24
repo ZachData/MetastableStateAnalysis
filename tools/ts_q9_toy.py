@@ -155,7 +155,7 @@ def train(seed: int, alpha: float, opt_name: str, lr: float, max_steps: int = MA
         opt.step()
         if s % EVERY == 0:
             if not math.isfinite(loss.item()):              # before the SVDs, which raise on a non-finite matrix
-                return {"curve": curve, "diverged_at": s, "onset": None, "seconds": round(time.time() - t0, 1)}
+                return {"curve": curve, "diverged_at": s, "onset": onset(curve), "seconds": round(time.time() - t0, 1)}
             m = {"step": s, **measures(p, p0, ev)}
             curve.append(m)
             hits = hits + 1 if m["loss"] < ONSET * math.log(V) else 0

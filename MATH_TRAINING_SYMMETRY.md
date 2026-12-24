@@ -1174,7 +1174,10 @@ Adam: "faster" 0.5; its ratio below SGD's 0.8.
 
 ### 14.1 What it found (2026-12-24; 50 runs, CPU ≈ 13 min; closed at its exit)
 
-Records `data/ts/q9/2026-12-24/` (one a run; code `d68e216874ea`), `reading.json` `e4a0b8919275`.
+Records `data/ts/q9/2026-12-24/` (one a run; code `25f07a4510ec`), `reading.json` `fcae5ea10a04`. All 50 were re-run
+after `/code-review` (a run that diverged after onset would have counted as never formed; none of the 50 diverged):
+every word and median ratio as first written, one onset moved by one check (SGD α = ¼, seed 2: 3925 → 3900), so CPU
+runs are not bit-reproducible.
 
 | per optimizer | onset, balanced (steps, seeds 0–4) | α = 4 | α = ¼ | planted ×2 rate | planted null |
 |---|---|---|---|---|---|
