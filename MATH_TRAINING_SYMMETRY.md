@@ -1266,8 +1266,8 @@ reading `d19196ca84d0`. **Gate passes on both schedules** (rerun on the amended 
 - **The dates do not rest on the noise model** (post hoc, beside). rms(D)/Δτ₁ bounds the coherent share from above
   whatever the noise is; read by it at the same 0.25, every matrix has changed over by 256 on both models (70m 128: 6,
   256: 18; 410m 64: 24, 128: 71, 256: 1). ρ̂ at cuts 0.1 and 0.5 also ends every matrix by 512.
-- **After the changeover the motion is less than a free random walk** (q² 0.2–0.6 of the null through 16000 on 70m, to
-  143000 the same order on 410m). So "diffusive" (8.3's word) overstates it: increments are partly pulled back, or
+- **After the changeover the motion is less than a free random walk** (q² 0.2–0.6 of the null on every interval
+  from 256 to 16000 on both, 0.65–0.87 on the last). So "diffusive" (8.3's word) overstates it: increments are partly pulled back, or
   Adam's second moment is larger than the interval's own gradient noise. Not separated.
 - **Order.** On 410m the two output matrices (attention-out, MLP-out) change over first (by 64) and the two input ones
   one interval later (by 128); 70m shows no such split in the MLP.
@@ -1275,7 +1275,7 @@ reading `d19196ca84d0`. **Gate passes on both schedules** (rerun on the amended 
   (70m 256 = 256; 410m 64 against 128).
 
 **Not established.** Nothing before step 16 (fp16). One seed a model. ρ̂ is an rms over a matrix: a small set of
-coherent coordinates or a low-rank coherent part can hide under it (8.3's rank-one share is 0.03–0.11 at 256). No
+coherent coordinates or a low-rank coherent part can hide under it (8.3's rank-one share of the last MLP-out is 0.06–0.11 at 256). No
 forward pass: that the coherent phase ends before 512 says nothing about what the break or induction are made of.
 
 **Re-run:** `python -m tools.ts_displacement gate` / `run` / `read` (CPU, minutes); tests
