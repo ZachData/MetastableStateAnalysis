@@ -56,7 +56,7 @@ def test_every_arm_writes_the_dose_energy_and_d_restores_the_head(plan):
     assert E0 > 0
     Kp = plan.arms[(0, 1)]["Kp"]
     for name in ("pl_0.25", "iso_0.5", "span50_1.0", "span10_2.0", "out50_7_1.0", "out10_19_0.25", "any50_4_1.0", "att_iso",
-                 "att_span50"):
+                 "att_span50", "anyout50_4_19_1.0", "anyout10_0_0_0.5"):
         M, ka = plan.core(name, 0, 1)
         lam = p.parse(name)[3]
         assert x19c.energy(M - Kp, row["S"]) == pytest.approx(lam * E0, rel=1e-9), name
@@ -81,9 +81,10 @@ def test_a_frame_with_no_room_outside_the_span_is_refused():
 
 def test_config_names_parse_and_count():
     names = p.config_names()
-    assert len(names) == len(set(names)) == 2 + 4 + 4 + 2 * (20 + 5) * 4 + 2 * 4 + 2 + 1
+    assert len(names) == len(set(names)) == 2 + 4 + 4 + 2 * (20 + 5) * 4 + 2 * 5 * 20 * 3 + 2 * 4 + 2 + 1
     fams = {p.parse(n)[0] for n in names}
-    assert fams == {"t", "d", "pl", "iso", "out", "any", "span", "att_span", "att_iso"}
+    assert fams == {"t", "d", "pl", "iso", "out", "any", "anyout", "span", "att_span", "att_iso"}
+    assert p.parse("anyout10_3_17_0.5") == ("anyout", 10, (3, 17), 0.5)
     with pytest.raises(p.X19cpError):
         p.parse("nope_1.0")
 
@@ -101,6 +102,8 @@ def _rho(span, iso=0.5, out=0.4, pl=0.9, k=50, seed=0):
                 r[f"out{kk}_{j}_{d}"] = per(out, d) + 0.02 * rng.uniform()
             for j in range(p.N_ANY):
                 r[f"any{kk}_{j}_{d}"] = per(out, d) + 0.02 * rng.uniform()
+                for i in range(p.N_BAR):
+                    r[f"anyout{kk}_{j}_{i}_{d}"] = per(out, d) + 0.02 * rng.uniform()
     return r
 
 
@@ -119,20 +122,31 @@ def test_gate_needs_the_planted_effect_at_every_planted_dose():
     assert p.gate(_rho(span=0.8, pl={0.25: 0.9, 0.5: 0.9, 1.0: 0.9, 2.0: 0.0}), 50)["pass"]   # λ = 2 not required
 
 
-def test_gate_fails_when_spans_drawn_anywhere_also_clear_the_bar():
-    """A handicapped bar: every complement draw returns little, so any span that is not confined to the complement
-    clears it, the data's and a random one alike. The data's span then must not be read."""
+def test_gate_fails_only_when_a_span_beats_draws_in_its_own_complement():
     r = _rho(span=0.8, out=0.1, iso=0.3)
-    for j in range(p.N_ANY):
-        for d in p.DOSES:
+    for j in range(p.N_ANY):                                  # partial-overlap spans beating the DATA span's bar is
+        for d in p.DOSES:                                     # not a fault: their own complements return as much
             r[f"any50_{j}_{d}"] = 0.7
-    assert p.label(r, "span50", 50) == p.ADDS
+            for i in range(p.N_BAR):
+                r[f"anyout50_{j}_{i}_{d}"] = 0.75
+    assert p.gate(r, 50)["pass"]
+    for j in range(p.N_ANY):                                  # the rule reading a span with no data meaning is
+        for d in p.DOSES:
+            for i in range(p.N_BAR):
+                r[f"anyout50_{j}_{i}_{d}"] = 0.2
     g = p.gate(r, 50)
     assert g["any_adds"] == p.N_ANY and not g["pass"]
     for j in range(1, p.N_ANY):
         for d in p.DOSES:
-            r[f"any50_{j}_{d}"] = 0.2
-    assert p.gate(r, 50)["pass"]                     # one of five may
+            r[f"any50_{j}_{d}"] = 0.05
+    assert p.gate(r, 50)["pass"]                              # one of five may
+
+
+def test_a_pseudo_span_bar_lies_outside_it(plan):
+    R = plan.any_basis(50, 2, 1, 0)
+    N = plan.anyout_P(50, 2, 7, 1, 0)
+    assert np.linalg.norm(N @ N - N) < 1e-10 and abs(np.trace(N) - 50) < 1e-10
+    assert np.linalg.norm(R.T @ N @ R) < p.OUTSIDE_TOL and np.allclose(R @ R.T, plan.any_P(50, 2, 1, 0))
 
 
 def test_anywhere_spans_are_rank_k_and_share_part_of_the_data_span(plan):

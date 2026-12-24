@@ -61,3 +61,14 @@ def test_half_precision_does_not_move_the_median(toks):
     y = (emb[ids[:, 1:].reshape(-1)] + rng.standard_normal((folds.n, 8))).astype(np.float32)
     a, b = x.summary(folds, y), x.summary(folds, y.astype(np.float16))
     assert abs(a["uni"] - b["uni"]) < 1e-3 and abs(a["gain"] - b["gain"]) < 1e-3
+
+
+def test_beside_variances_separate_token_and_context_parts():
+    from trackC_writeup import x13fn_beside as b
+    rng = np.random.default_rng(5)
+    tok = rng.integers(0, 4, 4000)
+    emb = rng.standard_normal((4, 6)) * 3
+    ctx = 0.5 * rng.standard_normal((4000, 6))
+    v = b.variances(emb[tok] + ctx + 10.0, tok)                # a large shared vector moves only the norm
+    assert v["within"] == pytest.approx(6 * 0.25, rel=0.05)
+    assert v["total"] > v["within"] * 5 and v["norm2"] > 500

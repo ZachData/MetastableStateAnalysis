@@ -38,8 +38,8 @@ K_SCORED = 50
 DOSES = (0.25, 0.5, 1.0, 2.0)        # λ: the energy an arm writes, in units of E‖D z‖²
 ABOVE_AT = (0.5, 1.0, 2.0)           # "span adds": above the bar at all of these
 PLANT_AT = (0.25, 0.5, 1.0)          # the gate's planted effect: above the bar at all of these
-N_BAR, N_ANY = 20, 5                 # out-of-span draws that set the bar; anywhere-spans, the planted null
-ANY_MAX = 1                          # placed (design gate 5): at most this many anywhere-spans may read "span adds"
+N_BAR, N_ANY = 20, 5                 # out-of-span draws that set a bar; pseudo-spans (anywhere), the planted null
+ANY_MAX = 1                          # placed (design gate 5): at most this many pseudo-spans may read "span adds"
 ENERGY_TOL, OUTSIDE_TOL = 1e-6, 1e-10        # placed (design known answers 2 and 3)
 ADDS, NOMORE, MIXED = "span adds", "no more than the sign", "mixed"
 NO_DAMAGE = x19c.NO_DAMAGE
@@ -82,9 +82,9 @@ def dose_c(X: np.ndarray, S: np.ndarray, E0: float, lam: float) -> float:
     return float(np.sqrt(lam * E0 / eX))
 
 
-def parse(kind: str) -> Tuple[str, Optional[int], Optional[int], float]:
-    """(family, k, j, λ) of an arm name: t, d, pl_λ, iso_λ, span{k}_λ, out{k}_{j}_λ, any{k}_{j}_λ, att_span{k},
-    att_iso."""
+def parse(kind: str) -> Tuple[str, Optional[int], object, float]:
+    """(family, k, j, λ) of an arm name: t, d, pl_λ, iso_λ, span{k}_λ, out{k}_{j}_λ, any{k}_{j}_λ,
+    anyout{k}_{j}_{i}_λ (draw i inside pseudo-span j's complement; j is then the pair (j, i)), att_span{k}, att_iso."""
     if kind in ("t", "d"):
         return kind, None, None, 1.0
     if kind == "att_iso":
@@ -96,6 +96,8 @@ def parse(kind: str) -> Tuple[str, Optional[int], Optional[int], float]:
         return head, None, None, float(rest[0])
     if head.startswith("span"):
         return "span", int(head[4:]), None, float(rest[0])
+    if head.startswith("anyout"):
+        return "anyout", int(head[6:]), (int(rest[0]), int(rest[1])), float(rest[2])
     if head.startswith(("out", "any")):
         return head[:3], int(head[3:]), int(rest[0]), float(rest[1])
     raise X19cpError(f"unknown arm {kind}")
@@ -128,7 +130,16 @@ class Plan:
         row = self.base.h[(l, h)]
         return x19c.rand_proj(row[f"P{k}"].shape[0], row[f"r{k}"], rng)
 
-    def direction(self, family: str, k: Optional[int], j: Optional[int], l: int, h: int) -> Tuple[np.ndarray, float]:
+    def any_basis(self, k: int, j: int, l: int, h: int) -> np.ndarray:
+        """An orthonormal basis of pseudo-span j."""
+        return np.linalg.svd(self.any_P(k, j, l, h))[0][:, :self.base.h[(l, h)][f"r{k}"]]
+
+    def anyout_P(self, k: int, j: int, i: int, l: int, h: int) -> np.ndarray:
+        """Draw i of pseudo-span j's own bar: inside its complement, as ``null_P`` is inside the data span's."""
+        rng = np.random.default_rng(seed_for("x19cp-anyout", self.step, k, j, i, l, h))
+        return outside_proj(complement(self.any_basis(k, j, l, h)), self.base.h[(l, h)][f"r{k}"], rng)
+
+    def direction(self, family: str, k: Optional[int], j, l: int, h: int) -> Tuple[np.ndarray, float]:
         """(X, sign): the arm is K′ + sign · c · X."""
         row = self.base.h[(l, h)]
         if family == "pl":
@@ -145,6 +156,8 @@ class Plan:
             return self.null_P(k, j, l, h), -1.0
         if family == "any":
             return self.any_P(k, j, l, h), -1.0
+        if family == "anyout":
+            return self.anyout_P(k, j[0], j[1], l, h), -1.0
         raise X19cpError(f"unknown family {family}")
 
     def core(self, kind: str, l: int, h: int) -> Tuple[np.ndarray, Dict[str, float]]:
@@ -162,6 +175,9 @@ class Plan:
         out = 0.0
         if family == "out":
             W = self.h[(l, h)][f"W{k}"]
+            out = float(np.linalg.norm(W.T @ X @ W))
+        elif family == "anyout":
+            W = self.any_basis(k, j[0], l, h)
             out = float(np.linalg.norm(W.T @ X @ W))
         return Kp + sign * c * X, {"c": c, "energy_err": float(err), "outside_err": out}
 
@@ -196,29 +212,36 @@ def config_names() -> List[str]:
     for k in KS:
         out += [f"out{k}_{j}_{x}" for j in range(N_BAR) for x in DOSES]
         out += [f"any{k}_{j}_{x}" for j in range(N_ANY) for x in DOSES]
+        out += [f"anyout{k}_{j}_{i}_{x}" for j in range(N_ANY) for i in range(N_BAR) for x in ABOVE_AT]
     out += [f"span{k}_{x}" for k in KS for x in DOSES]
     return out + [f"att_span{k}" for k in KS] + ["att_iso"]
 
 
 # ---------------------------------------------------------------- the reading (pure)
 
-def above(rho: Dict[str, float], series: str, k: int, lam: float) -> bool:
-    """``series`` (an arm-name prefix) returns more than the isotropic arm and every bar draw at dose λ."""
-    bar = max([rho[f"iso_{lam}"]] + [rho[f"out{k}_{j}_{lam}"] for j in range(N_BAR)])
-    return bool(rho[f"{series}_{lam}"] > bar)
+def above(rho: Dict[str, float], series: str, k: int, lam: float, bar: Optional[str] = None) -> bool:
+    """``series`` (an arm-name prefix) returns more than the isotropic arm and every draw of its bar at dose λ
+    (``bar``, a prefix; the data span's out draws unless named)."""
+    bar = bar or f"out{k}"
+    return bool(rho[f"{series}_{lam}"] > max([rho[f"iso_{lam}"]] + [rho[f"{bar}_{j}_{lam}"] for j in range(N_BAR)]))
 
 
-def label(rho: Dict[str, float], series: str, k: int) -> str:
-    if not above(rho, series, k, 1.0):
+def label(rho: Dict[str, float], series: str, k: int, bar: Optional[str] = None) -> str:
+    if not above(rho, series, k, 1.0, bar):
         return NOMORE
-    return ADDS if all(above(rho, series, k, x) for x in ABOVE_AT) else MIXED
+    return ADDS if all(above(rho, series, k, x, bar) for x in ABOVE_AT) else MIXED
+
+
+def margin(rho: Dict[str, float], series: str, bar: str) -> float:
+    """ρ of ``series`` at λ = 1 less the best draw of its bar (beside)."""
+    return float(rho[f"{series}_1.0"] - max(rho[f"{bar}_{j}_1.0"] for j in range(N_BAR)))
 
 
 def gate(rho: Dict[str, float], k: int) -> Dict:
-    """The planted effect (the D-direction arm) must be above the bar at PLANT_AT; the planted null: at most ANY_MAX of
-    the N_ANY spans drawn anywhere in the frame may read "span adds"."""
+    """The planted effect (the D-direction arm) must be above the data span's bar at PLANT_AT; the planted null: at
+    most ANY_MAX of the N_ANY pseudo-spans, each against draws inside its own complement, may read "span adds"."""
     plant = {str(x): above(rho, "pl", k, x) for x in PLANT_AT}
-    nulls = [label(rho, f"any{k}_{j}", k) for j in range(N_ANY)]
+    nulls = [label(rho, f"any{k}_{j}", k, f"anyout{k}_{j}") for j in range(N_ANY)]
     n = sum(v == ADDS for v in nulls)
     return {"planted_above": plant, "any_labels": nulls, "any_adds": int(n),
             "pass": bool(all(plant.values()) and n <= ANY_MAX)}
@@ -242,7 +265,9 @@ def read_cell(x: Dict[str, float], x_base: float, k: int, kind: str) -> Dict:
             "out_max": max(rho[f"out{k}_{j}_{d}"] for j in range(N_BAR) for d in DOSES),
             "planted": max(rho[f"pl_{d}"] for d in DOSES)}
     return {"label": lab if g["pass"] else f"refused: the gate did not pass ({lab} as computed)",
-            "label_computed": lab, "gate": g, "base": x_base, "t": x_t, "doses": table, "best_over_doses": best,
+            "label_computed": lab, "gate": g,
+            "margin_at_1": {"span": margin(rho, f"span{k}", f"out{k}"),
+                            "pseudo": [margin(rho, f"any{k}_{j}", f"anyout{k}_{j}") for j in range(N_ANY)]}, "base": x_base, "t": x_t, "doses": table, "best_over_doses": best,
             "att_span": rho[f"att_span{k}"], "att_iso": rho["att_iso"], "d": rho["d"]}
 
 
@@ -399,8 +424,11 @@ def read(out: Path) -> Dict:
         missing = [n for n in config_names() if n not in c]
         if missing:
             raise X19cpError(f"{p}: {len(missing)} arms missing, first {missing[:3]}")
+        v1 = lambda n: rec["arms"].get(n, {}).get("v1_energy_over_dose_median")           # noqa: E731
+        ratio = {str(k): float(np.median([v1(f"out{k}_{j}_1.0") for j in range(N_BAR)]) / v1(f"span{k}_1.0"))
+                 for k in KS if v1(f"span{k}_1.0")}
         st = {"scored": step == SCORED_STEP, "known": rec["known"], "cal": rec["beside"]["cal"],
-              "arms": rec["arms"], "cells": {}}
+              "arms": rec["arms"], "cells": {}, "v1_energy_out_over_span": ratio}
         for kind in ("nll", "G"):
             x = {n: x19c._x(c[n], kind) for n in config_names()}
             st["cells"][kind] = {str(k): read_cell(x, x19c._x(c["base"], kind), k, kind) for k in KS}
@@ -440,9 +468,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 if "doses" not in cell:
                     continue
                 g = cell["gate"]
-                print(f"    gate {g['pass']}: planted above {g['planted_above']}, anywhere-spans 'span adds' "
+                print(f"    gate {g['pass']}: planted above {g['planted_above']}, pseudo-spans 'span adds' "
                       f"{g['any_adds']}/{N_ANY}; d {cell['d']:+.3f}, att span {cell['att_span']:+.3f}, att iso "
                       f"{cell['att_iso']:+.3f}")
+                m = cell["margin_at_1"]
+                print(f"    margin over own bar at λ 1: span {m['span']:+.3f}, pseudo-spans "
+                      f"{[round(x, 3) for x in m['pseudo']]}; V1 energy out/span "
+                      f"{st['v1_energy_out_over_span'].get(k)}")
                 for d, t in cell["doses"].items():
                     print(f"    λ {d:>4}: span {t['span']:+.3f}  iso {t['iso']:+.3f}  outside "
                           f"[{t['out_min']:+.3f}, {t['out_median']:+.3f}, {t['out_max']:+.3f}]  anywhere "

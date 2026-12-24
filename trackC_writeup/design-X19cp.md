@@ -12,6 +12,13 @@ random spans drawn anywhere in the frame** (`any_j`). (2) Each arm's write energ
 (3) The reader refuses a record made by other code, and a resume refuses changed inputs. Arms, doses, the labels and
 the scored cell are unchanged; the only output before this text was a wiring smoke (arms `t` and `d`).
 
+**Amended a second time, 2026-12-24 ≈ 07:45, still before any output** (`/challenge-pr` on #494 at `c8d3453`,
+finding 3; by Claude under the delegated freeze). The first amendment's null put each anywhere-span `any_j` in the
+data span's place **against the data span's bar**. Such a span shares 39 % of the data's span and that bar's draws 0 %,
+so a real, graded effect of the data's span would have tripped the gate. Now each `any_j` is a **pseudo-span** with
+**its own bar**, 20 draws inside its own complement (`anyout_j,i`), and the rule is run on it. Labels, doses, the scored
+cell and the data span's arms are unchanged.
+
 ## The question
 
 X19c undid C10 U3's flip by writing a repulsive projection on the layer input's top-50 principal span, at the energy of
@@ -37,7 +44,8 @@ below is K′ ∓ c·X with **c set so that E‖cXz‖² = λ·E₀**, λ the do
 | span_λ | P = W_k W_kᵀ | **the arm read**: a repulsive projection on the data's span (X19c's, re-matched) |
 | iso_λ | I (the head's whole frame) | **the sign alone**: a repulsive shrink with no span preference |
 | out_j,λ (j = 0..19) | N_j | a repulsive projection on a random rank-k span drawn **inside the orthogonal complement of W_k**; these set the bar |
-| any_j,λ (j = 0..4) | R_j | the same on a random rank-k span drawn **anywhere in the frame** (shares k/128 of the data's span on average): the planted null, and beside |
+| any_j,λ (j = 0..4) | R_j | the same on a random rank-k span drawn **anywhere in the frame** (shares k/128 of the data's span on average): the pseudo-spans of the planted null, and beside |
+| anyout_j,i,λ (i = 0..19, λ ∈ {0.5, 1, 2}) | M_j,i | a repulsive projection on a random rank-k span inside **R_j's** complement: pseudo-span j's own bar |
 | att_span, att_iso (λ = 1) | +P, +I | the sign control, beside |
 
 Doses λ ∈ {0.25, 0.5, 1, 2}. Ranks k = 50 (scored) and k = 10 (beside). Steps 1000 (scored) and 4000 (beside). All
@@ -65,10 +73,13 @@ greater than ρ(iso_λ) **and** greater than ρ(out_j,λ) for every j in 0..19.
 4. **Gate, planted effect:** the planted D-direction arm, put in the span's place, is above the bar at λ = 0.25, 0.5 and
    1. (λ = 2 is not required: K′ + √2·D overshoots the trained head.) At λ = 0.25 this is X19c's half-undo at matched
    energy: the intermediate effect the rule must resolve.
-5. **Gate, planted null:** each anywhere-span any_j (j = 0..4), put in the span's place, is read by the rule; at most
-   1 of the 5 may read "span adds". **Planted null fails if** a random span with only chance overlap with the data's
-   already clears the bar: then clearing it says nothing about the data's span (what a handicapped bar would look like:
-   the complement arms need about twice the span arm's c, which may cost more on V1 than on the calibration tokens).
+5. **Gate, planted null:** each pseudo-span any_j (j = 0..4) is read by the rule in the data span's place, its bar
+   the isotropic arm and its own anyout_j draws; at most 1 of the 5 may read "span adds". A uniformly random pair of
+   orthogonal rank-k spans is exchangeable, and R_j and its draws share the same expected part of the data's span, so
+   a graded effect of the data's span favours neither side. **Planted null fails if** a span with no data meaning
+   beats the draws from its own complement: the rule then says "span adds" of nothing. At k = 50 this may well happen:
+   the twenty draws are close to one alternative, so "beats all twenty" is far likelier than 1 in 21, and a refusal
+   there says the rule cannot separate, at that rank, a chosen span from its complement.
 
 A gate failure refuses the label at that cell; the arms' ρ stay as description.
 
@@ -84,10 +95,14 @@ A gate failure refuses the label at that cell; the arms' ρ stay as description.
   64 %, so the twenty draws are close to one alternative, the complement itself.
 - The return is not linear in the dose (X19c). Arms are compared at equal dose, and each arm's best ρ over the four doses
   is reported beside: if the alternatives reach the span's best at a larger dose, the span is only cheaper.
+- **The complement's handicap is not gated.** Draws outside the data's span need a larger c than the span arm and may
+  write more or less energy on V1's tokens; no random-span null has that property. The ratio (out arms' median V1
+  energy over the span arm's, λ = 1) is reported beside, and a "span adds" is quoted with it.
+- Beside: the data span's margin over its own bar next to the five pseudo-spans' margins over theirs (λ = 1).
 - One model, one seed, one scored step, 7 prompts.
 
 **Lean (placed by Claude, before any output):** "span adds" 0.50, "no more than the sign" 0.30, "mixed" 0.20; the gate
-refuses 0.15. With the amendment's planted null (before any output): the gate refuses 0.30.
+refuses 0.15. With the first amendment's planted null: 0.30; with the second's, at the scored cell: 0.45.
 
 **Preflight** (`tools.design_preflight`, argued; no report): the tool reads a population of at least 20 trained units,
 and here a cell is one whole-model arm. Its five shapes by hand: a band nearly everything leaves (there is no band; the

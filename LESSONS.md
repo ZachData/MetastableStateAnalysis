@@ -21,6 +21,7 @@ sentence.** Update this table when an instance is added.
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
 | A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24) | EXTENDED_STATE and status rows |
+| A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
 | An empty or degenerate record reads as a result | 2 | ✅ `core/records.write_record`, lint `json-writer` | runners written before them |
@@ -40,6 +41,17 @@ sentence.** Update this table when an instance is added.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-24 (X13 (f)'s neuron page, `/challenge-pr` on #494, finding 1): **a share was worded as a change in its
+  numerator's rival.** R²_uni rose 0.60 → 0.92 and I wrote that the context had left the stream. Both parts of the
+  variance had collapsed, 45× in total, under a shared vector that LayerNorm divides by. No producer recorded the
+  variances the share was of. Rule: **a ratio is reported with its denominator, and a word about one of its parts is
+  checked against that part's own number.**
+- 2026-12-24 (X13 (f)'s previous-token page, `/challenge-pr` on #494, finding 2): **a series described from the rows
+  I had picked to print.** I wrote that B_P's block-5 head "rises to 0.46 at 272 … below the bar" from a printout
+  filtered to a list of steps that left 268 out, where it reads 0.52, above the bar and inside the window. The record
+  was right and the rule's word unaffected; the sentence to the user was false. Same shape as the next instance (a
+  whole read from a part). Rule: **a claim about a window or a series is computed over all of its rows (a max, a
+  min), never read off selected ones.**
 - 2026-12-24 (the spare-time question to the user): I offered "C9: write its design, it never started" after reading
   the first 700 characters of its ROADMAP §8 row, which open with the old "left: U0, U1, U2, U3"; the row closes 2.6 KB
   later with "closed 2026-11-26". The user picked it on that false premise (with X13 (f), half of it done by C8′ (s1)).
