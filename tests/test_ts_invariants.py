@@ -90,3 +90,14 @@ def test_first_over_and_members_contrast():
     assert r["members"] == 5.0 and r["random_median"] == 0.0 and r["p_two_sided"] < 0.05
     flat = x.members_contrast(a, a, L, nh, n_sets=200)
     assert flat["p_two_sided"] == 1.0
+
+
+def test_rel_to_conserved_is_zero_under_exact_decay_and_scales_by_psi0():
+    rng = np.random.default_rng(4)
+    A0, B0 = rng.standard_normal((8, 40)), 0.1 * rng.standard_normal((8, 40))
+    keep = 0.8
+    k = math.sqrt(keep)
+    r = x.rel_to_conserved(k * A0, k * B0, A0, B0, keep)
+    assert r["rel"] < 1e-12 and r["scale_over_init"] == pytest.approx(keep)
+    # doubling both factors with no decay: Ψ_t = 4 Ψ_0, so rel = 3
+    assert x.rel_to_conserved(2 * A0, 2 * B0, A0, B0, 1.0)["rel"] == pytest.approx(3.0)

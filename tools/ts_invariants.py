@@ -352,9 +352,45 @@ def read(out: Path, models: Sequence[str]) -> Dict:
     return res
 
 
+# ---------------------------------------------------------------- beside (post hoc, `/challenge-pr` on #494)
+
+def rel_to_conserved(A: np.ndarray, B: np.ndarray, A0: np.ndarray, B0: np.ndarray, keep: float) -> Dict[str, float]:
+    """E1's difference over the conserved quantity itself (‖Ψ_t − keep Ψ_0‖ / ‖keep Ψ_0‖), and the two things that set
+    how it differs from δ: the sides' scale against the init's and ‖Ψ_0‖ against the scale."""
+    P0, Pt, N = psi(A0, B0), psi(A, B), scale(A, B)
+    return {"rel": float(np.linalg.norm(Pt - keep * P0) / (keep * np.linalg.norm(P0))),
+            "scale_over_init": float(N / scale(A0, B0)), "psi0_over_scale": float(np.linalg.norm(P0) / N)}
+
+
+def beside(model: str) -> Dict:
+    from tools.ts_weights import HUB, Ckpt
+    peak = PEAK[model]
+    p0 = Ckpt(model, 0)
+    L, nh = SHAPE[p0["gpt_neox.embed_in.weight"].shape[1]]
+    key = lambda l, n: f"gpt_neox.layers.{l}.{n}"                                              # noqa: E731
+
+    def layer(p, l):
+        return (p[key(l, "attention.query_key_value.weight")], p[key(l, "attention.query_key_value.bias")],
+                p[key(l, "attention.dense.weight")], p[key(l, "input_layernorm.weight")])
+
+    init = [layer(p0, l) for l in range(L)]
+    out: Dict = {}
+    for t in steps_of(model, HUB):
+        p, keep = Ckpt(model, t), math.exp(-2 * LAM * tau1(t, peak))
+        rows: Dict[str, List[Dict]] = {"ov": [], "qk": []}
+        for l in range(L):
+            now = layer(p, l)
+            for h in range(nh):
+                f, f0 = head_factors(*now, nh, h), head_factors(*init[l], nh, h)
+                rows["ov"].append(rel_to_conserved(f["V"], f["O"].T, f0["V"], f0["O"].T, keep))
+                rows["qk"].append(rel_to_conserved(f["Q"][ROT:], f["K"][ROT:], f0["Q"][ROT:], f0["K"][ROT:], keep))
+        out[str(t)] = {k: {n: float(np.median([r[n] for r in v])) for n in v[0]} for k, v in rows.items()}
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("cmd", choices=("toy", "run", "read"))
+    ap.add_argument("cmd", choices=("toy", "run", "read", "beside"))
     ap.add_argument("models", nargs="*", default=None)
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)
@@ -370,6 +406,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         a.out.mkdir(parents=True, exist_ok=True)
         for m in models:
             run(m, a.out)
+        return 0
+    if a.cmd == "beside":
+        from core.records import write_record
+        res = {"post_hoc": True, "code": code_sha(), "models": {m: beside(m) for m in models}}
+        res["rel"] = [v[k]["rel"] for m in res["models"].values() for t, v in m.items() for k in ("ov", "qk") if t != "0"]
+        write_record(a.out / "beside_rel.json", res, require=["rel"])
+        for m, v in res["models"].items():
+            for t, x in v.items():
+                print(f"{m} {t:>6}: " + "  ".join(f"{k} rel {x[k]['rel']:.3f} (scale×{x[k]['scale_over_init']:.2f}, "
+                                                  f"Ψ0/scale {x[k]['psi0_over_scale']:.2f})" for k in ("ov", "qk")))
         return 0
     r = read(a.out, models)
     for m, v in r["models"].items():

@@ -29,6 +29,7 @@ sentence.** Update this table when an instance is added.
 | A run dies with the session, or two jobs exhaust the GPU | 2, 3 | 📋 `scripts/launch.sh` (12-23) | jobs started any other way |
 | A red CI goes unseen | 5 | 📋 `scripts/status.sh` at session start | |
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
+| A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
 
 ---
@@ -1626,6 +1627,13 @@ needs the user to enable it on GitHub.
 ## 6. Statistical designs that could not have rejected
 
 **Instances.**
+- 2026-12-24, X19c′ (`/challenge-pr` on #494, finding 2; before any output): **the planted null was drawn from the
+  bar's own generator.** Five held-out draws read against twenty draws of the same kind could fail at most 1 time in 30,
+  whatever the data or the wiring; the design said "a held-out draw is not among the bar's draws, so this can fail", and
+  the only test where it failed planted an input the runner cannot produce. Third time (C10 U4's fix on 12-15 is
+  itself this shape; X19c), so it got code: a design with a planted null says which fault it would catch ("Planted null
+  fails if", lint rule 16). Rule: **a planted null is something that would read positive if the design were broken in a
+  named way, and the test that fails it uses an input the runner can produce.**
 - 2026-12-21, X19c (frozen 12-20, read 12-21): **a null that is itself an effect, and a planted null that cannot
   fail.** The design's nulls (a repulsive projection on a random span, same rank and same c as the arm) were meant to
   show what "no span" returns; they returned 0.84–0.86 of the flip's NLL, more than the planted half-undo (0.79), so the

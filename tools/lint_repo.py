@@ -1113,6 +1113,43 @@ def rule_roadmap_row_status(lint: Linter) -> None:
                        "`**Status: open since YYYY-MM-DD` or `**Status: not opened`; LESSONS.md 1)")
 
 
+# ---------------------------------------------------------------- rule 16: a planted null names what it would fail on
+
+RULE_16_WHY = """A planted null drawn from the same generator as the bar is exchangeable with it, so the gate's failure
+rate is fixed by the counts and no fault in the model, the data or the wiring can trip it. Written three times (C10 U4,
+12-15; X19c, 12-20; X19c′, 12-24, after X19c's code had noted the shape; LESSONS.md 6). A `design-*.md` with a planted
+null says, in a sentence starting "Planted null fails if", which fault it would catch. The designs written before
+2026-12-24 are listed and the list only shrinks."""
+
+#: designs with a planted null and no such sentence, as of 2026-12-24; only shrinks
+_PLANTED_NULL_GRANDFATHERED = frozenset({
+    "trackA_force/design-A.md", "trackA_force/design-A2.md", "trackA_force/design-A3.md",
+    "trackA_force/design-A5.md", "trackB_circuit/design-B7p.md", "trackC_writeup/design-C10.md",
+    "trackC_writeup/design-C4p.md", "trackC_writeup/design-C4pc.md", "trackC_writeup/design-C5.md",
+    "trackC_writeup/design-C5m1n.md", "trackC_writeup/design-C5m1z.md", "trackC_writeup/design-C5x3g.md",
+    "trackC_writeup/design-C8pk.md", "trackC_writeup/design-C8pm.md", "trackC_writeup/design-C8pn.md",
+    "trackC_writeup/design-C8pn2.md", "trackC_writeup/design-C8pnull.md", "trackC_writeup/design-C8po.md",
+    "trackC_writeup/design-C8pop.md", "trackC_writeup/design-C8popp.md", "trackC_writeup/design-C8ps1.md",
+    "trackC_writeup/design-C8ps2.md", "trackC_writeup/design-C8ps3.md", "trackC_writeup/design-C8ps3p.md",
+    "trackC_writeup/design-C8ps3t.md", "trackC_writeup/design-C9.md", "trackC_writeup/design-X18.md",
+    "trackC_writeup/design-X19.md", "trackC_writeup/design-X19a4.md", "trackC_writeup/design-X19c.md",
+    "trackC_writeup/design-X19d.md", "trackS_subspace/design-S1.md", "trackS_subspace/design-S2.md",
+    "trackT_timaeus/design-T2.md", "trackT_timaeus/design-T5.md", "trackT_timaeus/design-T5p.md",
+})
+
+
+def rule_planted_null_fault(lint: Linter) -> None:
+    for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
+        rel = p.relative_to(ROOT).as_posix()
+        if rel.split("/", 1)[0] in ("archive", "data") or rel in _PLANTED_NULL_GRANDFATHERED:
+            continue
+        text = " ".join(p.read_text(encoding="utf-8").lower().replace("*", "").split())
+        if "planted null" in text and "planted null fails if" not in text:
+            lint.error("planted-null-fault", p, 1,
+                       "a design with a planted null does not say what it would fail on (a sentence starting "
+                       "\"Planted null fails if\"). A draw from the bar's own generator checks nothing (LESSONS.md 6)")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1129,6 +1166,7 @@ RULES = [
     ("design-preflight",      rule_design_preflight,         RULE_13_WHY),
     ("written-commit-time",   rule_written_commit_times,     RULE_14_WHY),
     ("roadmap-row-status",    rule_roadmap_row_status,       RULE_15_WHY),
+    ("planted-null-fault",    rule_planted_null_fault,       RULE_16_WHY),
 ]
 
 

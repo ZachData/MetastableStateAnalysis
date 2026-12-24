@@ -38,8 +38,8 @@ K_SCORED = 50
 DOSES = (0.25, 0.5, 1.0, 2.0)        # λ: the energy an arm writes, in units of E‖D z‖²
 ABOVE_AT = (0.5, 1.0, 2.0)           # "span adds": above the bar at all of these
 PLANT_AT = (0.25, 0.5, 1.0)          # the gate's planted effect: above the bar at all of these
-N_BAR, N_HELD = 20, 5                # out-of-span draws that set the bar; held out for the planted null
-HELD_MAX = 1                         # placed (design gate 5): at most this many held-out draws may read "span adds"
+N_BAR, N_ANY = 20, 5                 # out-of-span draws that set the bar; anywhere-spans, the planted null
+ANY_MAX = 1                          # placed (design gate 5): at most this many anywhere-spans may read "span adds"
 ENERGY_TOL, OUTSIDE_TOL = 1e-6, 1e-10        # placed (design known answers 2 and 3)
 ADDS, NOMORE, MIXED = "span adds", "no more than the sign", "mixed"
 NO_DAMAGE = x19c.NO_DAMAGE
@@ -83,7 +83,8 @@ def dose_c(X: np.ndarray, S: np.ndarray, E0: float, lam: float) -> float:
 
 
 def parse(kind: str) -> Tuple[str, Optional[int], Optional[int], float]:
-    """(family, k, j, λ) of an arm name: t, d, pl_λ, iso_λ, span{k}_λ, out{k}_{j}_λ, att_span{k}, att_iso."""
+    """(family, k, j, λ) of an arm name: t, d, pl_λ, iso_λ, span{k}_λ, out{k}_{j}_λ, any{k}_{j}_λ, att_span{k},
+    att_iso."""
     if kind in ("t", "d"):
         return kind, None, None, 1.0
     if kind == "att_iso":
@@ -95,8 +96,8 @@ def parse(kind: str) -> Tuple[str, Optional[int], Optional[int], float]:
         return head, None, None, float(rest[0])
     if head.startswith("span"):
         return "span", int(head[4:]), None, float(rest[0])
-    if head.startswith("out"):
-        return "out", int(head[3:]), int(rest[0]), float(rest[1])
+    if head.startswith(("out", "any")):
+        return head[:3], int(head[3:]), int(rest[0]), float(rest[1])
     raise X19cpError(f"unknown arm {kind}")
 
 
@@ -122,6 +123,11 @@ class Plan:
         rng = np.random.default_rng(seed_for("x19cp-null", self.step, k, j, l, h))
         return outside_proj(self.h[(l, h)][f"perp{k}"], self.base.h[(l, h)][f"r{k}"], rng)
 
+    def any_P(self, k: int, j: int, l: int, h: int) -> np.ndarray:
+        rng = np.random.default_rng(seed_for("x19cp-any", self.step, k, j, l, h))
+        row = self.base.h[(l, h)]
+        return x19c.rand_proj(row[f"P{k}"].shape[0], row[f"r{k}"], rng)
+
     def direction(self, family: str, k: Optional[int], j: Optional[int], l: int, h: int) -> Tuple[np.ndarray, float]:
         """(X, sign): the arm is K′ + sign · c · X."""
         row = self.base.h[(l, h)]
@@ -137,6 +143,8 @@ class Plan:
             return row[f"P{k}"], 1.0
         if family == "out":
             return self.null_P(k, j, l, h), -1.0
+        if family == "any":
+            return self.any_P(k, j, l, h), -1.0
         raise X19cpError(f"unknown family {family}")
 
     def core(self, kind: str, l: int, h: int) -> Tuple[np.ndarray, Dict[str, float]]:
@@ -157,25 +165,37 @@ class Plan:
             out = float(np.linalg.norm(W.T @ X @ W))
         return Kp + sign * c * X, {"c": c, "energy_err": float(err), "outside_err": out}
 
-    def cores(self, kind: str) -> Tuple[List[np.ndarray], Dict[str, float]]:
-        """Per-layer (H, 2k, 2k) cores for ``kind`` on every head, and the worst known answers over heads."""
-        layers, cs, e_err, o_err = [], [], 0.0, 0.0
+    def cores(self, kind: str, S_v1: Optional[Sequence[np.ndarray]] = None) -> Tuple[List[np.ndarray], Dict[str, float]]:
+        """Per-layer (H, 2k, 2k) cores for ``kind`` on every head, and the worst known answers over heads. With V1's
+        second moments (``S_v1``, per layer), also the arm's write energy there over its dose's share of D's there."""
+        layers, cs, v1, e_err, o_err = [], [], [], 0.0, 0.0
+        lam = parse(kind)[3]
         for l, row in enumerate(self.heads.frames):
             stack = []
-            for h in range(len(row)):
+            for h, f in enumerate(row):
                 M, ka = self.core(kind, l, h)
                 stack.append(M)
                 cs.append(ka["c"])
                 e_err, o_err = max(e_err, ka["energy_err"]), max(o_err, ka["outside_err"])
+                if S_v1 is not None:
+                    S = f["Q"].T @ S_v1[l] @ f["Q"]
+                    ref = lam * x19c.energy(self.base.h[(l, h)]["D"], S)
+                    if ref > 0:
+                        v1.append(x19c.energy(M - self.arms[(l, h)]["Kp"], S) / ref)
             layers.append(np.stack(stack))
-        return layers, {"energy_err": e_err, "outside_err": o_err, "c_median": float(np.median(cs)),
-                        "c_q90": float(np.quantile(cs, 0.9)), "c_max": float(np.max(cs))}
+        out = {"energy_err": e_err, "outside_err": o_err, "c_median": float(np.median(cs)),
+               "c_q90": float(np.quantile(cs, 0.9)), "c_max": float(np.max(cs))}
+        if v1:
+            out["v1_energy_over_dose_median"] = float(np.median(v1))
+            out["v1_energy_over_dose_q90"] = float(np.quantile(v1, 0.9))
+        return layers, out
 
 
 def config_names() -> List[str]:
     out = ["t", "d"] + [f"pl_{x}" for x in DOSES] + [f"iso_{x}" for x in DOSES]
     for k in KS:
-        out += [f"out{k}_{j}_{x}" for j in range(N_BAR + N_HELD) for x in DOSES]
+        out += [f"out{k}_{j}_{x}" for j in range(N_BAR) for x in DOSES]
+        out += [f"any{k}_{j}_{x}" for j in range(N_ANY) for x in DOSES]
     out += [f"span{k}_{x}" for k in KS for x in DOSES]
     return out + [f"att_span{k}" for k in KS] + ["att_iso"]
 
@@ -195,13 +215,13 @@ def label(rho: Dict[str, float], series: str, k: int) -> str:
 
 
 def gate(rho: Dict[str, float], k: int) -> Dict:
-    """The planted effect (the D-direction arm) must be above the bar at PLANT_AT; the planted null: at most HELD_MAX of
-    the N_HELD held-out draws may read "span adds"."""
+    """The planted effect (the D-direction arm) must be above the bar at PLANT_AT; the planted null: at most ANY_MAX of
+    the N_ANY spans drawn anywhere in the frame may read "span adds"."""
     plant = {str(x): above(rho, "pl", k, x) for x in PLANT_AT}
-    held = [label(rho, f"out{k}_{j}", k) for j in range(N_BAR, N_BAR + N_HELD)]
-    n = sum(v == ADDS for v in held)
-    return {"planted_above": plant, "held_labels": held, "held_adds": int(n),
-            "pass": bool(all(plant.values()) and n <= HELD_MAX)}
+    nulls = [label(rho, f"any{k}_{j}", k) for j in range(N_ANY)]
+    n = sum(v == ADDS for v in nulls)
+    return {"planted_above": plant, "any_labels": nulls, "any_adds": int(n),
+            "pass": bool(all(plant.values()) and n <= ANY_MAX)}
 
 
 def read_cell(x: Dict[str, float], x_base: float, k: int, kind: str) -> Dict:
@@ -215,7 +235,9 @@ def read_cell(x: Dict[str, float], x_base: float, k: int, kind: str) -> Dict:
     outs = {x_: [rho[f"out{k}_{j}_{x_}"] for j in range(N_BAR)] for x_ in DOSES}
     table = {str(d): {"span": rho[f"span{k}_{d}"], "iso": rho[f"iso_{d}"], "planted": rho[f"pl_{d}"],
                       "out_min": float(min(outs[d])), "out_median": float(np.median(outs[d])),
-                      "out_max": float(max(outs[d]))} for d in DOSES}
+                      "out_max": float(max(outs[d])),
+                      "any_min": float(min(rho[f"any{k}_{j}_{d}"] for j in range(N_ANY))),
+                      "any_max": float(max(rho[f"any{k}_{j}_{d}"] for j in range(N_ANY)))} for d in DOSES}
     best = {"span": max(rho[f"span{k}_{d}"] for d in DOSES), "iso": max(rho[f"iso_{d}"] for d in DOSES),
             "out_max": max(rho[f"out{k}_{j}_{d}"] for j in range(N_BAR) for d in DOSES),
             "planted": max(rho[f"pl_{d}"] for d in DOSES)}
@@ -225,6 +247,37 @@ def read_cell(x: Dict[str, float], x_base: float, k: int, kind: str) -> Dict:
 
 
 # ---------------------------------------------------------------- the pass (GPU)
+
+def _sha(obj) -> str:
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()[:12]
+
+
+def v1_moments(model, inp, heads) -> List[np.ndarray]:
+    """Per layer E[x̂ x̂ᵀ] over V1's tokens (positions ≥ T_FROM) of the unhooked model: beside, for each arm's energy."""
+    import torch
+    L = len(heads.layers)
+    S, n = [0.0] * L, 0
+    with torch.no_grad():
+        for ids in inp.v1.values():
+            o = model(ids, output_hidden_states=True)
+            for l, lay in enumerate(heads.layers):
+                x = o.hidden_states[l][0, x19c.T_FROM:].double()
+                mu = x.mean(-1, keepdim=True)
+                var = ((x - mu) ** 2).mean(-1, keepdim=True)
+                xh = (x - mu) / torch.sqrt(var + lay.input_layernorm.eps)
+                S[l] = S[l] + (xh.T @ xh).cpu().numpy()
+            n += int(ids.shape[1]) - x19c.T_FROM
+            del o
+    return [s / n for s in S]
+
+
+def input_digest(model, inp) -> Dict[str, str]:
+    """What the arms were computed from, by content: the calibration texts, V1's token ids and the checkpoint."""
+    from core.config import PROMPTS
+    return {"cal_texts": _sha([PROMPTS[p] for p in x19c.CAL]),
+            "v1_ids": _sha({p: ids.cpu().tolist() for p, ids in inp.v1.items()}),
+            "revision": str(getattr(model.config, "_commit_hash", None))}
+
 
 def run_step(step: int, out: Path, known_only: bool = False, device: str = "cuda") -> None:
     import torch
@@ -240,6 +293,11 @@ def run_step(step: int, out: Path, known_only: bool = False, device: str = "cuda
     hook = None
     try:
         t0 = time.time()
+        inputs = input_digest(model, inp)
+        if rec.get("inputs", inputs) != inputs:
+            raise X19cpError(f"{path} was made from other inputs ({rec['inputs']} against {inputs}); not resuming")
+        rec["inputs"] = inputs
+        S_v1 = v1_moments(model, inp, heads)
         cal = x19c.calibration(model, tok, heads)
         rec["beside"]["cal"] = {"prompts": list(x19c.CAL), "n_tokens": cal["n_tokens"], "N": cal["N"]}
         plan = Plan(heads, cal, step)
@@ -276,7 +334,7 @@ def run_step(step: int, out: Path, known_only: bool = False, device: str = "cuda
         for name in names:
             if ps.has(name):
                 continue
-            cores, a = plan.cores(name)
+            cores, a = plan.cores(name, S_v1)
             bad = a["energy_err"] > ENERGY_TOL or a["outside_err"] > OUTSIDE_TOL
             rec["arms"][name] = a
             if bad:
@@ -321,6 +379,7 @@ def refusal(rec: Dict) -> Optional[str]:
 
 
 def read(out: Path) -> Dict:
+    from core.record_load import load_record, sha256_file
     from core.records import write_record
     res = {"code": code_sha(), "design": "trackC_writeup/design-X19cp.md (frozen 2026-12-24)", "records": {},
            "steps": {}}
@@ -328,9 +387,8 @@ def read(out: Path) -> Dict:
         p = out / f"x19cp_{step}.json"
         if not p.exists():
             raise X19cpError(f"{p} missing")
-        body = p.read_bytes()
-        res["records"][p.name] = hashlib.sha256(body).hexdigest()[:12]
-        rec = json.loads(body)
+        rec = load_record(p, expect={"code": res["code"], "step": step})    # other code's record is refused
+        res["records"][p.name] = sha256_file(p)[:12]
         why = refusal(rec)
         if why is not None:
             res["steps"][str(step)] = {"refused": why}
@@ -382,13 +440,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 if "doses" not in cell:
                     continue
                 g = cell["gate"]
-                print(f"    gate {g['pass']}: planted above {g['planted_above']}, held-out 'span adds' "
-                      f"{g['held_adds']}/{N_HELD}; d {cell['d']:+.3f}, att span {cell['att_span']:+.3f}, att iso "
+                print(f"    gate {g['pass']}: planted above {g['planted_above']}, anywhere-spans 'span adds' "
+                      f"{g['any_adds']}/{N_ANY}; d {cell['d']:+.3f}, att span {cell['att_span']:+.3f}, att iso "
                       f"{cell['att_iso']:+.3f}")
                 for d, t in cell["doses"].items():
                     print(f"    λ {d:>4}: span {t['span']:+.3f}  iso {t['iso']:+.3f}  outside "
-                          f"[{t['out_min']:+.3f}, {t['out_median']:+.3f}, {t['out_max']:+.3f}]  planted "
-                          f"{t['planted']:+.3f}")
+                          f"[{t['out_min']:+.3f}, {t['out_median']:+.3f}, {t['out_max']:+.3f}]  anywhere "
+                          f"[{t['any_min']:+.3f}, {t['any_max']:+.3f}]  planted {t['planted']:+.3f}")
     return 0
 
 

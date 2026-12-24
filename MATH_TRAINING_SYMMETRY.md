@@ -1084,22 +1084,35 @@ all 19 shared steps, difference 0**. Step 0 sits at the exact values: |z| ≤ 0.
 | E1 δ, OV / QK | 0.039 / 0.041 | 0.070 / 0.083 | 0.139 / 0.156 | 0.351 / 0.330 | 0.475 / 0.421 | 0.539 / 0.406 |
 | E3 z, OV / QK | −0.1 / +0.4 | +0.3 / +1.2 | +1.6 / +5.4 | +3.6 / +12.9 | +4.9 / +12.6 | +7.0 / +4.5 |
 
-- **E1. The imbalance exact flow would keep is nearly intact through the break and induction.** At 1000 the median
-  head's Ψ has moved by 0.08 (OV) and 0.05 (QK) of the two sides' scale on 410m; δ passes 0.1 between 1000 and 2000
-  there, and by 1000 on 70m. It never passes 0.5 on 410m (70m: at 64000). With biases the QK quantity is taken over by
-  the non-rotary key bias (E0): its term is 21 × (410m) and 199 × (70m) the matrices' scale at 143000.
-- **E3. OV leaves random before conservation breaks.** On 410m OV's symmetric fraction is at z = +11 by 512 and +75 by
-  1000 while δ_OV is still 0.03–0.08; QK is at +0.3 and +1.8. 70m orders the two the other way (QK past |z| 3 at 1000,
-  OV at 2000) and moves far less on OV (z ≤ 8). The real-eigenvalue share leaves its null between 128 and 2000 on both.
+- **E1. OV's imbalance is nearly intact through the break and induction; QK's is not** (the frozen δ alone read both
+  as intact; corrected after `/challenge-pr` on #494, finding 1). δ divides by the two sides' scale, and QK's Ψ₀ is
+  only sampling noise (‖Ψ₀‖/N ≈ 0.3; Q and K start with equal variance) while OV's is not (≈ 1.9), so δ understates
+  QK's drift about sevenfold against OV's. **Post hoc, beside** (`data/ts/x16/beside_rel.json` `7bcd1d215316`,
+  `… beside`): the same difference over the conserved quantity itself, ‖Ψ_t − keep Ψ₀‖ / ‖keep Ψ₀‖, median head:
+
+  | | 256 | 512 | 1000 | 2000 | 4000 |
+  |---|---|---|---|---|---|
+  | 410m OV / QK | 0.005 / 0.023 | 0.016 / 0.053 | 0.040 / **0.163** | 0.120 / **0.567** | 0.266 / 1.375 |
+  | 70m OV / QK | 0.033 / 0.100 | 0.060 / 0.213 | 0.127 / **0.440** | 0.475 / 1.572 | 1.400 / 3.549 |
+
+  The sides' scale is not what keeps δ small early: it is 0.99–1.03 × its init at 1000 on 410m (2.1–2.35 × at 143000).
+  Late values of this ratio say nothing (keep → 0 in its denominator). With biases the QK quantity is taken over by the
+  non-rotary key bias (E0): its term is 21 × (410m) and 199 × (70m) the matrices' scale at 143000.
+- **E3. OV leaves random before its own imbalance moves.** On 410m OV's symmetric fraction is at z = +11 by 512 and +75
+  by 1000 while its imbalance has moved by 2–4 %; QK is the other way round at 1000 (z = +1.8, imbalance moved 16 %).
+  70m orders the symmetric fractions the other way (QK past |z| 3 at 1000, OV at 2000) and moves far less on OV
+  (z ≤ 8). The real-eigenvalue share leaves its null between 128 and 2000 on both.
 - **E2. No rotary pair and no non-rotary direction decayed away**, on either model at 143000: the smallest pair in the
   median head is 84 × (410m) what decay alone would leave. Q4's L2-penalty picture (D6) expects whole pairs off; none
-  is. **The rule was weak:** 410m's bar asks a pair below 2.4 % of its init while weights grow about tenfold, and on 70m
-  the bar (e^{−2λτ₁} = 4 × 10⁻⁷) could hardly have been met by anything.
+  is. **The rule was weak:** 410m's bar asks a pair below 2.4 % of its init, when the median head's smallest pair is
+  about its init size (84 × 0.012 ≈ 1.0), and on 70m the bar (e^{−2λτ₁} = 4 × 10⁻⁷) could hardly have been met by
+  anything.
 - **E4. No step at induction.** Stable rank of M_OV falls from 35 to 14 over 256–4000 and the named induction members'
   change (1000 − 256, −13.2) sits inside random layer-matched sets (median −14.0, [−22.0, −8.8], p = 0.85). ΔW's
   stable rank is 2–3 up to 512 (the early near-rank-one motion of 8.3) and rises smoothly after.
 - **Leans.** "δ_OV passes 0.1 by 1000" (0.75): no on 410m (by 2000), yes on 70m. "QK passes 0.1 before OV" (0.6): no,
-  same step on both. "Under 5 % of heads with a pair off" (0.7): held (none). "OV leaves |z| 3 before QK" (0.5): 410m
+  same step on both by the frozen δ (yes by the ratio beside: the answer depends on the normaliser). "Under 5 % of
+  heads with a pair off" (0.7): held (none). "OV leaves |z| 3 before QK" (0.5): 410m
   yes, 70m no. "Both by 512" (0.6): no. "Members inside random" (0.7): held.
 
 **For the step-0 nulls (the decision X16 could change).** For these two invariants the exact values are usable as
@@ -1107,7 +1120,7 @@ they stand: the symmetric fraction's mean 1/2 + 1/(2d) and sd 1/(√2 d), and th
 cores, both match the released step 0, so no sampled step-0 control is needed for them. A band of ± 3 sd is left by
 most heads as soon as training moves them at all, so read the distance in sd, not the share of heads outside.
 
-**Not established.** Why δ grows after 1000 (which of Adam's parts; the sides' growing scale also divides it). One seed
+**Not established.** Why the imbalance moves (which of Adam's parts), or why QK's moves sooner than OV's. One seed
 a model. 410m has no local checkpoint between 1000 and 2000, so "passes 0.1 at 2000" is the interval (1000, 2000].
 E3's OV uses W_O and W_V diag(γ) without the centring projector. No forward pass, so nothing here says any of these
 moves matters to the loss.
@@ -1115,7 +1128,7 @@ moves matters to the loss.
 | # | Parked | Why / cost / which decision it could change |
 |---|---|---|
 | 1 | E1 and E3 on the nine PolyPythias 410m seeds | one seed cannot say whether OV-before-QK is a property of the scale / minutes, the checkpoints at 512–2000 cached / whether 70m's opposite order is noise |
-| 2 | δ split into the part along the init's Ψ₀ and the rest | 8.2 says which part decay keeps / minutes / whether "nearly intact at 1000" is the imbalance surviving or only small beside the sides' scale |
+| 2 | The imbalance's drift split into the part along the init's Ψ₀ and the rest (the ratio beside answers its size, not its direction) | 8.2 says which part decay keeps / minutes / whether OV's Ψ₀ survives as a direction or is only outweighed late |
 
 **Re-run:** `python -m tools.ts_invariants run` (CPU, resumes per step) then `… read`; `… toy` alone. Tests
 `tests/test_ts_invariants.py`.

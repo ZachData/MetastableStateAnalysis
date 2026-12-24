@@ -55,7 +55,7 @@ def test_every_arm_writes_the_dose_energy_and_d_restores_the_head(plan):
     E0 = x19c.energy(row["D"], row["S"])
     assert E0 > 0
     Kp = plan.arms[(0, 1)]["Kp"]
-    for name in ("pl_0.25", "iso_0.5", "span50_1.0", "span10_2.0", "out50_7_1.0", "out10_24_0.25", "att_iso",
+    for name in ("pl_0.25", "iso_0.5", "span50_1.0", "span10_2.0", "out50_7_1.0", "out10_19_0.25", "any50_4_1.0", "att_iso",
                  "att_span50"):
         M, ka = plan.core(name, 0, 1)
         lam = p.parse(name)[3]
@@ -81,9 +81,9 @@ def test_a_frame_with_no_room_outside_the_span_is_refused():
 
 def test_config_names_parse_and_count():
     names = p.config_names()
-    assert len(names) == len(set(names)) == 2 + 4 + 4 + 2 * 25 * 4 + 2 * 4 + 2 + 1
+    assert len(names) == len(set(names)) == 2 + 4 + 4 + 2 * (20 + 5) * 4 + 2 * 4 + 2 + 1
     fams = {p.parse(n)[0] for n in names}
-    assert fams == {"t", "d", "pl", "iso", "out", "span", "att_span", "att_iso"}
+    assert fams == {"t", "d", "pl", "iso", "out", "any", "span", "att_span", "att_iso"}
     with pytest.raises(p.X19cpError):
         p.parse("nope_1.0")
 
@@ -97,8 +97,10 @@ def _rho(span, iso=0.5, out=0.4, pl=0.9, k=50, seed=0):
         r[f"iso_{d}"], r[f"pl_{d}"] = per(iso, d), per(pl, d)
         for kk in p.KS:
             r[f"span{kk}_{d}"] = per(span, d)
-            for j in range(p.N_BAR + p.N_HELD):
+            for j in range(p.N_BAR):
                 r[f"out{kk}_{j}_{d}"] = per(out, d) + 0.02 * rng.uniform()
+            for j in range(p.N_ANY):
+                r[f"any{kk}_{j}_{d}"] = per(out, d) + 0.02 * rng.uniform()
     return r
 
 
@@ -117,16 +119,29 @@ def test_gate_needs_the_planted_effect_at_every_planted_dose():
     assert p.gate(_rho(span=0.8, pl={0.25: 0.9, 0.5: 0.9, 1.0: 0.9, 2.0: 0.0}), 50)["pass"]   # λ = 2 not required
 
 
-def test_gate_fails_when_held_out_draws_read_as_the_span():
-    r = _rho(span=0.8)
-    for j in (20, 21):
+def test_gate_fails_when_spans_drawn_anywhere_also_clear_the_bar():
+    """A handicapped bar: every complement draw returns little, so any span that is not confined to the complement
+    clears it, the data's and a random one alike. The data's span then must not be read."""
+    r = _rho(span=0.8, out=0.1, iso=0.3)
+    for j in range(p.N_ANY):
         for d in p.DOSES:
-            r[f"out50_{j}_{d}"] = 0.7
+            r[f"any50_{j}_{d}"] = 0.7
+    assert p.label(r, "span50", 50) == p.ADDS
     g = p.gate(r, 50)
-    assert g["held_adds"] == 2 and not g["pass"]
-    for d in p.DOSES:
-        r[f"out50_21_{d}"] = 0.3
-    assert p.gate(r, 50)["pass"]
+    assert g["any_adds"] == p.N_ANY and not g["pass"]
+    for j in range(1, p.N_ANY):
+        for d in p.DOSES:
+            r[f"any50_{j}_{d}"] = 0.2
+    assert p.gate(r, 50)["pass"]                     # one of five may
+
+
+def test_anywhere_spans_are_rank_k_and_share_part_of_the_data_span(plan):
+    W = plan.h[(0, 0)]["W50"]
+    R = plan.any_P(50, 0, 0, 0)
+    assert np.linalg.norm(R @ R - R) < 1e-10 and abs(np.trace(R) - 50) < 1e-10
+    assert 0.15 < np.trace(W.T @ R @ W) / 50 < 0.65          # about 50/128 of it, not zero and not all
+    ratio = plan.cores("span50_1.0", _cal()["S"])[1]["v1_energy_over_dose_median"]
+    assert ratio > 0 and "v1_energy_over_dose_median" not in plan.cores("span50_1.0")[1]
 
 
 def test_read_cell_refuses_on_the_gate_and_on_no_damage():
