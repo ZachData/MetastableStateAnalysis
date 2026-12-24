@@ -1061,8 +1061,8 @@ Producer: `tools/ts_invariants.py` (records `data/ts/x16/`), tests `tests/test_t
 ### 13.1 What it found (2026-12-24; E1–E4 in one run, closed at its exit)
 
 Records `data/ts/x16/pythia-410m.json` (`84ba8de864be`, 34 steps), `pythia-70m.json` (`ede589ba03f8`, 19 steps),
-both written by code `28a603b41c5f`; read `reading.json` (`17e92c687451`, code `1921e3ae9c5b`, whose one change after
-the run is the reader's populated-check). CPU, minutes. **Known answers:** the toy passes (gradient descent with decay
+both written by code `28a603b41c5f`; read `reading.json` (`7e418f17546e`, code `8dac882a3735`; since the run the reader
+changed only its populated check and a refusal of half-run records). CPU, minutes. **Known answers:** the toy passes (gradient descent with decay
 δ = 6 × 10⁻⁶; AdamW δ = 0.105, only just over its 0.1 mark); the small-core symmetric fraction equals the d × d one at
 every checkpoint; and **QK's median symmetric fraction equals block J's (`data/analysis/qk_symmetry_sweep.json`) at
 all 19 shared steps, difference 0**. Step 0 sits at the exact values: |z| ≤ 0.1, real-eigenvalue shares 0.127 (QK) and

@@ -101,3 +101,9 @@ def test_rel_to_conserved_is_zero_under_exact_decay_and_scales_by_psi0():
     assert r["rel"] < 1e-12 and r["scale_over_init"] == pytest.approx(keep)
     # doubling both factors with no decay: Ψ_t = 4 Ψ_0, so rel = 3
     assert x.rel_to_conserved(2 * A0, 2 * B0, A0, B0, 1.0)["rel"] == pytest.approx(3.0)
+
+
+def test_an_interrupted_run_is_not_read():
+    x.check_complete({"steps": {"0": 1, "256": 1}}, [0, 256], "m.json")
+    with pytest.raises(x.TsError, match="1 checkpoint"):
+        x.check_complete({"steps": {"0": 1}}, [0, 256], "m.json")

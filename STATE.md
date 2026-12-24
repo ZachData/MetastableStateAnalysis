@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-24 05:25 (X19d pilot resumed 05:04; X19c′ frozen; X16 E1–E4 done; lint rule 15 on ROADMAP row status). **Overwrite this line.**
+**Last updated:** 2026-12-24 05:50 (X19d pilot resumed 05:04; X19c′ frozen, amended before output on #494's challenge; X16 E1–E4 done, E1 narrowed to OV; lint rules 15, 16). **Overwrite this line.**
 
 ## What this is
 
@@ -20,7 +20,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **X19d 70m pilot running** (launched 12-23 15:47; stopped by you 19:34 at Pi ≈ 500/1000; **resumed 12-24 05:04** on your word, Pi → λ sweep → Pen, ends ≈ 17:00). Outputs `data/trackC/x19d/`; after a reboot `setsid nohup flock data/.gpu.lock bash data/trackC/x19d/launch.sh &` resumes (holds the GPU lock). **Frozen 12-24: X19c′** (258 (b), yours; `design-X19cp.md`), runs after the pilot. **Spare time (yours, 12-24):** X16 (**E1–E4 done**, `MATH_TRAINING_SYMMETRY.md` §13.1), X13 (e)–(f); C9 was picked on my error: it closed 11-26, not reopened |
+| Active | **X19d 70m pilot running** (launched 12-23 15:47; stopped by you 19:34 at Pi ≈ 500/1000; **resumed 12-24 05:04** on your word, Pi → λ sweep → Pen, ends ≈ 17:00). Outputs `data/trackC/x19d/`; after a reboot `setsid nohup flock data/.gpu.lock bash data/trackC/x19d/launch.sh &` resumes (holds the GPU lock). **Frozen 12-24: X19c′** (258 (b), yours; `design-X19cp.md`; amended by Claude before any output: planted null is now random spans anywhere in the frame), runs after the pilot. **Spare time (yours, 12-24):** X16 (**E1–E4 done**, `MATH_TRAINING_SYMMETRY.md` §13.1), X13 (e)–(f); C9 was picked on my error: it closed 11-26, not reopened |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
 | Next | Read `sweep.json` (`lam`, `met`), then the pilot (`design-X19d.md` P1–**P4**); X19c′'s run; then yours: X19d at 160m (needs a sham arm first) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |

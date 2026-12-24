@@ -227,6 +227,13 @@ def steps_of(model: str, hub: str) -> List[int]:
     return sorted(int(r[4:]) for r in refs if r.startswith("step"))
 
 
+def check_complete(rec: Dict, steps: Sequence[int], name: str) -> None:
+    """A record is saved after each step, so an interrupted run's record looks like a whole one: refuse it."""
+    missing = [t for t in steps if str(t) not in rec["steps"]]
+    if missing:
+        raise TsError(f"{name}: {len(missing)} checkpoint(s) without a record (first {missing[0]}); `run` resumes")
+
+
 def run(model: str, out: Path) -> Dict:
     from core.records import write_record
     from tools.ts_weights import HUB, Ckpt
@@ -335,6 +342,7 @@ def read_model(rec: Dict, nulls: Dict) -> Dict:
 
 def read(out: Path, models: Sequence[str]) -> Dict:
     from core.records import write_record
+    from tools.ts_weights import HUB
     res: Dict = {"design": "MATH_TRAINING_SYMMETRY.md §13", "code": code_sha(), "records": {}, "run_code": {},
                  "toy": toy(), "models": {}}
     if not res["toy"]["pass"]:
@@ -343,6 +351,7 @@ def read(out: Path, models: Sequence[str]) -> Dict:
         body = (out / f"{m}.json").read_bytes()
         res["records"][m] = hashlib.sha256(body).hexdigest()[:12]
         rec = json.loads(body)
+        check_complete(rec, steps_of(m, HUB), f"{m}.json")
         nulls = {"qk": real_share_null(48, rec["d"]), "ov": real_share_null(64, rec["d"])}
         res["run_code"][m] = rec["code"]
         res["models"][m] = read_model(rec, nulls)
