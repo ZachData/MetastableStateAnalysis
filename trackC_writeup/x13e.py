@@ -314,7 +314,12 @@ def read(out: Path) -> Dict:
     labs = {v["label"] for v in res["per_tau"].values()}
     res["joint"] = labs.pop() if len(labs) == 1 else "mixed across τ"
     res["logs"] = lg.opened
-    write_record(out / "reading.json", res, require=["per_tau"])
+    # a background share is legitimately None where a condition has < 4 blocks (refused), so the populated check is
+    # on the counts of events in the windows
+    res["n_events"] = [len(c["events"][kind]) for t in res["per_tau"].values()
+                       for c in list(t["conditions"].values()) + list(t["beside"].values()) for kind in r8.KINDS]
+    write_record(out / "reading.json", res, require=["n_events"],
+                 allow_constant={"n_events": "every window may hold no event: that is the label 'silent'"})
     return res
 
 
