@@ -1000,3 +1000,60 @@ layers.
 |---|---|---|
 | 1 | The same on 70m's V, or on a C2 centred count at 7.55e-5 | 70m has the larger floor; C2's tolerance is in energy units / minutes / whether any reported count is within b_K's reach |
 | 2 | A reading whose deciding entries are in the top layers (layers ≥ 14 on 410m) | this one's were early, so the test had little power (finding 1) / minutes once one is named / whether zeroing KBn by default is warranted for such readings |
+
+## 13. X16: E1–E4 on the released checkpoints (design; written and pushed before any output)
+
+**Opened 2026-12-24 on the user's word** (05:03: "X16: training symmetry" for the session's spare time,
+`docs/state_log.md`). Tier 1, unregistered, description; weights only, CPU, no forward pass. **Exit:** the four
+readings below on the listed checkpoints. **Budget:** 2 units (E1 + E3; E2 + E4) and a close-out. No new literature
+scan: these are §5's tests, listed 2026-11-15 over §2's readings. **Preflight** (`tools.design_preflight`, argued; no
+report): no rule here licenses a claim; each reading is a table with a mark placed below, and the planted checks are
+the toy's (below).
+
+**Inputs.** `pythia-410m` seed 0, all 34 locally cached revisions (0 to 143000), and `pythia-70m`, all 19; the
+revision of each is recorded. Summed rate τ₁ = Σ η_t under NeoX's schedule (`tools/ts_weights.lr`, peak 3 × 10⁻⁴ on
+410m, 10⁻³ on 70m, W = 1430, T = 143000), λ = 0.1. Per head h of every layer: A = W_Q, B = W_K (rows of
+`query_key_value.weight`, dims 16–63 non-rotary, dims 0–15 the eight rotary pairs (i, i + 8)), V = W_V, O = W_O
+(columns of `attention.dense.weight`), with the key, query and value biases of the same head.
+
+**E1 — how far Adam moves what exact gradient flow with decay would keep.** For OV, Ψ = V Vᵀ − Oᵀ O (and Ψ_aug with
+b_V b_Vᵀ added); for QK, Ψ = Q Qᵀ − K Kᵀ on the 48 non-rotary rows (F6; biases added in Ψ_aug), and each rotary
+pair's trace. Exact flow: Ψ_t = e^{−2λτ₁(t)} Ψ_0. **Statistic:** δ_t = ‖Ψ_t − e^{−2λτ₁} Ψ_0‖_F / N_t, with
+N_t = (‖A_t A_tᵀ‖_F + ‖B_t B_tᵀ‖_F)/2 the two sides' scale at t (B the second factor). **Read:** per matrix kind,
+the median δ over heads by step, and the first step with median δ > 0.1 and > 0.5 (placed marks), set beside 512
+(energy break) and 1000 (induction). Biases are not decayed, so δ on Ψ_aug is read beside and the bias term's share
+of N_t reported.
+
+**E2 — do whole rotary pairs switch off?** An undriven coordinate keeps e^{−λτ₁} under AdamW (8.4's clock), so a pair
+nothing drives keeps ‖Q_p‖‖K_p‖ = e^{−2λτ₁} × its init. **Off** (placed): ‖Q_p‖_F ‖K_p‖_F ≤ 2 e^{−2λτ₁} ×
+(‖Q_p‖_F ‖K_p‖_F at step 0). Non-rotary comparison: the singular values of Qᵀ_nr K_nr, off when σ_i ≤ 2 e^{−2λτ₁} ×
+the i-th singular value at step 0 (rank by rank; a median cut was tried in the unit test and left 4 of 48 "not off"
+under pure decay, changed before any output). **Read at the last step** (where 2 e^{−2λτ₁} ≥ 1 the rule counts everything as off and says nothing): the share of pairs off and of non-rotary directions off,
+and the share of heads with at least one pair off. Q4's L2-penalty picture (D6) expects whole pairs off.
+
+**E3 — invariants against their exact values at the init.** (i) The symmetric energy fraction ‖sym M‖²/‖M‖² of
+M_QK = Q_nrᵀ K_nr and M_OV = W_O diag(1) · (W_V diag(γ)) (γ the input LayerNorm's gain, so the value is unchanged by
+the gain↔column symmetry, Q1); exact at init: mean 1/2 + 1/(2d), sd 1/(√2 d) (D1). (ii) The share of real eigenvalues
+of the head's core (48 × 48 for QK, 64 × 64 for OV), against 2000 sampled Gaussian products of the same shapes
+(seed 0) in place of D2's Ginibre closed form (exact only as d → ∞). **Read:** per step and kind, the median over
+heads of z = (s − mean₀)/sd₀ for (i), and the mean real share with the null's 2.5–97.5 % band for (ii); the first
+step with median |z| > 3 and > 33 (placed: 3 is the band, 33 is 8.5's late distance). Departure from a band this
+narrow saturates (`tools.design_preflight`'s first shape), so the z itself is the reading.
+
+**E4 — stable rank.** sr(X) = ‖X‖_F²/‖X‖₂² of M_QK, M_OV (cores above) and of each factor's ΔW = W_t − W_0.
+**Read:** medians over heads by step; and one contrast fixed now: the six named induction members of 410m (L5H2,
+L7H8, L12H5, L8H6, L11H14, L10H7; `trackB_circuit`) — the median over members of sr(M_OV) at 1000 minus at 256,
+against 10 000 random six-head sets drawn layer-matched from the other heads (seed 0), rank p two-sided (Q9: does
+rank move with induction's rise more in the induction set than elsewhere?).
+
+**Planted checks (before the real read; each refuses).** A toy factored head (d = 64, k = 8, M = OᵀV fitted to a
+random target): gradient descent at a small rate with decay must give δ ≤ 0.01, and AdamW on the same problem
+δ ≥ 0.1; a planted rank-2 pair switched off by decay alone must read "off" and a driven one not; the symmetric
+fraction through the small-core formula must equal the d × d one to 10⁻⁹ on the first head of every checkpoint.
+
+**Leans (placed by Claude, before any output).** E1: median δ on OV passes 0.1 by step 1000 (0.75); QK's non-rotary
+block passes 0.1 earlier than OV (0.6). E2: fewer than 5 % of heads have a pair off on 410m (0.7). E3: OV's symmetric
+fraction leaves |z| > 3 before QK's does (0.5); by 512 both have (0.6). E4: the members' contrast is inside the
+random sets (p > 0.05: 0.7).
+
+Producer: `tools/ts_invariants.py` (records `data/ts/x16/`), tests `tests/test_ts_invariants.py`.
