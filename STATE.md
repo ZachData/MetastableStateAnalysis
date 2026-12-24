@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-23 16:10 (X19d pilot running; #483–#493 folded into #494; P4 added after its challenge). **Overwrite this line.**
+**Last updated:** 2026-12-24 05:10 (X19d pilot stopped by the user 12-23 19:34, resumed 05:04; X19c′ opened and frozen; spare time C9, X16, X13). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **X19d 70m pilot running** (launched 12-23 15:47; gate passed; Pi → λ sweep ≈ 23:30 → Pen; ends ≈ 12-24 08:00; chain pid 26563). Outputs `data/trackC/x19d/`; after a reboot `setsid nohup bash data/trackC/x19d/launch.sh &` resumes. It holds **no GPU lock**: start no other GPU job beside it. **Closed 12-23: C8′ (d)** |
+| Active | **X19d 70m pilot running** (launched 12-23 15:47; stopped by you 19:34 at Pi ≈ 500/1000; **resumed 12-24 05:04** on your word, Pi → λ sweep → Pen, ends ≈ 17:00). Outputs `data/trackC/x19d/`; after a reboot `setsid nohup flock data/.gpu.lock bash data/trackC/x19d/launch.sh &` resumes (holds the GPU lock). **Frozen 12-24: X19c′** (258 (b), yours; `design-X19cp.md`), runs after the pilot. **Spare time (yours, 12-24):** C9 design, X16, X13 (e)–(f) |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
-| Next | Read `sweep.json` (`lam`, `met`), then the pilot (`design-X19d.md` P1–**P4**); then yours: X19c′ (258), X13 (e)–(g), or X19d at 160m (needs a sham arm first) |
+| Next | Read `sweep.json` (`lam`, `met`), then the pilot (`design-X19d.md` P1–**P4**); X19c′'s run; then yours: X19d at 160m (needs a sham arm first) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -31,7 +31,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
-- 258. **X19c refused at its gate** (random-span nulls, sharing part of the span, return nearly as much as the data's span): (a) leave it; (b) X19c′, one ≈ 15 min GPU unit: nulls outside the span, matched on data energy, an isotropic shrink, compared along a dose curve. **Recommend (b).** Full text `state_log.md` "Blocked 258".
+- 258. **Decided 12-24: (b)** ("Open, I freeze it"; `state_log.md` "Decided 2026-12-24 05:03").
 - 259. **X19d: opened 12-23, your choices**: 70m pilot, penalty + projection (frozen, running). Still yours: 160m after the pilot (≈ 5 GPU-days).
 - Merge **#494** (the only open PR; it carries #483–#493 and this session), then pull `main`.
 

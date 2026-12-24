@@ -1104,3 +1104,11 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 | X18 | **Done 2026-12-21** (`design-X18.md`, frozen by Claude, delegated): the joint timeline after A3, every row re-read from its record (`status-C.md` "X18 on one page"; page https://claude.ai/artifact/PWEYoSUwn37xTZzAF9Afh8); B5 tracked by B1 and A3's E3 (`L5H2`: 512 by B1's on/off rule, 1000 by A3's half-point); **B4 still open** (phase-sized, its own design). Was: **B4, B5, A3** (the joint timeline of the energy break, the induction set's formation and the OV turn, which nobody has put on one axis) | ROADMAP §2 "Where A and B meet", §9 |
 | W4 | **Done 2026-12-12.** Explainer page "How eigenvalues move tokens" (https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC): section 0's series figure now says it is a toy, not data, and which numbers are real. **Re-edited 2026-12-13** (X2, C5 M1x read the ten seeds: the shares and the "β = 1 only" reading are on the page now; https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC) | Claude |
 | W6 | **Done 2026-12-20.** "Foreign Adam states" ((s3f)–(s3i), (s3t), (s3w) on one page: S per state with CIs, the two m/v 2 × 2s, the closeness table): https://claude.ai/artifact/4RQxway9og1DLL2vq349JP | Claude |
+
+## Decided 2026-12-24 05:03 (the user's answers in session, one batch asked at "continue on STATE.md for at minimum 10hrs")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| Resume the X19d 70m pilot, stopped 12-23 19:34? | "Resume now (Recommended)" |
+| Blocked 258: open X19c′? | "Open, I freeze it (Recommended)": the design is written as 258 (b) describes, gated, frozen and run without a further review by the user |
+| What else fills the remaining hours? (multi) | "C9: paper across all models, X16: training symmetry, X13 (e)–(f): C8′ leftovers" |
