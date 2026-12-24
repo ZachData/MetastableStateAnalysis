@@ -187,8 +187,10 @@ Why: forbidding repulsion from step 0 removes about half of each core, so a loss
 **sign** without an arm under a constraint of the same size that does not target it.
 
 **Pi_R.** As Pi, after every update and once at step 0, but on a rotated core: C' = Rᵀ proj(R C), R one fixed random
-orthogonal dh × dh matrix per head (drawn once, recorded by seed). `tools/math_checks/x19d_rotated_sham.py` shows: C' is
-the nearest core with sym(R C) ⪰ 0; a core satisfying it can be wholly repulsive; on a Gaussian init it removes the same
+dh × dh **rotation** per head (det +1, asserted; drawn once, recorded by seed. `/challenge-pr` on #494: numpy's QR gives
+det −1 at even size, which would force det C ≤ 0 and rule out a wholly repulsive full-rank core). `tools/math_checks/x19d_rotated_sham.py` shows: C' is
+the nearest core with sym(R C) ⪰ 0; some cores whose eigenvalues all have negative real part satisfy it (a negative
+*real* eigenvalue still needs directions R turns by ≥ 90°, so it is not sign-blind in every respect); on a Gaussian init it removes the same
 share as Pi in distribution. It is the same code as Pi with V_h read as R V_h.
 
 | reading (proposed) | what it would mean |

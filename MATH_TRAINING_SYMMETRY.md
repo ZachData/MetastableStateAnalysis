@@ -1248,8 +1248,13 @@ over no later than attention's in the median: 0.5.
 Records `data/ts/disp/pythia-70m.json` (`b50952681134`), `pythia-410m.json` (`763f9e1123e2`), code `490554fe5bcb`;
 reading `d19196ca84d0`. **Gate passes on both schedules** (rerun on the amended grid).
 
-**Both models read "precedes the break":** no layer matrix (0 of 24 on 70m, 0 of 96 on 410m) is still coherent after
-512. Matrices by the interval that first reads not coherent (its upper end):
+**The frozen rule reads "precedes the break" on both, and that relation between two events is not supported**
+(`/challenge-pr` on #494, finding 1). The grid doubles, so interval (t, 2t] is t steps long and length rises with date:
+a sign that persists a fixed number of steps **for the whole run**, with no changeover anywhere, is dated one too (planted,
+reproduced on both schedules: ρ 0.5 held 32 steps reads 0.43, 0.38, 0.31, 0.23 and "changes over" at (128, 256]; held 256
+steps, (1000, 2000]; ρ 0.8 held 256 steps, (4000, 16000]). **What was read:** from (256, 512] on, no layer matrix keeps
+one sign across a whole doubling interval (ρ̂ ≤ 0.08; 0 of 120 reads coherent again after its first such interval).
+Matrices by the interval that first reads not coherent (its upper end):
 
 | | QKV | attention-out | MLP-in | MLP-out |
 |---|---|---|---|---|
@@ -1269,12 +1274,17 @@ reading `d19196ca84d0`. **Gate passes on both schedules** (rerun on the amended 
 - **After the changeover the motion is less than a free random walk** (q² 0.2–0.6 of the null on every interval
   from 256 to 16000 on both, 0.65–0.87 on the last). So "diffusive" (8.3's word) overstates it: increments are partly pulled back, or
   Adam's second moment is larger than the interval's own gradient noise. Not separated.
-- **Order.** On 410m the two output matrices (attention-out, MLP-out) change over first (by 64) and the two input ones
-  one interval later (by 128); 70m shows no such split in the MLP.
+- **Order** (the same intervals compared across matrices, so length is held). On 410m the two output matrices
+  (attention-out, MLP-out) first read not coherent by 64 and the two input ones one interval later (by 128): their signs
+  persist less. 70m shows no such split in the MLP.
 - **Leans.** "precedes the break" (0.6, 0.6): held on both. "MLP no later than attention in the median" (0.5): held
   (70m 256 = 256; 410m 64 against 128).
 
-**Not established.** Nothing before step 16 (fp16). One seed a model. ρ̂ is an rms over a matrix: a small set of
+**Not established.** **When coherent motion ends**: the gate planted only a share that is permanent or switches off
+once, never the stationary drift above. A sign held 100 steps at step 3000 would not be seen. The released checkpoints are
+1000 steps and more apart after 512, so they cannot ask at a shorter lag; that needs equal-length intervals from one
+densely saved run. (The observed ρ̂ falls faster than any of the four stationary plants, and late q² is below the null's,
+which they do not reproduce: something does differ late, and this statistic does not date it.) Nothing before step 16 (fp16). One seed a model. ρ̂ is an rms over a matrix: a small set of
 coherent coordinates or a low-rank coherent part can hide under it (8.3's rank-one share of the last MLP-out is 0.06–0.11 at 256). No
 forward pass: that the coherent phase ends before 512 says nothing about what the break or induction are made of.
 

@@ -1638,6 +1638,11 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-24, X16 unit 4 (`/challenge-pr` on #494, finding 1): **a statistic whose window grows with the thing it
+  dates.** ρ̂ over (t, 2t] asks whether a sign held for t steps, so a drift that never changes is "dated" where the
+  window outgrows it; the word written was a relation between two events. The gate planted a permanent share and one
+  switched off once, never the rival: the same process for the whole run. Rule: **before a word says when something
+  changes, plant the stationary process and check the rule finds no date.**
 **Instances.**
 - 2026-12-24, X19c′ (`/challenge-pr` on #494, finding 2; before any output): **the planted null was drawn from the
   bar's own generator.** Five held-out draws read against twenty draws of the same kind could fail at most 1 time in 30,
