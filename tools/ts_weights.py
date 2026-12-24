@@ -45,7 +45,7 @@ from safetensors import safe_open
 
 # the main tree holds data/ (worktrees do not); TS_MAIN overrides
 MAIN = os.environ.get("TS_MAIN") or os.path.dirname(os.path.abspath(subprocess.run(
-    ["git", "rev-parse", "--git-common-dir"], capture_output=True, text=True, check=True,
+    ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], capture_output=True, text=True, check=True,
     cwd=os.path.dirname(os.path.abspath(__file__))).stdout.strip()))
 HUB, OUT = f"{MAIN}/data/hf/hub", f"{MAIN}/data/ts"
 CLOCK_FROM = 256  # placed: below it most rows have not yet had a gradient and fp16 rounding dominates

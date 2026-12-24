@@ -1087,6 +1087,32 @@ def rule_written_commit_times(lint: Linter) -> None:
                        "`<!-- time: ok -->` with a reason")
 
 
+# ---------------------------------------------------------------- rule 15: a ROADMAP §8 row opens with its status
+
+RULE_15_WHY = """A ROADMAP §8 row is one line of up to 22 KB whose first words are often the old "left to do" list, with the
+closing note at its end. A session that reads the head takes a finished unit for an open one (LESSONS.md 1: EXTENDED
+STATE's X7 and X8 on 2026-12-13, C9 offered to the user as never started on 2026-12-24). Each §8 row's second cell
+opens with `**Status: closed YYYY-MM-DD…`, `**Status: open since YYYY-MM-DD…` or `**Status: not opened…`."""
+
+_ROADMAP_ROW = re.compile(r"^\| (C\d+[′p]?) \| (.*)$")
+_ROADMAP_STATUS = re.compile(r"\*\*Status: (closed \d{4}-\d{2}-\d{2}|open since \d{4}-\d{2}-\d{2}|not opened)\b")
+
+
+def rule_roadmap_row_status(lint: Linter) -> None:
+    p = ROOT / "docs" / "ROADMAP.md"
+    if not p.exists():
+        return
+    in_8 = False
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        if line.startswith("## "):
+            in_8 = line.startswith("## 8.")
+        m = _ROADMAP_ROW.match(line) if in_8 else None
+        if m and not _ROADMAP_STATUS.match(m.group(2)):
+            lint.error("roadmap-row-status", p, n,
+                       f"§8 row {m.group(1)} does not open with its status (`**Status: closed YYYY-MM-DD`, "
+                       "`**Status: open since YYYY-MM-DD` or `**Status: not opened`; LESSONS.md 1)")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1102,6 +1128,7 @@ RULES = [
     ("require-text-key",      rule_require_text_keys,        RULE_12_WHY),
     ("design-preflight",      rule_design_preflight,         RULE_13_WHY),
     ("written-commit-time",   rule_written_commit_times,     RULE_14_WHY),
+    ("roadmap-row-status",    rule_roadmap_row_status,       RULE_15_WHY),
 ]
 
 

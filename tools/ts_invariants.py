@@ -335,8 +335,8 @@ def read_model(rec: Dict, nulls: Dict) -> Dict:
 
 def read(out: Path, models: Sequence[str]) -> Dict:
     from core.records import write_record
-    res: Dict = {"design": "MATH_TRAINING_SYMMETRY.md §13", "code": code_sha(), "records": {}, "toy": toy(),
-                 "models": {}}
+    res: Dict = {"design": "MATH_TRAINING_SYMMETRY.md §13", "code": code_sha(), "records": {}, "run_code": {},
+                 "toy": toy(), "models": {}}
     if not res["toy"]["pass"]:
         raise TsError(f"the planted checks failed: {res['toy']}")
     for m in models:
@@ -344,8 +344,11 @@ def read(out: Path, models: Sequence[str]) -> Dict:
         res["records"][m] = hashlib.sha256(body).hexdigest()[:12]
         rec = json.loads(body)
         nulls = {"qk": real_share_null(48, rec["d"]), "ov": real_share_null(64, rec["d"])}
+        res["run_code"][m] = rec["code"]
         res["models"][m] = read_model(rec, nulls)
-    write_record(out / "reading.json", res, require=["models"])
+    # a mark never crossed is `null` in `first_over`, a real answer; the populated check is on the numbers
+    res["medians"] = [v for m in res["models"].values() for x in m["e1"].values() for _, v in x["median_by_step"]]
+    write_record(out / "reading.json", res, require=["medians"])
     return res
 
 

@@ -20,6 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
+| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24) | EXTENDED_STATE and status rows |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
 | An empty or degenerate record reads as a result | 2 | ✅ `core/records.write_record`, lint `json-writer` | runners written before them |
@@ -38,6 +39,12 @@ sentence.** Update this table when an instance is added.
 world moves, nobody updates the line, and the next session acts on it.
 
 **Instances.**
+- 2026-12-24 (the spare-time question to the user): I offered "C9: write its design, it never started" after reading
+  the first 700 characters of its ROADMAP §8 row, which open with the old "left: U0, U1, U2, U3"; the row closes 2.6 KB
+  later with "closed 2026-11-26". The user picked it on that false premise (with X13 (f), half of it done by C8′ (s1)).
+  Found on opening the work, before anything was written or run. Third time from that table (X7 and X8, stale rows
+  copied from C8′'s first cell, 12-13), so it got code: each §8 row's second cell opens with `**Status: …**` (lint
+  rule 15). Rule: **before offering or opening a unit, read its row to the end and its status file, not its head.**
 - 2026-12-21 (C8′ (d)'s design): I wrote "≈ 12 GPU-h" from F⅒'s log's `wall_s` 14319 at step 1000 and over-rode the
   ROADMAP row's ≈ 7.7 h per 1000. `wall_s` restarts at a resume, and F⅒ had resumed at 480, so 14319 s was 520 updates
   (27.5 s each). The row was right; the run takes ≈ 22 h. The same session launched it with the tool's background
@@ -1362,6 +1369,11 @@ not fixed).
 ## 4. Tests that assert a property of the machine, not of the code
 
 **Instances.**
+- 2026-12-24 (`tools/ts_weights.py`, `tools/ts_e0_backward.py`): both found the main tree with `git rev-parse
+  --git-common-dir`, which answers with a path relative to the script's folder, and resolved it against the process's
+  folder: run from the repo root, as their docstrings say, they looked for `WDS_500/data`. It crashed (no wrong
+  output). Fixed with `--path-format=absolute`. Rule: **a path a tool resolves is resolved against the file, not the
+  caller's folder.**
 - 2026-12-23 (`tests/test_x19d_train.py`, first version): the tests built a "tiny NeoX" from `transformers`, which
   `tests/conftest.py` replaces with a stub. One test passed by looping over no layers; two others failed, which is how
   it showed. Rule: **a torch test builds its model from plain tensors (or is a `smoke` test), and a loop over a

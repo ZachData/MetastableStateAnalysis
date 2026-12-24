@@ -1112,3 +1112,8 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 | Resume the X19d 70m pilot, stopped 12-23 19:34? | "Resume now (Recommended)" |
 | Blocked 258: open X19c′? | "Open, I freeze it (Recommended)": the design is written as 258 (b) describes, gated, frozen and run without a further review by the user |
 | What else fills the remaining hours? (multi) | "C9: paper across all models, X16: training symmetry, X13 (e)–(f): C8′ leftovers" |
+
+**Correction, 05:20 the same day (Claude's error, told to the user in session):** the question offered C9 as never
+started. It **closed 2026-11-26** at its exit and budget, so it is **not** reopened (extending a closed thread is the
+user's call). X13 (f)'s attention-against-MLP split was already answered by C8′ (s1) on 2026-12-07; only its
+previous-token date and per-neuron split remain (`LESSONS.md` 1, 2026-12-24).

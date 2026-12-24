@@ -36,7 +36,7 @@ import numpy as np
 
 # the main tree holds data/ (worktrees do not); TS_MAIN overrides (as `ts_weights.py`)
 MAIN = Path(os.environ.get("TS_MAIN") or Path(__import__("subprocess").run(
-    ["git", "rev-parse", "--git-common-dir"], capture_output=True, text=True, check=True,
+    ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"], capture_output=True, text=True, check=True,
     cwd=Path(__file__).resolve().parent).stdout.strip()).resolve().parent)
 HUB = MAIN / "data/hf/hub"
 OUT = MAIN / "data/ts/e0"
