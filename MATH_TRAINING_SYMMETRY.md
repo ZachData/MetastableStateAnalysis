@@ -1171,3 +1171,39 @@ forms counts as the cap (60 000). The median onset ratio beside.
 
 **Lean (placed by Claude, before any rescaled run):** SGD: both α "faster" 0.8, median ratio between 1.5 and 4: 0.6.
 Adam: "faster" 0.5; its ratio below SGD's 0.8.
+
+### 14.1 What it found (2026-12-24; 50 runs, CPU ≈ 13 min; closed at its exit)
+
+Records `data/ts/q9/2026-12-24/` (one a run; code `d68e216874ea`), `reading.json` `e4a0b8919275`.
+
+| per optimizer | onset, balanced (steps, seeds 0–4) | α = 4 | α = ¼ | planted ×2 rate | planted null |
+|---|---|---|---|---|---|
+| SGD 0.1 | 7125–7625 | 3800–3975, **faster**, ×1.87 | 3600–4100, **faster**, ×1.89 | faster, ×1.99 | not shown, ×0.97 |
+| Adam 10⁻⁴ | 875–1025 | 800–925, not shown, ×1.06 | 800–925, not shown, ×1.06 | faster, ×1.89 | not shown, ×1.00 |
+
+Both optimizers' gates pass (SGD's δ at onset 0.0004, so those runs are gradient flow for the purpose).
+
+- **Under gradient descent the parametrisation alone moves induction's onset:** rescaling V up (or down) and O the
+  other way, with the function unchanged, forms induction about 1.9 × sooner, either way round, much as doubling the
+  rate does (1.99 ×). The scalar case's 8 × is the OV product's initial speed; the circuit also needs QK, which was
+  not rescaled.
+- **Under Adam it does not** (×1.06): Adam's per-coordinate step removes most of what the imbalance does, although
+  the sign-step idealisation predicted 2.1 ×. The rescaled runs' loss is lower at mid-plateau (2.0 against 2.6 at
+  step 800) and the onsets still coincide.
+- **Lean:** SGD "faster" for both (0.8) held, ratio in 1.5–4 (0.6) held. Adam "faster" (0.5) failed; its ratio below
+  SGD's (0.8) held.
+- **For X16's question:** under the optimizer Pythia used, this toy gives no reason to expect the init's V/O imbalance
+  (Ψ_OV ≈ 0.39 I in `wang_init`) to date induction. It is a toy: two attention layers, no MLP, no LayerNorm, no
+  decay, a 32-token task.
+
+**Not established.** Why SGD's factor is 1.9 and not nearer 8 (rescaling Q and K too would say how much is QK's
+share). Whether rank grows in steps (the second half of Q9): the stable ranks are recorded per check and not read.
+Adam at other rates or with decay.
+
+| # | Parked | Why / cost / which decision it could change |
+|---|---|---|
+| 1 | Q9's second half: the OV stable rank's path at onset, from the records on disk | E4 found no step on Pythia / minutes, records only / whether "saddle-to-saddle" has any trace in the toy |
+| 2 | Q and K rescaled too | splits the 1.9 × between the two circuits / ≈ 10 min / only the reading of SGD's factor |
+
+**Re-run:** `python -m tools.ts_q9_toy run` (resumes per run) then `… read`; tests `tests/test_ts_q9_toy.py`,
+`tools/math_checks/q9_toy_speedup.py`.
