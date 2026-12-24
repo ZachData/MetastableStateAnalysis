@@ -1117,3 +1117,16 @@ Read 12-18 row, X3g's detail (verbatim): Step 0 reads 0.07, so the parting grows
 started. It **closed 2026-11-26** at its exit and budget, so it is **not** reopened (extending a closed thread is the
 user's call). X13 (f)'s attention-against-MLP split was already answered by C8′ (s1) on 2026-12-07; only its
 previous-token date and per-neuron split remain (`LESSONS.md` 1, 2026-12-24).
+
+## Decided 2026-12-24 17:35 (the user's answers in session, one batch asked at "continue on state until tomorrow eod")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| Blocked 259: what to do with 160m by tomorrow EOD? | "Launch with sham arm": Claude freezes the design and starts the control, the projection arm and the sham arm to step 2000 |
+| Which units fill the time until tomorrow EOD? (multi) | "X19 leftovers (Recommended), IOI floor vs OV turn, C1 null-model audit, X16 analytic questions" |
+| May Claude freeze designs itself while you are away? | "Yes, freeze and run (Recommended)": rule written, gated on planted data, pushed, run; `/challenge-pr` each; nothing in the registry |
+| Where do new units go? | "Keep adding to #494 (Recommended)" |
+
+**Claude's error, told to the user in session:** two of the offered units were already read. "How far the data's span
+reaches" (part of "X19 leftovers") is X19a⁗ (12-19: past PC 50); "IOI floor vs OV turn" is X19h and X19h′ (12-19: same
+window; inside). The queue lines offering them were stale. What is left of those two picks: X19h″'s unrun variants.

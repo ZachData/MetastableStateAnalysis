@@ -33,7 +33,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
-| X19d | **Opened 2026-12-23, the 70m pilot running (in STATE)** (`trackC_writeup/design-X19d.md`; ROADMAP §8 C11; 160m still yours, ≈ 5 GPU-days). **The training counterfactual**: 160m (70m's turn is shallow) trained with OV kept non-repulsive (PSD symmetric part, or a penalty on negative real eigenvalues); what the optimizer builds instead (MLP centring? embedding isotropy?), whether induction forms, the loss cost | what the turn is *for* (the goal, read off its substitute) | GPU-days; a phase-sized design | the user (a ROADMAP candidate first) | ROADMAP §8 when promoted |
+| X19d | **70m pilot read 12-24, all bars pass; 160m with a sham arm opened by the user 12-24 (in STATE)** (`trackC_writeup/design-X19d.md`; ROADMAP §8 C11). **The training counterfactual**: 160m (70m's turn is shallow) trained with OV kept non-repulsive (PSD symmetric part, or a penalty on negative real eigenvalues); what the optimizer builds instead (MLP centring? embedding isotropy?), whether induction forms, the loss cost | what the turn is *for* (the goal, read off its substitute) | GPU-days; a phase-sized design | the user (a ROADMAP candidate first) | ROADMAP §8 when promoted |
 | X19e | **Predictive power off the exploration rungs**: freeze X19a–b's predictions and register them before looking at an unseen model (Pythia-1b, or another family with public checkpoints) | whether the account predicts, not only describes | a design + forward passes | the user (registry) | `claims/registry.json` when registered |
 
 **X20 · The rotational (antisymmetric) part of OV** (the user's 2026-12-17 question, added on their word: "test them whenever we're free next"). Per head M = O_h V_h = S + A, with S = (M + Mᵀ)/2 and A = (M − Mᵀ)/2. Every Track C statistic reads S. E2 classes eigenvalues by the sign of Re λ (|Im λ| is only a weight); E2_sym is S's; ρ's numerator is tr S, with A only in the norm; X19f's g = dρ is likewise; C10 U3's flip holds |Im λ| fixed. Phase 2b's one rotation test was withdrawn as a Gram-invariance identity (`p2b_imaginary/math-2b.md` §3); its §3.4 tests never ran; Phase 7 writes `rotational_channel: "absent"` (P6-R2 waits on `p7_io.rotational_channel_from_blocks`); the φ question (`p6_subspace/lit-6.md` §4.1, `p8_scale_ladder/design-8.md`) is unanswered. **Order: X20a first (CPU, weights only; it can run beside a GPU unit), then X20b–c, X20d once the GPU is free; X20e needs X20a's sympy check.** It opens as a thread with a design page (design-X20, not yet written: an exit condition, a unit budget, a calibration gate on a planted rotation and a planted null) before any output.
@@ -41,7 +41,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 **Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X1, X1b, X1c\*, X1d\*, X1e\*, X1f, X2, X3, X3b, X3c, X3d, X3e, X3h, X3i\*, X3j\*, X3k\*, X3r, X3q, X3p, X3o, X3n, X3m, X3l, X3s\*, X3t\*, X3g, X3f, X4, X5, X5b, X5c, X5d, X19a, X19a′, X19a″, X19a‴\*, X19a⁗, X19b, X19c\*, X19f, X19g, X19g′, X19g″, X19g‴, X19h, X19h′, X19h order, X19h″\*, X20a, X20b, X20c, X20d, X20e, X20f\*, X20g.
 
 Still open from those (all yours to open; X19c′ is Blocked 258 in STATE):
-- X19a‴: how far the data's span reaches (PCs 11–50; X19c read k = 10 and 50 behind a refused gate).
+- ~~X19a‴: how far the data's span reaches~~ **answered by X19a⁗ (12-19: past PC 50, fading)**; the line was stale (12-24).
 - X19h″: the other variants its row listed (a turn-sized edit on IOI; a head set by the ablation criterion; seed 1).
 - X20f: a causal key-read ablation.
 
@@ -111,7 +111,7 @@ and stay in `STATE.md`.*
   line must find X in this file or the ROADMAP.) *Surveyed 2026-12-17: 183 "carried to" pointers in status and handoff
   files, with free-form targets (a unit, a phase, "the user", a section, "the close-out"); a rule would mostly misfire
   until pointers take a fixed form (e.g. "carried to EXTENDED_STATE X19a‴"). Not built; the form is a convention choice.*
-- **The IOI floor and the OV turn share a window** (scan 2026-12-19, `lit-X19p.md` X19g″ addendum): Dahiya and Blondin
+- **Done 2026-12-19 (X19h: same window; X19h′: flipping the copying heads reads inside the nulls); noted 12-24.** **The IOI floor and the OV turn share a window** (scan 2026-12-19, `lit-X19p.md` X19g″ addendum): Dahiya and Blondin
   (arXiv 2610.04119) put 410M's below-chance IOI floor at step 2000, with copying heads leading and the suppressor
   `L12H12` engaging by 3000; the OV turn's floor is 1000–2000. Whether the repulsive turn and their copying-before-
   suppression imbalance are one event: untested. Cost: their IOI set on our checkpoints plus C10 U1's E2 per head,

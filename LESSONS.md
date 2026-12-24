@@ -37,6 +37,11 @@ sentence.** Update this table when an instance is added.
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- 2026-12-24, twice in one day (and C9 that morning): **options put to the user from queue lines, not from the status
+  files.** A batch question offered "how far the span reaches" (read by X19a⁗ on 12-19, under a different ID) and "IOI
+  floor vs OV turn" (X19h, X19h′, 12-19), and the user picked both. Rule: **before an option is offered, grep the status
+  file's "on one page" headings for its subject, not for its row ID.** Third instance today; no code yet: a queue line
+  and the page that answers it share no key a lint could join on.
 **What happens.** A handoff says "X is open / green / doesn't exist", the
 world moves, nobody updates the line, and the next session acts on it.
 
