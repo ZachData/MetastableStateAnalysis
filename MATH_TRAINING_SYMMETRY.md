@@ -1218,7 +1218,9 @@ weight is read)
 description from weights. Budget: 1 unit. Exit: the reading, or a failed gate.
 
 **Inputs.** `pythia-70m` and `pythia-410m`, seed 0, at the checkpoints cached for both: 16, 32, 64, 128, 256, 512, 1000,
-2000, 4000, 16000, 64000, 143000. §8.3's clock (τ₁, τ₂ under NeoX's schedule, λ 0.1).
+2000, 4000, 16000, 143000. §8.3's clock (τ₁, τ₂ under NeoX's schedule, λ 0.1).
+(**Amended once**: 64000 was listed and 410m has no such checkpoint; the run stopped on it after writing 70m's record,
+which had not been opened. Dropped for both.)
 
 **Statistic**, per matrix per interval (a, b] (`tools/ts_displacement.py`): D = W_b − e^{−λΔτ₁} W_a,
 q² = mean(D²)/Δτ₂, read as **ρ̂**, the consistent-sign share that gives the same q² when the same Adam (0.9, 0.95) runs
