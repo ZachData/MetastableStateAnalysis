@@ -1242,3 +1242,41 @@ are the gate.
 
 **Lean (placed by Claude, before any weight is read):** "precedes the break": 70m 0.6, 410m 0.6. MLP matrices change
 over no later than attention's in the median: 0.5.
+
+### 15.1 What it found (2026-12-24; one run, CPU ≈ 5 min; closed at its exit)
+
+Records `data/ts/disp/pythia-70m.json` (`b50952681134`), `pythia-410m.json` (`763f9e1123e2`), code `490554fe5bcb`;
+reading `d19196ca84d0`. **Gate passes on both schedules** (rerun on the amended grid).
+
+**Both models read "precedes the break":** no layer matrix (0 of 24 on 70m, 0 of 96 on 410m) is still coherent after
+512. Matrices by the interval that first reads not coherent (its upper end):
+
+| | QKV | attention-out | MLP-in | MLP-out |
+|---|---|---|---|---|
+| 70m (6 each) | 256: 6 | 64: 2, 128: 3, 256: 1 | 256: 6 | 128: 1, 256: 5 |
+| 410m (24 each) | 128: 24 | 64: 23, 128: 1 | 64: 1, 128: 23 | 64: 24 |
+
+| median over the family | 16–32 | 32–64 | 64–128 | 128–256 | 256–512 | 512–1000 | 1000–2000 | 2000–4000 | 4000–16000 | 16000–143000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 70m ρ̂ | 0.71 | 0.39 | 0.30 | 0.06 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 410m ρ̂ | 0.42 | 0.25 | 0.08 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 70m q² over the null's | 13.4 | 7.0 | 7.3 | 1.5 | 0.56 | 0.42 | 0.29 | 0.21 | 0.33 | 0.87 |
+| 410m q² over the null's | 5.1 | 3.4 | 1.5 | 0.47 | 0.40 | 0.44 | 0.41 | 0.43 | 0.52 | 0.65 |
+
+- **The dates do not rest on the noise model** (post hoc, beside). rms(D)/Δτ₁ bounds the coherent share from above
+  whatever the noise is; read by it at the same 0.25, every matrix has changed over by 256 on both models (70m 128: 6,
+  256: 18; 410m 64: 24, 128: 71, 256: 1). ρ̂ at cuts 0.1 and 0.5 also ends every matrix by 512.
+- **After the changeover the motion is less than a free random walk** (q² 0.2–0.6 of the null through 16000 on 70m, to
+  143000 the same order on 410m). So "diffusive" (8.3's word) overstates it: increments are partly pulled back, or
+  Adam's second moment is larger than the interval's own gradient noise. Not separated.
+- **Order.** On 410m the two output matrices (attention-out, MLP-out) change over first (by 64) and the two input ones
+  one interval later (by 128); 70m shows no such split in the MLP.
+- **Leans.** "precedes the break" (0.6, 0.6): held on both. "MLP no later than attention in the median" (0.5): held
+  (70m 256 = 256; 410m 64 against 128).
+
+**Not established.** Nothing before step 16 (fp16). One seed a model. ρ̂ is an rms over a matrix: a small set of
+coherent coordinates or a low-rank coherent part can hide under it (8.3's rank-one share is 0.03–0.11 at 256). No
+forward pass: that the coherent phase ends before 512 says nothing about what the break or induction are made of.
+
+**Re-run:** `python -m tools.ts_displacement gate` / `run` / `read` (CPU, minutes); tests
+`tests/test_ts_displacement.py`.
