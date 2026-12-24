@@ -1210,3 +1210,33 @@ Adam at other rates or with decay.
 
 **Re-run:** `python -m tools.ts_q9_toy run` (resumes per run) then `… read`; tests `tests/test_ts_q9_toy.py`,
 `tools/math_checks/q9_toy_speedup.py`.
+
+## 15. Unit 4: when does each matrix stop moving coherently? (design, 2026-12-24; written and pushed before any
+weight is read)
+
+§8.6 unit 4, the one unit of that table never run; X16 is the user's pick. Frozen by Claude, delegated. Tier 1,
+description from weights. Budget: 1 unit. Exit: the reading, or a failed gate.
+
+**Inputs.** `pythia-70m` and `pythia-410m`, seed 0, at the checkpoints cached for both: 16, 32, 64, 128, 256, 512, 1000,
+2000, 4000, 16000, 64000, 143000. §8.3's clock (τ₁, τ₂ under NeoX's schedule, λ 0.1).
+
+**Statistic**, per matrix per interval (a, b] (`tools/ts_displacement.py`): D = W_b − e^{−λΔτ₁} W_a,
+q² = mean(D²)/Δτ₂, read as **ρ̂**, the consistent-sign share that gives the same q² when the same Adam (0.9, 0.95) runs
+a planted ρ under the model's schedule over the same intervals. An interval is coherent if ρ̂ ≥ 0.25 (placed: a
+quarter of full speed; 0.1 and 0.5 beside). A matrix's **changeover** is its first interval that is not.
+
+**Family and words.** Every layer's QKV, attention-out, MLP-in and MLP-out weights (24 on 70m, 96 on 410m); the two
+embeddings beside (their rare rows get sparse gradients, which the calibration does not model). Per model: **"precedes
+the break"** if every family matrix's changeover interval ends at or before 512; else "does not precede the break for
+N of M", with the list.
+
+**Gate** (run before any weight; `run` refuses if it fails): on a seed the calibration did not use, ρ = 0 is dated
+(16, 32]; ρ = 0.5 until step 128 then 0 is dated (128, 256]; ρ = 0.5 and ρ = 0.4 are never dated; ρ = 0.1 is dated
+(16, 32]. **Passes on both schedules** (2026-12-24, before this was pushed): planted 0.5, 0.4 and 0.1 read back within
+0.03 at every interval, the null reads 0.
+
+`tools.design_preflight` not run: the statistic is read against its own calibration, and the planted nulls and effects
+are the gate.
+
+**Lean (placed by Claude, before any weight is read):** "precedes the break": 70m 0.6, 410m 0.6. MLP matrices change
+over no later than attention's in the median: 0.5.
