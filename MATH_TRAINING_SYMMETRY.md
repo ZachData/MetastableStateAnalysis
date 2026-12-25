@@ -181,8 +181,9 @@ readings were chosen while looking at the numbers.**
 | Q6 | **solved for trace and spectral invariants** (D1, D2) | every such invariant of a head is a function of k × k Gaussian matrices; spread of the symmetric fraction and the share of real eigenvalues in closed form |
 | Q7 | **three candidates measured** (8.4) | quantities plain SGD conserves exactly and Adam does not: the unembedding's vocabulary mean, the writers' component along **1**, the key bias |
 | Q8 | **described from weights, not derived** (8.3); **derived in 9.3** | the first updates are near Adam's top speed and partly rank one (26–76 % by matrix at step 16) until about step 32–64; what the direction is was not derived |
-| Q9 | D5 only | imbalance sets the speed of a product under gradient flow (not under sign steps); the softmax toy is not done |
-| Q10, Q11 | untouched | |
+| Q9 | D5; toy done (§14, §16.2) | imbalance sets the speed of a product under gradient flow (not under sign steps) |
+| Q10 | §16.1 | closes on (M, P, Q) per head under plain descent; not on spectra; on nothing rotation-invariant under Adam |
+| Q11 | untouched | |
 
 ### 8.2 Pythia's symmetries (Q1). Dimensions for 410m; "null" = the gradient vanishes along it
 
@@ -1290,3 +1291,44 @@ forward pass: that the coherent phase ends before 512 says nothing about what th
 
 **Re-run:** `python -m tools.ts_displacement gate` / `run` / `read` (CPU, minutes); tests
 `tests/test_ts_displacement.py`.
+
+## 16. Q10 for one head, and Q9's rank half (2026-12-24; on paper and from stored records, no new run)
+
+The user's 12-24 pick "X16 analytic questions". Tier 1. The Q10 statement is elementary (chain rule and invariant
+theory); no literature search was run for it, so treat it as known. Check: `tools/math_checks/q10_closure.py`.
+
+### 16.1 What a head's training equation closes on
+
+One head, `M = O V` (`O = W_O` d×d_h, `V = W_V` d_h×d), `G = ∇L(M)`, everything else fixed. Gradient flow on the
+factors gives, with `P = O Oᵀ` and `Q = Vᵀ V`:
+
+`dM = −(G Q + P G)`,  `dP = −(G Mᵀ + M Gᵀ)`,  `dQ = −(Gᵀ M + Mᵀ G)`.
+
+| claim | why |
+|---|---|
+| **It closes on (M, P, Q)** | the three right-hand sides use nothing else; and (M, P, Q) are the inner products of O's rows and V's columns in ℝ^{d_h}, which by the first fundamental theorem for O(d_h) are all the invariants of (O, V) → (O R, Rᵀ V) |
+| **It does not close on M** | P and Q carry the imbalance, fixed only by the init (F1): §14's rescaled toy has the same M at step 0 and a different onset |
+| **The spectrum of M closes (balanced factors) only for a spectral loss** | balanced, `dσ_i = −2σ_i ∂_i L(U diag σ Vᵀ)`. If that depends on σ alone for every frame (U, V), integrating from M = 0 gives `L(U Σ Vᵀ) = f(σ)`; and conversely. A next-token loss reads M through the embeddings, which fix a frame |
+| **Under sign or Adam steps it closes on nothing rotation-invariant** | the step is per coordinate, so (O, V) and (O R, Rᵀ V), the same function, move to different M; weight decay alone does commute |
+
+**Q10's answer.** Small η and plain descent: the training-time equation is closed on each head's **(M, P, Q)**, jointly
+with every other head and the embeddings, not on spectra. Under Pythia's AdamW: not on any set of rotation invariants;
+the state is the weights. "Many heads" does not help by itself: a mean-field limit closes on the distribution over heads
+of the same per-head state (2608.25055's ρ_s), not on a few numbers. **Not established:** any full-network statement;
+what a mean-field limit does to P and Q when d_h is small; anything quantitative.
+
+### 16.2 Q9's second half: the toy's OV rank at onset (post hoc, from unit 3's records)
+
+Input: the 50 runs of `data/ts/q9/2026-12-24/`; stable rank `‖M‖_F²/‖M‖₂²` of each of the 8 heads every 25 steps. No
+rule was fixed before looking.
+
+| | SGD (25 runs) | Adam (25 runs) |
+|---|---|---|
+| mean stable rank, init → onset | 6.0–6.1 → 3.2–3.8 | 6.0–6.1 → 2.9–3.4 |
+| the largest one-check change of any head, step minus onset | −100 to +300 | −850 to −200 |
+| largest rise of the 8-head mean in one check | 0.10–0.45 | 0.10–0.22 |
+
+- **Rank does not grow in steps here: it falls**, from a random matrix's value. The toy's init (σ 0.05) is not the
+  small-init regime the saddle-to-saddle picture assumes, and neither is Pythia's (unit 1's E4 found no step there).
+- Under SGD each run's sharpest single-head move sits near onset; under Adam it comes well before. One toy; stable
+  rank is a ratio and jumps when the top direction changes; the induction head is not singled out in the records.
