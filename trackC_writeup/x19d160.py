@@ -240,6 +240,9 @@ def check(a) -> int:
     if not p0.exists():
         ct.save_ckpt(model, p0)
     saved = {k: v.astype(np.float32) for k, v in load_file(str(p0 / "model.safetensors")).items()}
+    stale = [k for k, v in saved.items() if k not in ours or not np.array_equal(v, ours[k])]
+    if stale:                                             # a checkpoint kept from an earlier check is not this build
+        raise SystemExit(f"refusing: {p0} is not this build's step 0 ({len(stale)} tensors); move it aside")
     released = {}
     for s in (0, *H3_STEPS):
         m = build("cpu", step=s)

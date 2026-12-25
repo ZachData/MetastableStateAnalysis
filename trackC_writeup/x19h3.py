@@ -303,8 +303,11 @@ def _sel(out: Path, seed: int) -> Dict:
     return r
 
 
+CODE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]      # at import: an edit during a run cannot restamp it
+
+
 def code_sha() -> str:
-    return hashlib.sha256((REPO / "trackC_writeup/x19h3.py").read_bytes()).hexdigest()[:12]
+    return CODE
 
 
 def cmd_select(out: Path) -> None:
@@ -343,26 +346,47 @@ def cmd_run(out: Path) -> None:
                               "z": rec["configs"]["z"]["delta"], "s": round(time.time() - t0)}), flush=True)
 
 
-def cmd_gate(out: Path) -> int:
+def seeds_read(out: Path) -> Tuple[int, ...]:
+    """Gate 3: seed 1 is read only if seed 0's set finds the paper's heads."""
+    return SEEDS if len(_sel(out, 0)["overlap_paper"]) >= OVERLAP_BAR else (0,)
+
+
+def failures(out: Path) -> List[str]:
+    """Every expected step record that is missing, from other code, short, or with a failed known answer."""
     bad = []
-    n0 = len(_sel(out, 0)["overlap_paper"])
-    if n0 < OVERLAP_BAR:
-        bad.append(f"gate 3: seed 0 shares {n0} of the paper's 17")
-    for f in sorted(out.glob("s*_step*.json")):
-        r = json.loads(f.read_text())
-        bad += [f"{f.name}: {k}" for k, v in r["known"].items() if not v.get("pass", True)]
-        if len(r["configs"]) != 2 + 4 * N_DRAW:
-            bad.append(f"{f.name}: {len(r['configs'])} configs")
-    print(json.dumps({"overlap_seed0": n0, "failures": bad}, indent=1))
+    for seed in seeds_read(out):
+        for step in STEPS:
+            f = out / f"s{seed}_step{step}.json"
+            if not f.exists():
+                bad.append(f"{f.name}: missing")
+                continue
+            r = json.loads(f.read_text())
+            if r.get("code") != code_sha():
+                bad.append(f"{f.name}: other code")
+            want = {"arm", "z", "readback", "wiring"} | ({"x19h"} if seed == 0 else set())
+            bad += [f"{f.name}: {k} not recorded" for k in sorted(want - set(r["known"]))]
+            bad += [f"{f.name}: {k}" for k, v in sorted(r["known"].items()) if not v.get("pass")]
+            if len(r["configs"]) != 2 + 4 * N_DRAW:
+                bad.append(f"{f.name}: {len(r['configs'])} configs")
+    return bad
+
+
+def cmd_gate(out: Path) -> int:
+    bad = failures(out)
+    print(json.dumps({"overlap_seed0": len(_sel(out, 0)["overlap_paper"]), "seeds_read": seeds_read(out),
+                      "failures": bad}, indent=1))
     return 1 if bad else 0
 
 
 def cmd_read(out: Path) -> Dict:
+    bad = failures(out)
+    if bad:
+        raise X19h3Error(f"refusing to read: {bad}")
     res = {"code": code_sha(), "overlap_seed0": len(_sel(out, 0)["overlap_paper"]), "seeds": {}}
     for seed in SEEDS:
         files = [out / f"s{seed}_step{s}.json" for s in STEPS]
-        if not all(f.exists() for f in files):
-            res["seeds"][str(seed)] = {"headline": "not run"}
+        if seed not in seeds_read(out):
+            res["seeds"][str(seed)] = {"headline": "not read (gate 3)"}
             continue
         acc, cells, tab = {}, {e: {} for e in EDITS}, {}
         for s, f in zip(STEPS, files):

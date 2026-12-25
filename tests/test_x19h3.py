@@ -31,6 +31,27 @@ def test_seed_reading_counts_only_floor_steps(acc, t, z, head):
     assert x19h3.seed_reading(acc, cells)["headline"] == head
 
 
+def test_gate_and_read_refuse_missing_or_failed_records(tmp_path):
+    import json
+
+    def put(name, rec):
+        (tmp_path / name).write_text(json.dumps(rec))
+
+    for s in x19h3.SEEDS:
+        put(f"select_s{s}.json", {"code": x19h3.code_sha(), "overlap_paper": ["a"] * x19h3.OVERLAP_BAR, "set": []})
+    assert len(x19h3.failures(tmp_path)) == 4                                     # nothing run: not a pass
+    known = {k: {"pass": True} for k in ("arm", "z", "readback", "wiring", "x19h")}
+    for s in x19h3.SEEDS:
+        for t in x19h3.STEPS:
+            put(f"s{s}_step{t}.json", {"code": x19h3.code_sha(), "known": known,
+                                      "configs": {str(i): 0 for i in range(2 + 4 * x19h3.N_DRAW)}})
+    assert x19h3.failures(tmp_path) == []
+    put("s0_step1000.json", {"code": "other", "known": {**known, "wiring": {"pass": False}}, "configs": {}})
+    assert len(x19h3.failures(tmp_path)) == 3
+    with pytest.raises(x19h3.X19h3Error):
+        x19h3.cmd_read(tmp_path)
+
+
 def test_contributions_rebuild_and_zero_check_on_a_tiny_neox():
     # needs real torch and transformers: SMOKE_REAL_DEPS=1 pytest tests/test_x19h3.py (else conftest's stubs)
     import os
