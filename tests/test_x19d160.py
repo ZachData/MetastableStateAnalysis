@@ -23,8 +23,8 @@ def test_the_schedule_is_160ms():
 
 def test_every_reading_is_reachable():
     r = lambda pi, pir: x.r1(3.0, pi, pir, 3.0, SEEDS)["label"]               # noqa: E731
-    assert r(3.02, 3.02) == "no cost beyond the noise"
-    assert r(3.20, 3.01) == "costs, and the cost is the sign's"
+    assert r(3.02, 3.02) == "no cost larger than the bar"
+    assert r(3.20, 3.01) == "costs, and more than the rotated constraint"
     assert r(3.20, 3.19) == "costs, as a constraint of that size does"
     assert r(3.05, 3.025) == "costs, not separated from the sham"
     assert r(3.05, 3.20) == "sham harder: no reading"
@@ -72,3 +72,11 @@ def test_the_sham_projects_the_rotated_core_and_the_rotations_have_det_one():
     assert info["removed_med"] > 0
     assert torch.allclose(after - before, R[0].mT @ x._negative_part(R[0] @ before), atol=1e-10)
     assert x.removal(m, R) < 1e-8
+
+
+def test_a_record_from_another_step_function_is_refused():
+    x.require_same_code({"code": x.CODE, "deps": x.DEPS}, "here")
+    for rec in ({"code": x.CODE}, {"code": x.CODE, "deps": {**x.DEPS, "c4_train": "0" * 12}},
+                {"code": "0" * 12, "deps": x.DEPS}):
+        with pytest.raises(x.X19d160Refused):
+            x.require_same_code(rec, "there")

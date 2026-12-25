@@ -30,7 +30,7 @@ import math
 import os
 import time
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Mapping, Optional, Sequence
 
 import numpy as np
 
@@ -64,6 +64,13 @@ class X19d160Refused(RuntimeError):
 
 
 CODE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]   # once, at import
+DEPS = {"c4_train": ct.code_sha(), "x19d_train": x19d.CODE}            # the step function and the projection, at import
+
+
+def require_same_code(rec: Mapping, what: str) -> None:
+    """A record or resume state must come from this file and from the same step function and projection."""
+    if rec.get("code") != CODE or rec.get("deps") != DEPS:
+        raise X19d160Refused(f"{what}: code {rec.get('code')} / {rec.get('deps')}; now {CODE} / {DEPS}")
 
 
 # ---------------------------------------------------------------- pure
@@ -92,14 +99,14 @@ def r1(a0: float, pi: float, pir: float, released0: float, seeds: Sequence[float
     if dr - d > bar:
         label = "sham harder: no reading"
     elif d <= bar:
-        label = "no cost beyond the noise"
+        label = "no cost larger than the bar"
     elif d - dr > bar:
-        label = "costs, and the cost is the sign's"
+        label = "costs, and more than the rotated constraint"
     elif dr > bar:
         label = "costs, as a constraint of that size does"
     else:
         label = "costs, not separated from the sham"
-    return {"d_pi": d, "d_pir": dr, "bar": bar, "seed_range": max(seeds) - min(seeds), "gap": abs(a0 - released0),
+    return {"d_pi": d, "d_pir": dr, "bar": bar, "d_pi_over_bar": d / bar, "seed_range": max(seeds) - min(seeds), "gap": abs(a0 - released0),
             "label": label}
 
 
@@ -262,7 +269,7 @@ def check(a) -> int:
         if s in H3_STEPS:
             local[s] = _floating(model)
     h3 = ct.h3_reading(released, local, H3_STEPS)
-    out = {"code": CODE, "c4_train": ct.code_sha(), "h1": h1, "h3": h3, "h5": h5, "losses": losses,
+    out = {"code": CODE, "deps": DEPS, "h1": h1, "h3": h3, "h5": h5, "losses": losses,
            "pass": bool(h1["pass"] and h3["pass"] and h5["pass"])}
     ct._jdump(ROOT / "check.json", out)
     print(json.dumps({k: out[k] for k in ("h3", "h5", "losses", "pass")}), flush=True)
@@ -304,9 +311,8 @@ def controls(a) -> int:
     torch, device = _torch()
     rows = ct.open_rows(ct.ROOT)
     path = ROOT / "controls.json"
-    rec = _load(path) if path.exists() else {"code": CODE, "seeds": {}, "static": {}}
-    if rec["code"] != CODE:
-        raise X19d160Refused(f"{path} was written by code {rec['code']}; not resuming")
+    rec = _load(path) if path.exists() else {"code": CODE, "deps": DEPS, "seeds": {}, "static": {}}
+    require_same_code(rec, str(path))
 
     def held(m) -> float:
         return ct.held_loss(m.eval(), rows, device)
@@ -352,11 +358,12 @@ def seed_losses(rec: dict, step: int) -> List[float]:
 
 def gate(a) -> int:
     rec = _load(ROOT / "controls.json")
-    if not (rec.get("done") and rec["code"] == CODE):
-        raise X19d160Refused("controls.json is not this code's finished record")
+    require_same_code(rec, "controls.json")
+    if not rec.get("done"):
+        raise X19d160Refused("controls.json is not finished")
     seeds = seed_losses(rec, UNTIL)
     st = rec["static"]
-    out = {"code": CODE, "null": loader_null(rec["null"], rec["seeds"][f"{UNTIL}.0"]),
+    out = {"code": CODE, "deps": DEPS, "null": loader_null(rec["null"], rec["seeds"][f"{UNTIL}.0"]),
            "effect": effect_gate(st[f"{UNTIL}.Pi"]["held"], st[f"{UNTIL}.PiR"]["held"],
                                  st[f"{UNTIL}.released"]["held"], seeds)}
     out["pass"] = bool(out["null"]["pass"] and out["effect"]["pass"])
@@ -374,8 +381,9 @@ def train(a) -> int:
     tg.refuse_if_marked(d)
     for name in ("check.json", "gate.json"):
         r = _load(ROOT / name)
-        if not (r["pass"] and r["code"] == CODE):
-            raise X19d160Refused(f"no passing {name} from this code")
+        require_same_code(r, name)
+        if not r["pass"]:
+            raise X19d160Refused(f"{name} did not pass")
     torch, device = _torch()
     model = build(device).train()
     R = rotations(model)
@@ -391,19 +399,20 @@ def train(a) -> int:
     def save_state(s: int) -> None:
         tmp = state.with_suffix(".tmp")
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "step": s, "code": CODE,
-                    "losses": losses, "rotations": R_sha}, tmp)
+                    "deps": DEPS, "losses": losses, "rotations": R_sha}, tmp)
         tmp.replace(state)
 
     if state.exists():
         st = torch.load(state, map_location=device, weights_only=False)
-        if st["code"] != CODE or st["rotations"] != R_sha:
-            raise X19d160Refused(f"resume state from code {st['code']}; now {CODE}")
+        require_same_code(st, "resume state")
+        if st["rotations"] != R_sha:
+            raise X19d160Refused("resume state drew other rotations")
         model.load_state_dict(st["model"])
         opt.load_state_dict(st["opt"])
         start, losses = int(st["step"]), list(st["losses"])
     else:
         ct._jdump(d / "meta.json", {"design": "trackC_writeup/design-X19d.md", "arm": arm, "code": CODE,
-                                    "c4_train": ct.code_sha(), "x19d_train": x19d.CODE, "rotations": R_sha,
+                                    "deps": DEPS, "rotations": R_sha,
                                     "n_micro": N_MICRO, "until": UNTIL, "device": torch.cuda.get_device_name(0),
                                     "torch": torch.__version__})
         info = constraint(arm, model, R)
@@ -492,9 +501,11 @@ def read(a) -> int:
     ctl = _load(ROOT / "controls.json")
     probes = {arm: _load(ROOT / f"probe_{arm}.json") for arm in ARMS}
     out = {"code": CODE, "arms": {}}
+    require_same_code(ctl, "controls.json")
     for arm in ARMS:
-        if ctl["code"] != CODE or probes[arm]["code"] != CODE:
-            raise X19d160Refused("records from other code")
+        require_same_code(_load(ROOT / arm / "meta.json"), f"{arm}/meta.json")   # the arms ran the same step code
+        if probes[arm]["code"] != CODE:
+            raise X19d160Refused(f"probe_{arm}.json is from other code")
         if not (ROOT / arm / "done.json").exists() or str(UNTIL) not in probes[arm]["states"]:
             raise X19d160Refused(f"{arm} has not reached {UNTIL}")
         st = {int(k): v for k, v in probes[arm]["states"].items()}
@@ -503,6 +514,9 @@ def read(a) -> int:
         out["arms"][arm] = {"held": {str(s): st[s]["held"] for s in CONTROL_STEPS},
                             "onset": x13f.formed({s: v["ind"] for s, v in st.items()}, IND_BAR),
                             "share_med": share[UNTIL]}
+        removed = [r["removed_med"] for r in lines if r.get("step", 0) > 100 and "removed_med" in r]
+        if removed:                                       # R3: how much the constraint still removes per update
+            out["arms"][arm]["removed_med_after_100"] = float(np.median(removed))
     A = out["arms"]
     rel0 = ctl["static"][f"{UNTIL}.released"]["held"]
     h4 = abs(A["A0"]["held"]["1000"] - ctl["seeds"]["1000.0"]) / ctl["seeds"]["1000.0"]

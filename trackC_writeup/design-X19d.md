@@ -236,8 +236,8 @@ the range of released seeds 0–9 at 2000 and |L_A0 − L_released seed 0|.
 | in this order | label |
 |---|---|
 | D_R − D > B | sham harder: no reading |
-| D ≤ B | no cost beyond the noise |
-| D − D_R > B | costs, and the cost is the sign's |
+| D ≤ B | no cost larger than the bar (amended below) |
+| D − D_R > B | costs, and more than the rotated constraint (amended below) |
 | D_R > B | costs, as a constraint of that size does |
 | otherwise | costs, not separated from the sham |
 
@@ -264,6 +264,18 @@ cost": 0.3; "the sign's": 0.35; "as a constraint of that size": 0.2; other: 0.15
 **Not established by this design.** One seed, one data order. The constraint is basis-dependent: a head can turn V's basis.
 The sham is matched in size at the init only, and it leaves some but not all sign patterns open (a negative real
 eigenvalue needs directions R turns by ≥ 90°).
+
+### Amendment, 12-24 19:15, before any 160m output (`/challenge-pr` on #494, comment 8051782849)
+
+| finding | what changes |
+|---|---|
+| **The rotated sham does not constrain the repulsive sign** (checked: `C = ±I` on R's invariant planes satisfies `sym(RC) ⪰ 0` with about half its eigenvalues −1). Sign is basis-invariant; a rotated cone is partly absorbed by the head's basis | the label "costs, and the cost is the sign's" becomes **"costs, and more than the rotated constraint"**. It does **not** attribute the cost to the sign. R0 and "as a constraint of that size does" stand. The per-update removed share of `Pi` and `PiR` after step 100 is printed beside (R3): the sizes are matched at step 0 only |
+| The bar (released seeds' range) may be far wider than a sign's cost (on 70m's numbers the rule reads no cost) | the rule stands; its label reads **"no cost larger than the bar"**, and D / bar and A0's own gap are printed. A second A0 as the noise term would be about two more GPU-days and is not added |
+| The runner did not compare the hashes of `c4_train` and `x19d_train` it recorded | every record and resume state carries both; a start, a resume and the read refuse on a difference |
+
+**Open for the user, before `PiR` starts (it runs third, ≈ 2 days after `A0`):** keep it as is (a congruent constraint
+that allows repulsion), replace it with a rank cap (basis-invariant and sign-free, but not matched in severity), or drop
+it for a second `A0`. A replacement goes in its own module; `x19d160.py` is not edited once an arm has started.
 
 ## Not established by design
 
