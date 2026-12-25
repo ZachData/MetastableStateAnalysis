@@ -298,3 +298,109 @@ plant B at dose 1 turns 0.79–1.00 of the open units wherever any are open, and
 most 0.017. So per transition the positive control is either always seen or never, and on a
 turnable transition the gate reduces to "≥ 20 units open" and the null. It does not say whether a
 drop the size of the real rise would have been seen.
+
+## Amended 2026-12-17, post hoc (Blocked 234 (b), 235 (b), 236 (c), the user's; written before S4′ U3)
+
+Post hoc: each change below was chosen after seeing Tu4's U2 runs (`status-S.md`). Decisions verbatim in
+`docs/state_log.md` "Decided 2026-12-17 09:33"; written here after #487's review (finding 3), so a U3 session reads
+them in the design.
+
+- **Induction's "no rise" floor (234 (b)).** Induction's date (the prefix-matching score, Q5′ and Qc′) reads "no
+  rise" if P_ind < **2 × the fresh inits' largest head** on that score (≈ 0.011 on Tu4; Q5′'s other clause), not
+  0.1. The transitions' drop-rate floor (Q1′, "P < 0.1") is unchanged. **Every reading is reported under both
+  floors**: the new floor's is the reading, and 0.1's sits beside it (the user's 12-17, on #487's review). On the U2 runs the
+  new floor turns plain s0 (0.066), random s0 (0.072) and random s1 (0.068) into rises; Hapax (0.0066–0.0069)
+  stays "no rise", so Q2′'s precondition is unchanged.
+- **Stability on each arm's own objective (235 (b)).** A run is stable or not on its own training objective: Hapax
+  on its kept targets, plain and the random mask on plain held-out loss. On U2, Hapax s0 is unstable (7.1 %) and s1
+  stable (2.4 %); s2 is not yet read on its own objective (`s4p_u2_heldout.py --all`, CPU minutes), and U3 reads it
+  first.
+- **Q2′ as description on the read rises (236 (c)).** The frozen rule's reading, "not asked" on every transition,
+  stays on the record. Beside it, Q2′'s comparison is described on the rises that were read. A run with "no rise" is
+  reported both ways, side by side: as **missing** (the pair dropped) and as **censored later than all** (placed
+  after every read rise). Nothing here is a registered or frozen reading.
+
+## Amended 2026-12-18 06:35, post hoc twice (Blocked 245 (b), the user's): U3b, the gate's positional plant sharpened
+
+**Why.** U3's gate refused on all three seeds because plant (i), a head scored by its positional part P alone, never
+forms a B7 partner: P's softmax rows top out at 0.13–0.25 (B7 condenses a row above 0.5), so the plant has no kept pairs
+to type (`status-S.md` "S4′ unit 3"). Post hoc twice: after U3's gate refusal, and after U3's QUICK check and tables
+printed every class "content". Spent from S4′'s reserve unit, on the user's record (245 (b)).
+
+**The change (plant (i) only).** The planted head's score is τ · P / √e instead of P / √e. Plant (ii), the bars
+(cover 0.95, main 0.5), MIN_SEP 50, the planted layers 1–3, the items, B7 and B7′'s sink rule are unchanged; plant (ii)'s
+checks are U3's, read from its `gate.json` (same code, `501366e68a7d`). **τ is fixed per planted head from the weights
+alone**, before any planted pass: P depends on positions only (math check fact 3), so τ cannot see the data. τ is the
+smallest of 1, 2, 4, …, 4096 at which the median over rows i = 16 … n − 1 (B7's ROW_FROM) of the row's top softmax
+weight of τ · P_i,≤i / √e is ≥ **0.8** (placed: well clear of B7's 0.5, so the plant condenses on most rows), with n the
+run's longest item. A head that does not reach 0.8 at 4096 is "not condensable" and not evaluable. The argmax of a row,
+which types the table, does not depend on τ > 0, so the plant still asks the frozen question: does the pipeline type a
+head that is positional by construction as "position only or both".
+
+**What it can and cannot say.** If every seed's sharpened plant passes, U3's tables (already seen: every class
+"content" on every seed and step) become Qc′'s reading, with this amendment and both post hoc steps named beside it. A
+sharp positional head may send most rows to one key (position 0 or self) and trip B7′'s sink rule; then it has no pairs
+and the gate refuses again, which is the recorded answer. **Known answers:** K2 (the planted pattern equals softmax of
+τ · P / √e, 1e-12) and the τ rule's own check (the recorded median top at the chosen τ ≥ 0.8, at τ / 2 < 0.8).
+Code `trackS_subspace/s4p_u3b.py` (imports `s4p_u3.py` unchanged); output `Mets_hdd_storage/s4p/u3/2026-12-18/<run>/gate_tau.json`.
+
+**Lean (before output).** The sharpened plant passes on all three seeds 60 %; refuses on sinks 25 %; refuses on the
+bars 15 %.
+
+**Preflight (argued, not run).** No `tools.design_preflight` report: the gate has no null band. Its effect side is the
+plant itself, and τ is set so that the plant cannot be invisible for flatness, the failure U3 met. What is not
+covered is the sink rule (above); it is reported per head.
+
+**Note 07:00 (2026-12-18, after U3b's output; `/challenge-pr` round 2 on #488, finding 1).** The Qc′ gate, as frozen
+on 12-10 and kept here, cannot fail once a plant is evaluable: a planted head's kept partner is its own score's argmax,
+so a P plant has no content-only pairs and a C plant no position-only pairs (35 of 35 scored P plants, cover and share
+1.0). The gate tests that the pipeline finds partners, not that the table separates position from content. Blocked 247.
+
+## U3c, proposed 2026-12-18 08:07 (Blocked 247 (c), the user's: "a graded plant, new unit"; not frozen)
+
+**A graded plant cannot fail either, so it is not proposed as asked.** The table types a kept partner k′ by whether
+argmax P and argmax C equal it. A planted head scored by P + c·C has partner argmax(P + c·C), so its table is a
+deterministic function of the same two argmaxes: as c grows, f_P falls from 1 to 0 by construction, and no setting of c
+can make the gate disagree with the plant. Like the pure plants, it would check the code (no swapped labels, a sound
+causal mask and sink rule), which the pure plants already do.
+
+**What can fail, and answers the open confound** (`/challenge-pr` round 2, finding 3: "content" is the residual-stream
+term, which may carry earlier heads' positional choices). On this attention-only toy the next head's key-side input is
+h_j = LN(x_j), with x_j = the token's embedding e_j plus the earlier attention layers' writes a_j. Split the content
+term on the key side by source, C_ij = h_i M (s_j e_j)ᵀ + h_i M (s_j a_j)ᵀ (s_j the LN scale, centring folded in; LN's
+bias β gives a row-constant part, which no argmax sees; an exact identity checked to 1e-10): **C_emb** (token identity) and **C_wr** (what earlier heads wrote). For each kept
+pair the content picks of U3's table are re-typed by which part's argmax picks k′.
+
+| decision | options | recommend |
+|---|---|---|
+| U3c | (a) none: record Qc′ as described (247 (a)); (b) **the source split** above, as description on U3's steps and seeds (≈ 15 GPU-min; a planted check that can fail: a head scored by C_emb alone must read "embedding" on ≥ 0.95, and one scored by C_wr alone must read "written" on ≥ 0.95, **and on unplanted heads the two parts must disagree on ≥ 10 % of content pairs**, or the split cannot separate them and refuses); (c) the graded plant as asked (a code check only) | **(b)** |
+
+If (b): "previous-token pairs picked by content" splits into "by token identity" and "by what an earlier head wrote", and
+the second is where an earlier head's positional choice would sit.
+
+**Frozen 2026-12-18 09:13 by the user (Blocked 249 (b), "Source split of C", in session).** Fixed before any U3c
+output, at 09:15; nothing below changes what (b) computes:
+
+- *Correction to the proposal's table.* A head scored by C_emb alone has its partner at argmax C_emb by construction,
+  so "reads embedding on ≥ 0.95" **cannot fail either** (the 247 / 249 argument). The plants run as a **code check**
+  (labels not swapped, the split wired to the right head): every head of layers 1–3, both kinds, seed 0's last step;
+  a planted head with ≥ 50 kept pairs must have its own part pick k on ≥ 0.95 of them, and an evaluable failure
+  refuses (a bug). **The check that can fail is the disagreement rule** (below).
+- *Split.* h = LN(x), x = e + a (e the token's embedding row, a = x − e every earlier layer's write, b_O included):
+  h = w⊙(e − ē)/σ + w⊙(a − ā)/σ + β, σ the full stream's. C_emb_ij = h_i M h_E,jᵀ + u·h_E,j, C_wr likewise with h_W
+  (u = W_K b_Q); C − C_emb − C_wr is constant along each row (**K3**: its spread along j ≤ 1e-9 × C's scale, every
+  item, head and step, else refuse).
+- *Pairs.* U3's kept pairs (entering heads, h*, sinks, rows), unchanged; **K4**: the pass reproduces U3's recorded
+  per-item P/C table at every step exactly, else refuse. Typed: the pairs whose C picks k (U3's con_only + both),
+  by whether C_emb's and C_wr's argmaxes (U3's allowed keys) equal k: emb_only, wr_only, both, neither.
+- *Reading* per class (self, prev, other), pooled over layer pairs, per step, U3's machinery: f_W = wr_only /
+  (emb_only + wr_only), delete-one-item jackknife; **"written"** if the interval's lower edge > 0.8, **"embedding"** if
+  its upper edge < 0.2, "mixed" otherwise; "not separable" under U3's rules (< 50 separable, both > ½).
+- *Disagreement rule (can refuse).* Per run and step, pooled over classes and layer pairs: (emb_only + wr_only) ≥ 0.10
+  of the content pairs, else every class at that step reads **"not separable by source"**.
+- *Where.* Tu4 plain s0 (the reading), s1 and s2 beside, at U3's amended-floor steps (`steps.json`), U3's 64 val
+  items. Description, tier 1; Qc′ stays description (247). GPU, float64, alone on the card (LESSONS 3).
+- *Lean, before output:* self "embedding" (55 %); prev "written" (50 %); other "mixed" (45 %); the disagreement rule
+  passes at every step (70 %).
+- *Preflight* (`design_preflight`, argued): the instrument is U3's (tested, recorded); the new parts are the split
+  (K3, an identity) and the typing (pure tests on planted matrices), and K4 ties the pass to U3's records.

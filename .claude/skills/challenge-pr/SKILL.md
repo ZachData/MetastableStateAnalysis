@@ -117,7 +117,8 @@ the reasoning behind each finding, not only the conclusion: the user reads
 these to learn the trade-offs.
 
 **Do not** edit or create files, push, approve, request changes or merge.
-Your only write is the one comment. The tool list above enforces most of this
-(no `Edit`, no `Write`, only read-only `git`/`gh` subcommands plus
-`gh pr comment`). Any other command asks the user for approval first; do not
-ask for one that writes. Return the comment's URL and the verdict line.
+Your only write is the one comment. `Edit` and `NotebookEdit` are disallowed;
+`Write` is not, so do not use it on anything in the repository. The read-only
+`git`/`gh` subcommands above and `gh pr comment` are pre-approved; any other
+command asks the user first, and do not ask for one that writes. Return the
+comment's URL and the verdict line.

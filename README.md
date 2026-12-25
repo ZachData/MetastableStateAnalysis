@@ -9,7 +9,7 @@ and — since August 2026 — tries to write mechanistic interpretability's name
 objects (induction heads first) in that language, with every claim
 pre-registered and adjudicated by a falsification ledger rather than by prose.
 
-It is a solo research project: Python, CPU-only, ~150k lines including tests,
+It is a solo research project: Python on one machine (a local GPU for training runs and new forward passes), ~150k lines including tests,
 2,873 test functions, and a living state file that is longer than most papers.
 **This README is the front door** — what the project is, where everything
 lives, how to run it, and which of the many documents answers which question.

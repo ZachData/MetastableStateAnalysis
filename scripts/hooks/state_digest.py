@@ -18,6 +18,7 @@ with a last line saying so. Otherwise the digest:
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 
@@ -26,7 +27,7 @@ BUDGET = 9_500                      # characters, under the 10,000 cap with room
 _NUM = r"(?:\*\*)?\d+\.(?:\*\*)? "
 _ITEM = re.compile(rf"(?m)(?:^|(?<= · ))(?={_NUM})")
 _DONE = re.compile(rf"^{_NUM}\*\((?:Decided|Closed|Cleared)\b")
-FULL = "`git show origin/main:STATE.md`"
+FULL = f"`git show {os.environ.get('STATE_REF', 'origin/main')}:STATE.md`"
 
 
 def open_items(body: str) -> tuple[list[str], int]:

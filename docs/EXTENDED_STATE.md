@@ -19,7 +19,7 @@ decisions that are waiting on the user and no longer need to sit in `STATE.md`'s
 **Promotion.** An item moves up to `STATE.md`'s "Next" when it will start within about a week, and its row here
 becomes a pointer ("in STATE"). When a unit closes, its Parked items come back here, one row each, with the
 three things `CLAUDE.md` asks (why, cost, which decision it could change). An item leaves STATE for here when
-it stops being this week's.
+it stops being this week's. **A closed row leaves in the commit that closes it** (verbatim to `docs/state_log.md`; its ID joins the section's closed list).
 
 **Row shape.** `ID` · what · the decision it could change · cost · blocked on · where the detail is. A row that
 cannot say which decision it could change is a note, and goes in §6.
@@ -29,59 +29,46 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 ## 1 · Next, once something frees up (candidates for STATE's "Next")
 
-**Order.** X4 and X5 come first once their Blocked decisions (234, 233) are made, as STATE's "Next" says; X2 and X3 are what can start without a decision, so they run while those wait.
+**X19 · Why the OV turn happens** (the user's question, 2026-12-15 evening: "why are these negative eigenvalues being implemented, and what is the optimizer trying to do?"). Lead hypothesis H1, "subtracting the context", and its rivals: §6 below. Order: X19a first (CPU, files on disk); X19b when the GPU is free; X19c after U4's read; X19d and X19e are larger and the user's to open. Each row is tier 1 until X19e registers something. **Thread closed at its 5-unit budget 2026-12-16** (`status-C.md` "X19 on one page"); the open rows below need the user to open a unit or a budget.
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
-| X1 | **Done 2026-12-13: C8′ (s3f)** "graded" (items only; one foreign state; the loss overshoot stays ≈ 0.9 of E's): a foreign state of A0's own age lets 0.19 of E's excess through (XA's 0.09) | | | | `trackC_writeup/status-C.md` "C8′ (s3f)" |
-| X1b | **A second foreign state for (s3f)** (SEED_F 4: rebuild F256 on another order, then XF, XF0) | whether 0.19 is this state's value or typical of a matched foreign state ("any foreign state removes ≈ 80 %" is untested) | ≈ 3.4 GPU-h (1.9 rebuild + 1.5 arms) | nothing; a new design (the user's call: it extends a closed unit) | `status-C.md` "C8′ (s3f)", Parked (i) |
-| X2 | **Done 2026-12-13: C5 M1x**: "β = 1 only" on all ten seeds (k = 1 share 0.38–0.47 at β 3.5, 0.79–0.83 at β 1); break 512 on all ten at β 3.5 and 5; LN1 = raw; the centred cloud's drops are k ≥ 3 terms | | | | `trackC_writeup/status-C.md` "C5 M1x on one page" |
-| X3 | **Done 2026-12-13: C5 M1n**: raw "second order" (3 of 3 seeds), centred "beyond second order" (3 of 3) | | | | `trackC_writeup/status-C.md` "C5 M1n" |
-| X3b | **Done 2026-12-13: C5 M1l**: the centred cloud's k ≥ 3 *drop* is carried by pairs of tokens with the same id (share 1.02–1.04; null 0.02); this is a split of one cloud's drop, not of the Gaussian-matched excess (X3d reads that) | | | | `status-C.md` "C5 M1l" |
-| X3c | **Done 2026-12-13: C5 M1d**: the raw break survives one token per id (19 of 20 date readings); the centred count's date and most of its excess do not (β 1: V → 0; centred 1000 E_D 0.82–0.91 → 0.12–0.18) | | | | `status-C.md` "C5 M1d" |
-| X3d | **Done 2026-12-13: C5 M1r**: with the same-id pairs masked out of the full cloud's moments (and null) the centred excess is gone (E_D −0.04 … +0.01 at 1000) | | | | `status-C.md` "C5 M1r" |
-| X3e | **Done 2026-12-13: C5 M1e**: the dedup residual falls to 0.06–0.07 when the full cloud's centring is kept; size and position controls keep 0.80–0.91 (placed bar, no interval: "not separated" from other effects of centring) | | | | `status-C.md` "C5 M1e" |
-| X3h | **Done 2026-12-13: C5 M1t**: M1l's pair split on 70m and 160m: "repeated tokens" on every cell (same-id share 0.84–1.02 on 70m raw, 1.04–1.07 centred, 0.53 on 160m raw) | | | | `status-C.md` "C5 M1t" |
-| X3i | **Done 2026-12-13: C5 M1u**: identical tokens part, measured: the centred same-id cosine falls 1 → 0.4–0.85 in the first ≈ 6 layers, more by step 4000; farther pairs and more frequent tokens part more. **Parked:** which sublayer carries the fall (attention or MLP) | | | | `status-C.md` "C5 M1u" |
-| X3j | **Done 2026-12-13: C5 M1v**: attention starts the separation of identical tokens (0.73–0.93 at t = 6), the MLPs of layers 6–22 write 0.74–0.85 of the last pre-norm separation at steps ≤ 1000 ("both" at 4000, 143000); an accounting. **Parked:** a causal version (patch the pair's attention outputs at layers 3–5) | | | | `status-C.md` "C5 M1v" |
-| X3k | **Done 2026-12-13: C5 M1w**: a group-mean patch: forcing same-id tokens' attention outputs equal (a group mean over all members: acausal) at layers 0–5 removes 0.74–0.91 of the parting at steps 512–1000 (0.46–0.48 at 4000), at layers 0–2 only 0.07–0.28 (prefix patches); MLP outputs forced equal before layer 12 do little. **Parked → X3l (C5 M1y): the causal, windowed version** | | | | `status-C.md` "C5 M1w" |
-| X3r | **Done 2026-12-13: C5 M1ae**: the raw drops at 1000 are MLP-written (0-indexed layers 6–11 mostly); at 512 attention and MLP each ≈ the whole fall and cancel in part; the centred drops are early and attention-written; the open scan is row X3s | | | | `status-C.md` "C5 M1ae" |
-| X3q | **Done 2026-12-13: C5 M1ad**: the same-id patches remove most of the *centred* cloud's falling (summed size 0.83–0.92 at 512, placebo 0.13–0.19; the count of drops falls at 512, not at 1000 β 3.5) and not the *raw* cloud's (counts unchanged): the raw break is not carried mainly by identical tokens at the steps and windows tested; open items are rows X3s and X3t | | | | `status-C.md` "C5 M1ad" |
-| X3p | **Done 2026-12-13: C5 M1ac**: still unparted at step 256 (centred 0.986–0.990), parted at 512; "with or after the break" (F 0.065–0.088); done as X3q (C5 M1ad: M1y's patch at 512 against the energy break's drops) | | | | `status-C.md` "C5 M1ac" |
-| X3o | **Done 2026-12-13: C5 M1ab**: identical tokens do not part at init or through step 128 (centred G^24 0.987–0.993), the fall (0.82–0.85) is between 128 and 512; "mostly learned"; not X3g; parked: the onset's date (taken as X3p) | | | | `status-C.md` "C5 M1ab" |
-| X3n | **Done 2026-12-13: C5 M1aa**: eight placebo draws and the edit size; step-4000 attention placebo 0.10–0.21 (not a lucky draw), edits 1.25–1.44× the real's on half the tokens; parked: an edit-and-count-matched placebo (≈ 3 GPU-min) | | | | `status-C.md` "C5 M1aa" |
-| X3m | **Done 2026-12-13: C5 M1z**: a placebo for M1y's patch; attention windows not local at step 4000 (placebo 0.14–0.31), local at 512–1000; M [6, 24) local everywhere; parked: a placebo for M1y's other windows | | | | `status-C.md` "C5 M1z" |
-| X3l | **Done 2026-12-13: C5 M1y**: a causal windowed patch: attention differences at layers 3–5 alone are needed for 0.71–0.83 of the parting (steps 512–1000), MLP differences at layers 6–23 for 0.72–0.88; a chain; the C5 mechanism chain closes (`status-C.md` "C5 on one page"), X3g carried to the user | | | | `status-C.md` "C5 M1y" |
-| X3s | **A window scan of C5 M1y's patch on the *raw* drops, 0-indexed layers 6–23** (from C5 M1ae's Parked): do the MLPs of 0-indexed layers 6–11 cause the raw break at 1000? | whether the raw energy break (the paper's statement) is MLP-caused, which C5 M1ae only describes | ≈ 5 GPU-min | the user's: the C5 chain is closed with a written stop (`status-C.md` "C5 on one page"; `/challenge-pr` rounds 5–6) | `status-C.md` "C5 M1ae" |
-| X3t | **An edit-and-count-matched placebo for C5 M1y's step-4000 attention windows** (from C5 M1aa's Parked) | whether M1y's step-4000 attention rows are the same-id tokens' difference or collateral | ≈ 3 GPU-min | the user's: same stop | `status-C.md` "C5 M1aa" |
-| X3g | **(the user's decision; recommended before more mechanism units) A duplicate-preserving null for C5 M1n/M1l** (from `/challenge-pr` round 3): a null whose repeated ids share a latent row, and a rule for how much same-id pairs part under a generic dynamics | whether the measured parting (C5 M1u: 1 → 0.4–0.85 in six layers) is more than generic context mixing gives | a design first (a naive copy holds G = 1 and reads parting as excess by construction); ≈ 1 unit | a design | `status-C.md` "C5 M1l" |
-| X3f | **Done 2026-12-13: C5 M1s**: the chain on 160m and 70m: the centred readings carry over; 70m's raw date moves under dedup (5–6 of 10 seeds) and its raw excess (0.28–0.72) is masked to below the null; one pair-class split (C5 M1l on 70m raw) parked | | | | `status-C.md` "C5 M1s" |
-| X4 | **S4′ U3 (Qc′)** | Q5′'s induction reading under the 0.1 floor | a unit | Blocked 234 (STATE) | `trackS_*/status-S.md`; STATE |
-| X5 | **C10 U3**: undoing the heads' turn by an edit | what the turn does to copying and to the energy break | a unit, GPU | Blocked 233, the design freeze (STATE) | `trackC_writeup/design-C10.md` "U3 (proposed)" |
+| X19d | **70m pilot read 12-24, all bars pass; 160m with a sham arm opened by the user 12-24 (in STATE)** (`trackC_writeup/design-X19d.md`; ROADMAP §8 C11). **The training counterfactual**: 160m (70m's turn is shallow) trained with OV kept non-repulsive (PSD symmetric part, or a penalty on negative real eigenvalues); what the optimizer builds instead (MLP centring? embedding isotropy?), whether induction forms, the loss cost | what the turn is *for* (the goal, read off its substitute) | GPU-days; a phase-sized design | the user (a ROADMAP candidate first) | ROADMAP §8 when promoted |
+| X19e | **Predictive power off the exploration rungs**: freeze X19a–b's predictions and register them before looking at an unseen model (Pythia-1b, or another family with public checkpoints) | whether the account predicts, not only describes | a design + forward passes | the user (registry) | `claims/registry.json` when registered |
+
+**X20 · The rotational (antisymmetric) part of OV** (the user's 2026-12-17 question, added on their word: "test them whenever we're free next"). Per head M = O_h V_h = S + A, with S = (M + Mᵀ)/2 and A = (M − Mᵀ)/2. Every Track C statistic reads S. E2 classes eigenvalues by the sign of Re λ (|Im λ| is only a weight); E2_sym is S's; ρ's numerator is tr S, with A only in the norm; X19f's g = dρ is likewise; C10 U3's flip holds |Im λ| fixed. Phase 2b's one rotation test was withdrawn as a Gram-invariance identity (`p2b_imaginary/math-2b.md` §3); its §3.4 tests never ran; Phase 7 writes `rotational_channel: "absent"` (P6-R2 waits on `p7_io.rotational_channel_from_blocks`); the φ question (`p6_subspace/lit-6.md` §4.1, `p8_scale_ladder/design-8.md`) is unanswered. **Order: X20a first (CPU, weights only; it can run beside a GPU unit), then X20b–c, X20d once the GPU is free; X20e needs X20a's sympy check.** It opens as a thread with a design page (design-X20, not yet written: an exit condition, a unit budget, a calibration gate on a planted rotation and a planted null) before any output.
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X1, X1b, X1c\*, X1d\*, X1e\*, X1f, X2, X3, X3b, X3c, X3d, X3e, X3h, X3i\*, X3j\*, X3k\*, X3r, X3q, X3p, X3o, X3n, X3m, X3l, X3s\*, X3t\*, X3g, X3f, X4, X5, X5b, X5c, X5d, X19a, X19a′, X19a″, X19a‴\*, X19a⁗, X19b, X19c\*, X19f, X19g, X19g′, X19g″, X19g‴, X19h, X19h′, X19h order, X19h″\*, X20a, X20b, X20c, X20d, X20e, X20f\*, X20g.
+
+Still open from those (all yours to open; X19c′ read 12-24, refused at its gate):
+- ~~X19a‴: how far the data's span reaches~~ **answered by X19a⁗ (12-19: past PC 50, fading)**; the line was stale (12-24).
+- X19h″: a turn-sized edit on IOI (not run: an arbitrary choice). Its other two variants were X19h‴ (read 12-24: single cells at 2000; seed 1 not read, its gate 3 failed).
+- X20f: a causal key-read ablation.
 
 ## 2 · Two to four weeks out, cheapest first
 
 | ID | What | Decision it could change | Cost | Blocked on | Where |
 |---|---|---|---|---|---|
-| X6 | **(s3v) 232 (b): m against v**, 2 arms | which part of Adam's state pairs with the weights | ≈ 1.5 GPU-h | after X1; likely uninformative (v differs ≈ 4 % on the MLPs) | Blocked 232; `design-C8ps3v.md` |
-| X7 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 2 (b), the collapse's depth** (`c8p.py`, P-SCH11 "does not hold": B_K↑ has a transient with KU_min 1.095 above θ 0.648; the six other arms sort as U4's). The row was copied from ROADMAP §8 C8′'s first cell, whose text still reads "none scheduled" | | | | `trackC_writeup/status-C.md` "C8′ unit 2, (b)" (2026-11-30) |
-| X8 | **Done 2026-11-30, a stale row removed 2026-12-13: C8′ unit 1 (a), the late-overshoot control** (R_late "early", tier 1: BKL has no transient at any gated τ at 77–92 % of B_K↑'s increment; late against a little smaller not separated). Carried on as (h)–(p⁗) | | | | `trackC_writeup/status-C.md` "C8′ (a)+(b) on one page" |
-| X9 | **C8′ (c)**: where λ_P's top eigenvector lives; the settled 2–3× | | ≈ 1 GPU-h on six saved states | tier 1 at most | ROADMAP §8 C8′ (c) |
 | X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
-| X11 | **Done 2026-12-13: Library L′ (a)**: the library's lower fall against the 7 is **text, not prefix length** (−1 to 8 % of the gap at the 7's lengths); the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by ≤ 0.0044 | | | | `prompt_library/status-L.md` "L′ (a)" |
-| X11b | **Done 2026-12-13: which kinds of text carry the library's gap against the 7** (CPU, no rule): the library's prose subsets sit 0.02–0.21 below the 7, Github and DM Mathematics within ≈ 0.1; the 7 are above the library's median in 6–7 of 7 on every trajectory; no stand-in subset | | | | `prompt_library/status-L.md` "X11b" |
 | X12 | **Registry outcome column**: an `outcome` field (held / does not hold / falsifier met) and a column in `claims/EXPERIMENTS.md` | how the paper and a reader cite the 52 registered entries | small; a schema change | the user's schema decision; before the paper cites the entries | ROADMAP §5 "Registry outcome column" |
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X6e\*, X6d, X6b, X6c, X6\*, X7, X8, X9, X11, X11b.
+
+Still open from those: X6e, the sign flip on BK_3 as a window-only intervention.
 
 ## 3 · Later, unscheduled
 
 | ID | What | Where |
 |---|---|---|
-| X13 | **C8′ (d)** F⅒ continued 1000 → 2000 (≈ 7.7 h); **(e)** the (i) gate re-run on a trend-relative baseline; **(f)** what the transient does (attention against MLP split; previous-token heads' date); **(g)** (iv)'s other arms | ROADMAP §8 C8′ |
+| X13 | **(f) done 2026-12-24** (on B_P at 264 one shared vector swamps the MLP input, the unigram collapse; F's does not); parked: B_P's states 257–260 (saved, not read); **what writes the shared vector at B_P 264** and whether it is what makes that run transient (why: it swamps blocks 3–5's input; cost: states on disk, ≈ 1 h CPU to name the writer, a knock-out is a new design; could change: what the B_P transient is). **(e) done 2026-12-24** (the re-gated log rule reads "silent"; `status-C.md` "C8′ (e) on one page"). **(f)'s previous-token date done 2026-12-24** (after the transient's window on F and B_P; `status-C.md` "C8′ (f) on one page"; the per-neuron variance split is what is left of (f)). **(d) done 2026-12-23** (`status-C.md` "C8′ (d) on one page"). **Parked from (d):** the later runs at the last transition (from 1768 or 2000 by τ), against F and A0 at the same records (CPU; could change which transition (f) splits). **(e)** the (i) gate re-run on a trend-relative baseline; **(f)** what the transient does (attention against MLP split; previous-token heads' date); **(g)** (iv)'s other arms | ROADMAP §8 C8′ |
 | X14 | **C4′'s seven candidates** (none scheduled; each one design with its rule fixed before its output) | ROADMAP §8 C4′, §10 item 17 |
 | X15 | **Library L′ (b)**: near-duplicates of `val` and `test` against the Pile's train split (CPU hours, 335 GB streamed), before a registry entry names `test` | ROADMAP §5 "Library L′" |
-| X16 | **Training symmetry**: 11 analytic questions and 5 weights-only tests (`MATH_TRAINING_SYMMETRY.md`); what the step-0 nulls of Tracks A/B/S are | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
-| X17 | **C1** (a null-model audit of "what counts as a token cluster?"), **C3** (after B4), **C6**, **C7**, **C9** U0/U1 | ROADMAP §8 rows |
-| X18 | **B4, B5, A3** (the joint timeline of the energy break, the induction set's formation and the OV turn, which nobody has put on one axis) | ROADMAP §2 "Where A and B meet", §9 |
+| X16 | **Training symmetry**: 11 analytic questions and 5 weights-only tests (`MATH_TRAINING_SYMMETRY.md`); what the step-0 nulls of Tracks A/B/S are. **E1–E4 run 2026-12-24** (§13.1, so all five tests have run): OV's symmetric fraction leaves random (z +11 at 512, +75 at 1000 on 410m) while OV's imbalance has moved 4 % of itself; QK's has moved 16 % by 1000 (post hoc ratio); no rotary pair decayed away; no stable-rank step at induction. Parked: the PolyPythias seeds; δ split along Ψ₀. **Q9's toy run 2026-12-24** (§14.1): the V/O parametrisation alone moves induction's onset 1.9 × under gradient descent, not under Adam; parked: the stable rank's path, Q and K rescaled. **Unit 4 run 2026-12-24** (§15.1): from (256, 512] on no layer matrix of 70m or 410m keeps one sign over a whole doubling interval, and it moves less than a random walk. **Not a date** (a stationary drift reads the same way on that grid). Still open: Q9's rank half, Q10, Q11 | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
+| X17 | **C3** (after B4), **C6**, **C7**, **C9** U0/U1 | ROADMAP §8 rows |
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X18\*.
+
+Still open from that: **B4** (phase-sized, its own design).
 
 ## 4 · Writing and pages (not experiments)
 
@@ -90,7 +77,9 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 | W1 | `trackC_writeup/paper/` §4.1: "the mean's term carries the drops" should say "at β = 1" until X2 reads other seeds | the user's (the paper is theirs; C5 M1 did not edit it) |
 | W2 | The Overleaf zip into the main tree (Blocked 215) | the user |
 | W3 | Post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`, Blocked 12); outreach and the PhD list (memory notes, ROADMAP C7 (i)) | the user |
-| W4 | **Done 2026-12-12.** Explainer page "How eigenvalues move tokens" (https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC): section 0's series figure now says it is a toy, not data, and which numbers are real. **Re-edited 2026-12-13** (X2, C5 M1x read the ten seeds: the shares and the "β = 1 only" reading are on the page now; https://claude.ai/artifact/BQxeEwHjLV5cHWKNGKE5pC) | Claude |
+| W5 | **Pages moved here from STATE 2026-12-17 (its cap):** Overview page (warmup thread): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ; The two "repulsive phases" defined (12-11): https://claude.ai/artifact/3g4FFjpQAiZCVrYTCWpKSu; The C5 chain (12-13): https://claude.ai/artifact/SksUL1X24Kk5dADJqbaTtA; Prompt library, length or text (12-13): https://claude.ai/artifact/1wo9GNYkUEPq8mRjiku4eV; C10 U3, undoing the OV turn (12-15): https://claude.ai/artifact/NgMDFwy67HaTc3fr7XzpSs ; C8′, Adam state and the overshoot (12-16, moved from STATE 12-19): https://claude.ai/artifact/3Hfnfc4KfhKyzLB6nURbge; X19g″ and X19h (12-19): https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM; C8′ (c), early sharpness and batch size (12-19): https://claude.ai/artifact/LYURYBvERpXmMmRb5NL3oJ | Claude |
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): W4, W6.
 
 ## 5 · Waiting on the user (older open decisions, moved out of `STATE.md` 2026-12-12, verbatim)
 
@@ -112,13 +101,50 @@ and stay in `STATE.md`.*
 
 ## 6 · Notes and ideas that are not yet rows
 
+- **Done 2026-12-19: a lint for written times**: `tools/lint_repo.py` rule 14 (`written-commit-time`, tier 0;
+  `LESSONS.md` 1): "committed HH:MM" beside a commit hash must be the commit's minute, "pushed HH:MM" 0–5 min after
+  it. Not covered: "opened" / "read" times, and times with no hash on the line (those stay the written rule's).
 - The ROADMAP's §8 rows are single paragraphs of 1–3 KB each. When an item here is promoted, its row in
   ROADMAP §8 is the place for the design's history; this file keeps only the one-line version.
 - A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not
   here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
-  line must find X in this file or the ROADMAP.)
+  line must find X in this file or the ROADMAP.) *Surveyed 2026-12-17: 183 "carried to" pointers in status and handoff
+  files, with free-form targets (a unit, a phase, "the user", a section, "the close-out"); a rule would mostly misfire
+  until pointers take a fixed form (e.g. "carried to EXTENDED_STATE X19a‴"). Not built; the form is a convention choice.*
+- **Done 2026-12-19 (X19h: same window; X19h′: flipping the copying heads reads inside the nulls); noted 12-24.** **The IOI floor and the OV turn share a window** (scan 2026-12-19, `lit-X19p.md` X19g″ addendum): Dahiya and Blondin
+  (arXiv 2610.04119) put 410M's below-chance IOI floor at step 2000, with copying heads leading and the suppressor
+  `L12H12` engaging by 3000; the OV turn's floor is 1000–2000. Whether the repulsive turn and their copying-before-
+  suppression imbalance are one event: untested. Cost: their IOI set on our checkpoints plus C10 U1's E2 per head,
+  ≈ 1 GPU-h. Could change X19's hypothesis list (an H4: the turn as the copy/suppress imbalance's weight-space face).
+- **Done 2026-12-17: a mechanical `require=` check**: `tools/lint_repo.py` rule 12 (`require-text-key`, tier 0; `LESSONS.md` 2).
+- **Done 2026-12-17: a preflight-section check**: `tools/lint_repo.py` rule 13 (`design-preflight`, tier 0; `LESSONS.md` 6):
+  a design saying "frozen" must mention `design_preflight`; the 39 frozen before it without one are listed, and the list only shrinks.
+- **Trainer metadata before completion** (CodeRabbit on #486, `c8ps3[mpqr]_train.py`): a resume at the last step returns
+  done before checking `meta.json`; a per-tensor NaN would drop out of `delta_stats`' extremes. Not fixed: the trainers'
+  hashes are in every run's `meta.json`, so an edit would make the readers refuse the recorded runs; the reader still
+  refuses a bad `meta.json`, and no tensor in the sources has ‖f − o‖ = 0 (checked 2026-12-17). Fix with the next trainer.
+- **C8′ records bound to checkpoint contents** (CodeRabbit on #486, `c8ps3p.py:182`): per-item records name the checkpoint
+  path, not its digest. Not retrofittable to the recorded runs (a digest taken now proves nothing about then). For the
+  next producer: record the step-352 checkpoint's sha256 once per arm and check it on resume and read.
+- **The earlier C8′ readers do not record their input set** ((s3v), (s3f), (s3g), (s3m); (s3p) done 2026-12-17, CodeRabbit on #486: library hash, item
+  keys and sha256, environment; CodeRabbit on #485 round 4 found it in (s3q), fixed there and in (s3r) with
+  `c8ps3q.inputs`). Their S arrays are positional over `c8pn2._items()`, and each per-record check binds the item
+  sha256, so nothing is unidentified in practice. A sweep re-reads each in order, re-pinning every later unit's pin of
+  it ((s3q), (s3r), `c8p_spike`). Bookkeeping, about 15 CPU-min; the user's call whether it is worth the pin churn.
 - Reading the series: the three piles C5 M1 splits a drop into (k = 1, k = 2, k ≥ 3) add to the whole series; the
   k ≥ 3 pile is structure, not a truncation error (k = 24 is the cut and its remainder is below 5·10⁻⁹).
+- **Why the OV turn (X19; in session 2026-12-15, nothing run).** **H1, subtracting the context:** while attention is
+  diffuse (before ≈ 1000), a head reads roughly its context's average, so an OV near −c·I on its subspace writes "my
+  token minus my context", a prediction-error (whitening) filter against attention's rank collapse. Fits, on record:
+  U3's all-heads flip turns subtraction into addition at every layer (NLL +4–6, the stream moved 4–12× the controls');
+  the floor (1000–2000) sits by the effective-rank peak (2000–4000, `PROJECT.md` §3.8.1); the recovery comes as
+  attention sharpens and copying (positive OV) pays; ALBERT, one layer's weights reused at every depth, is 100 %
+  repulsive (archived Phase 3). Co-location, not tested. **H2, the optimizer's:** Adam, the ramp and weight decay make
+  the turn whatever the loss wants (U2 (d): the flat twins turn less; (s3d)/(s3m): the early excess is momentum-led).
+  **H3, differentiation:** interchangeable heads pass through repulsion while they take roles. X19a–b test H1's
+  predictions, X19f bridges H2, X19d separates the goal from the route. **Undo standard (the user's):** a mechanism
+  is understood when it can be removed *and replaced* by a hand-written equivalent at no cost (X19c); a flip alone
+  only removes, and X5b shows that at 143000 even size-matched random edits break the model.
 
 ## 7 · Log of promotions and demotions
 
@@ -127,3 +153,12 @@ and stay in `STATE.md`.*
 | 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
 | 2026-12-12 | X1 | §1 → STATE "Active" |
 | 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j, X3k, X3l | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
+| 2026-12-14 | X1b | done (C8′ (s3g)); X1c new; X6 re-read |
+| 2026-12-15 | X5, X6 | X5 done (C10 U3; X5b, X5c, X5d new); X6 → STATE "Active" as (s3m) | 
+| 2026-12-15 | X5b, X5d, X6; X5c; X19a–g, X6b, X6c | done (X5b, X5d by X5b; X6 as (s3m)); X5c running as U4; new: the OV turn's "why" (the user's question, evening) and (s3m)'s Parked |
+| 2026-12-16 | X19a, X19b, X19g; X19f; X19a′, X19a″, X19g′ | done (`design-X19.md`); X19f gated, not read (Blocked 240); new from their Parked |
+| 2026-12-17 | X19a′, X19a″, X19g′ | done as thread X19′ (`design-X19p.md`, 4 units); X19a‴, X19g″ added |
+| 2026-12-16 | X6b; X6d | X6b done as C8′ (s3p); X6d new from its Parked |
+| 2026-12-16 | X6d; X6e | X6d done as C8′ (s3q); X6e new from its Parked |
+| 2026-12-16 | X6e | done as C8′ (s3r); its two Parked items left to the user |
+| 2026-12-17 | X20a–e | new (the user's question on OV's antisymmetric part; "test them whenever we're free next"); X20 is in STATE's "Next" after S4′ U3 |

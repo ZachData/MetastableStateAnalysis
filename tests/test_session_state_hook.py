@@ -30,7 +30,9 @@ def repos(tmp_path, monkeypatch):
     git(up, "commit", "-qam", "new"); git(up, "push", "-q", "origin", "HEAD:main")
     git(up, "switch", "-qc", "pr")
     (up / "STATE.md").write_text("branch state\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2000-01-01T00:00:00")   # older than main's STATE, however slow the box
     git(up, "commit", "-qam", "pr state"); git(up, "push", "-q", "origin", "pr")
+    monkeypatch.delenv("GIT_COMMITTER_DATE")
     git(up, "switch", "-qc", "merged", "main")
     (up / "m.txt").write_text("m\n")
     git(up, "add", "m.txt"); git(up, "commit", "-qm", "m1"); git(up, "push", "-q", "origin", "merged")
@@ -164,3 +166,24 @@ def test_whole_if_fits_counts_the_hooks_own_lines():
     out = sd.digest(STATE)
     assert out.startswith(STATE.rstrip()) and "whole STATE.md" in out.splitlines()[-1]
     assert "whole STATE.md" not in sd.digest(STATE, budget=len(STATE) + 200, reserve=150)
+
+
+def test_prints_a_newer_unmerged_state_and_says_so(repos, monkeypatch):
+    up = repos.parent / "up"
+    git(up, "switch", "-qc", "ahead", "main")
+    (up / "STATE.md").write_text("ahead state\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2030-01-01T00:00:00")
+    git(up, "commit", "-qam", "ahead"); git(up, "push", "-q", "origin", "ahead")
+    head, _, body = run(repos).partition("\n\n")
+    assert body.strip() == "ahead state"
+    assert "origin/ahead" in head and "UNMERGED" in head
+
+
+def test_a_merged_branch_used_again_counts(repos, monkeypatch):
+    up = repos.parent / "up"
+    git(up, "switch", "-q", "merged")
+    (up / "STATE.md").write_text("reused state\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2030-01-01T00:00:00")
+    git(up, "commit", "-qam", "reused"); git(up, "push", "-q", "origin", "merged")
+    head, _, body = run(repos).partition("\n\n")
+    assert body.strip() == "reused state" and "origin/merged" in head

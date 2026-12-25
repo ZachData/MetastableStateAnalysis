@@ -181,8 +181,9 @@ readings were chosen while looking at the numbers.**
 | Q6 | **solved for trace and spectral invariants** (D1, D2) | every such invariant of a head is a function of k × k Gaussian matrices; spread of the symmetric fraction and the share of real eigenvalues in closed form |
 | Q7 | **three candidates measured** (8.4) | quantities plain SGD conserves exactly and Adam does not: the unembedding's vocabulary mean, the writers' component along **1**, the key bias |
 | Q8 | **described from weights, not derived** (8.3); **derived in 9.3** | the first updates are near Adam's top speed and partly rank one (26–76 % by matrix at step 16) until about step 32–64; what the direction is was not derived |
-| Q9 | D5 only | imbalance sets the speed of a product under gradient flow (not under sign steps); the softmax toy is not done |
-| Q10, Q11 | untouched | |
+| Q9 | D5; toy done (§14, §16.2) | imbalance sets the speed of a product under gradient flow (not under sign steps) |
+| Q10 | §16.1 | closes on (M, P, Q) per head under plain descent; not on spectra; on nothing rotation-invariant under Adam |
+| Q11 | untouched | |
 
 ### 8.2 Pythia's symmetries (Q1). Dimensions for 410m; "null" = the gradient vanishes along it
 
@@ -1000,3 +1001,334 @@ layers.
 |---|---|---|
 | 1 | The same on 70m's V, or on a C2 centred count at 7.55e-5 | 70m has the larger floor; C2's tolerance is in energy units / minutes / whether any reported count is within b_K's reach |
 | 2 | A reading whose deciding entries are in the top layers (layers ≥ 14 on 410m) | this one's were early, so the test had little power (finding 1) / minutes once one is named / whether zeroing KBn by default is warranted for such readings |
+
+## 13. X16: E1–E4 on the released checkpoints (design; written and pushed before any output)
+
+**Opened 2026-12-24 on the user's word** (05:03: "X16: training symmetry" for the session's spare time,
+`docs/state_log.md`). Tier 1, unregistered, description; weights only, CPU, no forward pass. **Exit:** the four
+readings below on the listed checkpoints. **Budget:** 2 units (E1 + E3; E2 + E4) and a close-out. No new literature
+scan: these are §5's tests, listed 2026-11-15 over §2's readings. **Preflight** (`tools.design_preflight`, argued; no
+report): no rule here licenses a claim; each reading is a table with a mark placed below, and the planted checks are
+the toy's (below).
+
+**Inputs.** `pythia-410m` seed 0, all 34 locally cached revisions (0 to 143000), and `pythia-70m`, all 19; the
+revision of each is recorded. Summed rate τ₁ = Σ η_t under NeoX's schedule (`tools/ts_weights.lr`, peak 3 × 10⁻⁴ on
+410m, 10⁻³ on 70m, W = 1430, T = 143000), λ = 0.1. Per head h of every layer: A = W_Q, B = W_K (rows of
+`query_key_value.weight`, dims 16–63 non-rotary, dims 0–15 the eight rotary pairs (i, i + 8)), V = W_V, O = W_O
+(columns of `attention.dense.weight`), with the key, query and value biases of the same head.
+
+**E1 — how far Adam moves what exact gradient flow with decay would keep.** For OV, Ψ = V Vᵀ − Oᵀ O (and Ψ_aug with
+b_V b_Vᵀ added); for QK, Ψ = Q Qᵀ − K Kᵀ on the 48 non-rotary rows (F6; biases added in Ψ_aug), and each rotary
+pair's trace. Exact flow: Ψ_t = e^{−2λτ₁(t)} Ψ_0. **Statistic:** δ_t = ‖Ψ_t − e^{−2λτ₁} Ψ_0‖_F / N_t, with
+N_t = (‖A_t A_tᵀ‖_F + ‖B_t B_tᵀ‖_F)/2 the two sides' scale at t (B the second factor). **Read:** per matrix kind,
+the median δ over heads by step, and the first step with median δ > 0.1 and > 0.5 (placed marks), set beside 512
+(energy break) and 1000 (induction). Biases are not decayed, so δ on Ψ_aug is read beside and the bias term's share
+of N_t reported.
+
+**E2 — do whole rotary pairs switch off?** An undriven coordinate keeps e^{−λτ₁} under AdamW (8.4's clock), so a pair
+nothing drives keeps ‖Q_p‖‖K_p‖ = e^{−2λτ₁} × its init. **Off** (placed): ‖Q_p‖_F ‖K_p‖_F ≤ 2 e^{−2λτ₁} ×
+(‖Q_p‖_F ‖K_p‖_F at step 0). Non-rotary comparison: the singular values of Qᵀ_nr K_nr, off when σ_i ≤ 2 e^{−2λτ₁} ×
+the i-th singular value at step 0 (rank by rank; a median cut was tried in the unit test and left 4 of 48 "not off"
+under pure decay, changed before any output). **Read at the last step** (where 2 e^{−2λτ₁} ≥ 1 the rule counts everything as off and says nothing): the share of pairs off and of non-rotary directions off,
+and the share of heads with at least one pair off. Q4's L2-penalty picture (D6) expects whole pairs off.
+
+**E3 — invariants against their exact values at the init.** (i) The symmetric energy fraction ‖sym M‖²/‖M‖² of
+M_QK = Q_nrᵀ K_nr and M_OV = W_O diag(1) · (W_V diag(γ)) (γ the input LayerNorm's gain, so the value is unchanged by
+the gain↔column symmetry, Q1); exact at init: mean 1/2 + 1/(2d), sd 1/(√2 d) (D1). (ii) The share of real eigenvalues
+of the head's core (48 × 48 for QK, 64 × 64 for OV), against 2000 sampled Gaussian products of the same shapes
+(seed 0) in place of D2's Ginibre closed form (exact only as d → ∞). **Read:** per step and kind, the median over
+heads of z = (s − mean₀)/sd₀ for (i), and the mean real share with the null's 2.5–97.5 % band for (ii); the first
+step with median |z| > 3 and > 33 (placed: 3 is the band, 33 is 8.5's late distance). Departure from a band this
+narrow saturates (`tools.design_preflight`'s first shape), so the z itself is the reading.
+
+**E4 — stable rank.** sr(X) = ‖X‖_F²/‖X‖₂² of M_QK, M_OV (cores above) and of each factor's ΔW = W_t − W_0.
+**Read:** medians over heads by step; and one contrast fixed now: the six named induction members of 410m (L5H2,
+L7H8, L12H5, L8H6, L11H14, L10H7; `trackB_circuit`) — the median over members of sr(M_OV) at 1000 minus at 256,
+against 10 000 random six-head sets drawn layer-matched from the other heads (seed 0), rank p two-sided (Q9: does
+rank move with induction's rise more in the induction set than elsewhere?).
+
+**Planted checks (before the real read; each refuses).** A toy factored head (d = 64, k = 8, M = OᵀV fitted to a
+random target): gradient descent at a small rate with decay must give δ ≤ 0.01, and AdamW on the same problem
+δ ≥ 0.1; a planted rank-2 pair switched off by decay alone must read "off" and a driven one not; the symmetric
+fraction through the small-core formula must equal the d × d one to 10⁻⁹ on the first head of every checkpoint.
+
+**Leans (placed by Claude, before any output).** E1: median δ on OV passes 0.1 by step 1000 (0.75); QK's non-rotary
+block passes 0.1 earlier than OV (0.6). E2: fewer than 5 % of heads have a pair off on 410m (0.7). E3: OV's symmetric
+fraction leaves |z| > 3 before QK's does (0.5); by 512 both have (0.6). E4: the members' contrast is inside the
+random sets (p > 0.05: 0.7).
+
+Producer: `tools/ts_invariants.py` (records `data/ts/x16/`), tests `tests/test_ts_invariants.py`.
+
+### 13.1 What it found (2026-12-24; E1–E4 in one run, closed at its exit)
+
+Records `data/ts/x16/pythia-410m.json` (`84ba8de864be`, 34 steps), `pythia-70m.json` (`ede589ba03f8`, 19 steps),
+both written by code `28a603b41c5f`; read `reading.json` (`7e418f17546e`, code `8dac882a3735`; since the run the reader
+changed only its populated check and a refusal of half-run records). CPU, minutes. **Known answers:** the toy passes (gradient descent with decay
+δ = 6 × 10⁻⁶; AdamW δ = 0.105, only just over its 0.1 mark); the small-core symmetric fraction equals the d × d one at
+every checkpoint; and **QK's median symmetric fraction equals block J's (`data/analysis/qk_symmetry_sweep.json`) at
+all 19 shared steps, difference 0**. Step 0 sits at the exact values: |z| ≤ 0.1, real-eigenvalue shares 0.127 (QK) and
+0.107 (OV) against nulls 0.126 and 0.107.
+
+| 410m, seed 0 (median over 384 heads) | 128 | 256 | 512 | 1000 | 2000 | 4000 | 143000 |
+|---|---|---|---|---|---|---|---|
+| E1 δ, OV | 0.004 | 0.010 | 0.030 | 0.077 | 0.208 | 0.339 | 0.380 |
+| E1 δ, QK non-rotary | 0.003 | 0.007 | 0.016 | 0.047 | 0.138 | 0.255 | 0.352 |
+| E3 symmetric fraction z, OV | +0.1 | +0.7 | **+10.7** | **+74.6** | +96.6 | +57.7 | +31.2 |
+| E3 symmetric fraction z, QK | +0.1 | +0.1 | +0.3 | +1.8 | +9.4 | +21.9 | +32.8 |
+| E3 real share, OV (null 0.107) | 0.107 | 0.110 | 0.119 | 0.134 | 0.149 | 0.146 | 0.155 |
+| E3 real share, QK (null 0.126) | 0.126 | 0.130 | 0.129 | 0.138 | 0.161 | 0.186 | 0.188 |
+| E4 stable rank, M_OV | 35.2 | 34.8 | 30.7 | 19.1 | 14.7 | 13.6 | 17.9 |
+| E4 stable rank, ΔW_Q | 2.4 | 2.3 | 2.3 | 3.2 | 5.5 | 9.6 | 18.7 |
+
+| 70m, seed 0 | 256 | 512 | 1000 | 2000 | 4000 | 143000 |
+|---|---|---|---|---|---|---|
+| E1 δ, OV / QK | 0.039 / 0.041 | 0.070 / 0.083 | 0.139 / 0.156 | 0.351 / 0.330 | 0.475 / 0.421 | 0.539 / 0.406 |
+| E3 z, OV / QK | −0.1 / +0.4 | +0.3 / +1.2 | +1.6 / +5.4 | +3.6 / +12.9 | +4.9 / +12.6 | +7.0 / +4.5 |
+
+- **E1. OV's imbalance is nearly intact through the break and induction; QK's is not** (the frozen δ alone read both
+  as intact; corrected after `/challenge-pr` on #494, finding 1). δ divides by the two sides' scale, and QK's Ψ₀ is
+  only sampling noise (‖Ψ₀‖/N ≈ 0.3; Q and K start with equal variance) while OV's is not (≈ 1.9), so δ understates
+  QK's drift about sevenfold against OV's. **Post hoc, beside** (`data/ts/x16/beside_rel.json` `7bcd1d215316`,
+  `… beside`): the same difference over the conserved quantity itself, ‖Ψ_t − keep Ψ₀‖ / ‖keep Ψ₀‖, median head:
+
+  | | 256 | 512 | 1000 | 2000 | 4000 |
+  |---|---|---|---|---|---|
+  | 410m OV / QK | 0.005 / 0.023 | 0.016 / 0.053 | 0.040 / **0.163** | 0.120 / **0.567** | 0.266 / 1.375 |
+  | 70m OV / QK | 0.033 / 0.100 | 0.060 / 0.213 | 0.127 / **0.440** | 0.475 / 1.572 | 1.400 / 3.549 |
+
+  The sides' scale is not what keeps δ small early: it is 0.99–1.03 × its init at 1000 on 410m (2.1–2.35 × at 143000).
+  Late values of this ratio say nothing (keep → 0 in its denominator). With biases the QK quantity is taken over by the
+  non-rotary key bias (E0): its term is 21 × (410m) and 199 × (70m) the matrices' scale at 143000.
+- **E3. OV leaves random before its own imbalance moves.** On 410m OV's symmetric fraction is at z = +11 by 512 and +75
+  by 1000 while its imbalance has moved by 2–4 %; QK is the other way round at 1000 (z = +1.8, imbalance moved 16 %).
+  70m orders the symmetric fractions the other way (QK past |z| 3 at 1000, OV at 2000) and moves far less on OV
+  (z ≤ 8). The real-eigenvalue share leaves its null between 128 and 2000 on both.
+- **E2. No rotary pair and no non-rotary direction decayed away**, on either model at 143000: the smallest pair in the
+  median head is 84 × (410m) what decay alone would leave. Q4's L2-penalty picture (D6) expects whole pairs off; none
+  is. **The rule was weak:** 410m's bar asks a pair below 2.4 % of its init, when the median head's smallest pair is
+  about its init size (84 × 0.012 ≈ 1.0), and on 70m the bar (e^{−2λτ₁} = 4 × 10⁻⁷) could hardly have been met by
+  anything.
+- **E4. No step at induction.** Stable rank of M_OV falls from 35 to 14 over 256–4000 and the named induction members'
+  change (1000 − 256, −13.2) sits inside random layer-matched sets (median −14.0, [−22.0, −8.8], p = 0.85). ΔW's
+  stable rank is 2–3 up to 512 (the early near-rank-one motion of 8.3) and rises smoothly after.
+- **Leans.** "δ_OV passes 0.1 by 1000" (0.75): no on 410m (by 2000), yes on 70m. "QK passes 0.1 before OV" (0.6): no,
+  same step on both by the frozen δ (yes by the ratio beside: the answer depends on the normaliser). "Under 5 % of
+  heads with a pair off" (0.7): held (none). "OV leaves |z| 3 before QK" (0.5): 410m
+  yes, 70m no. "Both by 512" (0.6): no. "Members inside random" (0.7): held.
+
+**For the step-0 nulls (the decision X16 could change).** For these two invariants the exact values are usable as
+they stand: the symmetric fraction's mean 1/2 + 1/(2d) and sd 1/(√2 d), and the real-eigenvalue share of Gaussian
+cores, both match the released step 0, so no sampled step-0 control is needed for them. A band of ± 3 sd is left by
+most heads as soon as training moves them at all, so read the distance in sd, not the share of heads outside.
+
+**Not established.** Why the imbalance moves (which of Adam's parts), or why QK's moves sooner than OV's. One seed
+a model. 410m has no local checkpoint between 1000 and 2000, so "passes 0.1 at 2000" is the interval (1000, 2000].
+E3's OV uses W_O and W_V diag(γ) without the centring projector. No forward pass, so nothing here says any of these
+moves matters to the loss.
+
+| # | Parked | Why / cost / which decision it could change |
+|---|---|---|
+| 1 | E1 and E3 on the nine PolyPythias 410m seeds | one seed cannot say whether OV-before-QK is a property of the scale / minutes, the checkpoints at 512–2000 cached / whether 70m's opposite order is noise |
+| 2 | The imbalance's drift split into the part along the init's Ψ₀ and the rest (the ratio beside answers its size, not its direction) | 8.2 says which part decay keeps / minutes / whether OV's Ψ₀ survives as a direction or is only outweighed late |
+
+**Re-run:** `python -m tools.ts_invariants run` (CPU, resumes per step) then `… read`; `… toy` alone. Tests
+`tests/test_ts_invariants.py`.
+
+## 14. Q9's toy: does the imbalance move induction's onset? (design, 2026-12-24; written and pushed before any
+rescaled run)
+
+X16 is the user's pick of 2026-12-24; Q9 is its open toy (8.1: "D5 only … the softmax toy is not done"). Frozen by
+Claude, delegated. Tier 1, description of a toy; nothing here is about Pythia. Budget: 1 unit. Exit: the reading, or a
+failed gate.
+
+**The toy** (`tools/ts_q9_toy.py`). Attention only, 2 layers × 4 heads, d 64, d_h 16, learned positions, no LayerNorm,
+no weight decay, so F1 is exact: each head's loss sees (W_V, W_O) only through W_V W_O, and gradient flow conserves
+Ψ_OV. Data: 8 random tokens from 32, repeated; the loss is on the repeat. **Onset:** the first checked step (every 25)
+whose repeat loss is below ½ ln 32 and whose next check is too.
+
+**The manipulation.** Every head's W_V ← α W_V and W_O ← W_O / α at init, α ∈ {¼, 1, 4}. The function at step 0 is
+unchanged, so any difference in onset comes from the parametrisation alone. Seeds 0–4 per α.
+
+**Predicted by the scalar case** (`tools/math_checks/q9_toy_speedup.py`): the rescaled product starts
+(α² + α⁻²)/2 = 8.03 × as fast under gradient descent, and (α + α⁻¹)/2 = 2.125 × under sign steps, for α = 4 and ¼
+alike. The circuit also needs its QK to move, which is not rescaled, so the onset ratio is expected below the factor.
+
+**Rates, placed from balanced seed-0 pilots only** (no rescaled run seen): SGD 0.1, Adam 10⁻⁴. SGD pilots at 0.5 and
+0.25 formed at 1500 and 2950 (onset ∝ 1/lr, gradient flow's scaling); Adam at 3 × 10⁻⁴ and 10⁻⁴ formed at 350 and 900;
+SGD 1.0 diverged.
+
+**Rule, per optimizer.** A condition is **"faster"** than balanced if all 5 of its onsets precede all 5 balanced
+onsets (one-sided p = 1/252 under exchangeability), **"slower"** if all follow, else **"not shown"**; a run that never
+forms counts as the cap (60 000). The median onset ratio beside.
+
+**Gates, per optimizer** (a failed gate refuses that optimizer's words):
+1. **Planted effect:** balanced at twice the rate reads "faster".
+2. **Planted null:** balanced seeds 5–9 against seeds 0–4 read "not shown". Planted null fails if seed noise alone
+   separates two sets of five.
+3. **SGD only:** the median δ (|ΔΨ| over the sides' scale, X16's E1) of the balanced runs at onset is ≤ 0.05, so the
+   SGD runs are near gradient flow.
+
+`tools.design_preflight` not run: the rule is complete separation of two sets of five, its null is gate 2.
+
+**Lean (placed by Claude, before any rescaled run):** SGD: both α "faster" 0.8, median ratio between 1.5 and 4: 0.6.
+Adam: "faster" 0.5; its ratio below SGD's 0.8.
+
+### 14.1 What it found (2026-12-24; 50 runs, CPU ≈ 13 min; closed at its exit)
+
+Records `data/ts/q9/2026-12-24/` (one a run; code `25f07a4510ec`), `reading.json` `fcae5ea10a04`. All 50 were re-run
+after `/code-review` (a run that diverged after onset would have counted as never formed; none of the 50 diverged):
+every word and median ratio as first written, one onset moved by one check (SGD α = ¼, seed 2: 3925 → 3900), so CPU
+runs are not bit-reproducible.
+
+| per optimizer | onset, balanced (steps, seeds 0–4) | α = 4 | α = ¼ | planted ×2 rate | planted null |
+|---|---|---|---|---|---|
+| SGD 0.1 | 7125–7625 | 3800–3975, **faster**, ×1.87 | 3600–4100, **faster**, ×1.89 | faster, ×1.99 | not shown, ×0.97 |
+| Adam 10⁻⁴ | 875–1025 | 800–925, not shown, ×1.06 | 800–925, not shown, ×1.06 | faster, ×1.89 | not shown, ×1.00 |
+
+Both optimizers' gates pass (SGD's δ at onset 0.0004, so those runs are gradient flow for the purpose).
+
+- **Under gradient descent the parametrisation alone moves induction's onset:** rescaling V up (or down) and O the
+  other way, with the function unchanged, forms induction about 1.9 × sooner, either way round, much as doubling the
+  rate does (1.99 ×). The scalar case's 8 × is the OV product's initial speed; the circuit also needs QK, which was
+  not rescaled.
+- **Under Adam it does not** (×1.06): Adam's per-coordinate step removes most of what the imbalance does, although
+  the sign-step idealisation predicted 2.1 ×. The rescaled runs' loss is lower at mid-plateau (2.0 against 2.6 at
+  step 800) and the onsets still coincide.
+- **Lean:** SGD "faster" for both (0.8) held, ratio in 1.5–4 (0.6) held. Adam "faster" (0.5) failed; its ratio below
+  SGD's (0.8) held.
+- **For X16's question:** under the optimizer Pythia used, this toy gives no reason to expect the init's V/O imbalance
+  (Ψ_OV ≈ 0.39 I in `wang_init`) to date induction. It is a toy: two attention layers, no MLP, no LayerNorm, no
+  decay, a 32-token task.
+
+**Not established.** Why SGD's factor is 1.9 and not nearer 8 (rescaling Q and K too would say how much is QK's
+share). Whether rank grows in steps (the second half of Q9): the stable ranks are recorded per check and not read.
+Adam at other rates or with decay.
+
+| # | Parked | Why / cost / which decision it could change |
+|---|---|---|
+| 1 | Q9's second half: the OV stable rank's path at onset, from the records on disk | E4 found no step on Pythia / minutes, records only / whether "saddle-to-saddle" has any trace in the toy |
+| 2 | Q and K rescaled too | splits the 1.9 × between the two circuits / ≈ 10 min / only the reading of SGD's factor |
+
+**Re-run:** `python -m tools.ts_q9_toy run` (resumes per run) then `… read`; tests `tests/test_ts_q9_toy.py`,
+`tools/math_checks/q9_toy_speedup.py`.
+
+## 15. Unit 4: when does each matrix stop moving coherently? (design, 2026-12-24; written and pushed before any
+weight is read)
+
+§8.6 unit 4, the one unit of that table never run; X16 is the user's pick. Frozen by Claude, delegated. Tier 1,
+description from weights. Budget: 1 unit. Exit: the reading, or a failed gate.
+
+**Inputs.** `pythia-70m` and `pythia-410m`, seed 0, at the checkpoints cached for both: 16, 32, 64, 128, 256, 512, 1000,
+2000, 4000, 16000, 143000. §8.3's clock (τ₁, τ₂ under NeoX's schedule, λ 0.1).
+(**Amended once**: 64000 was listed and 410m has no such checkpoint; the run stopped on it after writing 70m's record,
+which had not been opened. Dropped for both.)
+
+**Statistic**, per matrix per interval (a, b] (`tools/ts_displacement.py`): D = W_b − e^{−λΔτ₁} W_a,
+q² = mean(D²)/Δτ₂, read as **ρ̂**, the consistent-sign share that gives the same q² when the same Adam (0.9, 0.95) runs
+a planted ρ under the model's schedule over the same intervals. An interval is coherent if ρ̂ ≥ 0.25 (placed: a
+quarter of full speed; 0.1 and 0.5 beside). A matrix's **changeover** is its first interval that is not.
+
+**Family and words.** Every layer's QKV, attention-out, MLP-in and MLP-out weights (24 on 70m, 96 on 410m); the two
+embeddings beside (their rare rows get sparse gradients, which the calibration does not model). Per model: **"precedes
+the break"** if every family matrix's changeover interval ends at or before 512; else "does not precede the break for
+N of M", with the list.
+
+**Gate** (run before any weight; `run` refuses if it fails): on a seed the calibration did not use, ρ = 0 is dated
+(16, 32]; ρ = 0.5 until step 128 then 0 is dated (128, 256]; ρ = 0.5 and ρ = 0.4 are never dated; ρ = 0.1 is dated
+(16, 32]. **Passes on both schedules** (2026-12-24, before this was pushed): planted 0.5, 0.4 and 0.1 read back within
+0.03 at every interval, the null reads 0.
+
+`tools.design_preflight` not run: the statistic is read against its own calibration, and the planted nulls and effects
+are the gate.
+
+**Lean (placed by Claude, before any weight is read):** "precedes the break": 70m 0.6, 410m 0.6. MLP matrices change
+over no later than attention's in the median: 0.5.
+
+### 15.1 What it found (2026-12-24; one run, CPU ≈ 5 min; closed at its exit)
+
+Records `data/ts/disp/pythia-70m.json` (`b50952681134`), `pythia-410m.json` (`763f9e1123e2`), code `490554fe5bcb`;
+reading `d19196ca84d0`. **Gate passes on both schedules** (rerun on the amended grid).
+
+**The frozen rule reads "precedes the break" on both, and that relation between two events is not supported**
+(`/challenge-pr` on #494, finding 1). The grid doubles, so interval (t, 2t] is t steps long and length rises with date:
+a sign that persists a fixed number of steps **for the whole run**, with no changeover anywhere, is dated one too (planted,
+reproduced on both schedules: ρ 0.5 held 32 steps reads 0.43, 0.38, 0.31, 0.23 and "changes over" at (128, 256]; held 256
+steps, (1000, 2000]; ρ 0.8 held 256 steps, (4000, 16000]). **What was read:** from (256, 512] on, no layer matrix keeps
+one sign across a whole doubling interval (ρ̂ ≤ 0.08; 0 of 120 reads coherent again after its first such interval).
+Matrices by the interval that first reads not coherent (its upper end):
+
+| | QKV | attention-out | MLP-in | MLP-out |
+|---|---|---|---|---|
+| 70m (6 each) | 256: 6 | 64: 2, 128: 3, 256: 1 | 256: 6 | 128: 1, 256: 5 |
+| 410m (24 each) | 128: 24 | 64: 23, 128: 1 | 64: 1, 128: 23 | 64: 24 |
+
+| median over the family | 16–32 | 32–64 | 64–128 | 128–256 | 256–512 | 512–1000 | 1000–2000 | 2000–4000 | 4000–16000 | 16000–143000 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 70m ρ̂ | 0.71 | 0.39 | 0.30 | 0.06 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 410m ρ̂ | 0.42 | 0.25 | 0.08 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 70m q² over the null's | 13.4 | 7.0 | 7.3 | 1.5 | 0.56 | 0.42 | 0.29 | 0.21 | 0.33 | 0.87 |
+| 410m q² over the null's | 5.1 | 3.4 | 1.5 | 0.47 | 0.40 | 0.44 | 0.41 | 0.43 | 0.52 | 0.65 |
+
+- **The dates do not rest on the noise model** (post hoc, beside). rms(D)/Δτ₁ bounds the coherent share from above
+  whatever the noise is; read by it at the same 0.25, every matrix has changed over by 256 on both models (70m 128: 6,
+  256: 18; 410m 64: 24, 128: 71, 256: 1). ρ̂ at cuts 0.1 and 0.5 also ends every matrix by 512.
+- **After the changeover the motion is less than a free random walk** (q² 0.2–0.6 of the null on every interval
+  from 256 to 16000 on both, 0.65–0.87 on the last). So "diffusive" (8.3's word) overstates it: increments are partly pulled back, or
+  Adam's second moment is larger than the interval's own gradient noise. Not separated.
+- **Order** (the same intervals compared across matrices, so length is held). On 410m the two output matrices
+  (attention-out, MLP-out) first read not coherent by 64 and the two input ones one interval later (by 128): their signs
+  persist less. 70m shows no such split in the MLP.
+- **Leans.** "precedes the break" (0.6, 0.6): held on both. "MLP no later than attention in the median" (0.5): held
+  (70m 256 = 256; 410m 64 against 128).
+
+**Not established.** **When coherent motion ends**: the gate planted only a share that is permanent or switches off
+once, never the stationary drift above. A sign held 100 steps at step 3000 would not be seen. The released checkpoints are
+1000 steps and more apart after 512, so they cannot ask at a shorter lag; that needs equal-length intervals from one
+densely saved run. (The observed ρ̂ falls faster than any of the four stationary plants, and late q² is below the null's,
+which they do not reproduce: something does differ late, and this statistic does not date it.) Nothing before step 16 (fp16). One seed a model. ρ̂ is an rms over a matrix: a small set of
+coherent coordinates or a low-rank coherent part can hide under it (8.3's rank-one share of the last MLP-out is 0.06–0.11 at 256). No
+forward pass: that the coherent phase ends before 512 says nothing about what the break or induction are made of.
+
+**Re-run:** `python -m tools.ts_displacement gate` / `run` / `read` (CPU, minutes); tests
+`tests/test_ts_displacement.py`.
+
+## 16. Q10 for one head, and Q9's rank half (2026-12-24; on paper and from stored records, no new run)
+
+The user's 12-24 pick "X16 analytic questions". Tier 1. The Q10 statement is elementary (chain rule and invariant
+theory); no literature search was run for it, so treat it as known. Check: `tools/math_checks/q10_closure.py`.
+
+### 16.1 What a head's training equation closes on
+
+One head, `M = O V` (`O = W_O` d×d_h, `V = W_V` d_h×d), `G = ∇L(M)`, everything else fixed. Gradient flow on the
+factors gives, with `P = O Oᵀ` and `Q = Vᵀ V`:
+
+`dM = −(G Q + P G)`,  `dP = −(G Mᵀ + M Gᵀ)`,  `dQ = −(Gᵀ M + Mᵀ G)`.
+
+| claim | why |
+|---|---|
+| **It closes on (M, P, Q)** | the three right-hand sides use nothing else; and (M, P, Q) are the inner products of O's rows and V's columns in ℝ^{d_h}, which by the first fundamental theorem for O(d_h) are all the invariants of (O, V) → (O R, Rᵀ V) |
+| **It does not close on M** | P and Q carry the imbalance, fixed only by the init (F1): §14's rescaled toy has the same M at step 0 and a different onset |
+| **The spectrum of M closes (balanced factors) only for a spectral loss** | balanced, `dσ_i = −2σ_i ∂_i L(U diag σ Vᵀ)`. If that depends on σ alone for every frame (U, V), integrating from M = 0 gives `L(U Σ Vᵀ) = f(σ)`; and conversely. A next-token loss reads M through the embeddings, which fix a frame |
+| **Under sign or Adam steps it closes on nothing rotation-invariant** | the step is per coordinate, so (O, V) and (O R, Rᵀ V), the same function, move to different M; weight decay alone does commute |
+
+**Q10's answer.** Small η and plain descent: the training-time equation is closed on each head's **(M, P, Q)**, jointly
+with every other head and the embeddings, not on spectra. Under Pythia's AdamW: not on any set of rotation invariants;
+the state is the weights. "Many heads" does not help by itself: a mean-field limit closes on the distribution over heads
+of the same per-head state (2608.25055's ρ_s), not on a few numbers. **Not established:** any full-network statement;
+what a mean-field limit does to P and Q when d_h is small; anything quantitative.
+
+### 16.2 Q9's second half: the toy's OV rank at onset (post hoc, from unit 3's records)
+
+Input: the 50 runs of `data/ts/q9/2026-12-24/`; stable rank `‖M‖_F²/‖M‖₂²` of each of the 8 heads every 25 steps. No
+rule was fixed before looking.
+
+| | SGD (25 runs) | Adam (25 runs) |
+|---|---|---|
+| mean stable rank, init → onset | 6.0–6.1 → 3.2–3.8 | 6.0–6.1 → 2.9–3.4 |
+| the largest one-check change of any head, step minus onset | −100 to +300 | −850 to −200 |
+| largest rise of the 8-head mean in one check | 0.10–0.45 | 0.10–0.22 |
+
+- **Rank does not grow in steps here: it falls**, from a random matrix's value. The toy's init (σ 0.05) is not the
+  small-init regime the saddle-to-saddle picture assumes, and neither is Pythia's (unit 1's E4 found no step there).
+- Under SGD each run's sharpest single-head move sits near onset; under Adam it comes well before. One toy; stable
+  rank is a ratio and jumps when the top direction changes; the induction head is not singled out in the records.

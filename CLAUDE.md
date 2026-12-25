@@ -8,14 +8,14 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
 
 ## Start (every session, before any work)
 
-1. Read the hook's digest of `origin/main`'s STATE (if cut, its saved file, not
-   `./STATE.md`). Report its first lines' fetch failure or merged-without-tip.
+1. Read the hook's digest: the newest STATE, `origin/main`'s or a newer unmerged branch's (its first line says which;
+   if cut, read its saved file, not `./STATE.md`). Report a fetch failure or merged-without-tip.
 2. `git fetch`, then `./scripts/status.sh`: one line each for `main` CI, the
    nightly smoke and open PRs. Report any red.
 3. Verify any claim from `STATE.md` you are about to act on against the tree
    (merged? exists? populated?). Docs have been wrong about all three.
-4. Work in the task worktree `../Mets-work` on a fresh branch from
-   `origin/main`. The main tree stays on `main`; another session may be in it.
+4. **One folder, `Mets`: a fresh branch from `origin/main`, or from the unmerged PR's tip; never a worktree or clone** (the user's, 2026-12-20; `LESSONS.md` 8). One session at a time;
+   no branch switch while a run executes from it. A second folder only on the user's word, for one experiment, named in STATE, removed after.
 
 ## While working
 
@@ -25,17 +25,17 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
 - **Edit tracked docs with the Edit tool**, not `sed`/heredoc (it re-injects the file).
 - **Tangent triage.** Classify every surprise as a defect (fix now), confound
   (attach to the current item) or discovery (park one line under "Parked" in
-  the thread's handoff: why / cost / which decision it could change). Do not
+  the thread's handoff, or its status file: why / cost / which decision it could change). Do not
   follow a discovery without saying so to the user.
-- **Refuse rather than degrade.** Before launching a batch, open the first
-  output and check it is *populated*, not just present.
+- **Refuse rather than degrade.** Start a long run with `scripts/launch.sh` (detached, GPU lock; gate stage first) and check its first
+  output is *populated*, not just present. A runner that reuses a record loads it with `core/record_load.py` (code and input digests).
 - **Run-and-watch goes to the `runner` agent** (Haiku; brief, NUMERICS,
   QUICK, escalation: `.claude/agents/runner.md`). Read its report, not the
   log; `git diff` its edits, `[NUMERIC]` ones before results. `TO: sonnet`
   → `runner` with `model: sonnet`, report as PRIOR; `TO: main` → you.
   Watching yourself: one notification, the exit. Calls per batch: step 7.
 - **Name the input.** A recorded result states the exact input set (battery
-  hash, key list, env) it ran on.
+  hash, key list, env) it ran on. A run-time estimate comes from a measured rate (`tools/rate.py`).
 - **Write once.** A number lives in one file; others point to it. Tables over
   paragraphs, one claim per line. For `PROJECT.md` and `POPPER_PLAN.md`, open
   `docs/index/<name>.idx.md` and read one section by line range; never read them whole.
@@ -45,8 +45,8 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
 ## Phases and tests (`docs/ROADMAP.md` §3; `LESSONS.md` 6, 10)
 
 - **A phase or thread opens with an exit condition and a unit budget** in its
-  design. At the budget it closes at what it knows, unless the user extends it
-  on the record. A new idea mid-phase goes into `docs/ROADMAP.md`, not a new phase.
+  design. At the budget it closes at what it knows, and its Parked rows wait for
+  the user even on "continue", unless the user extends it on the record. A new idea mid-phase goes into `docs/ROADMAP.md`, not a new phase.
 - **Close out before the next opens:** card current, a one-page "what it
   established", "not established" current, every Parked item *carried to X*
   or *dropped (why)*, every Blocked item decided or given a home.
@@ -62,17 +62,17 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
 Do these without being asked, in this order, in the same commit as the work:
 
 1. **`STATE.md`**: overwrite what changed (Now, Blocked, Open PRs, Where
-   things stand); overwrite **Last updated**, do not prepend. ≤ 150 lines, under
-   rule 6's byte cap: move history verbatim to `docs/state_log.md` (`tools/state_slim.py`).
+   things stand); overwrite **Last updated**, do not prepend. ≤ 150 lines and under the byte cap
+   (`tools/lint_repo.py` rule 6): move history verbatim to `docs/state_log.md` (`tools/state_slim.py`).
 2. **The phase's `status-N.md`**: numbers, caveats, how to re-run. If the
    unit corrects an *earlier* phase (a result, a definition, a citation),
    also add one line under that phase's `## Corrections received`: date,
    what changed, pointer. That line stales the earlier phase's card and every
    card that reads it (`docs/phase_card.md`).
-3. **The active thread's handoff** (e.g. `p10_cluster_function/handoff-10.md`):
+3. **The active thread's handoff**, if it has one (Track C has none; use `trackC_writeup/status-C.md`):
    stage state, Parked items.
-4. **`LESSONS.md`**: if anything went wrong (a stale doc, a silent failure,
-   a wrong assumption, a wasted run), add the instance under its pattern.
+4. **`LESSONS.md`**: if anything went wrong (a stale doc, a silent failure, a wrong assumption, a wasted run), add the instance
+   under its pattern. **A third instance of one mistake gets code (a check, a tool, a test), not another sentence**; update the table at its top.
 5. **`PROJECT.md`** only for a project-wide result, as a new §3.x section.
 6. **`INDEX.md`** only if a directory or phase was added or moved;
    **`docs/ROADMAP.md`** if a phase closed, the order changed or a §10 decision was taken.
@@ -84,7 +84,7 @@ Do these without being asked, in this order, in the same commit as the work:
    **open a PR** if the unit is coherent on its own. Put a **"Worth
    challenging"** section in its description: the choices you are least sure
    of and the alternatives you rejected. Then comment **`@coderabbitai
-   review`** on it (it does not review this repo on its own; `LESSONS.md` 5).
+   review`** on it (it does not review this repo on its own; `LESSONS.md` 5). It skips over 100 files: then a local `/code-review`.
 9. **Invoke `/challenge-pr <N>`** on the PR **if it changes a result, a design,
    code a result reads, or the direction or process** (housekeeping gets
    CodeRabbit only, and says so; Blocked 213 (a)). It runs in a forked
@@ -101,14 +101,14 @@ the end of the session.
 
 ## Git and PRs
 
-- One coherent piece of work per PR (an invariant read, a defect fixed, a
-  runner parametrised); the bound is reviewer attention, not commit count.
+- **One PR per session, units as commits; never a stack** (the bound is reviewer attention). While it is unmerged,
+  later sessions add to it, so only one PR is open.
 - Target `main` only, never another PR's branch. After a merge, confirm with
   `git merge-base --is-ancestor <tip> origin/main`.
 - `git fetch` and recheck HEAD before every commit.
 - Push with the default SSH key. Never set `GIT_SSH_COMMAND`.
 - **Never `git add` under `data/`.** The user merges on GitHub. After a merge:
-  `git worktree remove ../Mets-work` and delete the branch.
+  `git switch main && git pull --ff-only`; deleting merged branches is the user's.
 
 ## Literature scans and the registry
 
