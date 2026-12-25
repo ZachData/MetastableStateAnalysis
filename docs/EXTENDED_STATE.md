@@ -40,9 +40,9 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 **Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X1, X1b, X1c\*, X1d\*, X1e\*, X1f, X2, X3, X3b, X3c, X3d, X3e, X3h, X3i\*, X3j\*, X3k\*, X3r, X3q, X3p, X3o, X3n, X3m, X3l, X3s\*, X3t\*, X3g, X3f, X4, X5, X5b, X5c, X5d, X19a, X19a′, X19a″, X19a‴\*, X19a⁗, X19b, X19c\*, X19f, X19g, X19g′, X19g″, X19g‴, X19h, X19h′, X19h order, X19h″\*, X20a, X20b, X20c, X20d, X20e, X20f\*, X20g.
 
-Still open from those (all yours to open; X19c′ is Blocked 258 in STATE):
+Still open from those (all yours to open; X19c′ read 12-24, refused at its gate):
 - ~~X19a‴: how far the data's span reaches~~ **answered by X19a⁗ (12-19: past PC 50, fading)**; the line was stale (12-24).
-- X19h″: the other variants its row listed (a turn-sized edit on IOI; a head set by the ablation criterion; seed 1).
+- X19h″: a turn-sized edit on IOI (not run: an arbitrary choice). Its other two variants are X19h‴ (opened 12-24).
 - X20f: a causal key-read ablation.
 
 ## 2 · Two to four weeks out, cheapest first

@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-24 17:55 (X19d's 70m pilot read: all bars pass; you opened 160m with a sham arm and picked what runs to EOD 12-25; X19c′ running). **Overwrite this line.**
+**Last updated:** 2026-12-24 19:45 (C1 closed; X19c′ read: refused at its gate; X16's Q10 answered; 160m design amended after review; X19h‴ running). **Overwrite this line.**
 
 ## What this is
 
@@ -20,9 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Yours, 12-24 17:35 (run to EOD 12-25; `state_log.md`):** (1) **X19d at 160m with a sham arm, frozen and launched by Claude** (control, Pi, Pi_R to 2000; ≈ 4–6 GPU-days): harness being built; (2) short GPU units before it takes the card: X19h″'s unrun variants; (3) CPU beside it: **C1** (null-model audit of token clusters) and X16's open derivations. Claude may freeze designs (gate, push, run, `/challenge-pr`). **X19c′ running** since 16:57 (GPU), ends ≈ 18:40. **70m pilot: all four bars pass** (`status-C.md`). X16 and X13 (e)–(f) earlier units done (`MATH_TRAINING_SYMMETRY.md` §13–15) |
+| Active | **Yours, 12-24 17:35 (run to EOD 12-25; `state_log.md`).** **X19h‴** (seed 1; `design-X19h3.md`) running since 19:27; then the **160m gates** (`x19d160 check`, `theta`, `controls`, `gate`) and launch A0, Pi, PiR (`design-X19d.md` "The 160m run", amended 19:15; ≈ 4–6 GPU-days). Claude may freeze designs (gate, push, run, `/challenge-pr`) |
+| Done 12-24 | **X19c′: refused at its gate** (a uniform repulsive shrink beats the flip's own direction at low dose; "mixed" as computed). **C1: no cluster definition here passes both a planted positive and its nulls.** **X16: Q10** closes on (M, OOᵀ, VᵀV) per head, on nothing under Adam (§16). 70m pilot: all four bars pass (`status-C.md`) |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
-| Next | Read X19c′ (258); then the 160m harness gates (K1, throughput, K2) and design freeze |
+| Next | X19h‴'s reading; the 160m gates and launch |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -31,8 +32,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
-- 258. **Decided 12-24: (b)** ("Open, I freeze it"; `state_log.md` "Decided 2026-12-24 05:03").
-- 259. **Decided 12-24: launch 160m with the sham arm.** 70m pilot read 12-24 (P1, P2, P4 pass).
+- 260. **160m's sham arm (`PiR`) leaves repulsion open**, so it cannot say a cost is the sign's (`/challenge-pr` on #494). Keep it / replace it with a rank cap / drop it for a second control. It runs third, about 2 days after A0 starts.
+- 261. **What loss difference at 160m would matter to you?** The bar (released seeds' range) was about 4× the gap on 70m.
+- 258, 259 decided 12-24 (`state_log.md` "Decided 2026-12-24 05:03", "… 17:35").
 - Merge **#494** (the only open PR; it carries #483–#493 and this session), then pull `main`.
 
 ## Open PRs and branches
