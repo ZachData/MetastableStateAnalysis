@@ -35,7 +35,7 @@ CTL_SEED, CTL_N = 19127, 200
 N_SET = 17
 N_DRAW = 40
 OVERLAP_BAR = 6                      # gate 3
-ZERO_TOL = 1e-4                      # gate 2
+ZERO_TOL = 1e-4                      # gate 2; placed
 FLOOR_ACC = 0.5
 HUB_SEED1 = Path("/run/media/system/HDD_1TB/mets_data/hf/hub")
 
