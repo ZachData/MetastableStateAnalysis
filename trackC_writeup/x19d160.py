@@ -111,6 +111,15 @@ def r1(a0: float, pi: float, pir: float, released0: float, seeds: Sequence[float
             "label": label}
 
 
+def r1_without_sham(a0: float, pi: float, released0: float, seeds: Sequence[float]) -> Dict:
+    """R1 when PiR was lost or dropped: the same bar, and no attribution (nothing to set D against)."""
+    bar = max(max(seeds) - min(seeds), abs(a0 - released0))
+    d = pi - a0
+    label = "no cost larger than the bar" if d <= bar else "costs; no sham, so no attribution"
+    return {"d_pi": d, "bar": bar, "d_pi_over_bar": d / bar, "seed_range": max(seeds) - min(seeds),
+            "gap": abs(a0 - released0), "label": label}
+
+
 def onset_word(arm: Optional[int], a0: Optional[int]) -> str:
     if arm is None:
         return f"not formed by {UNTIL}"
@@ -421,13 +430,15 @@ def train(a) -> int:
         tmp.replace(state)
 
     if state.exists():
-        st = torch.load(state, map_location=device, weights_only=False)
+        # on the CPU, and freed below: a second copy of the state on the card does not fit beside 160m
+        st = torch.load(state, map_location="cpu", weights_only=False)
         require_same_code(st, "resume state")
         if st["rotations"] != R_sha:
             raise X19d160Refused("resume state drew other rotations")
         model.load_state_dict(st["model"])
         opt.load_state_dict(st["opt"])
         start, losses = int(st["step"]), list(st["losses"])
+        del st
     else:
         ct._jdump(d / "meta.json", {"design": "trackC_writeup/design-X19d.md", "arm": arm, "code": CODE,
                                     "deps": DEPS, "rotations": R_sha,
@@ -514,19 +525,40 @@ def probe(a) -> int:
     return 0
 
 
+def lost_arms(dropped: Sequence[str]) -> Dict[str, str]:
+    """Why an arm has no horizon: a refusal marker (diverged, non-finite, a projection refused), or dropped by name.
+    An arm that is merely unfinished is neither, and `read` refuses it."""
+    out = {}
+    for arm in ARMS:
+        r = tg.refusal(ROOT / arm)
+        if arm in dropped:
+            out[arm] = "dropped"
+        elif r is not None:
+            out[arm] = f"refused from update {r['first_bad']}: {r['reason']}"
+    return out
+
+
 def read(a) -> int:
     from trackC_writeup import x13f
     ctl = _load(ROOT / "controls.json")
-    probes = {arm: _load(ROOT / f"probe_{arm}.json") for arm in ARMS}
-    out = {"code": CODE, "arms": {}}
     require_same_code(ctl, "controls.json")
+    lost = lost_arms(getattr(a, "without", None) or ())
+    if "A0" in lost:
+        raise X19d160Refused(f"no control, nothing to read: A0 {lost['A0']}")
+    out = {"code": CODE, "lost": lost, "arms": {}}
     for arm in ARMS:
-        require_same_code(_load(ROOT / arm / "meta.json"), f"{arm}/meta.json")   # the arms ran the same step code
-        if probes[arm]["code"] != CODE:
+        path = ROOT / f"probe_{arm}.json"
+        probe_rec = _load(path) if path.exists() else {"code": CODE, "states": {}}
+        if probe_rec["code"] != CODE:
             raise X19d160Refused(f"probe_{arm}.json is from other code")
-        if not (ROOT / arm / "done.json").exists() or str(UNTIL) not in probes[arm]["states"]:
-            raise X19d160Refused(f"{arm} has not reached {UNTIL}")
-        st = {int(k): v for k, v in probes[arm]["states"].items()}
+        st = {int(k): v for k, v in probe_rec["states"].items()}
+        if arm in lost:                                   # description only: the states it did reach
+            out["arms"][arm] = {"held": {str(s): st[s]["held"] for s in CONTROL_STEPS if s in st},
+                                "last_state": max(st, default=None)}
+            continue
+        if not (ROOT / arm / "done.json").exists() or UNTIL not in st:
+            raise X19d160Refused(f"{arm} has not reached {UNTIL} (nor been refused; --without {arm} drops it)")
+        require_same_code(_load(ROOT / arm / "meta.json"), f"{arm}/meta.json")   # the arms ran the same step code
         lines = [json.loads(x) for x in (ROOT / arm / "train_log.jsonl").read_text().splitlines()]
         share = {r["shares_at"]: float(np.median(r["shares"])) for r in lines if "shares_at" in r}
         out["arms"][arm] = {"held": {str(s): st[s]["held"] for s in CONTROL_STEPS},
@@ -537,18 +569,28 @@ def read(a) -> int:
             out["arms"][arm]["removed_med_after_100"] = float(np.median(removed))
     A = out["arms"]
     rel0 = ctl["static"][f"{UNTIL}.released"]["held"]
+    seeds = seed_losses(ctl, UNTIL)
     h4 = abs(A["A0"]["held"]["1000"] - ctl["seeds"]["1000.0"]) / ctl["seeds"]["1000.0"]
     out["h4"] = {"rel_diff": h4, "pass": h4 <= ct.H4_TOL}
-    out["r0"] = {"pi_share": A["Pi"]["share_med"], "pir_share": A["PiR"]["share_med"], "a0_share": A["A0"]["share_med"],
-                 "sham_keeps_the_sign": A["PiR"]["share_med"] >= SHAM_KEEPS * A["A0"]["share_med"]}
-    res = r1(A["A0"]["held"][str(UNTIL)], A["Pi"]["held"][str(UNTIL)], A["PiR"]["held"][str(UNTIL)], rel0,
-             seed_losses(ctl, UNTIL))
-    if not out["r0"]["sham_keeps_the_sign"] and res["label"].startswith("costs"):
-        res = {**res, "label": f"costs; the sham removed the sign too, so no attribution ({res['label']} as computed)"}
+    out["r0"] = {f"{arm.lower()}_share": A[arm].get("share_med") for arm in ARMS}
+    out["r0"]["sham_keeps_the_sign"] = (None if "PiR" in lost
+                                        else A["PiR"]["share_med"] >= SHAM_KEEPS * A["A0"]["share_med"])
+    a0 = A["A0"]["held"][str(UNTIL)]
+    if "Pi" in lost:
+        res = {"label": f"no reading: Pi did not reach {UNTIL} ({lost['Pi']})"}
+        if "PiR" not in lost:
+            res["d_pir"] = A["PiR"]["held"][str(UNTIL)] - a0
+    elif "PiR" in lost:
+        res = r1_without_sham(a0, A["Pi"]["held"][str(UNTIL)], rel0, seeds)
+    else:
+        res = r1(a0, A["Pi"]["held"][str(UNTIL)], A["PiR"]["held"][str(UNTIL)], rel0, seeds)
+        if not out["r0"]["sham_keeps_the_sign"] and res["label"].startswith("costs"):
+            res = {**res, "label": f"costs; the sham removed the sign too, so no attribution ({res['label']} as computed)"}
     if not out["h4"]["pass"]:
         res = {**res, "label": f"refused: A0 is not the released run at 1000 ({res['label']} as computed)"}
     out["r1"] = res
-    out["r2"] = {arm: onset_word(A[arm]["onset"], A["A0"]["onset"]) for arm in ("Pi", "PiR")}
+    out["r2"] = {arm: lost[arm] if arm in lost else onset_word(A[arm]["onset"], A["A0"]["onset"])
+                 for arm in ("Pi", "PiR")}
     ct._jdump(ROOT / "reading.json", out)
     print(json.dumps(out, indent=1), flush=True)
     return 0
@@ -557,8 +599,10 @@ def read(a) -> int:
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(prog="x19d160")
     sub = p.add_subparsers(dest="cmd", required=True)
-    for name in ("check", "controls", "gate", "probe", "read"):
+    for name in ("check", "controls", "gate", "probe"):
         sub.add_parser(name)
+    sub.add_parser("read").add_argument("--without", action="append", choices=("Pi", "PiR"),
+                                        help="an arm the user dropped; a refused arm needs no flag")
     q = sub.add_parser("theta")
     q.add_argument("--n-micro", type=int, default=N_MICRO)
     q = sub.add_parser("train")

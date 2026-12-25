@@ -296,6 +296,26 @@ a training run has adapted to is likely smaller, so "no cost larger than the bar
 placed (0.3). Static held-out loss, released / `Pi` / `PiR`: 128: 7.169 / 7.181 / 7.171; 512: 4.790 / 4.813 / 4.793;
 1000: 3.655 / 3.690 / 3.661; 2000: 3.114 / 3.165 / 3.125.
 
+### Amendment, 12-24 20:35, A0 at step 11 (`/challenge-pr` on #494, comment 8053260428, and a failed resume)
+
+**Two defects in what was launched at 20:08; both fixed, and the gates and A0 run again from nothing.**
+
+| defect | fix |
+|---|---|
+| A resume ran out of GPU memory (`train` loaded the whole state onto the card and kept it), found by restarting at step 11 | the state is loaded on the CPU and freed; the resume is exercised before the arms are left |
+| "A diverged or refused arm is reported as such and the others go on" was not implemented: a failed `Pi` stopped the chain before `PiR`, and `read` needed all three | `Pi` and `PiR` are soft stages; `read` handles a lost arm (below) |
+
+**Reading with an arm lost** (frozen here, before any arm has passed step 11). Lost = the harness refused it
+(`refused.json`) or the user dropped it (`read --without`). An arm merely unfinished is refused by `read`.
+
+| lost | R1 | R2 |
+|---|---|---|
+| A0 | nothing is read | |
+| `Pi` | "no reading: `Pi` did not reach 2000", with why; D_R beside if `PiR` finished | `PiR` only |
+| `PiR` | D ≤ B: "no cost larger than the bar"; else "**costs; no sham, so no attribution**" | `Pi` only |
+
+A second control in `PiR`'s place (260) has no code path: if chosen it is its own module and reading.
+
 ## Not established by design
 
 - What the turn is for in models other than 160m, or on other data orders (one seed and one order).

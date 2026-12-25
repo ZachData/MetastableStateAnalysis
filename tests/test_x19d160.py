@@ -96,3 +96,59 @@ def test_the_held_loss_is_c4s_mean_at_any_batch(monkeypatch):
     want = x.ct.held_loss(Fake(), rows, "cpu")
     for b in (1, 2, 4):
         assert x.held_loss(Fake(), rows, "cpu", b) == pytest.approx(want, rel=1e-6)
+
+
+def _synthetic_run(root, monkeypatch, done=("A0", "Pi", "PiR"), refused=(), pi=3.2, pir=3.19):
+    """Records shaped as the chain writes them, enough for `read`."""
+    import json
+    monkeypatch.setattr(x, "ROOT", root)
+    stamp = {"code": x.CODE, "deps": x.DEPS}
+    seeds = {f"{s}.{k}": v for s in x.CONTROL_STEPS for k, v in enumerate(SEEDS)}
+    (root / "controls.json").write_text(json.dumps({**stamp, "seeds": seeds,
+                                                    "static": {f"{x.UNTIL}.released": {"held": 3.0}}}))
+    for arm, loss in (("A0", 3.0), ("Pi", pi), ("PiR", pir)):
+        if arm in refused:
+            x.tg.mark_refused(root / arm, first_bad=300, reason="diverged")
+            states = {"0": {"ind": 0.0}, "256": {"ind": 0.0}}
+        elif arm in done:
+            states = {"1000": {"ind": 0.9, "held": 3.0}, "2000": {"ind": 0.9, "held": loss}}
+            (root / arm).mkdir()
+            (root / arm / "meta.json").write_text(json.dumps(stamp))
+            (root / arm / "done.json").write_text("{}")
+            (root / arm / "train_log.jsonl").write_text(json.dumps({"shares_at": x.UNTIL, "shares": [0.5]}) + "\n")
+        else:
+            continue
+        (root / f"probe_{arm}.json").write_text(json.dumps({"code": x.CODE, "states": states}))
+
+
+def _read_label(root, without=()):
+    import json
+    import types
+    x.read(types.SimpleNamespace(without=list(without)))
+    return json.loads((root / "reading.json").read_text())
+
+
+def test_read_with_every_arm(tmp_path, monkeypatch):
+    _synthetic_run(tmp_path, monkeypatch)
+    out = _read_label(tmp_path)
+    assert out["r1"]["label"] == "costs, as a constraint of that size does" and out["lost"] == {}
+
+
+def test_a_lost_sham_leaves_the_cost_with_no_attribution(tmp_path, monkeypatch):
+    for k, kw in enumerate(({"refused": ("PiR",)}, {"done": ("A0", "Pi")})):
+        root = tmp_path / str(k)
+        root.mkdir()
+        _synthetic_run(root, monkeypatch, **kw)
+        out = _read_label(root, () if "refused" in kw else ("PiR",))
+        assert out["r1"]["label"] == "costs; no sham, so no attribution" and out["r2"]["Pi"] == "same step"
+
+
+def test_a_lost_pi_gives_no_r1_and_an_unfinished_arm_is_refused(tmp_path, monkeypatch):
+    _synthetic_run(tmp_path, monkeypatch, refused=("Pi",))
+    out = _read_label(tmp_path)
+    assert out["r1"]["label"].startswith("no reading: Pi did not reach") and "d_pir" in out["r1"]
+    other = tmp_path / "unfinished"
+    other.mkdir()
+    _synthetic_run(other, monkeypatch, done=("A0", "Pi"))
+    with pytest.raises(x.X19d160Refused):
+        _read_label(other)
