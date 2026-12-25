@@ -1386,6 +1386,9 @@ not fixed).
 
 ## 4. Tests that assert a property of the machine, not of the code
 
+- 2026-12-24: `test_session_state_hook` expected `origin/main`'s STATE over a branch's, which held only while both
+  commits landed in one second; under a GPU job's load they did not. A test of "which is newer" sets both dates.
+
 **Instances.**
 - 2026-12-24 (`tools/ts_weights.py`, `tools/ts_e0_backward.py`): both found the main tree with `git rev-parse
   --git-common-dir`, which answers with a path relative to the script's folder, and resolved it against the process's

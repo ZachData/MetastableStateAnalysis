@@ -1,6 +1,6 @@
 # X19d — the training counterfactual: train with the heads kept non-repulsive (design, 2026-12-21; 70m pilot frozen 12-23)
 
-**The 70m pilot is frozen ("The 70m pilot, frozen" below); everything about 160m stays a draft.** Written by Claude on the user's 12-20 20:35 queue ("X19d (design drafted
+**The 70m pilot is frozen ("The 70m pilot, frozen" below; read 12-24). The 160m run is frozen ("The 160m run, frozen" below, 12-24); the sections before it are the draft it came from.** Written by Claude on the user's 12-20 20:35 queue ("X19d (design drafted
 only, as a ROADMAP §8 candidate)"). The delegation in STATE excludes X19d from Claude's freezes. Opening it, its
 budget and every D below are the user's. The ROADMAP row is §8 C11 (candidate). The row it comes from is
 `docs/EXTENDED_STATE.md` X19d: "160m … trained with OV kept non-repulsive …; what the optimizer builds instead …, whether
@@ -181,7 +181,7 @@ factor (logged: `pen_grad_norm`, `grad_norm`); Pi's constraint depends on the he
 **Lean (placed by Claude, before any output):** Pi stable to 1000, 0.85; Pen meets P1, 0.60; Pi's training loss above
 A0's at 1000, 0.65. **Data:** `data/trackC/x19d/` (WDS_500), ≈ 10 GB an arm; ≈ 7.3 h an arm at 26 s an update.
 
-## A sham arm for 160m (draft by Claude, 2026-12-24; not frozen, the user's to take or drop)
+## A sham arm for 160m (draft by Claude, 2026-12-24; **taken by the user the same day**, frozen below)
 
 Why: forbidding repulsion from step 0 removes about half of each core, so a loss cost in Pi cannot be attributed to the
 **sign** without an arm under a constraint of the same size that does not target it.
@@ -204,6 +204,66 @@ share as Pi in distribution. It is the same code as Pi with V_h read as R V_h.
 (both constraints are basis-dependent). Cost: one more 160m arm, ≈ 40 h to 2000. The alternative shams (random noise of
 Pi's per-update size; the mirror constraint that forbids attraction) are weaker: noise is not a constraint the
 optimizer pushes against, and the mirror removes the sign the trained model uses to copy.
+
+## The 160m run, frozen 2026-12-24 (before any 160m training or control output)
+
+**The user's choice (12-24):** "Launch with sham arm"; frozen by Claude, delegated the same day ("Yes, freeze and
+run"; `state_log.md` "Decided 2026-12-24 17:35"). Producer `x19d160.py`. Scan: `lit-X19d.md`. Tier 1; nothing
+registered. This section replaces the draft's arms, readouts and decisions above where they differ.
+
+| arm | what | to step |
+|---|---|---|
+| **A0** | Pythia's recipe from seed 0's released step 0 on Pythia's data order (C4's harness at 160m's rate: 6 × 10⁻⁴, floor 6 × 10⁻⁵; micro-batch 2; bf16) | 2000 |
+| **Pi** | A0, every head projected to a PSD symmetric part after each update and at step 0 | 2000 |
+| **PiR** | A0, the same projection on C' = Rᵀ proj(R C), R one drawn rotation (det +1) per head | 2000 |
+
+Run in that order, each arm resumable. Pen and Π₁₂₈ are not run (the option taken names three arms).
+
+**Known answers (each refuses).** H1: the saved step 0 is bit-equal to the released one. H3: the zero-initialised
+biases' increments agree in sign with the released run's at steps 2 and 4 (≥ 0.95). H5: at step 0, the median share the
+sham removes is within 10 % of Pi's. K3 after every projection. H4, at read time: A0's held-out loss at 1000 within 2 %
+of released seed 0's, else R1 is refused.
+
+**Gate (before any arm trains).** Planted effect: the static projection of released seed 0 at step 2000 must read as a
+cost by R1's bar. Planted null fails if the loader that reads an arm's state disagrees with the controls' loader on the
+same released state by more than 10⁻⁴ relative. **No statistical planted null exists for this bar:** it is the released
+seeds' range, so any difference among them is inside it by construction; how often a run on this harness strays past it
+with no constraint is not measured (A0's own distance from released seed 0 widens the bar).
+
+**R1 (primary).** Held-out loss on C4's 64 rows at step 2000. D = L_Pi − L_A0, D_R = L_PiR − L_A0, bar B = the larger of
+the range of released seeds 0–9 at 2000 and |L_A0 − L_released seed 0|.
+
+| in this order | label |
+|---|---|
+| D_R − D > B | sham harder: no reading |
+| D ≤ B | no cost beyond the noise |
+| D − D_R > B | costs, and the cost is the sign's |
+| D_R > B | costs, as a constraint of that size does |
+| otherwise | costs, not separated from the sham |
+
+**R0 (validity).** If PiR's median repulsive share at 2000 is below half of A0's, the sham removed the sign too, and a
+"costs" label attributes nothing.
+
+**R2.** Induction's onset: the first saved step at which `x13f`'s probe (largest head) is ≥ 0.5 and stays; each arm
+against A0: same step, later, earlier, or not formed by 2000.
+
+**R3, description, none counted:** the static projections' losses at 128–2000 (what removal costs without adapting), the
+removed shares over training, repulsive and skew shares, previous-token and copy gain. The draft's substitute readouts
+(MLP write along the context mean, same-id cosine, effective rank, the energy break) are a later unit from the saved
+states.
+
+**Exit and budget.** R0–R2 read. A diverged or refused arm is reported as such and the others go on. GPU: measured by
+`theta` before the launch.
+
+**Preflight omitted, argued:** `tools.design_preflight`'s synthetic population has no training run to stand in for; the
+positive control is the static projection and the null is the loader check above.
+
+**Lean (placed by Claude, before any 160m output).** Pi reaches 2000 without divergence: 0.85; PiR: 0.85. R1 reads "no
+cost": 0.3; "the sign's": 0.35; "as a constraint of that size": 0.2; other: 0.15. Induction forms in Pi by 2000: 0.85.
+
+**Not established by this design.** One seed, one data order. The constraint is basis-dependent: a head can turn V's basis.
+The sham is matched in size at the init only, and it leaves some but not all sign patterns open (a negative real
+eigenvalue needs directions R turns by ≥ 90°).
 
 ## Not established by design
 

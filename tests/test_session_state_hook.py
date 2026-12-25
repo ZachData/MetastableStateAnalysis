@@ -30,7 +30,9 @@ def repos(tmp_path, monkeypatch):
     git(up, "commit", "-qam", "new"); git(up, "push", "-q", "origin", "HEAD:main")
     git(up, "switch", "-qc", "pr")
     (up / "STATE.md").write_text("branch state\n")
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2000-01-01T00:00:00")   # older than main's STATE, however slow the box
     git(up, "commit", "-qam", "pr state"); git(up, "push", "-q", "origin", "pr")
+    monkeypatch.delenv("GIT_COMMITTER_DATE")
     git(up, "switch", "-qc", "merged", "main")
     (up / "m.txt").write_text("m\n")
     git(up, "add", "m.txt"); git(up, "commit", "-qm", "m1"); git(up, "push", "-q", "origin", "merged")
