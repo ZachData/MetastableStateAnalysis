@@ -42,7 +42,7 @@ proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`
 
 Still open from those (all yours to open; X19c′ read 12-24, refused at its gate):
 - ~~X19a‴: how far the data's span reaches~~ **answered by X19a⁗ (12-19: past PC 50, fading)**; the line was stale (12-24).
-- X19h″: a turn-sized edit on IOI (not run: an arbitrary choice). Its other two variants are X19h‴ (opened 12-24).
+- X19h″: a turn-sized edit on IOI (not run: an arbitrary choice). Its other two variants were X19h‴ (read 12-24: single cells at 2000; seed 1 not read, its gate 3 failed).
 - X20f: a causal key-read ablation.
 
 ## 2 · Two to four weeks out, cheapest first
