@@ -277,6 +277,25 @@ eigenvalue needs directions R turns by ≥ 90°).
 that allows repulsion), replace it with a rank cap (basis-invariant and sign-free, but not matched in severity), or drop
 it for a second `A0`. A replacement goes in its own module; `x19d160.py` is not edited once an arm has started.
 
+### Gates, 12-24 19:36–20:05, before any arm trained (all pass)
+
+Records `data/trackC/x19d/m160/`: `check.json` sha256 `5899050b7d01`, `controls.json` `656ec7a9c556`, `gate.json`
+`aa22d4d89c6c`; code `54ee9d3d21ee`. Three fixes came first, none touching a number an arm will produce: the held-out
+loss is read two rows at a time (eight do not fit at 160m), the launch sets PyTorch's expandable segments, and a stale
+step-0 checkpoint is refused.
+
+| check | result |
+|---|---|
+| H1, H3, H5 | step 0 bit-equal; bias signs agree 0.999 / 0.993 at steps 2 / 4; sham removes 0.503 against `Pi`'s 0.504 |
+| throughput (`theta`, at code `f7a16af0175c`, before the loss fix) | 63.5 s an update, projection 0.5 s, 7.5 GB peak: ≈ 35 h an arm |
+| planted null (loader) | relative difference 0 |
+| planted effect | static `Pi` at 2000: D = 0.051 nats against B = 0.035 (the released seeds' range), D / B = 1.43 |
+
+**Read beside before the arms:** B is 70 % of the cost of projecting a released model and not letting it adapt. A cost
+a training run has adapted to is likely smaller, so "no cost larger than the bar" is the likelier label than the lean
+placed (0.3). Static held-out loss, released / `Pi` / `PiR`: 128: 7.169 / 7.181 / 7.171; 512: 4.790 / 4.813 / 4.793;
+1000: 3.655 / 3.690 / 3.661; 2000: 3.114 / 3.165 / 3.125.
+
 ## Not established by design
 
 - What the turn is for in models other than 160m, or on other data orders (one seed and one order).

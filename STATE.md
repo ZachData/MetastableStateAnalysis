@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-24 19:45 (C1 closed; X19c′ read: refused at its gate; X16's Q10 answered; 160m design amended after review; X19h‴ running). **Overwrite this line.**
+**Last updated:** 2026-12-24 20:15 (160m gates pass and the three arms launched, ≈ 4.4 GPU-days; C1 closed; X19c′ refused at its gate; X19h‴ read). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **Yours, 12-24 17:35 (run to EOD 12-25; `state_log.md`).** **X19h‴** (seed 1; `design-X19h3.md`) running since 19:27; then the **160m gates** (`x19d160 check`, `theta`, `controls`, `gate`) and launch A0, Pi, PiR (`design-X19d.md` "The 160m run", amended 19:15; ≈ 4–6 GPU-days). Claude may freeze designs (gate, push, run, `/challenge-pr`) |
-| Done 12-24 | **X19c′: refused at its gate** (a uniform repulsive shrink beats the flip's own direction at low dose; "mixed" as computed). **C1: no cluster definition here passes both a planted positive and its nulls.** **X16: Q10** closes on (M, OOᵀ, VᵀV) per head, on nothing under Adam (§16). 70m pilot: all four bars pass (`status-C.md`) |
+| Active | **X19d at 160m, running since 12-24 ≈ 20:15** (`design-X19d.md` "The 160m run"; gates all pass): A0, then `Pi`, then `PiR`, ≈ 35 h each; ends ≈ 12-29. It holds the GPU. **Resume after a reboot:** `bash data/trackC/x19d/m160_run/resume.sh` (arms resume from `resume.pt`, ≤ 25 updates lost). **To stop before `PiR`** (260): kill the launcher (`m160_run/launcher.pid`, its whole process group) once `m160_run/exit.log` shows stage 4 done. Yours, 12-24 17:35 (`state_log.md`) |
+| Done 12-24 | **X19c′: refused at its gate** (a uniform repulsive shrink beats the flip's own direction at low dose). **X19h‴: "single cells"** on seed 0 at step 2000; seed 1 not read. **C1: no cluster definition here passes both a planted positive and its nulls.** **X16: Q10** (§16). 70m pilot: all four bars pass (`status-C.md`) |
 | Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
-| Next | X19h‴'s reading; the 160m gates and launch |
+| Next | Check the arms daily (first: A0 past step 500, loss near the released curve). At the end: `x19d160 read` is the chain's last stage; write the 160m page |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -59,6 +59,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
+- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches.
 - `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - The hook prints the newest STATE, unmerged branches included (12-23). Start long runs with `scripts/launch.sh`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
