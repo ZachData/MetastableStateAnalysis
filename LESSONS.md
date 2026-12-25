@@ -37,6 +37,10 @@ sentence.** Update this table when an instance is added.
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- 2026-12-24: **STATE and a pushed commit message said the 160m arms were launched when they were not.** One command
+  wrote `resume.sh`, then checked, committed and pushed the text saying "launched"; nothing ran the script. Found about
+  five minutes later, on the next step, so nothing was lost. Rule: **write "running" only after the run's first output
+  has been read** (the same order "open the first output" already asks for).
 - 2026-12-24, twice in one day (and C9 that morning): **options put to the user from queue lines, not from the status
   files.** A batch question offered "how far the span reaches" (read by X19a⁗ on 12-19, under a different ID) and "IOI
   floor vs OV turn" (X19h, X19h′, 12-19), and the user picked both. Rule: **before an option is offered, grep the status
