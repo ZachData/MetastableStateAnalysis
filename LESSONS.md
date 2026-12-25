@@ -1157,6 +1157,7 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
 ## 3. The input changes underneath code that assumed it was fixed
 
 **Instances.**
+- 2026-12-24, C1's GPT-2 Large count: the run loaded its second model only after finishing the first. `pythia-410m`'s `main` has no weights on disk (the step revisions do), so it failed about 12 minutes in and the whole run was repeated. It had no gate stage, against CLAUDE.md's "gate stage first". Before a loop over models or checkpoints, open every one of them; a launch's first stage can do only that.
 - 2026-12-03, figure 13 (Blocked 116): `numbers produce` refused on `repo:core/evalues.py`,
   changed by #438 after the table was last written. No check had flagged it, because CI's `numbers
   check` reads the table, not the records' hashes. Separately, the main tree's `.venv`, which wrote
