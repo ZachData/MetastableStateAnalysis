@@ -15,5 +15,16 @@ V = QᵀQ value matrices in trained language models; training-time clamping of a
 | McDougall et al., arXiv 2310.04625 (again, `lit-X19p.md`) | negative heads suppress copying; asks whether they form beside copying heads | R3's substitute: what suppresses copying when heads cannot |
 
 **Not found:** a language model trained with its OV maps held positive semidefinite, or with a penalty on their
-negative-real-part eigenvalues. So the pilot repeats no known run as far as these summaries show. Before X19d's
-result is written up, 2404.07129 and 2605.18826 need reading in full. Ledger line: `docs/lit_ledger.md`.
+negative-real-part eigenvalues. So the pilot repeats no known run as far as these summaries show. Ledger line: `docs/lit_ledger.md`.
+
+## The two papers, read 2026-12-24 (after the 160m design froze, before any 160m output)
+
+Read by a fetch agent from the HTML versions; Claude saw its report, not the pages.
+
+| paper | how much was read | what it constrains | for X19d |
+|---|---|---|---|
+| 2404.07129 | verbatim to ≈ 57 % (to App. D.1.1); the rest only as a model-made summary | activations clamped during training of a 2-layer, width-64 model on an Omniglot in-context task; no weight or eigenvalue constraint | not done already. App. D.1.1: the subspaces a circuit uses depend on initialisation, so a constraint fixed in weight coordinates may not be neutral (a reason the sham arm is needed; one seed cannot separate it) |
+| 2605.18826 | in full | the **query–key** matrix as skew minus positive diagonal (every Re λ ≤ 0), models of 7M–355M trained from scratch; OV untouched | not done already; nothing on OV or anti-copying |
+
+**For the write-up:** cite 2404.07129 for training-time intervention, and say the constraint here is on weights
+(OV's symmetric part), theirs on activations.
