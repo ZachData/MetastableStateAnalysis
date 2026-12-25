@@ -48,6 +48,7 @@ ARMS = ("A0", "Pi", "PiR")
 UNTIL = 2000
 SAVE_STEPS = tuple(s for s in ct.SAVE_STEPS if s <= UNTIL)
 N_MICRO = 512
+HELD_BATCH = 2                                   # placed: what fits beside 160m on the 3080
 SEED_R = 160                                     # the sham's rotations, drawn once
 SEEDS = tuple(range(10))
 CONTROL_STEPS = (1000, 2000)
@@ -131,13 +132,30 @@ def effect_gate(static_pi: float, static_pir: float, released0: float, seeds: Se
     return {**r, "pass": r["d_pi"] > r["bar"]}
 
 
+def held_loss(model, rows, device, batch: int = HELD_BATCH) -> float:
+    """`c4_train.held_loss` on the same 64 rows, ``batch`` at a time and freeing the logits: at 160m's
+    width eight rows do not fit the 10 GB card."""
+    import torch
+    import torch.nn.functional as F
+    lo, hi = ct.HELD_OUT
+    x_all = torch.from_numpy(np.asarray(rows[lo:hi]).astype(np.int64)).to(device)
+    tot = 0.0
+    with torch.no_grad():
+        for k in range(0, len(x_all), batch):
+            r = x_all[k:k + batch]
+            lg = model(input_ids=r[:, :-1]).logits.float()
+            tot += float(F.cross_entropy(lg.reshape(-1, lg.shape[-1]), r[:, 1:].reshape(-1))) * len(r)
+            del lg
+    return tot / len(x_all)
+
+
 def held_of(path: Path, rows, device) -> float:
     """The held-out loss of a saved state: the one reader of an arm's loss."""
     import torch
     from transformers import GPTNeoXForCausalLM
     from core.models import from_pretrained_eager
     m = from_pretrained_eager(GPTNeoXForCausalLM, str(path), torch_dtype=torch.float32).to(device).eval()
-    return ct.held_loss(m, rows, device)
+    return held_loss(m, rows, device)
 
 
 # ---------------------------------------------------------------- the model and the sham
@@ -315,7 +333,7 @@ def controls(a) -> int:
     require_same_code(rec, str(path))
 
     def held(m) -> float:
-        return ct.held_loss(m.eval(), rows, device)
+        return held_loss(m.eval(), rows, device)
 
     for s in CONTROL_STEPS:
         for k in SEEDS:

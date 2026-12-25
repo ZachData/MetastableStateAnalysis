@@ -80,3 +80,19 @@ def test_a_record_from_another_step_function_is_refused():
                 {"code": "0" * 12, "deps": x.DEPS}):
         with pytest.raises(x.X19d160Refused):
             x.require_same_code(rec, "there")
+
+
+def test_the_held_loss_is_c4s_mean_at_any_batch(monkeypatch):
+    import torch
+
+    class Fake:
+        def __call__(self, input_ids):
+            g = torch.Generator().manual_seed(0)
+            table = torch.randn(32, 32, generator=g)
+            return type("O", (), {"logits": table[input_ids]})
+
+    rows = np.random.default_rng(0).integers(0, 32, (6, 9))
+    monkeypatch.setattr(x.ct, "HELD_OUT", (0, 6))
+    want = x.ct.held_loss(Fake(), rows, "cpu")
+    for b in (1, 2, 4):
+        assert x.held_loss(Fake(), rows, "cpu", b) == pytest.approx(want, rel=1e-6)
