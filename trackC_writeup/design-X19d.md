@@ -323,6 +323,10 @@ filtered in code: an edit to `x19d160.py` would restart the arms).
 
 A second control in `PiR`'s place (260) has no code path: if chosen it is its own module and reading.
 
+**H4 looked at early, 12-25 14:30, on CPU** (`held_of` on `A0/ckpt/step1000`, the 64 held rows, code `9a9978d74a10`):
+A0 **3.6310** against released seed 0's 3.6549, 0.65 % (limit 2 %), inside the ten seeds' 3.604–3.681. One arm only, no
+difference read. `read` computes H4 again from `probe_A0.json`, and that is the one that counts.
+
 ## Not established by design
 
 - What the turn is for in models other than 160m, or on other data orders (one seed and one order).
