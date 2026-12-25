@@ -710,6 +710,12 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-24: **a 4-day chain was launched with a resume path never run, and without the design's lost-arm rule.**
+  X19d at 160m: `train` loaded the whole saved state onto the card and kept it, so every resume ran out of memory
+  (found by restarting on purpose at step 11); the design said "a diverged or refused arm is reported as such and
+  the others go on", and the chain's stages and `read` did neither (`/challenge-pr` on #494). Both were fixed with
+  20 minutes lost. Rule: **before a multi-day run is left, kill it after its first save and resume it, and check
+  each sentence of the design's exit rule against a stage or a branch of the reader.**
 - 2026-12-15, C10 U3: S2's hook (Track S, 2026-10-21) was checked against the model only at steps 0 and 8000,
   and every later unit using it (S2's own arms at 143000 among them) trusted it at the other steps. C10 U3
   re-ran the wiring check at each of its steps: at 143000 the hook reproduces the model only to 5.15e-4, above
