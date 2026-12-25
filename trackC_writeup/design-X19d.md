@@ -317,6 +317,10 @@ placed (0.3). Static held-out loss, released / `Pi` / `PiR`: 128: 7.169 / 7.181 
 | `Pi` | "no reading: `Pi` did not reach 2000", with why; D_R beside if `PiR` finished | `PiR` only |
 | `PiR` | D ≤ B: "no cost larger than the bar"; else "**costs; no sham, so no attribution**" | `Pi` only |
 
+A lost arm's `held` values in `reading.json` are description only, and **any at or past the refusal's `first_bad` are
+states of a bad stretch, not a number to quote** (`/code-review` on the reader, 12-24; `lost` names `first_bad`. Not
+filtered in code: an edit to `x19d160.py` would restart the arms).
+
 A second control in `PiR`'s place (260) has no code path: if chosen it is its own module and reading.
 
 ## Not established by design
