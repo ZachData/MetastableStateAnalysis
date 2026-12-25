@@ -31,7 +31,8 @@ PILE = Path("/run/media/system/HDD_1TB/mets_data/c4/pile/document-00000-of-00020
 ROW = 2049
 FIRST_HELD = 4000 * 1024          # c4_train.HELD_OUT[0]
 N_HELD, N_PASSAGES, N_TOKENS, SEED = 64, 40, 512, 0
-MODELS = {"gpt2-large": "gpt2-large", "pythia-410m": "EleutherAI/pythia-410m"}   # 410m's main = step143000
+MODELS = {"gpt2-large": "gpt2-large", "pythia-410m": "EleutherAI/pythia-410m"}
+REVISION = {"pythia-410m": "step143000"}          # the local cache holds no weights for its `main`
 KNOWN = ("pythia-410m", "embedding")
 NULL_BAR = 0.5
 
@@ -124,7 +125,8 @@ def run(out: Path = OUT) -> dict:
         short = [i for i, x in enumerate(ids) if len(x) != N_TOKENS]
         if short:
             raise ValueError(f"{name}: passages {short} have fewer than {N_TOKENS} tokens")
-        model = from_pretrained_eager(AutoModel, repo, cache_dir=hub, torch_dtype=torch.float32).eval()
+        kw = {"revision": REVISION[name]} if name in REVISION else {}
+        model = from_pretrained_eager(AutoModel, repo, cache_dir=hub, torch_dtype=torch.float32, **kw).eval()
         r = [repeated_types(x) for x in ids]
         cnt: dict = {k: [] for k in ("embedding", "layer0", "middle", "last", "planted", "dropped")}
         rng = np.random.default_rng(SEED)
@@ -149,7 +151,7 @@ def run(out: Path = OUT) -> dict:
     planted = all(res[n]["readings"]["planted"]["verdict"] == "a repeat count" for n in MODELS)
     record = {"schema": "c1_count/1", "tier": "1 (exploratory, unregistered)", "code": code_sha(),
               "input": {"rows": pick, "first_held": FIRST_HELD, "tokens": N_TOKENS, "seed": SEED,
-                        "models": MODELS,
+                        "models": MODELS, "revisions": REVISION,
                         "ids_sha256": hashlib.sha256(np.concatenate(rows).tobytes()).hexdigest()[:12]},
               "toolchain": {"python": sys.version.split()[0], "hdbscan": version("hdbscan"),
                             "transformers": version("transformers"), "torch": torch.__version__},
