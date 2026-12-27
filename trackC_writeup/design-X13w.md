@@ -5,6 +5,9 @@ vector at B_P 264 and whether it is what makes that run transient"). The user's 
 (`docs/state_log.md` "Decided 2026-12-27 05:12"); frozen by Claude, delegated. Tier 1, description, no registry row.
 CPU (the GPU holds X19d's run). **Budget:** 1 unit. **Exit:** the two tables, or a failed check.
 
+*Naming note, 2026-12-27:* "X13 (g)" here is this unit (called X13w elsewhere, after this file). It is not C8′'s carried
+candidate (g), "(iv)'s other arms" (ROADMAP §8), which has not run.
+
 ## The question
 
 At 264, eight updates after B_P's fresh optimiser, the MLP input of blocks 3–5 is nearly one vector at every
