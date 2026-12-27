@@ -867,3 +867,5 @@ Over 2× the median: one long session on the user's "minimum of 10hrs" (X19c, X1
 | 2026-12-23 | Instruction audit, X19d pilot launch, run tooling, PR collapse · subagents: general-purpose sonnet-5-6 2.0M | 98 | 360k | 19.4M | 165k | #494 |
 | 2026-12-25 | 12-24: X19d pilot to 160m launch, X19c′, X19h‴, C1, X16, X13 (e)–(f); 12-25: 160m watch · subagents: general-purpose sonnet-5-6 13.3M, web-fetch haiku-5-5 1.1M | 532 | 367k | 113.3M | 389k | #494 |
 Over 2× the median: one session running since 12-24 05:00 on the user's "at minimum 10hrs" and then "until tomorrow eod", through a compaction, with many short waits on GPU runs, each re-reading the context (`LESSONS.md` 9).
+| 2026-12-27 | 12-27: 160m resume, X19d substitute readouts, X16 §17–19, X13w · subagents: general-purpose sonnet-5-6 2.2M, web-fetch haiku-5-5 131k | 260 | 367k | 57.3M | 202k | #495 |
+Over 2× the median: one session on the user's "minimum of 10hrs" (four units, two reviews) through a compaction, with waits on CPU runs that each re-read the context (`LESSONS.md` 9).

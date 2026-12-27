@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-27 05:50 (160m chain resumed 04:55; substitute readouts frozen and gated; PR #495). **Overwrite this line.**
+**Last updated:** 2026-12-27 11:00 (160m A0 at step 1406; substitute readouts gated; Q11, §18, §19, X13w closed; PR #495). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **X19d at 160m** (`design-X19d.md` "The 160m run" and amendments). Stopped by the 12-25 16:07 shutdown, **resumed 12-27 04:55** (gates pass; A0 from step 1080). At 64 s an update: A0 ends ≈ 12-27 21:30, `Pi` ≈ 12-29 09:00, `PiR` ≈ 12-30 20:00. It holds the GPU. **Resume after a reboot:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 10 min of gates, then from `resume.pt`, ≤ 25 updates lost) |
-| In session 12-27 | Your CPU units (`state_log.md` "Decided 2026-12-27 05:12"). **Substitute readouts: frozen and gated** (`status-C.md` "X19d's substitute readouts"); arm reads wait for the arms. Then X16's Q11, C8′'s shared vector at B_P 264. Two picks were already done and are dropped: C10 residuals (12-20), Q9's rank half (12-24) (`LESSONS.md` 1; my error) |
+| Active | **X19d at 160m** (`design-X19d.md` "The 160m run" and amendments). Stopped by the 12-25 16:07 shutdown, **resumed 12-27 04:55** (gates pass; A0 from step 1080). At 64 s an update: A0 ends ≈ 12-27 21:40, `Pi` ≈ 12-29 09:00, `PiR` ≈ 12-30 20:00. It holds the GPU. **Resume after a reboot:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 10 min of gates, then from `resume.pt`, ≤ 25 updates lost) |
+| Done 12-27 | Your CPU units (`state_log.md` "Decided 2026-12-27 05:12"), all tier 1. **Substitute readouts** frozen and gated (`status-C.md` "X19d's substitute readouts"; arm reads wait). **X16** (`MATH_TRAINING_SYMMETRY.md` §17.1–19.1): QK leaves random first on 70m, OV on 160m / 410m; a head's init shows in its symmetric fraction at 512, not from 2000; a toy's onset moves 1.87 × with OV's split, 1.25 × with QK's. **X13w** (`status-C.md`): B_P's shared vector is the control's writers ≈ 700 × larger; removing it does not remove the break. Already done when offered: C10 residuals, Q9's rank half (my error, `LESSONS.md` 1) |
 | Done 12-24 | X19c′ refused at its gate; X19h‴ "single cells" (seed 0); C1: no definition passes both its positive and nulls; X16 Q10; 70m pilot passes (`status-C.md`; X19c's page there too) |
-| Next | Check the arms daily (`m160_run/exit.log`). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `x19d_subst read` (CPU, minutes); write the 160m page |
+| Next | Check the arms daily (`m160_run/exit.log`). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `x19d_subst read` (CPU, minutes); write the 160m page. **The cheap CPU queue is empty**: the next pick is yours (`docs/EXTENDED_STATE.md`; X13w's Parked intervention and X19d's follow-ups need the GPU) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
