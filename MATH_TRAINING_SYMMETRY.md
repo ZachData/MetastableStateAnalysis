@@ -1386,7 +1386,8 @@ Producer: `tools/ts_seeds.py` (records `data/ts/q11/`), tests `tests/test_ts_see
 
 ### 17.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q11/pythia-{70m,160m,410m}.json` and `reading.json`; thirty runs, CPU ≈ 35 min. **Gates (pass on all
+Records `data/ts/q11/pythia-{70m,160m,410m}.json` (`3d2cf93a1ced`, `ad0fb64e6c56`, `2c33f7ccc1dc`) and
+`reading.json` `7dcec5f12be2`; thirty runs, CPU ≈ 35 min. **Gates (pass on all
 three):** seed 0 equals §13.1's records exactly (70m, 410m; 160m has none); ρ(I, 16) ≥ 0.99; the label rule on the
 cross-seed pairing picks nothing (largest \|ρ\| 0.12 on 70m, 0.05 and 0.03 on the others, so the flat 0.1 bar first
 written would have refused 70m by chance).
@@ -1457,3 +1458,24 @@ read as moved.
 "imbalance first" (0.7). 70m: OV "imbalance first" (0.7), QK "imbalance first" (0.7).
 
 Producer: `tools/ts_seeds_e1.py` (records `data/ts/q11e1/`), tests `tests/test_ts_seeds_e1.py`.
+
+### 18.1 What it found (2026-12-27; one unit, closed at its exit)
+
+Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`3ef779237a3e`, `86f12e06202c`, `89fbfc920db8`), `reading.json`
+`70a8bca155ce`; CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
+step 16 is at most 0.002; the toy reads 0.004 under gradient descent and 88 under AdamW.
+
+| first step: fraction \|z\| > 3 → imbalance ratio > 0.1 | 70m | 160m | 410m |
+|---|---|---|---|
+| OV | 2000–4000 → 1000: **imbalance first** | 512 → 2000: **fraction first** | 512 → 2000: **fraction first** |
+| QK | 1000 → 256–512: **imbalance first** | 1000 → 512: **imbalance first** | 2000 → 1000: **imbalance first** |
+
+Every cell is 10 seeds of 10. **§13.1's statement holds on every seed of 410m, and on 160m:** OV's symmetric fraction
+is far from random while the quantity exact gradient flow would keep for OV has barely moved (median head at 512:
+0.016 on 410m, 0.026 on 160m), and QK is the other way round. On 70m both matrices' imbalances move first. All six
+leans held.
+
+**What it does not say.** "Imbalance moved" is a ratio over the kept quantity's own size, which for QK is sampling
+noise at the init (§13.1), so QK passes 0.1 early partly because its denominator is small; the OV and QK columns are
+not comparable as amounts of movement. Nothing here says why the size changes OV's order.
+

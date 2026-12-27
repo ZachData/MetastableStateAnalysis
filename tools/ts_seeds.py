@@ -34,7 +34,7 @@ RHO_BAR, P_BAR, N_PERM = 0.2, 0.001, 10000
 EFFECT_STEP, EFFECT_BAR = 16, 0.8
 Z_BAND = 3.0
 AGREE = 9                                             # seeds of 10 for a label in (A)
-KNOWN_TOL = 1e-9
+KNOWN_TOL = 1e-9                                      # placed (§17 planted checks): §13.1 records
 SD_ZERO = 1e-12
 HUBS = ("/run/media/system/WDS_500/Mets/data/hf/hub", "/run/media/system/HDD_1TB/mets_data/hf/hub",
         "/run/media/system/WDS_500/Mets_hdd_storage/hf/hub")
