@@ -1,0 +1,101 @@
+# Plan: is Pythia's init a bad region of weight space, and can the movement out of it be derived?
+
+**Written 2026-12-27.** A plan, not a phase: nothing is registered. It opens as a phase only if the user says so
+(exit condition and budget in §7). Self-contained, so a later session or a stronger model can start from it.
+
+## 1. The user's question
+
+Pythia starts from a random init. In early training the tokens' interaction energy (the Geshkovski particle
+picture) rises or falls with depth. **Hypothesis (H-T):** the init sits in a region of weight space that is not
+suited to training, and training transports the weights into a particular subspace; a run whose energy is monotone
+in depth throughout would already be there. Goal: derive mathematically what moves, where, and why, and check it on
+every model we have. Entry point: the source theory's question about random Q, K, V.
+
+## 2. Facts that change the framing
+
+| Point | What is so | Source |
+|---|---|---|
+| The init | IID Gaussian, biases 0: `small_init` σ = √(2/5d) (embeddings, QKV, MLP in), `wang_init` σ = 2/(L√d) (attention out, MLP out). Not Xavier | `p1d_cluster_ensemble/lit-1d.md` row 2 |
+| The window | Zero monotonicity violations at steps **8–64**, not the first 8; steps 0–4 have 3–4; the break is at 128–512 | `p2_eigenspectra/status-2.md` "Headline result" |
+| Monotone energy | A property of activations on given inputs. In weight space it cuts out a region (inequalities per layer and prompt), not a linear subspace | definition |
+| The init already contracts | Random weights of Pythia's shape raise the mean token cosine from 0 to 0.56 over 24 blocks | `MATH_TRAINING_SYMMETRY.md` §17.1 |
+| The first updates | Sign steps that add the unigram (next-token frequency) vector to every position | same, §9.3 |
+| Forgetting | AdamW leaves e^{−λτ₁} of the init: 0.11 (410m), 6 × 10⁻⁴ (70m) at 143000 | same, §9.2, §8.5 |
+| Removing the mean | Centred violations at β 3.5, seed 0: 59 at step 0, 4–5 at 32–128, 72–79 at 1000–4000. A shared vector alone does not explain this | `trackC_writeup/status-C.md`, the centred-cloud date row |
+
+So "energy monotone" does not by itself mean "well placed": the init is mostly monotone already, and adding one
+shared vector keeps it so. For rows y_i + a·u (y_i unit, u unit, ⟨y_i, u⟩ = p for all i, a ≥ 0 and a > −p),
+cos_ij = 1 − (1 − ⟨y_i, y_j⟩)/(1 + 2ap + a²), which rises with a.
+
+## 3. Random Q, K, V: what is derived
+
+At the init a score q·k/√d_h has standard deviation about 2/5 at any width, so attention is close to uniform over
+the causal prefix, and the Gram matrix of the stream obeys the recursion in `MATH_TRAINING_SYMMETRY.md` §17. This is
+known territory in general (Noci et al. 2206.03126; Cowsik et al. 2403.02579; Giorlandino & Goldt 2505.24333;
+random-weight particle models 2604.01978, 2601.21942; the last four seen only as search summaries or repo notes).
+What may be ours is Pythia's two σ, parallel residual and repeated tokens, and the link to trained checkpoints.
+
+## 4. Goals
+
+| Goal | Deliverable | Done when |
+|---|---|---|
+| G1. The init, exactly | Energy per layer at step 0 in closed form, with its finite-width spread | the recursion and its fluctuation predict the fall counts of the real step-0 checkpoints, all seeds |
+| G2. Define the target | A G-invariant description of "where trained weights are" (G: the maps that leave the function unchanged, §8.2) | the definition gives one value for two equivalent weight sets, and differs between step 0 and trained |
+| G3. Explain monotone 8–64 | A statement of which term of the weight update causes it | removing that term from the checkpoint's activations restores the step-0 falls, or the explanation is dropped |
+| G4. Explain the break at 128–512 | The term that first makes the energy fall | dated on 410m and 70m and tied to a weight quantity that can be read without a forward pass |
+| G5. Decide H-T | One of: supported, refuted, not testable | §6 |
+
+Not a goal: predicting the trained weights themselves (§4 Q11 of the math register; untouched and judged out of reach).
+
+**One constraint already available (argued here, to be written as a checked proof under G2).** The init law is IID
+and the AdamW update acts coordinate by coordinate, so permuting heads or MLP neurons of a run gives another run of
+equal probability. The distribution of trained weights over seeds is therefore permutation-invariant: whatever set
+training moves to is closed under these permutations, and no one coordinate subspace can be singled out. Rotations
+do not carry over, because Adam is not rotation-equivariant.
+
+## 5. Experiments
+
+| # | Question | Method | Reading that would count against | Needs |
+|---|---|---|---|---|
+| X1 | Is the step-0 script right? | compare `tools/init_energy.forward` with HF GPT-NeoX on the same weights | states differ beyond rounding | `transformers`; no data |
+| X2 | Why does finite width fall where the recursion does not? | 1/d fluctuation of the increment; 100s of draws; record fall sizes | fall rate does not shrink with d | cloud CPU |
+| X3 | Does step 0 predict the released checkpoints? | rules fixed first, then the 9 battery prompts on 410m and 70m step 0 and PolyPythias step 0 | fall counts outside the draws' range | checkpoints |
+| X4 | G3: the shared vector | at steps 8–64, project out the unigram direction, recount falls; control: a random direction of equal norm | falls do not return, or return for the control too | checkpoints |
+| X5 | G3/G4: weight swap | E with step-0 weights plus only the rank-one part of ΔW; and with everything but it | the rank-one part does not carry monotonicity | checkpoints |
+| X6 | G4: what first breaks it | per-block split (attention vs MLP) of the first falls at 128–512, against the OV sign and stable rank at the same steps | no term dominates | checkpoints, existing sweep records |
+| X7 | H-T: does a bad start get moved further? | train toy and 70m runs from scaled inits (some monotone at step 0, some not); compare path length in G-invariants and time to a loss level | monotone-at-0 inits move as far and train no faster | training; GPU |
+| X8 | Is the destination shared across seeds? | invariants of G2 on the PolyPythias seeds against their spread at step 0 | seeds spread as widely trained as at init | checkpoints (weights only) |
+
+Each of X3–X8 gets its rules written and pushed before output, and a planted null and planted effect first
+(`docs/ROADMAP.md` §3).
+
+## 6. How H-T is decided
+
+| Outcome | Condition |
+|---|---|
+| Refuted as stated | the init is as monotone as the 8–64 window (X3), and monotone-at-0 inits gain nothing (X7) |
+| Supported | inits that violate at step 0 move measurably further in G-invariants and toward a set the seeds share (X7, X8) |
+| Not testable | G2 finds no invariant that separates step 0 from trained beyond what decay alone predicts |
+
+Refutation covers "energy monotonicity marks the good region". It would leave open a different good region marked by
+another quantity; naming that quantity would be a new question.
+
+## 7. Order, stops, needs
+
+| Stage | Contents | Where | Exit |
+|---|---|---|---|
+| A (theory) | X1, X2, G2 with the permutation proof, G1's fluctuation term | cloud, no data | G1 and G2 written and checked, or stated as not derivable |
+| B (weights and activations) | X3–X6, X8 | the user's box | G3, G4 read |
+| C (training) | X7 | the user's box, GPU | G5 read |
+
+Proposed budget: one unit for A, two for B, two for C; at the budget it closes at what it knows. Stage A needs a
+literature scan first if this becomes a phase.
+
+**Needed from the user for B and C:** access to the box (or run the scripts there); the `pythia-410m` and `-70m`
+checkpoints and PolyPythias seeds in `HF_HOME`; the Phase 1/2 sweep records; a free GPU (the 160m chain holds it,
+`STATE.md`).
+
+**Choices that are the user's:**
+1. Whether this becomes a phase, and where it ranks against the current queue.
+2. What "trains well" means for X7 (loss at a step, induction onset, or another).
+3. Whether to register any of G3 or G4 before reading the checkpoints.

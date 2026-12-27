@@ -1358,3 +1358,19 @@ blocks (no final LayerNorm), the repo's frame for Phase 1.
 | P2 | all distinct tokens: raw E_β is non-decreasing across every layer at step 0, β 1 and 5 | any fall in the recursion, or in more than 1 of 10 draws |
 | P3 | repeated tokens start at cosine 1 and part at block 1 (attention sees position, the MLP does not) | mean same-id cosine after block 1 ≥ 0.999 |
 | P4 | with the token mean removed and the rows renormalised, E_β does fall at some layers at step 0 | no fall in any draw |
+
+### 17.1 What the first run showed (2026-12-27; one run of `python -m tools.init_energy`, CPU ≈ 2 min; unreviewed)
+
+Input: synthetic token ids (§17's two sequences), seeds as in the script, no checkpoint. The NumPy forward has **not**
+been compared with the HF `GPTNeoXForCausalLM` forward; until it is, these describe the script's network.
+
+| # | Verdict | Reading |
+|---|---|---|
+| P1 | holds | largest recursion − finite-width gap in the mean cosine: 0.014 (410m distinct), 0.011 (410m repeated), 0.007 (70m) |
+| P2 | **fails on 410m** | the recursion never falls, but finite width does: 5 (β 1) and 6 (β 5) of 10 draws, at layers 12–22; 70m: 0 of 10 |
+| P3 | holds | same-id cosine 1.000 → 0.986 after block 1 → 0.961 after block 24 |
+| P4 | holds on 410m, **not on 70m distinct** | 410m distinct: 3–4 of 10 draws fall; 70m distinct: none; with repeated ids at β 5 every layer falls, on both |
+
+The mean cosine of distinct tokens goes from 0 to 0.13 after one block and 0.56 after 24 (410m): the init itself
+pulls tokens together. Sizes of the falls were not recorded. How this continues is planned in
+`docs/PLAN_INIT_TRANSPORT.md`.
