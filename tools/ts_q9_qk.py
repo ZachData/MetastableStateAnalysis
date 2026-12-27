@@ -79,7 +79,8 @@ def known_answer(out: Path) -> Dict:
     then = base_record("sgd|a4.0|s0")["onset"]
     now = train(0, 4.0, 1.0, "sgd", q9.LR["sgd"])["onset"]
     rec = {"code": code_sha(), "onsets": [then, now], "pass": now is not None and abs(now - then) <= q9.EVERY}
-    write_record(p, rec, require=["onsets"])
+    write_record(p, rec, require=["onsets"],
+                 allow_constant={"onsets": "the known answer is the two onsets being equal"})
     if not rec["pass"]:
         raise QKError(f"known answer: §14 recorded onset {then}, the wrapper gives {now}")
     print(f"known answer: §14 {then}, wrapper {now}", flush=True)

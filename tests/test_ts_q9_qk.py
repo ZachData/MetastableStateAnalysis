@@ -57,3 +57,14 @@ def test_read_writes_from_synthetic_records_including_a_run_that_never_formed(tm
     assert res["opt"]["adam"]["qk0.25"]["gradient_flow"] is True               # the gate is SGD's only
     assert res["opt"]["sgd"]["split4.0"] == "QK's parametrisation moves onset less"
     assert (tmp_path / "reading.json").exists()
+
+
+def test_the_known_answer_writes_when_the_two_onsets_agree(tmp_path, monkeypatch):
+    """Equal onsets are the passing case, and the writer refuses a constant field unless told why."""
+    monkeypatch.setattr(k, "base_record", lambda name: {"onset": 3925})
+    monkeypatch.setattr(k, "train", lambda *a: {"onset": 3925})
+    assert k.known_answer(tmp_path)["pass"]
+    monkeypatch.setattr(k, "train", lambda *a: {"onset": 5000})
+    (tmp_path / "known.json").unlink()
+    with pytest.raises(k.QKError, match="known answer"):
+        k.known_answer(tmp_path)
