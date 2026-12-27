@@ -1462,8 +1462,9 @@ Producer: `tools/ts_seeds_e1.py` (records `data/ts/q11e1/`), tests `tests/test_t
 
 ### 18.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`fb1ba2448452`, `9164a0946d71`, `5878ba6b4209`), `reading.json`
-`ca8b81fe07cc` (re-run after CodeRabbit's fixes: every cell identical); CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
+Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`39e6b0a840a0`, `c64a8e4c6a4d`, `faec6f818d6e`), `reading.json`
+`1bf4a0997946` (re-run after CodeRabbit's fixes, the records now carrying each seed's init revision: every cell
+identical); CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
 step 16 is at most 0.002; the toy reads 0.004 under gradient descent and 88 under AdamW.
 
 | first step: fraction \|z\| > 3 → imbalance ratio > 0.1 | 70m | 160m | 410m |
@@ -1514,9 +1515,9 @@ Adam: all four "not shown" 0.8.
 
 ### 19.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q9/2026-12-27-qk/` (one a run; code `915bbd6004d1`), `reading.json` `a7a2da236541`; 40 runs, CPU
-≈ 15 min (re-run after CodeRabbit's known-answer fix: every onset identical and the reading the same to 4 figures;
-four SGD "both" runs' loss curves part by more than 1 % only after their onset, as §14.1's CPU runs are not
+Records `data/ts/q9/2026-12-27-qk/` (one a run; code `91e6fd4c5cf9`), `reading.json` `6341c21ba20f`; 40 runs, CPU
+≈ 15 min (re-run after CodeRabbit's known-answer fixes: every onset identical and the reading the same to 4 figures;
+three SGD "both" runs' loss curves part by more than 1 % only after their onset, as §14.1's CPU runs are not
 bit-reproducible). **Gates pass:** the wrapper reproduces §14's `sgd|a4.0|s0` onset exactly (3925); every QK-rescaled SGD
 condition has δ at onset ≤ 0.0004.
 
