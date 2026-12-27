@@ -54,7 +54,10 @@ prompts, top 64 PCs, no null; `p1b_hemisphere/status-1b.md`). At 143000 the marg
 random unit vectors it is about √(1/N − 1/d) (0.031 at 512 in 1024; checked numerically, approximate where not all
 hull weights are positive).
 
-**A sufficient condition in the weights (elementary; to be written and checked).** Attention weights are
+**A sufficient condition in the weights (to be written and checked).** The single-matrix case is published: Volpert
+2026 (Mathematics 14, 3350), Proposition 2, keeps all tokens on one side of the left eigenvector of each real positive
+eigenvalue of V, for softmax attention with a fixed score matrix, on the sphere, with no MLP or LayerNorm. Left to
+do is the form with several heads, LayerNorm, biases, MLP and the residual step. Attention weights are
 non-negative for every Q and K. With z = LN x = s·γ ⊙ P x + β (s > 0, P removes the coordinate mean) and
 M_h = W_O^h W_V^h, a half-space {⟨w, x⟩ > 0} with w ⊥ 1 is kept by a block if, for every head, PΓM_hᵀ w = λ_h w with
 λ_h ≥ 0, the constant terms (M_h β and the biases) have ⟨w, ·⟩ ≥ 0, and the MLP writes ⟨w, ·⟩ ≥ 0 there. Q and K do
@@ -64,6 +67,19 @@ half-space anyway.
 
 **X0c.** From weights alone: the smallest Σ_h ‖(PΓM_hᵀ − λ_h) w‖² over unit w ⊥ 1 and λ_h ≥ 0, per layer and
 checkpoint, against step 0 and a planted w. Then whether the pole it finds is the one the activations sit around.
+
+### 2.3 What the source papers give (read from the user's PDFs, 2026-12-27; theorem statements, not proofs)
+
+| Paper | Result that bears here | Setting | Left open there |
+|---|---|---|---|
+| Geshkovski et al., 2312.10794 | Lemma 6.4: tokens in one open hemisphere reach one point exponentially, for any Q, K (only positivity of the weights is used). Thm 6.3: random starts with d ≥ n do so almost surely | V = I, no causal mask | Problem 2 (random Q, K, V), Problem 5 and §9 (general matrices) |
+| Yi, 2611.39030 | With distinct positive eigenvalues of V, scores can hold tokens off ±top eigenvector: stable constructions, three clusters ≥ 90° apart. A repeated top eigenvalue gives consensus in stated regimes | causal, one fixed head, no MLP | the general repeated case; it says trained models do not satisfy its hypotheses |
+| Altafini, 2511.11553 | Consensus at the top eigenvector is always stable; bipartite and clustering equilibria can also be stable; no Lyapunov function found | V symmetric | basins |
+| Volpert 2026 | Prop. 2 above; for λ₁ < 0 tokens spread even inside a hemisphere; a Lyapunov function for one cluster with an aligned MLP | one fixed V, sphere | training, where V and A change (its stated outlook) |
+| Li & Altafini, 2612.13356 (survey) | Early in training attention may be near uniform, the flow then tilting tokens to V's top direction; multistability has not appeared with several heads in their simulations | survey | how a real transformer avoids consensus; causal equilibria |
+
+So Q and K do not decide whether a half-space is kept, but they can decide where tokens end up inside the model class
+(Yi). None of the five treats several heads with different V, or training.
 
 ## 3. Random Q, K, V: what is derived
 
