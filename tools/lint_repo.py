@@ -881,9 +881,18 @@ def _reaching_sets(fn: ast.AST, name: str, before: int) -> dict:
     return sets
 
 
+def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bool:
+    """Every ``rec[key][...] = value`` in the function is text: the key holds a dict of words, so no numbers."""
+    values = [n.value for n in _own_nodes(fn) if isinstance(n, ast.Assign) for t in n.targets
+              if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Subscript)
+              and isinstance(t.value.value, ast.Name) and t.value.value.id == rec and _const_str(t.value.slice) == key]
+    return bool(values) and all(_texty(v, str_fns) for v in values)
+
+
 def require_text_keys(text: str) -> list[tuple[int, str]]:
     """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
-    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text."""
+    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text, or
+    to an empty dict it then fills only with text (``rec[key][name] = label(...)``)."""
     try:
         tree = ast.parse(text)
     except SyntaxError:
@@ -910,7 +919,9 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
             elif isinstance(rec, ast.Name):
                 sets = _reaching_sets(fn, rec.id, call.lineno)
             for key in keys:
-                if any(_texty(v, str_fns) for v in sets.get(key, [])):
+                empty = any(isinstance(v, ast.Dict) and not v.keys for v in sets.get(key, []))
+                if any(_texty(v, str_fns) for v in sets.get(key, [])) or (
+                        empty and isinstance(rec, ast.Name) and _filled_with_text(fn, rec.id, key, str_fns)):
                     out.append((call.lineno, key))
     return out
 

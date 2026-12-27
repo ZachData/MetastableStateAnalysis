@@ -99,3 +99,19 @@ def c(p):
     res["reading"] = "later"
 '''
     assert F(src) == [(4, "score"), (8, "reading")]
+
+
+def test_a_dict_of_words_filled_after_it_is_made():
+    """x13w, 12-27: ``res = {"labels": {}}`` then ``res["labels"][k] = label(...)`` under ``require=["labels"]``."""
+    src = '''
+def label(a) -> str:
+    return "stays"
+
+def read(out):
+    res = {"labels": {}, "shares": {}}
+    for k in (1, 2):
+        res["labels"][str(k)] = label(k)
+        res["shares"][str(k)] = 0.5 * k
+    write_record(out, res, require=["labels", "shares"])
+'''
+    assert [key for _, key in F(src)] == ["labels"]

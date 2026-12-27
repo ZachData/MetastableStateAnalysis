@@ -160,7 +160,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `229d45de55`
+- **Reviewed:** 2026-12-27 · body `69c4a327be`
 <!-- /phase-card -->
 
 ## Units
@@ -11834,8 +11834,10 @@ layers' groups are.
 ## X19d's substitute readouts on one page: frozen and gated before `Pi` trained; arm reads wait for the arms (2026-12-27)
 
 Design `design-X19d.md` "The substitute readouts, frozen" and its two amendments (the user's pick 12-27; frozen by
-Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `616c50ced636`,
-`released.json` `a02f343caaa2`, `pilot/{A0,Pi,Pen}.json` `9ec1397f2c09`, `dbe661575b73`, `2d97faeac56e`. Tier 1; CPU.
+Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `c056d04862b1`,
+`released.json` `53340c544001`, `pilot/{A0,Pi,Pen}.json` `b4a557d95c00`, `09b3e245f0cb`, `284ce06b0be5`. Tier 1; CPU.
+**The reader was fixed before any arm read** (`/code-review` on #495): it could not write a reading for a lost arm, and
+now prints the design's beside list; gate and pilot re-run, every number identical.
 
 **Five numbers per state**: attention's and the MLPs' regression coefficient on the context mean (both over blocks
 1 up), the energy break's depth, the identical-token cosine, the mid-state effective rank. Read at 2000 against the

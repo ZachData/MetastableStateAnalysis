@@ -1171,6 +1171,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   `k3()` alone; re-run under the final code: identical). Rule: a gate record is accepted only with its producer's
   current code hash, or re-run after an amendment. The same for cached outputs: `c8pd records` reuses head scores and
   record files without checking their code (stand-in review on #494; this run wrote them all in one pass).
+- 2026-12-27 (`/code-review` on #495): two readers were frozen without ever being run. `x13w read` named `labels`, a dict
+  of words, in `require=`, so it could not write at all; `x19d_subst read` crashed on the lost-arm cases its rule
+  exists to handle. `require-text-key` missed the first because the dict was filled after it was made. **Code: the lint
+  now follows `rec[key][...] = text`** (it flags the old `x13w.py`). No lint sees the second: **a reader is run on a
+  synthetic record, each lost or dropped case included, before its rule freezes** (both now have that test).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
