@@ -121,6 +121,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | C10 | `trackC_writeup/lit-C10.md` | Scan 2026-12-10: what turns the heads' operator repulsive; no per-checkpoint OV-sign series found |
 | C8′ (c) | `trackC_writeup/lit-C8pc.md` | Scan 2026-12-19, **post hoc** (after the unit closed), every row [S]: 2207.14484, 2412.20553, 2610.27321; a minibatch Hessian's top eigenvalue exceeding the full loss's is known (2412.20553), the one-sequence embedding rows were not found |
 | X19′ | `trackC_writeup/lit-X19p.md` | Scan 2026-12-17, before `design-X19p.md` froze: no OV non-normality or top-PC targeting over training found |
+| X19t | `trackC_writeup/lit-X19t.md` | Scan 2026-12-27, before X19t's design froze, and the October-to-December refresh: no run that varies data or optimiser and reads the OV sign |
 | X19d | `trackC_writeup/lit-X19d.md` | Scan 2026-12-23, before the 70m pilot froze, every row [S]: no training run holding OV non-repulsive found; nearest is training-time clamping (2404.07129) |
 | S1 | `trackS_subspace/lit-S1.md` | Scan 2026-10-20, before S1's design froze (the shared-subspace atlas) |
 | S2 | `trackS_subspace/lit-S2.md` | Scan 2026-10-21, before S2's design froze (what rotation does) |
