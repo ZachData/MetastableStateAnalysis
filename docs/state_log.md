@@ -1152,3 +1152,13 @@ window; inside). The queue lines offering them were stale. What is left of those
 ## Moved 2026-12-27 (EXTENDED_STATE's X10 row, closed 12-20 as C10 U2r and left listed as open; verbatim)
 
 | X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
+
+## Decided 2026-12-27 15:25 (the user's answers in session, one batch asked after they merged #495: "Continue on your own for the next 10hrs or so")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| What should the CPU time go to? (multi; done in the order listed) | "Toy for the OV turn (Recommended), Literature refresh, Tidy queue + status page, Cheap parked reads" |
+| May Claude freeze designs while you are away? | "Yes, freeze and run (Recommended)": as 05:12's; ends with this session |
+| X13w's held-down training test? | "Leave it parked (Recommended)" |
+
+The first answer opens a unit in the X19 thread, closed at its budget 12-16: the toy.
