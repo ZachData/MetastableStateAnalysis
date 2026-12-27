@@ -33,6 +33,7 @@ sentence.** Update this table when an instance is added.
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
+| A figure is rounded twice, from a printout | 11 | sentence: round once, from the record (12-27) | ⚠️ no check designed |
 
 ---
 
@@ -4299,6 +4300,12 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
   (updates 256 to 264); against the control it is 170–480 ×. Written into the PR, STATE, two status files and the queue
   before anyone divided the right two numbers. Rule: **a ratio is computed from the record, with both sides named, before
   it is copied anywhere.**
+- 2026-12-27 (audit of #495's pages against their records): seven figures were wrong in the last digit or in scope.
+  7.93 for 7.9248, 0.029 for 0.02845, "≤ 0.12" for 0.124, 0.45 % for 0.456 %, previous-token 0.36 for 0.355, copy
+  gain 0.03 for 0.0248, and a variance ratio quoted over states with no control. Most were typed from a printout
+  already rounded to three places and rounded again. No reading moved. Rule: **round once, from the record.** This is
+  past the third instance and has no code yet: a doc-against-records number match passes most wrong digits (the paper's
+  check catches 42 %).
 
 
 ## 12. Deleted, then needed
