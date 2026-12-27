@@ -1130,3 +1130,21 @@ previous-token date and per-neuron split remain (`LESSONS.md` 1, 2026-12-24).
 **Claude's error, told to the user in session:** two of the offered units were already read. "How far the data's span
 reaches" (part of "X19 leftovers") is X19a⁗ (12-19: past PC 50); "IOI floor vs OV turn" is X19h and X19h′ (12-19: same
 window; inside). The queue lines offering them were stale. What is left of those two picks: X19h″'s unrun variants.
+
+## Decided 2026-12-27 05:12 (the user's answers in session, one batch asked at "continue on state for a minimum of 10hrs")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| Blocked 260: what should 160m's third arm be? | "Keep PiR (Recommended)" |
+| Blocked 261: what held-out loss difference at 160m would matter? | "0.035, the bar (Recommended)" |
+| Which CPU work fills the session? (multi; done in the order listed) | "160m substitute readouts (Recommended), Training-symmetry leftovers, C8' shared vector, C10 residuals" |
+| May Claude freeze designs while you are away? | "Yes, freeze and run (Recommended)": rule written, gated on planted data, pushed, run; `/challenge-pr` on each; nothing in the registry; ends with this session |
+
+## Moved 2026-12-27 05:20 (STATE rows overwritten after #494 merged and the 160m chain was resumed; verbatim)
+
+| Done 12-24 | **X19c′: refused at its gate** (a uniform repulsive shrink beats the flip's own direction at low dose). **X19h‴: "single cells"** on seed 0 at step 2000; seed 1 not read. **C1: no cluster definition here passes both a planted positive and its nulls.** **X16: Q10** (§16). 70m pilot: all four bars pass (`status-C.md`) |
+| Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
+- 260. **160m's sham arm (`PiR`) leaves repulsion open**, so it cannot say a cost is the sign's (`/challenge-pr` on #494). Keep it / replace it with a rank cap / drop it for a second control. It runs third, from ≈ 12-27 19:00.
+- 261. **What loss difference at 160m would matter to you?** The bar (released seeds' range) was about 4× the gap on 70m.
+- Merge **#494** (the only open PR; it carries #483–#493 and this session). Pull `main` in `Mets` only after the 160m chain ends.
+**One PR: #494**, everything since #482 (#483–#493 closed 12-23 as folded in; their reviews stay on them). Pushed from `claude/x19d-1223` (checked out in `Mets`) to #494's branch `claude/c8pd-1223`. CodeRabbit skips PRs over 100 files. **One folder, `Mets`**; do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
