@@ -9,7 +9,7 @@ saved states and never touches a run.
     python -m trackC_writeup.x19d_subst read [--without PiR]
 
 Per state, on the V1 prompts (h_l block l's input, a_l and m_l its attention and MLP outputs, μ_i the mean of h_l
-over positions 0…i): **attn** and **mlp**, the writes' regression coefficient on μ (**mlp** over blocks 1 up); **brk**, the summed relative
+over positions 0…i): **attn** and **mlp**, the writes' regression coefficient on μ, averaged over blocks 1 up; **brk**, the summed relative
 falls of E_1 over the blocks; **part**, the median centred cosine of identical-token pairs at the last state;
 **rank**, the median over mid states of the effective rank.
 """
@@ -50,6 +50,10 @@ def code_sha() -> str:
 
 
 CODE = code_sha()                            # once, at import
+#: files whose code computes a number here; a record made under other versions is refused
+DEPENDS = ("core/metrics.py", "core/models.py", "trackC_writeup/c2_aniso.py", "trackC_writeup/c5_m1u.py",
+           "trackC_writeup/x19d160.py", "trackC_writeup/x19d_train.py", "trackC_writeup/x19d_beside.py")
+DEPS = {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:12] for f in DEPENDS}
 
 
 def file_sha(path: Path) -> str:
@@ -96,15 +100,18 @@ def bar_of(seeds: Sequence[float], a0: float, released0: float) -> float:
     return max(max(seeds) - min(seeds), abs(a0 - released0))
 
 
-def blind(plain: Mapping[str, float], planted: Sequence[Mapping[str, float]],
-          seed_rows: Sequence[Mapping[str, float]]) -> List[str]:
-    """G4: the q that no planted edit moves by more than the released seeds' range."""
-    out = []
-    for q in QS:
-        rng = max(r[q] for r in seed_rows) - min(r[q] for r in seed_rows)
-        if not any(abs(p[q] - plain[q]) > rng for p in planted):
-            out.append(q)
-    return out
+def blind(moves: Mapping[str, Mapping[str, float]], bars: Mapping[str, float]) -> List[str]:
+    """G4: the q that no planted edit (``moves[edit][q]``, planted minus plain) moves by more than its bar."""
+    return [q for q in QS if not any(abs(m[q]) > bars[q] for m in moves.values())]
+
+
+def beyond_edit(d: float, static: float, bar: float) -> str:
+    """For a q the static edit alone moves past the seeds' range: what training did with that direct effect."""
+    if abs(d - static) <= bar:
+        return "as the edit alone: training kept the direct effect"
+    if abs(d) <= bar:
+        return "restored: the edit alone moves it and the trained arm does not"
+    return "beyond the edit alone"
 
 
 # ---------------------------------------------------------------- the pass
@@ -185,13 +192,16 @@ def measure(model, ids: Sequence[Sequence[int]], plant: Optional[str] = None) ->
     attn, mlp = np.asarray([p["attn"] for p in per]), np.asarray([p["mlp"] for p in per])
     er = np.asarray([p["er"] for p in per]).mean(0)
     brk = [break_depth(p["energy"]) for p in per]
-    # block 0's MLP sees the token's embedding alone (parallel residual), so it cannot write against a context
-    q = {"attn": float(np.median(attn.mean(1))), "mlp": float(np.median(mlp[:, 1:].mean(1))), "brk": float(np.median(brk)),
+    # both writes over blocks 1 up: block 0's MLP sees the token's embedding alone (parallel residual), and block 0
+    # alone sets the released seeds' spread of either write; it is printed beside
+    q = {"attn": float(np.median(attn[:, 1:].mean(1))), "mlp": float(np.median(mlp[:, 1:].mean(1))), "brk": float(np.median(brk)),
          "part": float(np.median(cos)), "rank": float(np.median(er[1:-1]))}
     if not np.all(np.isfinite(list(q.values()))):
         raise SubstRefused(f"not finite: {q}")
     return {"q": q, "attn_by_block": np.median(attn, 0).tolist(), "mlp_by_block": np.median(mlp, 0).tolist(),
-            "block0_mlp": mlp[:, 0].tolist(), "mlp_all_blocks": float(np.median(mlp.mean(1))), "er_by_state": er.tolist(), "pairs": len(cos),
+            "block0_mlp": mlp[:, 0].tolist(), "mlp_all_blocks": float(np.median(mlp.mean(1))),
+            "attn_block0": float(np.median(attn[:, 0])), "mlp_block0": float(np.median(mlp[:, 0])),
+            "attn_all_blocks": float(np.median(attn.mean(1))), "er_by_state": er.tolist(), "pairs": len(cos),
             "part_worst": float(np.min(cos)), "recon": max(p["recon"] for p in per)}
 
 
@@ -205,6 +215,18 @@ def skew_share(model) -> float:
 
 
 # ---------------------------------------------------------------- loading
+
+def released_sha(seed: int, step: int) -> str:
+    """The sha256 of the released state's weight file."""
+    from trackC_writeup import x19d160 as xd
+    hub = xd.HUB_HDD if seed == 0 else xd.HUB_STORE
+    repo = hub / f"models--EleutherAI--pythia-160m{'' if seed == 0 else f'-seed{seed}'}"
+    snap = repo / "snapshots" / (repo / "refs" / f"step{step}").read_text().strip()
+    files = sorted(snap.glob("*.safetensors")) or sorted(snap.glob("pytorch_model*.bin"))
+    if not files:
+        raise SubstRefused(f"{snap}: no weight file")
+    return ",".join(file_sha(f) for f in files)
+
 
 def released(seed: int, step: int):
     """A released 160m state, eager on the CPU, by `x19d160.build` (its config check)."""
@@ -229,9 +251,10 @@ def _setup() -> None:
 
 
 def _open(path: Path, ids_sha: str) -> Dict:
-    rec = json.loads(path.read_text()) if path.exists() else {"code": CODE, "inputs": ids_sha, "states": {}}
-    if rec["code"] != CODE or rec["inputs"] != ids_sha:
-        raise SubstRefused(f"{path} was made by other code or inputs ({rec['code']}, {rec['inputs']}); move it aside")
+    rec = json.loads(path.read_text()) if path.exists() else {"code": CODE, "deps": DEPS, "inputs": ids_sha, "states": {}}
+    if rec["code"] != CODE or rec["deps"] != DEPS or rec["inputs"] != ids_sha:
+        raise SubstRefused(f"{path} was made by other code or inputs ({rec['code']}, {rec.get('deps')}, "
+                           f"{rec['inputs']}); move it aside")
     rec.pop("_populated", None)
     return rec
 
@@ -271,7 +294,8 @@ def gate(a) -> int:
     rec = _open(path, inputs_sha(ids))
     for step in RELEASED_STEPS[::-1]:
         for k in SEEDS:
-            _do(path, rec, f"seed{k}.{step}", lambda k=k, step=step: released(k, step), ids)
+            _do(path, rec, f"seed{k}.{step}", lambda k=k, step=step: released(k, step), ids,
+                extra={"ckpt_sha": released_sha(k, step)})
 
     def static(arm: str):
         m = released(0, PRIMARY)
@@ -293,13 +317,17 @@ def gate(a) -> int:
     off, w = st["attn_off"], st["mlp_write"]
     g3a = {"attn": abs(off["q"]["attn"]), "part": abs(off["q"]["part"] - 1), "part_worst": abs(off["part_worst"] - 1)}
     g3b = float(np.max(np.abs(np.asarray(w["block0_mlp"]) - np.asarray(plain["block0_mlp"]) + PLANT_C)))
-    out = {"code": CODE, "inputs": rec["inputs"], "g1_recon": g1, "g2_null": g2, "g3a": g3a, "g3b_block0": g3b,
-           "seed_range": {q: max(s[q] for s in seeds) - min(s[q] for s in seeds) for q in QS},
-           "planted_moves": {p: {q: st[p]["q"][q] - plain["q"][q] for q in QS} for p in ("attn_off", "mlp_write")},
-           "static": {arm: {q: st[f"static_{arm}.{PRIMARY}"]["q"][q] - plain["q"][q] for q in QS}
-                      for arm in ("Pi", "PiR")},
-           "blind": blind(plain["q"], [off["q"], w["q"]], seeds)}
-    out["pass"] = bool(g1 <= RECON_TOL and g2 <= NULL_TOL and max(g3a.values()) <= KNOWN_TOL and g3b <= KNOWN_TOL)
+    g3c = float(np.max(np.asarray(w["mlp_by_block"][1:]) - np.asarray(plain["mlp_by_block"][1:])))   # all must fall
+    rng = {q: max(s[q] for s in seeds) - min(s[q] for s in seeds) for q in QS}
+    moves = {p: {q: st[p]["q"][q] - plain["q"][q] for q in QS} for p in ("attn_off", "mlp_write")}
+    static = {arm: {q: st[f"static_{arm}.{PRIMARY}"]["q"][q] - plain["q"][q] for q in QS} for arm in ("Pi", "PiR")}
+    out = {"code": CODE, "deps": DEPS, "inputs": rec["inputs"], "g1_recon": g1, "g2_null": g2, "g3a": g3a,
+           "g3b_block0": g3b, "g3c_largest_rise_blocks_1up": g3c, "seed_range": rng, "planted_moves": moves,
+           "static": static, "edit_moves": [q for q in QS if abs(static["Pi"][q]) > rng[q]],
+           "planted_over_range": {q: max(abs(m[q]) for m in moves.values()) / rng[q] for q in QS},
+           "blind": blind(moves, rng)}
+    out["pass"] = bool(g1 <= RECON_TOL and g2 <= NULL_TOL and max(g3a.values()) <= KNOWN_TOL and g3b <= KNOWN_TOL
+                       and g3c < 0)
     _gate_write(out)
     print(json.dumps(out, indent=1), flush=True)
     return 0 if out["pass"] else 1
@@ -316,8 +344,8 @@ def require_gate() -> Dict:
     if not p.exists():
         raise SubstRefused("no gate.json: run `gate` first")
     g = json.loads(p.read_text())
-    if not g["pass"] or g["code"] != CODE:
-        raise SubstRefused(f"gate: pass {g['pass']}, code {g['code']} (now {CODE})")
+    if not g["pass"] or g["code"] != CODE or g["deps"] != DEPS:
+        raise SubstRefused(f"gate: pass {g['pass']}, code {g['code']} / {g.get('deps')} (now {CODE} / {DEPS})")
     return g
 
 
@@ -355,7 +383,8 @@ def pilot(a) -> int:
     return 0
 
 
-def reading(released_states: Mapping, arms: Mapping[str, Optional[Mapping]], blind_q: Sequence[str]) -> Dict:
+def reading(released_states: Mapping, arms: Mapping[str, Optional[Mapping]], gate_out: Mapping,
+            h4_pass: bool = True, sham_keeps_the_sign: Optional[bool] = True) -> Dict:
     """The frozen rule over the five q at the primary step. ``arms[x]`` is that arm's row at 2000, or None (lost)."""
     a0, pi, pir = arms["A0"], arms["Pi"], arms.get("PiR")
     if a0 is None or pi is None:
@@ -368,10 +397,17 @@ def reading(released_states: Mapping, arms: Mapping[str, Optional[Mapping]], bli
         d = pi["q"][q] - a0["q"][q]
         dr = None if pir is None else pir["q"][q] - a0["q"][q]
         static = {x: released_states[f"static_{x}.{PRIMARY}"]["q"][q] - rel0 for x in ("Pi", "PiR")}
+        seen = any(abs(m[q]) > bar for m in gate_out["planted_moves"].values())     # G4, against the bar used
+        word = label(d, dr, bar) if seen else "not read (bar blind)"
+        if sham_keeps_the_sign is False and ("sham" in word or "rotated" in word):
+            word += " (the sham removed the sign too: R0)"
+        if not h4_pass:
+            word = "description only: A0 is not the released run (H4)"
         out[q] = {"a0": a0["q"][q], "d_pi": d, "d_pir": dr, "bar": bar, "seed_range": max(seeds) - min(seeds),
                   "gap": abs(a0["q"][q] - rel0), "static_pi": static["Pi"], "static_pir": static["PiR"],
-                  "static_over_bar": abs(static["Pi"]) / bar,
-                  "label": "not read (bar blind)" if q in blind_q else label(d, dr, bar)}
+                  "static_over_bar": abs(static["Pi"]) / bar, "label": word}
+        if q in gate_out["edit_moves"] and h4_pass:       # never the substitute: the constraint does this by itself
+            out[q]["edit_alone_moves_it"] = beyond_edit(d, static["Pi"], bar)
     return out
 
 
@@ -391,11 +427,9 @@ def read(a) -> int:
             raise SubstRefused(f"{name} has no row at {PRIMARY}: run `arm --arm {name}` (or --without {name})")
         rows[name] = st[str(PRIMARY)]
     run = json.loads((xd.ROOT / "reading.json").read_text())      # H4 and R0 are the training read's
-    out = {"code": CODE, "lost": lost, "blind": g["blind"], "h4_pass": run["h4"]["pass"],
+    out = {"code": CODE, "lost": lost, "h4_pass": run["h4"]["pass"],
            "sham_keeps_the_sign": run["r0"]["sham_keeps_the_sign"],
-           "q": reading(rel, rows, g["blind"])}
-    if not out["h4_pass"]:
-        out["note"] = "description only: A0 is not the released run (x19d160's H4)"
+           "q": reading(rel, rows, g, run["h4"]["pass"], run["r0"]["sham_keeps_the_sign"])}
     from core.records import write_record
     write_record(ROOT / "reading.json", out, require=["q"])
     print(json.dumps(out, indent=1), flush=True)

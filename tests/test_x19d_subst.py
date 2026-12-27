@@ -38,12 +38,40 @@ def test_label(d, dr, want):
     assert s.label(d, dr, 1.0) == want
 
 
-def test_blind_names_the_q_no_planted_edit_moves():
-    seeds = [dict.fromkeys(s.QS, 0.0), dict.fromkeys(s.QS, 1.0)]
-    plain = dict.fromkeys(s.QS, 0.5)
-    moved = {**plain, "attn": 2.0, "part": -1.0}
-    assert s.blind(plain, [moved], seeds) == ["mlp", "brk", "rank"]
+def test_blind_names_the_q_no_planted_edit_moves_past_its_bar():
+    moves = {"one": {**dict.fromkeys(s.QS, 0.0), "attn": 1.5, "part": -1.5}}
+    assert s.blind(moves, dict.fromkeys(s.QS, 1.0)) == ["mlp", "brk", "rank"]
+    assert s.blind(moves, dict.fromkeys(s.QS, 2.0)) == list(s.QS)
+
+
+def test_beyond_edit_tells_kept_restored_and_beyond_apart():
+    assert s.beyond_edit(0.55, 0.5, 0.1).startswith("as the edit alone")
+    assert s.beyond_edit(0.05, 0.5, 0.1).startswith("restored")
+    assert s.beyond_edit(1.5, 0.5, 0.1) == "beyond the edit alone"
+    assert s.beyond_edit(-0.5, 0.5, 0.1) == "beyond the edit alone"
+
+
+def _released(vals):
+    st = {f"seed{k}.{s.PRIMARY}": {"q": dict.fromkeys(s.QS, v)} for k, v in enumerate(vals)}
+    st[f"static_Pi.{s.PRIMARY}"] = {"q": dict.fromkeys(s.QS, vals[0] + 2.0)}
+    st[f"static_PiR.{s.PRIMARY}"] = {"q": dict.fromkeys(s.QS, vals[0])}
+    return st
+
+
+def test_reading_uses_the_actual_bar_and_the_frozen_h4_and_r0_words():
+    rel = _released([0.0] + [1.0] * 9)                                   # seeds' range 1
+    gate_out = {"planted_moves": {"one": dict.fromkeys(s.QS, 1.5)}, "edit_moves": ["attn"]}
+    row = lambda v: {"q": dict.fromkeys(s.QS, v)}                        # noqa: E731
+    arms = {"A0": row(0.0), "Pi": row(2.0), "PiR": row(0.0)}
+    out = s.reading(rel, arms, gate_out)
+    assert out["mlp"]["label"] == "differs, beyond the rotated constraint"
+    assert out["attn"]["edit_alone_moves_it"].startswith("as the edit alone")
+    assert "edit_alone_moves_it" not in out["mlp"]
+    # a gap wider than every planted move makes the q blind at read time
+    assert s.reading(rel, {**arms, "A0": row(1.8)}, gate_out)["mlp"]["label"] == "not read (bar blind)"
+    assert s.reading(rel, arms, gate_out, h4_pass=False)["mlp"]["label"].startswith("description only")
+    assert "R0" in s.reading(rel, arms, gate_out, sham_keeps_the_sign=False)["mlp"]["label"]
 
 
 def test_reading_needs_a0_and_pi():
-    assert "nothing is read" in s.reading({}, {"A0": None, "Pi": None, "PiR": None}, [])["label"]
+    assert "nothing is read" in s.reading({}, {"A0": None, "Pi": None, "PiR": None}, {})["label"]
