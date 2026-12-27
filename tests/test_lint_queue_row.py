@@ -29,6 +29,13 @@ def test_a_row_on_a_closed_blocked_item_is_an_error(tmp_path, monkeypatch):
     assert len(out) == 1 and "Blocked 231" in out[0]
 
 
+def test_every_number_of_a_compact_list_is_read(tmp_path, monkeypatch):
+    for row in ("Blocked 158, 231", "Blocked 229–233", "Blocked 40, 231, 7 (after x)"):
+        out = _run(tmp_path, monkeypatch, f"| X10 | residuals | {row} |\n")
+        assert len(out) == 1 and "Blocked 231" in out[0], row
+    assert lint_repo._blocked_keys("Blocked 40, 3 seeds") == ["40"]
+
+
 def test_still_open_on_an_answered_question_is_an_error(tmp_path, monkeypatch):
     out = _run(tmp_path, monkeypatch, "| X16 | `MATH_X.md`. Still open: Q10, Q11 | roadmap |\n")
     assert len(out) == 1 and "Q10" in out[0]

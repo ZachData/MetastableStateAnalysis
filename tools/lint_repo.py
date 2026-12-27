@@ -1160,12 +1160,25 @@ key is followed by "(after …)" saying what is left."""
 
 _QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]* \|")
 _DATED_HEADING = re.compile(r"^#{2,3} .*(closed|\(20\d\d-\d\d-\d\d)")
-_BLOCKED_KEY = re.compile(r"\bBlocked (\d+)\b(?!\s*\(after )")
+_ITEM = r"\d+(?:\s*[–-]\s*\d+)?"
+#: "Blocked 158, 163–165": a later number followed by a word ("Blocked 40, 3 seeds") is not part of the list
+_BLOCKED_LIST = re.compile(rf"\bBlocked ({_ITEM}(?:\s*,\s*{_ITEM}\b(?!\s*[A-Za-z%]))*)(\s*\(after )?")
 _Q_KEY = re.compile(r"\b(Q\d+)\b(?!\s*\(after )")
 
 
 def _dated_headings(paths) -> List[str]:
     return [l for p in paths for l in p.read_text(encoding="utf-8").split("\n") if _DATED_HEADING.match(l)]
+
+
+def _blocked_keys(line: str) -> list:
+    """Every Blocked number a row names, ranges expanded; "(after …)" excepts the list's last item only."""
+    out = []
+    for m in _BLOCKED_LIST.finditer(line):
+        items = [i for i in re.split(r"\s*,\s*", m.group(1))]
+        for item in items[:-1] if m.group(2) else items:
+            ends = [int(n) for n in re.findall(r"\d+", item)]
+            out += [str(k) for k in range(ends[0], ends[-1] + 1)]
+    return out
 
 
 def rule_queue_row_answered(lint: Linter) -> None:
@@ -1179,7 +1192,7 @@ def rule_queue_row_answered(lint: Linter) -> None:
         if row:
             m = re.search(r"MATH_[A-Z_]+\.md", line)
             math_name = m.group(0) if m else None
-            for k in _BLOCKED_KEY.findall(line):
+            for k in _blocked_keys(line):
                 hit = next((h for h in status if re.search(rf"\bBlocked {k}\b", h)), None)
                 if hit:
                     lint.error("queue-row-answered", p, n,
