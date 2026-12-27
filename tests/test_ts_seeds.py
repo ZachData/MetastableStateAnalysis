@@ -126,3 +126,8 @@ def test_a_reading_with_never_and_zero_spread_is_written(tmp_path, monkeypatch):
         size: s.file_sha(tmp_path / f"{size}.json") for size in s.SIZES}}))
     out = s.read(tmp_path)["sizes"]["pythia-70m"]
     assert out["order"]["t_ov"] == ["never"] * 10 and out["shift"]["sym_ov"][0]["shift_over_sd"] == "seed sd 0"
+
+
+def test_a_float_sd_of_identical_medians_reads_as_zero():
+    rec = _rec(lambda seed, t, k: np.full((4, 8), 0.3 + (0.1 if t else 0.0) + 1e-18 * seed))
+    assert s.read_shift(rec)["sym_ov"][0]["shift_over_sd"] == "seed sd 0"

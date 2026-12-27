@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import inspect
 import json
 import math
 import os
@@ -34,6 +35,7 @@ EFFECT_STEP, EFFECT_BAR = 16, 0.8
 Z_BAND = 3.0
 AGREE = 9                                             # seeds of 10 for a label in (A)
 KNOWN_TOL = 1e-9
+SD_ZERO = 1e-12
 HUBS = ("/run/media/system/WDS_500/Mets/data/hf/hub", "/run/media/system/HDD_1TB/mets_data/hf/hub",
         "/run/media/system/WDS_500/Mets_hdd_storage/hf/hub")
 
@@ -46,9 +48,16 @@ def out_dir() -> Path:
     return Path(os.environ.get("METS_DATA", str(Path(__file__).resolve().parents[1] / "data"))) / "ts" / "q11"
 
 
+def run_sha() -> str:
+    """What a record depends on: §13's per-head code and this file's loader, per-head numbers and run. A change to the
+    gate or the reader does not stale a record; the reading names the file that made it (``code_sha``)."""
+    src = "".join(inspect.getsource(x) for x in (Weights, core_invariants, cores, head_invariants, layers_of,
+                                                 shape_of, run))
+    return hashlib.sha256(Path(ti.__file__).read_bytes() + src.encode()).hexdigest()[:12]
+
+
 def code_sha() -> str:
-    parts = (Path(__file__).read_bytes(), Path(ti.__file__).read_bytes())
-    return hashlib.sha256(b"".join(parts)).hexdigest()[:12]
+    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
 
 
 def repo_name(size: str, seed: int) -> str:
@@ -128,8 +137,8 @@ def run(size: str, out: Path) -> None:
     L, nh = shape_of(d)
     path = out / f"{size}.json"
     rec = json.loads(path.read_text()) if path.exists() else {
-        "size": size, "code": code_sha(), "d": d, "layers": L, "heads": nh, "cells": {}}
-    if rec["code"] != code_sha():
+        "size": size, "code": run_sha(), "d": d, "layers": L, "heads": nh, "cells": {}}
+    if rec["code"] != run_sha():
         raise SeedsError(f"{path} was written by code {rec['code']}; move it aside")
     for seed in SEEDS:
         if all(f"{seed}.{t}" in rec["cells"] for t in STEPS):
@@ -233,7 +242,8 @@ def read_shift(rec: Dict) -> Dict:
             sd = float(np.std(m, ddof=1))
             shift = float(m.mean() - m0.mean())
             out[k].append({"step": t, "mean": float(m.mean()), "seed_sd": sd, "shift": shift,
-                           "shift_over_sd": abs(shift) / sd if sd > 0 else "seed sd 0"})
+                           # quantized shares give identical medians whose float sd is ~1e-17, not 0
+                           "shift_over_sd": abs(shift) / sd if sd > SD_ZERO else "seed sd 0"})
     return out
 
 
@@ -290,7 +300,7 @@ def records(out: Path) -> Dict[str, Dict]:
         if not path.exists():
             raise SeedsError(f"{path}: run it first")
         recs[size] = json.loads(path.read_text())
-        if recs[size]["code"] != code_sha():
+        if recs[size]["code"] != run_sha():
             raise SeedsError(f"{path} was written by code {recs[size]['code']}")
     return recs
 
