@@ -1332,3 +1332,54 @@ rule was fixed before looking.
   small-init regime the saddle-to-saddle picture assumes, and neither is Pythia's (unit 1's E4 found no step there).
 - Under SGD each run's sharpest single-head move sits near onset; under Adam it comes well before. One toy; stable
   rank is a ratio and jumps when the top direction changes; the induction head is not singled out in the records.
+
+## 17. Q11's reachable form: what the recipe fixes and what a seed's init fixes (design; written and pushed before any output)
+
+**Opened 2026-12-27** (the user's pick, "training-symmetry leftovers", `docs/state_log.md` "Decided 2026-12-27
+05:12"; frozen by Claude, delegated). Tier 1, unregistered, description; weights only, CPU (small decompositions; the
+GPU holds X19d's run). **Exit:** the two readings below on three sizes. **Budget:** 1 unit and a close-out.
+**Preflight** (`tools.design_preflight`, argued; no report): no rule here licenses a claim beyond a label on these
+checkpoints; the planted checks are below and refuse.
+
+**Question.** §4 Q11 asks for the exact trained weights and calls it out of reach; its reachable form is Q7's
+invariants across seeds. Two readings: (A) which parts of the path do all seeds share; (B) does a head's own
+initialization predict where that head ends.
+
+**Inputs.** `pythia-70m`, `-160m`, `-410m`; seeds 0–9 (seed 0 the released suite, 1–9 PolyPythias; each seed has its
+own init and data order, so a seed difference is both); steps 0, 16, 128, 256, 512, 1000, 2000, 4000, 16000, 143000.
+Per head, §13's code unchanged: symmetric fraction, real-eigenvalue share and stable rank of the OV core
+(W_O W_V diag γ) and of the non-rotary QK core.
+
+**(A) The recipe's part.** For each seed, t_OV and t_QK: the first of these steps at which the median over heads of
+\|z\| > 3 (z of the symmetric fraction against its exact value at the init, §13). **Read per size:** the number of seeds
+with t_OV < t_QK, t_OV = t_QK, t_OV > t_QK; labelled "OV first", "QK first" or "same step" at ≥ 9 of 10 seeds, else
+"depends on the seed" (§13.1 saw OV first on 410m's seed 0 and QK first on 70m's). Beside, per invariant and step: the
+seeds' mean shift of the median head from step 0, over the seeds' sd of the median (≥ 3: the recipe's shift is
+large against the seed's).
+
+**(B) The init's part.** ρ(I, t): Spearman's correlation, over the heads of one layer of one seed, between invariant
+I at step 0 and I at step t; averaged over layers and seeds. p: the same average with step-0 values permuted within
+(seed, layer), 10 000 draws, two-sided. **Label** at t = 512, 2000, 143000 for each of the six invariants and each
+size (54 tests): **"the init picks"** if \|ρ\| ≥ 0.2 and p < 0.001, else "not seen". The whole curve over steps is
+printed. **Beside:** the same ρ with I taken on the part training added, M_t − M_0 (does the init shape what is
+written into a head, or only survive in it).
+
+**Planted checks (before any label; each refuses).** Known answer: seed 0's symmetric fractions and stable ranks on
+70m and 410m equal §13.1's records to 1e-9. Planted effect: ρ(I, 16) ≥ 0.8 for the symmetric fraction and the stable
+rank of both cores (the weights have barely moved). Planted null: the label rule itself on seed s's init against seed
+s + 1's trained head at the same layer and slot picks nothing, on all 18 cells of the size (a flat \|ρ\| bar was
+written first and failed on synthetic noise at 70m's count of heads; changed before any weight was read).
+**Planted null fails if** the statistic reads something a layer or a head slot has in every run as the head's own
+initialization.
+
+**Literature** (2026-12-27; two searches). No study found of per-head init against trained weight invariants.
+arXiv 2611.35333 (read in part) reports that runs from one random body, with other embedding init, data order and
+tokenizer, share no previous-token or induction head. From search summaries only, not read: 2602.16740 (heads' seed
+stability through attention scores; higher under AdamW) and 2509.22831 (1-back heads across Pythia seeds: the
+trajectory is consistent, the positions less so). None decides (B).
+
+**Leans (Claude, before any output).** (A): "OV first" on 410m (0.8) and 160m (0.7); "QK first" on 70m (0.4). (B): at
+143000 no invariant is picked by the init on any size (0.6); at 2000 at least one is (0.5); at 512 the symmetric
+fraction is (0.85).
+
+Producer: `tools/ts_seeds.py` (records `data/ts/q11/`), tests `tests/test_ts_seeds.py`.
