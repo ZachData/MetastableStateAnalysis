@@ -28,3 +28,11 @@ Read by a fetch agent from the HTML versions; Claude saw its report, not the pag
 
 **For the write-up:** cite 2404.07129 for training-time intervention, and say the constraint here is on weights
 (OV's symmetric part), theirs on activations.
+
+## Before the substitute readouts froze (2026-12-27)
+
+Two web searches ([S]: what replaces negative heads under a training constraint; what a network learns when
+copy suppression is ablated in training). Neither found a study of either. One hit read by a fetch agent (Claude saw
+its report, not the page): Oskin, arXiv 2607.04319 (July 2026), "Legible-by-Construction", bounds each head's value
+vector with a sigmoid and two penalties, leaving W_O free; it constrains no OV eigenvalue and reports no substitute.
+**Not found:** any reading of what MLPs or LayerNorm do in place of negative OV eigenvalues.
