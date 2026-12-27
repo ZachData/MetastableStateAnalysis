@@ -1585,3 +1585,32 @@ re-run with ε; one cell moved (P2's β 5 count, 6 → 5) and no verdict did.
 The mean cosine of distinct tokens goes from 0 to 0.13 after one block and 0.56 after 24 (410m): the init itself
 pulls tokens together. Sizes of the falls were not recorded. How this continues is planned in
 `docs/PLAN_INIT_TRANSPORT.md`.
+
+## 21. Does OV's initial imbalance survive as a direction? (design, 2026-12-27; written and pushed before any output)
+
+§13.1 Parked 2, under the user's pick "cheap parked reads" (15:25; frozen by Claude, delegated, this session). Tier 1,
+unregistered, weights only, CPU. **Exit:** the statistics below at every step of both models. **Budget:** under an hour,
+part of one unit. **Preflight:** argued, not run: no rule here licenses a claim; the planted checks are below.
+
+Ψ₀'s size is mostly a multiple of the identity (V starts `small_init`, O starts `wang_init`, so Ψ₀ ≈ a·I + noise),
+and a split along the whole of Ψ₀ would mostly read the trace. So the two parts are read apart. With
+Π X = X − (tr X / k) I and keep = e^{−2λτ₁} (what exact flow leaves of both), per head, for OV (Ψ = V Vᵀ − Oᵀ O) and
+QK's non-rotary rows:
+
+| statistic | definition | exact flow |
+|---|---|---|
+| identity survival c_I | tr Ψ_t / (keep · tr Ψ₀) | 1 |
+| fingerprint survival c_f | ⟨ΠΨ_t, ΠΨ₀⟩ / (keep · ‖ΠΨ₀‖²) | 1 |
+| fingerprint cosine | cos(ΠΨ_t, ΠΨ₀) | 1 |
+| chance cosine (the null) | cos(ΠΨ_t, ΠΨ₀ of the next head in the same layer) | — |
+
+**Read:** medians over heads by step, both models. **Words, fixed now** (at 143000): the fingerprint is **kept** if its
+median cosine exceeds the 97.5th percentile of the chance cosines and c_f is within [0.5, 2]; **outweighed** if the
+cosine exceeds that percentile but falls under 0.5 while c_f stays within [0.5, 2] (the old part is there, under a
+larger new one); **eroded** if c_f < 0.5; otherwise **other**, with the numbers. c_f means little where keep is
+tiny (70m at 143000: 6 × 10⁻⁴ by §9.2), so where keep < 0.05 only the cosine is read, as **kept** / **gone**.
+**Planted checks (refuse):** on synthetic factors, Ψ_t = keep·Ψ₀ gives c_I = c_f = cos = 1; adding a traceless
+symmetric noise ten times Ψ₀'s fingerprint leaves c_f within 1 ± 0.5 and the cosine under 0.3; replacing Ψ₀'s
+fingerprint by another's gives |c_f| < 0.3.
+
+Producer `tools/ts_psi0.py` (record `data/ts/x16/psi0.json`), tests `tests/test_ts_psi0.py`.
