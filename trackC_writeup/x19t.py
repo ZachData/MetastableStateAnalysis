@@ -4,6 +4,9 @@ attention + MLP, LayerNorm, rotary) on Pile tokens, CPU, with the data and the o
     python -m trackC_writeup.x19t prep                      # the token stream (top-8192 ids; rarer tokens dropped)
     python -m trackC_writeup.x19t train --arm A --seed 0    # one run; writes its cores at every checkpoint
     python -m trackC_writeup.x19t show                      # the pilot's table
+    python -m trackC_writeup.x19t plant                     # the reading's planted checks; refuses
+    python -m trackC_writeup.x19t arms                      # design-X19t.md's arms × seeds 1–4, in turn; resumes
+    python -m trackC_writeup.x19t read                      # reading.json
 
 E2 is C10's producer (``c9_u2.attractive_fraction``) on each head's core V O: the attractive share of the
 eigenvalue energy. 0.5 at init; near 0 is a repulsive head.
@@ -18,7 +21,7 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List
+from typing import Dict, List, Sequence
 
 import numpy as np
 
@@ -136,7 +139,20 @@ BASE = {"data": "natural", "d": 128, "layers": 4, "heads": 4, "lr": 1e-3, "warmu
 ARMS: Dict[str, Dict] = {
     "A": {},
     "H8": {"heads": 8},
+    "IID": {"heads": 8, "data": "iid"},
+    "SHUF": {"heads": 8, "data": "shuffled"},
+    "BIG": {"heads": 8, "data": "bigram"},
+    "B0": {"heads": 8, "beta1": 0.0},
+    "WD0": {"heads": 8, "wd": 0.0},
 }
+SCORED = ("H8", "IID", "SHUF", "BIG", "B0", "WD0")          # design-X19t.md
+SEEDS = (1, 2, 3, 4)
+STEPS = 768                                                 # the read step
+KEPT_AT, GONE_AT = 0.25, 0.35                               # L ≤ / ≥ these, all four seeds
+SLOW_ARMS = ("B0", "WD0")                                   # same data as H8: a "gone" must not be slowness
+DATA_ARMS = ("IID", "SHUF", "BIG")
+IDLE_SHARE = 0.25
+TOP_COPY = 1000
 
 
 def cfg(arm: str) -> Dict:
@@ -175,6 +191,32 @@ def e2_heads(C: np.ndarray) -> np.ndarray:
     """(layers, heads) attractive fractions."""
     from trackC_writeup.c9_u2 import attractive_fraction
     return np.array([[attractive_fraction(c) for c in layer] for layer in C])
+
+
+def copy_score(model, top: int = TOP_COPY) -> List[float]:
+    """Each last-layer head's direct path: M[s, t] = the logit id s gets from the head reading id t's embedding
+    (W_U · γ_out Π · W_O W_V · γ_in Π · W_E), over the ``top`` most frequent ids; the score is the mean over t of
+    (M[t, t] − mean_s M[s, t]) / sd_s M[s, t]. Negative: the head lowers the token it reads."""
+    import torch
+    with torch.no_grad():
+        g = model.gpt_neox
+        layer = g.layers[-1]
+        a = layer.attention
+        q, o = a.query_key_value.weight.double(), a.dense.weight.double()
+        d, H = o.shape[0], a.num_attention_heads
+        dh = d // H
+        E = g.embed_in.weight[:top].double()
+        E = (E - E.mean(1, keepdim=True)) * layer.input_layernorm.weight.double()
+        U = model.embed_out.weight[:top].double() * g.final_layer_norm.weight.double()
+        U = U - U.mean(1, keepdim=True)
+        V = q.reshape(H, 3, dh, d)[:, 2]
+        O = o.reshape(d, H, dh).permute(1, 0, 2)
+        out = []
+        for h in range(H):
+            M = (U @ O[h]) @ (V[h] @ E.T)
+            z = (M.diagonal() - M.mean(0)) / M.std(0)
+            out.append(float(z.mean()))
+    return out
 
 
 def lr_at(c: Dict, step: int) -> float:
@@ -218,6 +260,7 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int) -> Path:
             e2 = e2_heads(C)
             kept[f"s{step}"] = C.astype(np.float32)
             point = {"step": step, "e2": e2.tolist(), "median_e2": float(np.median(e2)),
+                     "norm": np.linalg.norm(C, axis=(2, 3)).tolist(), "copy_last": copy_score(model),
                      "train_loss": last, "held_loss": held_out_loss(model, held), "seconds": time.time() - t0}
             rec["points"].append(point)
             write_record(rec_p, rec, require=["points"])
@@ -241,6 +284,82 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int) -> Path:
     return rec_p
 
 
+# ---------------------------------------------------------------- the reading (design-X19t.md)
+
+
+def L_of(e2_last: Sequence[float]) -> float:
+    return float(np.median(e2_last))
+
+
+def word(Ls: Sequence[float]) -> str:
+    if len(Ls) != len(SEEDS):
+        return "incomplete"
+    if all(x <= KEPT_AT for x in Ls):
+        return "kept"
+    if all(x >= GONE_AT for x in Ls):
+        return "gone"
+    return "between"
+
+
+def plant(seed: int = 99) -> Dict:
+    """The reading on cores whose answer is known: the init (not turned), the init shifted to repulsion, a mix."""
+    model = build(cfg("H8"), seed)
+    C = cores(model)[-1]                                       # (heads, dh, dh), the last layer
+    c = float(np.mean([np.abs(np.linalg.eigvals(x)).mean() for x in C]))
+    low = C - c * np.eye(C.shape[1])
+    L0 = L_of(e2_heads(C[None])[0])
+    L1 = L_of(e2_heads(low[None])[0])
+    res = {"init": [L0] * len(SEEDS), "shifted": [L1] * len(SEEDS), "mixed": [L0, L0, L1, L1]}
+    words = {k: word(v) for k, v in res.items()}
+    return {"L": res, "words": words, "pass": words == {"init": "gone", "shifted": "kept", "mixed": "between"}}
+
+
+def read_arms(recs: Dict[str, List[Dict]], step: int = STEPS) -> Dict:
+    """``recs[arm]``: the arm's four run records. The words, the gate and the two guards."""
+    at = lambda r, s: next(p for p in r["points"] if p["step"] == s)          # noqa: E731
+    growth = lambda r: float(np.median(np.array(at(r, step)["norm"][-1]) / np.array(at(r, 0)["norm"][-1])))  # noqa: E731
+    out: Dict = {"arms": {}}
+    base = recs["H8"]
+    loss_384 = float(np.median([at(r, 384)["held_loss"] for r in base]))
+    base_growth = float(np.median([growth(r) for r in base]))
+    for arm, rs in recs.items():
+        Ls = [L_of(at(r, step)["e2"][-1]) for r in rs]
+        a = {"L": Ls, "word": word(Ls), "held_loss": [at(r, step)["held_loss"] for r in rs],
+             "growth": [growth(r) for r in rs],
+             "heads_le_kept": [int((np.array(at(r, step)["e2"][-1]) <= KEPT_AT).sum()) for r in rs],
+             "copy_last_median": [float(np.median(at(r, step)["copy_last"])) for r in rs]}
+        if a["word"] == "gone" and arm in SLOW_ARMS and float(np.median(a["held_loss"])) > loss_384:
+            a["word"] = "gone-or-slower"
+        if a["word"] == "gone" and arm in DATA_ARMS \
+                and float(np.median(a["growth"])) - 1 < IDLE_SHARE * (base_growth - 1):
+            a["word"] = "gone, heads idle"
+        out["arms"][arm] = a
+    out["gate"] = {"h8_kept": out["arms"]["H8"]["word"] == "kept", "loss_384": loss_384, "base_growth": base_growth}
+    return out
+
+
+def read(out: Path) -> Dict:
+    checks = plant()
+    if not checks["pass"]:
+        raise Refused(f"planted checks fail: {checks}")
+    recs: Dict[str, List[Dict]] = {}
+    codes = set()
+    for arm in SCORED:
+        recs[arm] = []
+        for seed in SEEDS:
+            r = json.loads((out / f"{arm}_s{seed}" / "record.json").read_text())
+            if not r.get("done") or r["cfg"] != cfg(arm) or r["seed"] != seed:
+                raise Refused(f"{arm}_s{seed}: unfinished, or not this design's configuration")
+            codes.add((r["code"], r["prep"]["stream_sha256"], r["prep"]["bigram_sha256"]))
+            recs[arm].append(r)
+    if len(codes) != 1:
+        raise Refused(f"records from more than one code or data version: {sorted(codes)}")
+    res = {"code": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12], "records": sorted(codes)[0][0],
+           "plant": checks, **read_arms(recs)}
+    write_record(out / "reading.json", res, require=["arms"])
+    return res
+
+
 def show(out: Path) -> None:
     for p in sorted(out.glob("*/record.json")):
         r = json.loads(p.read_text())
@@ -250,17 +369,30 @@ def show(out: Path) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["prep", "train", "show"])
+    ap.add_argument("cmd", choices=["prep", "train", "show", "plant", "arms", "read"])
     ap.add_argument("--arm", default="A")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=2000)
     ap.add_argument("--threads", type=int, default=4)
-    ap.add_argument("--out", type=Path, default=OUT / "pilot")
+    ap.add_argument("--out", type=Path, default=None)
     a = ap.parse_args(argv)
+    a.out = a.out or OUT / ("arms" if a.cmd in ("arms", "read") else "pilot")
     if a.cmd == "prep":
         prep()
     elif a.cmd == "train":
         train(a.arm, a.seed, a.out, a.steps, a.threads)
+    elif a.cmd == "plant":
+        res = plant()
+        print(res["words"], res["pass"])
+        return 0 if res["pass"] else 1
+    elif a.cmd == "arms":
+        for seed in SEEDS:                                     # seed by seed: every arm gets one before any gets two
+            for arm in SCORED:
+                train(arm, seed, a.out, STEPS, a.threads)
+    elif a.cmd == "read":
+        res = read(a.out)
+        for arm, v in res["arms"].items():
+            print(f"{arm:5s} {v['word']:18s} L {[round(x, 2) for x in v['L']]}")
     else:
         show(a.out)
     return 0
