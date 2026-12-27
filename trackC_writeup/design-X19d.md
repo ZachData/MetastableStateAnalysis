@@ -402,6 +402,13 @@ write "token minus context". Chosen after seeing the released spread, so it is a
 | Records carried the producer's digest only | they also carry the digests of the modules that compute them and of each released weight file |
 | H4 failing still printed labels; R0 was one top-level flag | as the table above says: H4 failing gives "description only" per q; R0 failing is written beside each label that names the sham |
 
+**Amendment 3, 12-27 11:05, `/challenge-pr` on #495 (second round), before any arm's readout** (`Pi` not started).
+Amendment 2's two windows against the static effect S overlap when |S| < 2B, and "kept" silently won: on the gate's own
+numbers (S +0.023, B ≥ 0.019 for `q_attn`) a D of +0.005 would have read both "no difference larger than the bar" and
+"training kept the direct effect". **A D inside both windows now reads "not separable: within the bar of the edit alone
+and of the control".** For `q_attn`, |S| / B is at most 1.24, so that word is the likely one for a small D, and "kept" is
+claimed only for a D that is also outside the bar of `A0`.
+
 **Not established.** One seed and one data order. A q inside the bar is not "no substitute": the bar is between-seed
 spread, and the list of five is a guess at where a substitute would show. The static effect S says how far each q
 responds to the edit itself. A q that differs is a difference between two trained networks, not shown to be what

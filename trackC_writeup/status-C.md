@@ -80,7 +80,7 @@
   - **C8′ (f), the previous-token date, closed 2026-12-24** (Claude's design on the user's pick; `design-X13f.md`, 1 unit; tier 1, description): on F and B_P the previous-token head forms for good **after** the transient's window (256 against (32, 48]; 512 against (264, 280]), so F's onset is not that head forming; on B_P a block-5 head crosses the bar at 268, inside the window, and falls back; the control B_K forms one by 384 — `trackC_writeup/status-C.md` "C8′ (f) on one page"
   - **C8′ (e), the log rule re-gated, closed 2026-12-24** (the user's pick; `design-X13e.md`, 1 unit; tier 1, description): with a trend-relative baseline the gate passes and the read is **"silent"**: no loss rise or grad spike in any with-transient window, so the training log alone does not mark these onsets at a detectable size — `trackC_writeup/status-C.md` "C8′ (e) on one page"
   - **C8′ (f), the neurons' token/context split, closed 2026-12-24** (the user's pick; `design-X13fn.md`, 1 unit; tier 1, description): on B_P, 8 updates into the fresh optimiser and at its window's start, blocks 3–5's MLP input is nearly one vector at every position (a shared vector grows before LayerNorm; the unigram collapse again); the token's share of the small remainder reads 0.92 (controls 0.60); F, from the init, shows nothing like it at its window — `trackC_writeup/status-C.md` "C8′ (f) on one page, what fixes blocks 3–5's neurons"
-  - **X13w, B_P's shared vector, closed 2026-12-27** (the user's pick; `design-X13w.md`, 1 unit; tier 1, description): it is written by the components that write the control's small one (MLPs 1 and 2, attention 1 and 2), their mean outputs grown ≈ 700 × in squared norm by update 264; removing that mean at its source does not remove the energy break at 280 or 288 (at 280 it moves earlier) — `trackC_writeup/status-C.md` "X13w on one page"
+  - **X13w, B_P's shared vector, closed 2026-12-27** (the user's pick; `design-X13w.md`, 1 unit; tier 1, description): it is written by the components that write the control's small one (MLPs 1 and 2, attention 1 and 2), their mean outputs 170–480 × the control's in squared norm at update 264; the energy break comes at 280, after that collapse has mostly cleared, and removing the writers' remaining mean there does not remove it (at 280 it moves earlier) — `trackC_writeup/status-C.md` "X13w on one page"
   - **X19g‴ closed 2026-12-19** (the user's 15:46 pick; lifts C5's stop for this unit; `design-X19g3.md`, 1 unit; tier 1, causal): a first-member copy of `L7H8`'s output leaves the same-id parting where it was (R ≤ 0.006 at 2000–8000; layer 7 0.06–0.09, led by `L7H2`): **"not `L7H8`'s"** — `trackC_writeup/status-C.md` "X19g‴ on one page"
   - **C8′ (c) closed 2026-12-19** (EXTENDED_STATE X9; `design-C8pc.md`, 1 unit; tier 1 at most): λ_P's early peaks survive masking near-zero v (**Q1 "curvature"**), but F2's 156× sits on the embedding row of a token concentrated in one sequence (post hoc beside; any 32-row batch reads high); BP2's 523× is attention/MLP and batch-stable; the settled 2–3× is **"minibatch-inflated"** (1.6–1.9× on 64 rows); beside 2026-12-20 (the user's request, description): the top 12 eigenpairs, F2's and BP2 280's are token rows that two batches never share, BP2 257's are a batch-stable band in MLPs and the heads' V/O weights — `trackC_writeup/status-C.md` "C8′ (c) on one page"
   - X19′, X19's three open rows (opened and closed 2026-12-17 on the user's "continue"; `design-X19p.md`, budget 4 units; tier 1): X19a″ **"a repulsive field"** (the turned heads' quadratic form is mostly negative, E2_sym 0.21 at 1000 from 0.50; non-normality η 0.88 is the init's 0.97, not built by the turn); X19a′ **"a data subspace, as variance alone gives"** (410m at 1000: PCs 1–10 and single tokens targeted alike, PC 1 not special; at 512 PC 1 leads slightly; the qualifier compares labels only, and beside it the shape looks flat, not variance-weighted); X19g′ **"one head's"** (the 8000 share is `L7H8`'s, the member that never turns back) — `trackC_writeup/status-C.md` "X19′ on one page"
@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `99ad9ad3c0`
+- **Reviewed:** 2026-12-27 · body `9ba7f2a647`
 <!-- /phase-card -->
 
 ## Units
@@ -11835,8 +11835,12 @@ layers' groups are.
 ## X19d's substitute readouts on one page: frozen and gated before `Pi` trained; arm reads wait for the arms (2026-12-27)
 
 Design `design-X19d.md` "The substitute readouts, frozen" and its two amendments (the user's pick 12-27; frozen by
-Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `c056d04862b1`,
-`released.json` `53340c544001`, `pilot/{A0,Pi,Pen}.json` `b4a557d95c00`, `09b3e245f0cb`, `284ce06b0be5`. Tier 1; CPU.
+Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `58b1ca6be2df`,
+`released.json` `c09f573b42d4`, `pilot/{A0,Pi,Pen}.json` `de06365a03fb`, `bf8be77a0073`, `3c7cd594d868`. Tier 1; CPU.
+**Amendment 3 (`/challenge-pr` on #495, before any arm read):** a D within the bar of both the edit alone and `A0` now
+reads "not separable"; before, "training kept the direct effect" won. Gate and pilot re-run, every number identical.
+**The 70m pilot cannot tell training's response from the edit's own effect** in `q_attn`: its `Pi` − `A0` gap at 1000
+(+0.029) is the size of what the edit alone does at 160m (+0.023; not measured on 70m).
 **The reader was fixed before any arm read** (`/code-review` on #495): it could not write a reading for a lost arm, and
 now prints the design's beside list; gate and pilot re-run, every number identical.
 
@@ -11879,7 +11883,7 @@ in block 0** and by less in blocks 1–5. The MLPs' numbers are close across arm
 HF_HUB_OFFLINE=1`. `read` needs `x19d160 read`'s `reading.json` (H4, R0). **Do not edit** `x19d_subst.py` or the files in
 its `DEPENDS` before then: a changed digest refuses the records and the gate.
 
-## X13w on one page, what writes B_P's shared vector: the control's components, grown ≈ 700 ×; removing their mean does not remove the break (2026-12-27)
+## X13w on one page, what writes B_P's shared vector: the control's components, far larger; the break comes after the collapse has mostly cleared (2026-12-27)
 
 Design `design-X13w.md` and its amendment (the user's pick 12-27; frozen by Claude, delegated). Producer `x13w.py`.
 Records `data/trackC/x13w/`: `check.json` `d14b3b1c863c`, `cells.json` `d28689133682`, `reading.json` `23e9f99ca080`.
@@ -11891,7 +11895,8 @@ position ("C8′ (f) on one page"). Which components write it, and does the run'
 
 **(a) Who writes it: the components that write the control's, only far larger.** Shares of the mean vector at block 3:
 B_P 264: m2 0.35, m1 0.32, a1 0.13, a2 0.13 (the **writers**, by the frozen 0.8 rule); B_K 264: m2 0.38, m1 0.28,
-a2 0.15, a1 0.10. What differs is size. Squared norm of each component's mean output, and block 4's MLP-input variance
+a2 0.15, a1 0.10. What differs is size: at update 264 the writers' mean outputs are 170–480 × the control's in squared
+norm (m1 479, m2 379, a1 378, a2 171); within B_P the two MLPs grew ≈ 700 × from update 256. Squared norm of each component's mean output, and block 4's MLP-input variance
 across positions:
 
 | state | m0 | a1 | m1 | a2 | m2 | variance | loss |
@@ -11905,7 +11910,13 @@ across positions:
 | B_P 288 | 2245 | 145 | 2053 | 28 | 561 | 359 | 6.66 |
 | B_K 264 | 3 | 2 | 9 | 5 | 14 | 381 | 6.29 |
 
-**(b) The break does not need it.** B_P's break starts at **280** (τ ≤ 1e-4; 288 at 3e-4), not inside 264–272 (the
+**(b) The collapse and the break never coincide (post hoc, from C4pdf's stored records).** At 257–272, where the MLP
+input is nearly one vector (block 4's variance 0.02–0.52 of the control's), no prompt violates at any transition. The
+break comes when the variance is back to 0.74–0.87 of the control's. So the knock-out at 280 and 288 removes what is
+left of the writers' mean, not the collapse; **whether the collapse is what makes the run transient rests on the Parked
+training intervention**, which this unit cannot replace.
+
+**(c) Removing the writers' remaining mean at the states that break does not remove the break.** B_P's break starts at **280** (τ ≤ 1e-4; 288 at 3e-4), not inside 264–272 (the
 amendment: I first read the window "(264, 280]" as holding 264). Each writer's output minus its mean over positions, at
 its source; prompts violating at each layer transition 0–5, of 7, τ = 1e-4. A break is ≥ 4 outside transitions 1, 2:
 
@@ -11929,7 +11940,9 @@ its source; prompts violating at each layer transition 0–5, of 7, τ = 1e-4. A
 - **Leans:** "writers all MLPs of blocks 0–2" (0.5) failed (two attention outputs); "one component ≥ 0.5" (0.4) failed
   (largest 0.35); the lean on the label at 264 rested on there being a break there, which there is not.
 
-**Not established.** One run, one pair of states. The edit is a forward pass at a saved state: it says nothing about
+**Not established.** One run, one pair of states. The writers were fixed from 264: at 288 the MLP of block 0 (m0) has
+the second-largest share at block 3 (0.36, against m1 0.45, m2 0.21) and was not knocked out, though block 4's variance
+under the edit is close to B_K's under the same edit (461 against 479). The edit is a forward pass at a saved state: it says nothing about
 whether the writers' growth during updates 257–272 drives the later break through training (that needs the mean held
 down **during** the updates: a new design, GPU). Why a fresh optimiser's first updates grow these means is not tested.
 

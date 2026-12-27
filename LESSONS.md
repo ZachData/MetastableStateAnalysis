@@ -3032,6 +3032,11 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   weighting the design never fixed (variance-weighted, PCs 1–50 carry 88 %). Rules: **a claim about a profile's shape
   is gated by plants built outside the basis it is read in; advice to a downstream design names the weighting it
   assumes.**
+- 2026-12-27 (`/challenge-pr` on #495): X19d's substitute rule had two words for a q the edit alone moves, "kept"
+  (near the edit's effect) and "restored" (near the control). The windows overlap when the effect is under twice the
+  bar, the gate's own numbers were in that range, and the first branch won silently. Found before any arm was read
+  (amendment 3). Rule: **a rule with several words is tested on a point inside every pair of its windows.**
+
 
 ## 7. Literature found after the construction was built
 
@@ -4285,6 +4290,11 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
 - 2026-12-23 (`/challenge-pr` on #494): C8′ (d)'s post hoc note dated one τ arm's later run onto all of them and named
   one of the first window's two transitions, written from a printout sampled at a few states. Rule: a sentence about
   "the run" or "the transition" is computed over every state and every arm before it is written.
+- 2026-12-27 (`/challenge-pr` on #495): "≈ 700 × larger than the control" was the two MLPs' growth within one run
+  (updates 256 to 264); against the control it is 170–480 ×. Written into the PR, STATE, two status files and the queue
+  before anyone divided the right two numbers. Rule: **a ratio is computed from the record, with both sides named, before
+  it is copied anywhere.**
+
 
 ## 12. Deleted, then needed
 

@@ -106,10 +106,14 @@ def blind(moves: Mapping[str, Mapping[str, float]], bars: Mapping[str, float]) -
 
 
 def beyond_edit(d: float, static: float, bar: float) -> str:
-    """For a q the static edit alone moves past the seeds' range: what training did with that direct effect."""
-    if abs(d - static) <= bar:
+    """For a q the static edit alone moves past the seeds' range: what training did with that direct effect. The two
+    windows overlap when |static| < 2 bar, and a D inside both says neither."""
+    kept, restored = abs(d - static) <= bar, abs(d) <= bar
+    if kept and restored:
+        return "not separable: within the bar of the edit alone and of the control"
+    if kept:
         return "as the edit alone: training kept the direct effect"
-    if abs(d) <= bar:
+    if restored:
         return "restored: the edit alone moves it and the trained arm does not"
     return "beyond the edit alone"
 

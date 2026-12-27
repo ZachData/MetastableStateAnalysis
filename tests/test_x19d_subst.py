@@ -49,6 +49,10 @@ def test_beyond_edit_tells_kept_restored_and_beyond_apart():
     assert s.beyond_edit(0.05, 0.5, 0.1).startswith("restored")
     assert s.beyond_edit(1.5, 0.5, 0.1) == "beyond the edit alone"
     assert s.beyond_edit(-0.5, 0.5, 0.1) == "beyond the edit alone"
+    # the windows overlap when |static| < 2 bar (the gate's own numbers: S 0.023, B 0.019): neither word may win
+    assert s.beyond_edit(0.005, 0.023, 0.0186).startswith("not separable")
+    assert s.beyond_edit(0.002, 0.023, 0.0186).startswith("restored")
+    assert s.beyond_edit(0.035, 0.023, 0.0186).startswith("as the edit alone")
 
 
 def _released(vals):
