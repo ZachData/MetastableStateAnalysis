@@ -1148,3 +1148,7 @@ window; inside). The queue lines offering them were stale. What is left of those
 - 261. **What loss difference at 160m would matter to you?** The bar (released seeds' range) was about 4× the gap on 70m.
 - Merge **#494** (the only open PR; it carries #483–#493 and this session). Pull `main` in `Mets` only after the 160m chain ends.
 **One PR: #494**, everything since #482 (#483–#493 closed 12-23 as folded in; their reviews stay on them). Pushed from `claude/x19d-1223` (checked out in `Mets`) to #494's branch `claude/c8pd-1223`. CodeRabbit skips PRs over 100 files. **One folder, `Mets`**; do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+
+## Moved 2026-12-27 (EXTENDED_STATE's X10 row, closed 12-20 as C10 U2r and left listed as open; verbatim)
+
+| X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |

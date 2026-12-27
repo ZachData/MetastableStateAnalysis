@@ -1150,6 +1150,56 @@ def rule_planted_null_fault(lint: Linter) -> None:
                        "\"Planted null fails if\"). A draw from the bar's own generator checks nothing (LESSONS.md 6)")
 
 
+# ---------------------------------------------------------------- rule 17: a queue row is not open once a page answers it
+
+RULE_17_WHY = """A queue row outlives the work that answered it, and Claude offers it to the user as open. Three times on
+2026-12-24 and twice on 2026-12-27 (X10, closed 12-20 as C10 U2r; Q9's rank half, read 12-24 in §16.2), the user picked
+work already done (LESSONS.md 1). In `docs/EXTENDED_STATE.md`, a table row's `Blocked N` and a "Still open" clause's
+`Qn` must not have a dated or closed section heading (a status page for Blocked, the row's MATH file for Qn), unless the
+key is followed by "(after …)" saying what is left."""
+
+_QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]* \|")
+_DATED_HEADING = re.compile(r"^#{2,3} .*(closed|\(20\d\d-\d\d-\d\d)")
+_BLOCKED_KEY = re.compile(r"\bBlocked (\d+)\b(?!\s*\(after )")
+_Q_KEY = re.compile(r"\b(Q\d+)\b(?!\s*\(after )")
+
+
+def _dated_headings(paths) -> List[str]:
+    return [l for p in paths for l in p.read_text(encoding="utf-8").split("\n") if _DATED_HEADING.match(l)]
+
+
+def rule_queue_row_answered(lint: Linter) -> None:
+    p = ROOT / "docs" / "EXTENDED_STATE.md"
+    if not p.exists():
+        return
+    status = _dated_headings(sorted(ROOT.glob("*/status-*.md")))
+    math_name, maths = None, {}
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        row, still = bool(_QUEUE_ROW.match(line)), line.find("Still open")
+        if row:
+            m = re.search(r"MATH_[A-Z_]+\.md", line)
+            math_name = m.group(0) if m else None
+            for k in _BLOCKED_KEY.findall(line):
+                hit = next((h for h in status if re.search(rf"\bBlocked {k}\b", h)), None)
+                if hit:
+                    lint.error("queue-row-answered", p, n,
+                               f"row names Blocked {k}, which has a closed or dated page ({hit[:70]}…); close the "
+                               f"row, or write \"Blocked {k} (after …)\" with what is left (LESSONS.md 1)")
+        if still < 0:
+            continue
+        name = re.search(r"MATH_[A-Z_]+\.md", line)
+        name = name.group(0) if name else math_name
+        if not name or not (ROOT / name).exists():
+            continue
+        heads = maths.setdefault(name, _dated_headings([ROOT / name]))
+        for k in _Q_KEY.findall(line[still:].split("|")[0]):
+            hit = next((h for h in heads if re.search(rf"\b{k}\b", h)), None)
+            if hit:
+                lint.error("queue-row-answered", p, n,
+                           f"\"Still open\" names {k}, which has a dated section in {name} ({hit[:70]}…); drop it, "
+                           f"or write \"{k} (after §N: …)\" with what is left (LESSONS.md 1)")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1167,6 +1217,7 @@ RULES = [
     ("written-commit-time",   rule_written_commit_times,     RULE_14_WHY),
     ("roadmap-row-status",    rule_roadmap_row_status,       RULE_15_WHY),
     ("planted-null-fault",    rule_planted_null_fault,       RULE_16_WHY),
+    ("queue-row-answered",    rule_queue_row_answered,       RULE_17_WHY),
 ]
 
 

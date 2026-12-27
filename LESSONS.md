@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
-| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24) | EXTENDED_STATE and status rows |
+| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27) | status rows; queue rows with no Blocked or Q number |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -37,6 +37,12 @@ sentence.** Update this table when an instance is added.
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- 2026-12-27: **two options offered to the user were already done, and both were picked.** "Training-symmetry
+  leftovers: Q11 and the rank half of Q9" (the rank half is §16.2, 12-24) and "C10 residuals" (closed 12-20 as
+  C10 U2r; its EXTENDED_STATE row still read open). The rule of 12-24 ("grep the status file's headings before an
+  option is offered") was prose and was not followed. Found before either was run. Now code: lint
+  `queue-row-answered` (rule 17) refuses a queue row, or a "Still open" clause, naming a Blocked number or a `Qn`
+  that already has a dated section. It does not cover an ID-less wording ("how far the span reaches").
 - 2026-12-24: **STATE and a pushed commit message said the 160m arms were launched when they were not.** One command
   wrote `resume.sh`, then checked, committed and pushed the text saying "launched"; nothing ran the script. Found about
   five minutes later, on the next step, so nothing was lost. Rule: **write "running" only after the run's first output
