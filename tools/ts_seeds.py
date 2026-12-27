@@ -218,7 +218,8 @@ def read_order(rec: Dict) -> Dict:
         z = np.stack([np.median(np.abs(cube(rec, t, f"sym_{kind}") - mean0) / sd0, axis=(1, 2)) for t in STEPS], 1)
         t_first[kind] = [first_step(list(zip(STEPS, row))) for row in z]
     out = order_label(list(zip(t_first["ov"], t_first["qk"])))
-    out["t_ov"], out["t_qk"] = t_first["ov"], t_first["qk"]
+    for kind in ("ov", "qk"):                             # "never" is a reading; None would be a missing value
+        out[f"t_{kind}"] = ["never" if t is None else t for t in t_first[kind]]
     return out
 
 
@@ -232,7 +233,7 @@ def read_shift(rec: Dict) -> Dict:
             sd = float(np.std(m, ddof=1))
             shift = float(m.mean() - m0.mean())
             out[k].append({"step": t, "mean": float(m.mean()), "seed_sd": sd, "shift": shift,
-                           "shift_over_sd": abs(shift) / sd if sd > 0 else None})
+                           "shift_over_sd": abs(shift) / sd if sd > 0 else "seed sd 0"})
     return out
 
 

@@ -112,3 +112,17 @@ def test_the_part_training_added_is_one_factored_core():
         assert got[f"dsym_{kind}"] == pytest.approx(np.sum(sym ** 2) / np.sum(M ** 2))
         assert got[f"dsr_{kind}"] == pytest.approx(np.sum(sv ** 2) / sv[0] ** 2)
     assert "dsym_ov" not in s.head_invariants(f, None)
+
+
+def test_a_reading_with_never_and_zero_spread_is_written(tmp_path, monkeypatch):
+    rec = _rec(lambda seed, t, k: np.full((4, 8), 0.5 + 1 / 1024))    # at the init's mean: never leaves, no spread
+    recs = {size: dict(rec, size=size) for size in s.SIZES}
+    for size, r in recs.items():
+        (tmp_path / f"{size}.json").write_text("{}")
+    monkeypatch.setattr(s, "records", lambda out: recs)
+    monkeypatch.setattr(s, "N_PERM", 20)
+    monkeypatch.setattr(s, "read_picks", lambda rec: {"sym_ov": {"at": {512: {"rho": 0.0}}}})
+    (tmp_path / "gate.json").write_text(s.json.dumps({"pass": True, "code": s.code_sha(), "inputs": {
+        size: s.file_sha(tmp_path / f"{size}.json") for size in s.SIZES}}))
+    out = s.read(tmp_path)["sizes"]["pythia-70m"]
+    assert out["order"]["t_ov"] == ["never"] * 10 and out["shift"]["sym_ov"][0]["shift_over_sd"] == "seed sd 0"
