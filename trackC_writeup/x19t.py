@@ -21,7 +21,7 @@ import os
 import sys
 import time
 from pathlib import Path
-from typing import Dict, List, Sequence
+from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
@@ -193,11 +193,12 @@ def e2_heads(C: np.ndarray) -> np.ndarray:
     return np.array([[attractive_fraction(c) for c in layer] for layer in C])
 
 
-def copy_score(model, top: int = TOP_COPY) -> List[float]:
+def copy_score(model, top: Optional[int] = None) -> List[float]:
     """Each last-layer head's direct path: M[s, t] = the logit id s gets from the head reading id t's embedding
     (W_U · γ_out Π · W_O W_V · γ_in Π · W_E), over the ``top`` most frequent ids; the score is the mean over t of
     (M[t, t] − mean_s M[s, t]) / sd_s M[s, t]. Negative: the head lowers the token it reads."""
     import torch
+    top = TOP_COPY if top is None else top
     with torch.no_grad():
         g = model.gpt_neox
         layer = g.layers[-1]
@@ -230,7 +231,7 @@ def held_out_loss(model, src_batches: List[np.ndarray]) -> float:
                               for x in src_batches]))
 
 
-def train(arm: str, seed: int, out: Path, steps: int, threads: int) -> Path:
+def train(arm: str, seed: int, out: Path, steps: int, threads: int, root: Path = OUT) -> Path:
     import torch
     torch.set_num_threads(threads)
     c = cfg(arm)
@@ -243,12 +244,12 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int) -> Path:
         return rec_p
     model = build(c, seed)
     model.train()
-    src = Source(c["data"], seed)
-    fixed = Source(c["data"], 10_000)
+    src = Source(c["data"], seed, root)
+    fixed = Source(c["data"], 10_000, root)
     held = [fixed() for _ in range(2)]
     opt = torch.optim.AdamW(model.parameters(), lr=c["lr"], betas=(c["beta1"], c["beta2"]), eps=1e-8,
                             weight_decay=c["wd"])
-    rec = {"arm": arm, "seed": seed, "cfg": c, "code": sha, "prep": json.loads((OUT / "prep.json").read_text()),
+    rec = {"arm": arm, "seed": seed, "cfg": c, "code": sha, "prep": json.loads((root / "prep.json").read_text()),
            "steps": steps, "points": [], "done": False}
     marks = [s for s in CHECKPOINTS if s <= steps]
     kept = {}
@@ -261,7 +262,9 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int) -> Path:
             kept[f"s{step}"] = C.astype(np.float32)
             point = {"step": step, "e2": e2.tolist(), "median_e2": float(np.median(e2)),
                      "norm": np.linalg.norm(C, axis=(2, 3)).tolist(), "copy_last": copy_score(model),
-                     "train_loss": last, "held_loss": held_out_loss(model, held), "seconds": time.time() - t0}
+                     "held_loss": held_out_loss(model, held), "seconds": time.time() - t0}
+            if last is not None:                               # step 0 has no training loss yet
+                point["train_loss"] = last
             rec["points"].append(point)
             write_record(rec_p, rec, require=["points"])
             print(f"{run.name} step {step}: median E2 {point['median_e2']:.3f} "

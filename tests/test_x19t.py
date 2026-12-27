@@ -1,4 +1,6 @@
 """`trackC_writeup/x19t.py`: the frozen words and guards (design-X19t.md), and the data arms' transforms."""
+import json
+
 import numpy as np
 import pytest
 
@@ -53,3 +55,18 @@ def test_remap_keeps_the_most_frequent_and_drops_the_rest():
     stream, row_end, top = t.remap(rows, v=2)
     assert list(top) == [7, 9] or list(top) == [9, 7]
     assert len(stream) == int(np.isin(rows, top).sum()) and row_end[-1] == len(stream)
+
+
+def test_read_writes_its_reading_from_records_on_disk(tmp_path, monkeypatch):
+    """The reader's own record must be writable (a writer that refuses after the runs would cost the unit)."""
+    monkeypatch.setattr(t, "plant", lambda: {"L": {"init": [0.5]}, "words": {"init": "gone"}, "pass": True})
+    rng = np.random.default_rng(0)
+    for arm in t.SCORED:
+        for seed in t.SEEDS:
+            rec = _rec(float(rng.uniform(0.05, 0.2)), held=(5.3, float(rng.uniform(4.9, 5.1))))
+            rec.update({"done": True, "cfg": t.cfg(arm), "seed": seed, "code": "c",
+                        "prep": {"stream_sha256": "s", "bigram_sha256": "b"}})
+            (tmp_path / f"{arm}_s{seed}").mkdir()
+            (tmp_path / f"{arm}_s{seed}" / "record.json").write_text(json.dumps(rec))
+    res = t.read(tmp_path)
+    assert (tmp_path / "reading.json").exists() and res["arms"]["H8"]["word"] == "kept" and res["gate"]["h8_kept"]
