@@ -11829,3 +11829,45 @@ layers' groups are.
 - 2026-11-09 (C4 U1): C2's "null-matched" centred arms, 70m's 9.61e-05 (unit 3b's preflight) and 3c's GPT-2 arm, were derived at a null uncentred rate of exactly 0 (each preflight's `uncentred_at_1e-3.null_rate`), so each is the null's largest centred drop, not a τ matched to a non-zero rate. On 70m it counts as 1e-4 does (H6: equal at every step to 1000 on A0 and on the released run), so C6 U1b's and C4's "every gated arm" is in effect three arms. No label changes; the refusal is Parked (0) — "C4 unit 1"
 - 2026-10-30 (C2p readings audit): C2 unit 1's F5 row (`lit-C2-unit1.md` §1) gave Pendharkar §10 as "the conditions are never exactly satisfied in trained transformers"; §10 says it of Condition 6 (orthogonal subspaces) only, and tying is Remark 5's idealisation. Its "no result covers … weights that change from layer to layer" misses 2604.01978 (‖m‖² logistic in depth under per-layer random attention weights). §8's Razzhigaev comparison read a centred measure as ‖m‖². No date or reading moves; `paper/` corrected — "C2p readings audit (2026-10-30)", `lit-C2p-fulltext.md` W1–W4.
 - 2026-10-24 (C2p unit 2): C5's finding 4 ("the lean from 2510.06477, 'around 1k', did not hold") and `lit-C5.md`'s row read the paper's "around step 1k" as a date; its appendix B.1 reads Pythia at steps 1, 1k, 2k, 4k, … only, so it bounds its changes to (1, 1000] (both C2 dates inside), and its training figure reads entropy, sink rate and the BOS norm, not σ₁²/‖X‖²_F. The coordinates' 16000–32000 stands; it is not a date the paper's grid could contradict. "C2p unit 2" below; `LESSONS.md` 7.
+
+## X19d's substitute readouts on one page: frozen and gated before `Pi` trained; arm reads wait for the arms (2026-12-27)
+
+Design `design-X19d.md` "The substitute readouts, frozen" (the user's pick 12-27; frozen by Claude, delegated).
+Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `502096315e45`, `released.json`
+`271f1cf68a6c`, `pilot/{A0,Pi,Pen}.json` `5a8a3cfa64c2`, `0696a04d88a2`, `c94e2f7b593f`. Tier 1; CPU.
+
+**Five numbers per state**: attention's and the MLPs' (blocks 1 up) regression coefficient on the context mean, the
+energy break's depth, the identical-token cosine, the mid-state effective rank. Read at 2000 against the released
+seeds' range.
+
+**Gate (passes).** Reconstruction 3 × 10⁻⁷; planted null 0; attention off gives coefficient 0 and cosine 1; the planted
+MLP write moves block 0 by exactly −0.1. The first run found `q_mlp` **bar blind** (block 0's MLP, which sees the
+token's embedding alone, set a range of 0.157); it is now blocks 1–11 (amendment in the design; first records in
+`subst_v1/`). No q is blind after it.
+
+| q at 2000, released 160m | seed 0 | 10 seeds | static `Pi` on seed 0, minus seed 0 |
+|---|---|---|---|
+| attention's coefficient | +0.101 | +0.052 … +0.101 | **+0.055** (1.13 × the seeds' range) |
+| MLPs' coefficient | −0.027 | −0.036 … −0.023 | −0.0003 |
+| energy break depth | 0.043 | 0.029 … 0.058 | −0.009 |
+| identical-token cosine | 0.495 | 0.460 … 0.495 | +0.015 |
+| effective rank | 69.6 | 68.8 … 78.6 | −4.9 |
+
+**70m pilot, description** (no bar: no seed spread here), at 512 and 1000, A0 / `Pi` / `Pen`:
+
+| q | 512 | 1000 |
+|---|---|---|
+| attention's coefficient | 0.015 / **0.166 / 0.138** | 0.076 / **0.181 / 0.172** |
+| MLPs' coefficient | 0.021 / 0.024 / 0.029 | −0.003 / −0.005 / 0.008 |
+| energy break depth | 0.013 / 0.008 / 0.000 | 0.036 / 0.041 / 0.024 |
+| identical-token cosine | 0.725 / 0.719 / 0.712 | 0.568 / 0.547 / 0.571 |
+| effective rank | 37.9 / 38.9 / 37.7 | 53.8 / 52.6 / 56.7 |
+
+At 70m the arms that cannot (or are penalised for) turning differ in one q: **attention writes more along the context
+mean**, the direction the static edit moves it. The MLPs do not differ: no substitute there at this scale and horizon.
+
+**Not established.** The pilot has one seed and no spread; 70m's turn is shallow. Nothing about 160m's arms.
+
+**Re-run, and what is left** (CPU, minutes; after each arm has reached 2000):
+`python -m trackC_writeup.x19d_subst arm --arm A0` (then `Pi`, `PiR`), then `… read`. Env: `HF_HOME=<main>/data/hf
+HF_HUB_OFFLINE=1`. `read` needs `x19d160 read`'s `reading.json` (H4, R0).
