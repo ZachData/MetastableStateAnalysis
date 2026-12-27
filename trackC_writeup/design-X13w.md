@@ -52,6 +52,15 @@ if B_K ablated gains a transition (centring alone makes breaks). Each writer kno
 No `tools.design_preflight` report: the label compares which transitions are violated on seven fixed prompts before
 and after one deterministic edit; there is no sampled null or threshold to calibrate beyond the planted checks above.
 
+## Amendment, 2026-12-27, after the knock-out cells at 264 were seen
+
+B_P's window "(264, 280]" means the onset is 280; I read it as holding 264. C4pdf's stored records give the first
+majority-violated transition outside {T1, T2} at **280** (τ 9.61e-05 and 1e-04) and **288** (3e-04), none at 264 or
+272. So the frozen states carry no break and their labels can only be "no break to read". Seen before this
+amendment: the first code's attribution table and its cells B_P 264 and 272 (no break either way, as the records
+say). **Added:** the knock-out and attribution at B_P 280 and 288, B_K 280 and 288 as controls, under the same rule;
+the writers stay the ones B_P 264's attribution names. Records of the first code are kept in `data/trackC/x13w_v1/`.
+
 ## Literature (2026-12-27; one search)
 
 No study found that attributes an early unigram-stage shared vector to attention or MLP. Summaries only, not read:

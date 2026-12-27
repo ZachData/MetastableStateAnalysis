@@ -26,8 +26,10 @@ if str(HERE) not in sys.path:
 OUT = HERE / "data" / "trackC" / "x13w"
 C4PDF = HERE / "data" / "trackC" / "c4pdf"
 KNOWN = {"BP": C4PDF / "2026-11-23-u2", "BK": C4PDF / "2026-11-24-u3b"}
-ATTR = tuple(("BP", s) for s in (256, 257, 258, 260, 264, 272)) + (("BK", 264), ("BK", 272), ("BO", 264))
-KNOCK = (("BP", 264), ("BP", 272), ("BK", 264), ("BK", 272))
+ATTR = tuple(("BP", s) for s in (256, 257, 258, 260, 264, 272, 280, 288)) + \
+    tuple(("BK", s) for s in (264, 272, 280, 288)) + (("BO", 264),)
+KNOCK_STEPS = (264, 272, 280, 288)                # the break is at 280 and 288 (amendment); 264 and 272 are before it
+KNOCK = tuple((a, s) for s in KNOCK_STEPS for a in ("BP", "BK"))
 BLOCKS = (3, 4, 5)
 LEAD_BLOCK, LEAD = 3, ("BP", 264)
 SHARE = 0.8
@@ -331,7 +333,7 @@ def read(out: Path) -> Dict:
         raise X13wError(f"cells.json lacks {missing}; `run` resumes")
     res = {"code": code_sha(), "cells_sha": hashlib.sha256(body).hexdigest()[:12], "writers": rec["writers"],
            "shares": {k: v["shares"] for k, v in rec["attr"].items()}, "labels": {}, "outside": {}}
-    for step in (264, 272):
+    for step in KNOCK_STEPS:
         bp, bk = rec["knock"][f"BP.{step}"], rec["knock"][f"BK.{step}"]
         for name in bp:
             if name == "plain":
