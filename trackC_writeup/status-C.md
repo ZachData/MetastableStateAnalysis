@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `b387d72e82`
+- **Reviewed:** 2026-12-27 · body `ea59187448`
 <!-- /phase-card -->
 
 ## Units
@@ -11889,9 +11889,11 @@ its `DEPENDS` before then: a changed digest refuses the records and the gate.
 ## X13w on one page, what writes B_P's shared vector: the control's components, far larger; the break comes after the collapse has mostly cleared (2026-12-27)
 
 Design `design-X13w.md` and its amendment (the user's pick 12-27; frozen by Claude, delegated). Producer `x13w.py`.
-Records `data/trackC/x13w/`: `check.json` `d14b3b1c863c`, `cells.json` `d28689133682`, `reading.json` `23e9f99ca080`.
-Tier 1, description; CPU. **Checks pass:** unablated B_P and B_K equal C4pdf's GPU records on the 7 prompts; the
-components sum to each block's MLP input; a planted vector in block 1's attention is named and removed.
+Records `data/trackC/x13w/`: `check.json` `f30160d28026`, `cells.json` `eee563996f93`, `reading.json` `7bc895601a6a`
+(re-run after CodeRabbit's hardened checks: every attribution, count and label the same). Tier 1, description; CPU.
+**Checks pass:** unablated B_P and B_K equal C4pdf's GPU records on the 7 prompts; the components sum to each block's
+MLP input; a planted vector in block 1's attention is named and removed, and the blocks' MLP inputs come back to
+6 × 10⁻⁷ relative.
 
 **Question.** Eight updates after B_P's fresh optimiser the MLP input of blocks 3–5 is nearly one vector at every
 position ("C8′ (f) on one page"). Which components write it, and does the run's energy break need it?
