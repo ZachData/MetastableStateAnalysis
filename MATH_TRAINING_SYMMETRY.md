@@ -1386,8 +1386,8 @@ Producer: `tools/ts_seeds.py` (records `data/ts/q11/`), tests `tests/test_ts_see
 
 ### 17.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q11/pythia-{70m,160m,410m}.json` (`0c0fd5c4d848`, `a0c2ec12a142`, `8ccb69d39c14`) and
-`reading.json` `fe22a97b09c7` (re-run after `/code-review`'s resume and known-answer fixes: every cell identical); thirty
+Records `data/ts/q11/pythia-{70m,160m,410m}.json` (`8b0dc9c1e4f8`, `df3a52d223d7`, `e268a104ba49`) and
+`reading.json` `7c132d323166` (re-run after CodeRabbit's resume and known-answer fixes: every cell identical); thirty
 runs, CPU ≈ 35 min. **Gates (pass on all
 three):** seed 0 equals §13.1's records exactly (70m, 410m; 160m has none); ρ(I, 16) ≥ 0.99; the label rule on the
 cross-seed pairing picks nothing (largest \|ρ\| 0.12 on 70m, 0.05 and 0.03 on the others, so the flat 0.1 bar first
@@ -1462,8 +1462,8 @@ Producer: `tools/ts_seeds_e1.py` (records `data/ts/q11e1/`), tests `tests/test_t
 
 ### 18.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`0199c5715cb3`, `5695026ac06b`, `60088b0c4617`), `reading.json`
-`69aacb2d25d9` (re-run after `/code-review`: every cell identical); CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
+Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`fb1ba2448452`, `9164a0946d71`, `5878ba6b4209`), `reading.json`
+`ca8b81fe07cc` (re-run after CodeRabbit's fixes: every cell identical); CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
 step 16 is at most 0.002; the toy reads 0.004 under gradient descent and 88 under AdamW.
 
 | first step: fraction \|z\| > 3 → imbalance ratio > 0.1 | 70m | 160m | 410m |
@@ -1514,8 +1514,10 @@ Adam: all four "not shown" 0.8.
 
 ### 19.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q9/2026-12-27-qk/` (one a run; code `a565e8daa180`), `reading.json` `71185ed07da4`; 40 runs, CPU
-≈ 15 min. **Gates pass:** the wrapper reproduces §14's `sgd|a4.0|s0` onset exactly (3925); every QK-rescaled SGD
+Records `data/ts/q9/2026-12-27-qk/` (one a run; code `915bbd6004d1`), `reading.json` `a7a2da236541`; 40 runs, CPU
+≈ 15 min (re-run after CodeRabbit's known-answer fix: every onset identical and the reading the same to 4 figures;
+four SGD "both" runs' loss curves part by more than 1 % only after their onset, as §14.1's CPU runs are not
+bit-reproducible). **Gates pass:** the wrapper reproduces §14's `sgd|a4.0|s0` onset exactly (3925); every QK-rescaled SGD
 condition has δ at onset ≤ 0.0004.
 
 | median onset ratio against balanced, β or α = ¼ / 4 | OV alone (§14) | QK alone | both |

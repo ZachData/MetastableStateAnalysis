@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `6615f55bb3`
+- **Reviewed:** 2026-12-27 · body `0971eeb385`
 <!-- /phase-card -->
 
 ## Units
@@ -11835,8 +11835,9 @@ layers' groups are.
 ## X19d's substitute readouts on one page: frozen and gated before `Pi` trained; arm reads wait for the arms (2026-12-27)
 
 Design `design-X19d.md` "The substitute readouts, frozen" and its two amendments (the user's pick 12-27; frozen by
-Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `58b1ca6be2df`,
-`released.json` `c09f573b42d4`, `pilot/{A0,Pi,Pen}.json` `de06365a03fb`, `bf8be77a0073`, `3c7cd594d868`. Tier 1; CPU.
+Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `d68b9364aae8`,
+`released.json` `3e84a7250da9`, `pilot/{A0,Pi,Pen}.json` `ec76557b8cd9`, `ce1ca22d2f56`, `c2af3b39447b` (re-run after
+CodeRabbit's reader fix: every number identical). Tier 1; CPU.
 **Amendment 3 (`/challenge-pr` on #495, before any arm read):** a D within the bar of both the edit alone and `A0` now
 reads "not separable"; before, "training kept the direct effect" won. Gate and pilot re-run, every number identical.
 **The 70m pilot cannot tell training's response from the edit's own effect** in `q_attn`: its `Pi` − `A0` gap at 1000
