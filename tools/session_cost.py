@@ -213,6 +213,8 @@ _NOTE = re.compile(r"<task-notification>(.*?)(?:</task-notification>|$)", re.S)
 
 def _notifications(text, pos, notified):
     """Record `pos` against each task id and tool-use id notified in `text`."""
+    if isinstance(text, list):  # content blocks: cloud transcripts write the prompt this way
+        text = "\n".join(b.get("text", "") for b in text if isinstance(b, dict))
     for block in _NOTE.findall(text or ""):
         if "[Monitor expired" in block:
             continue
