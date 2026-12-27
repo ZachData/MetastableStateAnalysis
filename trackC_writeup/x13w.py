@@ -96,6 +96,13 @@ def label(base: Sequence[int], cut: Sequence[int], control_base: Sequence[int], 
     return "partly"
 
 
+def counts_of(e1c: Dict[str, Sequence[float]], tau: str) -> List[int]:
+    """The prompts violating at each transition: rule T calls a transition broken at 4 of the 7."""
+    from trackA_force.a1a import V1
+    from trackC_writeup import c4_close as cc
+    return cc.per_transition({(0, p): {"e1c": e1c[p]} for p in V1}, tau, [0])[0].tolist()
+
+
 def outside_of(e1c: Dict[str, Sequence[float]], tau: str) -> Tuple[int, ...]:
     """Rule T's per-state quantity from the 7 prompts' centred-energy series."""
     from trackA_force.a1a import V1
@@ -342,7 +349,10 @@ def read(out: Path) -> Dict:
     if missing:
         raise X13wError(f"cells.json lacks {missing}; `run` resumes")
     res = {"code": code_sha(), "cells_sha": hashlib.sha256(body).hexdigest()[:12], "writers": rec["writers"],
-           "shares": {k: v["shares"] for k, v in rec["attr"].items()}, "labels": {}, "outside": {}}
+           "shares": {k: v["shares"] for k, v in rec["attr"].items()}, "labels": {}, "outside": {},
+           # how far each cell is from the majority: a label that turns on one prompt shows here
+           "counts": {f"{key}.{name}.{tau}": counts_of(c["e1c"], tau)
+                      for key, cell in rec["knock"].items() for name, c in cell.items() for tau in TAUS}}
     for step in KNOCK_STEPS:
         bp, bk = rec["knock"][f"BP.{step}"], rec["knock"][f"BK.{step}"]
         for name in bp:

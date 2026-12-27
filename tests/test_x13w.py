@@ -52,3 +52,4 @@ def test_read_writes_the_reading_from_a_small_record(tmp_path):
     assert (tmp_path / "reading.json").exists()
     assert res["labels"]["280.writers.1e-04"] == "the break needs it"
     assert res["outside"]["280.writers.1e-04"] == {"BP": (3,), "BP_cut": (), "BK": (), "BK_cut": ()}
+    assert res["counts"]["BP.280.plain.1e-04"] == [0, 0, 0, 7, 0, 0]
