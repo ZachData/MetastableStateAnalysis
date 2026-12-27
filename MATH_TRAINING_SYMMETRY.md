@@ -1383,3 +1383,77 @@ trajectory is consistent, the positions less so). None decides (B).
 fraction is (0.85).
 
 Producer: `tools/ts_seeds.py` (records `data/ts/q11/`), tests `tests/test_ts_seeds.py`.
+
+### 17.1 What it found (2026-12-27; one unit, closed at its exit)
+
+Records `data/ts/q11/pythia-{70m,160m,410m}.json` and `reading.json`; thirty runs, CPU ≈ 35 min. **Gates (pass on all
+three):** seed 0 equals §13.1's records exactly (70m, 410m; 160m has none); ρ(I, 16) ≥ 0.99; the label rule on the
+cross-seed pairing picks nothing (largest \|ρ\| 0.12 on 70m, 0.05 and 0.03 on the others, so the flat 0.1 bar first
+written would have refused 70m by chance).
+
+**(A) The recipe's part: which matrix leaves random first is a property of the size, on every seed.**
+
+| first step with median \|z\| > 3 | OV symmetric fraction | QK symmetric fraction | label |
+|---|---|---|---|
+| 70m | 2000 (8 seeds), 4000 (2) | 1000 (10) | **QK first** (10 of 10) |
+| 160m | 512 (10) | 1000 (10) | **OV first** (10 of 10) |
+| 410m | 512 (10) | 2000 (10) | **OV first** (10 of 10) |
+
+This answers §13.1 Parked 1 for the symmetric fraction: 70m's opposite order was not one seed's noise.
+
+**(B) The init's part: an early survival, no pick.** Of 54 cells, 8 read "the init picks", all at step 512:
+
+| ρ(I at 0, I at 512) | 70m | 160m | 410m |
+|---|---|---|---|
+| OV symmetric fraction | +0.73 | +0.61 | +0.52 |
+| QK symmetric fraction | +0.55 | +0.74 | +0.93 |
+| QK real share / stable rank | — | — | +0.34 / +0.24 |
+
+At 2000 and 143000 nothing is seen on any size (largest \|ρ\| 0.14: 410m's QK symmetric fraction at 2000, under the
+0.2 bar). **And the correlation on the part training added (M_t − M_0) is never above 0.12 in size, at any step, size
+or invariant:** what is picked at 512 is the initialization still sitting in the head, not training choosing heads by
+it. The frozen label's words ("the init picks") say more than that; read them as "still carries its init".
+
+**Leans.** "OV first" on 410m (0.8) and 160m (0.7): held. "QK first" on 70m (0.4): held. No invariant picked at 143000
+(0.6): held. At least one at 2000 (0.5): failed. The symmetric fraction picked at 512 (0.85): held.
+
+**Not established.** Nothing here is a head's role or a direction: these invariants do not see which directions a head
+reads or writes, and an added part whose invariants are uncorrelated with the init's can still be aligned with it. A
+seed differs in init and data order together. Why the order of OV and QK turns over between 70m and 160m.
+
+**Producer note.** The reader was changed twice after the first run (words for "never" and for zero seed spread, which
+the record writer refused as missing values; then a float spread of identical medians read as zero); the per-head
+numbers of the three runs made were identical to each other, and no rule changed. Records now hash the computing code
+only; the reading names its own file.
+
+**Re-run:** `python -m tools.ts_seeds run` (CPU, resumes per seed and step), then `… gate`, `… read`; tests
+`tests/test_ts_seeds.py`.
+
+## 18. Does the symmetric fraction leave random before the imbalance moves, on every seed? (design, 2026-12-27; written and pushed before any output)
+
+§13.1 Parked 1's other half, under the same pick as §17 ("training-symmetry leftovers"; frozen by Claude,
+delegated). Tier 1, description; weights only, CPU. **Budget:** 1 unit. **Preflight** (`tools.design_preflight`,
+argued; no report): the labels compare two dates per seed; the planted checks are below.
+
+**What §13.1 said, from one seed a size:** on 410m OV's symmetric fraction is far from random (512) while OV's
+imbalance has moved by 2–4 %, and QK is the other way round at 1000. §17 gives each seed's first step with median
+\|z\| > 3 (t_sym). This unit gives each seed's first step at which the **imbalance has moved** (t_imb): the median over
+heads of ‖Ψ_t − e^{−2λτ₁} Ψ_0‖ / ‖e^{−2λτ₁} Ψ_0‖ above 0.1 (placed; §13.1 read this ratio post hoc because the frozen
+δ, divided by the sides' scale, understates QK about sevenfold). Ψ and τ₁ as §13 (OV: V Vᵀ − Oᵀ O; QK: the non-rotary
+rows), peak rate 10⁻³ (70m), 6 × 10⁻⁴ (160m), 3 × 10⁻⁴ (410m). Seeds, sizes and steps as §17 (to 4000: e^{−2λτ₁} → 0
+later and the ratio says nothing).
+
+**Read, per size and matrix kind:** the number of seeds with t_sym < t_imb, t_sym = t_imb, t_sym > t_imb ("never"
+counts as after every step), labelled "**fraction first**", "**same step**" or "**imbalance first**" at ≥ 9 of 10, else
+"depends on the seed". Printed beside: §13's δ with its 0.1 mark.
+
+**Planted checks (refuse).** Known answer: seed 0's δ on 70m and 410m equals §13.1's record to 1e-9. Planted
+effect: gradient flow with decay on §13's toy keeps the ratio below 0.1 and AdamW takes it above (the toy of
+`tools/ts_invariants.py`). Planted null: the ratio at step 16 is below 0.1 on every seed (nothing has moved yet).
+**Planted null fails if** the ratio's normaliser (the kept quantity, sampling noise for QK) makes an untouched head
+read as moved.
+
+**Leans.** 410m: OV "fraction first" (0.85), QK "imbalance first" (0.8). 160m: OV "fraction first" (0.6), QK
+"imbalance first" (0.7). 70m: OV "imbalance first" (0.7), QK "imbalance first" (0.7).
+
+Producer: `tools/ts_seeds_e1.py` (records `data/ts/q11e1/`), tests `tests/test_ts_seeds_e1.py`.
