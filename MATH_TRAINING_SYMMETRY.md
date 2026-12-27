@@ -1386,8 +1386,9 @@ Producer: `tools/ts_seeds.py` (records `data/ts/q11/`), tests `tests/test_ts_see
 
 ### 17.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q11/pythia-{70m,160m,410m}.json` (`3d2cf93a1ced`, `ad0fb64e6c56`, `2c33f7ccc1dc`) and
-`reading.json` `7dcec5f12be2`; thirty runs, CPU ≈ 35 min. **Gates (pass on all
+Records `data/ts/q11/pythia-{70m,160m,410m}.json` (`0c0fd5c4d848`, `a0c2ec12a142`, `8ccb69d39c14`) and
+`reading.json` `fe22a97b09c7` (re-run after `/code-review`'s resume and known-answer fixes: every cell identical); thirty
+runs, CPU ≈ 35 min. **Gates (pass on all
 three):** seed 0 equals §13.1's records exactly (70m, 410m; 160m has none); ρ(I, 16) ≥ 0.99; the label rule on the
 cross-seed pairing picks nothing (largest \|ρ\| 0.12 on 70m, 0.05 and 0.03 on the others, so the flat 0.1 bar first
 written would have refused 70m by chance).
@@ -1461,8 +1462,8 @@ Producer: `tools/ts_seeds_e1.py` (records `data/ts/q11e1/`), tests `tests/test_t
 
 ### 18.1 What it found (2026-12-27; one unit, closed at its exit)
 
-Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`3ef779237a3e`, `86f12e06202c`, `89fbfc920db8`), `reading.json`
-`70a8bca155ce`; CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
+Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`0199c5715cb3`, `5695026ac06b`, `60088b0c4617`), `reading.json`
+`69aacb2d25d9` (re-run after `/code-review`: every cell identical); CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
 step 16 is at most 0.002; the toy reads 0.004 under gradient descent and 88 under AdamW.
 
 | first step: fraction \|z\| > 3 → imbalance ratio > 0.1 | 70m | 160m | 410m |
