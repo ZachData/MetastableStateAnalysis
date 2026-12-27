@@ -44,6 +44,27 @@ cos_ij = 1 − (1 − ⟨y_i, y_j⟩)/(1 + 2ap + a²), which rises with a.
 Questions this adds, first in stage B: **X0a**, do a seed's step-0 falls follow from its drawn weights (which
 layers, which prompts, how large); **X0b**, what do the updates between checkpoints 4 and 8 change that removes them.
 
+### 2.2 The hemisphere as the candidate property (2026-12-27)
+
+**Measured.** No antipodal split: every layer of every run sits in one open half-space (410m, 27 checkpoints × 9
+prompts, top 64 PCs, no null; `p1b_hemisphere/status-1b.md`). At 143000 the margin is 0.13–0.17 at layer 0 and
+0.31–0.41 at the last (`PROJECT.md`, `claims/audits/p1c_e_hemisphere.json`).
+
+**The yes/no is free when tokens N ≤ width d** (in general position), so only the margin carries information. For N
+random unit vectors it is about √(1/N − 1/d) (0.031 at 512 in 1024; checked numerically, approximate where not all
+hull weights are positive).
+
+**A sufficient condition in the weights (elementary; to be written and checked).** Attention weights are
+non-negative for every Q and K. With z = LN x = s·γ ⊙ P x + β (s > 0, P removes the coordinate mean) and
+M_h = W_O^h W_V^h, a half-space {⟨w, x⟩ > 0} with w ⊥ 1 is kept by a block if, for every head, PΓM_hᵀ w = λ_h w with
+λ_h ≥ 0, the constant terms (M_h β and the biases) have ⟨w, ·⟩ ≥ 0, and the MLP writes ⟨w, ·⟩ ≥ 0 there. Q and K do
+not appear. It is sufficient, not necessary; it keeps tokens in a half-space and says nothing about energy rising at
+each layer. For random OV no such w is expected on 410m (16 heads × rank 64 = d), though the tokens are in a
+half-space anyway.
+
+**X0c.** From weights alone: the smallest Σ_h ‖(PΓM_hᵀ − λ_h) w‖² over unit w ⊥ 1 and λ_h ≥ 0, per layer and
+checkpoint, against step 0 and a planted w. Then whether the pole it finds is the one the activations sit around.
+
 ## 3. Random Q, K, V: what is derived
 
 At the init a score q·k/√d_h has standard deviation about 2/5 at any width, so attention is close to uniform over
@@ -102,7 +123,7 @@ another quantity; naming that quantity would be a new question.
 | Stage | Contents | Where | Exit |
 |---|---|---|---|
 | A (theory) | X1, X2, G2 with the permutation proof, G1's fluctuation term | cloud, no data | G1 and G2 written and checked, or stated as not derivable |
-| B (weights and activations) | X0a, X0b, then X3–X6, X8 | the user's box | G3, G4 read |
+| B (weights and activations) | X0a–X0c, then X3–X6, X8 | the user's box | G3, G4 read |
 | C (training) | X7 | the user's box, GPU | G5 read |
 
 Proposed budget: one unit for A, two for B, two for C; at the budget it closes at what it knows. Stage A needs a
