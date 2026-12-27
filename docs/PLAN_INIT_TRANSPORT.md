@@ -16,7 +16,7 @@ every model we have. Entry point: the source theory's question about random Q, K
 | Point | What is so | Source |
 |---|---|---|
 | The init | IID Gaussian, biases 0: `small_init` σ = √(2/5d) (embeddings, QKV, MLP in), `wang_init` σ = 2/(L√d) (attention out, MLP out). Not Xavier | `p1d_cluster_ensemble/lit-1d.md` row 2 |
-| The window | Zero monotonicity violations at steps **8–64**, not the first 8; steps 0–4 have 3–4; the break is at 128–512 | `p2_eigenspectra/status-2.md` "Headline result" |
+| The window | No seed has a violation at steps **8–64**. At steps 0–4 some do and some do not (§2.1). Falls return at 128 and break at 256–512 | `trackA_force/status-A.md` "A5" reading 4 and table; `p2_eigenspectra/status-2.md` "Headline result" |
 | Monotone energy | A property of activations on given inputs. In weight space it cuts out a region (inequalities per layer and prompt), not a linear subspace | definition |
 | The init already contracts | Random weights of Pythia's shape raise the mean token cosine from 0 to 0.56 over 24 blocks | `MATH_TRAINING_SYMMETRY.md` §17.1 |
 | The first updates | Sign steps that add the unigram (next-token frequency) vector to every position | same, §9.3 |
@@ -26,6 +26,23 @@ every model we have. Entry point: the source theory's question about random Q, K
 So "energy monotone" does not by itself mean "well placed": the init is mostly monotone already, and adding one
 shared vector keeps it so. For rows y_i + a·u (y_i unit, u unit, ⟨y_i, u⟩ = p for all i, a ≥ 0 and a > −p),
 cos_ij = 1 − (1 − ⟨y_i, y_j⟩)/(1 + 2ap + a²), which rises with a.
+
+### 2.1 The steps before monotonicity (the user's focus, 2026-12-27)
+
+`pythia-410m`, violations of E₁ summed over the 7 v1 prompts, at steps 0 / 2 / 4 (`status-A.md` A5 table):
+
+| Falls somewhere in 0–4 | None |
+|---|---|
+| PolyPythias seeds 1 (2/2/0), 3 (6/6/8), 4 (0/0/1), 5 (2/2/0), 8 (5/5/5), 9 (1/2/4) | seeds 0, 2, 6, 7 |
+
+- Seed 0 has 3 step-0 violations on the 8-prompt battery (`p1_mstate_tracking/design-1.md`): the count depends on the prompts.
+- Checkpoint 1 equals checkpoint 0 (ramp rate 0), so steps 2–4 hold the first one to three updates (§9.3 of the math
+  register). The falls are gone by checkpoint 8, after seven updates, in every seed.
+- Whether the falls are above numerical noise is open (`status-2.md` V3, the sizes of ΔE).
+- The monotone window ends long before OV's repulsive turn (1000–2000, a weight measurement): it does not last until then.
+
+Questions this adds, first in stage B: **X0a**, do a seed's step-0 falls follow from its drawn weights (which
+layers, which prompts, how large); **X0b**, what do the updates between checkpoints 4 and 8 change that removes them.
 
 ## 3. Random Q, K, V: what is derived
 
@@ -85,7 +102,7 @@ another quantity; naming that quantity would be a new question.
 | Stage | Contents | Where | Exit |
 |---|---|---|---|
 | A (theory) | X1, X2, G2 with the permutation proof, G1's fluctuation term | cloud, no data | G1 and G2 written and checked, or stated as not derivable |
-| B (weights and activations) | X3–X6, X8 | the user's box | G3, G4 read |
+| B (weights and activations) | X0a, X0b, then X3–X6, X8 | the user's box | G3, G4 read |
 | C (training) | X7 | the user's box, GPU | G5 read |
 
 Proposed budget: one unit for A, two for B, two for C; at the budget it closes at what it knows. Stage A needs a
