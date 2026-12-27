@@ -80,6 +80,7 @@
   - **C8′ (f), the previous-token date, closed 2026-12-24** (Claude's design on the user's pick; `design-X13f.md`, 1 unit; tier 1, description): on F and B_P the previous-token head forms for good **after** the transient's window (256 against (32, 48]; 512 against (264, 280]), so F's onset is not that head forming; on B_P a block-5 head crosses the bar at 268, inside the window, and falls back; the control B_K forms one by 384 — `trackC_writeup/status-C.md` "C8′ (f) on one page"
   - **C8′ (e), the log rule re-gated, closed 2026-12-24** (the user's pick; `design-X13e.md`, 1 unit; tier 1, description): with a trend-relative baseline the gate passes and the read is **"silent"**: no loss rise or grad spike in any with-transient window, so the training log alone does not mark these onsets at a detectable size — `trackC_writeup/status-C.md` "C8′ (e) on one page"
   - **C8′ (f), the neurons' token/context split, closed 2026-12-24** (the user's pick; `design-X13fn.md`, 1 unit; tier 1, description): on B_P, 8 updates into the fresh optimiser and at its window's start, blocks 3–5's MLP input is nearly one vector at every position (a shared vector grows before LayerNorm; the unigram collapse again); the token's share of the small remainder reads 0.92 (controls 0.60); F, from the init, shows nothing like it at its window — `trackC_writeup/status-C.md` "C8′ (f) on one page, what fixes blocks 3–5's neurons"
+  - **X22 at step 0** (2026-12-27, `design-X22.md`; tier 1): the seeds' step-0 fall counts are "as drawn" from the init law (mean rank 0.47 in 200 drawn weight sets), but the planted effect (output σ doubled) reads "as drawn" too, so the count is too coarse to carry much; the forward matches real weights to 3 × 10⁻⁸.
   - **X13w, B_P's shared vector, closed 2026-12-27** (the user's pick; `design-X13w.md`, 1 unit; tier 1, description): it is written by the components that write the control's small one (MLPs 1 and 2, attention 1 and 2), their mean outputs 170–480 × the control's in squared norm at update 264; the energy break comes at 280, after that collapse has mostly cleared, and removing the writers' remaining mean there does not remove it (at 280 it moves earlier) — `trackC_writeup/status-C.md` "X13w on one page"
   - **X19g‴ closed 2026-12-19** (the user's 15:46 pick; lifts C5's stop for this unit; `design-X19g3.md`, 1 unit; tier 1, causal): a first-member copy of `L7H8`'s output leaves the same-id parting where it was (R ≤ 0.006 at 2000–8000; layer 7 0.06–0.09, led by `L7H2`): **"not `L7H8`'s"** — `trackC_writeup/status-C.md` "X19g‴ on one page"
   - **C8′ (c) closed 2026-12-19** (EXTENDED_STATE X9; `design-C8pc.md`, 1 unit; tier 1 at most): λ_P's early peaks survive masking near-zero v (**Q1 "curvature"**), but F2's 156× sits on the embedding row of a token concentrated in one sequence (post hoc beside; any 32-row batch reads high); BP2's 523× is attention/MLP and batch-stable; the settled 2–3× is **"minibatch-inflated"** (1.6–1.9× on 64 rows); beside 2026-12-20 (the user's request, description): the top 12 eigenpairs, F2's and BP2 280's are token rows that two batches never share, BP2 257's are a batch-stable band in MLPs and the heads' V/O weights — `trackC_writeup/status-C.md` "C8′ (c) on one page"
@@ -161,7 +162,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `243f7dd10c`
+- **Reviewed:** 2026-12-27 · body `24ca68b26e`
 <!-- /phase-card -->
 
 ## Units
@@ -661,6 +662,33 @@ the parting at ≤ 1000) are left out. (b) Displacement: a rate is not a moved p
 
 **Re-run.** `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 python -m trackC_writeup.x21e run`
 then `… read` (GPU, ≈ 1 min); beside: `python -m trackC_writeup.x21e_beside` (≈ 1 min). **Parked:** none.
+
+## X22 step 0 on one page: the released step-0 checkpoints fall as drawn weights do, by a count too coarse to say much (read 2026-12-27)
+
+`design-X22.md` (frozen and pushed before any draw). Tier 1. `pythia-410m`, the 7 v1 prompts, V = falls of E₁ by more
+than 10⁻³, summed over prompts. Record `data/trackC/x22/step0/reading.json` (375ad78e4e28, code 923ab2db5627).
+Re-run: `python -m trackC_writeup.x22_step0 gate`, `draws` (≈ 75 min on 5 threads), `read`.
+
+| | |
+|---|---|
+| Gates | the NumPy forward on seed 1's real step-0 weights matches every record E₁ to 3 × 10⁻⁸; the weights' scales are the init law's to 0.03 %, biases 0 |
+| Real seeds 0–9, V | 0, 2, 0, 6, 0, 2, 0, 0, 5, 1 (mean 1.6) |
+| 200 drawn weight sets | mean 1.78, median 1, largest 14, 40 % with none |
+| Reading | **as drawn** (mean rank 0.47; no seed above the draws' largest) |
+| Planted null (10 torch-drawn sets through the HF model) | as drawn |
+| **Planted effect (output σ doubled)** | **also "as drawn"** (mean V 2.9, mean rank 0.62): the rule cannot see a change of this size |
+| The rule's own false alarm | 7 % of sets of 10 draws read otherwise |
+| Falls by layer (unscored) | real and drawn both only from layer 10 on (real from 14), most at 16–24; largest relative drop 0.6 % real, 1.0 % drawn |
+
+**What it says.** The seeds' step-0 falls are within what the init law produces on these prompts; which seeds fall is
+the luck of the weight draw (seed 3's six falls are one layer, 22, repeated across prompts). **What it does not say:**
+that the law is the only thing that would give these counts. V is a count of rare, small drops, correlated across
+prompts within one weight set, so it barely moves when the output scale doubles. The gates (scales, forward) carry
+the weight of "the checkpoints are draws of the law"; the count adds only that nothing is grossly off. Nothing about
+steps 2–4, the window 8–64 or the plan's H-T.
+
+**For the plan** (`docs/PLAN_INIT_TRANSPORT.md`): G1's "predict the fall counts" is met in the weak sense above; a
+test of G1 with power would use the energy curve per layer, not the count. Parked there.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 

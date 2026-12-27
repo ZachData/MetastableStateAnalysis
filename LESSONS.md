@@ -719,6 +719,11 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-27: **two new runners died at their first record's write** (the refusal working, the testing not). X19t's
+  `train()` handed `write_record` a `None` loss at step 0; X22's `gate()` named a text key in `require=`, run before
+  `check.sh` had linted it. Nothing scored was lost. Both tests had covered the arithmetic and never the write. Now
+  `tests/test_x19t_smoke.py` runs `train()` through the writer and `tests/test_x22_step0.py` runs `draws()` and
+  `read()` on fakes through it. A third such death: a check that a runner's write path has a test.
 - 2026-12-24: **a 4-day chain was launched with a resume path never run, and without the design's lost-arm rule.**
   X19d at 160m: `train` loaded the whole saved state onto the card and kept it, so every resume ran out of memory
   (found by restarting on purpose at step 11); the design said "a diverged or refused arm is reported as such and

@@ -153,3 +153,10 @@ checkpoints and PolyPythias seeds in `HF_HOME`; the Phase 1/2 sweep records; a f
 1. Whether this becomes a phase, and where it ranks against the current queue.
 2. What "trains well" means for X7 (loss at a step, induction onset, or another).
 3. Whether to register any of G3 or G4 before reading the checkpoints.
+
+## Run so far
+
+| Unit | Result |
+|---|---|
+| X1 | done (`MATH_TRAINING_SYMMETRY.md` §20.1) |
+| X3 at step 0 (12-27) | "as drawn", but the count cannot see a doubled output scale (`trackC_writeup/status-C.md` "X22 step 0"). A test of G1 with power needs the per-layer energy curve against the draws' band, not the fall count (Parked: a new rule and unit) |
