@@ -9,7 +9,7 @@ saved states and never touches a run.
     python -m trackC_writeup.x19d_subst read [--without PiR]
 
 Per state, on the V1 prompts (h_l block l's input, a_l and m_l its attention and MLP outputs, μ_i the mean of h_l
-over positions 0…i): **attn** and **mlp**, the writes' regression coefficient on μ; **brk**, the summed relative
+over positions 0…i): **attn** and **mlp**, the writes' regression coefficient on μ (**mlp** over blocks 1 up); **brk**, the summed relative
 falls of E_1 over the blocks; **part**, the median centred cosine of identical-token pairs at the last state;
 **rank**, the median over mid states of the effective rank.
 """
@@ -185,12 +185,13 @@ def measure(model, ids: Sequence[Sequence[int]], plant: Optional[str] = None) ->
     attn, mlp = np.asarray([p["attn"] for p in per]), np.asarray([p["mlp"] for p in per])
     er = np.asarray([p["er"] for p in per]).mean(0)
     brk = [break_depth(p["energy"]) for p in per]
-    q = {"attn": float(np.median(attn.mean(1))), "mlp": float(np.median(mlp.mean(1))), "brk": float(np.median(brk)),
+    # block 0's MLP sees the token's embedding alone (parallel residual), so it cannot write against a context
+    q = {"attn": float(np.median(attn.mean(1))), "mlp": float(np.median(mlp[:, 1:].mean(1))), "brk": float(np.median(brk)),
          "part": float(np.median(cos)), "rank": float(np.median(er[1:-1]))}
     if not np.all(np.isfinite(list(q.values()))):
         raise SubstRefused(f"not finite: {q}")
     return {"q": q, "attn_by_block": np.median(attn, 0).tolist(), "mlp_by_block": np.median(mlp, 0).tolist(),
-            "block0_mlp": mlp[:, 0].tolist(), "er_by_state": er.tolist(), "pairs": len(cos),
+            "block0_mlp": mlp[:, 0].tolist(), "mlp_all_blocks": float(np.median(mlp.mean(1))), "er_by_state": er.tolist(), "pairs": len(cos),
             "part_worst": float(np.min(cos)), "recon": max(p["recon"] for p in per)}
 
 

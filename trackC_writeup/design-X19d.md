@@ -383,6 +383,14 @@ the projection does to q with no adaptation); the heads' skew share (`x19d_besid
 **Preflight** (`tools.design_preflight`) omitted, argued as above: no training run to stand in for; the planted null is
 G2 and the planted effects G3.
 
+**Amendment, 12-27 05:35, after the gate's first output and before any arm's readout** (`Pi` not started). The gate
+passed G1–G3 (code `50a89353934d`, records kept in `data/trackC/x19d/subst_v1/`) and found **`q_mlp` bar blind**: the
+released seeds' range was 0.157 and the planted write moved it 0.077. Released states only, per block: block 0's
+coefficient is +1.1 to +2.9 across seeds (range 1.85) against ranges of 0.03–0.12 in blocks 1–11, so block 0 alone set
+the bar. **`q_mlp` is now the mean over blocks 1–11**; the all-blocks number is printed beside. The reason is the
+architecture, not the arms: with a parallel residual, block 0's MLP reads the token's embedding alone and cannot
+write "token minus context". Chosen after seeing the released spread, so it is a calibrated choice, not a blind one.
+
 **Not established.** One seed and one data order. A q inside the bar is not "no substitute": the bar is between-seed
 spread, and the list of five is a guess at where a substitute would show. The static effect S says how far each q
 responds to the edit itself. A q that differs is a difference between two trained networks, not shown to be what
