@@ -1479,3 +1479,34 @@ leans held.
 noise at the init (§13.1), so QK passes 0.1 early partly because its denominator is small; the OV and QK columns are
 not comparable as amounts of movement. Nothing here says why the size changes OV's order.
 
+
+## 19. How much of gradient descent's 1.9 × is QK's? (design, 2026-12-27; written and pushed before any output)
+
+§14.1 Parked 2, under the user's pick "training-symmetry leftovers" (frozen by Claude, delegated, this session). Tier 1,
+description of a toy; nothing here is about Pythia. **Budget:** 1 unit, CPU ≈ 15 min. **Exit:** the reading, or a failed
+gate. §14 rescaled (W_V, W_O) only and got ×1.9 under SGD, far from the scalar case's ×8.
+
+**The manipulation** (`tools/ts_q9_qk.py`, which imports §14's toy and leaves its file and records unchanged). Every
+head's W_Q ← β W_Q, W_K ← W_K / β at init, the function at step 0 unchanged. Two conditions per optimizer: **QK**
+(β ∈ {¼, 4}, α = 1) and **both** (α = β ∈ {¼, 4}). Seeds 0–4; §14's rates, onset rule and cap. The balanced and the
+OV-rescaled onsets are §14's records (code `25f07a4510ec`), loaded with that hash checked.
+
+**Rule.** Per condition, §14's `compare` against the five balanced onsets: **"faster"** (all five precede all five),
+**"slower"**, else **"not shown"**, median onset ratio beside. **Split** (per β): the QK onsets against the OV onsets
+of §14 at the same value: "QK's parametrisation moves onset more" (all five earlier), "less" (all later), else
+**"not separated"**.
+
+**Gates.**
+1. **Known answer:** the new wrapper at β = 1, α = 4, SGD, seed 0 gives §14's recorded onset within one check (CPU
+   runs are not bit-reproducible, §14.1).
+2. **Planted effect and null:** §14's own, on the same seeds and statistic: doubled rate read "faster", seeds 5–9
+   "not shown", for both optimizers. Planted null fails if seed noise alone separates two sets of five. Both were seen
+   passing before this design.
+3. **SGD only:** a condition whose median δ (that run's |ΔΨ| over its sides' scale, the larger of OV and QK) at onset
+   exceeds 0.05 is printed "not gradient flow" beside its word: rescaling enlarges the step on one side.
+
+No `tools.design_preflight` report: the rule is complete separation of two sets of five, its null is gate 2.
+
+**Lean (placed by Claude before any QK-rescaled run; 0.4 / 0.6 style, not readings):** SGD: QK "faster" at both β 0.6;
+both "faster" at both β 0.9, with median ratio above the OV-only ratio at the same α 0.75; QK's ratio above OV's 0.5.
+Adam: all four "not shown" 0.8.
