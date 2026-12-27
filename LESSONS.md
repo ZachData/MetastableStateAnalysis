@@ -29,6 +29,7 @@ sentence.** Update this table when an instance is added.
 | A record is reused after its code or inputs changed | 2, 3 | 📋 `core/record_load.py` (12-23) | ⚠️ no lint forces it; older runners |
 | A run dies with the session, or two jobs exhaust the GPU | 2, 3 | 📋 `scripts/launch.sh` (12-23) | jobs started any other way |
 | A red CI goes unseen | 5 | 📋 `scripts/status.sh` at session start | |
+| An unchecked commit turns CI red | 5 | ✅ `scripts/hooks/pre-push.sh` (12-27), where linked | tiers 1 and 3 are not in it |
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
@@ -1573,6 +1574,7 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
+- 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
 with CI red. Nightly smoke failed 2026-09-19 → 22 unnoticed.
 

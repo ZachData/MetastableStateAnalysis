@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-27 05:20 (the 160m chain, stopped by the 12-25 16:07 shutdown, resumed 04:55; #494 merged). **Overwrite this line.**
+**Last updated:** 2026-12-27 05:50 (160m chain resumed 04:55; substitute readouts frozen and gated; PR #495). **Overwrite this line.**
 
 ## What this is
 
@@ -21,9 +21,9 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 | | |
 |---|---|
 | Active | **X19d at 160m** (`design-X19d.md` "The 160m run" and amendments). Stopped by the 12-25 16:07 shutdown, **resumed 12-27 04:55** (gates pass; A0 from step 1080). At 64 s an update: A0 ends ≈ 12-27 21:30, `Pi` ≈ 12-29 09:00, `PiR` ≈ 12-30 20:00. It holds the GPU. **Resume after a reboot:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 10 min of gates, then from `resume.pt`, ≤ 25 updates lost) |
-| In session 12-27 | Your four CPU units, in order (`state_log.md` "Decided 2026-12-27 05:12"): **160m substitute readouts** (frozen before `Pi`'s 160m output), X16 leftovers (Q11, Q9's rank half), C8′'s shared vector at B_P 264, C10 residuals (X10) |
+| In session 12-27 | Your CPU units (`state_log.md` "Decided 2026-12-27 05:12"). **Substitute readouts: frozen and gated** (`status-C.md` "X19d's substitute readouts"); arm reads wait for the arms. Then X16's Q11, C8′'s shared vector at B_P 264. Two picks were already done and are dropped: C10 residuals (12-20), Q9's rank half (12-24) (`LESSONS.md` 1; my error) |
 | Done 12-24 | X19c′ refused at its gate; X19h‴ "single cells" (seed 0); C1: no definition passes both its positive and nulls; X16 Q10; 70m pilot passes (`status-C.md`; X19c's page there too) |
-| Next | Check the arms daily (`m160_run/exit.log`; A0 at step 1000 is 0.65 % from the released run, limit 2 %). At the end: `x19d160 read` is the chain's last stage; write the 160m page |
+| Next | Check the arms daily (`m160_run/exit.log`). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `x19d_subst read` (CPU, minutes); write the 160m page |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -36,7 +36,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-**#494 merged 12-25** (`4ae04549`). This session's commits sit on `claude/x19d-1223` (checked out in `Mets`; tree-equal to `main` at the start) and go to a new PR. **Pull or switch only after the 160m chain ends** (the run imports from this tree). CodeRabbit skips PRs over 100 files. Two old branches were merged without their tips (`s3f-1212`, in `LESSONS.md` 2026-12-14; `s4u2-1210`, one Stop commit). Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+**One PR: #495** (this session; `claude/x19d-1223` pushed to `claude/x19s-1227`). #494 merged 12-25. **Pull or switch only after the 160m chain ends** (the run imports from this tree). Two old branches were merged without their tips (`s3f-1212`, in `LESSONS.md` 2026-12-14; `s4u2-1210`, one Stop commit). Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
@@ -56,7 +56,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches.
+- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches. **Until the substitute readouts are read on the arms**, nor `x19d_subst.py` or the files in its `DEPENDS`.
 - `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - The hook prints the newest STATE, unmerged branches included (12-23). Start long runs with `scripts/launch.sh`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.

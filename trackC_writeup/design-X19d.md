@@ -391,6 +391,17 @@ the bar. **`q_mlp` is now the mean over blocks 1–11**; the all-blocks number i
 architecture, not the arms: with a parallel residual, block 0's MLP reads the token's embedding alone and cannot
 write "token minus context". Chosen after seeing the released spread, so it is a calibrated choice, not a blind one.
 
+**Amendment 2, 12-27, `/challenge-pr` on #495, before any arm's readout** (`Pi` not started; released states only seen).
+
+| finding | what changes |
+|---|---|
+| The edit itself raises `q_attn` (static `Pi` +0.055 against a seeds' range of 0.049; `PiR` −0.003), so the frozen rule would have called the constraint's own effect "the substitute" | a q whose static `Pi` effect S alone exceeds the released seeds' range **is never the substitute**. Beside its label it is read against S with the same bar: \|D − S\| ≤ B "as the edit alone: training kept the direct effect"; else \|D\| ≤ B "restored: the edit alone moves it and the trained arm does not"; else "beyond the edit alone" |
+| Block 0 sets `q_attn`'s spread too (seeds' range 0.63 in block 0 against ≤ 0.16 in any other) | **both writes are read over blocks 1–11**; block 0's and the all-blocks numbers are printed beside. Block-0 attention does read context, so this one is a sensitivity choice, not an architectural one |
+| G4 compared against the seeds' range while the label uses the larger of range and `A0`'s gap | a q is "not read (bar blind)" when no planted edit moves it by more than **the bar actually used**; the gate prints each q's largest planted move over the range |
+| `q_mlp` as redefined had no check through the hooks | G3c: every block 1–11 coefficient falls under the planted MLP write |
+| Records carried the producer's digest only | they also carry the digests of the modules that compute them and of each released weight file |
+| H4 failing still printed labels; R0 was one top-level flag | as the table above says: H4 failing gives "description only" per q; R0 failing is written beside each label that names the sham |
+
 **Not established.** One seed and one data order. A q inside the bar is not "no substitute": the bar is between-seed
 spread, and the list of five is a guess at where a substitute would show. The static effect S says how far each q
 responds to the edit itself. A q that differs is a difference between two trained networks, not shown to be what
