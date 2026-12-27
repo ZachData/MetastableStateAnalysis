@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-27 11:00 (160m A0 at step 1406; substitute readouts gated; Q11, §18, §19, X13w closed; PR #495). **Overwrite this line.**
+**Last updated:** 2026-12-27 13:55 (160m A0 at step ≈ 1575; substitute readouts gated; Q11, §18, §19, X13w closed; PR #495's review findings fixed and records re-run, every reading the same). **Overwrite this line.**
 
 ## What this is
 
