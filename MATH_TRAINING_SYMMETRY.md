@@ -1332,3 +1332,29 @@ rule was fixed before looking.
   small-init regime the saddle-to-saddle picture assumes, and neither is Pythia's (unit 1's E4 found no step there).
 - Under SGD each run's sharpest single-head move sits near onset; under Adam it comes well before. One toy; stable
   rank is a ratio and jumps when the top direction changes; the induction head is not singled out in the records.
+
+## 17. The init's energy, and whether training "moves to a subspace" (design, 2026-12-27; written and pushed before any output)
+
+The user's question: is the init a bad region of weight space that training must leave, and can the movement be
+derived? Tier 1, nothing registered, no checkpoint read. **Exit condition:** §17's four predictions read, the
+closed forms checked, what is not derivable stated. **Budget: one unit.**
+
+**Recursion (derived before running).** At step 0 every layer's weights are fresh and zero-mean and all biases are 0,
+so as d → ∞ the stream's Gram matrix G (tokens × tokens) obeys, with C = G normalised to unit diagonal, L layers:
+
+- G₀[i,j] = (2/5) · 1[token i = token j]
+- G_{l+1} = G_l + (8d / 5L²) · mean_heads A C_l Aᵀ + (16d / L²) · k(C_l)
+- A = causal softmax of (2/5) R Ξ Rᵀ, R Rᵀ = C_l, Ξ i.i.d. standard normal (rotary ignored here)
+- k(c) = E[gelu(u) gelu(v)], (u, v) normal with variance 2/5 and correlation c
+
+**Inputs.** 64 tokens, `pythia-410m`'s shape (d 1024, 24 layers, 16 heads) and `pythia-70m`'s (512, 6, 8); two
+token sequences: all distinct, and 16 ids repeated. Finite-width arm: a NumPy GPT-NeoX forward (LayerNorm, rotary on
+25 % of each head, parallel residual), 10 draws. Energy E_β on L2-normalised states, β 1 and 5, after each of the L
+blocks (no final LayerNorm), the repo's frame for Phase 1.
+
+| # | Prediction | Fails if |
+|---|---|---|
+| P1 | the recursion gives the finite-width mean off-diagonal cosine at every layer, 410m shape | any layer differs by > 0.03 (mean of 10 draws) |
+| P2 | all distinct tokens: raw E_β is non-decreasing across every layer at step 0, β 1 and 5 | any fall in the recursion, or in more than 1 of 10 draws |
+| P3 | repeated tokens start at cosine 1 and part at block 1 (attention sees position, the MLP does not) | mean same-id cosine after block 1 ≥ 0.999 |
+| P4 | with the token mean removed and the rows renormalised, E_β does fall at some layers at step 0 | no fall in any draw |
