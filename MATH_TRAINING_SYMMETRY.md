@@ -1510,3 +1510,28 @@ No `tools.design_preflight` report: the rule is complete separation of two sets 
 **Lean (placed by Claude before any QK-rescaled run; 0.4 / 0.6 style, not readings):** SGD: QK "faster" at both β 0.6;
 both "faster" at both β 0.9, with median ratio above the OV-only ratio at the same α 0.75; QK's ratio above OV's 0.5.
 Adam: all four "not shown" 0.8.
+
+### 19.1 What it found (2026-12-27; one unit, closed at its exit)
+
+Records `data/ts/q9/2026-12-27-qk/` (one a run; code `a565e8daa180`), `reading.json` `71185ed07da4`; 40 runs, CPU
+≈ 15 min. **Gates pass:** the wrapper reproduces §14's `sgd|a4.0|s0` onset exactly (3925); every QK-rescaled SGD
+condition has δ at onset ≤ 0.0004.
+
+| median onset ratio against balanced, β or α = ¼ / 4 | OV alone (§14) | QK alone | both |
+|---|---|---|---|
+| SGD 0.1 | 1.89 / 1.87, faster | **1.27 / 1.25, faster** | **2.69 / 2.57, faster** |
+| Adam 10⁻⁴ | 1.06 / 1.06, not shown | 1.09 / 1.06, not shown | 1.20 / 1.16, faster |
+
+- **Under gradient descent QK's share is the smaller one:** split "QK's parametrisation moves onset less" at both values
+  (all five QK onsets follow all five OV onsets). QK's 8 × initial speed buys 1.25 × in onset, OV's buys 1.87 ×.
+- Both together give 2.6 ×, near the product of the two (2.3–2.4; post hoc) and still far from 8. In this toy no
+  rescaling of one circuit, or both, brings onset near the scalar case's factor.
+- **Under Adam** rescaling both reads "faster" at both values, by 1.16–1.20 ×: small, but complete separation of five
+  against five; neither circuit alone does.
+- **Lean:** SGD QK "faster" at both (0.6), both "faster" (0.9) and above OV alone (0.75) held; QK above OV (0.5) failed.
+  Adam all four "not shown" (0.8) failed.
+
+**Not established.** Why the factor stays far below 8: the layers' other weights (embedding, unembedding) and the
+saddle's escape are not rescaled by this manipulation. A toy with no MLP, no LayerNorm and no decay.
+
+**Re-run:** `python -m tools.ts_q9_qk run` (resumes per run) then `… read`; tests `tests/test_ts_q9_qk.py`.
