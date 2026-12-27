@@ -52,3 +52,9 @@ def test_hooks_are_removed(tiny):
     a = s.measure(model, ids)
     s.measure(model, ids, plant="attn_off")
     assert s.measure(model, ids)["q"] == a["q"]
+
+
+def test_skew_share_reads_a_model_that_requires_grad(tiny):
+    model, _ = tiny
+    assert any(p.requires_grad for p in model.parameters())
+    assert 0.0 <= s.skew_share(model) <= 1.0

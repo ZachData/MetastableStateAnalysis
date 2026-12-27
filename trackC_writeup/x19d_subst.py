@@ -195,9 +195,12 @@ def measure(model, ids: Sequence[Sequence[int]], plant: Optional[str] = None) ->
 
 
 def skew_share(model) -> float:
+    import torch
     from trackC_writeup.x19d_beside import core_shares
     from trackC_writeup.x19d_train import cores
-    return float(np.median([core_shares(c)["skew"] for layer in model.gpt_neox.layers for c in cores(layer)[2].numpy()]))
+    with torch.no_grad():
+        return float(np.median([core_shares(c)["skew"] for layer in model.gpt_neox.layers
+                                for c in cores(layer)[2].numpy()]))
 
 
 # ---------------------------------------------------------------- loading
