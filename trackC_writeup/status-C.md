@@ -112,7 +112,7 @@
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
   - After C4′ (c) (closed 2026-11-22): on one reordering the spread is a grid step at most; the centred date is "neither" on both pairs, V "consistent with cumulative" on the second; open are a second replicate or another init, whether a finer grid moves L7's one-step transient or V's one-step margin, F's late distance after 1500 against a reordering's, and the clock inside the summed rate's family; 410m still unseparated — `trackC_writeup/status-C.md` "C4′ (c) on one page (closed 2026-11-22)"
-  - When the tokens' mean, and the falls V counts, become basis-aligned: the level equals a random basis's at 2000 and is below it at 4000 on every seed; the falls at 2000–8000 not read (records on disk, no forward pass; C5's Parked, carried at its close): ROADMAP C5, unscheduled — `trackC_writeup/status-C.md` "C5 on M2, on one page (closed 2026-10-24)"
+  - When the tokens' mean, and the falls V counts, become basis-aligned: the level equals a random basis's at 2000 and is below it at 4000 on every seed; the falls read 2026-12-27: not aligned at 2000, aligned at 4000 (8 of 9) and 8000 (9 of 9), so between 2000 and 4000 ("C5 unit 2's parked falls"); which coordinates is unread — `trackC_writeup/status-C.md` "C5 on M2, on one page (closed 2026-10-24)"
   - **C8′ (s3f) closed 2026-12-13** (232 (a) as recommended, the user to confirm; tier 1, causal): **"graded" (items only; one foreign state; the loss overshoot stays ≈ 0.9 of E's).** A foreign state of A0's own age, built by the same recipe on another order, lets 0.19 of E's counted excess through (S_F 0.97 [0.75, 1.22]; XA's 0.09); the loss overshoot is kept (≈ 0.9 of E's). This one matched state removes ≈ 80 % of the count; "any" foreign state is untested. m and v not separated — `trackC_writeup/status-C.md` "C8′ (s3f)"
   - **C8′ (s3m) closed 2026-12-15** (232 (b), the user's in session; tier 1, causal, description): **"the pairing is in the first moment"**: with 256's own m and 288's v the excess stays (S_V 4.31 = 0.86 of E's), with 288's m and 256's own v it goes (S_M 0.31 = 0.06, below the whole swap's 0.09); the window's loss spike follows the same split; agrees with (s3d)'s "momentum-led". Which part of m, and F256 / G256's split, Parked. — `trackC_writeup/status-C.md` "C8′ (s3m)"
   - **C8′ (s3x) Stage 1 closed 2026-12-20** (Blocked 255 (b), frozen by the user with "orders" = |ρ| ≥ 0.9 over six; tier 1, description): **"none orders"**: at A0's 256 weights the foreign step's curvature, descent and second-order ΔL (out of its range at the bumped step, so ≈ curvature; #492 challenge) do not order S over the six states (largest |ρ| 0.49), nor, beside, the v-only λmax(D_X H) or the actual one-step ΔL (+0.20; −1.00 over the four rebuilt, a post hoc lean, Blocked 257); Stage 2 not proposed; **the C8′ foreign-state line closes at "a spread nothing measured predicts"** — `trackC_writeup/status-C.md` "C8′ (s3x)"
@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `8af4d76af6`
+- **Reviewed:** 2026-12-27 · body `243f7dd10c`
 <!-- /phase-card -->
 
 ## Units
@@ -661,6 +661,26 @@ the parting at ≤ 1000) are left out. (b) Displacement: a rate is not a moved p
 
 **Re-run.** `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 python -m trackC_writeup.x21e run`
 then `… read` (GPU, ≈ 1 min); beside: `python -m trackC_writeup.x21e_beside` (≈ 1 min). **Parked:** none.
+
+## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
+
+Records of unit 2 (code `0b4cac7817e2`), no forward pass; rule and lean written and pushed first
+(`design-C5.md`, the 2026-12-27 section; `d042fe6e`). `trackC_writeup/c5_mean_late.py`, record
+`data/trackC/c5/2026-12-27-u2b/reading.json` (`b352c0312865`, code `1637f0e1d766`). Tier 1, post hoc.
+
+| step | falls read (seeds 1–9) | share of falls more concentrated than in random bases, per seed (min / median / max) | seed 0 | tally | median k½, seeds 1–9 |
+|---|---|---|---|---|---|
+| 128–1000 (unit 2) | 1093 | 0.00 / 0.00 / 0.02 | — | not basis-aligned, 9 of 9 | 5–8 |
+| 2000 | 470 | 0.04 / 0.11 / 0.20 | 0.05 | **not basis-aligned**, 9 of 9 | 6–12 |
+| 4000 | 517 | 0.32 / 0.62 / 0.71 | 0.67 | **basis-aligned**, 8 of 9 | 4–7 |
+| 8000 | 498 | 0.86 / 0.92 / 0.98 | 0.97 | **basis-aligned**, 9 of 9 | 1–2 |
+
+(k½ = the fewest coordinates holding half of a fall. 2000–8000 pooled: basis-aligned, 8 of 9.)
+
+**The lean held.** The falls of ‖m‖² are no more basis-aligned than in a random basis up to 2000, mostly are by 4000,
+and by 8000 one or two coordinates hold half of a typical fall. This dates it to (2000, 4000], the same interval unit
+2 dated the level's concentration to. **Not established:** which coordinates (unit 1's set or others: not read here),
+whether anything depends on it, or a finer date (needs off-grid checkpoints).
 
 ## C5 M1af on one page (X3s), M1y's patch on the MLP windows against the raw drops: does not remove them (closed 2026-12-20)
 
