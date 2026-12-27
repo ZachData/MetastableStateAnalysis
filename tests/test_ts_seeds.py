@@ -123,7 +123,8 @@ def test_a_reading_with_never_and_zero_spread_is_written(tmp_path, monkeypatch):
     monkeypatch.setattr(s, "N_PERM", 20)
     monkeypatch.setattr(s, "read_picks", lambda rec: {"sym_ov": {"at": {512: {"rho": 0.0}}}})
     (tmp_path / "gate.json").write_text(s.json.dumps({"pass": True, "code": s.code_sha(), "inputs": {
-        size: s.file_sha(tmp_path / f"{size}.json") for size in s.SIZES}}))
+        size: s.file_sha(tmp_path / f"{size}.json") for size in s.SIZES},
+        "known": s.known_shas(tmp_path.parent / "x16")}))
     out = s.read(tmp_path)["sizes"]["pythia-70m"]
     assert out["order"]["t_ov"] == ["never"] * 10 and out["shift"]["sym_ov"][0]["shift_over_sd"] == "seed sd 0"
 
@@ -164,3 +165,10 @@ def test_a_missing_known_answer_record_refuses_where_one_exists(tmp_path):
     assert s.known_record(tmp_path, "pythia-160m") is None
     with pytest.raises(s.SeedsError, match="missing"):
         s.known_record(tmp_path, "pythia-70m")
+
+
+def test_the_gate_notices_a_changed_reference(tmp_path):
+    a = s.known_shas(tmp_path)
+    assert set(a) == set(s.SIZES) and not any(a.values())
+    (tmp_path / "pythia-70m.json").write_text("{}")
+    assert s.known_shas(tmp_path) != a

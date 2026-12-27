@@ -51,8 +51,8 @@ def out_dir() -> Path:
 def run_sha() -> str:
     """What a record depends on: §13's per-head code and this file's loader, per-head numbers and run. A change to the
     gate or the reader does not stale a record; the reading names the file that made it (``code_sha``)."""
-    src = "".join(inspect.getsource(x) for x in (Weights, core_invariants, cores, head_invariants, layers_of,
-                                                 shape_of, run))
+    src = "".join(inspect.getsource(x) for x in (repo_name, Weights, core_invariants, cores, head_invariants,
+                                                 layers_of, shape_of, run))
     return hashlib.sha256(Path(ti.__file__).read_bytes() + src.encode()).hexdigest()[:12]
 
 
@@ -147,6 +147,9 @@ def run(size: str, out: Path) -> None:
         w0 = Weights(size, seed, 0)
         if w0["gpt_neox.embed_in.weight"].shape[1] != d:
             raise SeedsError(f"{w0.file}: width is not {d}")
+        first = rec["cells"].get(f"{seed}.0")
+        if first is not None and first["rev"] != w0.rev:       # every later cell's added part subtracts this init
+            raise SeedsError(f"{size} seed {seed}: the init is revision {w0.rev}; the record's is {first['rev']}")
         init = [layers_of(w0, l) for l in range(L)]
         heads0 = [[ti.head_factors(*init[l], nh, h) for h in range(nh)] for l in range(L)]
         for t in STEPS:
@@ -323,9 +326,14 @@ def file_sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()[:12]
 
 
+def known_shas(x16: Path) -> Dict:
+    """§13.1's records by digest (None where there is none), so a gate is not read against references since changed."""
+    return {s: file_sha(x16 / f"{s}.json") if (x16 / f"{s}.json").exists() else None for s in SIZES}
+
+
 def gate(out: Path) -> Dict:
     from core.records import write_record
-    res = {"code": code_sha(), "sizes": {}, "inputs": {}}
+    res = {"code": code_sha(), "sizes": {}, "inputs": {}, "known": known_shas(out.parent / "x16")}
     for size, rec in records(out).items():
         known = known_record(out.parent / "x16", size)
         res["inputs"][size] = file_sha(out / f"{size}.json")
@@ -346,6 +354,8 @@ def read(out: Path) -> Dict:
         raise SeedsError(f"gate: pass {g['pass']}, code {g['code']}")
     if g["inputs"] != {s: file_sha(out / f"{s}.json") for s in recs}:
         raise SeedsError("the records changed since the gate")
+    if g.get("known") != known_shas(out.parent / "x16"):
+        raise SeedsError("§13.1's records changed since the gate: `gate` again")
     res = {"code": code_sha(), "inputs": g["inputs"], "sizes": {
         size: {"order": read_order(rec), "shift": read_shift(rec), "picks": read_picks(rec)}
         for size, rec in recs.items()}}

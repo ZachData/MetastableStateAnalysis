@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `9ba7f2a647`
+- **Reviewed:** 2026-12-27 · body `6615f55bb3`
 <!-- /phase-card -->
 
 ## Units
@@ -11846,7 +11846,7 @@ now prints the design's beside list; gate and pilot re-run, every number identic
 
 **Five numbers per state**: attention's and the MLPs' regression coefficient on the context mean (both over blocks
 1 up), the energy break's depth, the identical-token cosine, the mid-state effective rank. Read at 2000 against the
-released seeds' range.
+bar: the larger of the released seeds' range and `A0`'s own distance from released seed 0.
 
 **Gate (passes).** Reconstruction 3 × 10⁻⁷; planted null 0; attention off gives coefficient 0 and cosine 1; the planted
 MLP write moves block 0 by exactly −0.1 and lowers every other block. No q is blind.

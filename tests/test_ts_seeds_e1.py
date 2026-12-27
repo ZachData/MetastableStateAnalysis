@@ -45,3 +45,9 @@ def test_medians_refuses_a_missing_cell():
 def test_the_toy_keeps_under_gradient_descent_and_not_under_adamw():
     r = e.toy()
     assert r["pass"] and r["gd"] < e.BAR < r["adamw"]
+
+
+def test_the_resume_fingerprint_follows_the_schedule(monkeypatch):
+    before = e.run_sha()
+    monkeypatch.setitem(e.PEAK, "pythia-160m", e.PEAK["pythia-160m"] / 2)
+    assert e.run_sha() != before

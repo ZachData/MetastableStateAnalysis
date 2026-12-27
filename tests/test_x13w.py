@@ -46,7 +46,7 @@ def test_read_writes_the_reading_from_a_small_record(tmp_path):
     knock = {}
     for a, n in w.KNOCK:
         knock[f"{a}.{n}"] = {"plain": cell(broken if a == "BP" else rising), "writers": cell(rising)}
-    (tmp_path / "cells.json").write_text(json.dumps({"code": w.code_sha(), "writers": ["m1"], "attr": attr,
+    (tmp_path / "cells.json").write_text(json.dumps({"code": w.code_sha(), "deps": w.deps(), "writers": ["m1"], "attr": attr,
                                                      "knock": knock}))
     res = w.read(tmp_path)
     assert (tmp_path / "reading.json").exists()

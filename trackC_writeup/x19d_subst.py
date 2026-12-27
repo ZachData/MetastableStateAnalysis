@@ -441,17 +441,19 @@ def read(a) -> int:
         path = ROOT / f"{name}.json"
         if path.exists():
             every[name] = _open(path, ids_sha)["states"]       # a lost arm's earlier states are still printed
-        if name in lost:
+        if name in lost or "A0" in lost:        # without the control nothing is read, so no arm's row is asked for
             rows[name] = None
             continue
         st = _open(path, ids_sha)["states"]
         if str(PRIMARY) not in st:
             raise SubstRefused(f"{name} has no row at {PRIMARY}: run `arm --arm {name}` (or --without {name})")
         rows[name] = st[str(PRIMARY)]
-    run = json.loads((xd.ROOT / "reading.json").read_text())      # H4 and R0 are the training read's
-    out = {"code": CODE, "lost": lost, "h4_pass": run["h4"]["pass"],
-           "sham_keeps_the_sign": run["r0"]["sham_keeps_the_sign"],
-           "q": reading(rel, rows, g, run["h4"]["pass"], run["r0"]["sham_keeps_the_sign"]),
+    h4, sham = None, None
+    if "A0" not in lost:                        # with A0 lost the training read refuses, and writes no reading
+        run = json.loads((xd.ROOT / "reading.json").read_text())      # H4 and R0 are the training read's
+        h4, sham = run["h4"]["pass"], run["r0"]["sham_keeps_the_sign"]
+    out = {"code": CODE, "lost": lost, "h4_pass": h4, "sham_keeps_the_sign": sham,
+           "q": reading(rel, rows, g, h4, sham),
            "released_at_primary": [rel[f"seed{k}.{PRIMARY}"]["q"] for k in SEEDS], "beside": beside(every, rel)}
     from core.records import write_record
     # the required field is numbers whichever arm was lost; "q" holds only words when A0 or Pi is gone

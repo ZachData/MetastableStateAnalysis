@@ -75,7 +75,10 @@ def known_answer(out: Path) -> Dict:
     from core.records import write_record
     p = out / "known.json"
     if p.exists() and json.loads(p.read_text())["code"] == code_sha():
-        return json.loads(p.read_text())
+        rec = json.loads(p.read_text())
+        if not rec["pass"]:                                   # a failed gate stays failed on the next start
+            raise QKError(f"{p}: the known answer failed with this code: {rec['onsets']}")
+        return rec
     then = base_record("sgd|a4.0|s0")["onset"]
     now = train(0, 4.0, 1.0, "sgd", q9.LR["sgd"])["onset"]
     rec = {"code": code_sha(), "onsets": [then, now], "pass": now is not None and abs(now - then) <= q9.EVERY}

@@ -169,7 +169,17 @@ class Edits:
             h.remove()
 
 
-def pass_rows(model, x: np.ndarray, centre: Sequence[str] = (), add=None, batch: int = 4) -> Dict:
+def rows_sha(x: np.ndarray) -> str:
+    return hashlib.sha256(x.tobytes()).hexdigest()[:12]
+
+
+def input_error(got: Dict[int, list], want: Dict[int, list]) -> float:
+    """The worst block's ‖got − want‖ / ‖want‖ over every position's MLP input (not a summary of it)."""
+    import torch
+    return max(float((torch.cat(got[l]) - torch.cat(want[l])).norm() / torch.cat(want[l]).norm()) for l in want)
+
+
+def pass_rows(model, x: np.ndarray, centre: Sequence[str] = (), add=None, batch: int = 4, keep: bool = False) -> Dict:
     """On the held rows: each component's sum over positions ≥ 1, each block's MLP-LayerNorm input mean and its
     variance across positions after LayerNorm, the decomposition's worst relative error, and the next-token loss."""
     import torch
@@ -186,6 +196,7 @@ def pass_rows(model, x: np.ndarray, centre: Sequence[str] = (), add=None, batch:
         sums: Dict[str, np.ndarray] = {}
         acc = {l: {"s": 0.0, "ss": 0.0, "pre": 0.0} for l in BLOCKS}
         worst, loss, n_loss, n_pos = 0.0, 0.0, 0, 0
+        inputs: Dict[int, list] = {l: [] for l in BLOCKS}
         with torch.no_grad():
             for i in range(0, len(x), batch):
                 ids = torch.from_numpy(x[i:i + batch])
@@ -202,13 +213,15 @@ def pass_rows(model, x: np.ndarray, centre: Sequence[str] = (), add=None, batch:
                     pre = got[f"pre{l}"][:, 1:].double()
                     worst = max(worst, float((total - pre).norm() / pre.norm()))
                     z = got[f"in{l}"][:, 1:].double().reshape(-1, pre.shape[-1])
+                    if keep:
+                        inputs[l].append(z.float())
                     acc[l]["s"] = acc[l]["s"] + z.sum(0)
                     acc[l]["ss"] += float((z ** 2).sum())
     for h in hooks:
         h.remove()
     var = {str(l): acc[l]["ss"] / n_pos - float(((acc[l]["s"] / n_pos) ** 2).sum()) for l in BLOCKS}
     return {"means": {k: (v / n_pos) for k, v in sums.items()}, "in_var": var, "sum_err": worst,
-            "loss": loss / n_loss}
+            "loss": loss / n_loss, **({"inputs": inputs} if keep else {})}
 
 
 def prompt_texts() -> Dict[str, str]:
@@ -268,9 +281,9 @@ def plant_check(x: np.ndarray) -> Dict:
     base = pass_rows(model, x)
     planted = pass_rows(model, x, add={key: v})
     named = writers(shares(planted["means"], LEAD_BLOCK))
-    cut = pass_rows(model, x, centre=[key], add={key: v})
-    plain_cut = pass_rows(model, x, centre=[key])
-    back = max(abs(cut["in_var"][b] - plain_cut["in_var"][b]) / plain_cut["in_var"][b] for b in cut["in_var"])
+    cut = pass_rows(model, x, centre=[key], add={key: v}, keep=True)
+    plain_cut = pass_rows(model, x, centre=[key], keep=True)           # the same centring, without the plant
+    back = input_error(cut["inputs"], plain_cut["inputs"])
     return {"named": named, "key": key, "share": shares(planted["means"], LEAD_BLOCK)[key],
             "restored_err": back, "var_planted": planted["in_var"], "var_plain": base["in_var"]}
 
@@ -283,7 +296,8 @@ def check(out: Path) -> Dict:
     model = load(*LEAD)
     sum_err = pass_rows(model, x[:8])["sum_err"]
     plant = plant_check(x[:16])
-    res = {"code": code_sha(), "known": known, "sum_err": sum_err, "plant": plant}
+    res = {"code": code_sha(), "deps": deps(), "inputs": rows_sha(x), "known": known, "sum_err": sum_err,
+           "plant": plant}
     res["pass"] = bool(max(known.values()) <= KNOWN_RTOL and sum_err <= SUM_RTOL
                        and plant["named"] == [plant["key"]] and plant["restored_err"] <= PLANT_RTOL)
     write_record(out / "check.json", res, require=["known"])
@@ -293,11 +307,13 @@ def check(out: Path) -> Dict:
 def run(out: Path) -> None:
     from core.records import write_record
     g = json.loads((out / "check.json").read_text()) if (out / "check.json").exists() else {}
-    if not g.get("pass") or g.get("code") != code_sha():
-        raise X13wError("no passing check under this code: run `check` first")
+    if not g.get("pass") or g.get("code") != code_sha() or g.get("deps") != deps():
+        raise X13wError("no passing check under this code and these dependencies: run `check` first")
     x = rows()
     path = out / "cells.json"
-    inputs = hashlib.sha256(x.tobytes()).hexdigest()[:12]
+    inputs = rows_sha(x)
+    if g.get("inputs") != inputs:
+        raise X13wError("the check ran on other held rows: run `check` again")
     rec = json.loads(path.read_text()) if path.exists() else {"code": code_sha(), "deps": deps(), "inputs": inputs,
                                                              "attr": {}, "knock": {}}
     if rec["code"] != code_sha() or rec["deps"] != deps() or rec["inputs"] != inputs:
@@ -342,13 +358,14 @@ def read(out: Path) -> Dict:
     from core.records import write_record
     body = (out / "cells.json").read_bytes()
     rec = json.loads(body)
-    if rec["code"] != code_sha():
+    if rec["code"] != code_sha() or rec.get("deps") != deps():
         raise X13wError(f"cells.json was written by code {rec['code']}")
     missing = [f"{a}.{s}" for a, s in ATTR if f"{a}.{s}" not in rec["attr"]] + \
               [f"{a}.{s}" for a, s in KNOCK if f"{a}.{s}" not in rec["knock"]]
     if missing:
         raise X13wError(f"cells.json lacks {missing}; `run` resumes")
-    res = {"code": code_sha(), "cells_sha": hashlib.sha256(body).hexdigest()[:12], "writers": rec["writers"],
+    res = {"code": code_sha(), "deps": rec["deps"], "cells_sha": hashlib.sha256(body).hexdigest()[:12],
+           "writers": rec["writers"],
            "shares": {k: v["shares"] for k, v in rec["attr"].items()}, "labels": {}, "outside": {},
            # how far each cell is from the majority: a label that turns on one prompt shows here
            "counts": {f"{key}.{name}.{tau}": counts_of(c["e1c"], tau)

@@ -96,3 +96,19 @@ def test_read_writes_a_reading_when_an_arm_is_lost(tmp_path, monkeypatch):
         assert json.loads(p.read_text())["q"]
         p.unlink()
     assert s.reading(rel, {"A0": row(0.0), "Pi": row(2.0), "PiR": None}, gate_out)["mlp"]["d_pir"] == "no sham"
+
+
+def test_read_with_a0_lost_needs_no_training_reading(tmp_path, monkeypatch):
+    """x19d160's read refuses without A0 and writes nothing, so this one must not ask for its file (CodeRabbit, #495)."""
+    import json
+    import types
+    from trackC_writeup import x19d160 as xd
+    rel = _released([0.0] + [1.0] * 9)
+    monkeypatch.setattr(s, "ROOT", tmp_path)
+    monkeypatch.setattr(s, "require_gate", lambda: {"inputs": "x", "planted_moves": {}, "edit_moves": []})
+    monkeypatch.setattr(s, "_open", lambda path, sha: {"states": rel})
+    monkeypatch.setattr(xd, "ROOT", tmp_path / "none")
+    monkeypatch.setattr(xd, "lost_arms", lambda dropped: {"A0": "refused from update 1: non-finite"})
+    assert s.read(types.SimpleNamespace(without=None)) == 0
+    out = json.loads((tmp_path / "reading.json").read_text())
+    assert out["q"]["label"].startswith("nothing is read") and out["h4_pass"] is None

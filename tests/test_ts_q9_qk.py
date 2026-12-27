@@ -68,3 +68,11 @@ def test_the_known_answer_writes_when_the_two_onsets_agree(tmp_path, monkeypatch
     (tmp_path / "known.json").unlink()
     with pytest.raises(k.QKError, match="known answer"):
         k.known_answer(tmp_path)
+
+
+def test_a_failed_known_answer_is_not_passed_over_the_second_time(tmp_path, monkeypatch):
+    monkeypatch.setattr(k, "base_record", lambda name: {"onset": 3925})
+    monkeypatch.setattr(k, "train", lambda *a: {"onset": 5000})
+    for _ in range(2):
+        with pytest.raises(k.QKError, match="known answer"):
+            k.known_answer(tmp_path)

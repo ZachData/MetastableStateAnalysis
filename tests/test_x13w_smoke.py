@@ -45,3 +45,14 @@ def test_centring_zeroes_a_components_mean_and_removes_a_plant(model, x):
     for b in back["in_var"]:
         assert back["in_var"][b] == pytest.approx(cut["in_var"][b], rel=1e-4)
     assert w.writers(w.shares(planted["means"], 3)) == ["a1"]
+
+
+def test_input_error_sees_a_permutation_that_variance_does_not():
+    """The planted check must compare the inputs: shuffled positions keep the variance (CodeRabbit, #495)."""
+    import torch
+    from trackC_writeup import x13w as w
+    x = torch.arange(12.0).reshape(6, 2)
+    same = {3: [x.clone()]}
+    assert w.input_error(same, {3: [x]}) == 0.0
+    assert float(x[torch.randperm(6, generator=torch.Generator().manual_seed(1))].var()) == float(x.var())
+    assert w.input_error({3: [x.flip(0)]}, {3: [x]}) > 0.5

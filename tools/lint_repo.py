@@ -883,6 +883,12 @@ def _reaching_sets(fn: ast.AST, name: str, before: int) -> dict:
 
 def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bool:
     """Every ``rec[key][...] = value`` in the function is text: the key holds a dict of words, so no numbers."""
+    for n in _own_nodes(fn):                        # ``rec[key].update(...)`` can put anything there: unknown
+        f = n.func if isinstance(n, ast.Call) else None
+        if (isinstance(f, ast.Attribute) and f.attr == "update" and isinstance(f.value, ast.Subscript)
+                and isinstance(f.value.value, ast.Name) and f.value.value.id == rec
+                and _const_str(f.value.slice) == key):
+            return False
     values = [n.value for n in _own_nodes(fn) if isinstance(n, ast.Assign) for t in n.targets
               if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Subscript)
               and isinstance(t.value.value, ast.Name) and t.value.value.id == rec and _const_str(t.value.slice) == key]
@@ -919,7 +925,8 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
             elif isinstance(rec, ast.Name):
                 sets = _reaching_sets(fn, rec.id, call.lineno)
             for key in keys:
-                empty = any(isinstance(v, ast.Dict) and not v.keys for v in sets.get(key, []))
+                # every binding of the key is an empty dict: a later ``rec[key] = {...}`` replaces what was filled
+                empty = bool(sets.get(key)) and all(isinstance(v, ast.Dict) and not v.keys for v in sets[key])
                 if any(_texty(v, str_fns) for v in sets.get(key, [])) or (
                         empty and isinstance(rec, ast.Name) and _filled_with_text(fn, rec.id, key, str_fns)):
                     out.append((call.lineno, key))

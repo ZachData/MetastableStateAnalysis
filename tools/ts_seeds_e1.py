@@ -86,7 +86,9 @@ def toy(steps: int = 3000, seed: int = 0, eta: float = 1e-2) -> Dict:
 
 
 def run_sha() -> str:
-    src = "".join(inspect.getsource(x) for x in (moved, head_row, run, ts.Weights, ts.layers_of, ts.shape_of))
+    src = "".join(inspect.getsource(x) for x in (moved, head_row, run, ts.repo_name, ts.Weights, ts.layers_of,
+                                                 ts.shape_of))
+    src += repr(sorted(PEAK.items()))                                     # the schedule each cell's `keep` comes from
     return hashlib.sha256(Path(ti.__file__).read_bytes() + src.encode()).hexdigest()[:12]
 
 
@@ -103,7 +105,8 @@ def run(out: Path) -> None:
             if all(f"{seed}.{t}" in rec["cells"] for t in STEPS[1:]):
                 continue
             w0 = ts.Weights(size, seed, 0)
-            heads0 = [[ti.head_factors(*ts.layers_of(w0, l), nh, h) for h in range(nh)] for l in range(L)]
+            init = [ts.layers_of(w0, l) for l in range(L)]             # once a layer: head factors are views of it
+            heads0 = [[ti.head_factors(*init[l], nh, h) for h in range(nh)] for l in range(L)]
             for t in STEPS[1:]:
                 if f"{seed}.{t}" in rec["cells"]:
                     continue

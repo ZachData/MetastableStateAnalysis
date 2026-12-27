@@ -115,3 +115,15 @@ def read(out):
     write_record(out, res, require=["labels", "shares"])
 '''
     assert [key for _, key in F(src)] == ["labels"]
+
+
+def test_a_dict_that_gets_numbers_another_way_is_not_flagged():
+    for after in ('res["cells"].update({"n": 1})', 'res["cells"] = {"n": 1}'):
+        src = f'''
+def read(out):
+    res = {{"cells": {{}}}}
+    res["cells"]["label"] = "ok"
+    {after}
+    write_record(out, res, require=["cells"])
+'''
+        assert F(src) == [], after
