@@ -1412,7 +1412,7 @@ This answers §13.1 Parked 1 for the symmetric fraction: 70m's opposite order wa
 | QK real share / stable rank | — | — | +0.34 / +0.24 |
 
 At 2000 and 143000 nothing is seen on any size (largest \|ρ\| 0.14: 410m's QK symmetric fraction at 2000, under the
-0.2 bar, at p = 1/10001: the correlation is real and small, so "not seen" is the placed effect bar, not an absence). **And the correlation on the part training added (M_t − M_0) is never above 0.12 in size, at any step, size
+0.2 bar, at p = 1/10001: the correlation is real and small, so "not seen" is the placed effect bar, not an absence). **And the correlation on the part training added (M_t − M_0) is at most 0.124 in size, at any step, size
 or invariant:** what is picked at 512 is the initialization still sitting in the head, not training choosing heads by
 it. The frozen label's words ("the init picks") say more than that; read them as "still carries its init".
 

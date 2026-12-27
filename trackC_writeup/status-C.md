@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `0971eeb385`
+- **Reviewed:** 2026-12-27 · body `eed842e74d`
 <!-- /phase-card -->
 
 ## Units
@@ -11856,7 +11856,7 @@ MLP write moves block 0 by exactly −0.1 and lowers every other block. No q is 
 |---|---|---|---|---|
 | attention's coefficient | +0.083 | +0.064 … +0.083 | **+0.023** (1.24 × the range) | 4.4 |
 | MLPs' coefficient | −0.027 | −0.036 … −0.023 | −0.0003 | 5.3 |
-| energy break depth | 0.043 | 0.029 … 0.058 | −0.009 | **1.006** (barely) |
+| energy break depth | 0.043 | 0.028 … 0.058 | −0.009 | **1.006** (barely) |
 | identical-token cosine | 0.495 | 0.460 … 0.495 | +0.015 | 14.7 |
 | effective rank | 69.6 | 68.8 … 78.6 | −4.9 | 2.1 |
 
@@ -11905,15 +11905,16 @@ across positions:
 | B_P 256 | 6 | 3 | 6 | 4 | 8 | 439 | 5.91 |
 | B_P 257 | 33 | 51 | 81 | 52 | 124 | 23 | 9.13 |
 | B_P 260 | 201 | 335 | 994 | 245 | 1123 | 4.0 | 8.31 |
-| B_P 264 | 468 | 862 | 4529 | 813 | 5429 | 8.4 | 7.93 |
+| B_P 264 | 468 | 862 | 4529 | 813 | 5429 | 8.4 | 7.92 |
 | B_P 272 | 1115 | 260 | 5191 | 395 | 4256 | 199 | 7.43 |
 | B_P 280 | 1749 | 199 | 2671 | 43 | 1234 | 340 | 7.00 |
 | B_P 288 | 2245 | 145 | 2053 | 28 | 561 | 359 | 6.66 |
 | B_K 264 | 3 | 2 | 9 | 5 | 14 | 381 | 6.29 |
 
-**(b) The collapse and the break never coincide (post hoc, from C4pdf's stored records).** At 257–272, where the MLP
-input is nearly one vector (block 4's variance 0.02–0.52 of the control's), no prompt violates at any transition. The
-break comes when the variance is back to 0.74–0.87 of the control's. So the knock-out at 280 and 288 removes what is
+**(b) The collapse and the break never coincide (post hoc: violations from C4pdf's stored records, variances from this
+unit's).** At 257–272, while the MLP input's spread is down (block 4's variance 4–199, against 381 and 385 in the control
+at 264 and 272, the two states there with a control measurement), no prompt violates at any transition. The break comes
+when the variance is back to 0.74–0.87 of the control's (blocks 3–5, 280 and 288). So the knock-out at 280 and 288 removes what is
 left of the writers' mean, not the collapse; **whether the collapse is what makes the run transient rests on the Parked
 training intervention**, which this unit cannot replace.
 
@@ -11937,7 +11938,7 @@ its source; prompts violating at each layer transition 0–5, of 7, τ = 1e-4. A
   to 3 or fewer, with 6–11 violations left against 8. Removing all writers moves the break to transitions 3 and 4 and
   raises the total from 8 to 16. **Removing the writers' shared output never removes the violations.**
 - **The edit does reach its target:** block 4's variance at B_P 264 goes 8.4 → 249 (B_K with the same edit 484), at a
-  cost in loss alike in both (B_P 7.93 → 8.52, B_K 6.29 → 6.59).
+  cost in loss alike in both (B_P 7.92 → 8.52, B_K 6.29 → 6.59).
 - **Leans:** "writers all MLPs of blocks 0–2" (0.5) failed (two attention outputs); "one component ≥ 0.5" (0.4) failed
   (largest 0.35); the lean on the label at 264 rested on there being a break there, which there is not.
 
