@@ -1614,3 +1614,27 @@ symmetric noise ten times Ψ₀'s fingerprint leaves c_f within 1 ± 0.5 and the
 fingerprint by another's gives |c_f| < 0.3.
 
 Producer `tools/ts_psi0.py` (record `data/ts/x16/psi0.json`), tests `tests/test_ts_psi0.py`.
+
+### 21.1 What it found (2026-12-27; one run, planted checks passed; unreviewed)
+
+Record `data/ts/x16/psi0.json` (`34f1d2ebfcd8`, code `929e004a14b9`), CPU, about a minute. Fingerprint cosine with the head's own
+initial Ψ₀, median over heads:
+
+| step | 1000 | 2000 | 4000 | 8000 | 16000 | 32000 | 143000 |
+|---|---|---|---|---|---|---|---|
+| 410m OV | 0.99 | 0.94 | 0.76 | 0.36 | 0.12 | 0.03 | 0.01 |
+| 410m QK | 0.99 | 0.87 | 0.56 | 0.23 | 0.06 | 0.00 | -0.01 |
+| 70m OV | 0.96 | 0.64 | 0.21 | 0.04 | 0.01 | 0.00 | -0.00 |
+| 70m QK | 0.91 | 0.48 | 0.17 | 0.03 | 0.00 | 0.00 | -0.00 |
+
+- **The words (at 143000): "gone", OV and QK, both models.** The chance cosines' 97.5th percentile is 0.03–0.07 at
+  every step. Exact flow with decay shrinks Ψ₀ but keeps its direction (cosine 1), so this is not decay: the drift has
+  replaced it.
+- **It is intact through the energy break** (cosine ≥ 0.98 at 512) **and mostly still there at 1000** (≥ 0.91), then
+  lost gradually: at 2000 it is 0.48–0.94, and it passes 0.5 between 4000 and 7000 on 410m and between 2000 and 4000
+  on 70m (OV's at 2000 is still 0.64).
+- **Identity part (OV).** c_I crosses zero between 19000 and 32000 on 410m (between 4000 and 8000 on 70m): Oᵀ O's trace
+  overtakes V Vᵀ's, the reverse of the init. c_I is not read for QK: Q and K start with equal variance, so tr Ψ₀ is
+  sampling noise and the ratio divides by it.
+- **Not established:** why it is replaced (which of Adam's parts, §13.1's same gap), or that losing it matters to any
+  function. One seed a model.
