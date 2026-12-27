@@ -131,3 +131,36 @@ def test_a_reading_with_never_and_zero_spread_is_written(tmp_path, monkeypatch):
 def test_a_float_sd_of_identical_medians_reads_as_zero():
     rec = _rec(lambda seed, t, k: np.full((4, 8), 0.3 + (0.1 if t else 0.0) + 1e-18 * seed))
     assert s.read_shift(rec)["sym_ov"][0]["shift_over_sd"] == "seed sd 0"
+
+
+def test_an_interrupted_run_resumes(tmp_path, monkeypatch):
+    """The written record carries the writer's `_populated`; a second `run` must be able to add cells to it."""
+    import json
+
+    class Fake:
+        def __init__(self, size, seed, step):
+            self.rev, self.file = f"r{step}", "fake"
+            self.rng = np.random.default_rng([seed, step])
+
+        def __getitem__(self, k):
+            shape = {"query_key_value.weight": (384, 128), "query_key_value.bias": (384,),
+                     "attention.dense.weight": (128, 128), "input_layernorm.weight": (128,),
+                     "embed_in.weight": (8, 128)}
+            return self.rng.standard_normal(next(v for n, v in shape.items() if k.endswith(n)))
+
+    monkeypatch.setattr(s, "Weights", Fake)
+    monkeypatch.setattr(s, "SEEDS", (0,))
+    monkeypatch.setattr(s, "SIZES", {"toy": 128})
+    monkeypatch.setattr(s, "shape_of", lambda d: (1, 2))
+    monkeypatch.setattr(s, "run_sha", lambda: "x")
+    monkeypatch.setattr(s, "STEPS", (0, 16))
+    s.run("toy", tmp_path)
+    monkeypatch.setattr(s, "STEPS", (0, 16, 128))
+    s.run("toy", tmp_path)
+    assert set(json.loads((tmp_path / "toy.json").read_text())["cells"]) == {"0.0", "0.16", "0.128"}
+
+
+def test_a_missing_known_answer_record_refuses_where_one_exists(tmp_path):
+    assert s.known_record(tmp_path, "pythia-160m") is None
+    with pytest.raises(s.SeedsError, match="missing"):
+        s.known_record(tmp_path, "pythia-70m")

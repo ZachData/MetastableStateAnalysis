@@ -271,6 +271,9 @@ def _line(name: str, row: Mapping, t0: float) -> None:
 
 
 def _do(path: Path, rec: Dict, key: str, load, ids, plant: Optional[str] = None, extra: Optional[Mapping] = None) -> Dict:
+    have = rec["states"].get(key)
+    if have is not None and extra and "ckpt_sha" in extra and have.get("ckpt_sha") != extra["ckpt_sha"]:
+        raise SubstRefused(f"{path} {key}: the weights changed since it was read ({have.get('ckpt_sha')} on record)")
     if key not in rec["states"]:
         t0 = time.time()
         m = load()
@@ -403,12 +406,24 @@ def reading(released_states: Mapping, arms: Mapping[str, Optional[Mapping]], gat
             word += " (the sham removed the sign too: R0)"
         if not h4_pass:
             word = "description only: A0 is not the released run (H4)"
-        out[q] = {"a0": a0["q"][q], "d_pi": d, "d_pir": dr, "bar": bar, "seed_range": max(seeds) - min(seeds),
-                  "gap": abs(a0["q"][q] - rel0), "static_pi": static["Pi"], "static_pir": static["PiR"],
-                  "static_over_bar": abs(static["Pi"]) / bar, "label": word}
+        out[q] = {"a0": a0["q"][q], "d_pi": d, "d_pir": "no sham" if dr is None else dr, "bar": bar,
+                  "seed_range": max(seeds) - min(seeds), "gap": abs(a0["q"][q] - rel0), "static_pi": static["Pi"],
+                  "static_pir": static["PiR"], "static_over_bar": abs(static["Pi"]) / bar,
+                  "static_pir_over_bar": abs(static["PiR"]) / bar, "label": word}
         if q in gate_out["edit_moves"] and h4_pass:       # never the substitute: the constraint does this by itself
             out[q]["edit_alone_moves_it"] = beyond_edit(d, static["Pi"], bar)
     return out
+
+
+def beside(rows: Mapping[str, Mapping], released_states: Mapping) -> Dict:
+    """§ "Printed beside, not counted": every q at every step the arm has, both writes per block, the skew share."""
+    keys = ("q", "attn_by_block", "mlp_by_block", "attn_block0", "mlp_block0", "attn_all_blocks", "mlp_all_blocks",
+            "skew")
+    take = lambda r: {k: r[k] for k in keys if k in r}                                          # noqa: E731
+    return {"arms": {name: {step: take(r) for step, r in st.items()} for name, st in rows.items()},
+            "released_seed0": {str(step): take(released_states[f"seed0.{step}"]) for step in RELEASED_STEPS
+                               if f"seed0.{step}" in released_states},
+            "static": {x: take(released_states[f"static_{x}.{PRIMARY}"]) for x in ("Pi", "PiR")}}
 
 
 def read(a) -> int:
@@ -417,21 +432,26 @@ def read(a) -> int:
     ids_sha = g["inputs"]
     lost = xd.lost_arms(a.without or ())
     rel = _open(ROOT / "released.json", ids_sha)["states"]
-    rows = {}
+    rows, every = {}, {}
     for name in ARMS:
+        path = ROOT / f"{name}.json"
+        if path.exists():
+            every[name] = _open(path, ids_sha)["states"]       # a lost arm's earlier states are still printed
         if name in lost:
             rows[name] = None
             continue
-        st = _open(ROOT / f"{name}.json", ids_sha)["states"]
+        st = _open(path, ids_sha)["states"]
         if str(PRIMARY) not in st:
             raise SubstRefused(f"{name} has no row at {PRIMARY}: run `arm --arm {name}` (or --without {name})")
         rows[name] = st[str(PRIMARY)]
     run = json.loads((xd.ROOT / "reading.json").read_text())      # H4 and R0 are the training read's
     out = {"code": CODE, "lost": lost, "h4_pass": run["h4"]["pass"],
            "sham_keeps_the_sign": run["r0"]["sham_keeps_the_sign"],
-           "q": reading(rel, rows, g, run["h4"]["pass"], run["r0"]["sham_keeps_the_sign"])}
+           "q": reading(rel, rows, g, run["h4"]["pass"], run["r0"]["sham_keeps_the_sign"]),
+           "released_at_primary": [rel[f"seed{k}.{PRIMARY}"]["q"] for k in SEEDS], "beside": beside(every, rel)}
     from core.records import write_record
-    write_record(ROOT / "reading.json", out, require=["q"])
+    # the required field is numbers whichever arm was lost; "q" holds only words when A0 or Pi is gone
+    write_record(ROOT / "reading.json", out, require=["released_at_primary"])
     print(json.dumps(out, indent=1), flush=True)
     return 0
 

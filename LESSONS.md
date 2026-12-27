@@ -1575,7 +1575,7 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
-- 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
+- 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
 with CI red. Nightly smoke failed 2026-09-19 → 22 unnoticed.
 
@@ -1666,6 +1666,11 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-27, X13 (g): **a knock-out designed at states that had nothing to knock out.** The design read B_P's window
+  "(264, 280]" (onset is 280) as holding 264, froze the knock-out at 264 and 272, and pushed it; both cells could only
+  read "no break to read". C4pdf's stored records list the breaking states and were not read first. Seen at the first
+  cell, amended (280 and 288), re-run. Rule: **before an intervention is frozen at a state, print the quantity it is
+  meant to remove at that state from the stored records.**
 - 2026-12-24, X16 unit 4 (`/challenge-pr` on #494, finding 1): **a statistic whose window grows with the thing it
   dates.** ρ̂ over (t, 2t] asks whether a sign held for t steps, so a drift that never changes is "dated" where the
   window outgrows it; the word written was a relation between two events. The gate planted a permanent share and one

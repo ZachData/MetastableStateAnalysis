@@ -86,7 +86,7 @@ def toy(steps: int = 3000, seed: int = 0, eta: float = 1e-2) -> Dict:
 
 
 def run_sha() -> str:
-    src = "".join(inspect.getsource(x) for x in (moved, head_row, run))
+    src = "".join(inspect.getsource(x) for x in (moved, head_row, run, ts.Weights, ts.layers_of, ts.shape_of))
     return hashlib.sha256(Path(ti.__file__).read_bytes() + src.encode()).hexdigest()[:12]
 
 
@@ -98,6 +98,7 @@ def run(out: Path) -> None:
         rec = json.loads(path.read_text()) if path.exists() else {"size": size, "code": run_sha(), "cells": {}}
         if rec["code"] != run_sha():
             raise E1Error(f"{path} was written by code {rec['code']}; move it aside")
+        rec.pop("_populated", None)                        # the writer refuses its own counts handed back
         for seed in ts.SEEDS:
             if all(f"{seed}.{t}" in rec["cells"] for t in STEPS[1:]):
                 continue
@@ -171,8 +172,7 @@ def read(out: Path, q11: Path) -> Dict:
         if recs[size]["code"] != run_sha():
             raise E1Error(f"{p} was written by code {recs[size]['code']}")
         inputs[size] = ts.file_sha(p)
-        kp = q11.parent / "x16" / f"{size}.json"
-        known[size] = json.loads(kp.read_text()) if kp.exists() else None
+        known[size] = ts.known_record(q11.parent / "x16", size)
     sym = json.loads((q11 / "reading.json").read_text())["sizes"]
     res: Dict = {"code": ts.file_sha(Path(__file__)), "inputs": inputs, "q11_reading": ts.file_sha(q11 / "reading.json"),
                  "checks": checks(recs, known), "sizes": {}}

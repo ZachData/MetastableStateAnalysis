@@ -75,3 +75,20 @@ def test_reading_uses_the_actual_bar_and_the_frozen_h4_and_r0_words():
 
 def test_reading_needs_a0_and_pi():
     assert "nothing is read" in s.reading({}, {"A0": None, "Pi": None, "PiR": None}, {})["label"]
+
+
+def test_read_writes_a_reading_when_an_arm_is_lost(tmp_path, monkeypatch):
+    """The frozen rule's lost cases must reach disk: a reading of words only, or with no sham (/code-review on #495)."""
+    import json
+    from core.records import write_record
+    rel = _released([0.0] + [1.0] * 9)
+    gate_out = {"planted_moves": {"one": dict.fromkeys(s.QS, 1.5)}, "edit_moves": []}
+    row = lambda v: {"q": dict.fromkeys(s.QS, v)}                        # noqa: E731
+    for arms in ({"A0": row(0.0), "Pi": row(2.0), "PiR": None}, {"A0": row(0.0), "Pi": None, "PiR": row(0.0)}):
+        out = {"q": s.reading(rel, arms, gate_out),
+               "released_at_primary": [rel[f"seed{k}.{s.PRIMARY}"]["q"] for k in s.SEEDS]}
+        p = tmp_path / "reading.json"
+        write_record(p, out, require=["released_at_primary"])
+        assert json.loads(p.read_text())["q"]
+        p.unlink()
+    assert s.reading(rel, {"A0": row(0.0), "Pi": row(2.0), "PiR": None}, gate_out)["mlp"]["d_pir"] == "no sham"

@@ -46,6 +46,16 @@ def code_sha() -> str:
     return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
 
 
+#: files whose code computes a number here; a cell made under other versions is refused
+DEPENDS = ("core/models.py", "core/metrics.py", "trackC_writeup/c2_aniso.py", "trackC_writeup/c2_dose.py",
+           "trackC_writeup/c4_close.py", "trackC_writeup/c4_read.py", "trackC_writeup/c4pdf_rules.py",
+           "trackC_writeup/c8pm.py", "trackC_writeup/x13f.py", "trackC_writeup/x13fn.py")
+
+
+def deps() -> Dict[str, str]:
+    return {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()[:12] for f in DEPENDS}
+
+
 # ---------------------------------------------------------------- pure
 
 def shares(means: Dict[str, np.ndarray], block: int) -> Dict[str, float]:
@@ -281,9 +291,9 @@ def run(out: Path) -> None:
     x = rows()
     path = out / "cells.json"
     inputs = hashlib.sha256(x.tobytes()).hexdigest()[:12]
-    rec = json.loads(path.read_text()) if path.exists() else {"code": code_sha(), "inputs": inputs,
+    rec = json.loads(path.read_text()) if path.exists() else {"code": code_sha(), "deps": deps(), "inputs": inputs,
                                                              "attr": {}, "knock": {}}
-    if rec["code"] != code_sha() or rec["inputs"] != inputs:
+    if rec["code"] != code_sha() or rec["deps"] != deps() or rec["inputs"] != inputs:
         raise X13wError(f"{path} was made by other code or inputs; move it aside")
     rec.pop("_populated", None)
     for arm, step in ATTR:
@@ -342,7 +352,10 @@ def read(out: Path) -> Dict:
                 o = [outside_of(c["e1c"], tau) for c in (bp["plain"], bp[name], bk["plain"], bk[name])]
                 res["labels"][f"{step}.{name}.{tau}"] = label(*o)
                 res["outside"][f"{step}.{name}.{tau}"] = {"BP": o[0], "BP_cut": o[1], "BK": o[2], "BK_cut": o[3]}
-    write_record(out / "reading.json", res, require=["labels"])
+    res["knock_beside"] = {key: {name: {"in_var": c["in_var"], "loss": c["loss"]} for name, c in cell.items()}
+                           for key, cell in rec["knock"].items()}
+    res["attr_beside"] = {key: {k: v[k] for k in ("in_var", "loss", "norm2")} for key, v in rec["attr"].items()}
+    write_record(out / "reading.json", res, require=["shares"])          # "labels" holds words only
     return res
 
 

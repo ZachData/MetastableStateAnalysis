@@ -140,6 +140,7 @@ def run(size: str, out: Path) -> None:
         "size": size, "code": run_sha(), "d": d, "layers": L, "heads": nh, "cells": {}}
     if rec["code"] != run_sha():
         raise SeedsError(f"{path} was written by code {rec['code']}; move it aside")
+    rec.pop("_populated", None)                            # the writer's own counts; it refuses to be handed them back
     for seed in SEEDS:
         if all(f"{seed}.{t}" in rec["cells"] for t in STEPS):
             continue
@@ -293,6 +294,19 @@ def gate_size(rec: Dict, known: Optional[Dict], n_perm: int = N_PERM) -> Dict:
     return out
 
 
+KNOWN_SIZES = ("pythia-70m", "pythia-410m")          # §13 ran these; 160m has no record to compare with
+
+
+def known_record(x16: Path, size: str) -> Optional[Dict]:
+    """§13.1's record for seed 0: required where §13 ran, so a missing file cannot pass the check by absence."""
+    p = x16 / f"{size}.json"
+    if p.exists():
+        return json.loads(p.read_text())
+    if size in KNOWN_SIZES:
+        raise SeedsError(f"{p}: the known-answer record is missing")
+    return None
+
+
 def records(out: Path) -> Dict[str, Dict]:
     recs = {}
     for size in SIZES:
@@ -313,8 +327,7 @@ def gate(out: Path) -> Dict:
     from core.records import write_record
     res = {"code": code_sha(), "sizes": {}, "inputs": {}}
     for size, rec in records(out).items():
-        kp = out.parent / "x16" / f"{size}.json"
-        known = json.loads(kp.read_text()) if kp.exists() else None
+        known = known_record(out.parent / "x16", size)
         res["inputs"][size] = file_sha(out / f"{size}.json")
         res["sizes"][size] = gate_size(rec, known)
     res["pass"] = all(g["pass"] for g in res["sizes"].values())
