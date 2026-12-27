@@ -161,7 +161,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `ea59187448`
+- **Reviewed:** 2026-12-27 · body `8af4d76af6`
 <!-- /phase-card -->
 
 ## Units
@@ -11716,16 +11716,16 @@ The user chose on 12-24 to launch 160m with the sham arm (`state_log.md` "Decide
 
 | step | held loss A0 / Pi / Pen | induction | previous token | copy gain |
 |---|---|---|---|---|
-| 512 | 4.80 / 4.82 / 4.83 | 0.02 / 0.02 / 0.02 | 0.36 / 0.38 / 0.28 | 0.03 / −0.01 / −0.00 |
+| 512 | 4.80 / 4.82 / 4.83 | 0.02 / 0.02 / 0.02 | 0.35 / 0.38 / 0.28 | 0.02 / −0.00 / −0.00 |
 | 768 | 4.03 / 4.04 / 4.07 | 0.83 / 0.82 / 0.72 | 0.90 / 0.84 / 0.87 | 5.7 / 5.6 / 4.6 |
 | 1000 | 3.720 / 3.737 / 3.742 | 0.93 / 0.92 / 0.92 | 0.93 / 0.85 / 0.92 | 10.0 / 9.8 / 9.3 |
 
 - **Induction and copying form with the repulsive share held at 0 (Pi) or 0.003 (Pen)**, on A0's schedule to within a
   grid step (Pen reads lower at 768).
-- **Held-out loss at 1000 is 0.45 % (Pi) and 0.59 % (Pen) above A0's.** For scale, C4′'s other-order replicate of A0
+- **Held-out loss at 1000 is 0.46 % (Pi) and 0.59 % (Pen) above A0's.** For scale, C4′'s other-order replicate of A0
   differed by 0.13 % at 1000 (H4′). One seed each: not a cost estimate.
-- **The penalty is a small force.** Median ‖λ∇penalty‖ 0.14 over updates 1–64 and 0.016 over 513–1000, against a total
-  gradient norm of 0.9–1.5.
+- **The penalty is a small force.** Median ‖λ∇penalty‖ 0.14 over updates 1–64 and 0.016 over 513–1000, against a median
+  total gradient norm of 1.4 and 1.1 over the same updates.
 - **The weight moves into the skew part**: median skew share of the cores at 1000, A0 0.47, Pen 0.58, Pi 0.66 (Pi's from
   step 0, by the projection).
 
