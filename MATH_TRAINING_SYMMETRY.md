@@ -1332,3 +1332,210 @@ rule was fixed before looking.
   small-init regime the saddle-to-saddle picture assumes, and neither is Pythia's (unit 1's E4 found no step there).
 - Under SGD each run's sharpest single-head move sits near onset; under Adam it comes well before. One toy; stable
   rank is a ratio and jumps when the top direction changes; the induction head is not singled out in the records.
+
+## 17. Q11's reachable form: what the recipe fixes and what a seed's init fixes (design; written and pushed before any output)
+
+**Opened 2026-12-27** (the user's pick, "training-symmetry leftovers", `docs/state_log.md` "Decided 2026-12-27
+05:12"; frozen by Claude, delegated). Tier 1, unregistered, description; weights only, CPU (small decompositions; the
+GPU holds X19d's run). **Exit:** the two readings below on three sizes. **Budget:** 1 unit and a close-out.
+**Preflight** (`tools.design_preflight`, argued; no report): no rule here licenses a claim beyond a label on these
+checkpoints; the planted checks are below and refuse.
+
+**Question.** §4 Q11 asks for the exact trained weights and calls it out of reach; its reachable form is Q7's
+invariants across seeds. Two readings: (A) which parts of the path do all seeds share; (B) does a head's own
+initialization predict where that head ends.
+
+**Inputs.** `pythia-70m`, `-160m`, `-410m`; seeds 0–9 (seed 0 the released suite, 1–9 PolyPythias; each seed has its
+own init and data order, so a seed difference is both); steps 0, 16, 128, 256, 512, 1000, 2000, 4000, 16000, 143000.
+Per head, §13's code unchanged: symmetric fraction, real-eigenvalue share and stable rank of the OV core
+(W_O W_V diag γ) and of the non-rotary QK core.
+
+**(A) The recipe's part.** For each seed, t_OV and t_QK: the first of these steps at which the median over heads of
+\|z\| > 3 (z of the symmetric fraction against its exact value at the init, §13). **Read per size:** the number of seeds
+with t_OV < t_QK, t_OV = t_QK, t_OV > t_QK; labelled "OV first", "QK first" or "same step" at ≥ 9 of 10 seeds, else
+"depends on the seed" (§13.1 saw OV first on 410m's seed 0 and QK first on 70m's). Beside, per invariant and step: the
+seeds' mean shift of the median head from step 0, over the seeds' sd of the median (≥ 3: the recipe's shift is
+large against the seed's).
+
+**(B) The init's part.** ρ(I, t): Spearman's correlation, over the heads of one layer of one seed, between invariant
+I at step 0 and I at step t; averaged over layers and seeds. p: the same average with step-0 values permuted within
+(seed, layer), 10 000 draws, two-sided. **Label** at t = 512, 2000, 143000 for each of the six invariants and each
+size (54 tests): **"the init picks"** if \|ρ\| ≥ 0.2 and p < 0.001, else "not seen". The whole curve over steps is
+printed. **Beside:** the same ρ with I taken on the part training added, M_t − M_0 (does the init shape what is
+written into a head, or only survive in it).
+
+**Planted checks (before any label; each refuses).** Known answer: seed 0's symmetric fractions and stable ranks on
+70m and 410m equal §13.1's records to 1e-9. Planted effect: ρ(I, 16) ≥ 0.8 for the symmetric fraction and the stable
+rank of both cores (the weights have barely moved). Planted null: the label rule itself on seed s's init against seed
+s + 1's trained head at the same layer and slot picks nothing, on all 18 cells of the size (a flat \|ρ\| bar was
+written first and failed on synthetic noise at 70m's count of heads; changed before any weight was read).
+**Planted null fails if** the statistic reads something a layer or a head slot has in every run as the head's own
+initialization.
+
+**Literature** (2026-12-27; two searches). No study found of per-head init against trained weight invariants.
+arXiv 2611.35333 (read in part) reports that runs from one random body, with other embedding init, data order and
+tokenizer, share no previous-token or induction head. From search summaries only, not read: 2602.16740 (heads' seed
+stability through attention scores; higher under AdamW) and 2509.22831 (1-back heads across Pythia seeds: the
+trajectory is consistent, the positions less so). None decides (B).
+
+**Leans (Claude, before any output).** (A): "OV first" on 410m (0.8) and 160m (0.7); "QK first" on 70m (0.4). (B): at
+143000 no invariant is picked by the init on any size (0.6); at 2000 at least one is (0.5); at 512 the symmetric
+fraction is (0.85).
+
+Producer: `tools/ts_seeds.py` (records `data/ts/q11/`), tests `tests/test_ts_seeds.py`.
+
+### 17.1 What it found (2026-12-27; one unit, closed at its exit)
+
+Records `data/ts/q11/pythia-{70m,160m,410m}.json` (`8b0dc9c1e4f8`, `df3a52d223d7`, `e268a104ba49`) and
+`reading.json` `7c132d323166` (re-run after CodeRabbit's resume and known-answer fixes: every cell identical); thirty
+runs, CPU ≈ 35 min. **Gates (pass on all
+three):** seed 0 equals §13.1's records exactly (70m, 410m; 160m has none); ρ(I, 16) ≥ 0.99; the label rule on the
+cross-seed pairing picks nothing (largest \|ρ\| 0.12 on 70m, 0.05 and 0.03 on the others, so the flat 0.1 bar first
+written would have refused 70m by chance).
+
+**(A) The recipe's part: which matrix leaves random first is a property of the size, on every seed.**
+
+| first step with median \|z\| > 3 | OV symmetric fraction | QK symmetric fraction | label |
+|---|---|---|---|
+| 70m | 2000 (8 seeds), 4000 (2) | 1000 (10) | **QK first** (10 of 10) |
+| 160m | 512 (10) | 1000 (10) | **OV first** (10 of 10) |
+| 410m | 512 (10) | 2000 (10) | **OV first** (10 of 10) |
+
+This answers §13.1 Parked 1 for the symmetric fraction: 70m's opposite order was not one seed's noise.
+
+**(B) The init's part: an early survival, no pick.** Of 54 cells, 8 read "the init picks", all at step 512:
+
+| ρ(I at 0, I at 512) | 70m | 160m | 410m |
+|---|---|---|---|
+| OV symmetric fraction | +0.73 | +0.61 | +0.52 |
+| QK symmetric fraction | +0.55 | +0.74 | +0.93 |
+| QK real share / stable rank | — | — | +0.34 / +0.24 |
+
+At 2000 and 143000 nothing is seen on any size (largest \|ρ\| 0.14: 410m's QK symmetric fraction at 2000, under the
+0.2 bar, at p = 1/10001: the correlation is real and small, so "not seen" is the placed effect bar, not an absence). **And the correlation on the part training added (M_t − M_0) is at most 0.124 in size, at any step, size
+or invariant:** what is picked at 512 is the initialization still sitting in the head, not training choosing heads by
+it. The frozen label's words ("the init picks") say more than that; read them as "still carries its init".
+
+**Leans.** "OV first" on 410m (0.8) and 160m (0.7): held. "QK first" on 70m (0.4): held. No invariant picked at 143000
+(0.6): held. At least one at 2000 (0.5): failed. The symmetric fraction picked at 512 (0.85): held.
+
+**Not established.** Nothing here is a head's role or a direction: these invariants do not see which directions a head
+reads or writes, and an added part whose invariants are uncorrelated with the init's can still be aligned with it. A
+seed differs in init and data order together. Why the order of OV and QK turns over between 70m and 160m.
+
+**Producer note.** The reader was changed twice after the first run (words for "never" and for zero seed spread, which
+the record writer refused as missing values; then a float spread of identical medians read as zero); the per-head
+numbers of the three runs made were identical to each other, and no rule changed. Records now hash the computing code
+only; the reading names its own file.
+
+**Re-run:** `python -m tools.ts_seeds run` (CPU, resumes per seed and step), then `… gate`, `… read`; tests
+`tests/test_ts_seeds.py`.
+
+## 18. Does the symmetric fraction leave random before the imbalance moves, on every seed? (design, 2026-12-27; written and pushed before any output)
+
+§13.1 Parked 1's other half, under the same pick as §17 ("training-symmetry leftovers"; frozen by Claude,
+delegated). Tier 1, description; weights only, CPU. **Budget:** 1 unit. **Preflight** (`tools.design_preflight`,
+argued; no report): the labels compare two dates per seed; the planted checks are below.
+
+**What §13.1 said, from one seed a size:** on 410m OV's symmetric fraction is far from random (512) while OV's
+imbalance has moved by 2–4 %, and QK is the other way round at 1000. §17 gives each seed's first step with median
+\|z\| > 3 (t_sym). This unit gives each seed's first step at which the **imbalance has moved** (t_imb): the median over
+heads of ‖Ψ_t − e^{−2λτ₁} Ψ_0‖ / ‖e^{−2λτ₁} Ψ_0‖ above 0.1 (placed; §13.1 read this ratio post hoc because the frozen
+δ, divided by the sides' scale, understates QK about sevenfold). Ψ and τ₁ as §13 (OV: V Vᵀ − Oᵀ O; QK: the non-rotary
+rows), peak rate 10⁻³ (70m), 6 × 10⁻⁴ (160m), 3 × 10⁻⁴ (410m). Seeds, sizes and steps as §17 (to 4000: e^{−2λτ₁} → 0
+later and the ratio says nothing).
+
+**Read, per size and matrix kind:** the number of seeds with t_sym < t_imb, t_sym = t_imb, t_sym > t_imb ("never"
+counts as after every step), labelled "**fraction first**", "**same step**" or "**imbalance first**" at ≥ 9 of 10, else
+"depends on the seed". Printed beside: §13's δ with its 0.1 mark.
+
+**Planted checks (refuse).** Known answer: seed 0's δ on 70m and 410m equals §13.1's record to 1e-9. Planted
+effect: gradient flow with decay on §13's toy keeps the ratio below 0.1 and AdamW takes it above (the toy of
+`tools/ts_invariants.py`). Planted null: the ratio at step 16 is below 0.1 on every seed (nothing has moved yet).
+**Planted null fails if** the ratio's normaliser (the kept quantity, sampling noise for QK) makes an untouched head
+read as moved.
+
+**Leans.** 410m: OV "fraction first" (0.85), QK "imbalance first" (0.8). 160m: OV "fraction first" (0.6), QK
+"imbalance first" (0.7). 70m: OV "imbalance first" (0.7), QK "imbalance first" (0.7).
+
+Producer: `tools/ts_seeds_e1.py` (records `data/ts/q11e1/`), tests `tests/test_ts_seeds_e1.py`.
+
+### 18.1 What it found (2026-12-27; one unit, closed at its exit)
+
+Records `data/ts/q11e1/pythia-{70m,160m,410m}.json` (`39e6b0a840a0`, `c64a8e4c6a4d`, `faec6f818d6e`), `reading.json`
+`1bf4a0997946` (re-run after CodeRabbit's fixes, the records now carrying each seed's init revision: every cell
+identical); CPU ≈ 15 min. **Checks (pass):** seed 0's δ equals §13.1's record exactly (70m, 410m); the ratio at
+step 16 is at most 0.002; the toy reads 0.004 under gradient descent and 88 under AdamW.
+
+| first step: fraction \|z\| > 3 → imbalance ratio > 0.1 | 70m | 160m | 410m |
+|---|---|---|---|
+| OV | 2000–4000 → 1000: **imbalance first** | 512 → 2000: **fraction first** | 512 → 2000: **fraction first** |
+| QK | 1000 → 256–512: **imbalance first** | 1000 → 512: **imbalance first** | 2000 → 1000: **imbalance first** |
+
+Every cell is 10 seeds of 10. **§13.1's statement holds on every seed of 410m, and on 160m:** OV's symmetric fraction
+is far from random while the quantity exact gradient flow would keep for OV has barely moved (median head at 512:
+0.016 on 410m, 0.026 on 160m), and QK is the other way round. On 70m both matrices' imbalances move first. All six
+leans held.
+
+**What it does not say.** "Imbalance moved" is a ratio over the kept quantity's own size, which for QK is sampling
+noise at the init (§13.1), so QK passes 0.1 early partly because its denominator is small; the OV and QK columns are
+not comparable as amounts of movement. Nothing here says why the size changes OV's order.
+
+
+## 19. How much of gradient descent's 1.9 × is QK's? (design, 2026-12-27; written and pushed before any output)
+
+§14.1 Parked 2, under the user's pick "training-symmetry leftovers" (frozen by Claude, delegated, this session). Tier 1,
+description of a toy; nothing here is about Pythia. **Budget:** 1 unit, CPU ≈ 15 min. **Exit:** the reading, or a failed
+gate. §14 rescaled (W_V, W_O) only and got ×1.9 under SGD, far from the scalar case's ×8.
+
+**The manipulation** (`tools/ts_q9_qk.py`, which imports §14's toy and leaves its file and records unchanged). Every
+head's W_Q ← β W_Q, W_K ← W_K / β at init, the function at step 0 unchanged. Two conditions per optimizer: **QK**
+(β ∈ {¼, 4}, α = 1) and **both** (α = β ∈ {¼, 4}). Seeds 0–4; §14's rates, onset rule and cap. The balanced and the
+OV-rescaled onsets are §14's records (code `25f07a4510ec`), loaded with that hash checked.
+
+**Rule.** Per condition, §14's `compare` against the five balanced onsets: **"faster"** (all five precede all five),
+**"slower"**, else **"not shown"**, median onset ratio beside. **Split** (per β): the QK onsets against the OV onsets
+of §14 at the same value: "QK's parametrisation moves onset more" (all five earlier), "less" (all later), else
+**"not separated"**.
+
+**Gates.**
+1. **Known answer:** the new wrapper at β = 1, α = 4, SGD, seed 0 gives §14's recorded onset within one check (CPU
+   runs are not bit-reproducible, §14.1).
+2. **Planted effect and null:** §14's own, on the same seeds and statistic: doubled rate read "faster", seeds 5–9
+   "not shown", for both optimizers. Planted null fails if seed noise alone separates two sets of five. Both were seen
+   passing before this design.
+3. **SGD only:** a condition whose median δ (that run's |ΔΨ| over its sides' scale, the larger of OV and QK) at onset
+   exceeds 0.05 is printed "not gradient flow" beside its word: rescaling enlarges the step on one side.
+
+No `tools.design_preflight` report: the rule is complete separation of two sets of five, its null is gate 2.
+
+**Lean (placed by Claude before any QK-rescaled run; 0.4 / 0.6 style, not readings):** SGD: QK "faster" at both β 0.6;
+both "faster" at both β 0.9, with median ratio above the OV-only ratio at the same α 0.75; QK's ratio above OV's 0.5.
+Adam: all four "not shown" 0.8.
+
+### 19.1 What it found (2026-12-27; one unit, closed at its exit)
+
+Records `data/ts/q9/2026-12-27-qk/` (one a run; code `91e6fd4c5cf9`), `reading.json` `6341c21ba20f`; 40 runs, CPU
+≈ 15 min (re-run after CodeRabbit's known-answer fixes: every onset identical and the reading the same to 4 figures;
+three SGD "both" runs' loss curves part by more than 1 % only after their onset, as §14.1's CPU runs are not
+bit-reproducible). **Gates pass:** the wrapper reproduces §14's `sgd|a4.0|s0` onset exactly (3925); every QK-rescaled SGD
+condition has δ at onset ≤ 0.0004.
+
+| median onset ratio against balanced, β or α = ¼ / 4 | OV alone (§14) | QK alone | both |
+|---|---|---|---|
+| SGD 0.1 | 1.89 / 1.87, faster | **1.27 / 1.25, faster** | **2.69 / 2.57, faster** |
+| Adam 10⁻⁴ | 1.06 / 1.06, not shown | 1.09 / 1.06, not shown | 1.20 / 1.16, faster |
+
+- **Under gradient descent QK's share is the smaller one:** split "QK's parametrisation moves onset less" at both values
+  (all five QK onsets follow all five OV onsets). QK's 8 × initial speed buys 1.25 × in onset, OV's buys 1.87 ×.
+- Both together give 2.6 ×, near the product of the two (2.3–2.4; post hoc) and still far from 8. In this toy no
+  rescaling of one circuit, or both, brings onset near the scalar case's factor.
+- **Under Adam** rescaling both reads "faster" at both values, by 1.16–1.20 ×: small, but complete separation of five
+  against five; neither circuit alone does.
+- **Lean:** SGD QK "faster" at both (0.6), both "faster" (0.9) and above OV alone (0.75) held; QK above OV (0.5) failed.
+  Adam all four "not shown" (0.8) failed.
+
+**Not established.** Why the factor stays far below 8: the layers' other weights (embedding, unembedding) and the
+saddle's escape are not rescaled by this manipulation. A toy with no MLP, no LayerNorm and no decay.
+
+**Re-run:** `python -m tools.ts_q9_qk run` (resumes per run) then `… read`; tests `tests/test_ts_q9_qk.py`.

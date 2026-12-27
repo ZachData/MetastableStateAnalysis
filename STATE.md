@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-25 14:35 (160m's A0 at step 1003; H4 looked at early and passes). **Overwrite this line.**
+**Last updated:** 2026-12-27 13:55 (160m A0 at step ≈ 1575; substitute readouts gated; Q11, §18, §19, X13w closed; PR #495's review findings fixed and records re-run, every reading the same). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Active | **X19d at 160m, running since 12-24 20:30** (`design-X19d.md` "The 160m run" and amendments; gates pass; resume verified at step 8): A0 (ends ≈ 12-26 08:00), `Pi` (≈ 12-27 19:00), `PiR` (≈ 12-29 06:00). It holds the GPU. **Resume after a reboot:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 10 min of gates, then from `resume.pt`, ≤ 25 updates lost). **To stop before `PiR`** (260): once `m160_run/exit.log` shows stage 7, kill the process group of `m160_run/launcher.pid`, then `python -m trackC_writeup.x19d160 read --without PiR`. Yours, 12-24 17:35 (`state_log.md`) |
-| Done 12-24 | **X19c′: refused at its gate** (a uniform repulsive shrink beats the flip's own direction at low dose). **X19h‴: "single cells"** on seed 0 at step 2000; seed 1 not read. **C1: no cluster definition here passes both a planted positive and its nulls.** **X16: Q10** (§16). 70m pilot: all four bars pass (`status-C.md`) |
-| Read 12-21 | **X19c** (frozen by you 12-20, 254): **refused at its gate**: a repulsive projection on a *random* span of the same rank and strength returns 0.84–0.86 of the flip's NLL, beyond the planted half-undo (0.79), so "partly" cannot be read. As computed without the gate, "replaced" (the data's top-50 span returns **0.915**, beyond all nulls); but the nulls share ≈ 39 % of that span; at k = 10 the span beats every null (0.41 against ≤ 0.28); the attractive sign **−0.23**. **At k = 50 the sign carries most of the return; the span shows at k = 10** (258; #493 challenge answered). Per layer (scored, G): L10 "not replaced", L11 "partly", four refused. `status-C.md` "X19c on one page" |
-| Next | Check the arms daily (`m160_run/exit.log`; A0 at step 1000 is 0.65 % from the released run, limit 2 %). At the end: `x19d160 read` is the chain's last stage; write the 160m page |
+| Active | **X19d at 160m** (`design-X19d.md` "The 160m run" and amendments). Stopped by the 12-25 16:07 shutdown, **resumed 12-27 04:55** (gates pass; A0 from step 1080). At 64 s an update: A0 ends ≈ 12-27 21:40, `Pi` ≈ 12-29 09:00, `PiR` ≈ 12-30 20:00. It holds the GPU. **Resume after a reboot:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 10 min of gates, then from `resume.pt`, ≤ 25 updates lost) |
+| Done 12-27 | Your CPU units (`state_log.md` "Decided 2026-12-27 05:12"), all tier 1. **Substitute readouts** frozen and gated (`status-C.md` "X19d's substitute readouts"; arm reads wait). **X16** (`MATH_TRAINING_SYMMETRY.md` §17.1–19.1): QK leaves random first on 70m, OV on 160m / 410m; a head's init shows in its symmetric fraction at 512 and is under the 0.2 bar from 2000; a toy's onset moves 1.87 × with OV's split, 1.25 × with QK's. **X13w** (`status-C.md`): B_P's shared vector is the control's writers, 170–480 × larger; its break comes after that collapse has mostly cleared, so what it does to training is untested. Already done when offered: C10 residuals, Q9's rank half (my error, `LESSONS.md` 1) |
+| Done 12-24 | X19c′ refused at its gate; X19h‴ "single cells" (seed 0); C1: no definition passes both its positive and nulls; X16 Q10; 70m pilot passes (`status-C.md`; X19c's page there too) |
+| Next | Check the arms daily (`m160_run/exit.log`). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `python -m trackC_writeup.x19d_subst read` (CPU, minutes); write the 160m page. **The cheap CPU queue is empty**: the next pick is yours (`docs/EXTENDED_STATE.md`; X13w's Parked intervention and X19d's follow-ups need the GPU) |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -32,19 +32,17 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 - 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
 - 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
-- 260. **160m's sham arm (`PiR`) leaves repulsion open**, so it cannot say a cost is the sign's (`/challenge-pr` on #494). Keep it / replace it with a rank cap / drop it for a second control. It runs third, from ≈ 12-27 19:00.
-- 261. **What loss difference at 160m would matter to you?** The bar (released seeds' range) was about 4× the gap on 70m.
-- 258, 259 decided 12-24 (`state_log.md` "Decided 2026-12-24 05:03", "… 17:35").
-- Merge **#494** (the only open PR; it carries #483–#493 and this session). Pull `main` in `Mets` only after the 160m chain ends.
+- 258–261 decided (`state_log.md` "Decided 2026-12-24 05:03", "… 17:35", "Decided 2026-12-27 05:12": keep `PiR`; the 0.035 bar is the loss size that matters).
 
 ## Open PRs and branches
 
-**One PR: #494**, everything since #482 (#483–#493 closed 12-23 as folded in; their reviews stay on them). Pushed from `claude/x19d-1223` (checked out in `Mets`) to #494's branch `claude/c8pd-1223`. CodeRabbit skips PRs over 100 files. **One folder, `Mets`**; do not switch its branch while a run executes from it. Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
+**One PR: #495** (this session; `claude/x19d-1223` pushed to `claude/x19s-1227`). #494 merged 12-25. **Pull or switch only after the 160m chain ends** (the run imports from this tree). Two old branches were merged without their tips (`s3f-1212`, in `LESSONS.md` 2026-12-14; `s4u2-1210`, one Stop commit). Merged branches deletable (yours): list in `state_log.md` 2026-12-09 21:55. `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
 - Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
 - Pages: X19 and X19′, C8′ below; older ones (overview, repulsive phases, C5 chain, prompt library, C10 U3) in `docs/EXTENDED_STATE.md` §4.
+- 12-27's CPU units (X16 §17–19, X13w, X19d's readouts), one page: https://claude.ai/artifact/VvaYhvmFBs2x6Wecyyu3w7
 - X19, the OV turn (12-16): https://claude.ai/artifact/1uAPhjkM7s2yKEETgzNaQn; X19′ (12-17): https://claude.ai/artifact/RB3GMZ5xdM4jro1QantU2M
 - X19g″ and X19h, the IOI floor inside the OV turn (12-19): https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
 - C8′ (c), early sharpness: plain-words explainer, top-12 spectrum, head map, PCA / t-SNE / UMAP (12-20): https://claude.ai/artifact/LYURYBvERpXmMmRb5NL3oJ
@@ -59,7 +57,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches.
+- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches. **Until the substitute readouts are read on the arms**, nor `x19d_subst.py` or the files in its `DEPENDS`.
 - `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
 - The hook prints the newest STATE, unmerged branches included (12-23). Start long runs with `scripts/launch.sh`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.

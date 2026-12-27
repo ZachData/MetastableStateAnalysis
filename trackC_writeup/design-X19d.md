@@ -327,6 +327,93 @@ A second control in `PiR`'s place (260) has no code path: if chosen it is its ow
 A0 **3.6310** against released seed 0's 3.6549, 0.65 % (limit 2 %), inside the ten seeds' 3.604–3.681. One arm only, no
 difference read. `read` computes H4 again from `probe_A0.json`, and that is the one that counts.
 
+## The substitute readouts, frozen 2026-12-27 (before `Pi` or `PiR` trained at 160m)
+
+The draft's R3 ("what the network builds in the turn's place"), made countable. **The user's pick** (12-27, "160m
+substitute readouts") with "Yes, freeze and run" (`state_log.md` "Decided 2026-12-27 05:12"). Producer
+`x19d_subst.py`. Scan: `lit-X19d.md`. Tier 1; CPU only. It adds no arm and changes none of R0–R2. A0 was at update
+≈ 1090 when this was written and A0's loss at 1000 had been seen (H4, below); no substitute readout of any arm had
+been computed, and `Pi` had not started.
+
+**States and prompts.** Step 2000 (primary) of `A0`, `Pi`, `PiR`; released seeds 0–9 at 2000. The 7 `V1` prompts,
+≤ 512 tokens, float32 on the CPU. h_l is block l's input (l = 0…11), a_l and m_l its attention and MLP outputs,
+state 12 is after the final LayerNorm. μ_i is the mean of h_l over positions 0…i.
+
+| q | one number per state | the question |
+|---|---|---|
+| `q_attn` | c = Σ_{i≥1}⟨a_l,i, μ_i⟩ / Σ_{i≥1}‖μ_i‖², mean over blocks, median over prompts | does attention write along or against the context mean |
+| `q_mlp` | the same with m_l | does the MLP (H1's substitute predicts more negative in `Pi`) |
+| `q_break` | Σ_{t=1…11} max(0, (E₁(t−1) − E₁(t)) / E₁(t−1)) on the raw unit cloud, median over prompts | the energy break's depth |
+| `q_part` | median cosine of identical-token pairs (i < j, i ≥ 1, pooled), token-centred cloud, state 12 | do identical tokens still part |
+| `q_rank` | effective rank (`normed`) averaged over prompts, then median over states 1…11 (`c4_beside`'s `er_mid`) | directional spread |
+
+**Reading, per q, two-sided.** D = q(`Pi`) − q(`A0`), D_R = q(`PiR`) − q(`A0`), bar B = the larger of the released
+seeds' range at 2000 and |q(`A0`) − q(released seed 0)| (R1's construction).
+
+| in this order | label |
+|---|---|
+| \|D\| ≤ B | no difference larger than the bar |
+| `PiR` lost | differs; no sham |
+| \|D − D_R\| ≤ B and \|D_R\| ≤ B | differs, not separated from the sham |
+| \|D − D_R\| ≤ B | differs, as the rotated constraint does |
+| \|D\| > \|D_R\| or D·D_R < 0 | differs, beyond the rotated constraint |
+| otherwise | differs, less than the rotated constraint |
+
+`A0` or `Pi` lost: nothing is read. `x19d160`'s H4 failing: description only. R0 failing (the sham removed the sign):
+printed beside every label that mentions the sham. No count rule over the five and no p-value: each is its own
+description, and "the substitute" is whichever q differs, with its sign.
+
+**Printed beside, not counted:** each q at 128, 512 and 1000 for the arms; per-block `q_attn` and `q_mlp`; the direct
+effect S = q(static `Pi` of released seed 0 at 2000) − q(released seed 0) and the rotated one, with |S| / B (what
+the projection does to q with no adaptation); the heads' skew share (`x19d_beside.core_shares`).
+
+**Gate (before `Pi`'s first output; each refuses unless said).**
+
+| | check |
+|---|---|
+| G1 | h_{l+1} = h_l + a_l + m_l (blocks 0–10) and LN(h_11 + a_11 + m_11) = state 12, to 1e-5 relative |
+| G2 | planted null: released seed 0 at 2000 saved as an arm's state reads the same five q as the Hub's, to 1e-6 |
+| G3a | planted, known answer: attention outputs zeroed: `q_attn` = 0 and `q_part` = 1 (identical tokens then have identical states), to 1e-5 |
+| G3b | planted, known answer: every MLP writes −0.1 μ on top (0.1 placed): block 0's `q_mlp` moves by −0.1, to 1e-5 |
+| G4 | readability, not a refusal: a q that neither planted edit moves by more than the seeds' range is printed "not read (bar blind)" and gets no label |
+
+**Lean (placed by Claude, before any output).** All five inside the bar: 0.45. `q_mlp` differs, `Pi` more negative:
+0.25. `q_attn` differs, `Pi` higher: 0.4. `q_part`, `q_rank`, `q_break` differ: 0.3 each.
+
+**Preflight** (`tools.design_preflight`) omitted, argued as above: no training run to stand in for; the planted null is
+G2 and the planted effects G3.
+
+**Amendment, 12-27 05:35, after the gate's first output and before any arm's readout** (`Pi` not started). The gate
+passed G1–G3 (code `50a89353934d`, records kept in `data/trackC/x19d/subst_v1/`) and found **`q_mlp` bar blind**: the
+released seeds' range was 0.157 and the planted write moved it 0.077. Released states only, per block: block 0's
+coefficient is +1.1 to +2.9 across seeds (range 1.85) against ranges of 0.03–0.12 in blocks 1–11, so block 0 alone set
+the bar. **`q_mlp` is now the mean over blocks 1–11**; the all-blocks number is printed beside. The reason is the
+architecture, not the arms: with a parallel residual, block 0's MLP reads the token's embedding alone and cannot
+write "token minus context". Chosen after seeing the released spread, so it is a calibrated choice, not a blind one.
+
+**Amendment 2, 12-27, `/challenge-pr` on #495, before any arm's readout** (`Pi` not started; released states only seen).
+
+| finding | what changes |
+|---|---|
+| The edit itself raises `q_attn` (static `Pi` +0.055 against a seeds' range of 0.049; `PiR` −0.003), so the frozen rule would have called the constraint's own effect "the substitute" | a q whose static `Pi` effect S alone exceeds the released seeds' range **is never the substitute**. Beside its label it is read against S with the same bar: \|D − S\| ≤ B "as the edit alone: training kept the direct effect"; else \|D\| ≤ B "restored: the edit alone moves it and the trained arm does not"; else "beyond the edit alone" |
+| Block 0 sets `q_attn`'s spread too (seeds' range 0.63 in block 0 against ≤ 0.16 in any other) | **both writes are read over blocks 1–11**; block 0's and the all-blocks numbers are printed beside. Block-0 attention does read context, so this one is a sensitivity choice, not an architectural one |
+| G4 compared against the seeds' range while the label uses the larger of range and `A0`'s gap | a q is "not read (bar blind)" when no planted edit moves it by more than **the bar actually used**; the gate prints each q's largest planted move over the range |
+| `q_mlp` as redefined had no check through the hooks | G3c: every block 1–11 coefficient falls under the planted MLP write |
+| Records carried the producer's digest only | they also carry the digests of the modules that compute them and of each released weight file |
+| H4 failing still printed labels; R0 was one top-level flag | as the table above says: H4 failing gives "description only" per q; R0 failing is written beside each label that names the sham |
+
+**Amendment 3, 12-27 11:05, `/challenge-pr` on #495 (second round), before any arm's readout** (`Pi` not started).
+Amendment 2's two windows against the static effect S overlap when |S| < 2B, and "kept" silently won: on the gate's own
+numbers (S +0.023, B ≥ 0.019 for `q_attn`) a D of +0.005 would have read both "no difference larger than the bar" and
+"training kept the direct effect". **A D inside both windows now reads "not separable: within the bar of the edit alone
+and of the control".** For `q_attn`, |S| / B is at most 1.24, so that word is the likely one for a small D, and "kept" is
+claimed only for a D that is also outside the bar of `A0`.
+
+**Not established.** One seed and one data order. A q inside the bar is not "no substitute": the bar is between-seed
+spread, and the list of five is a guess at where a substitute would show. The static effect S says how far each q
+responds to the edit itself. A q that differs is a difference between two trained networks, not shown to be what
+pays for the missing repulsion.
+
 ## Not established by design
 
 - What the turn is for in models other than 160m, or on other data orders (one seed and one order).

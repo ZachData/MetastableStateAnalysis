@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
-| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24) | EXTENDED_STATE and status rows |
+| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27) | status rows; queue rows with no Blocked number; a `Qn` outside "Still open" |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -29,14 +29,23 @@ sentence.** Update this table when an instance is added.
 | A record is reused after its code or inputs changed | 2, 3 | 📋 `core/record_load.py` (12-23) | ⚠️ no lint forces it; older runners |
 | A run dies with the session, or two jobs exhaust the GPU | 2, 3 | 📋 `scripts/launch.sh` (12-23) | jobs started any other way |
 | A red CI goes unseen | 5 | 📋 `scripts/status.sh` at session start | |
+| An unchecked commit turns CI red | 5 | ✅ `scripts/hooks/pre-push.sh` (12-27), where linked | tiers 1 and 3 are not in it |
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
+| A figure is rounded twice, from a printout | 11 | sentence: round once, from the record (12-27) | ⚠️ no check designed |
 
 ---
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- 2026-12-27: **two options offered to the user were already done, and both were picked.** "Training-symmetry
+  leftovers: Q11 and the rank half of Q9" (the rank half is §16.2, 12-24) and "C10 residuals" (closed 12-20 as
+  C10 U2r; its EXTENDED_STATE row still read open). The rule of 12-24 ("grep the status file's headings before an
+  option is offered") was prose and was not followed. Found before either was run. Now code: lint
+  `queue-row-answered` (rule 17) refuses a queue row naming a Blocked number that has a closed or dated status
+  heading, and a "Still open" clause naming a `Qn` that has a dated section in its MATH file. A `Qn` outside a
+  "Still open" clause is not checked, nor is an ID-less wording ("how far the span reaches").
 - 2026-12-24: **STATE and a pushed commit message said the 160m arms were launched when they were not.** One command
   wrote `resume.sh`, then checked, committed and pushed the text saying "launched"; nothing ran the script. Found about
   five minutes later, on the next step, so nothing was lost. Rule: **write "running" only after the run's first output
@@ -1163,6 +1172,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   `k3()` alone; re-run under the final code: identical). Rule: a gate record is accepted only with its producer's
   current code hash, or re-run after an amendment. The same for cached outputs: `c8pd records` reuses head scores and
   record files without checking their code (stand-in review on #494; this run wrote them all in one pass).
+- 2026-12-27 (`/code-review` on #495): two readers were frozen without ever being run. `x13w read` named `labels`, a dict
+  of words, in `require=`, so it could not write at all; `x19d_subst read` crashed on the lost-arm cases its rule
+  exists to handle. `require-text-key` missed the first because the dict was filled after it was made. **Code: the lint
+  now follows `rec[key][...] = text`** (it flags the old `x13w.py`). No lint sees the second: **a reader is run on a
+  synthetic record, each lost or dropped case included, before its rule freezes** (both now have that test).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
@@ -1567,6 +1581,7 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
+- 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
 with CI red. Nightly smoke failed 2026-09-19 → 22 unnoticed.
 
@@ -1657,6 +1672,11 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-27, X13 (g): **a knock-out designed at states that had nothing to knock out.** The design read B_P's window
+  "(264, 280]" (onset is 280) as holding 264, froze the knock-out at 264 and 272, and pushed it; both cells could only
+  read "no break to read". C4pdf's stored records list the breaking states and were not read first. Seen at the first
+  cell, amended (280 and 288), re-run. Rule: **before an intervention is frozen at a state, print the quantity it is
+  meant to remove at that state from the stored records.**
 - 2026-12-24, X16 unit 4 (`/challenge-pr` on #494, finding 1): **a statistic whose window grows with the thing it
   dates.** ρ̂ over (t, 2t] asks whether a sign held for t steps, so a drift that never changes is "dated" where the
   window outgrows it; the word written was a relation between two events. The gate planted a permanent share and one
@@ -3013,6 +3033,11 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   weighting the design never fixed (variance-weighted, PCs 1–50 carry 88 %). Rules: **a claim about a profile's shape
   is gated by plants built outside the basis it is read in; advice to a downstream design names the weighting it
   assumes.**
+- 2026-12-27 (`/challenge-pr` on #495): X19d's substitute rule had two words for a q the edit alone moves, "kept"
+  (near the edit's effect) and "restored" (near the control). The windows overlap when the effect is under twice the
+  bar, the gate's own numbers were in that range, and the first branch won silently. Found before any arm was read
+  (amendment 3). Rule: **a rule with several words is tested on a point inside every pair of its windows.**
+
 
 ## 7. Literature found after the construction was built
 
@@ -3483,6 +3508,11 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-27 (X19d's substitute reader, #495): its G4 says a bar-blind q gets no label; the reader withheld the
+  main label and still printed the edit-alone words for it. `/code-review`, `/challenge-pr`, my check of the
+  numbers and CodeRabbit's first pass read past it; CodeRabbit's second pass found it, before any arm was read,
+  and the gate's own record has no blind q. My test of the blind case asserted the label only. Rule: **a refusal
+  is tested on every word the reader prints for that row, not only its main one.**
 - 2026-12-03 (CLAIM-B's and P-I1's pairing arm, `PROJECT.md` §3.99): #437 checked the arm's p
   against `p_from_null` over a statistic it rebuilt with the arm's own expression,
   `-np.mean(np.abs(...))`, so both dropped the same float-split ties and agreed. The module's
@@ -4266,6 +4296,17 @@ settles disagreements. Status: 📋 `CLAUDE.md` Stop step 9 (lands with #68).
 - 2026-12-23 (`/challenge-pr` on #494): C8′ (d)'s post hoc note dated one τ arm's later run onto all of them and named
   one of the first window's two transitions, written from a printout sampled at a few states. Rule: a sentence about
   "the run" or "the transition" is computed over every state and every arm before it is written.
+- 2026-12-27 (`/challenge-pr` on #495): "≈ 700 × larger than the control" was the two MLPs' growth within one run
+  (updates 256 to 264); against the control it is 170–480 ×. Written into the PR, STATE, two status files and the queue
+  before anyone divided the right two numbers. Rule: **a ratio is computed from the record, with both sides named, before
+  it is copied anywhere.**
+- 2026-12-27 (audit of #495's pages against their records): seven figures were wrong in the last digit or in scope.
+  7.93 for 7.9248, 0.029 for 0.02845, "≤ 0.12" for 0.124, 0.45 % for 0.456 %, previous-token 0.36 for 0.355, copy
+  gain 0.03 for 0.0248, and a variance ratio quoted over states with no control. Most were typed from a printout
+  already rounded to three places and rounded again. No reading moved. Rule: **round once, from the record.** This is
+  past the third instance and has no code yet: a doc-against-records number match passes most wrong digits (the paper's
+  check catches 42 %).
+
 
 ## 12. Deleted, then needed
 

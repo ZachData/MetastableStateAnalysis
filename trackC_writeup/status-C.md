@@ -80,6 +80,7 @@
   - **C8′ (f), the previous-token date, closed 2026-12-24** (Claude's design on the user's pick; `design-X13f.md`, 1 unit; tier 1, description): on F and B_P the previous-token head forms for good **after** the transient's window (256 against (32, 48]; 512 against (264, 280]), so F's onset is not that head forming; on B_P a block-5 head crosses the bar at 268, inside the window, and falls back; the control B_K forms one by 384 — `trackC_writeup/status-C.md` "C8′ (f) on one page"
   - **C8′ (e), the log rule re-gated, closed 2026-12-24** (the user's pick; `design-X13e.md`, 1 unit; tier 1, description): with a trend-relative baseline the gate passes and the read is **"silent"**: no loss rise or grad spike in any with-transient window, so the training log alone does not mark these onsets at a detectable size — `trackC_writeup/status-C.md` "C8′ (e) on one page"
   - **C8′ (f), the neurons' token/context split, closed 2026-12-24** (the user's pick; `design-X13fn.md`, 1 unit; tier 1, description): on B_P, 8 updates into the fresh optimiser and at its window's start, blocks 3–5's MLP input is nearly one vector at every position (a shared vector grows before LayerNorm; the unigram collapse again); the token's share of the small remainder reads 0.92 (controls 0.60); F, from the init, shows nothing like it at its window — `trackC_writeup/status-C.md` "C8′ (f) on one page, what fixes blocks 3–5's neurons"
+  - **X13w, B_P's shared vector, closed 2026-12-27** (the user's pick; `design-X13w.md`, 1 unit; tier 1, description): it is written by the components that write the control's small one (MLPs 1 and 2, attention 1 and 2), their mean outputs 170–480 × the control's in squared norm at update 264; the energy break comes at 280, after that collapse has mostly cleared, and removing the writers' remaining mean there does not remove it (at 280 it moves earlier) — `trackC_writeup/status-C.md` "X13w on one page"
   - **X19g‴ closed 2026-12-19** (the user's 15:46 pick; lifts C5's stop for this unit; `design-X19g3.md`, 1 unit; tier 1, causal): a first-member copy of `L7H8`'s output leaves the same-id parting where it was (R ≤ 0.006 at 2000–8000; layer 7 0.06–0.09, led by `L7H2`): **"not `L7H8`'s"** — `trackC_writeup/status-C.md` "X19g‴ on one page"
   - **C8′ (c) closed 2026-12-19** (EXTENDED_STATE X9; `design-C8pc.md`, 1 unit; tier 1 at most): λ_P's early peaks survive masking near-zero v (**Q1 "curvature"**), but F2's 156× sits on the embedding row of a token concentrated in one sequence (post hoc beside; any 32-row batch reads high); BP2's 523× is attention/MLP and batch-stable; the settled 2–3× is **"minibatch-inflated"** (1.6–1.9× on 64 rows); beside 2026-12-20 (the user's request, description): the top 12 eigenpairs, F2's and BP2 280's are token rows that two batches never share, BP2 257's are a batch-stable band in MLPs and the heads' V/O weights — `trackC_writeup/status-C.md` "C8′ (c) on one page"
   - X19′, X19's three open rows (opened and closed 2026-12-17 on the user's "continue"; `design-X19p.md`, budget 4 units; tier 1): X19a″ **"a repulsive field"** (the turned heads' quadratic form is mostly negative, E2_sym 0.21 at 1000 from 0.50; non-normality η 0.88 is the init's 0.97, not built by the turn); X19a′ **"a data subspace, as variance alone gives"** (410m at 1000: PCs 1–10 and single tokens targeted alike, PC 1 not special; at 512 PC 1 leads slightly; the qualifier compares labels only, and beside it the shape looks flat, not variance-weighted); X19g′ **"one head's"** (the 8000 share is `L7H8`'s, the member that never turns back) — `trackC_writeup/status-C.md` "X19′ on one page"
@@ -157,9 +158,10 @@
   - C7 (i) on the other seeds (if the authors ask) and the ViT comparison for §8 (2511.21635): ROADMAP §8 C7, unscheduled — `trackC_writeup/status-C.md` "C7 (i) on one page (closed 2026-11-09)"
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c) and (s1′d) 2026-12-08: a same-recipe re-run of each early arm, patched, repeats every difference between the doses' homes ("the dose's" twice; the re-runs differ by GPU nondeterminism only) ("C8′ (s1′c) on one page", "C8′ (s1′d) on one page"); (warm) 2026-12-08: BKO, the normal-warmup continuation, sits above the twin B_K, so an excess over B_K is not specific to a kick ("C8′ (warm) on one page"); (s1′e) 2026-12-08: on a second data order (R, a new 1.58 arm) 10 of the 11 group differences repeat, "the dose's on both orders", dose and excess size not separated ("C8′ (s1′e) on one page"); (warm′) run at (warm)'s close ("C8′ (warm) on one page"); (s1′f) 2026-12-08–09: closed at its gate, "not size-matched" (1.58 over 8 updates gave S 2.41, above the gate; its rule allowed no second arm; no homes read) ("C8′ (s1′f) on one page"); (s1′g) 2026-12-09: closed at its gate, "not size-matched" (1.58 over 4 updates gave S 0.18) ("C8′ (s1′g) on one page"); (s1′h) 2026-12-09: the window curve, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on between 5 and 6, none size-matched ("C8′ (s1′h) on one page"); (s2⁸) 2026-12-09: between the readings (five high-rate updates with the fifth at 262 give S 0.78, w5 0.32, w6 1.63; both pure readings excluded; the frozen rule's "the count" is the midpoint's convention; the loss staying up at 263 does not carry the excess) ("C8′ (s2⁸) on one page"); (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
+  - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-24 · body `a5bfd416ac`
+- **Reviewed:** 2026-12-27 · body `8af4d76af6`
 <!-- /phase-card -->
 
 ## Units
@@ -11714,16 +11716,16 @@ The user chose on 12-24 to launch 160m with the sham arm (`state_log.md` "Decide
 
 | step | held loss A0 / Pi / Pen | induction | previous token | copy gain |
 |---|---|---|---|---|
-| 512 | 4.80 / 4.82 / 4.83 | 0.02 / 0.02 / 0.02 | 0.36 / 0.38 / 0.28 | 0.03 / −0.01 / −0.00 |
+| 512 | 4.80 / 4.82 / 4.83 | 0.02 / 0.02 / 0.02 | 0.35 / 0.38 / 0.28 | 0.02 / −0.00 / −0.00 |
 | 768 | 4.03 / 4.04 / 4.07 | 0.83 / 0.82 / 0.72 | 0.90 / 0.84 / 0.87 | 5.7 / 5.6 / 4.6 |
 | 1000 | 3.720 / 3.737 / 3.742 | 0.93 / 0.92 / 0.92 | 0.93 / 0.85 / 0.92 | 10.0 / 9.8 / 9.3 |
 
 - **Induction and copying form with the repulsive share held at 0 (Pi) or 0.003 (Pen)**, on A0's schedule to within a
   grid step (Pen reads lower at 768).
-- **Held-out loss at 1000 is 0.45 % (Pi) and 0.59 % (Pen) above A0's.** For scale, C4′'s other-order replicate of A0
+- **Held-out loss at 1000 is 0.46 % (Pi) and 0.59 % (Pen) above A0's.** For scale, C4′'s other-order replicate of A0
   differed by 0.13 % at 1000 (H4′). One seed each: not a cost estimate.
-- **The penalty is a small force.** Median ‖λ∇penalty‖ 0.14 over updates 1–64 and 0.016 over 513–1000, against a total
-  gradient norm of 0.9–1.5.
+- **The penalty is a small force.** Median ‖λ∇penalty‖ 0.14 over updates 1–64 and 0.016 over 513–1000, against a median
+  total gradient norm of 1.4 and 1.1 over the same updates.
 - **The weight moves into the skew part**: median skew share of the cores at 1000, A0 0.47, Pen 0.58, Pi 0.66 (Pi's from
   step 0, by the projection).
 
@@ -11829,3 +11831,125 @@ layers' groups are.
 - 2026-11-09 (C4 U1): C2's "null-matched" centred arms, 70m's 9.61e-05 (unit 3b's preflight) and 3c's GPT-2 arm, were derived at a null uncentred rate of exactly 0 (each preflight's `uncentred_at_1e-3.null_rate`), so each is the null's largest centred drop, not a τ matched to a non-zero rate. On 70m it counts as 1e-4 does (H6: equal at every step to 1000 on A0 and on the released run), so C6 U1b's and C4's "every gated arm" is in effect three arms. No label changes; the refusal is Parked (0) — "C4 unit 1"
 - 2026-10-30 (C2p readings audit): C2 unit 1's F5 row (`lit-C2-unit1.md` §1) gave Pendharkar §10 as "the conditions are never exactly satisfied in trained transformers"; §10 says it of Condition 6 (orthogonal subspaces) only, and tying is Remark 5's idealisation. Its "no result covers … weights that change from layer to layer" misses 2604.01978 (‖m‖² logistic in depth under per-layer random attention weights). §8's Razzhigaev comparison read a centred measure as ‖m‖². No date or reading moves; `paper/` corrected — "C2p readings audit (2026-10-30)", `lit-C2p-fulltext.md` W1–W4.
 - 2026-10-24 (C2p unit 2): C5's finding 4 ("the lean from 2510.06477, 'around 1k', did not hold") and `lit-C5.md`'s row read the paper's "around step 1k" as a date; its appendix B.1 reads Pythia at steps 1, 1k, 2k, 4k, … only, so it bounds its changes to (1, 1000] (both C2 dates inside), and its training figure reads entropy, sink rate and the BOS norm, not σ₁²/‖X‖²_F. The coordinates' 16000–32000 stands; it is not a date the paper's grid could contradict. "C2p unit 2" below; `LESSONS.md` 7.
+
+## X19d's substitute readouts on one page: frozen and gated before `Pi` trained; arm reads wait for the arms (2026-12-27)
+
+Design `design-X19d.md` "The substitute readouts, frozen" and its two amendments (the user's pick 12-27; frozen by
+Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `5c2991d6a127`,
+`released.json` `697c84772053`, `pilot/{A0,Pi,Pen}.json` `9952de1cc670`, `d237878bf7e5`, `46b401bdc4c0` (re-run after
+CodeRabbit's reader fixes: every number the same to 2 × 10⁻¹⁴ relative). Tier 1; CPU.
+**A bar-blind q now gets no edit-alone words either** (G4; CodeRabbit on #495, before any arm read; the gate has no
+blind q).
+**Amendment 3 (`/challenge-pr` on #495, before any arm read):** a D within the bar of both the edit alone and `A0` now
+reads "not separable"; before, "training kept the direct effect" won. Gate and pilot re-run, every number identical.
+**The 70m pilot cannot tell training's response from the edit's own effect** in `q_attn`: its `Pi` − `A0` gap at 1000
+(+0.029) is the size of what the edit alone does at 160m (+0.023; not measured on 70m).
+**The reader was fixed before any arm read** (`/code-review` on #495): it could not write a reading for a lost arm, and
+now prints the design's beside list; gate and pilot re-run, every number identical.
+
+**Five numbers per state**: attention's and the MLPs' regression coefficient on the context mean (both over blocks
+1 up), the energy break's depth, the identical-token cosine, the mid-state effective rank. Read at 2000 against the
+bar: the larger of the released seeds' range and `A0`'s own distance from released seed 0.
+
+**Gate (passes).** Reconstruction 3 × 10⁻⁷; planted null 0; attention off gives coefficient 0 and cosine 1; the planted
+MLP write moves block 0 by exactly −0.1 and lowers every other block. No q is blind.
+
+| q at 2000, released 160m | seed 0 | 10 seeds | static `Pi` on seed 0, minus seed 0 | largest planted move / range |
+|---|---|---|---|---|
+| attention's coefficient | +0.083 | +0.064 … +0.083 | **+0.023** (1.24 × the range) | 4.4 |
+| MLPs' coefficient | −0.027 | −0.036 … −0.023 | −0.0003 | 5.3 |
+| energy break depth | 0.043 | 0.028 … 0.058 | −0.009 | **1.006** (barely) |
+| identical-token cosine | 0.495 | 0.460 … 0.495 | +0.015 | 14.7 |
+| effective rank | 69.6 | 68.8 … 78.6 | −4.9 | 2.1 |
+
+**The edit alone moves attention's coefficient**, so a `Pi` that keeps that shift is not a substitute; it is read as
+kept, restored or beyond (amendment 2).
+
+**70m pilot, description** (no bar: no seed spread here), A0 / `Pi` / `Pen`:
+
+| q | 512 | 1000 |
+|---|---|---|
+| attention's coefficient, blocks 1–5 | 0.005 / 0.047 / 0.026 | 0.082 / 0.111 / 0.106 |
+| attention's coefficient, block 0 | 0.109 / 0.786 / 0.745 | 0.046 / 0.531 / 0.504 |
+| MLPs' coefficient, blocks 1–5 | 0.021 / 0.024 / 0.029 | −0.003 / −0.005 / 0.008 |
+| energy break depth | 0.013 / 0.007 / 0.000 | 0.036 / 0.041 / 0.024 |
+| identical-token cosine | 0.725 / 0.719 / 0.712 | 0.568 / 0.547 / 0.571 |
+| effective rank | 37.9 / 38.9 / 37.7 | 53.8 / 52.6 / 56.7 |
+
+At 70m, the arms that cannot (or are penalised for) turning write more along the context mean with attention, **mostly
+in block 0** and by less in blocks 1–5. The MLPs' numbers are close across arms. Nothing here has a bar.
+
+**Not established.** The pilot has one seed and no spread; 70m's turn is shallow. Nothing about 160m's arms.
+
+**Re-run, and what is left** (CPU, minutes; after each arm has reached 2000):
+`python -m trackC_writeup.x19d_subst arm --arm A0` (then `Pi`, `PiR`), then `… read`. Env: `HF_HOME=<main>/data/hf
+HF_HUB_OFFLINE=1`. `read` needs `x19d160 read`'s `reading.json` (H4, R0). **Do not edit** `x19d_subst.py` or the files in
+its `DEPENDS` before then: a changed digest refuses the records and the gate.
+
+## X13w on one page, what writes B_P's shared vector: the control's components, far larger; the break comes after the collapse has mostly cleared (2026-12-27)
+
+Design `design-X13w.md` and its amendment (the user's pick 12-27; frozen by Claude, delegated). Producer `x13w.py`.
+Records `data/trackC/x13w/`: `check.json` `f30160d28026`, `cells.json` `eee563996f93`, `reading.json` `7bc895601a6a`
+(re-run after CodeRabbit's hardened checks: every attribution, count and label the same). Tier 1, description; CPU.
+**Checks pass:** unablated B_P and B_K equal C4pdf's GPU records on the 7 prompts; the components sum to each block's
+MLP input; a planted vector in block 1's attention is named and removed, and the blocks' MLP inputs come back to
+6 × 10⁻⁷ relative.
+
+**Question.** Eight updates after B_P's fresh optimiser the MLP input of blocks 3–5 is nearly one vector at every
+position ("C8′ (f) on one page"). Which components write it, and does the run's energy break need it?
+
+**(a) Who writes it: the components that write the control's, only far larger.** Shares of the mean vector at block 3:
+B_P 264: m2 0.35, m1 0.32, a1 0.13, a2 0.13 (the **writers**, by the frozen 0.8 rule); B_K 264: m2 0.38, m1 0.28,
+a2 0.15, a1 0.10. What differs is size: at update 264 the writers' mean outputs are 170–480 × the control's in squared
+norm (m1 479, m2 379, a1 378, a2 171); within B_P the two MLPs grew ≈ 700 × from update 256. Squared norm of each component's mean output, and block 4's MLP-input variance
+across positions:
+
+| state | m0 | a1 | m1 | a2 | m2 | variance | loss |
+|---|---|---|---|---|---|---|---|
+| B_P 256 | 6 | 3 | 6 | 4 | 8 | 439 | 5.91 |
+| B_P 257 | 33 | 51 | 81 | 52 | 124 | 23 | 9.13 |
+| B_P 260 | 201 | 335 | 994 | 245 | 1123 | 4.0 | 8.31 |
+| B_P 264 | 468 | 862 | 4529 | 813 | 5429 | 8.4 | 7.92 |
+| B_P 272 | 1115 | 260 | 5191 | 395 | 4256 | 199 | 7.43 |
+| B_P 280 | 1749 | 199 | 2671 | 43 | 1234 | 340 | 7.00 |
+| B_P 288 | 2245 | 145 | 2053 | 28 | 561 | 359 | 6.66 |
+| B_K 264 | 3 | 2 | 9 | 5 | 14 | 381 | 6.29 |
+
+**(b) The collapse and the break never coincide (post hoc: violations from C4pdf's stored records, variances from this
+unit's).** At 257–272, while the MLP input's spread is down (block 4's variance 4–199, against 381 and 385 in the control
+at 264 and 272, the two states there with a control measurement), no prompt violates at any transition. The break comes
+when the variance is back to 0.74–0.87 of the control's (blocks 3–5, 280 and 288). So the knock-out at 280 and 288 removes what is
+left of the writers' mean, not the collapse; **whether the collapse is what makes the run transient rests on the Parked
+training intervention**, which this unit cannot replace.
+
+**(c) Removing the writers' remaining mean at the states that break does not remove the break.** B_P's break starts at **280** (τ ≤ 1e-4; 288 at 3e-4), not inside 264–272 (the
+amendment: I first read the window "(264, 280]" as holding 264). Each writer's output minus its mean over positions, at
+its source; prompts violating at each layer transition 0–5, of 7, τ = 1e-4. A break is ≥ 4 outside transitions 1, 2:
+
+| B_P, edit | at 280 | at 288 | B_K, same edit (280 / 288) |
+|---|---|---|---|
+| none | 0 0 0 2 2 **4** | 0 0 4 **5 5** 3 | 0 0 0 0 0 0 / 0 0 0 0 0 0 |
+| all writers | 0 0 3 **7 4** 2 | 0 0 6 **7 4** 1 | ≤ 1 / ≤ 2 |
+| m2 alone | 0 0 2 3 3 3 | 0 0 6 **6 5** 3 | 0 / ≤ 1 |
+| m1 alone | 0 0 0 3 2 1 | 0 0 6 **6 4** 3 | ≤ 1 / ≤ 1 |
+| a1 alone | 0 0 0 1 3 3 | 0 0 4 **5 5 4** | 0 / 0 |
+| a2 alone | 0 0 0 1 2 **4** | 0 0 4 **5 5** 3 | 0 / ≤ 1 |
+
+- **Frozen labels** (τ 9.61e-05 and 1e-04). At 280: all writers **"partly"**; m2, m1 and a1 alone **"the break needs
+  it"**; a2 **"the break stays"**. At 288: **"the break stays"** for every edit. At 3e-4: no break to read at 280; at
+  288 "stays", m1 and a1 "partly". At 264 and 272: "no break to read". No cell is "uninterpretable".
+- **The three "needs it" labels are thresholds, not evidence (post hoc).** Each is transition 5 falling from 4 prompts
+  to 3 or fewer, with 6–11 violations left against 8. Removing all writers moves the break to transitions 3 and 4 and
+  raises the total from 8 to 16. **Removing the writers' shared output never removes the violations.**
+- **The edit does reach its target:** block 4's variance at B_P 264 goes 8.4 → 249 (B_K with the same edit 484), at a
+  cost in loss alike in both (B_P 7.92 → 8.52, B_K 6.29 → 6.59).
+- **Leans:** "writers all MLPs of blocks 0–2" (0.5) failed (two attention outputs); "one component ≥ 0.5" (0.4) failed
+  (largest 0.35); the lean on the label at 264 rested on there being a break there, which there is not.
+
+**Not established.** One run, one pair of states. The writers were fixed from 264: at 288 the MLP of block 0 (m0) has
+the second-largest share at block 3 (0.36, against m1 0.45, m2 0.21) and was not knocked out, though block 4's variance
+under the edit is close to B_K's under the same edit (461 against 479). The edit is a forward pass at a saved state: it says nothing about
+whether the writers' growth during updates 257–272 drives the later break through training (that needs the mean held
+down **during** the updates: a new design, GPU). Why a fresh optimiser's first updates grow these means is not tested.
+
+**Re-run:** `python -m trackC_writeup.x13w check`, `run`, `read` (CPU, ≈ 2 h); tests `tests/test_x13w.py`.

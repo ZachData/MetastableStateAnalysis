@@ -488,10 +488,13 @@ def _tracked() -> list[Path] | None:
     """Files `git add -A` would commit (tracked + untracked-not-ignored), or
     None outside a git checkout (test trees). In CI that is exactly the
     checkout; locally a new, not-yet-added file is still checked, and an
-    ignored one never decides a run (`LESSONS.md` lesson 3)."""
+    ignored one never decides a run (`LESSONS.md` lesson 3). With
+    ``LINT_COMMITTED_ONLY`` set (the pre-push hook) only tracked files count, so a
+    citation of a file that was never added fails here as it will in CI."""
+    others = [] if os.environ.get("LINT_COMMITTED_ONLY") else ["--others", "--exclude-standard"]
     try:
-        out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others",
-                              "--exclude-standard"], cwd=ROOT, capture_output=True,
+        out = subprocess.run(["git", "ls-files", "-z", "--cached", *others],
+                             cwd=ROOT, capture_output=True,
                              check=True).stdout.decode("utf-8").split("\0")
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -517,6 +520,12 @@ def rule_cited_md_paths(lint: Linter) -> None:
              if p.suffix == ".md"}
     moved = _map_rows("Moved")
     known = moved | _map_rows("Absent")
+    listed = _tracked() if os.environ.get("LINT_COMMITTED_ONLY") else None
+    listed = None if listed is None else {p.resolve() for p in listed}
+
+    def there(p: Path) -> bool:
+        return p.is_file() and (listed is None or p.resolve() in listed)
+
     for old in sorted(moved):
         if "/" in old and (ROOT / old).exists():
             lint.error("cited-md-path", ROOT / MOVED_MAP, 0,
@@ -538,7 +547,7 @@ def rule_cited_md_paths(lint: Linter) -> None:
                                                   and not head.startswith(".")):
                     continue                     # a family pattern, or a URL host
                 if "/" in cited:
-                    if (ROOT / cited).is_file() or (path.parent / cited).is_file():
+                    if there(ROOT / cited) or there(path.parent / cited):
                         continue
                 elif cited in names:
                     continue
@@ -881,9 +890,24 @@ def _reaching_sets(fn: ast.AST, name: str, before: int) -> dict:
     return sets
 
 
+def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bool:
+    """Every ``rec[key][...] = value`` in the function is text: the key holds a dict of words, so no numbers."""
+    for n in _own_nodes(fn):                        # ``rec[key].update(...)`` can put anything there: unknown
+        f = n.func if isinstance(n, ast.Call) else None
+        if (isinstance(f, ast.Attribute) and f.attr == "update" and isinstance(f.value, ast.Subscript)
+                and isinstance(f.value.value, ast.Name) and f.value.value.id == rec
+                and _const_str(f.value.slice) == key):
+            return False
+    values = [n.value for n in _own_nodes(fn) if isinstance(n, ast.Assign) for t in n.targets
+              if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Subscript)
+              and isinstance(t.value.value, ast.Name) and t.value.value.id == rec and _const_str(t.value.slice) == key]
+    return bool(values) and all(_texty(v, str_fns) for v in values)
+
+
 def require_text_keys(text: str) -> list[tuple[int, str]]:
     """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
-    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text."""
+    function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text, or
+    to an empty dict it then fills only with text (``rec[key][name] = label(...)``)."""
     try:
         tree = ast.parse(text)
     except SyntaxError:
@@ -910,7 +934,10 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
             elif isinstance(rec, ast.Name):
                 sets = _reaching_sets(fn, rec.id, call.lineno)
             for key in keys:
-                if any(_texty(v, str_fns) for v in sets.get(key, [])):
+                # every binding of the key is an empty dict: a later ``rec[key] = {...}`` replaces what was filled
+                empty = bool(sets.get(key)) and all(isinstance(v, ast.Dict) and not v.keys for v in sets[key])
+                if any(_texty(v, str_fns) for v in sets.get(key, [])) or (
+                        empty and isinstance(rec, ast.Name) and _filled_with_text(fn, rec.id, key, str_fns)):
                     out.append((call.lineno, key))
     return out
 
@@ -1150,6 +1177,69 @@ def rule_planted_null_fault(lint: Linter) -> None:
                        "\"Planted null fails if\"). A draw from the bar's own generator checks nothing (LESSONS.md 6)")
 
 
+# ---------------------------------------------------------------- rule 17: a queue row is not open once a page answers it
+
+RULE_17_WHY = """A queue row outlives the work that answered it, and Claude offers it to the user as open. Three times on
+2026-12-24 and twice on 2026-12-27 (X10, closed 12-20 as C10 U2r; Q9's rank half, read 12-24 in §16.2), the user picked
+work already done (LESSONS.md 1). In `docs/EXTENDED_STATE.md`, a table row's `Blocked N` and a "Still open" clause's
+`Qn` must not have a dated or closed section heading (a status page for Blocked, the row's MATH file for Qn), unless the
+key is followed by "(after …)" saying what is left."""
+
+_QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]* \|")
+_DATED_HEADING = re.compile(r"^#{2,3} .*(closed|\(20\d\d-\d\d-\d\d)")
+_ITEM = r"\d+(?:\s*[–-]\s*\d+)?"
+#: "Blocked 158, 163–165": a later number followed by a word ("Blocked 40, 3 seeds") is not part of the list
+_BLOCKED_LIST = re.compile(rf"\bBlocked ({_ITEM}(?:\s*,\s*{_ITEM}\b(?!\s*[A-Za-z%]))*)(\s*\(after )?")
+_Q_KEY = re.compile(r"\b(Q\d+)\b(?!\s*\(after )")
+
+
+def _dated_headings(paths) -> List[str]:
+    return [l for p in paths for l in p.read_text(encoding="utf-8").split("\n") if _DATED_HEADING.match(l)]
+
+
+def _blocked_keys(line: str) -> list:
+    """Every Blocked number a row names, ranges expanded; "(after …)" excepts the list's last item only."""
+    out = []
+    for m in _BLOCKED_LIST.finditer(line):
+        items = [i for i in re.split(r"\s*,\s*", m.group(1))]
+        for item in items[:-1] if m.group(2) else items:
+            ends = [int(n) for n in re.findall(r"\d+", item)]
+            out += [str(k) for k in range(ends[0], ends[-1] + 1)]
+    return out
+
+
+def rule_queue_row_answered(lint: Linter) -> None:
+    p = ROOT / "docs" / "EXTENDED_STATE.md"
+    if not p.exists():
+        return
+    status = _dated_headings(sorted(ROOT.glob("*/status-*.md")))
+    math_name, maths = None, {}
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        row, still = bool(_QUEUE_ROW.match(line)), line.find("Still open")
+        if row:
+            m = re.search(r"MATH_[A-Z_]+\.md", line)
+            math_name = m.group(0) if m else None
+            for k in _blocked_keys(line):
+                hit = next((h for h in status if re.search(rf"\bBlocked {k}\b", h)), None)
+                if hit:
+                    lint.error("queue-row-answered", p, n,
+                               f"row names Blocked {k}, which has a closed or dated page ({hit[:70]}…); close the "
+                               f"row, or write \"Blocked {k} (after …)\" with what is left (LESSONS.md 1)")
+        if still < 0:
+            continue
+        name = re.search(r"MATH_[A-Z_]+\.md", line)
+        name = name.group(0) if name else math_name
+        if not name or not (ROOT / name).exists():
+            continue
+        heads = maths.setdefault(name, _dated_headings([ROOT / name]))
+        for k in _Q_KEY.findall(line[still:].split("|")[0]):
+            hit = next((h for h in heads if re.search(rf"\b{k}\b", h)), None)
+            if hit:
+                lint.error("queue-row-answered", p, n,
+                           f"\"Still open\" names {k}, which has a dated section in {name} ({hit[:70]}…); drop it, "
+                           f"or write \"{k} (after §N: …)\" with what is left (LESSONS.md 1)")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1167,6 +1257,7 @@ RULES = [
     ("written-commit-time",   rule_written_commit_times,     RULE_14_WHY),
     ("roadmap-row-status",    rule_roadmap_row_status,       RULE_15_WHY),
     ("planted-null-fault",    rule_planted_null_fault,       RULE_16_WHY),
+    ("queue-row-answered",    rule_queue_row_answered,       RULE_17_WHY),
 ]
 
 
