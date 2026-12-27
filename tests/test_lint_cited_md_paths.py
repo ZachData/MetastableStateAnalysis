@@ -131,3 +131,17 @@ def test_the_real_tree_has_nothing_left_to_rewrite():
     pending = [f for f in live if (rw.ROOT / f).is_file()
                and rw.rewrite((rw.ROOT / f).read_text(encoding="utf-8"), rules)[1]]
     assert pending == []
+
+
+def test_committed_only_does_not_count_a_file_that_was_never_added(tmp_path, monkeypatch):
+    """The pre-push hook's mode: CI's checkout has no untracked file, so a citation of one must fail."""
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    cites = "see `sub/here.md` and `here.md`\n"
+    assert _tree(tmp_path, monkeypatch, cites) == []
+    subprocess.run(["git", "-C", str(tmp_path), "add", "archive", "doc.md"], check=True)
+    monkeypatch.setenv("LINT_COMMITTED_ONLY", "1")
+    lint = lint_repo.Linter()
+    lint_repo.rule_cited_md_paths(lint)
+    said = [f.message for f in lint.findings]
+    assert len(said) == 2 and all("here.md" in m for m in said)

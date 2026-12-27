@@ -414,7 +414,7 @@ def reading(released_states: Mapping, arms: Mapping[str, Optional[Mapping]], gat
                   "seed_range": max(seeds) - min(seeds), "gap": abs(a0["q"][q] - rel0), "static_pi": static["Pi"],
                   "static_pir": static["PiR"], "static_over_bar": abs(static["Pi"]) / bar,
                   "static_pir_over_bar": abs(static["PiR"]) / bar, "label": word}
-        if q in gate_out["edit_moves"] and h4_pass:       # never the substitute: the constraint does this by itself
+        if q in gate_out["edit_moves"] and h4_pass and seen:  # never the substitute; a bar-blind q gets no label (G4)
             out[q]["edit_alone_moves_it"] = beyond_edit(d, static["Pi"], bar)
     return out
 

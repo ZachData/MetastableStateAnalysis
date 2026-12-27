@@ -97,7 +97,8 @@ def run(out: Path) -> None:
     for size in ts.SIZES:
         L, nh = ts.shape_of(ts.SIZES[size])
         path = out / f"{size}.json"
-        rec = json.loads(path.read_text()) if path.exists() else {"size": size, "code": run_sha(), "cells": {}}
+        rec = json.loads(path.read_text()) if path.exists() else {"size": size, "code": run_sha(), "init_rev": {},
+                                                                  "cells": {}}
         if rec["code"] != run_sha():
             raise E1Error(f"{path} was written by code {rec['code']}; move it aside")
         rec.pop("_populated", None)                        # the writer refuses its own counts handed back
@@ -105,6 +106,9 @@ def run(out: Path) -> None:
             if all(f"{seed}.{t}" in rec["cells"] for t in STEPS[1:]):
                 continue
             w0 = ts.Weights(size, seed, 0)
+            first = rec["init_rev"].setdefault(str(seed), w0.rev)
+            if first != w0.rev:                             # every cell's kept quantity and δ subtract this init
+                raise E1Error(f"{size} seed {seed}: the init is revision {w0.rev}; the record's is {first}")
             init = [ts.layers_of(w0, l) for l in range(L)]             # once a layer: head factors are views of it
             heads0 = [[ti.head_factors(*init[l], nh, h) for h in range(nh)] for l in range(L)]
             for t in STEPS[1:]:

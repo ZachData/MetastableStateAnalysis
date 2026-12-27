@@ -3507,6 +3507,11 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-27 (X19d's substitute reader, #495): its G4 says a bar-blind q gets no label; the reader withheld the
+  main label and still printed the edit-alone words for it. `/code-review`, `/challenge-pr`, my check of the
+  numbers and CodeRabbit's first pass read past it; CodeRabbit's second pass found it, before any arm was read,
+  and the gate's own record has no blind q. My test of the blind case asserted the label only. Rule: **a refusal
+  is tested on every word the reader prints for that row, not only its main one.**
 - 2026-12-03 (CLAIM-B's and P-I1's pairing arm, `PROJECT.md` §3.99): #437 checked the arm's p
   against `p_from_null` over a statistic it rebuilt with the arm's own expression,
   `-np.mean(np.abs(...))`, so both dropped the same float-split ties and agreed. The module's

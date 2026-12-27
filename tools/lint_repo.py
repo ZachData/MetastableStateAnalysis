@@ -488,10 +488,13 @@ def _tracked() -> list[Path] | None:
     """Files `git add -A` would commit (tracked + untracked-not-ignored), or
     None outside a git checkout (test trees). In CI that is exactly the
     checkout; locally a new, not-yet-added file is still checked, and an
-    ignored one never decides a run (`LESSONS.md` lesson 3)."""
+    ignored one never decides a run (`LESSONS.md` lesson 3). With
+    ``LINT_COMMITTED_ONLY`` set (the pre-push hook) only tracked files count, so a
+    citation of a file that was never added fails here as it will in CI."""
+    others = [] if os.environ.get("LINT_COMMITTED_ONLY") else ["--others", "--exclude-standard"]
     try:
-        out = subprocess.run(["git", "ls-files", "-z", "--cached", "--others",
-                              "--exclude-standard"], cwd=ROOT, capture_output=True,
+        out = subprocess.run(["git", "ls-files", "-z", "--cached", *others],
+                             cwd=ROOT, capture_output=True,
                              check=True).stdout.decode("utf-8").split("\0")
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -517,6 +520,12 @@ def rule_cited_md_paths(lint: Linter) -> None:
              if p.suffix == ".md"}
     moved = _map_rows("Moved")
     known = moved | _map_rows("Absent")
+    listed = _tracked() if os.environ.get("LINT_COMMITTED_ONLY") else None
+    listed = None if listed is None else {p.resolve() for p in listed}
+
+    def there(p: Path) -> bool:
+        return p.is_file() and (listed is None or p.resolve() in listed)
+
     for old in sorted(moved):
         if "/" in old and (ROOT / old).exists():
             lint.error("cited-md-path", ROOT / MOVED_MAP, 0,
@@ -538,7 +547,7 @@ def rule_cited_md_paths(lint: Linter) -> None:
                                                   and not head.startswith(".")):
                     continue                     # a family pattern, or a URL host
                 if "/" in cited:
-                    if (ROOT / cited).is_file() or (path.parent / cited).is_file():
+                    if there(ROOT / cited) or there(path.parent / cited):
                         continue
                 elif cited in names:
                     continue

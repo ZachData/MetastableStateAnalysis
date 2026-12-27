@@ -72,7 +72,9 @@ def test_reading_uses_the_actual_bar_and_the_frozen_h4_and_r0_words():
     assert out["attn"]["edit_alone_moves_it"].startswith("as the edit alone")
     assert "edit_alone_moves_it" not in out["mlp"]
     # a gap wider than every planted move makes the q blind at read time
-    assert s.reading(rel, {**arms, "A0": row(1.8)}, gate_out)["mlp"]["label"] == "not read (bar blind)"
+    blind = s.reading(rel, {**arms, "A0": row(1.8)}, gate_out)
+    assert blind["mlp"]["label"] == "not read (bar blind)"
+    assert blind["attn"]["label"] == "not read (bar blind)" and "edit_alone_moves_it" not in blind["attn"]   # G4
     assert s.reading(rel, arms, gate_out, h4_pass=False)["mlp"]["label"].startswith("description only")
     assert "R0" in s.reading(rel, arms, gate_out, sham_keeps_the_sign=False)["mlp"]["label"]
 

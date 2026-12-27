@@ -70,9 +70,12 @@ def test_the_known_answer_writes_when_the_two_onsets_agree(tmp_path, monkeypatch
         k.known_answer(tmp_path)
 
 
-def test_a_failed_known_answer_is_not_passed_over_the_second_time(tmp_path, monkeypatch):
+@pytest.mark.parametrize("onset", [5000, None])               # None: no onset formed by the cap
+def test_a_failed_known_answer_is_not_passed_over_the_second_time(tmp_path, monkeypatch, onset):
     monkeypatch.setattr(k, "base_record", lambda name: {"onset": 3925})
-    monkeypatch.setattr(k, "train", lambda *a: {"onset": 5000})
+    runs = []
+    monkeypatch.setattr(k, "train", lambda *a: runs.append(a) or {"onset": onset})
     for _ in range(2):
         with pytest.raises(k.QKError, match="known answer"):
             k.known_answer(tmp_path)
+    assert len(runs) == 1

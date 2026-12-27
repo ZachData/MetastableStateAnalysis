@@ -1,4 +1,5 @@
 """tools/ts_seeds_e1.py (`MATH_TRAINING_SYMMETRY.md` §18): the ratio, the order labels, the refusals. No weights."""
+import json
 import sys
 from pathlib import Path
 
@@ -45,6 +46,21 @@ def test_medians_refuses_a_missing_cell():
 def test_the_toy_keeps_under_gradient_descent_and_not_under_adamw():
     r = e.toy()
     assert r["pass"] and r["gd"] < e.BAR < r["adamw"]
+
+
+def test_a_resume_refuses_an_init_that_changed(tmp_path, monkeypatch):
+    class W:
+        def __init__(self, size, seed, step):
+            self.rev = "new"
+
+    monkeypatch.setattr(e.ts, "Weights", W)
+    monkeypatch.setattr(e.ts, "shape_of", lambda d: (1, 1))
+    monkeypatch.setattr(e, "run_sha", lambda: "c")
+    size = next(iter(e.ts.SIZES))
+    (tmp_path / f"{size}.json").write_text(json.dumps(
+        {"size": size, "code": "c", "init_rev": {str(e.ts.SEEDS[0]): "old"}, "cells": {}}))
+    with pytest.raises(e.E1Error, match="revision"):
+        e.run(tmp_path)
 
 
 def test_the_resume_fingerprint_follows_the_schedule(monkeypatch):
