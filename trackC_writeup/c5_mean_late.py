@@ -25,7 +25,7 @@ OUT = cm.DATA / "trackC" / "c5" / "2026-12-27-u2b"
 def cell(fr: np.ndarray) -> Dict:
     """One seed's falls at one step (or pooled): unit 2's Q2 label, or unread under MIN_FALLS."""
     if len(fr) < MIN_FALLS:
-        return {"n": int(len(fr)), "frac_f_rot_le": None, "label": "unread"}
+        return {"n": int(len(fr)), "label": "unread"}              # no fraction: the writer refuses a None
     al = float(np.mean(fr <= cm.F_ROT))
     return {"n": int(len(fr)), "frac_f_rot_le": al, "median_f_rot": float(np.median(fr)), "label": cm.label_q2(al)}
 
@@ -44,8 +44,9 @@ def seed_cells(ms, e1s, seed: int) -> Dict:
     fr, _ = cm.f_rot(fam["A"], fam["B"], Qs)
     k = cm.k_half(fam["A"], fam["B"])
     steps = np.array([s for s, _, _ in fam["keys"]])
-    out = {str(s): {**cell(fr[steps == s]), "median_k_half": float(np.median(k[steps == s]))
-                    if (steps == s).any() else None} for s in LATE_STEPS}
+    out = {str(s): {**cell(fr[steps == s]),
+                    **({"median_k_half": float(np.median(k[steps == s]))} if (steps == s).any() else {})}
+           for s in LATE_STEPS}
     out["pooled"] = cell(fr)
     out["skipped_small"], out["skipped_rise"] = fam["skipped_small"], fam["skipped_rise"]
     return out
@@ -61,7 +62,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         codes |= cds
         per[seed] = seed_cells(ms, e1s, seed)
         print(seed, " | ".join(f"{s}: n {per[seed][str(s)]['n']} "
-                               f"{per[seed][str(s)]['frac_f_rot_le']} {per[seed][str(s)]['label']}" for s in LATE_STEPS),
+                               f"{per[seed][str(s)].get('frac_f_rot_le')} {per[seed][str(s)]['label']}" for s in LATE_STEPS),
               flush=True)
     if len(codes) != 1:
         raise cm.MeanRefused(f"records from more than one code version: {codes}")

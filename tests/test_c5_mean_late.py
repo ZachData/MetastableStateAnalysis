@@ -18,3 +18,10 @@ def test_tally_needs_seven_read_seeds():
     assert ml.tally_read({**six, 7: "unread", 8: "unread", 9: "unread"})["label"] == "no tally"
     assert ml.tally_read({**six, 7: "aligned", 8: "unread", 9: "unread"})["label"] == "basis-aligned"
     assert ml.tally_read({s: "not aligned" for s in range(1, 10)})["label"] == "not basis-aligned"
+
+
+def test_an_unread_cell_is_writable(tmp_path):
+    """PR #496's review: a cell under MIN_FALLS carried a None fraction, which the writer refuses."""
+    from core.records import write_record
+    write_record(tmp_path / "r.json", {"per_seed": {"1": {"2000": ml.cell(np.array([0.1, 0.2]))}}},
+                 require=["per_seed"])

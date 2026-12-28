@@ -82,3 +82,14 @@ def test_a_done_run_from_other_code_is_refused(tmp_path):
                                                  "prep": {}}))
     with pytest.raises(RecordStale):
         t.train("H8", 1, tmp_path, 768, 1, root=tmp_path)
+
+
+def test_no_arm_is_scored_when_h8_does_not_replicate():
+    out = _arms(H8=[_rec(0.5) for _ in t.SEEDS], IID=[_rec(0.5) for _ in t.SEEDS])
+    assert not out["gate"]["h8_kept"] and out["arms"]["H8"]["word"] == "gone"
+    assert {a["word"] for k, a in out["arms"].items() if k != "H8"} == {"unread: H8 did not replicate"}
+
+
+def test_bigram_chain_survives_a_token_seen_only_at_the_end():
+    got = t.bigram_stream(np.array([0, 1], np.uint16), n=40, chains=4, seed=1, v=3)
+    assert set(np.unique(got)) <= {0, 1}

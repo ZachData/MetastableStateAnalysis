@@ -25,7 +25,7 @@ from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
-from core.record_load import load_record
+from core.record_load import fingerprint, load_record
 from core.records import write_record
 
 REPO = Path(__file__).resolve().parents[1]
@@ -74,7 +74,8 @@ def bigram_stream(stream: np.ndarray, n: int, chains: int, seed: int, v: int = V
     for t in range(length):
         dead = cnt[state] == 0
         if dead.any():
-            state[dead] = stream[rng.integers(0, len(stream), int(dead.sum()))]
+            # a restart from a token that has a successor (only a token seen once, at the very end, has none)
+            state[dead] = cur[rng.integers(0, len(cur), int(dead.sum()))]
         out[:, t] = state
         state = succ[off[state] + (rng.random(chains) * cnt[state]).astype(np.int64)].astype(np.int64)
     return out
@@ -180,7 +181,7 @@ def cores(model) -> np.ndarray:
     for layer in model.gpt_neox.layers:
         a = layer.attention
         q, o = a.query_key_value.weight.detach(), a.dense.weight.detach()
-        d, H = o.shape[0], a.num_attention_heads
+        d, H = o.shape[0], a.config.num_attention_heads
         dh = o.shape[1] // H
         Vw = q.reshape(H, 3, dh, d)[:, 2].double()
         Ow = o.reshape(d, H, dh).permute(1, 0, 2).double()
@@ -205,7 +206,7 @@ def copy_score(model, top: Optional[int] = None) -> List[float]:
         layer = g.layers[-1]
         a = layer.attention
         q, o = a.query_key_value.weight.double(), a.dense.weight.double()
-        d, H = o.shape[0], a.num_attention_heads
+        d, H = o.shape[0], a.config.num_attention_heads
         dh = d // H
         E = g.embed_in.weight[:top].double()
         E = (E - E.mean(1, keepdim=True)) * layer.input_layernorm.weight.double()
@@ -219,6 +220,11 @@ def copy_score(model, top: Optional[int] = None) -> List[float]:
             z = (M.diagonal() - M.mean(0)) / M.std(0)
             out.append(float(z.mean()))
     return out
+
+
+def code_token() -> str:
+    """What a run record was measured by: this file and the module that computes E2."""
+    return fingerprint(__file__, Path(__file__).with_name("c9_u2.py"))
 
 
 def lr_at(c: Dict, step: int) -> float:
@@ -239,11 +245,11 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int, root: Path =
     run = out / f"{arm}_s{seed}"
     run.mkdir(parents=True, exist_ok=True)
     rec_p = run / "record.json"
-    sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    sha = code_token()
     prep_now = json.loads((root / "prep.json").read_text())
     if rec_p.exists() and json.loads(rec_p.read_text()).get("done"):
         # a finished run is skipped only if this code, config and data made it; else refused (RecordStale)
-        load_record(rec_p, expect={"code": sha, "cfg": c, "prep": prep_now})
+        load_record(rec_p, expect={"code": sha, "cfg": c, "prep": prep_now, "steps": steps})
         print(f"{run.name}: already done")
         return rec_p
     model = build(c, seed)
@@ -342,6 +348,10 @@ def read_arms(recs: Dict[str, List[Dict]], step: int = STEPS) -> Dict:
             a["word"] = "gone, heads idle"
         out["arms"][arm] = a
     out["gate"] = {"h8_kept": out["arms"]["H8"]["word"] == "kept", "loss_384": loss_384, "base_growth": base_growth}
+    if not out["gate"]["h8_kept"]:                       # design-X19t.md: then no other arm is read as removing it
+        for arm, a in out["arms"].items():
+            if arm != "H8":
+                a["word"] = "unread: H8 did not replicate"
     return out
 
 

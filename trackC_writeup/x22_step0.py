@@ -13,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
+from core.record_load import fingerprint
 from core.records import write_record
 from tools.init_energy import LN_EPS, causal_softmax, gelu, rotary
 
@@ -129,7 +130,10 @@ def real_weights(seed: int, vocab) -> dict:
     from transformers import AutoModelForCausalLM
 
     from trackA_force.a5_seeds import repo_for
-    sd = AutoModelForCausalLM.from_pretrained(repo_for(seed), revision="step0").state_dict()
+    repo = repo_for(seed)
+    hubs = (REPO / "data/hf/hub", Path("/run/media/system/HDD_1TB/mets_data/hf/hub"))     # seed 0 / the PolyPythias seeds
+    cache = next((h for h in hubs if (h / f"models--{repo.replace('/', '--')}" / "refs" / "step0").exists()), None)
+    sd = AutoModelForCausalLM.from_pretrained(repo, revision="step0", cache_dir=cache).state_dict()
     a = lambda k: sd[k].detach().float().numpy()                              # noqa: E731
     lins = {"qkv": "attention.query_key_value", "att_out": "attention.dense",
             "mlp_in": "mlp.dense_h_to_4h", "mlp_out": "mlp.dense_4h_to_h"}
@@ -145,17 +149,17 @@ def real_weights(seed: int, vocab) -> dict:
 
 
 def code_sha() -> str:
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    """This file and the two it computes with: the forward's pieces and the energy and violation functions."""
+    return fingerprint(__file__, REPO / "tools/init_energy.py", REPO / "core/metrics.py")
 
 
-def gate() -> int:
-    recs = real_records()
-    rows, vocab = prompt_rows(recs)
-    W = real_weights(1, vocab)
+def gate_one(seed: int, recs: dict, rows: dict, vocab: list) -> dict:
+    """K1 and K2 on one seed's real step-0 weights."""
+    W = real_weights(seed, vocab)
     gaps = {}
     for p, r in rows.items():
         e = np.array([e1_of(X) for X in states(r, W)])
-        ref = np.array(recs[1][p]["e1"])
+        ref = np.array(recs[seed][p]["e1"])
         gaps[p] = float(np.max(np.abs(e - ref) / np.abs(ref)))
     law = law_sigmas()
     scales = {name: float(np.std(np.concatenate([ly[name][0].ravel() for ly in W["layers"]])) / law[name])
@@ -163,12 +167,24 @@ def gate() -> int:
     scales["embed"] = float(np.std(W["embed"]) / law["embed"])
     bias = max(float(np.abs(ly[n][1]).max()) for ly in W["layers"]
                for n in ("qkv", "att_out", "mlp_in", "mlp_out", "ln1", "ln2"))
-    out = {"k1_rel_gap": gaps, "k1_pass": max(gaps.values()) <= 1e-5, "k2_sd_over_law": scales,
-           "k2_largest_bias": bias, "k2_pass": all(abs(v - 1) <= 0.02 for v in scales.values()) and bias == 0.0,
-           "code": code_sha()}
-    write_record(OUT / "gate.json", out, require=("k1_rel_gap", "k2_sd_over_law"),
-                 allow_constant={"k1_rel_gap": "gaps may all be 0", "k2_sd_over_law": "may all be 1"})
-    print(json.dumps(out, indent=1))
+    return {"k1_rel_gap": gaps, "k2_sd_over_law": scales, "k2_largest_bias": bias}
+
+
+def gate() -> int:
+    recs = real_records()
+    rows, vocab = prompt_rows(recs)
+    per = {}
+    for seed in sorted(recs):                    # all ten (PR #496's review; the design asked for seed 1 only)
+        per[str(seed)] = gate_one(seed, recs, rows, vocab)
+        print(seed, "K1 largest gap", max(per[str(seed)]["k1_rel_gap"].values()), flush=True)
+    gap = max(max(g["k1_rel_gap"].values()) for g in per.values())
+    off = max(abs(v - 1) for g in per.values() for v in g["k2_sd_over_law"].values())
+    bias = max(g["k2_largest_bias"] for g in per.values())
+    out = {"seeds": per, "k1_largest_gap": gap, "k1_pass": gap <= 1e-5, "k2_largest_scale_error": off,
+           "k2_largest_bias": bias, "k2_pass": off <= 0.02 and bias == 0.0, "code": code_sha()}
+    write_record(OUT / "gate.json", out, require=("seeds",),
+                 allow_constant={"seeds": "gaps may all be 0 and scales all 1"})
+    print(json.dumps({k: v for k, v in out.items() if k != "seeds"}, indent=1))
     return 0 if out["k1_pass"] and out["k2_pass"] else 1
 
 
@@ -279,7 +295,7 @@ def read() -> int:
                  allow_constant={"seeds_v": "counts may coincide", "seeds_rank": "ties coincide",
                                  "falls_per_set_by_layer": "may be no fall anywhere"})
     print(json.dumps(out, indent=1))
-    return 0
+    return 1 if out["word"].startswith("refused") else 0
 
 
 if __name__ == "__main__":

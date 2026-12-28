@@ -105,7 +105,9 @@ def read_model(model: str) -> Dict:
             m: {**{n: float(np.median([r[n] for r in v])) for n in v[0]},
                 "chance_975": float(np.quantile([r["chance"] for r in v], 0.975))}
             for m, v in rows.items()}}
-    last = steps[max(steps, key=int)]
+    if str(ti.T) not in steps:                                     # §21's words are at 143000 and nowhere else
+        raise Psi0Error(f"{model}: step {ti.T} is not among the checkpoints read ({sorted(steps, key=int)[-3:]})")
+    last = steps[str(ti.T)]
     return {"steps": steps, "words": {m: word(last[m]["cos"], last[m]["chance_975"], last[m]["c_f"], last["keep"])
                                       for m in ("ov", "qk")}}
 
@@ -126,7 +128,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("cmd", choices=["plant", "run"])
     a = ap.parse_args(argv)
     if a.cmd == "plant":
-        print(plant())
+        res = plant()
+        print(res)
+        return 0 if res["pass"] else 1
     else:
         rec = run(ti.OUT)
         for m, r in rec["models"].items():

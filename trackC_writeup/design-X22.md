@@ -54,3 +54,9 @@ about steps 2–4 (those follow updates), about the window 8–64, or about H-T.
 
 `tools.design_preflight` omitted: it models instruments over checkpoint series; this one is a resampling rank with its
 own planted null and effect above.
+
+## Errata (2026-12-27, PR #496's review)
+
+- The planted null *can* fail on a forward disagreement; it compares fall counts, not paired energies, so it does not
+  catch every one. K1 is the paired check.
+- K1 and K2 are now run on all ten seeds' weights, not seed 1 alone (stricter; the pass marks are unchanged).

@@ -163,7 +163,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `f0ff57b940`
+- **Reviewed:** 2026-12-27 · body `2b73856ff6`
 <!-- /phase-card -->
 
 ## Units
@@ -757,7 +757,7 @@ recursion and its fluctuation; neither was used. A test with power would use the
 
 Records of unit 2 (code `0b4cac7817e2`), no forward pass; rule and lean written and pushed first
 (`design-C5.md`, the 2026-12-27 section; `d042fe6e`). `trackC_writeup/c5_mean_late.py`, record
-`data/trackC/c5/2026-12-27-u2b/reading.json` (`b352c0312865`, code `1637f0e1d766`). Tier 1, post hoc.
+`data/trackC/c5/2026-12-27-u2b/reading.json` (`e87cd3f2d8b7`, code `652e9e2bd702`; re-run after PR #496's review, every value the same). Tier 1, post hoc.
 
 | step | falls read (seeds 1–9) | share of falls more concentrated than in random bases, per seed (min / median / max) | seed 0 | tally | median k½, seeds 1–9 |
 |---|---|---|---|---|---|

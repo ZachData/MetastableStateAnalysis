@@ -78,7 +78,7 @@ checkpoint, against step 0 and a planted w. Then whether the pole it finds is th
 | Volpert 2026 | Prop. 2 above; for λ₁ < 0 tokens spread even inside a hemisphere; a Lyapunov function for one cluster with an aligned MLP | one fixed V, sphere | training, where V and A change (its stated outlook) |
 | Li & Altafini, 2612.13356 (survey) | Early in training attention may be near uniform, the flow then tilting tokens to V's top direction; multistability has not appeared with several heads in their simulations | survey | how a real transformer avoids consensus; causal equilibria |
 
-So Q and K do not decide whether a half-space is kept, but they can decide where tokens end up inside the model class
+So, under the sufficient condition above, Q and K do not decide whether a half-space is kept; they can decide where tokens end up inside the model class
 (Yi). None of the five treats several heads with different V, or training.
 
 ## 3. Random Q, K, V: what is derived

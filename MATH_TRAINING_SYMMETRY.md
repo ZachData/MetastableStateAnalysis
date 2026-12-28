@@ -1605,10 +1605,10 @@ QK's non-rotary rows:
 | chance cosine (the null) | cos(ΠΨ_t, ΠΨ₀ of the next head in the same layer) | — |
 
 **Read:** medians over heads by step, both models. **Words, fixed now** (at 143000): the fingerprint is **kept** if its
-median cosine exceeds the 97.5th percentile of the chance cosines and c_f is within [0.5, 2]; **outweighed** if the
+median cosine exceeds the 97.5th percentile of the chance cosines, is at least 0.5, and c_f is within [0.5, 2]; **outweighed** if the
 cosine exceeds that percentile but falls under 0.5 while c_f stays within [0.5, 2] (the old part is there, under a
 larger new one); **eroded** if c_f < 0.5; otherwise **other**, with the numbers. c_f means little where keep is
-tiny (70m at 143000: 6 × 10⁻⁴ by §9.2), so where keep < 0.05 only the cosine is read, as **kept** / **gone**.
+tiny (70m at 143000: 4 × 10⁻⁷, the square of §9.2's 6 × 10⁻⁴), so where keep < 0.05 only the cosine is read, as **kept** / **gone**.
 **Planted checks (refuse):** on synthetic factors, Ψ_t = keep·Ψ₀ gives c_I = c_f = cos = 1; adding a traceless
 symmetric noise ten times Ψ₀'s fingerprint leaves c_f within 1 ± 0.5 and the cosine under 0.3; replacing Ψ₀'s
 fingerprint by another's gives |c_f| < 0.3.
@@ -1617,7 +1617,7 @@ Producer `tools/ts_psi0.py` (record `data/ts/x16/psi0.json`), tests `tests/test_
 
 ### 21.1 What it found (2026-12-27; one run, planted checks passed; unreviewed)
 
-Record `data/ts/x16/psi0.json` (`34f1d2ebfcd8`, code `929e004a14b9`), CPU, about a minute. Fingerprint cosine with the head's own
+Record `data/ts/x16/psi0.json` (`0cd112e5c783`, code `d3056d59086f`; re-run after PR #496's review, same values), CPU, under a minute. Fingerprint cosine with the head's own
 initial Ψ₀, median over heads:
 
 | step | 1000 | 2000 | 4000 | 8000 | 16000 | 32000 | 143000 |

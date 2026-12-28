@@ -72,3 +72,9 @@ with size.
 | `IID` kept | they form without any context signal: theory (2) is not needed here | |
 | `B0` gone | momentum carries it (H2's side) | |
 | `WD0` gone | weight decay is needed, against the sorting toy's "spare head pushed down" only if the heads were not spare | |
+
+## Errata (2026-12-27, PR #496's review; no rule changed)
+
+- The betas are (0.9, 0.95), as the code has them, not (0.95, 0.9).
+- The gate's "else the pilot's turn was one seed's" says too much: a failed gate means only that the pilot's turn did
+  not replicate by this rule.
