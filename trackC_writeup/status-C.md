@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `18560d95a5`
+- **Reviewed:** 2026-12-28 · body `597eaafa9a`
 <!-- /phase-card -->
 
 ## Units
@@ -981,8 +981,8 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | the mean's falls are spread over coordinates up to 2000 and concentrate between 2000 and 4000 (C5 unit 2's parked falls) | the released weights of seeds 1–9 at 2000, 4000, 8000: own forward, own k½, own 100 rotations (`audit1228_c5late.py`) | **27 cells: the same falls (470, 517, 498), the same median k½, the same label** (aligned: 0, 8, 9 of 9); the share of falls differs by ≤ 0.05 (other rotations) |
 | X22 (today's): the step-8 removal of the falls is in the output matrices' rank-one changes (X5) | the released weights: own split (torch SVD), the HF forward in place of the producer's numpy (`audit1228_x5.py`) | **every count equal** on seeds 3, 8, 9 (A 0 0 0, B 6 4 1, output matrices alone 0 0 0); E₁ within 3 × 10⁻⁸. The random set, redrawn, also does not remove them |
 | X22 (today's): ten trained seeds end no closer than the inits on any of 172 weight numbers (X8) | the released weights of seeds 0–9 at 0 and 143000: own slicing, singular values where the producer took Gram eigenvalues (`audit1228_x8.py`) | **all 172 words equal**, 0 of 172 tighter; the numbers within 2 × 10⁻¹³ |
-| X22 (today's): the released inits look like any random draw in how E₁ changes with depth; 1.6 falls a model; wider models fall less (stage A) | **without the theory:** 100 weight sets drawn in the HF model, the ten step-0 checkpoints compared cell by cell with their spread; widths 256, 1024, 2048 (`audit1228_init.py`) | **holds.** The released cells' z against the draws: mean −0.05, sd 0.98 (ten-draw sets: −0.08 to 0.08, 0.94 to 1.09); falls 1.6 released (every seed's count equal), 1.66 ± 0.23 drawn (1.87 predicted); falls per draw 2.0 / 2.2 → 0.28 / 0.43 → 0.07 / 0.07 |
-| flipping one layer at a time, the repulsive part costs copying beyond matched random edits (C10 U4; **step 1000 only**) | own GPT-NeoX forward (logits within 2 × 10⁻⁵ of the library's), own flip and mirror, own 20 size-matched controls a cell (`audit1228_u4.py`) | **the flip: the same 13 layers** (7–18, 20), every arm's G within 4 × 10⁻⁶. **The mirror: 4 layers (1, 4, 15, 23) where the record has 2** (4, 23): the two extra clear their controls by 0.001 and 0.00002 nats. Sizes beyond the controls' median: the flip up to 0.51 nats, the mirror at most 0.023 |
+| X22 (today's): the released inits look like any random draw in how E₁ changes with depth; 1.6 falls a model; wider models fall less (stage A) | **without the theory:** 100 weight sets drawn in the HF model, the ten step-0 checkpoints compared cell by cell with their spread; widths 256, 1024, 2048 (`audit1228_init.py`) | **the counts and widths agree; "as the law" is not re-tested.** The released cells' z against the draws: mean −0.05, sd 0.98 (ten-draw sets: −0.08 to 0.08, 0.94 to 1.09), but stage A's planted sets read the same way: **1.1× output scale lands inside (0.06, 0.99), 2× barely outside (0.11, 1.10)**, where stage A's own test rejects both (it conditions on each set's own states; this comparison does not). No gross departure is all it says (`/challenge-pr` on #496, fourth round). Falls 1.6 released (every seed's count equal), 1.66 ± 0.23 drawn (1.87 predicted); falls per draw 2.0 / 2.2 → 0.28 / 0.43 → 0.07 / 0.07 |
+| flipping one layer at a time, the repulsive part costs copying beyond matched random edits (C10 U4; **step 1000 only**) | own GPT-NeoX forward (logits within 2 × 10⁻⁵ of the library's), own flip and mirror, own 20 size-matched controls a cell (`audit1228_u4.py`) | **the flip: the same 13 layers** (7–18, 20), every arm's G within 4 × 10⁻⁶. **The mirror: 4 layers (1, 4, 15, 23) where the record has 2** (4, 23): the two extra clear their controls by 0.001 and 0.00001 nats. Sizes beyond the controls' median: the flip up to 0.51 nats, the mirror at most 0.023 |
 | the registry: 52 entries, one adjudication, schedule predictions 5 held and 7 failed | `claims/registry.json`'s own notes and `claims/adjudications/` | as stated (held: P-SCH3–6, 10) |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
 
@@ -1004,7 +1004,8 @@ E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' ow
 **The paper's numbers** (a re-run of its own producer, not a rebuild): all 441 keys of `numbers.json` recompute
 exactly from their records under the `.venv` interpreter (conda's py3.10 differs in the last place of four), the draft
 matches its render, and `paper_check` finds no unaccounted number in `paper/` (by its own measure it catches 42 % of
-single-digit changes). The paper states neither of the two things this audit found too strong.
+single-digit changes). The paper states neither of the two things this audit found too strong (phase 1b's half-space sentence; the findings
+page's "the attractive part does not").
 
 **The closed-form claims:** all 77 scripts in `tools/math_checks/` pass (two only when run as modules,
 `python -m tools.math_checks.<name>`, as their headers say or their imports need).

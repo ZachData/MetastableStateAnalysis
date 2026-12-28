@@ -1016,9 +1016,11 @@ RULE_13_WHY = """A design that freezes cites its `python -m tools.design_preflig
 review (LESSONS.md 6, 2026-12-17): each copied its predecessor's sections. A `design-*.md` that says "frozen" must
 mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks.
 
-One frozen on or after 2026-12-29 also carries a "Tried before the freeze:" line: what was run on a planted case and
-what it read, or "nothing" and why. Three controls and nulls of 12-28 (X22 X4's, X19t′'s sign rule, its permutation
-null) argued the preflight away, were never run on a planted case, and each failed on its first output (LESSONS.md 6)."""
+A design also says, on a "Tried before the freeze:" line, what was run on a planted case and what it read, or
+"nothing" and why: one line for a new design that says "frozen", and one for every heading or bold line saying "frozen"
+or "Amendment" beyond those in `tools/freeze_baseline.cfg` (the designs as of 2026-12-28; never add to that file).
+Three controls and nulls of 12-28 (X22 X4's, X19t′'s sign rule, its permutation null) argued the preflight away, were
+never run on a planted case, and each failed on its first output (LESSONS.md 6)."""
 
 #: frozen designs that name no preflight, as of 2026-12-17 (most predate the 2026-12-03 rule); only shrinks
 _PREFLIGHT_GRANDFATHERED = frozenset({
@@ -1064,21 +1066,38 @@ _PREFLIGHT_GRANDFATHERED = frozenset({
 })
 
 
-_TRIED_SINCE = "2026-12-29"
-#: "Frozen 2026-12-28", "(frozen and pushed 2026-12-29 ...": the date nearest after the word, on its line
-_FROZEN_ON = re.compile(r"\bfrozen\b[^\n]{0,40}?(20\d\d-\d\d-\d\d)", re.I)
+#: a heading or bold line that freezes something or amends it
+_FREEZE_MARK = re.compile(r"^\s*(?:#+|\*\*).*\b(?:frozen|amendment)\b", re.I | re.M)
+
+
+def freeze_baseline() -> dict:
+    """{design path: its freeze and amendment marks on 2026-12-28}; a design not listed is new."""
+    path = ROOT / "tools" / "freeze_baseline.cfg"
+    if not path.is_file():
+        return {}
+    rows = (line.split() for line in path.read_text(encoding="utf-8").splitlines() if line and line[0] != "#")
+    return {rel: int(n) for rel, n in rows}
+
+
+def untried_freezes(text: str, old: int | None) -> int:
+    """How many "Tried before the freeze:" lines ``text`` lacks; ``old`` is its baseline, None for a new design."""
+    marks = len(_FREEZE_MARK.findall(text))
+    need = max(marks, int(bool(re.search(r"frozen", text, re.I)))) if old is None else marks - old
+    return max(0, need - text.count("Tried before the freeze:"))
 
 
 def rule_design_preflight(lint: Linter) -> None:
+    base = freeze_baseline()
     for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
         rel = p.relative_to(ROOT).as_posix()
         if rel.split("/", 1)[0] in ("archive", "data") or rel in _PREFLIGHT_GRANDFATHERED:
             continue
         text = p.read_text(encoding="utf-8")
-        if max(_FROZEN_ON.findall(text), default="") >= _TRIED_SINCE and "Tried before the freeze:" not in text:
+        missing = untried_freezes(text, base.get(rel))
+        if missing:
             lint.error("design-preflight", p, 1,
-                       "a design frozen since 2026-12-29 has no \"Tried before the freeze:\" line: say what was run "
-                       "on a planted case and what it read, or \"nothing\" and why (LESSONS.md 6)")
+                       f"{missing} freeze or amendment with no \"Tried before the freeze:\" line: say what was run on "
+                       "a planted case and what it read, or \"nothing\" and why (LESSONS.md 6)")
         if re.search(r"frozen", text, re.I) and "design_preflight" not in text:
             lint.error("design-preflight", p, 1,
                        "a frozen design names no `tools.design_preflight` report and argues no omission "
