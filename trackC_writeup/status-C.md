@@ -755,6 +755,50 @@ on all ten seeds), not on the count. Nothing about steps 2–4, the window 8–6
 **For the plan** (`docs/PLAN_INIT_TRANSPORT.md`): this is its X3 (finite-width draws), **not** G1, which is about the
 recursion and its fluctuation; neither was used. A test with power would use the energy curve per layer, not the count.
 
+## X22 stage B on one page: the step-8 removal of the falls is in the output matrices' rank-one changes; trained seeds agree on stable ranks more than on norms (read 2026-12-28)
+
+The user's pick (12-28 05:23). `design-X22a.md` (the thread: 3 units, no training), `design-X22b.md` (B1, B2), each
+frozen and pushed before its output. Tier 1. Records `data/trackC/x22/{swap,x8}/`.
+
+**B1, X4 and X5** (`pythia-410m`, seeds 3, 8, 9; V = falls of E₁ counted over the 7 v1 prompts). Known before:
+V at steps 0 / 4 / 8 is 6/8/0, 5/5/0, 1/4/0. K1 and K2 pass on all three.
+
+| seed | X4: V of step 8 with the shared vector projected out / control | X4 word | X5: V with the rank-one and bias part (A) / the rest (B) / random (R) / both | X5 word |
+|---|---|---|---|---|
+| 3 (counted) | 1 / 1 | not hidden | 0 / 6 / 6 / 0 | the rank-one and bias part |
+| 8 (counted) | 2 / 5 | no reading: the control returns them | 0 / 4 / 5 / 0 | the rank-one and bias part |
+| 9 (beside; V₀ = 1) | 2 / 7 | no reading | 0 / 1 / 1 / 0 | the rank-one and bias part |
+| **overall** | | **mixed** | | **the rank-one and bias part** |
+
+- **The control of X4 was badly built (my error, `LESSONS.md` 1).** It adds, per token, a random vector as long as the
+  token's component along the shared direction. That component's share of the state grows with depth (0.02 to 0.41–0.45
+  at step 8, seeds 3 and 8), so the control perturbs deep layers more than shallow ones and **manufactures falls**.
+- The planted effect (the vector added at step 4) passed on all three, on seed 3 narrowly (V 8 → 7).
+- **Post hoc** (`x22_swap_beside`, `beside_split.json`; not counted): the writers' share of A alone gives V = 0, 0, 0
+  and the readers' 8, 5, 4. Within the writers, **the output matrices' rank-one changes alone give 0, 0, 0**; the bias
+  changes alone give 6, 5, 2 (step 0: 6, 5, 1). So the biases' shared vector, X4's object, is not what removes the
+  falls here. Which direction those rank-one changes write is not read.
+
+**B2, X8** (`pythia-410m`, seeds 0–9, step 0 and 143000; 172 numbers: per layer OV's E2, and the norm and stable rank
+of OV, QK, MLP, by the median head; the two embedding matrices). Known answer (permutations and per-head rotations)
+5.5e-15; planted effect 24/24; planted null 0.
+
+| invariant (24 layers) | shared | partly | not shared | not moved |
+|---|---|---|---|---|
+| MLP stable rank | 22 | 2 | 0 | 0 |
+| OV stable rank | 16 | 8 | 0 | 0 |
+| QK stable rank | 10 | 14 | 0 | 0 |
+| OV E2 | 5 | 2 | 12 | 5 |
+| OV, QK, MLP norms (72 numbers) | 0 | 60 | 12 | 0 |
+
+**Word: "mixed"** (share of the 167 moved numbers reading "shared": 0.33; "one destination" needs 0.75). Ten seeds end
+at much the same stable ranks and at norms that differ between seeds by a fifth or more of the distance moved. **Not
+said:** that norms' spread is more than what weight decay leaves of the init; that any invariant here bears on the falls.
+
+**Re-run:** `python -m trackC_writeup.x22_swap run`, then `x22_swap_read` (not `x22_swap read`: its write refuses word
+fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`. CPU; checkpoints in `data/hf` and
+`Mets_hdd_storage/x22_hub`.
+
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 
 Records of unit 2 (code `0b4cac7817e2`), no forward pass; rule and lean written and pushed first
@@ -3285,6 +3329,10 @@ at 1000 and are not rescored.
 
 **Parked → `docs/EXTENDED_STATE.md` X13.** The later transition-5 runs: compare with F and A0 at the same
 records (CPU). It could change which transition (f)'s attention/MLP split targets.
+**Read 2026-12-28** (`design-X13t5.md`, the user's pick; `python -m trackC_writeup.x13t5`,
+`data/trackC/x13t5/reading.json`): **"F⅒'s own"**. F and A0 violate at transition 5 on **0 of 7** prompts at every
+state 1000–4000 on all three τ; `Ft4` there reads 5, 5, 4, 4 at 2000, 3000, 3500, 4000. So the later run is not an
+ordinary pattern of a trained 70m state on this recipe. One run, one seed; what makes it is still not read.
 
 **Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8pd read --upto 4000` (CPU; needs the records and heads
 on disk; `records` rebuilds them from `mets_ckpt/c8pd/Ft4`, GPU).

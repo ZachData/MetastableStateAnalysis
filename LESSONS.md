@@ -3049,6 +3049,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   (near the edit's effect) and "restored" (near the control). The windows overlap when the effect is under twice the
   bar, the gate's own numbers were in that range, and the first branch won silently. Found before any arm was read
   (amendment 3). Rule: **a rule with several words is tested on a point inside every pair of its windows.**
+- 2026-12-28 (X22 X4, `design-X22b.md`): **a control whose size was matched to an edit that was not the same kind.**
+  X4 removes each token's component along one shared vector; its control *added* a random vector of that length. The
+  component's share of the state grows with depth (0.02 → 0.45), so the control shook deep layers more than shallow
+  ones and manufactured falls (seed 8: 5 against 2), which the rule then read as "no reading". Rule: **a removal's
+  control removes (project out a random direction of the same states), or its effect on the counted statistic is
+  shown at a state with a known answer before the freeze.**
 
 
 ## 7. Literature found after the construction was built
