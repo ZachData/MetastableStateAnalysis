@@ -160,3 +160,5 @@ checkpoints and PolyPythias seeds in `HF_HOME`; the Phase 1/2 sweep records; a f
 |---|---|
 | X1 | done (`MATH_TRAINING_SYMMETRY.md` §20.1) |
 | X3 at step 0 (12-27) | "as drawn", but the count cannot see a doubled output scale (`trackC_writeup/status-C.md` "X22 step 0"). G1 is not addressed (no recursion used). A test with power needs the per-layer energy curve against the draws' band, not the fall count (Parked: a new rule and unit) |
+| X4, X5 (12-28) | X4 "mixed" (its control was badly built); X5 "the rank-one and bias part" removes the step-8 falls; post hoc, the output matrices' rank-one changes alone do (`status-C.md` "X22 stage B") |
+| X8 (12-28) | "mixed": ten trained seeds agree on stable ranks more than on norms (same page) |

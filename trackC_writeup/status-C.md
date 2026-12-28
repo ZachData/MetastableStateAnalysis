@@ -165,7 +165,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `db7e79865f`
+- **Reviewed:** 2026-12-28 · body `b27b8ebf5f`
 <!-- /phase-card -->
 
 ## Units
@@ -801,6 +801,30 @@ said:** that norms' spread is more than what weight decay leaves of the init; th
 **Re-run:** `python -m trackC_writeup.x22_swap run`, then `x22_swap_read` (not `x22_swap read`: its write refuses word
 fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`. CPU; checkpoints in `data/hf` and
 `Mets_hdd_storage/x22_hub`.
+
+## The 12-28 audit on one page: four stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
+
+The user's pick (12-28 05:23, "Code and claim audit"). The results are rows of the page "What the project has
+established" (12-27). Each rebuild imports none of the producer's code (the prompt texts and the released weights are
+the only common inputs, unless said). Tier 1; it scores nothing. Records `data/trackC/audit1228/`.
+
+| row | rebuilt from | result |
+|---|---|---|
+| `P-A5`: the break at 256 or 512 on seeds 1–9 | the weights: own forward, E₁, fall count, date (`audit1228_a5.py`) | A5_PENDING |
+| the OV turn on three sizes, ten seeds each | the weight files at steps 0 and 1000, own head slicing and eigenvalue share (`audit1228_ov.py`, 60 cells) | **every head of every cell equal** to C10 U1's records (max gap 0) |
+| "at β = 1 the falls are falls of the mean" (1,224 falls, seeds 0–9, steps 128–1000) | the records' E₁ and cosine, own split (`audit1228_mean.py`) | **1,224 falls, ‖m‖² falls at 1,224, its term over half at 1,223**; same direction at ≥ 0.956 of transitions at every step; seed 1 step 512 rebuilt from weights to 9 × 10⁻⁸ |
+| each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
+
+**The readers the 160m result depends on** (`x19d160.read`, `x19d_subst.reading` / `read`, `x13f.formed`), read
+against `design-X19d.md`: **no defect found that could change a word.** Not fixed, because those files are frozen while
+the chain runs: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking that file's code
+hash (the chain writes it once; no effect on this run).
+
+**Not audited:** the causal rows (they need retraining or hour-scale edits), the order-of-events row, the warmup row,
+the cluster row, and anything the page's rows rest on beyond the numbers above (their designs and words).
+
+**Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
+(≈ 1 min), `_psi` (≈ 2 min). CPU.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 
