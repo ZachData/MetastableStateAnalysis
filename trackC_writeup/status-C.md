@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `7992c934bd`
+- **Reviewed:** 2026-12-28 · body `18560d95a5`
 <!-- /phase-card -->
 
 ## Units
@@ -1005,6 +1005,9 @@ E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' ow
 exactly from their records under the `.venv` interpreter (conda's py3.10 differs in the last place of four), the draft
 matches its render, and `paper_check` finds no unaccounted number in `paper/` (by its own measure it catches 42 % of
 single-digit changes). The paper states neither of the two things this audit found too strong.
+
+**The closed-form claims:** all 77 scripts in `tools/math_checks/` pass (two only when run as modules,
+`python -m tools.math_checks.<name>`, as their headers say or their imports need).
 
 **Not audited:** the early weight movement (needs retraining), the flips at steps 4000 and 143000 and the all-heads
 flip, the rest of the cluster row, and anything the page's rows rest on beyond the numbers above (their
