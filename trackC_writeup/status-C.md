@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `212d036f2a`
+- **Reviewed:** 2026-12-28 · body `3ddb691acb`
 <!-- /phase-card -->
 
 ## Units
@@ -864,7 +864,7 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 
 | row | rebuilt from | result |
 |---|---|---|
-| `P-A5`: the break at 256 or 512 on seeds 1–9 | the weights: own forward, E₁, fall count, date (`audit1228_a5.py`) | A5_PENDING |
+| `P-A5`: the break at 256 or 512 on seeds 1–9 | the weights: own forward, E₁, fall count, date (`audit1228_a5.py`) | **all 9 seeds' counts equal at all 18 steps**; dates 512 on seven and 256 on seeds 3 and 9, **K = 9 of 9** as adjudicated; E₁ within 3 × 10⁻⁶ of the records on every state |
 | the OV turn on three sizes, ten seeds each | the weight files at steps 0 and 1000, own head slicing and eigenvalue share (`audit1228_ov.py`, 60 cells) | **every head of every cell equal** to C10 U1's records (max gap 0) |
 | "at β = 1 the falls are falls of the mean" (1,224 falls, seeds 0–9, steps 128–1000) | the records' E₁ and cosine, own split (`audit1228_mean.py`) | **1,224 falls, ‖m‖² falls at 1,224, its term over half at 1,223**; same direction at ≥ 0.956 of transitions at every step; seed 1 step 512 rebuilt from weights to 9 × 10⁻⁸ |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
