@@ -1180,3 +1180,16 @@ superseded: `s3f-1212` (its two fixes are on main in a stronger form), `s4u2-121
 user's. Local, merged into main (24): `claude/{c10u3-1215,c5-m1-moments,c8-1208,c8-1208b,c8-1209,c8-1209b,c8-1209c,c8pd-1223,c8pp-1206,c8s1-1207,c8s2p-1207,carry-1214,decide-1217,next-1207,s3i-1220,s4u2-1211,spec-1220,stack-1206,x19-1216,x19c-1221,x19g2-1219,x19h2-1220,x19p-1217,x3g-1218}`;
 superseded, unmerged (3): `claude/{s3f-1212,s4u2-1210,x3g-design-proposed}`; local `main` is 322 behind (pull after the
 160m chain). Remote, merged: 21 of the same names, `x19d-1223` and `x19s-1227` among them. One old stash (`mutation-changepoint`, a `pyproject.toml` scope edit) is also yours.
+
+## Decided 2026-12-28 05:23 (the user's answers in session, one batch; their request: "continue on state for a minimum of 10hrs")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| The 160m chain, resumed 05:16: keep it running (≈ 3 GPU-days)? | "Keep it running (Recommended)" |
+| Which CPU units? (multi; done in the order listed) | "X22 init plan, A+B (Recommended), X19t follow-ups, X13 (d)-(g) leftovers, Code and claim audit" |
+| When they finish before the 10 h? | "Reviews, docs, pages (Recommended)" |
+
+The options as shown: X22 "your `docs/PLAN_INIT_TRANSPORT.md`: theory (the init's finite-width spread, invariants), then
+weight/activation reads (X3 with a test that has power, X4, X5, X8). 3 units, tier 1, no training." So X22 opens as a
+thread on stages A and B with the plan §7's budget; X7 (training), "what trains well" and registration stay the user's.
+No freeze delegation was asked this time: read as covering these units' own rules, written and pushed before output.
