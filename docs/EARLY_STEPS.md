@@ -245,3 +245,27 @@ two standard errors):
 |---|---|---|---|---|---|---|---|
 | d/L | 42.7 | 42.7 | 42.7 | 42.7 | 16 | 16 | 16 |
 | expected falls, seven prompts | 0.31 | 0.98 | 1.64 | 2.19 | 2.90 | 6.91 | 10.64 |
+
+### Version 3's predictions, read (2026-12-28; pushed first, commit `114f4270`)
+
+Two seeds per shape, 16 rows an update; the initial falls on 8 to 60 drawn weight sets per shape.
+
+| | (768, 24) | (512, 16) | (384, 24) |
+|---|---|---|---|
+| R1 shift norm in 0.8–1.25 | **fails** at checkpoints 10, 12 (0.79, 0.70); 0.86–0.92 to 8 | passes (0.85–0.91) | passes (0.85–0.96) |
+| R2 cos within 0.08 | passes | passes | passes |
+| R3 cos rises | passes (.550 → .668) | passes (.546 → .620) | passes (.524 → .636) |
+| R4 falls gone by 8, half-point within 1 | passes (4 against 3) | passes (5, 5) | passes (5, 5) |
+| R5 per-block RMSE ratio ≤ 0.5 at 6, 8 | passes (.39, .29) | **fails** (.64, .44) | **fails** (.77, .55) |
+
+R6, initial falls, seven prompts, measured ± standard error against predicted: 0.33 ± 0.09 (0.31), 1.07 ± 0.26
+(0.98), 1.30 ± 0.29 (1.64), 2.75 ± 0.75 (2.19), 2.28 ± 0.34 (2.90), 6.17 ± 0.53 (6.91), 10.70 ± 0.99 (10.64):
+**passes on all seven shapes.**
+
+Version 3 runs about 10 % high in shift norm early and, at the largest shape, 30 % high by checkpoint 12: saturation
+is under-described there. Its fall counts in training are roughly right (half-points within one checkpoint); its
+per-block forecast is not reliable at small widths.
+
+**Observed, post hoc.** Half the initial falls are gone when the shift at the last block reaches 0.22–0.55 of the
+stream's size (six shapes with falls), under the estimate of 0.6. Across all eight shapes the mean-removed E₁ changes
+by at most 2.1 × 10⁻³ while the raw E₁ changes by 0.02 to 0.54.
