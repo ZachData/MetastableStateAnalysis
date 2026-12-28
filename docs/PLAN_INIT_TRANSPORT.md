@@ -46,8 +46,9 @@ layers, which prompts, how large); **X0b**, what do the updates between checkpoi
 
 ### 2.2 The hemisphere as the candidate property (2026-12-27)
 
-**Measured.** No antipodal split: every layer of every run sits in one open half-space (410m, 27 checkpoints × 9
-prompts, top 64 PCs, no null; `p1b_hemisphere/status-1b.md`). At 143000 the margin is 0.13–0.17 at layer 0 and
+**Measured.** No antipodal split: every layer after the embedding sits in one open half-space (410m, 27 checkpoints × 9
+prompts, top 64 PCs, no null), and the embedding from step 1000; at steps 0–512 it fails at 64 PCs in 54 layer-states
+and was passed only in full d, where that is free (`p1b_hemisphere/status-1b.md`). At 143000 the margin is 0.13–0.17 at layer 0 and
 0.31–0.41 at the last (`PROJECT.md`, `claims/audits/p1c_e_hemisphere.json`).
 
 **The yes/no is free when tokens N ≤ width d** (in general position), so only the margin carries information. For N

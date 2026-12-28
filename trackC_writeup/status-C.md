@@ -106,10 +106,10 @@
   - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
-  - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's repulsive last-layer heads costs 0.02–0.04 nats
-    on real text, less than as many earlier heads; on a word-pair chain every head can be removed at no cost and the
-    layer still turns; an informative bag of words prevents the repulsive bulk (thin between p 0.5 and 0.75); what
-    the heads write about attended tokens: refused on real text (the amended planted null failed)
+  - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's turned last-layer attention costs 0.02–0.04
+    nats on real text, less than as many earlier heads; on a word-pair chain every head can be removed at step 768 at no
+    cost and the layer still turns; in data without word order an informative bag prevents the repulsive bulk (thin
+    between p 0.5 and 0.75); what the heads write about attended tokens: refused on real text (the planted null failed)
     (`status-C.md` "X19t′ on one page")
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `6bdf24b144`
+- **Reviewed:** 2026-12-28 · body `b547fbd1fb`
 <!-- /phase-card -->
 
 ## Units
@@ -808,7 +808,7 @@ step-0 falls are a finite-width effect; in the limit the recursion's E₁ rises 
 (`tools/math_checks/x22_perm.py`: permuted training matches to 4.8 × 10⁻¹³; a per-head V/O rotation, which leaves the
 function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in the literature (`lit-X22.md`).
 
-## X19t′ on one page: the toy's late repulsive heads matter less for the loss than earlier heads, and they form where attention is useless; an informative bag prevents the repulsive bulk (read 2026-12-28)
+## X19t′ on one page: the toy's turned last layer costs little to remove on real text, and can turn where attention ends up useless; without word order an informative bag prevents the repulsive bulk (read 2026-12-28)
 
 The user's pick (12-28 05:23, "X19t follow-ups"), a second and third unit of the X19 thread (budget 2). Design
 `design-X19t2.md` (frozen before any output), with two amendments: before any ablation output (`/challenge-pr` on
@@ -827,10 +827,12 @@ retrained `H8` and `BIG` runs reproduce X19t's cores to 2 × 10⁻⁶.
 | word | **"no more than other heads"** | **refused** (the positive control failed) |
 
 - On `H8` the R heads are **not nothing** (all four above 0.01 nats) but each set costs less than a typical set of
-  earlier heads; no single R head costs more than 0.009.
+  earlier heads; no single R head costs more than 0.009. **This compares the last layer with earlier layers**, not
+  repulsive heads with others (R is 7–8 of the layer's 8).
 - On `BIG` attention contributes nothing to the loss: with every head at its mean the loss does not rise. **The last
-  layer still turns repulsive there (E2 0.07–0.15).** Found, outside the words: in this toy the repulsive turn does
-  not need the heads to be of any use.
+  layer still turns repulsive there (E2 0.07–0.15).** Found, outside the words: it can turn where attention is
+  useless **at step 768**. That says nothing about use while it formed (Parked (i)), and on `H8` it turns where
+  attention is worth 1.15 nats.
 
 **Unit 1, T2: what R writes about the tokens it attends to** (direct path only; the amended rule, `x19t2_t2`):
 
@@ -842,14 +844,18 @@ retrained `H8` and `BIG` runs reproduce X19t's cores to 2 × 10⁻⁶.
 | planted random-identity write reads "neither" | **0 of 4** | 3 of 4 |
 | word | **refused** (the planted null fails) | **"no specific direct effect"** |
 
+- **`BIG`'s word rests on size alone** (post hoc): its scores are 0.0000–0.010, within 10⁻⁴ of their null, so the
+  per-run "copies" / "suppresses" labels mean nothing, and the flaw below belongs to the statistic, not to one arm.
 - **On `H8` my amended null was not a null** (`LESSONS.md` 6): a write unrelated to the attended token also reads
   outside it, so attention there goes with token identity in a way the permutation breaks. The observed scores are
   positive on all four; post hoc, no word. The frozen rule (sign only, superseded before output for having no size
   floor) would have said "copies it" on both arms.
 
-**Beside** (not counted): on the `MIX25` runs, whose last layer is not repulsive, removing as many of its heads costs
-−0.00001 to +0.00003 nats against 0.0007–0.002 for random earlier sets. So a last layer that did not turn carries
-nothing, while `H8`'s turned one carries 0.02–0.04; different data, so not a controlled contrast.
+**Beside** (not counted): on the `MIX25` runs, removing as many last-layer heads costs −0.00001 to +0.00003 nats
+against 0.0007–0.002 for random earlier sets. **It is not a not-turned control** (`/challenge-pr` on #496, third
+round): `MIX25`'s raw E2 is 0.91–0.98 only through one large positive eigenvalue per head; without it the layer reads
+0.04–0.09, as repulsive as `H8` or more (0.08–0.16). And that run barely uses attention anywhere. No contrast is read
+from it.
 
 **Unit 2: does an informative bag prevent the repulsive bulk?** Each token drawn with probability p from its natural
 window's own tokens, else unigram. Last layer's median-head E2 **without each head's largest eigenvalue**, medians
