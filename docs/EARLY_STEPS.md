@@ -1,0 +1,72 @@
+# Training steps 0–8: what the first updates do to the energy (2026-12-28)
+
+Theory and simulation for `docs/BRIEF_EARLY_STEPS.md`. Tier 1, nothing registered, no released checkpoint read.
+**Exit condition:** P1–P6 below read, each claim labelled, the hand-off script written. **Budget: one unit.**
+
+## 1. Setting
+
+| Symbol | Meaning |
+|---|---|
+| d, L | width, depth; x_t^l the stream of token t at state l |
+| η̂, W | peak rate 10⁻³, warmup 1430; update i has rate η̂ i / W |
+| τ_k | summed rate at checkpoint k = η̂ k(k−1) / 2W |
+| u | unigram frequencies; V vocabulary |
+
+## 2. Derivation
+
+**D1. The update is a sign step** (prior: `MATH_TRAINING_SYMMETRY.md` §9.2–9.3). W_k ≈ W_0 + τ_k s, s ∈ {±1}.
+For a writer matrix (attention-out, MLP-out) s is rank one: s_δ ⊗ sign(ā), with s_δ the sign of the mean descent
+signal and ā the mean input.
+
+**D2. The shift of the stream** (derived; ā's size uses a Gaussian approximation). A writer moves every token's
+stream by τ (sign(ā)·a_t) s_δ. Its mean has norm τ √d ‖ā‖₁. Summed over block l's two writers:
+K_l = √d (‖ā‖₁ + ‖ḡ‖₁), with ‖ā‖₁ = d √(2/π) √(0.4 ρ_l) (head outputs, ρ_l the mean cosine in the stream) and
+‖ḡ‖₁ = 4d E|ḡ_j| (mean GeLU activations). K_l ∝ d^{3/2}. Biases add √d, about 10⁻³ of it.
+
+**D3. Why the writers dominate** (derived). A reader's update moves a pre-activation by τ‖z̄‖₁ ≈ τ d √ρ against a
+spread of 0.63: a relative change of order τd. The writers' relative change is a = τ|ΣK|/|x|, of order τ d L^{3/2}.
+The ratio is L^{3/2}, about 100 at L = 24.
+
+**D4. The direction across blocks** (gradient independence). The descent signal at the top is
+s_top = sign centre(W_Uᵀ(u − 1/V)). Going down, each block's Jacobian adds independent noise of relative size
+χ_m = (8/5 + 32/5 E[gelu′²]) d / (L² |x_m|²), so corr(δ_l, δ_top) = Π_{m>l} (1+χ_m)^{-1/2} and the two signs
+agree with probability 1 − arccos(corr)/π. The shift at state l is D_l = Σ_{m<l} K_m s_m, with
+s_m·s_m' / d = (2/π) arcsin(corr ratio).
+
+**D5. A shared shift and the energy** (exact for a shift orthogonal to all states of equal norm r, a = |D|/r):
+cos′ = (cos + a²)/(1 + a²). Every cosine moves toward 1 by the same fraction, and a cosine's fluctuation shrinks by
+1/(1 + a²). So with μ_l, σ_l the finite-width mean and spread of block l's change at init (X22 stage A):
+
+**ΔE_l(k) ≈ (ΔE_l(0) − μ_l) / (1 + a²_{l+1}(k)) + μ_l + push_l(k)**
+
+where push_l is the change in the energy rise caused by a shift that grows with depth. A fall disappears when the
+shrunk fluctuation can no longer beat μ_l + push_l.
+
+**D6. Scaling** (derived from D2 and the init recursion). |x_L|² ∝ d/L and |D_L| ∝ τ L d^{3/2}, so
+a_L = c τ d L^{3/2}. The step at which a reaches a given value is k* = √(2W a / (c η̂ d L^{3/2})).
+
+## 3. Predictions, written before any training run
+
+From `python -m tools.early_steps_theory freeze <file>` on the simulator's seven synthetic prompts (Zipf 1.0).
+
+| | 70m | 160m | 410m |
+|---|---|---|---|
+| expected falls at checkpoints 0 / 4 / 6 / 8 | .029 / .029 / .028 / .026 | .33 / .31 / .23 / .09 | 2.19 / 1.23 / .04 / .00 |
+| shift norm at state L−1, checkpoints 4 / 8 | .158 / .739 | .70 / 3.26 | 2.41 / 11.25 |
+| cos(shift, s_top) at state L−1 | .66 | .69 | .70 |
+
+| | Prediction | Passes if |
+|---|---|---|
+| P1 | the measured mean shift is τD | within a factor 1.5 at states L/2 and L−1, checkpoints 4, 6, 8 |
+| P2 | its direction | cos(shift, s_top) at state L−1 within 0.15 of the table, checkpoints 2–8 |
+| P3 | writer-bias sign against s_top at checkpoint 2 matches D4 | within 0.08, first and last block |
+| P4 | falls at 410m-size, seven prompts, mean of 3 seeds | ≤ 0.5 at checkpoint 8, and checkpoint 4 ≥ 0.3 × checkpoint 0 |
+| P5 | D5 forecasts each block's ΔE from its step-0 value | RMSE at checkpoints 4, 6, 8 at most half that of "no change" |
+| P6 | writers frozen keeps the falls; writers only removes them; SGD changes nothing | frozen: within 1 fall of checkpoint 0 at 8; only: ≤ 0.5 at 8; SGD: E₁ within 10⁻³ relative, same count |
+
+Post hoc, not a test: D4 gives sign agreement 0.563 (410m) and 0.630 (70m) for block 0's writer bias; the released
+checkpoints had 0.508 and 0.621 (`MATH_TRAINING_SYMMETRY.md` §9.3, measured before this derivation).
+
+## 4. Results
+
+Not yet run.
