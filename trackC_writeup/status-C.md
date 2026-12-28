@@ -163,7 +163,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `2b73856ff6`
+- **Reviewed:** 2026-12-27 · body `07311498fd`
 <!-- /phase-card -->
 
 ## Units
@@ -731,10 +731,13 @@ longer horizons with weight decay large enough to act.
 `design-X22.md` (frozen and pushed before any draw). Tier 1. `pythia-410m`, the 7 v1 prompts, V = falls of E₁ by more
 than 10⁻³, summed over prompts. Record `data/trackC/x22/step0/reading.json` (375ad78e4e28, code 923ab2db5627).
 Re-run: `python -m trackC_writeup.x22_step0 gate`, `draws` (≈ 75 min on 5 threads), `read`.
+The reading below is the first run's (gated on seed 1). After PR #496's review the gates were re-run on all ten seeds
+and passed; the same seeded draws under the new fingerprint were **stopped at 71 of 220** (the user's, 12-27 21:06), so
+`read` refuses until `draws` finishes.
 
 | | |
 |---|---|
-| Gates | the NumPy forward on seed 1's real step-0 weights matches every record E₁ to 3 × 10⁻⁸; the weights' scales are the init law's to 0.03 %, biases 0 |
+| Gates | the NumPy forward on each of the ten seeds' real step-0 weights matches every record E₁ to 4 × 10⁻⁸; the weights' scales are the init law's within 0.12 %, biases 0 (`gate.json`, re-run on all ten) |
 | Real seeds 0–9, V | 0, 2, 0, 6, 0, 2, 0, 0, 5, 1 (mean 1.6) |
 | 200 drawn weight sets | mean 1.78, median 1, largest 14, 40 % with none |
 | Reading | **as drawn** (mean rank 0.47; no seed above the draws' largest) |
@@ -743,12 +746,11 @@ Re-run: `python -m trackC_writeup.x22_step0 gate`, `draws` (≈ 75 min on 5 thre
 | The rule's own false alarm | 7 % of sets of 10 draws read otherwise |
 | Falls by layer (unscored) | real and drawn both only from layer 10 on (real from 14), most at 16–24; largest relative drop 0.6 % real, 1.0 % drawn |
 
-**What it says.** The seeds' step-0 falls are within what the init law produces on these prompts; which seeds fall is
-the luck of the weight draw (seed 3's six falls are one layer, 22, repeated across prompts). **What it does not say:**
-that the law is the only thing that would give these counts. V is a count of rare, small drops, correlated across
-prompts within one weight set, so it barely moves when the output scale doubles. The gates (scales, forward) carry
-the weight of "the checkpoints are draws of the law"; the count adds only that nothing is grossly off. Nothing about
-steps 2–4, the window 8–64 or the plan's H-T.
+**What it says.** The seeds' step-0 fall counts are compatible with what the init law produces on these prompts. **What
+it does not say:** that the law is the only thing that would give these counts. V is a count of rare, small drops,
+correlated across prompts within one weight set (seed 3's six falls are one layer, 22, on six prompts), so it barely
+moves when the output scale doubles. That the checkpoints are draws of the law rests on the gates (scales and forward,
+on all ten seeds), not on the count. Nothing about steps 2–4, the window 8–64 or the plan's H-T.
 
 **For the plan** (`docs/PLAN_INIT_TRANSPORT.md`): this is its X3 (finite-width draws), **not** G1, which is about the
 recursion and its fluctuation; neither was used. A test with power would use the energy curve per layer, not the count.
