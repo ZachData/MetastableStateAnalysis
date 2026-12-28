@@ -80,6 +80,7 @@
   - **C8′ (f), the previous-token date, closed 2026-12-24** (Claude's design on the user's pick; `design-X13f.md`, 1 unit; tier 1, description): on F and B_P the previous-token head forms for good **after** the transient's window (256 against (32, 48]; 512 against (264, 280]), so F's onset is not that head forming; on B_P a block-5 head crosses the bar at 268, inside the window, and falls back; the control B_K forms one by 384 — `trackC_writeup/status-C.md` "C8′ (f) on one page"
   - **C8′ (e), the log rule re-gated, closed 2026-12-24** (the user's pick; `design-X13e.md`, 1 unit; tier 1, description): with a trend-relative baseline the gate passes and the read is **"silent"**: no loss rise or grad spike in any with-transient window, so the training log alone does not mark these onsets at a detectable size — `trackC_writeup/status-C.md` "C8′ (e) on one page"
   - **C8′ (f), the neurons' token/context split, closed 2026-12-24** (the user's pick; `design-X13fn.md`, 1 unit; tier 1, description): on B_P, 8 updates into the fresh optimiser and at its window's start, blocks 3–5's MLP input is nearly one vector at every position (a shared vector grows before LayerNorm; the unigram collapse again); the token's share of the small remainder reads 0.92 (controls 0.60); F, from the init, shows nothing like it at its window — `trackC_writeup/status-C.md` "C8′ (f) on one page, what fixes blocks 3–5's neurons"
+  - **X19t, a toy for the OV turn** (2026-12-27, `design-X19t.md`; tier 1): a 4-layer toy's **last** layer turns repulsive on 4 of 4 unseen seeds (E2 0.04–0.07), also without momentum, without weight decay, and on bigram-chain data; on independent tokens it goes attractive (0.95–0.98); on shuffled windows those heads barely train. The toy does not reproduce Pythia's all-layer turn.
   - **X22 at step 0** (2026-12-27, `design-X22.md`; tier 1): the seeds' step-0 fall counts are "as drawn" from the init law (mean rank 0.47 in 200 drawn weight sets), but the planted effect (output σ doubled) reads "as drawn" too, so the count is too coarse to carry much; the forward matches real weights to 3 × 10⁻⁸.
   - **X13w, B_P's shared vector, closed 2026-12-27** (the user's pick; `design-X13w.md`, 1 unit; tier 1, description): it is written by the components that write the control's small one (MLPs 1 and 2, attention 1 and 2), their mean outputs 170–480 × the control's in squared norm at update 264; the energy break comes at 280, after that collapse has mostly cleared, and removing the writers' remaining mean there does not remove it (at 280 it moves earlier) — `trackC_writeup/status-C.md` "X13w on one page"
   - **X19g‴ closed 2026-12-19** (the user's 15:46 pick; lifts C5's stop for this unit; `design-X19g3.md`, 1 unit; tier 1, causal): a first-member copy of `L7H8`'s output leaves the same-id parting where it was (R ≤ 0.006 at 2000–8000; layer 7 0.06–0.09, led by `L7H2`): **"not `L7H8`'s"** — `trackC_writeup/status-C.md` "X19g‴ on one page"
@@ -162,7 +163,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `24ca68b26e`
+- **Reviewed:** 2026-12-27 · body `efae5d0a1a`
 <!-- /phase-card -->
 
 ## Units
@@ -662,6 +663,46 @@ the parting at ≤ 1000) are left out. (b) Displacement: a rate is not a moved p
 
 **Re-run.** `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 python -m trackC_writeup.x21e run`
 then `… read` (GPU, ≈ 1 min); beside: `python -m trackC_writeup.x21e_beside` (≈ 1 min). **Parked:** none.
+
+## X19t on one page: the toy's late repulsive heads need no momentum and form from word-pair statistics alone (read 2026-12-27)
+
+`design-X19t.md` (frozen and pushed before any scored run; the user's pick "Toy for the OV turn"). Tier 1.
+GPT-NeoX, 4 layers, d 128, 8 heads, 768 steps on Pile tokens, seeds 1–4 an arm. Record
+`data/trackC/x19t/arms/reading.json` (b130bc33fdc4, run code 2ac70010169d). Re-run:
+`python -m trackC_writeup.x19t prep`, `arms` (≈ 4 h on 8 CPU threads), `read`.
+
+| arm | changes | last layer's E2 at 768, four seeds | word | layers 0–3, median | held loss |
+|---|---|---|---|---|---|
+| `H8` | nothing | 0.07 0.04 0.04 0.05 | **kept** (gate passes) | 0.72 0.82 0.41 0.05 | 5.04 |
+| `B0` | no momentum | 0.04 0.03 0.03 0.04 | **kept** | 0.77 0.79 0.28 0.04 | 5.17 |
+| `WD0` | no weight decay | 0.07 0.04 0.04 0.06 | **kept** | 0.72 0.82 0.42 0.05 | 5.04 |
+| `BIG` | a bigram chain | 0.10 0.09 0.15 0.07 | **kept** | 0.67 0.27 0.13 0.10 | 5.60 |
+| `IID` | independent tokens | 0.98 0.95 0.97 0.96 | **gone** (heads grew 6–10 ×; `H8` 2.2 ×) | 0.46 0.26 0.90 0.97 | 6.97 |
+| `SHUF` | windows shuffled | 0.47 0.45 0.58 0.50 | **gone, heads idle** (1.1 ×) | 0.88 0.97 0.82 0.49 | 6.27 |
+
+E2 is the attractive share of a head's V·O (½ at init, 0 fully repulsive). The planted checks pass.
+
+**What it says (this toy only).**
+- The late repulsive layer is reproducible: four unseen seeds read 0.04–0.07 where the pilot read 0.06.
+- Neither Adam's momentum (β₁ = 0) nor weight decay is needed. Weight decay at 0.01 removes under 1 % of a weight
+  in 768 steps, so `WD0` says little: it is `H8` to two decimals.
+- Word-pair statistics suffice (`BIG`): no structure beyond the current token has to predict the next.
+- With independent tokens the last layer goes the other way, to fully attractive, with busy heads. Its layer 1
+  still reads 0.26, so repulsive heads are not absent without context; the *late* ones are.
+- `SHUF` says nothing about the sign: the last layer barely trained. So the frozen pair "`IID` gone, `SHUF` kept"
+  (McDougall et al.'s copying theory) is **not** met, and not contradicted either.
+
+**Beside, and against the obvious label.** The direct-path copy score of the last-layer heads is small and of
+either sign (per head −0.24 to 0.35 in z units, arm medians 0.02–0.14, never clearly negative): with untied
+embeddings a repulsive V·O is not shown to lower the token the head reads. These are not shown to be copy
+suppression heads.
+
+**Not established.** Anything about Pythia: its turn is in every layer, the middle deepest; the toy's early layers
+turn attractive in most arms. What the late heads do for the loss (no ablation). Why `BIG` gives it and `IID` does
+not: the chain has both a predictive current token and repeated tokens, and nothing here separates them.
+
+**Parked.** An ablation of the toy's last layer in `H8` and `BIG` (what the repulsive heads are for). The sign at
+longer horizons with weight decay large enough to act.
 
 ## X22 step 0 on one page: the released step-0 checkpoints fall as drawn weights do, by a count too coarse to say much (read 2026-12-27)
 
