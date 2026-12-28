@@ -46,8 +46,10 @@ layers, which prompts, how large); **X0b**, what do the updates between checkpoi
 
 ### 2.2 The hemisphere as the candidate property (2026-12-27)
 
-**Measured.** No antipodal split: every layer of every run sits in one open half-space (410m, 27 checkpoints × 9
-prompts, top 64 PCs, no null; `p1b_hemisphere/status-1b.md`). At 143000 the margin is 0.13–0.17 at layer 0 and
+**Measured** (corrected 2026-12-28). No antipodal split. Every layer after the embedding sits in one open half-space
+at every step, and the embedding from step 1000 (410m, 27 checkpoints × 9 prompts, top 64 PCs, no null). At steps
+0–512 the embedding layer fails that test in 54 layer-states and was passed only by a full-width re-run that cannot
+fail (`p1b_hemisphere/status-1b.md`). At 143000 the margin is 0.13–0.17 at layer 0 and
 0.31–0.41 at the last (`PROJECT.md`, `claims/audits/p1c_e_hemisphere.json`).
 
 **The yes/no is free when tokens N ≤ width d** (in general position), so only the margin carries information. For N
@@ -164,3 +166,5 @@ checkpoints and PolyPythias seeds in `HF_HOME`; the Phase 1/2 sweep records; a f
 | G2 (12-28) | permutation invariance checked; per-basis spectra as the description (same page) |
 | X4, X5 (12-28) | X4 "mixed" (its control was badly built); X5 "the rank-one and bias part" removes the step-8 falls; post hoc, the output matrices' rank-one changes alone do (`status-C.md` "X22 stage B") |
 | X8 (12-28) | "mixed": seeds move stable ranks in a common direction more than norms. **The reading against fired:** 0 of 172 numbers is tighter across trained seeds than across inits (same page) |
+
+Next, theory only (steps 0–8): `docs/BRIEF_EARLY_STEPS.md`.
