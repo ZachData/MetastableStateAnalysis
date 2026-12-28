@@ -14,7 +14,8 @@ from trackC_writeup import x22_spread as xs
 
 VAR = ie.VAR_PRE
 PEAK_LR, WARMUP = 1e-3, 1430
-SHAPES = {"70m": (512, 6), "160m": (768, 12), "410m": (1024, 24)}
+SHAPES = {"70m": (512, 6), "160m": (768, 12), "410m": (1024, 24),
+          "w768L18": (768, 18), "w1024L8": (1024, 8)}      # the last two: unrun when version 2 was written
 TOL = 1e-3
 
 
@@ -65,10 +66,15 @@ def forward_side(d: int, L: int, Gs):
     return out
 
 
-def backward_overlap(d: int, L: int, Gs):
+def norm2(G, mean: bool) -> float:
+    """|x|^2: version 1 took token 0, which attends only to itself and is the largest; version 2 the mean."""
+    return float(np.mean(np.diag(G))) if mean else float(G[0, 0])
+
+
+def backward_overlap(d: int, L: int, Gs, mean=False):
     """corr(delta_l, delta_top) under gradient independence: prod_{m >= l} (1 + chi_m)^(-1/2)."""
     Egp = mean_gprime_sq()
-    chi = [(8 / 5 + 32 / 5 * Egp) * d / (L * L * Gs[m][0, 0]) for m in range(L)]
+    chi = [(8 / 5 + 32 / 5 * Egp) * d / (L * L * norm2(Gs[m], mean)) for m in range(L)]
     return np.array([np.prod([1 / np.sqrt(1 + chi[m]) for m in range(l + 1, L)]) for l in range(L)]), np.array(chi)
 
 
@@ -82,12 +88,32 @@ def shift_norms(fwd, ov):
     return np.array([np.sqrt(Q[:l, :l].sum()) for l in range(L + 1)])
 
 
-def energy_path(d: int, L: int, Gs, D, t: float):
+def transported(fwd, ov):
+    """D4' (version 2, after the first runs): |D_l| and cos(D_l, s_top) with the forward Jacobians.
+
+    A writer's shift s_m = sign(delta_{m+1}) travels forward through the Jacobians its sign was read back
+    through. By adjointness its component along delta_l is exactly |delta_{m+1}| / |delta_l| = ov_l / ov_m times
+    what it was; the rest of the sign vector is taken to travel as a random direction (same growth)."""
+    K = np.array([f["K"] for f in fwd])
+    lo, hi = np.minimum.outer(ov, ov), np.maximum.outer(ov, ov)
+    r = np.clip(lo / hi, -1, 1)
+    D, cos = [0.0], [0.0]
+    for l in range(1, len(fwd) + 1):
+        g = ov[l - 1] / ov[:l]                       # forward growth from block m's output to state l
+        par = np.sqrt(2 / np.pi) * float((K[:l] * g).sum())
+        w = K[:l] * g
+        perp2 = float(w @ ((2 / np.pi) * (np.arcsin(r[:l, :l]) - r[:l, :l])) @ w)
+        D.append(float(np.sqrt(par * par + perp2)))
+        cos.append(float(par * np.sqrt(2 / np.pi) * ov[l - 1] / D[-1]))
+    return np.array(D), np.array(cos)
+
+
+def energy_path(d: int, L: int, Gs, D, t: float, mean=False):
     """E1 per state after a common shift of norm t * D_l: cos -> cos + (1 - cos) a^2 / (1 + a^2)."""
     E = []
     for l in range(L + 1):
         C = ie.normalise(Gs[l])
-        a2 = (t * D[l]) ** 2 / Gs[l][0, 0]
+        a2 = (t * D[l]) ** 2 / norm2(Gs[l], mean)
         C2 = C + (1 - C) * a2 / (1 + a2)
         E.append(float(np.exp(C2).sum() / (2 * C2.size)))
     return np.array(E)
@@ -109,26 +135,29 @@ def predicted_cos(fwd, ov, D):
     return np.array([float((K[:l] * c[:l]).sum() / D[l]) if l else 0.0 for l in range(len(fwd) + 1)])
 
 
-def predict(d: int, L: int, checkpoints=(0, 2, 3, 4, 5, 6, 8, 16), n=64, ids=None):
+def predict(d: int, L: int, checkpoints=(0, 2, 3, 4, 5, 6, 8, 16), n=64, ids=None, propagate=False):
     ids = tokens(n) if ids is None else ids
     Gs = recursion(d, L, ids)
     fwd = forward_side(d, L, Gs)
-    ov, chi = backward_overlap(d, L, Gs)
+    ov, chi = backward_overlap(d, L, Gs, propagate)
     D = shift_norms(fwd, ov)
+    cos = predicted_cos(fwd, ov, D)
+    if propagate:
+        D, cos = transported(fwd, ov)
     ns = noise(d, L, Gs)
-    E0 = energy_path(d, L, Gs, D, 0.0)
+    E0 = energy_path(d, L, Gs, D, 0.0, propagate)
     rows = {}
     for c in checkpoints:
         t = tau(c)
-        E = energy_path(d, L, Gs, D, t)
+        E = energy_path(d, L, Gs, D, t, propagate)
         push = np.diff(E) - np.diff(E0)
         # a common shift also multiplies a cosine's fluctuation by 1 - w = 1 / (1 + a^2)
-        keep = np.array([1 / (1 + (t * D[l + 1]) ** 2 / Gs[l + 1][0, 0]) for l in range(L)])
+        keep = np.array([1 / (1 + (t * D[l + 1]) ** 2 / norm2(Gs[l + 1], propagate)) for l in range(L)])
         ev = sum(xs.phi((-TOL * E[l] - ns[l][0] - push[l]) / (ns[l][1] * keep[l])) for l in range(L))
         rows[c] = {"tau": t, "exp_falls": float(ev), "push": push, "keep": keep, "mu": np.array([x[0] for x in ns]),
-                   "shift_over_stream": [float(t * D[l] / np.sqrt(Gs[l][0, 0])) for l in range(L + 1)]}
-    return {"fwd": fwd, "overlap": ov, "chi": chi, "noise": ns, "rows": rows, "D": D, "cos_top": predicted_cos(fwd, ov, D),
-            "G_diag": np.array([G[0, 0] for G in Gs])}
+                   "shift_over_stream": [float(t * D[l] / np.sqrt(norm2(Gs[l], propagate))) for l in range(L + 1)]}
+    return {"fwd": fwd, "overlap": ov, "chi": chi, "noise": ns, "rows": rows, "D": D, "cos_top": cos,
+            "G_diag": np.array([norm2(G, propagate) for G in Gs])}
 
 
 def freeze(path):

@@ -67,6 +67,47 @@ From `python -m tools.early_steps_theory freeze <file>` on the simulator's seven
 Post hoc, not a test: D4 gives sign agreement 0.563 (410m) and 0.630 (70m) for block 0's writer bias; the released
 checkpoints had 0.508 and 0.621 (`MATH_TRAINING_SYMMETRY.md` §9.3, measured before this derivation).
 
-## 4. Results
+## 4. Version 1 against the simulations (read 2026-12-28)
 
-Not yet run.
+Three seeds per size, 24 training rows of 128 tokens an update (16 rows and gradient checkpointing at 410m-size, for
+memory). The simulator's forward pass matches `trackC_writeup.x22_step0.states` on the same weights to 1.2 × 10⁻⁶.
+
+| | Verdict | Measured |
+|---|---|---|
+| P1 shift norm | **fails** | 1.5 to 2.8 × the prediction |
+| P2 direction | **fails** at 410m (checkpoints 2, 4) and, marginally, 160m; passes 70m | 410m .53–.59 against .70 |
+| P3 bias signs | passes | 410m block 0 .564 (.563), last .959 (1.0) |
+| P4 falls, 410m | **fails** its checkpoint-4 bar | 4.0, 4.0, 4.0, 3.3, 0.67, 0.33, 0, 0, 0 at checkpoints 0–8: gone sooner than predicted |
+| P5 per-block forecast | **fails** | RMSE ratio .89, .76, .66 at 410m, checkpoints 4, 6, 8 |
+| P6 arms (410m, seed 0) | writers only and SGD pass; frozen writers **fails** by one | falls at 0 / 4 / 8: full 5/2/0; writers only 5/2/0; writers frozen 5/6/7; SGD 5/5/5 |
+
+**Not predicted, observed.** The energy of the mean-removed states is nearly untouched: to checkpoint 8 it changes by
+at most 1.5 × 10⁻³ relative (410m, seed 0) while the raw E₁ changes by 0.40, and its fall count is the same at every
+checkpoint on all three sizes. In the simulation the falls go because every token moves by nearly the same vector;
+the tokens' arrangement about their mean does not change.
+
+## 5. Version 2 (post hoc on §4's runs; its test is on shapes not yet run)
+
+Two errors in version 1, both found by measuring the initial network:
+
+1. **State norms.** It used token 0's norm, which attends only to itself and is the largest (measured stream |x|²
+   was 0.63–0.73 of it). Version 2 uses the token mean.
+2. **Forward transport (the missing term).** A shift made at block m passes through the later blocks' initial
+   Jacobians. Its direction, sign(δ_{m+1}), was read off a signal that came back through those same Jacobians, so by
+   adjointness ⟨M s_m, δ_l⟩ = ⟨s_m, δ_{m+1}⟩ with M the product of (I + J). Its component along δ_l therefore grows by
+   |δ_{m+1}|/|δ_l| instead of being diluted. **This identity is exact**; the growth ratio ov_l/ov_m uses D4. At 410m
+   it raises the predicted shift 2.3 ×. (Direct writer sums were right: 0.81 × measured, block overlaps as D4.)
+
+On §4's runs version 2 gives shift norms within 0.66–1.40 of measured and a per-block RMSE ratio of .49, .24, .20
+(410m, checkpoints 4, 6, 8). Its fall counts vanish *earlier* than measured (0.03 expected at checkpoint 4, 0.67
+measured), and its cosine is too high (.74 against .53). Neither is a test.
+
+**Predictions for unrun cases** (`python -m tools.early_steps_read <dir> --v2` prints them beside the measurements):
+
+| | Case | Passes if |
+|---|---|---|
+| Q1 | (d, L) = (768, 18) and (1024, 8), two seeds each | shift norm within a factor 1.5 at states L/2 and L−1, checkpoints 2, 4, 6 |
+| Q2 | same | cos at state L−1 within 0.15 (predicted .73 and .68; version 2 ran high on §4's runs) |
+| Q3 | same | mean-removed E₁ changes by ≤ 1 % to checkpoint 8 |
+| Q4 | (768, 18) | falls ≤ 0.5 at checkpoint 8; per-block RMSE ratio ≤ 0.5 at checkpoints 6 and 8 |
+| Q5 | 160m-size, Zipf exponent 1.2 for 1.0, seed 0 | shift norm at state L−1, checkpoints 4 and 8, within 10 % of exponent 1.0's: the leading term does not depend on u |

@@ -18,7 +18,7 @@ import numpy as np
 
 from tools import early_steps_theory as th
 
-VOCAB, HEADS = 50304, {"70m": 8, "160m": 12, "410m": 16}
+VOCAB, HEADS = 50304, {"70m": 8, "160m": 12, "410m": 16, "w768L18": 12, "w1024L8": 16}
 ARMS = ("full", "writers_frozen", "writers_only", "sgd")
 BATCH, ROW = 24, 129
 LENGTHS = (64, 64, 64, 64, 20, 64, 64)
@@ -75,16 +75,22 @@ def e1(X) -> float:
     return float(np.exp(U @ U.T).sum() / (2 * len(U) ** 2))
 
 
+def e1_centred(X) -> float:
+    """E1 after removing the tokens' mean: an exactly shared shift cannot act on it."""
+    return e1(X - X.mean(0))
+
+
 def measure(m, prompts, base):
     """E1 per state and prompt; the mean-over-tokens shift of each state from step 0."""
-    E, S = [], []
+    E, S, Ec = [], [], []
     for j, ids in enumerate(prompts):
         X = states_of(m, ids)
         E.append([e1(x) for x in X])
+        Ec.append([e1_centred(x) for x in X])
         if base is not None:
             S.append(np.stack([(x - b).mean(0) for x, b in zip(X, base[j])]))
     shift = None if base is None else np.mean(S, axis=0)
-    return E, shift
+    return E, shift, Ec
 
 
 def biases(m):
@@ -108,6 +114,8 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
             "writers_only": is_writer}[arm]
     for n, p in m.named_parameters():
         p.requires_grad_(keep(n))
+    if size == "410m":      # recompute activations on the way back: the same gradient, within 15 GB
+        m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     named = [(n, p) for n, p in m.named_parameters() if p.requires_grad]
     dec = [p for n, p in named if p.ndim > 1]
     nod = [p for n, p in named if p.ndim <= 1]
@@ -122,8 +130,8 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
     path = out / f"{size}_{arm}_s{seed}_z{zipf_s}.json"
     for k in range(steps + 1):
         t0 = time.time()
-        E, shift = measure(m, prompts, base)
-        c = {"E": E}
+        E, shift, Ec = measure(m, prompts, base)
+        c = {"E": E, "E_centred": Ec}
         if k:
             c["shift_norm"] = np.linalg.norm(shift, axis=1).tolist()
             c["shift_cos_top"] = [float(x @ s_top / (np.linalg.norm(x) * np.linalg.norm(s_top) + 1e-30)) for x in shift]
