@@ -1,7 +1,8 @@
 """
 X22 B1, **post hoc** (written after seeds 3 and 8 were read; no words, not counted): X5's part A split into the
 writers' rank-one changes with every bias ("write": attention out, MLP out) and the readers' ("read": QKV, MLP in,
-embedding, with no bias), each added to step 0's weights alone.
+embedding, with no bias), each added to step 0's weights alone. Then "write" in its two halves: "bias" (every bias
+change) and "outmat" (the output matrices' rank-one changes).
 
     python -m trackC_writeup.x22_swap_beside
 """
@@ -18,16 +19,19 @@ WRITERS = (".att_out.w", ".mlp_out.w")
 
 
 def split(w0: dict, w8: dict) -> dict:
-    out = {"write": {}, "read": {}}
+    out = {"write": {}, "read": {}, "bias": {}, "outmat": {}}
     for name, a in w0.items():
         d = w8[name] - a
-        add = {"write": None, "read": None}
+        add = dict.fromkeys(out)
         if sw.is_matrix(name):
             s, u, v = sw.top_one(d)
             one = (s * np.outer(u, v)).astype(np.float32)
-            add["write" if name.endswith(WRITERS) else "read"] = one
+            if name.endswith(WRITERS):
+                add["write"] = add["outmat"] = one
+            else:
+                add["read"] = one
         elif name.endswith(".b"):
-            add["write"] = d
+            add["write"] = add["bias"] = d
         for k in out:
             out[k][name] = a if add[k] is None else a + add[k]
     return out
