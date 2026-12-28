@@ -41,7 +41,8 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 ## Where things stand (one line each)
 
 - Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
-- What the project has established, one page (12-27): https://claude.ai/artifact/LKAUFY9veHpAu3NAL3QPwb
+- What the project has established, one page (12-28): https://claude.ai/artifact/LKAUFY9veHpAu3NAL3QPwb
+- 12-28's CPU units (X19t′, X22, the audit), one page: https://claude.ai/artifact/1qkA3ugLFSYzARNPcMZqoH
 - Pages: X19 and X19′, C8′ below; older ones (overview, repulsive phases, C5 chain, prompt library, C10 U3) in `docs/EXTENDED_STATE.md` §4.
 - 12-27's CPU units (X16 §17–19, X13w, X19d's readouts), one page: https://claude.ai/artifact/VvaYhvmFBs2x6Wecyyu3w7
 - X19, the OV turn (12-16): https://claude.ai/artifact/1uAPhjkM7s2yKEETgzNaQn; X19′ (12-17): https://claude.ai/artifact/RB3GMZ5xdM4jro1QantU2M
