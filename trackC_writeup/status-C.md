@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `ee9dfa4d0e`
+- **Reviewed:** 2026-12-28 · body `062f75bfb1`
 <!-- /phase-card -->
 
 ## Units
@@ -899,8 +899,14 @@ against `design-X19d.md`: **no defect found that could change a word.** Not fixe
 the chain runs: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking that file's code
 hash (the chain writes it once; no effect on this run).
 
-**Not audited:** the causal rows (they need retraining or hour-scale edits), the order-of-events row, the warmup row,
-the cluster row, and anything the page's rows rest on beyond the numbers above (their designs and words).
+**The order of events, re-run** (the same code, so not a rebuild): `a3.py run` into a new folder from the stored
+weight, simulator and n-gram records, the attention rows read again from the stored tensors. **Equal to the stored
+record** (`2026-10-20-A3u5b`) in every field but run time and path spelling: E5 8 < E6u 128 < E6b 256 < E1 = E2 512 <
+E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' own producers. Output
+`data/trackC/audit1228/a3/` (7 min).
+
+**Not audited:** the causal rows (they need retraining or hour-scale edits), the warmup row, the cluster row, and
+anything the page's rows rest on beyond the numbers above (their designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
 (≈ 1 min), `_psi` (≈ 2 min). CPU.
