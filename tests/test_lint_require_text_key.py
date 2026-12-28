@@ -186,6 +186,18 @@ def read(rows):
         assert F(src) == []
 
 
+def test_a_mapping_handed_to_a_helper_is_unknown():
+    """CodeRabbit on #496: the helper may add numbers."""
+    src = '''
+def read(p):
+    w = {"label": "ok"}
+    %s
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(src % "fill(w)") == [] and F(src % "self.fill(into=w)") == []
+    assert [k for _, k in F(src % "print(len(w))")] == ["cells"]
+
+
 def test_other_ways_of_adding_to_the_source_dict():
     """An augmented assignment, ``setdefault`` and an annotated rebinding (CodeRabbit on #496)."""
     for line in ('w |= {"n": 1}', 'w.setdefault("n", 1)', 'w: dict = {"n": 1}'):

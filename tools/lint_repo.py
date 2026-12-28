@@ -906,10 +906,13 @@ def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bo
     return bool(values) and all(_texty(v, str_fns) for v in values)
 
 
+_READS_ONLY = frozenset("len print sorted list dict set tuple str repr sum max min any all enumerate zip".split())
+
+
 def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
     """``{k: v for ...}`` whose ``v`` is text, or ``w[k]`` where every ``w[...] = x`` above the comprehension is
-    text. Unknown, so not flagged: a ``w`` the comprehension binds itself, or one ``update``, ``setdefault`` or an
-    augmented assignment can add to. A rebinding inside another statement may not run, so it adds to what was there."""
+    text. Unknown, so not flagged: a ``w`` the comprehension binds itself, one ``update``, ``setdefault`` or an
+    augmented assignment can add to, or one handed to a helper. A rebinding inside another statement may not run, so it adds to what was there."""
     if not isinstance(value, ast.DictComp):
         return False
     v = value.value
@@ -928,6 +931,9 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
             f = n.func
             if (isinstance(f, ast.Attribute) and f.attr in ("update", "setdefault")
                     and getattr(f.value, "id", None) == name):
+                return False
+            if (getattr(f, "id", None) not in _READS_ONLY                    # a helper handed ``w`` may fill it
+                    and any(getattr(a, "id", None) == name for a in [*n.args, *(k.value for k in n.keywords)])):
                 return False
             continue
         if isinstance(n, (ast.For, ast.AsyncFor)):
