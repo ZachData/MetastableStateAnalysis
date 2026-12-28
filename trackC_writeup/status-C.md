@@ -163,7 +163,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `efae5d0a1a`
+- **Reviewed:** 2026-12-27 · body `cbc5e97107`
 <!-- /phase-card -->
 
 ## Units
@@ -696,6 +696,11 @@ E2 is the attractive share of a head's V·O (½ at init, 0 fully repulsive). The
 either sign (per head −0.24 to 0.35 in z units, arm medians 0.02–0.14, never clearly negative): with untied
 embeddings a repulsive V·O is not shown to lower the token the head reads. These are not shown to be copy
 suppression heads.
+
+**A larger model, one seed** (d 256, 6 layers, `H8`'s data; `data/trackC/x19t/beside/DEEP_s1/record.json`, 68a623507826;
+`x19t.train` with `ARMS['DEEP'] = {'heads': 8, 'd': 256, 'layers': 6}` set at run time): medians by layer at 768 are
+0.68 0.66 0.37 0.64 **0.14 0.16**, with 5 of 8 heads at or under 0.25 in each of the last two layers and 3 in layer 2.
+So the turn can reach the layer below the last; it is still not an all-layer turn. One seed, no word.
 
 **Not established.** Anything about Pythia: its turn is in every layer, the middle deepest; the toy's early layers
 turn attractive in most arms. What the late heads do for the loss (no ablation). Why `BIG` gives it and `IID` does
