@@ -719,6 +719,11 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-28: **a fallback turned a failed test into a pass.** `cone_collapse` re-runs in full dimension any layer
+  that reads split under 64 PCs; with n ≤ d the full test cannot fail, so 54 layer-states of 410m's embedding at
+  steps 0–512 were counted as "cone collapse" for four months, and `status-1b.md` said the pilot "tested the top 64
+  PCs". The record carried `cone_escalated`; no summary counted it. Found by an independent rebuild (the 12-28 audit).
+  A fallback's count belongs beside the headline it changes.
 - 2026-12-27: **X19t: an energy-weighted share was carried by one eigenvalue, and a guard measured size for
   movement** (found by `/challenge-pr` on #496, before merge). "Independent tokens give attractive heads": one
   positive eigenvalue held 0.97 of |λ|² and the rest was repulsive. "Heads idle": norm growth read idle on heads

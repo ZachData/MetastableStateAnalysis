@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `9521f44547`
+- **Reviewed:** 2026-12-28 · body `697cbaa5c1`
 <!-- /phase-card -->
 
 ## Units
@@ -891,6 +891,7 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | with a ten times longer warmup, the mean-removed break comes later (C6) | the released 70m weights: own forward, both energies, counts, dates (`audit1228_c6.py`) | **every count equal** to U1b's records at all 18 steps and all four thresholds; centred date 1000 on `pythia-70m`, **2000 on `warmup01`**; energies within 3 × 10⁻⁶ |
 | the mean-removed break on 410m seed 0 is at 1000 (C2 unit 3; the order row) | the released 410m weights, same script | counts equal to the records at all 18 steps; 1000 (the raw break 512) |
 | editing every head's OV map does not undo the break (S2) | the 410m weights and `design-S2.md`'s formulas: own K, own hooks, CPU float32 (`audit1228_s2.py`) | **26 of 26 counts equal** to the GPU records (unedited, symmetric part, rotation removed at seven steps; own step-128 map at five). The 40 random controls, so the "beyond random edits" labels and the copying score G, were **not** rebuilt |
+| token clusters are weak: one cone plus outliers (the cone part only; phase 1b) | 410m's states: own forward, mean direction, and an LP in the top 64 singular directions (`audit1228_cone.py`) | at 143000, 1000 and 4000 **all 175 states are in an open half-space**. At steps 0–512 the raw embedding is not, on 4–5 of 7 prompts. **A defect in 1b's stated result:** its pilot passed those by re-running in full d, where the test cannot fail (54 of 6,075 layer-states; `status-1b.md` "Corrections received"). The row, about the trained model, stands; the matched Gaussian and the cluster definitions were not rebuilt |
 | the registry: 52 entries, one adjudication, schedule predictions 5 held and 7 failed | `claims/registry.json`'s own notes and `claims/adjudications/` | as stated (held: P-SCH3–6, 10) |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
 
@@ -910,11 +911,11 @@ E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' ow
 `data/trackC/audit1228/a3/` (7 min).
 
 **Not audited:** the causal rows that need retraining or a damage score (the layer-wise flips, the early weight
-movement, induction's heads), the cluster row, and anything the page's rows rest on beyond the numbers above (their
+movement, induction's heads), the rest of the cluster row, and anything the page's rows rest on beyond the numbers above (their
 designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
-(≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min). CPU.
+(≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min). CPU.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 
