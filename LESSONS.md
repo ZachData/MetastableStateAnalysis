@@ -1189,6 +1189,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   exists to handle. `require-text-key` missed the first because the dict was filled after it was made. **Code: the lint
   now follows `rec[key][...] = text`** (it flags the old `x13w.py`). No lint sees the second: **a reader is run on a
   synthetic record, each lost or dropped case included, before its rule freezes** (both now have that test).
+- 2026-12-28 (X22 B1): **a check that read one shape of the mistake.** `x22_swap read` required two keys that hold
+  words, and `write_record` refused after three seeds' run. Lint `require-text-key` existed and passed it: the values
+  were a dict comprehension over a dict filled with words, a conditional on one side. The rule now follows both
+  (`tools/lint_repo.py`, a test with that shape). The read's write moved to `x22_swap_read.py`, because an edit to
+  `x22_swap.py` would have staled its own records (they hash it).
 
 ## 3. The input changes underneath code that assumed it was fixed
 

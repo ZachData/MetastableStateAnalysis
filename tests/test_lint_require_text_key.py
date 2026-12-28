@@ -127,3 +127,21 @@ def read(out):
     write_record(out, res, require=["cells"])
 '''
         assert F(src) == [], after
+
+
+def test_a_comprehension_over_words_is_found():
+    """X22 B1's reader (2026-12-28): the required keys held `{str(s): w[s] for s in w}` with `w[s]` a `-> str` call
+    or a literal; `write_record` refused after three seeds' run."""
+    src = '''
+def word(v) -> str:
+    return "a"
+def read(a):
+    w4, w5 = {}, {}
+    for s in a:
+        w4[s] = word(s) if s else "refused"
+        w5[s] = len(a)
+    out = {"words": {str(s): w4[s] for s in w4}, "counts": {str(s): w5[s] for s in w5},
+           "also": {str(s): "x" for s in w4}}
+    write_record(p, out, require=("words", "counts", "also"))
+'''
+    assert [k for _, k in F(src)] == ["words", "also"]

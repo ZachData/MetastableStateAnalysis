@@ -847,6 +847,8 @@ def _texty(value: ast.AST, str_fns: frozenset = frozenset()) -> bool:
         f = value.func
         name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
         return name in str_fns
+    if isinstance(value, ast.IfExp):
+        return _texty(value.body, str_fns) and _texty(value.orelse, str_fns)
     if isinstance(value, ast.Subscript):                  # x["...", ...]["reading"]: a text field read elsewhere
         return _const_str(value.slice) in _TEXTY_KEYS
     return False
@@ -904,6 +906,20 @@ def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bo
     return bool(values) and all(_texty(v, str_fns) for v in values)
 
 
+def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
+    """``{k: v for ...}`` whose ``v`` is text, or ``w[k]`` where every ``w[...] = x`` in the function is text."""
+    if not isinstance(value, ast.DictComp):
+        return False
+    v = value.value
+    if _texty(v, str_fns):
+        return True
+    if not (isinstance(v, ast.Subscript) and isinstance(v.value, ast.Name)):
+        return False
+    values = [n.value for n in _own_nodes(fn) if isinstance(n, ast.Assign) for t in n.targets
+              if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == v.value.id]
+    return bool(values) and all(_texty(x, str_fns) for x in values)
+
+
 def require_text_keys(text: str) -> list[tuple[int, str]]:
     """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
     function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text, or
@@ -936,15 +952,19 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
             for key in keys:
                 # every binding of the key is an empty dict: a later ``rec[key] = {...}`` replaces what was filled
                 empty = bool(sets.get(key)) and all(isinstance(v, ast.Dict) and not v.keys for v in sets[key])
-                if any(_texty(v, str_fns) for v in sets.get(key, [])) or (
+                if any(_texty(v, str_fns) or _comp_of_words(fn, v, str_fns) for v in sets.get(key, [])) or (
                         empty and isinstance(rec, ast.Name) and _filled_with_text(fn, rec.id, key, str_fns)):
                     out.append((call.lineno, key))
     return out
 
 
+#: its own bytes are in its records' code hash, so the call cannot be marked; `x22_swap_read` does its write (12-28)
+_TEXT_KEY_FROZEN = frozenset({"trackC_writeup/x22_swap.py"})
+
+
 def rule_require_text_keys(lint: Linter) -> None:
     for py in _project_py_files():
-        if "tests" in py.parts:
+        if "tests" in py.parts or py.as_posix().endswith(tuple(_TEXT_KEY_FROZEN)):
             continue
         try:
             text = py.read_text(encoding="utf-8")
