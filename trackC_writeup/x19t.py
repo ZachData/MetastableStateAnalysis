@@ -25,6 +25,7 @@ from typing import Dict, List, Optional, Sequence
 
 import numpy as np
 
+from core.record_load import load_record
 from core.records import write_record
 
 REPO = Path(__file__).resolve().parents[1]
@@ -239,7 +240,10 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int, root: Path =
     run.mkdir(parents=True, exist_ok=True)
     rec_p = run / "record.json"
     sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+    prep_now = json.loads((root / "prep.json").read_text())
     if rec_p.exists() and json.loads(rec_p.read_text()).get("done"):
+        # a finished run is skipped only if this code, config and data made it; else refused (RecordStale)
+        load_record(rec_p, expect={"code": sha, "cfg": c, "prep": prep_now})
         print(f"{run.name}: already done")
         return rec_p
     model = build(c, seed)
@@ -249,7 +253,7 @@ def train(arm: str, seed: int, out: Path, steps: int, threads: int, root: Path =
     held = [fixed() for _ in range(2)]
     opt = torch.optim.AdamW(model.parameters(), lr=c["lr"], betas=(c["beta1"], c["beta2"]), eps=1e-8,
                             weight_decay=c["wd"])
-    rec = {"arm": arm, "seed": seed, "cfg": c, "code": sha, "prep": json.loads((root / "prep.json").read_text()),
+    rec = {"arm": arm, "seed": seed, "cfg": c, "code": sha, "prep": prep_now,
            "steps": steps, "points": [], "done": False}
     marks = [s for s in CHECKPOINTS if s <= steps]
     kept = {}

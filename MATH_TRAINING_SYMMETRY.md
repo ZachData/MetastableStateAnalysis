@@ -1631,8 +1631,8 @@ initial Ψ₀, median over heads:
   every step. Exact flow with decay shrinks Ψ₀ but keeps its direction (cosine 1), so this is not decay: the drift has
   replaced it.
 - **It is intact through the energy break** (cosine ≥ 0.98 at 512) **and mostly still there at 1000** (≥ 0.91), then
-  lost gradually: at 2000 it is 0.48–0.94, and it passes 0.5 between 4000 and 7000 on 410m and between 2000 and 4000
-  on 70m (OV's at 2000 is still 0.64).
+  lost gradually: at 2000 it is 0.48–0.94, and it passes 0.5 between 4000 and 7000 on 410m; on 70m between 2000 and
+  4000 for OV (0.64 at 2000) and between 1000 and 2000 for QK (0.48 at 2000).
 - **Identity part (OV).** c_I crosses zero between 19000 and 32000 on 410m (between 4000 and 8000 on 70m): Oᵀ O's trace
   overtakes V Vᵀ's, the reverse of the init. c_I is not read for QK: Q and K start with equal variance, so tr Ψ₀ is
   sampling noise and the ratio divides by it.

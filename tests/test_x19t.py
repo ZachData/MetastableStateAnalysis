@@ -70,3 +70,15 @@ def test_read_writes_its_reading_from_records_on_disk(tmp_path, monkeypatch):
             (tmp_path / f"{arm}_s{seed}" / "record.json").write_text(json.dumps(rec))
     res = t.read(tmp_path)
     assert (tmp_path / "reading.json").exists() and res["arms"]["H8"]["word"] == "kept" and res["gate"]["h8_kept"]
+
+
+def test_a_done_run_from_other_code_is_refused(tmp_path):
+    """PR #496's review, finding 4: a finished record was skipped whatever had made it."""
+    from core.record_load import RecordStale
+    (tmp_path / "prep.json").write_text("{}")
+    run = tmp_path / "H8_s1"
+    run.mkdir()
+    (run / "record.json").write_text(json.dumps({"done": True, "code": "000000000000", "cfg": t.cfg("H8"),
+                                                 "prep": {}}))
+    with pytest.raises(RecordStale):
+        t.train("H8", 1, tmp_path, 768, 1, root=tmp_path)

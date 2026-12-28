@@ -159,4 +159,4 @@ checkpoints and PolyPythias seeds in `HF_HOME`; the Phase 1/2 sweep records; a f
 | Unit | Result |
 |---|---|
 | X1 | done (`MATH_TRAINING_SYMMETRY.md` §20.1) |
-| X3 at step 0 (12-27) | "as drawn", but the count cannot see a doubled output scale (`trackC_writeup/status-C.md` "X22 step 0"). A test of G1 with power needs the per-layer energy curve against the draws' band, not the fall count (Parked: a new rule and unit) |
+| X3 at step 0 (12-27) | "as drawn", but the count cannot see a doubled output scale (`trackC_writeup/status-C.md` "X22 step 0"). G1 is not addressed (no recursion used). A test with power needs the per-layer energy curve against the draws' band, not the fall count (Parked: a new rule and unit) |

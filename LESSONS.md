@@ -719,6 +719,13 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-27: **X19t: an energy-weighted share was carried by one eigenvalue, and a guard measured size for
+  movement** (found by `/challenge-pr` on #496, before merge). "Independent tokens give attractive heads": one
+  positive eigenvalue held 0.97 of |λ|² and the rest was repulsive. "Heads idle": norm growth read idle on heads
+  that had moved as much as the arm read "kept". Both frozen rules returned words; neither was looked under.
+  Now `x19t_bulk.py` reports E2 without the largest eigenvalue and the movement; Pythia's series was checked
+  (3–6 %, unaffected). Same review: `x19t.train` skipped any finished record, whatever code or data had
+  made it; it now goes through `core/record_load`.
 - 2026-12-27: **two new runners died at their first record's write** (the refusal working, the testing not). X19t's
   `train()` handed `write_record` a `None` loss at step 0; X22's `gate()` named a text key in `require=`, run before
   `check.sh` had linted it. Nothing scored was lost. Both tests had covered the arithmetic and never the write. Now
