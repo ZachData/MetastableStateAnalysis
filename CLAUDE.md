@@ -52,7 +52,7 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
   or *dropped (why)*, every Blocked item decided or given a home.
 - **Calibration gate.** Before a rule freezes, run the full pipeline on a planted null and a planted
   effect over the real design points; quote effect sizes against a positive control where one exists.
-  Before a design freezes it cites its `python -m tools.design_preflight` report's sha256 (ROADMAP §5); a refusal is fixed or argued.
+  A design cites its `python -m tools.design_preflight` report's sha256 before it freezes (ROADMAP §5; a refusal is fixed or argued), and a "Tried before the freeze:" line.
 - **Name the family.** The cells and the statistic that count are fixed before
   any output; leans are not readings. 410m and 70m are exploration rungs; a
   confirmatory claim names its rung or held-out set when it is registered.

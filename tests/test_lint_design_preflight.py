@@ -39,6 +39,17 @@ def test_a_cited_report_an_argued_omission_or_no_freeze_pass(tmp_path, monkeypat
     assert out == []
 
 
+def test_a_design_frozen_since_12_29_says_what_was_tried(tmp_path, monkeypatch):
+    """Three controls and nulls of 12-28 were frozen without a planted run (LESSONS.md 6)."""
+    base = "design_preflight omitted\n"
+    out = _run(tmp_path, monkeypatch, {
+        "trackX/design-A.md": base + "**Frozen 2026-12-29, before any output.**\n",
+        "trackX/design-B.md": base + "## U1 (frozen and pushed 2027-01-02)\nTried before the freeze: nothing, why\n",
+        "trackX/design-C.md": base + "**Frozen 2026-12-28.**\n",
+    })
+    assert len(out) == 1 and "design-A.md" in out[0] and "Tried before the freeze" in out[0]
+
+
 def test_archive_is_exempt_and_the_real_repo_is_clean(tmp_path, monkeypatch):
     assert _run(tmp_path, monkeypatch, {"archive/design-Z.md": "frozen\n"}) == []
     monkeypatch.undo()

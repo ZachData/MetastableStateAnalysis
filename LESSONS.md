@@ -31,6 +31,7 @@ sentence.** Update this table when an instance is added.
 | A red CI goes unseen | 5 | 📋 `scripts/status.sh` at session start | |
 | An unchecked commit turns CI red | 5 | ✅ `scripts/hooks/pre-push.sh` (12-27), where linked | tiers 1 and 3 are not in it |
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
+| A control or null frozen without being run on a planted case | 6 | ✅ lint `design-preflight`: a "Tried before the freeze:" line, designs from 12-29 (12-28) | it asks for the words; a line can say "nothing" |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
 | A figure is rounded twice, from a printout | 11 | sentence: round once, from the record (12-27) | ⚠️ no check designed |
@@ -1699,7 +1700,8 @@ needs the user to enable it on GitHub.
   4 of 4 on `H8`: attention mass goes with token identity, so any write with a non-zero mean direction scores outside
   a permutation that breaks that pairing. The calibration gate did its job (refused); it was written in minutes,
   before output, and never run on a planted case before the freeze. Same shape as the sign rule it replaced: neither
-  was tried on data before it was frozen.
+  was tried on data before it was frozen. With X22's X4 control (below) that is three in a day, so it got code: lint
+  `design-preflight` asks a design frozen from 12-29 for a "Tried before the freeze:" line.
 - 2026-12-27, X13 (g): **a knock-out designed at states that had nothing to knock out.** The design read B_P's window
   "(264, 280]" (onset is 280) as holding 264, froze the knock-out at 264 and 272, and pushed it; both cells could only
   read "no break to read". C4pdf's stored records list the breaking states and were not read first. Seen at the first
