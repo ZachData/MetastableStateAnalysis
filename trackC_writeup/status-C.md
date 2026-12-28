@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `062f75bfb1`
+- **Reviewed:** 2026-12-28 · body `e7573b83ed`
 <!-- /phase-card -->
 
 ## Units
@@ -877,7 +877,7 @@ said:** that norms' spread is more than what weight decay leaves of the init; th
 fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`, `x22_x8_beside`. CPU; checkpoints in `data/hf` and
 `Mets_hdd_storage/x22_hub`.
 
-## The 12-28 audit on one page: four stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
+## The 12-28 audit on one page: stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
 
 The user's pick (12-28 05:23, "Code and claim audit"). The results are rows of the page "What the project has
 established" (12-27). Each rebuild imports none of the producer's code (the prompt texts and the released weights are
@@ -888,6 +888,8 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | `P-A5`: the break at 256 or 512 on seeds 1–9 | the weights: own forward, E₁, fall count, date (`audit1228_a5.py`) | **all 9 seeds' counts equal at all 18 steps**; dates 512 on seven and 256 on seeds 3 and 9, **K = 9 of 9** as adjudicated; E₁ within 3 × 10⁻⁶ of the records on every state |
 | the OV turn on three sizes, ten seeds each | the weight files at steps 0 and 1000, own head slicing and eigenvalue share (`audit1228_ov.py`, 60 cells) | **every head of every cell equal** to C10 U1's records (max gap 0) |
 | "at β = 1 the falls are falls of the mean" (1,224 falls, seeds 0–9, steps 128–1000) | the records' E₁ and cosine, own split (`audit1228_mean.py`) | **1,224 falls, ‖m‖² falls at 1,224, its term over half at 1,223**; same direction at ≥ 0.956 of transitions at every step; seed 1 step 512 rebuilt from weights to 9 × 10⁻⁸ |
+| with a ten times longer warmup, the mean-removed break comes later (C6) | the released 70m weights: own forward, both energies, counts, dates (`audit1228_c6.py`) | **every count equal** to U1b's records at all 18 steps and all four thresholds; centred date 1000 on `pythia-70m`, **2000 on `warmup01`**; energies within 3 × 10⁻⁶ |
+| the mean-removed break on 410m seed 0 is at 1000 (C2 unit 3; the order row) | the released 410m weights, same script | counts equal to the records at all 18 steps; 1000 (the raw break 512) |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
 
 **A shared input to name:** the OV rebuild takes each weight directory from C10's own record (checked against the
@@ -905,11 +907,11 @@ record** (`2026-10-20-A3u5b`) in every field but run time and path spelling: E5 
 E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' own producers. Output
 `data/trackC/audit1228/a3/` (7 min).
 
-**Not audited:** the causal rows (they need retraining or hour-scale edits), the warmup row, the cluster row, and
-anything the page's rows rest on beyond the numbers above (their designs and words).
+**Not audited:** the causal rows (they need retraining or hour-scale edits), the cluster row, and anything the page's
+rows rest on beyond the numbers above (their designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
-(≈ 1 min), `_psi` (≈ 2 min). CPU.
+(≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min). CPU.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 
