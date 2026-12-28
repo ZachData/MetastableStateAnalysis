@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `caaca107d8`
+- **Reviewed:** 2026-12-28 · body `b72c872480`
 <!-- /phase-card -->
 
 ## Units
@@ -982,6 +982,7 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | X22 (today's): the step-8 removal of the falls is in the output matrices' rank-one changes (X5) | the released weights: own split (torch SVD), the HF forward in place of the producer's numpy (`audit1228_x5.py`) | **every count equal** on seeds 3, 8, 9 (A 0 0 0, B 6 4 1, output matrices alone 0 0 0); E₁ within 3 × 10⁻⁸. The random set, redrawn, also does not remove them |
 | X22 (today's): ten trained seeds end no closer than the inits on any of 172 weight numbers (X8) | the released weights of seeds 0–9 at 0 and 143000: own slicing, singular values where the producer took Gram eigenvalues (`audit1228_x8.py`) | **all 172 words equal**, 0 of 172 tighter; the numbers within 2 × 10⁻¹³ |
 | X22 (today's): the released inits look like any random draw in how E₁ changes with depth; 1.6 falls a model; wider models fall less (stage A) | **without the theory:** 100 weight sets drawn in the HF model, the ten step-0 checkpoints compared cell by cell with their spread; widths 256, 1024, 2048 (`audit1228_init.py`) | **holds.** The released cells' z against the draws: mean −0.05, sd 0.98 (ten-draw sets: −0.08 to 0.08, 0.94 to 1.09); falls 1.6 released (every seed's count equal), 1.66 ± 0.23 drawn (1.87 predicted); falls per draw 2.0 / 2.2 → 0.28 / 0.43 → 0.07 / 0.07 |
+| flipping one layer at a time, the repulsive part costs copying beyond matched random edits (C10 U4; **step 1000 only**) | own GPT-NeoX forward (logits within 2 × 10⁻⁵ of the library's), own flip and mirror, own 20 size-matched controls a cell (`audit1228_u4.py`) | **the flip: the same 13 layers** (7–18, 20), every arm's G within 4 × 10⁻⁶. **The mirror: 4 layers (1, 4, 15, 23) where the record has 2** (4, 23): the two extra clear their controls by 0.001 and 0.00002 nats. Sizes beyond the controls' median: the flip up to 0.51 nats, the mirror at most 0.023 |
 | the registry: 52 entries, one adjudication, schedule predictions 5 held and 7 failed | `claims/registry.json`'s own notes and `claims/adjudications/` | as stated (held: P-SCH3–6, 10) |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
 
@@ -1000,13 +1001,13 @@ record** (`2026-10-20-A3u5b`) in every field but run time and path spelling: E5 
 E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' own producers. Output
 `data/trackC/audit1228/a3/` (7 min).
 
-**Not audited:** the causal rows that need retraining or a damage score (the layer-wise flips, the early weight
-movement), the rest of the cluster row, and anything the page's rows rest on beyond the numbers above (their
+**Not audited:** the early weight movement (needs retraining), the flips at steps 4000 and 143000 and the all-heads
+flip, the rest of the cluster row, and anything the page's rows rest on beyond the numbers above (their
 designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
 (≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min), `_c5late` (≈ 10 min), `_x5` (≈ 6 min, 22 GB of RAM at
-its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min). CPU. The saved measurements are reused by code hash only, so move
+its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min), `_u4` (≈ 50 min). CPU. The saved measurements are reused by code hash only, so move
 `data/trackC/audit1228/` aside (not deleted: this page cites it) before re-running any of them after a prompt or checkpoint change.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
