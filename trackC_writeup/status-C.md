@@ -105,6 +105,7 @@
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
   - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks converge more than norms). `trackC_writeup/status-C.md` "X22 stage B on one page"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
+  - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
 - **Registry:** `P-SCH1`, C4's reading on the flat arm, registered by the user 2026-11-10 before F trained past step 64 (Blocked 156 (a)); read 2026-11-14, R2 "neither", its falsifier met (scoring the entry decided 2026-11-15, STATE Blocked 157 (a): a sentence in its `notes`, the user's commit); C4′ registered nothing (A1's draft entry declined, Blocked 160 (b); (b) tier 1 by design); C4′ (c)'s five leans `P-SCH2`–`P-SCH6` (L7, L8, L9, L9h, L10) registered by the user 2026-11-18 (Blocked 167 (a), `87e996b`) after U1's gates, before either arm's first update; read 2026-11-22: `P-SCH2` does not hold, `P-SCH3`–`6` hold, scoring in `notes` the user's (STATE Blocked 168; `trackC_writeup/status-C.md` "C4′ (c) unit 3"); C4′ (d)+(f)'s d1 and d2 registered by the user 2026-11-24 as `P-SCH7`, `P-SCH8` (Blocked 173 (a), `4ebc723`) after U1's gates and both F¹ replicates, before F½'s or F⅒'s first update; read 2026-11-25, both do not hold (`trackC_writeup/status-C.md` "C4′ (d)+(f) unit 3c"); every P-SCH entry's scoring sentence is in its `notes` since 2026-11-26 (STATE Blocked 157, 168, 177, the user's instruction; `status` stays `active`, the registry having no "falsified"), P-SCH10's and P-SCH11's added 2026-11-30 (`1045321`); C8′ (m)'s R_m registered by the user 2026-12-01 as `P-SCH12` (Blocked 193) after U1's calibration, before any `test` text was built; read 2026-12-02, falsified (`trackC_writeup/status-C.md` "C8′ (m) unit 2"), **its scoring sentence not yet in `notes`** (STATE Blocked 194, the user's); C2 quotes `P-A5`, Track A's (its `real_run_record` set 2026-11-26, Blocked 79)
@@ -165,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `b27b8ebf5f`
+- **Reviewed:** 2026-12-28 · body `dc92b1658d`
 <!-- /phase-card -->
 
 ## Units
@@ -757,6 +758,58 @@ on all ten seeds), not on the count. Nothing about steps 2–4, the window 8–6
 
 **For the plan** (`docs/PLAN_INIT_TRANSPORT.md`): this is its X3 (finite-width draws), **not** G1, which is about the
 recursion and its fluctuation; neither was used. A test with power would use the energy curve per layer, not the count.
+
+## X22 stage A on one page: a closed-form spread around the recursion is calibrated, the released inits are "as the law", and the fall rate is a finite-width effect (read 2026-12-28)
+
+`design-X22a.md` (frozen and pushed before any output). Tier 1. `x22_spread.py`; record
+`data/trackC/x22/spread/reading.json` (e171c6aebcf3, code 57563a1f6510). Model: `pythia-410m`'s block at step 0.
+
+**G1: what was derived.** A block's change of E₁ has a mean and a variance in closed form given its inner weights,
+because its two output matrices are fresh Gaussians (the design's table; checked by `tools/math_checks/x22_spread.py`).
+Per layer and prompt, z = (observed ΔE₁ − μ) / σ.
+
+| reading | rule | result | lean |
+|---|---|---|---|
+| P1, calibration on 40 law draws | \|mean z\| ≤ 0.2, sd in [0.85, 1.15], ≥ 22 layers in [0.7, 1.35] | **holds**: −0.001, 0.998, 24 of 24 | 0.55 |
+| P2, falls predicted with no weights (the recursion's G) | within max(25 %, 0.5) of 200 draws' mean | **holds**: 1.87 against 1.78 | 0.4 |
+| P3, falls given each set's states | law draws' means within max(25 %, 0.5) | **holds**: 1.88 against 2.15 | 0.6 |
+| P4, the ten released step-0 checkpoints | mean and sd of z inside 10 000 sets of 10 law draws | **"as the law"**: −0.058, 0.960 | 0.8 |
+
+- **This is X3 with power.** The same statistic reads the output σ × 2 sets (z mean 3.8) and the **× 1.1 sets** (0.52)
+  "not as the law". The fall count of X3 at step 0 could not see × 2.
+- The variance is mostly the cross term (84 %), then the quadratic (13 %), attention-head (1.2 %) and MLP (1.1 %) terms.
+- **Not a per-seed forecast.** Across the law draws, a set's conditional expected count does not track its observed one
+  (r = −0.03; real seeds 3 and 8: expected 1.7, seen 6 and 5): the 7 prompts fall together at one layer. G1's plan
+  goal, "predict the fall counts of the real checkpoints", holds for the distribution only.
+
+**X2, falls per draw against width** (64 tokens, L = 24):
+
+| d | draws | distinct: seen / predicted | 16 ids repeated: seen / predicted |
+|---|---|---|---|
+| 256 | 200 | 2.06 / 2.17 | 2.20 / 2.23 |
+| 1024 | 200 | 0.245 / 0.29 | 0.325 / 0.31 |
+| 4096 | 30 | 0 / 0.001 | 0 / 0.001 |
+
+**"The rate shrinks" and "the theory has the rate"** on both sequences (lean 0.85 held). At Pythia-410M's width the
+step-0 falls are a finite-width effect; in the limit the recursion's E₁ rises at every layer.
+
+**G2.** The init law and AdamW with a clip are invariant to permutations of heads, neurons and coordinates
+(`tools/math_checks/x22_perm.py`: permuted training matches to 4.8 × 10⁻¹³; a per-head V/O rotation, which leaves the
+function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in the literature (`lit-X22.md`).
+
+## X22 closed 2026-12-28 at its exit (3 units): what it established
+
+- **The init is not specially bad on this count.** Its falls are the law's, at the law's rate, from finite width.
+- **The step-8 removal of the falls sits in the output matrices' rank-one changes** (X5; the last step post hoc).
+- **Ten trained seeds share stable ranks more than norms** (X8, "mixed").
+
+**Not established:** the plan's H-T (nothing here shows that leaving the init is what training is *for*); G3's cause
+(which direction those changes write, or why it removes falls); X4 (its control failed); anything past step 8 by
+these edits, any model but `pythia-410m`, any prompt but the 7 v1.
+**Parked (yours):** (i) X4 again with a control that projects out a random direction (why: the frozen control
+manufactured falls; about 15 minutes of CPU; could turn "mixed" into a word). (ii) Which residual directions the
+output matrices' rank-one changes write (why: it is the G3 mechanism; about an hour; could name the term for X7).
+X7 (training) and stage C are still yours.
 
 ## X22 stage B on one page: the step-8 removal of the falls is in the output matrices' rank-one changes; trained seeds agree on stable ranks more than on norms (read 2026-12-28)
 
