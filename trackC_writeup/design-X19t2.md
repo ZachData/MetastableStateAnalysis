@@ -73,3 +73,16 @@ runs of 4. **Lean** (placed now): suppresses 0.35, copies 0.3, no specific 0.35.
 `MIX25` runs (last layer not repulsive), the loss change from ablating as many last-layer heads as R has on the matched
 `H8` seed, against 16 random same-size sets from layers 0–2.
 
+
+## Amendment 2, 2026-12-28: what a failed planted check refuses (after the planted fields, before any reading)
+
+**What happened.** The frozen `read` raised: on all four `BIG` seeds "ablating every head of every layer raises the
+loss" failed (−0.0001 to −0.0004 nats; `H8`: +1.15 to +1.18). The constructed T2 contributions and the no-head ablation
+passed on all eight. The check assumed the loss uses attention; in `BIG` it does not. **Seen when this was written:**
+the eight `planted` fields, the R counts and the training log's raw E2. **Not seen:** any ablation loss difference for R or
+the random sets, any T2 score, any "without the largest eigenvalue" value of unit 2.
+
+**Rule (`x19t2_read.py`):** the failed check is the ablation's positive control, so it refuses **T1 on that arm** and
+nothing else. T1 on `BIG` is **refused** (with no head mattering, "no more than other heads" would be automatic).
+T1 on `H8` and unit 2 are read as frozen; T2 is the first amendment's (`x19t2_t2.py`), whose planted checks are its
+own. That every head of `BIG` can be removed at no cost is **reported as what was found**, outside the words.
