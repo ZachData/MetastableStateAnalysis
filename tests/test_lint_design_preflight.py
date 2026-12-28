@@ -35,6 +35,7 @@ def test_a_cited_report_an_argued_omission_or_no_freeze_pass(tmp_path, monkeypat
         "trackX/design-B.md": "## U1 (Frozen)\n## No `tools.design_preflight` report\nwhy\nTried before the freeze: x\n",
         "trackX/design-C.md": "## U1 (proposed)\n",
         "trackX/sub/design-D.md": "## frozen\n",
+        "tools/freeze_baseline.cfg": "trackX/sub/design-D.md 1\n",
     }, grandfathered=["trackX/sub/design-D.md"])
     assert out == []
 
@@ -66,6 +67,14 @@ def test_every_amendment_needs_its_own_line_also_in_an_old_design(tmp_path, monk
     out = _run(tmp_path, monkeypatch, {"trackX/design-O.md": old + "**Amendment 2**\n",
                                        "trackX/design-N.md": new + "Tried before the freeze: b\n"})
     assert len(out) == 1 and "design-O.md" in out[0]
+
+
+def test_the_preflight_grandfather_list_does_not_exempt_a_new_amendment(tmp_path, monkeypatch):
+    """CodeRabbit on #496: the two checks are independent."""
+    out = _run(tmp_path, monkeypatch, {"trackX/design-G.md": "## Frozen\n## Amendment 1\n",
+                                       "tools/freeze_baseline.cfg": "trackX/design-G.md 1\n"},
+               grandfathered=["trackX/design-G.md"])
+    assert len(out) == 1 and "Tried before the freeze" in out[0]
 
 
 def test_archive_is_exempt_and_the_real_repo_is_clean(tmp_path, monkeypatch):

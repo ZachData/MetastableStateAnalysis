@@ -170,6 +170,22 @@ def read(a):
     assert F(src) == []
 
 
+def test_a_mapping_that_arrives_or_is_a_loop_target_is_unknown():
+    """CodeRabbit on #496: a parameter and a loop's ``w`` may already hold numbers."""
+    for src in ('''
+def read(w):
+    w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+''', '''
+def read(rows):
+    w = {}
+    for w in rows:
+        w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''):
+        assert F(src) == []
+
+
 def test_other_ways_of_adding_to_the_source_dict():
     """An augmented assignment, ``setdefault`` and an annotated rebinding (CodeRabbit on #496)."""
     for line in ('w |= {"n": 1}', 'w.setdefault("n", 1)', 'w: dict = {"n": 1}'):

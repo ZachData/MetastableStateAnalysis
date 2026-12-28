@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `597eaafa9a`
+- **Reviewed:** 2026-12-28 · body `ef05e8b0d2`
 <!-- /phase-card -->
 
 ## Units
@@ -1018,6 +1018,8 @@ designs and words).
 (≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min), `_c5late` (≈ 10 min), `_x5` (≈ 6 min, 22 GB of RAM at
 its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min), `_u4` (≈ 50 min). CPU. The saved measurements are reused by code hash only, so move
 `data/trackC/audit1228/` aside (not deleted: this page cites it) before re-running any of them after a prompt or checkpoint change.
+The same after a change to `audit1228_a5.py` (`e1`, `falls`): `_c5late`, `_init` and `_s2ctl` import it and their
+fingerprints do not include it.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 

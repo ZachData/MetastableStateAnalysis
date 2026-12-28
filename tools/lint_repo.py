@@ -920,8 +920,8 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
     name = v.value.id
     if any(isinstance(n, ast.Name) and n.id == name for g in value.generators for n in ast.walk(g.target)):
         return False
-    values, unknown = [], False
-    kinds = (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Call)
+    values, unknown = [], True                    # until a rebinding certain to run, ``w`` may arrive holding numbers
+    kinds = (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Call, ast.For, ast.AsyncFor)
     for n in sorted((n for n in _own_nodes(fn) if isinstance(n, kinds) and n.lineno < value.lineno),
                     key=lambda n: (n.lineno, n.col_offset)):
         if isinstance(n, ast.Call):
@@ -929,6 +929,10 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
             if (isinstance(f, ast.Attribute) and f.attr in ("update", "setdefault")
                     and getattr(f.value, "id", None) == name):
                 return False
+            continue
+        if isinstance(n, (ast.For, ast.AsyncFor)):
+            if any(isinstance(x, ast.Name) and x.id == name for x in ast.walk(n.target)):
+                values, unknown = [], True
             continue
         if isinstance(n, ast.AugAssign):
             if getattr(n.target, "id", None) == name:
@@ -1090,7 +1094,7 @@ def rule_design_preflight(lint: Linter) -> None:
     base = freeze_baseline()
     for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
         rel = p.relative_to(ROOT).as_posix()
-        if rel.split("/", 1)[0] in ("archive", "data") or rel in _PREFLIGHT_GRANDFATHERED:
+        if rel.split("/", 1)[0] in ("archive", "data"):
             continue
         text = p.read_text(encoding="utf-8")
         missing = untried_freezes(text, base.get(rel))
@@ -1098,7 +1102,7 @@ def rule_design_preflight(lint: Linter) -> None:
             lint.error("design-preflight", p, 1,
                        f"{missing} freeze or amendment with no \"Tried before the freeze:\" line: say what was run on "
                        "a planted case and what it read, or \"nothing\" and why (LESSONS.md 6)")
-        if re.search(r"frozen", text, re.I) and "design_preflight" not in text:
+        if rel not in _PREFLIGHT_GRANDFATHERED and re.search(r"frozen", text, re.I) and "design_preflight" not in text:
             lint.error("design-preflight", p, 1,
                        "a frozen design names no `tools.design_preflight` report and argues no omission "
                        "(CLAUDE.md \"Calibration gate\"; LESSONS.md 6). Cite the report's sha256, or add a "
