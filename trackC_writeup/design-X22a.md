@@ -101,6 +101,11 @@ clip, 30 steps on fixed random tokens; training the permuted init gives the perm
 difference ≤ 1e-8). Control: the same with a random rotation of the residual stream must differ by more than 1e-3
 (with SGD it must not).
 
+**Amendment, before G2's check was written or run.** A rotation of the residual stream is not function-preserving
+(LayerNorm has a gain and a bias per coordinate), so it controls nothing. The control is a random rotation of each
+head's V/O internal basis (V_h → R V_h, O_h → O_h Rᵀ), which leaves the model's function exactly: under SGD training
+must stay equivariant to it (≤ 1e-8), under AdamW it must not (> 1e-3).
+
 **The description** (for X8): per layer, spectra that do not move under the group or under any function-preserving
 change of basis: the non-zero eigenvalues and singular values of each head's OV = O_h V_h and the singular values of
 QK; the singular values of the MLP's W_out W_in; the singular values of the embedding and unembedding.
