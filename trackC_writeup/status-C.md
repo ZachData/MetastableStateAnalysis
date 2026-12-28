@@ -165,7 +165,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `ea29ab9719`
+- **Reviewed:** 2026-12-28 · body `5cc2d2d311`
 <!-- /phase-card -->
 
 ## Units
@@ -734,8 +734,8 @@ longer horizons with weight decay large enough to act.
 than 10⁻³, summed over prompts. Record `data/trackC/x22/step0/reading.json` (375ad78e4e28, code 923ab2db5627).
 Re-run: `python -m trackC_writeup.x22_step0 gate`, `draws` (≈ 75 min on 5 threads), `read`.
 The reading below is the first run's (gated on seed 1). After PR #496's review the gates were re-run on all ten seeds
-and passed; the same seeded draws under the new fingerprint were **stopped at 71 of 220** (the user's, 12-27 21:06), so
-`read` refuses until `draws` finishes.
+and passed, and on 2026-12-28 the same seeded draws under the new fingerprint (`32a2698e80e1`) were completed and read:
+**the same** ("as drawn", mean rank 0.471, planted effect "as drawn", the rule's false alarm 7 %).
 
 | | |
 |---|---|
