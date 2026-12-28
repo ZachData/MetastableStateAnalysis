@@ -1021,8 +1021,8 @@ review (LESSONS.md 6, 2026-12-17): each copied its predecessor's sections. A `de
 mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks.
 
 A design also says, on a "Tried before the freeze:" line, what was run on a planted case and what it read, or
-"nothing" and why: one line for a new design that says "frozen", and one for every heading or bold line saying "frozen"
-or "Amendment" beyond those in `tools/freeze_baseline.cfg` (the designs as of 2026-12-28; never add to that file).
+"nothing" and why: one line for a new design that says "frozen", and one for every heading, bold or italic line saying "frozen",
+"Amendment" or "Amended" beyond those in `tools/freeze_baseline.cfg` (the designs as of 2026-12-28; never add to that file).
 Three controls and nulls of 12-28 (X22 X4's, X19t′'s sign rule, its permutation null) argued the preflight away, were
 never run on a planted case, and each failed on its first output (LESSONS.md 6)."""
 
@@ -1070,8 +1070,9 @@ _PREFLIGHT_GRANDFATHERED = frozenset({
 })
 
 
-#: a heading or bold line that freezes something or amends it
-_FREEZE_MARK = re.compile(r"^\s*(?:#+|\*\*).*\b(?:frozen|amendment)\b", re.I | re.M)
+#: a heading, bold, italic or bold list line that freezes something or amends it ("Amendment", "Amended", "Amendments")
+_FREEZE_MARK = re.compile(r"^[ \t]*(?:#+|(?:[-*]|\d+\.)[ \t]+\*\*|\*\*|[*_](?=\S)).*\b(?:frozen|amend(?:ed|ments?)?)\b",
+                          re.I | re.M)
 
 
 def freeze_baseline() -> dict:

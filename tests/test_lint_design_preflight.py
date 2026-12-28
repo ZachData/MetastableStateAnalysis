@@ -69,6 +69,17 @@ def test_every_amendment_needs_its_own_line_also_in_an_old_design(tmp_path, monk
     assert len(out) == 1 and "design-O.md" in out[0]
 
 
+@pytest.mark.parametrize("line", [
+    "## Amendment 1", "## Amendments", "## Amended at the freeze (2027-01-05)", "**Amended a second time**",
+    "*Amended 2027-01-05 after the first cell refused*", "- **Amendment 1**: a new null", "2. **Amended**, before code",
+])
+def test_the_ways_an_amendment_is_written(tmp_path, monkeypatch, line):
+    """`/challenge-pr` on #496, fifth round: "Amended", the other usual form, passed."""
+    out = _run(tmp_path, monkeypatch, {"trackX/design-O.md": "design_preflight\n## Frozen\n" + line + "\n",
+                                       "tools/freeze_baseline.cfg": "trackX/design-O.md 1\n"})
+    assert len(out) == 1 and "Tried before the freeze" in out[0]
+
+
 def test_the_preflight_grandfather_list_does_not_exempt_a_new_amendment(tmp_path, monkeypatch):
     """CodeRabbit on #496: the two checks are independent."""
     out = _run(tmp_path, monkeypatch, {"trackX/design-G.md": "## Frozen\n## Amendment 1\n",
