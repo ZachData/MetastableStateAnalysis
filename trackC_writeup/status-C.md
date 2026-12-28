@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `dc92b1658d`
+- **Reviewed:** 2026-12-28 · body `212d036f2a`
 <!-- /phase-card -->
 
 ## Units
@@ -847,8 +847,9 @@ of OV, QK, MLP, by the median head; the two embedding matrices). Known answer (p
 | OV E2 | 5 | 2 | 12 | 5 |
 | OV, QK, MLP norms (72 numbers) | 0 | 60 | 12 | 0 |
 
-**Word: "mixed"** (share of the 167 moved numbers reading "shared": 0.33; "one destination" needs 0.75). Ten seeds end
-at much the same stable ranks and at norms that differ between seeds by a fifth or more of the distance moved. **Not
+**Word: "mixed"** (share of the 167 moved numbers reading "shared": 0.33; "one destination" needs 0.75). The stable
+ranks read "shared" in 48 of 72 cases (QK's in only 10 of 24 layers), the norms in 0 of 72: between seeds, a norm
+differs by a fifth or more of the distance moved. **Not
 said:** that norms' spread is more than what weight decay leaves of the init; that any invariant here bears on the falls.
 
 **Re-run:** `python -m trackC_writeup.x22_swap run`, then `x22_swap_read` (not `x22_swap read`: its write refuses word
