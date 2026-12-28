@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `ef05e8b0d2`
+- **Reviewed:** 2026-12-28 · body `d0e912dd03`
 <!-- /phase-card -->
 
 ## Units
@@ -975,7 +975,7 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | "at β = 1 the falls are falls of the mean" (1,224 falls, seeds 0–9, steps 128–1000) | the records' E₁ and cosine, own split (`audit1228_mean.py`) | **1,224 falls, ‖m‖² falls at 1,224, its term over half at 1,223**; same direction at ≥ 0.956 of transitions at every step; seed 1 step 512 rebuilt from weights to 9 × 10⁻⁸ |
 | with a ten times longer warmup, the mean-removed break comes later (C6) | the released 70m weights: own forward, both energies, counts, dates (`audit1228_c6.py`) | **every count equal** to U1b's records at all 18 steps and all four thresholds; centred date 1000 on `pythia-70m`, **2000 on `warmup01`**; energies within 3 × 10⁻⁶ |
 | the mean-removed break on 410m seed 0 is at 1000 (C2 unit 3; the order row) | the released 410m weights, same script | counts equal to the records at all 18 steps; 1000 (the raw break 512) |
-| editing every head's OV map does not undo the break (S2) | the 410m weights and `design-S2.md`'s formulas: own K, own hooks, CPU float32 (`audit1228_s2.py`) | **26 of 26 counts equal** to the GPU records (unedited, symmetric part, rotation removed at seven steps; own step-128 map at five). The 40 random controls, so the "beyond random edits" labels and the copying score G, were **not** rebuilt |
+| editing every head's OV map does not undo the break (S2) | the 410m weights and `design-S2.md`'s formulas: own K, own hooks, CPU float32 (`audit1228_s2.py`) | **26 of 26 counts equal** to the GPU records (unedited, symmetric part, rotation removed at seven steps; own step-128 map at five). The 40 random controls and their V labels are the row below; the copying score G was **not** rebuilt |
 | token clusters are weak: one cone plus outliers (the cone part only; phase 1b) | 410m's states: own forward, mean direction, and an LP in the top 64 singular directions (`audit1228_cone.py`) | at 143000, 1000 and 4000 **all 175 states are in an open half-space**. At steps 0–512 no separating direction is found **in those 64 directions** for the raw embedding, on 4–5 of 7 prompts (in full d one exists). **A defect in 1b's stated result:** its pilot passed those by re-running in full d, where the test cannot fail (54 of 6,075 layer-states; `status-1b.md` "Corrections received"). The row, about the trained model, stands; the matched Gaussian and the cluster definitions were not rebuilt |
 | induction rests on about four substantial heads in layers 5–15, formed between steps 512 and 4000 (7d) | 410m at 16000: all 384 heads knocked out one at a time, own loop, the producer's 8 sequences as input (`audit1228_7d.py`) | **every head within 1.1 × 10⁻⁵ of 7d's record**; the same top ten (L5H2 1.97, L7H8 1.02, L12H5 0.42, L8H6 0.21, …; 4 above 0.2, 10 above 0.05). At 512 no named head matters; L5H2 and L11H14 by 1000; L7H8 0.24 at 4000 (7d's own curves used 16 sequences: same story, values within 0.21 nats) |
 | the mean's falls are spread over coordinates up to 2000 and concentrate between 2000 and 4000 (C5 unit 2's parked falls) | the released weights of seeds 1–9 at 2000, 4000, 8000: own forward, own k½, own 100 rotations (`audit1228_c5late.py`) | **27 cells: the same falls (470, 517, 498), the same median k½, the same label** (aligned: 0, 8, 9 of 9); the share of falls differs by ≤ 0.05 (other rotations) |
@@ -983,6 +983,7 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | X22 (today's): ten trained seeds end no closer than the inits on any of 172 weight numbers (X8) | the released weights of seeds 0–9 at 0 and 143000: own slicing, singular values where the producer took Gram eigenvalues (`audit1228_x8.py`) | **all 172 words equal**, 0 of 172 tighter; the numbers within 2 × 10⁻¹³ |
 | X22 (today's): the released inits look like any random draw in how E₁ changes with depth; 1.6 falls a model; wider models fall less (stage A) | **without the theory:** 100 weight sets drawn in the HF model, the ten step-0 checkpoints compared cell by cell with their spread; widths 256, 1024, 2048 (`audit1228_init.py`) | **the counts and widths agree; "as the law" is not re-tested.** The released cells' z against the draws: mean −0.05, sd 0.98 (ten-draw sets: −0.08 to 0.08, 0.94 to 1.09), but stage A's planted sets read the same way: **1.1× output scale lands inside (0.06, 0.99), 2× barely outside (0.11, 1.10)**, where stage A's own test rejects both (it conditions on each set's own states; this comparison does not). No gross departure is all it says (`/challenge-pr` on #496, fourth round). Falls 1.6 released (every seed's count equal), 1.66 ± 0.23 drawn (1.87 predicted); falls per draw 2.0 / 2.2 → 0.28 / 0.43 → 0.07 / 0.07 |
 | flipping one layer at a time, the repulsive part costs copying beyond matched random edits (C10 U4; **step 1000 only**) | own GPT-NeoX forward (logits within 2 × 10⁻⁵ of the library's), own flip and mirror, own 20 size-matched controls a cell (`audit1228_u4.py`) | **the flip: the same 13 layers** (7–18, 20), every arm's G within 4 × 10⁻⁶. **The mirror: 4 layers (1, 4, 15, 23) where the record has 2** (4, 23): the two extra clear their controls by 0.001 and 0.00001 nats. Sizes beyond the controls' median: the flip up to 0.51 nats, the mirror at most 0.023 |
+| the two OV edits show no reversal beyond random edits of their size (paper §6, figure 3; V only) | own forward, own edits, own 40 matched controls for each edit at the five labelled steps (`audit1228_s2ctl.py`) | **all 10 edited counts equal; 9 of 10 labels.** **At step 2000 the symmetric-part edit (V 29) reads "lower" than all 40 new controls (31–42)**, where the record has it tied with its lowest (29) and so "as its controls". One of the 80 reaches 29. So the paper's "lower than its controls at none of the five labelled steps" depends on the draw at 2000; "neither edit undoes the break" (29 falls, not near 0) does not. A single such cell in five has about a 1 in 8 chance under the rule. **The paper's wording is yours** |
 | the registry: 52 entries, one adjudication, schedule predictions 5 held and 7 failed | `claims/registry.json`'s own notes and `claims/adjudications/` | as stated (held: P-SCH3–6, 10) |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
 
@@ -1004,7 +1005,7 @@ E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' ow
 **The paper's numbers** (a re-run of its own producer, not a rebuild): all 441 keys of `numbers.json` recompute
 exactly from their records under the `.venv` interpreter (conda's py3.10 differs in the last place of four), the draft
 matches its render, and `paper_check` finds no unaccounted number in `paper/` (by its own measure it catches 42 % of
-single-digit changes). The paper states neither of the two things this audit found too strong (phase 1b's half-space sentence; the findings
+single-digit changes). The paper states neither of the first two things this audit found too strong (phase 1b's half-space sentence; the findings
 page's "the attractive part does not").
 
 **The closed-form claims:** all 77 scripts in `tools/math_checks/` pass (two only when run as modules,
@@ -1016,7 +1017,7 @@ designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
 (≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min), `_c5late` (≈ 10 min), `_x5` (≈ 6 min, 22 GB of RAM at
-its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min), `_u4` (≈ 50 min). CPU. The saved measurements are reused by code hash only, so move
+its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min), `_u4` (≈ 50 min), `_s2ctl` (≈ 65 min). CPU. The saved measurements are reused by code hash only, so move
 `data/trackC/audit1228/` aside (not deleted: this page cites it) before re-running any of them after a prompt or checkpoint change.
 The same after a change to `audit1228_a5.py` (`e1`, `falls`): `_c5late`, `_init` and `_s2ctl` import it and their
 fingerprints do not include it.
