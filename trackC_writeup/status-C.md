@@ -107,8 +107,8 @@
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
   - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's turned last-layer attention costs 0.02–0.04
-    nats on real text, less than as many earlier heads; on a word-pair chain every head can be removed at step 768 at no
-    cost and the layer still turns; in data without word order an informative bag prevents the repulsive bulk (thin
+    nats on real text, less than as many earlier heads; on a word-pair chain every head can be mean-ablated at step 768
+    at no cost and the layer still turns; in data without word order an informative bag prevents the repulsive bulk (thin
     between p 0.5 and 0.75); what the heads write about attended tokens: refused on real text (the planted null failed)
     (`status-C.md` "X19t′ on one page")
 - **Superseded / wrong:**
@@ -171,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `6905dcf6ba`
+- **Reviewed:** 2026-12-28 · body `caaca107d8`
 <!-- /phase-card -->
 
 ## Units
@@ -823,13 +823,13 @@ retrained `H8` and `BIG` runs reproduce X19t's cores to 2 × 10⁻⁶.
 | intact loss | 5.02–5.03 | 5.58–5.59 |
 | R removed (mean ablation) | **+0.021 to +0.038** | −0.0001 |
 | as many heads from layers 0–2, 16 random sets, median / max | 0.12–0.15 / 0.17–0.25 | −0.0001 / −0.0001 |
-| every head of every layer removed | +1.15 to +1.18 | **−0.0004 to −0.0001** |
+| every head of every layer mean-ablated | +1.15 to +1.18 | **−0.0004 to −0.0001** |
 | word | **"no more than other heads"** | **refused** (the positive control failed) |
 
 - On `H8` the R heads are **not nothing** (all four above 0.01 nats) but each set costs less than a typical set of
   earlier heads; no single R head costs more than 0.009. **This compares the last layer with earlier layers**, not
   repulsive heads with others (R is 7–8 of the layer's 8).
-- On `BIG` attention contributes nothing to the loss: with every head at its mean the loss does not rise. **The last
+- On `BIG` attention's **variation** contributes nothing to the loss: with every head at its mean the loss does not rise. **The last
   layer still turns repulsive there (E2 0.07–0.15).** Found, outside the words: it can turn where attention is
   useless **at step 768**. That says nothing about use while it formed (Parked (i)), and on `H8` it turns where
   attention is worth 1.15 nats.
@@ -867,6 +867,9 @@ of four seeds:
 | raw E2 | 0.97 | 0.91–0.98 | 0.24–0.46 | 0.36–0.45 | 0.49 |
 | the largest eigenvalue's share of Σ\|λ\|² | 0.97 | 0.90–0.97 | 0.21–0.31 | 0.18–0.28 | 0.18 |
 
+The p = 1 column is X19t's `SHUF`, which permutes each window rather than drawing from it with replacement: a stand-in
+for the endpoint, not a fifth rung of the same ladder.
+
 **Word, as frozen: "the bag prevents the repulsive bulk"** (the five medians rise strictly and p = 0.75 is above
 0.25). **Thin where it is strict:** p = 0.5 and 0.75 differ by 0.007 and their seed ranges overlap (0.34–0.47,
 0.30–0.42). The shape reads better as a step between p = 0.25 and 0.5, which is where the single large attractive
@@ -879,7 +882,8 @@ follows p or the loss of the dominant eigenvalue.
 altogether (a direct test of "needs no use"; about 1 h of CPU).
 
 **Budget:** 2 units, used; the X19 thread is closed again.
-**Re-run:** `python -m trackC_writeup.x19t2 train`, `ablate` (≈ 3 h on 8 CPU threads), then `x19t2_check`,
+**Re-run** (move `data/trackC/x19t/t2/` aside first: this page cites its records; `arms/bulk.json` stays where it
+is): `python -m trackC_writeup.x19t2 train`, `ablate` (≈ 3 h on 8 CPU threads), then `x19t2_check`,
 `x19t2_read`, `x19t2_t2 run` (≈ 1 h), `x19t2_t2 read`. Not `x19t2 read`: it raises on `BIG`'s failed control.
 
 ## X22 closed 2026-12-28 at its exit (3 units): what it established
@@ -1002,8 +1006,8 @@ designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
 (≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min), `_c5late` (≈ 10 min), `_x5` (≈ 6 min, 22 GB of RAM at
-its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min). CPU. The saved measurements are reused by code hash only, so delete
-`data/trackC/audit1228/` before re-running any of them after a prompt or checkpoint change.
+its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min). CPU. The saved measurements are reused by code hash only, so move
+`data/trackC/audit1228/` aside (not deleted: this page cites it) before re-running any of them after a prompt or checkpoint change.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 

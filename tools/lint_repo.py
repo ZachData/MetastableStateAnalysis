@@ -908,7 +908,8 @@ def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bo
 
 def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
     """``{k: v for ...}`` whose ``v`` is text, or ``w[k]`` where every ``w[...] = x`` above the comprehension is
-    text. Unknown, so not flagged: a ``w`` the comprehension binds itself, or one ``update`` can add to."""
+    text. Unknown, so not flagged: a ``w`` the comprehension binds itself, or one ``update``, ``setdefault`` or an
+    augmented assignment can add to. A rebinding inside another statement may not run, so it adds to what was there."""
     if not isinstance(value, ast.DictComp):
         return False
     v = value.value
@@ -920,21 +921,32 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
     if any(isinstance(n, ast.Name) and n.id == name for g in value.generators for n in ast.walk(g.target)):
         return False
     values, unknown = [], False
-    for n in sorted((n for n in _own_nodes(fn) if isinstance(n, (ast.Assign, ast.Call)) and n.lineno < value.lineno),
+    kinds = (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Call)
+    for n in sorted((n for n in _own_nodes(fn) if isinstance(n, kinds) and n.lineno < value.lineno),
                     key=lambda n: (n.lineno, n.col_offset)):
         if isinstance(n, ast.Call):
             f = n.func
-            if isinstance(f, ast.Attribute) and f.attr == "update" and getattr(f.value, "id", None) == name:
+            if (isinstance(f, ast.Attribute) and f.attr in ("update", "setdefault")
+                    and getattr(f.value, "id", None) == name):
                 return False
             continue
-        for t in n.targets:
+        if isinstance(n, ast.AugAssign):
+            if getattr(n.target, "id", None) == name:
+                return False
+            continue
+        if n.value is None:                                   # a bare annotation binds nothing
+            continue
+        for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
             if any(isinstance(x, ast.Name) and x.id == name and isinstance(x.ctx, ast.Store) for x in ast.walk(t)):
                 # a rebinding: what was filled before is gone; a literal dict brings its own values
                 rhs = n.value
                 if isinstance(t, ast.Tuple) and isinstance(rhs, ast.Tuple) and len(t.elts) == len(rhs.elts):
                     rhs = next((v for x, v in zip(t.elts, rhs.elts) if getattr(x, "id", None) == name), rhs)
                 literal = isinstance(rhs, ast.Dict) and None not in rhs.keys
-                values, unknown = (list(rhs.values), False) if literal else ([], True)
+                if n in fn.body:                               # certain to run: what was there is gone
+                    values, unknown = (list(rhs.values), False) if literal else ([], True)
+                else:
+                    values, unknown = values + (list(rhs.values) if literal else []), unknown or not literal
             elif isinstance(t, ast.Subscript) and getattr(t.value, "id", None) == name:
                 values.append(n.value)
     return not unknown and bool(values) and all(_texty(x, str_fns) for x in values)

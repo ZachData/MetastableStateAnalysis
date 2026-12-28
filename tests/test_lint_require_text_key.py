@@ -158,6 +158,31 @@ def read(a):
     assert F(src) == []
 
 
+def test_a_conditional_rebinding_keeps_both_possibilities():
+    """CodeRabbit on #496: the number bound first is still there when the branch does not run."""
+    src = '''
+def read(a):
+    w = {"n": 1}
+    if a:
+        w = {"label": "ok"}
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(src) == []
+
+
+def test_other_ways_of_adding_to_the_source_dict():
+    """An augmented assignment, ``setdefault`` and an annotated rebinding (CodeRabbit on #496)."""
+    for line in ('w |= {"n": 1}', 'w.setdefault("n", 1)', 'w: dict = {"n": 1}'):
+        src = f'''
+def read(a):
+    w = {{}}
+    w["label"] = "ok"
+    {line}
+    write_record(p, {{"cells": {{k: w[k] for k in w}}}}, require=("cells",))
+'''
+        assert F(src) == [], line
+
+
 def test_a_comprehension_is_not_flagged_when_the_source_is_unknown():
     """PR #496's review: a shadowed name, a later assignment and ``update`` each leave the key possibly numeric."""
     shadow = '''
