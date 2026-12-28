@@ -9,6 +9,25 @@ with depth at steps 0–4 in some seeds and none from step 8. **Why do a handful
 can the step at which they vanish be derived from the init law, the tokeniser's unigram frequencies and the LR
 schedule, without reading a trained weight?**
 
+## Where this runs: a cloud session, the repository only
+
+Nothing here needs the user's machine. Do not ask to connect it, and do not widen the environment's network.
+
+| Not available | Stand-in | What the result can then claim |
+|---|---|---|
+| Released checkpoints (Hugging Face is blocked) | weights drawn from the init law (`tools/init_energy.py`) | about the init law, not about a released seed |
+| The tokenizer, so token ids of the 7 v1 prompts (their text is in `core/prompts.py`) | synthetic ids, with repeats | not about those prompts |
+| Unigram counts of the Pile batches, which the first updates depend on | a Zipf law; vary its exponent and report how t* depends on it | the direction's form, not the direction Pythia took |
+| A GPU; CPU is a few cores | smaller width and depth, scaled up by the derived law | 410m-size runs only where one fits in time and memory; say which were run |
+
+The simulated early steps (AdamW, Pythia's ramp, clip 1.0, weight decay 0.1) are written in the session; `torch` and
+`sympy` install from PyPI. Gate the simulator first: its forward pass matches `tools/init_energy.forward` on the same
+weights, its gradient matches a finite difference, and its first update has the sign structure of §9.3.
+
+**Hand-off, at the end.** One script that tests the prediction on the released `pythia-410m` checkpoints (steps 0–8)
+and real prompts, with its rule and pass/fail written beforehand, for the user to run when their machine is free. Until
+it runs, no claim is about Pythia itself.
+
 ## Start from these (do not re-derive; verify what you lean on)
 
 | Fact | Where |
@@ -50,6 +69,4 @@ Worth looking for beyond these:
 - Write each prediction and push it before computing what tests it.
 - Closed forms get a `sympy` or numeric check in `tools/math_checks/` saying what it does not prove.
 - Separate "proved", "derived with an approximation (named)", "observed in simulation" and "conjectured".
-- No checkpoints are reachable from a cloud session (Hugging Face is blocked): use drawn weights and synthetic tokens
-  (`tools/init_energy.py`), and hand anything needing released weights to the user as a script.
 - A negative result closes a target; do not weaken a target to make it pass.
