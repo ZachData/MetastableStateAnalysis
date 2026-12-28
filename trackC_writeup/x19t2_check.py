@@ -9,6 +9,8 @@ from the current `x19t_bulk` at the last step. Writes the digests beside the rea
 import hashlib
 import json
 
+import numpy as np
+
 from core.record_load import fingerprint
 from trackC_writeup import x19t, x19t2, x19t_bulk
 
@@ -17,7 +19,8 @@ def main() -> None:
     prep = json.loads((x19t.OUT / "prep.json").read_text())
     data = {}
     for name in ("stream", "bigram"):
-        data[name] = hashlib.sha256((x19t.OUT / f"{name}.npy").read_bytes()).hexdigest()[:12]
+        # prep hashes the array's bytes, not the .npy file's (which has a header)
+        data[name] = hashlib.sha256(np.load(x19t.OUT / f"{name}.npy").tobytes()).hexdigest()[:12]
         if data[name] != prep[f"{name}_sha256"]:
             raise x19t.Refused(f"{name}.npy is not prep.json's: {data[name]} against {prep[f'{name}_sha256']}")
     runs = {}
