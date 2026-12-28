@@ -106,6 +106,11 @@
   - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
+  - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's repulsive last-layer heads costs 0.02–0.04 nats
+    on real text, less than as many earlier heads; on a word-pair chain every head can be removed at no cost and the
+    layer still turns; an informative bag of words prevents the repulsive bulk (thin between p 0.5 and 0.75); what
+    the heads write about attended tokens: refused on real text (the amended planted null failed)
+    (`status-C.md` "X19t′ on one page")
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
 - **Registry:** `P-SCH1`, C4's reading on the flat arm, registered by the user 2026-11-10 before F trained past step 64 (Blocked 156 (a)); read 2026-11-14, R2 "neither", its falsifier met (scoring the entry decided 2026-11-15, STATE Blocked 157 (a): a sentence in its `notes`, the user's commit); C4′ registered nothing (A1's draft entry declined, Blocked 160 (b); (b) tier 1 by design); C4′ (c)'s five leans `P-SCH2`–`P-SCH6` (L7, L8, L9, L9h, L10) registered by the user 2026-11-18 (Blocked 167 (a), `87e996b`) after U1's gates, before either arm's first update; read 2026-11-22: `P-SCH2` does not hold, `P-SCH3`–`6` hold, scoring in `notes` the user's (STATE Blocked 168; `trackC_writeup/status-C.md` "C4′ (c) unit 3"); C4′ (d)+(f)'s d1 and d2 registered by the user 2026-11-24 as `P-SCH7`, `P-SCH8` (Blocked 173 (a), `4ebc723`) after U1's gates and both F¹ replicates, before F½'s or F⅒'s first update; read 2026-11-25, both do not hold (`trackC_writeup/status-C.md` "C4′ (d)+(f) unit 3c"); every P-SCH entry's scoring sentence is in its `notes` since 2026-11-26 (STATE Blocked 157, 168, 177, the user's instruction; `status` stays `active`, the registry having no "falsified"), P-SCH10's and P-SCH11's added 2026-11-30 (`1045321`); C8′ (m)'s R_m registered by the user 2026-12-01 as `P-SCH12` (Blocked 193) after U1's calibration, before any `test` text was built; read 2026-12-02, falsified (`trackC_writeup/status-C.md` "C8′ (m) unit 2"), **its scoring sentence not yet in `notes`** (STATE Blocked 194, the user's); C2 quotes `P-A5`, Track A's (its `real_run_record` set 2026-11-26, Blocked 79)
@@ -166,7 +171,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `5cfd319c34`
+- **Reviewed:** 2026-12-28 · body `6bdf24b144`
 <!-- /phase-card -->
 
 ## Units
@@ -802,6 +807,74 @@ step-0 falls are a finite-width effect; in the limit the recursion's E₁ rises 
 **G2.** The init law and AdamW with a clip are invariant to permutations of heads, neurons and coordinates
 (`tools/math_checks/x22_perm.py`: permuted training matches to 4.8 × 10⁻¹³; a per-head V/O rotation, which leaves the
 function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in the literature (`lit-X22.md`).
+
+## X19t′ on one page: the toy's late repulsive heads matter less for the loss than earlier heads, and they form where attention is useless; an informative bag prevents the repulsive bulk (read 2026-12-28)
+
+The user's pick (12-28 05:23, "X19t follow-ups"), a second and third unit of the X19 thread (budget 2). Design
+`design-X19t2.md` (frozen before any output), with two amendments: before any ablation output (`/challenge-pr` on
+#496) and after the planted fields only (the refusal below). Tier 1. Records `data/trackC/x19t/t2/`
+(`reading_amended.json`, `reading_t2.json`, `provenance.json`: 20 runs of the current code, data as prepared). The
+retrained `H8` and `BIG` runs reproduce X19t's cores to 2 × 10⁻⁶.
+
+**Unit 1, T1: what removing the last layer's repulsive heads (R, 7–8 of 8) costs**, loss in nats, four seeds:
+
+| | `H8` (real text) | `BIG` (word-pair chain) |
+|---|---|---|
+| intact loss | 5.02–5.03 | 5.58–5.59 |
+| R removed (mean ablation) | **+0.021 to +0.038** | −0.0001 |
+| as many heads from layers 0–2, 16 random sets, median / max | 0.12–0.15 / 0.17–0.25 | −0.0001 / −0.0001 |
+| every head of every layer removed | +1.15 to +1.18 | **−0.0004 to −0.0001** |
+| word | **"no more than other heads"** | **refused** (the positive control failed) |
+
+- On `H8` the R heads are **not nothing** (all four above 0.01 nats) but each set costs less than a typical set of
+  earlier heads; no single R head costs more than 0.009.
+- On `BIG` attention contributes nothing to the loss: with every head at its mean the loss does not rise. **The last
+  layer still turns repulsive there (E2 0.07–0.15).** Found, outside the words: in this toy the repulsive turn does
+  not need the heads to be of any use.
+
+**Unit 1, T2: what R writes about the tokens it attends to** (direct path only; the amended rule, `x19t2_t2`):
+
+| | `H8` | `BIG` |
+|---|---|---|
+| score, four seeds | +0.017 to +0.030 | +0.00003 to +0.010 |
+| permutation null, 95 % | −0.009 to −0.004 | hugs the score (width ≤ 0.0001) |
+| runs reading | copies, 4 of 4 | suppresses 2, copies 1, neither 1 |
+| planted random-identity write reads "neither" | **0 of 4** | 3 of 4 |
+| word | **refused** (the planted null fails) | **"no specific direct effect"** |
+
+- **On `H8` my amended null was not a null** (`LESSONS.md` 6): a write unrelated to the attended token also reads
+  outside it, so attention there goes with token identity in a way the permutation breaks. The observed scores are
+  positive on all four; post hoc, no word. The frozen rule (sign only, superseded before output for having no size
+  floor) would have said "copies it" on both arms.
+
+**Beside** (not counted): on the `MIX25` runs, whose last layer is not repulsive, removing as many of its heads costs
+−0.00001 to +0.00003 nats against 0.0007–0.002 for random earlier sets. So a last layer that did not turn carries
+nothing, while `H8`'s turned one carries 0.02–0.04; different data, so not a controlled contrast.
+
+**Unit 2: does an informative bag prevent the repulsive bulk?** Each token drawn with probability p from its natural
+window's own tokens, else unigram. Last layer's median-head E2 **without each head's largest eigenvalue**, medians
+of four seeds:
+
+| p | 0 (`IID`) | 0.25 | 0.5 | 0.75 | 1 (`SHUF`, X19t) |
+|---|---|---|---|---|---|
+| E2 without the largest | 0.02 | 0.06 | 0.35 | 0.36 | 0.49 |
+| raw E2 | 0.97 | 0.91–0.98 | 0.24–0.46 | 0.36–0.45 | 0.49 |
+| the largest eigenvalue's share of Σ\|λ\|² | 0.97 | 0.90–0.97 | 0.21–0.31 | 0.18–0.28 | 0.18 |
+
+**Word, as frozen: "the bag prevents the repulsive bulk"** (the five medians rise strictly and p = 0.75 is above
+0.25). **Thin where it is strict:** p = 0.5 and 0.75 differ by 0.007 and their seed ranges overlap (0.34–0.47,
+0.30–0.42). The shape reads better as a step between p = 0.25 and 0.5, which is where the single large attractive
+eigenvalue also stops dominating (share 0.9 → 0.25): post hoc, and the two cannot be separated by this run.
+
+**Not established:** anything about Pythia (its turn is in every layer; this toy's is not); why attention is useless
+in `BIG` yet turns; what the heads' repulsion is *for* in `H8` beyond a small loss share; whether unit 2's step
+follows p or the loss of the dominant eigenvalue.
+**Parked:** (i) unit 1 on `BIG`'s question: does the turn form with attention's output detached from the loss
+altogether (a direct test of "needs no use"; about 1 h of CPU).
+
+**Budget:** 2 units, used; the X19 thread is closed again.
+**Re-run:** `python -m trackC_writeup.x19t2 train`, `ablate` (≈ 3 h on 8 CPU threads), then `x19t2_check`,
+`x19t2_read`, `x19t2_t2 run` (≈ 1 h), `x19t2_t2 read`. Not `x19t2 read`: it raises on `BIG`'s failed control.
 
 ## X22 closed 2026-12-28 at its exit (3 units): what it established
 

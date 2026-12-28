@@ -1694,6 +1694,12 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-28: **a planted null that the statistic does not treat as null.** X19t′'s amended T2 used a permutation
+  of attended token identities as its null and a "random identity" write as its planted null. The planted null failed
+  4 of 4 on `H8`: attention mass goes with token identity, so any write with a non-zero mean direction scores outside
+  a permutation that breaks that pairing. The calibration gate did its job (refused); it was written in minutes,
+  before output, and never run on a planted case before the freeze. Same shape as the sign rule it replaced: neither
+  was tried on data before it was frozen.
 - 2026-12-27, X13 (g): **a knock-out designed at states that had nothing to knock out.** The design read B_P's window
   "(264, 280]" (onset is 280) as holding 264, froze the knock-out at 264 and 272, and pushed it; both cells could only
   read "no break to read". C4pdf's stored records list the breaking states and were not read first. Seen at the first
