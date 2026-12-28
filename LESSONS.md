@@ -719,6 +719,10 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-28: **one token stood for all of them.** The early-steps theory took each state's norm from token 0,
+  which attends only to itself and is the largest (the mean was 0.63–0.73 of it). No error, plausible numbers; found
+  only when a shift norm missed by 2.5 × and the initial network was measured term by term. In the same unit a
+  diagnostic run beside a 410m-size training run killed it for memory (`docs/EARLY_STEPS.md` §5).
 - 2026-12-28: **a fallback turned a failed test into a pass.** `cone_collapse` re-runs in full dimension any layer
   that reads split under 64 PCs; with n ≤ d the full test cannot fail, so 54 layer-states of 410m's embedding at
   steps 0–512 were counted as "cone collapse" for four months, and `status-1b.md` said the pilot "tested the top 64

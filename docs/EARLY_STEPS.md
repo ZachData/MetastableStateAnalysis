@@ -111,3 +111,74 @@ measured), and its cosine is too high (.74 against .53). Neither is a test.
 | Q3 | same | mean-removed E₁ changes by ≤ 1 % to checkpoint 8 |
 | Q4 | (768, 18) | falls ≤ 0.5 at checkpoint 8; per-block RMSE ratio ≤ 0.5 at checkpoints 6 and 8 |
 | Q5 | 160m-size, Zipf exponent 1.2 for 1.0, seed 0 | shift norm at state L−1, checkpoints 4 and 8, within 10 % of exponent 1.0's: the leading term does not depend on u |
+
+## 6. Version 2 on the unrun cases (read 2026-12-28; predictions pushed first, commit `39b11e5a`)
+
+| | Verdict | Measured |
+|---|---|---|
+| Q1 shift norm | **passes** | measured / predicted 1.12–1.33 at states L/2 and L−1, checkpoints 2–6, both shapes |
+| Q2 direction | **fails** at (768, 18); passes (1024, 8) | .51 against .73; .56–.57 against .68 |
+| Q3 mean-removed energy | **passes** | largest change to checkpoint 8: 5 × 10⁻⁴ (768, 18), 2 × 10⁻⁴ (1024, 8) |
+| Q4 falls and forecast, (768, 18) | **passes** | falls 3.0, 3.0, 3.0, 2.5, 0 at checkpoints 0–4, 0 after; RMSE ratio .43 (6), .27 (8) |
+| Q5 Zipf 1.2 against 1.0 | **fails** | shift norm 1.18 × and 1.14 × at checkpoints 4 and 8 |
+
+Falls at (768, 18) were predicted at 0.65 at checkpoint 4 and were 0: on this shape version 2 is late, at 410m-size
+early. Its fall counts are good to about one checkpoint. The mean-removed fall *count* at (768, 18) moves from 1.5 to
+2.0 at checkpoint 4 while its energy moves 5 × 10⁻⁴: transitions near the 10⁻³ threshold.
+
+## 7. What was derived, what failed, what is open
+
+### The answer, as far as it goes
+
+The first updates are sign steps (prior). In each output matrix they are close to rank one and write a direction read
+off the unembedding and the token frequencies. That adds nearly the same vector to every token, larger at each depth.
+Cosines all move toward 1 together, the per-block energy rise gains a positive push, and the finite-width fluctuation
+that made a few falls shrinks. **In the simulations the tokens' arrangement about their mean does not change to
+checkpoint 8.** Monotone energy from step 8 is therefore not evidence that the network has arranged tokens better.
+
+### Closed forms
+
+| Statement | Label |
+|---|---|
+| Shared orthogonal shift: cos′ = (c + a²)/(1 + a²) | proved |
+| No fall at any β between states l and l+1 if, for every pair, (1 − c_{l+1}) ≤ (1 − c_l)(1 + a²_{l+1})/(1 + a²_l) | proved, under the same assumption |
+| A writer's shift, carried forward, keeps component ⟨s_m, δ_{m+1}⟩ along the later signal δ_l | proved, first order |
+| Direct shift of block l per unit summed rate: √d (‖ā‖₁ + ‖ḡ‖₁) ∝ d^{3/2} | derived (Gaussian head outputs); matrices measured 0.81 × |
+| Init per-block noise against the mean: χ_l ≈ κ/l with κ ≈ 1.4, so ov_l ≈ (l/L)^{κ/2}, independent of d and L | derived (gradient independence); κ measured on the recursion |
+| a_L ≈ c τ d L^{3/2}, c = 0.74–0.98 over five shapes | derived; shift norms within 1.4 × |
+| So the common vector reaches the stream's size at k* ≈ √(2W / (c η̂ d L^{3/2})) on the ramp: 23 (70m), 10 (160m), 5 (410m) | derived |
+| Falls late in depth: the mean rise per block goes as 1/l, the spread much more slowly; both spread/rise ∝ d^{-1/2} | observed on the recursion; simulated falls at blocks 17–24 |
+
+### The brief's targets
+
+| | State |
+|---|---|
+| T1 first-order change of ΔE | replaced: first order in the *weights* (the shift), exact in a for the energy. Holds to checkpoint 4–6 at 410m-size; past a ≈ 3 the shift saturates and it overshoots (0.66 × at 8) |
+| T2 critical step | met to about one checkpoint in simulation (410m-size gone by 4–6); no fitted constant. Version 1 failed |
+| T3 what is written | per block, sign of the back-signal: one direction at the top, decorrelating downward as ov_l; not one pole |
+| T4 why late blocks | answered above |
+| T5 other cases | SGD at the same rate: nothing moves (3 × 10⁻⁵ to checkpoint 8). Width, depth: §6. Token law: weak but not nil |
+
+### Failed or not established
+
+- Version 1 failed four of its six predictions and part of a fifth; version 2 is post hoc on those runs and passed three of five on new ones.
+- **The direction.** Predicted alignment is high by 0.1–0.2. The non-aligned part of a sign vector is treated as
+  random under J; it evidently grows more than that.
+- The dependence on the token law (Q5) is not explained.
+- Nothing here is about Pythia until §8 runs. No released state, tokenizer or Pile count was used.
+- **One tension with a released-checkpoint reading** (post hoc): projecting the shared vector out of step 8 gave falls
+  1, 2, 2 for seeds 3, 8, 9 against 6, 5, 1 at step 0 (`status-C.md` "X22 stage B"), where this account expects the
+  step-0 counts back. That reading's own control failed, and projection is not mean removal. R3 decides.
+- Steps 8 to 512, where falls return, were not touched.
+- Sizes: the simulations train on 2–3 thousand tokens an update against Pythia's 2 million. The coherent part of the
+  update does not need the batch; the rest is noisier here.
+
+## 8. Hand-off: the test on released checkpoints
+
+`python -m tools.early_steps_real --seed 0`, on the machine that holds them (steps 0, 2, 4, 8; CPU, forward passes).
+Its rule, R1–R4, is in the script's docstring, fixed before any released per-block energy at steps 2–8 was read.
+`--dry` runs it on drawn weights without a download. **Do not switch branches there while the 160m chain runs.**
+
+Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
+--seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
+`python -m tools.math_checks.early_steps`. The run records were scratch files and are not committed.

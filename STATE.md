@@ -40,6 +40,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Where things stand (one line each)
 
+- Early training steps (12-28, cloud, tier 1, simulation only): `docs/EARLY_STEPS.md`, on `claude/amazing-planck-tnvdhg` (holds #496's commits). Yours: its released-weight test, after the 160m chain.
 - Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
 - What the project has established, one page (12-27): https://claude.ai/artifact/LKAUFY9veHpAu3NAL3QPwb
 - Pages: X19 and X19′, C8′ below; older ones (overview, repulsive phases, C5 chain, prompt library, C10 U3) in `docs/EXTENDED_STATE.md` §4.
