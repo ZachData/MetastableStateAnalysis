@@ -165,7 +165,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `5cc2d2d311`
+- **Reviewed:** 2026-12-28 · body `db7e79865f`
 <!-- /phase-card -->
 
 ## Units
@@ -731,7 +731,8 @@ longer horizons with weight decay large enough to act.
 ## X22 step 0 on one page: the released step-0 checkpoints fall as drawn weights do, by a count too coarse to say much (read 2026-12-27)
 
 `design-X22.md` (frozen and pushed before any draw). Tier 1. `pythia-410m`, the 7 v1 prompts, V = falls of E₁ by more
-than 10⁻³, summed over prompts. Record `data/trackC/x22/step0/reading.json` (375ad78e4e28, code 923ab2db5627).
+than 10⁻³, summed over prompts. Record `data/trackC/x22/step0/reading.json` (the 12-28 re-run's, 4580031221ad, code 32a2698e80e1; the first
+run's was 375ad78e4e28, code 923ab2db5627).
 Re-run: `python -m trackC_writeup.x22_step0 gate`, `draws` (≈ 75 min on 5 threads), `read`.
 The reading below is the first run's (gated on seed 1). After PR #496's review the gates were re-run on all ten seeds
 and passed, and on 2026-12-28 the same seeded draws under the new fingerprint (`32a2698e80e1`) were completed and read:
