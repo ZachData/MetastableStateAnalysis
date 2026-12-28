@@ -872,5 +872,5 @@ Over 2× the median: one session on the user's "minimum of 10hrs" (four units, f
 | 2026-12-27 | Init/transport: §17 step-0 recursion and plan (cloud) | 18 | 179k | 2.7M | 34k | none |
 | 2026-12-27 | 12-27 afternoon: X19t, X22 step 0, MATH §21, C5 late falls, init-transport merge · subagents: general-purpose sonnet-5-6 4.7M, web-fetch haiku-5-5 131k, web-fetch sonnet-5-6 1.3M | 602 | 367k | 132.3M | 738k | #496 |
 Cumulative: the same session as the row of #495 (95.0M), so this unit's share is 37M. Over 2× the median for the reason given there (one long autonomous session, `LESSONS.md` 9).
-| 2026-12-28 | 12-28 (10 h on state): X22 stages A and B, X13 (d) Parked, the audit, X19t′, #496's reviews · subagents: general-purpose sonnet-5-6 2.4M | 235 | 361k | 55.3M | 168k | #496 |
-Over 2× the median: a second long autonomous session (10 hours on the user's word) with four units and waits on CPU runs that each re-read the context.
+| 2026-12-28 | 12-28 (10 h on state): X22 stages A and B, X13 (d) Parked, the audit, X19t′, #496's reviews · subagents: general-purpose sonnet-5-6 8.6M | 533 | 367k | 125.4M | 327k | #496 |
+Over 2× the median: a second long autonomous session (10 hours on the user's word) with four units, five `/challenge-pr` rounds (the subagent share), and waits on CPU runs that each re-read the context.
