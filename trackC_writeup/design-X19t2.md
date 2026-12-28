@@ -51,3 +51,25 @@ prevents" 0.5.
 
 `tools.design_preflight` omitted, argued as `design-X19t.md`'s: fixed thresholds on per-run descriptive numbers over
 four seeds; no resampling distribution.
+
+## Amendment, 2026-12-28, before any ablation output (`/challenge-pr` on #496, findings 2 and 3)
+
+Written while the arms were training: no `ablate.json` existed. The frozen code (`x19t2.py`) is hashed into the
+records and is not edited; its `read` still prints the old T2 word, **which is superseded**. The amended reading is
+`x19t2_t2.py`'s.
+
+**T2 had no size floor:** the sign on 3 of 4 seeds returns a word 10 times in 16 when there is nothing. **Amended:**
+per run, the statistic is as before (the median R head's score), and its null is the same heads, writes and attention
+with the token identities at the attended positions replaced: the held batches' tokens permuted over all positions,
+1000 draws (one permutation per draw, shared by the heads). A run reads **suppresses** if its score is below the null's
+2.5th percentile, **copies** above the 97.5th, else neither. **Word:** "suppresses what it attends to" or "copies it"
+if at least 3 of the 4 runs read it, else "no specific direct effect". Known answer (refuses): the recomputed score
+equals `ablate.json`'s within 1e-5. Planted (refuse): the constructed −unembedding and +unembedding writes read
+suppresses and copies; the constructed write with the attended identity drawn at random reads neither on at least 3
+runs of 4. **Lean** (placed now): suppresses 0.35, copies 0.3, no specific 0.35.
+
+**T1 cannot separate "repulsive" from "last layer":** R is most of the last layer and the random sets come from layers
+0–2. **Its word is now about "the last layer's attention"**, not about repulsive heads. **Beside, not counted:** on the
+`MIX25` runs (last layer not repulsive), the loss change from ablating as many last-layer heads as R has on the matched
+`H8` seed, against 16 random same-size sets from layers 0–2.
+
