@@ -1,12 +1,13 @@
 """
-tools/early_steps_real.py — the hand-off of ``docs/EARLY_STEPS.md``: test version 2 on the released
+tools/early_steps_real.py — the hand-off of ``docs/EARLY_STEPS.md``: test version 3 on the released
 ``pythia-410m`` checkpoints (steps 0, 2, 4, 8) and the 7 v1 prompts. CPU, forward passes only.
 
     python -m tools.early_steps_real --seed 0          # on the machine that holds the checkpoints
     python -m tools.early_steps_real --dry             # no download: drawn weights, only checks the code runs
 
 The rule, fixed 2026-12-28 before any released per-block energy or state at steps 2-8 was read
-(known already: raw fall counts, 0 at step 8):
+(known already: raw fall counts, 0 at step 8). Amended the same day, still before any was read: the predictor is
+version 3 (§9), thresholds unchanged, version 2's numbers printed beside:
 
     R1  mean-token shift of states L/2 and L-1 from step 0 is within a factor 1.5 of tau_k D_l, steps 4 and 8
     R2  cos(shift at state L-1, m) within 0.15 of predicted, steps 4 and 8, where m is the sign of the last
@@ -45,7 +46,8 @@ def released(seed: int):
 
 def evaluate(load, prompts) -> dict:
     d, L = th.SHAPES[SIZE]
-    rs = [th.predict(d, L, STEPS, ids=ids, propagate=True) for ids in prompts]
+    rs = [th.predict(d, L, STEPS, ids=ids, propagate=True, scramble=True, common=True) for ids in prompts]
+    r2 = [th.predict(d, L, STEPS, ids=ids, propagate=True) for ids in prompts]
     E, Ec, states, bias = {}, {}, {}, {}
     for k in STEPS:
         m = load(k)
@@ -59,10 +61,12 @@ def evaluate(load, prompts) -> dict:
     for k in (4, 8):
         shift = np.mean([np.stack([(x - b).mean(0) for x, b in zip(X, B)])
                          for X, B in zip(states[k], states[0])], axis=0)
-        D = np.mean([th.tau(k) * r["D"] for r in rs], axis=0)
+        D = np.mean([th.tau(k) * r["rows"][k]["D"] for r in rs], axis=0)
         ratio = [float(np.linalg.norm(shift[l]) / D[l]) for l in (L // 2, L - 1)]
         cos = float(shift[L - 1] @ direction / (np.linalg.norm(shift[L - 1]) * np.linalg.norm(direction) + 1e-30))
-        want = float(np.mean([r["cos_top"][L - 1] for r in rs]))
+        want = float(np.mean([r["rows"][k]["cos_top"][L - 1] for r in rs]))
+        ratio2 = [float(np.linalg.norm(shift[l]) / np.mean([th.tau(k) * r["D"][l] for r in r2])) for l in (L // 2, L - 1)]
+        want2 = float(np.mean([r["cos_top"][L - 1] for r in r2]))
         centred = float(np.max(np.abs(Ec[k] / Ec[0] - 1)))
         d0, dk = np.diff(E[0], axis=1), np.diff(E[k], axis=1)
         f = np.array([(d0[j] - r["rows"][k]["mu"]) * r["rows"][k]["keep"] + r["rows"][k]["mu"] + r["rows"][k]["push"]
@@ -70,6 +74,7 @@ def evaluate(load, prompts) -> dict:
         rmse = float(np.sqrt(np.mean((f - dk) ** 2)) / (np.sqrt(np.mean((d0 - dk) ** 2)) + 1e-30))
         falls = int((((E[k][:, :-1] - E[k][:, 1:]) / E[k][:, :-1]) > th.TOL).sum())
         out[k] = {"shift_ratio": ratio, "cos": cos, "cos_predicted": want, "centred_change": centred,
+                  "version2_shift_ratio": ratio2, "version2_cos_predicted": want2,
                   "rmse_ratio": rmse, "falls": falls,
                   "R1": all(1 / 1.5 <= x <= 1.5 for x in ratio), "R2": abs(cos - want) <= 0.15,
                   "R3": centred <= 0.01, "R4": None if k == 4 else rmse <= 0.5}

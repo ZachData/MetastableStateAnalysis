@@ -176,7 +176,7 @@ checkpoint 8.** Monotone energy from step 8 is therefore not evidence that the n
 ## 8. Hand-off: the test on released checkpoints
 
 `python -m tools.early_steps_real --seed 0`, on the machine that holds them (steps 0, 2, 4, 8; CPU, forward passes).
-Its rule, R1–R4, is in the script's docstring, fixed before any released per-block energy at steps 2–8 was read.
+Its rule, R1–R4, is in the script's docstring, fixed before any released per-block energy at steps 2–8 was read. Amended the same day, still before any was read: it tests version 3 (§9) with the same thresholds and prints version 2 beside.
 `--dry` runs it on drawn weights without a download. **Do not switch branches there while the 160m chain runs.**
 
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
