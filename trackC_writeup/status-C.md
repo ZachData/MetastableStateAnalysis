@@ -103,7 +103,7 @@
   - C8′ (j) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): BKX, an overshoot at BKL's step (ratio scale; 0.982 × absolute) right after the branch, reads "none" on the grid matched by offset to BKL's, as BKL did; with BKM (0.999 × absolute) reading "timing", rule T's label flips inside a 1.8 % step band around BKL's size, by one prompt, so whether an early arm at BKL's size has a transient depends on the scale; on the unmatched finer grid, a run at exactly the minimum span, by one prompt. Rule T's span cliff decided both (h) and (j); a read without it is ROADMAP §8 C8′ (k) — `trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"
   - C8′ (k) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): without the span cutoff, a per-prompt graded count with an exact sign-flip null over the 7 prompts leaves neither early arm at BKL's size separated from BKL (both pairs unresolvable: 2–3 prompts tie); the replicate check and the positive control pass; so "early" at BKL's size is open, not refuted; more prompts on the kept checkpoints is ROADMAP §8 C8′ (m) — `trackC_writeup/status-C.md` "C8′ (k) on one page (closed 2026-11-30)"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
-  - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks converge more than norms). `trackC_writeup/status-C.md` "X22 stage B on one page"
+  - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
 - **Superseded / wrong:**
@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `2e0727a160`
+- **Reviewed:** 2026-12-28 · body `ee9dfa4d0e`
 <!-- /phase-card -->
 
 ## Units
@@ -779,6 +779,7 @@ Per layer and prompt, z = (observed ΔE₁ − μ) / σ.
 
 - **This is X3 with power.** The same statistic reads the output σ × 2 sets (z mean 3.8) and the **× 1.1 sets** (0.52)
   "not as the law". The fall count of X3 at step 0 could not see × 2.
+- P4 tests the bulk of ΔE₁ over 1,680 cells, not the falls; the falls' own comparison is 1.6 seen against 1.87.
 - The variance is mostly the cross term (84 %), then the quadratic (13 %), attention-head (1.2 %) and MLP (1.1 %) terms.
 - **Not a per-seed forecast.** Across the law draws, a set's conditional expected count does not track its observed one
   (r = −0.03; real seeds 3 and 8: expected 1.7, seen 6 and 5): the 7 prompts fall together at one layer.
@@ -806,7 +807,8 @@ function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in th
 - **The init is not specially bad on this count.** The released step-0 falls are compatible with the init law (the z
   test), and the law's fall rate is a finite-width effect. Compatibility, not a proof that nothing else would give them.
 - **The step-8 removal of the falls sits in the output matrices' rank-one changes** (X5; the last step post hoc).
-- **Ten trained seeds share stable ranks more than norms** (X8, "mixed").
+- **Ten trained seeds move stable ranks in a common direction more than norms** (X8, "mixed"). No number ends tighter
+  across seeds than at init, so the plan's "a set the seeds share" is not seen.
 
 **Not established:** the plan's H-T (nothing here shows that leaving the init is what training is *for*); G3's cause
 (which direction those changes write, or why it removes falls); X4 (its control failed); anything past step 8 by
@@ -816,7 +818,7 @@ manufactured falls; about 15 minutes of CPU; could turn "mixed" into a word). (i
 output matrices' rank-one changes write (why: it is the G3 mechanism; about an hour; could name the term for X7).
 X7 (training) and stage C are still yours.
 
-## X22 stage B on one page: the step-8 removal of the falls is in the output matrices' rank-one changes; trained seeds agree on stable ranks more than on norms (read 2026-12-28)
+## X22 stage B on one page: the step-8 removal of the falls is in the output matrices' rank-one changes; trained seeds move stable ranks in a common direction more than norms (read 2026-12-28)
 
 The user's pick (12-28 05:23). `design-X22a.md` (the thread: 3 units, no training), `design-X22b.md` (B1, B2), each
 frozen and pushed before its output. Tier 1. Records `data/trackC/x22/{swap,x8}/`.
@@ -839,6 +841,11 @@ V at steps 0 / 4 / 8 is 6/8/0, 5/5/0, 1/4/0. K1 and K2 pass on all three.
   and the readers' 8, 5, 4. Within the writers, **the output matrices' rank-one changes alone give 0, 0, 0**; the bias
   changes alone give 6, 5, 2 (step 0: 6, 5, 1). So the biases' shared vector, X4's object, is not what removes the
   falls here. Which direction those rank-one changes write is not read.
+- **What "rank-one" means here** (`/challenge-pr` on #496, finding 4): σ₁ / ‖ΔW‖, median over layers, is 0.96 for
+  attention-out and 0.85 for MLP-out (QKV 0.55, MLP in 0.60; in each seed's record). For the writers the rank-one part
+  is most of their change (≈ 92 % and 73 % of its square), so this says **their change** removes the falls, not that a
+  low-rank direction matters against a larger bulk. What it does separate: a random rank-one of the same size does not
+  remove them, and the readers' rank-one changes alone do not.
 
 **B2, X8** (`pythia-410m`, seeds 0–9, step 0 and 143000; 172 numbers: per layer OV's E2, and the norm and stable rank
 of OV, QK, MLP, by the median head; the two embedding matrices). Known answer (permutations and per-head rotations)
@@ -855,6 +862,11 @@ of OV, QK, MLP, by the median head; the two embedding matrices). Known answer (p
 **Word: "mixed"** (share of the 167 moved numbers reading "shared": 0.33; "one destination" needs 0.75). The stable
 ranks read "shared" in 48 of 72 cases (QK's in only 10 of 24 layers), the norms in 0 of 72: between seeds, a norm
 differs by a fifth or more of the distance moved.
+**The plan's "reading against" fired** (`/challenge-pr` on #496, finding 1; promised beside the word by the design):
+**0 of 172 numbers is tighter across the trained seeds than across the inits** (`n_sT_le_s0`; 0 also with the gains
+folded). "Shared" means a common **direction of travel** (the mean moves ≥ 5 × the trained spread), not a common
+endpoint: seeds end further apart than they began. Arguably the literal test could hardly pass (a median over 64 heads
+is very tight at init), but it is what was written.
 **Post hoc** (from #496's review; `x22_x8_beside`, `beside_gains.json`): a LayerNorm gain can be traded against the
 weights that read it, so X8's norms are not function-invariant. With each gain folded into its reader the word stays
 "mixed" (0.34), stable ranks "shared" in 50 of 72 and norms still in 0 of 72; a scale common to every writer is not
@@ -877,6 +889,10 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | the OV turn on three sizes, ten seeds each | the weight files at steps 0 and 1000, own head slicing and eigenvalue share (`audit1228_ov.py`, 60 cells) | **every head of every cell equal** to C10 U1's records (max gap 0) |
 | "at β = 1 the falls are falls of the mean" (1,224 falls, seeds 0–9, steps 128–1000) | the records' E₁ and cosine, own split (`audit1228_mean.py`) | **1,224 falls, ‖m‖² falls at 1,224, its term over half at 1,223**; same direction at ≥ 0.956 of transitions at every step; seed 1 step 512 rebuilt from weights to 9 × 10⁻⁸ |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
+
+**A shared input to name:** the OV rebuild takes each weight directory from C10's own record (checked against the
+step's ref), so a producer that had read the wrong repository would be copied; the reviewer checked all 60 paths
+against their run names.
 
 **The readers the 160m result depends on** (`x19d160.read`, `x19d_subst.reading` / `read`, `x13f.formed`), read
 against `design-X19d.md`: **no defect found that could change a word.** Not fixed, because those files are frozen while
