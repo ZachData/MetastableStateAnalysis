@@ -65,6 +65,8 @@ def main() -> None:
     same = {}
     for seed in range(10):
         recs = records(seed)
+        if len({s for s, _ in recs}) != 18 or len({p for _, p in recs}) != 7 or len(recs) != 126:
+            raise RuntimeError(f"seed {seed}: {len(recs)} records under {folder(seed)}, not 18 steps x 7 prompts")
         for (step, _), r in recs.items():
             e, m = np.asarray(r["e1"]), m2(r)
             de, dm = np.diff(e), 0.5 * np.diff(m)

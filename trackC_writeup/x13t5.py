@@ -40,11 +40,17 @@ def main() -> None:
             raise RuntimeError(f"known answer: {k} later runs {got['later_runs']} against {ref[k]['later_runs']}")
     near = {s: min(states, key=lambda x: abs(x - s)) for s in STEPS}
     counts = {"Ft4": {k: {s: int(mats[k][states.index(near[s])][T]) for s in STEPS} for k in arms}}
+    read = {}
     for a in ("F", "A0"):
-        recs = {(s, p): json.loads((C4 / a / "records" / f"step{s}_{p}.json").read_text()) for s in STEPS for p in V1}
+        paths = {(s, p): C4 / a / "records" / f"step{s}_{p}.json" for s in STEPS for p in V1}
+        recs = {k: json.loads(f.read_text()) for k, f in paths.items()}
+        codes = {r["code"] for r in recs.values()}
+        if len(codes) != 1:
+            raise RuntimeError(f"{a}: records of more than one code: {sorted(codes)}")
+        read[a] = {"code": codes.pop(), "sha": fingerprint(*[paths[k] for k in sorted(paths)])}
         counts[a] = {k: {s: int(cc.per_transition(recs, k, list(STEPS))[i][T]) for i, s in enumerate(STEPS)}
                      for k in arms}
-    out = {"word": word(counts), "counts": counts, "ft4_states": near, "transition": T,
+    out = {"word": word(counts), "counts": counts, "ft4_states": near, "transition": T, "inputs": read,
            "code": fingerprint(__file__, Path(c8pd.__file__), Path(cc.__file__), Path(rl.__file__))}
     write_record(OUT / "reading.json", out, require=("counts",),
                  allow_constant={"counts": "counts may all be 0"})

@@ -110,6 +110,12 @@ must stay equivariant to it (≤ 1e-8), under AdamW it must not (> 1e-3).
 change of basis: the non-zero eigenvalues and singular values of each head's OV = O_h V_h and the singular values of
 QK; the singular values of the MLP's W_out W_in; the singular values of the embedding and unembedding.
 
+**Correction (2026-12-28, after every output; PR #496's review).** The sentence above claims too much. Pythia's
+LayerNorm has a gain per coordinate: doubling it and halving the weights that read it leaves the function and changes
+OV's and QK's singular values. The spectra are invariant under the permutations and the per-head V/O rotations checked
+here, not under every function-preserving change. X8's words are unchanged; what folding the gains in does to them is
+read post hoc (`status-C.md` "X22 stage B").
+
 ## Preflight
 
 `tools.design_preflight` omitted, argued: it models instruments over checkpoint series. Unit A's statistics are

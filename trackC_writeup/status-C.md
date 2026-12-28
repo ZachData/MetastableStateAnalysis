@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `3ddb691acb`
+- **Reviewed:** 2026-12-28 · body `c906cddb1d`
 <!-- /phase-card -->
 
 ## Units
@@ -672,7 +672,9 @@ then `… read` (GPU, ≈ 1 min); beside: `python -m trackC_writeup.x21e_beside`
 `design-X19t.md` (frozen and pushed before any scored run; the user's pick "Toy for the OV turn"). Tier 1.
 GPT-NeoX, 4 layers, d 128, 8 heads, 768 steps on Pile tokens, seeds 1–4 an arm. Record
 `data/trackC/x19t/arms/reading.json` (b130bc33fdc4, run code 2ac70010169d). Re-run:
-`python -m trackC_writeup.x19t prep`, `arms` (≈ 4 h on 8 CPU threads), `read`.
+`python -m trackC_writeup.x19t prep`, `arms` (≈ 4 h on 8 CPU threads), `read`. `x19t.py` changed after this run
+(code token now `731010dc4073`), so `arms` refuses the records above as stale: move `data/trackC/x19t/arms` aside
+first, and keep it (it is this page's evidence).
 
 | arm | changes | last layer's E2 at 768, four seeds | word | layers 0–3, median | held loss |
 |---|---|---|---|---|---|
@@ -779,8 +781,10 @@ Per layer and prompt, z = (observed ΔE₁ − μ) / σ.
   "not as the law". The fall count of X3 at step 0 could not see × 2.
 - The variance is mostly the cross term (84 %), then the quadratic (13 %), attention-head (1.2 %) and MLP (1.1 %) terms.
 - **Not a per-seed forecast.** Across the law draws, a set's conditional expected count does not track its observed one
-  (r = −0.03; real seeds 3 and 8: expected 1.7, seen 6 and 5): the 7 prompts fall together at one layer. G1's plan
-  goal, "predict the fall counts of the real checkpoints", holds for the distribution only.
+  (r = −0.03; real seeds 3 and 8: expected 1.7, seen 6 and 5): the 7 prompts fall together at one layer.
+- **Against G1's plan goal** ("predict the fall counts of the real checkpoints"): the no-weights prediction was tested
+  on drawn sets (P2: 1.87 against 1.78), not on the checkpoints. On the checkpoints, only beside and given their own
+  states, the expected mean count is 1.87 against 1.6 seen, and no seed's own count is forecast.
 
 **X2, falls per draw against width** (64 tokens, L = 24):
 
@@ -799,7 +803,8 @@ function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in th
 
 ## X22 closed 2026-12-28 at its exit (3 units): what it established
 
-- **The init is not specially bad on this count.** Its falls are the law's, at the law's rate, from finite width.
+- **The init is not specially bad on this count.** The released step-0 falls are compatible with the init law (the z
+  test), and the law's fall rate is a finite-width effect. Compatibility, not a proof that nothing else would give them.
 - **The step-8 removal of the falls sits in the output matrices' rank-one changes** (X5; the last step post hoc).
 - **Ten trained seeds share stable ranks more than norms** (X8, "mixed").
 

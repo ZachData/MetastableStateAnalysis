@@ -907,7 +907,8 @@ def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bo
 
 
 def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
-    """``{k: v for ...}`` whose ``v`` is text, or ``w[k]`` where every ``w[...] = x`` in the function is text."""
+    """``{k: v for ...}`` whose ``v`` is text, or ``w[k]`` where every ``w[...] = x`` above the comprehension is
+    text. Unknown, so not flagged: a ``w`` the comprehension binds itself, or one ``update`` can add to."""
     if not isinstance(value, ast.DictComp):
         return False
     v = value.value
@@ -915,8 +916,22 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
         return True
     if not (isinstance(v, ast.Subscript) and isinstance(v.value, ast.Name)):
         return False
-    values = [n.value for n in _own_nodes(fn) if isinstance(n, ast.Assign) for t in n.targets
-              if isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id == v.value.id]
+    name = v.value.id
+    if any(isinstance(n, ast.Name) and n.id == name for g in value.generators for n in ast.walk(g.target)):
+        return False
+    values = []
+    for n in sorted((n for n in _own_nodes(fn) if isinstance(n, (ast.Assign, ast.Call)) and n.lineno < value.lineno),
+                    key=lambda n: (n.lineno, n.col_offset)):
+        if isinstance(n, ast.Call):
+            f = n.func
+            if isinstance(f, ast.Attribute) and f.attr == "update" and getattr(f.value, "id", None) == name:
+                return False
+            continue
+        for t in n.targets:
+            if any(isinstance(x, ast.Name) and x.id == name and isinstance(x.ctx, ast.Store) for x in ast.walk(t)):
+                values = []                       # a rebinding: what was filled before is gone
+            elif isinstance(t, ast.Subscript) and getattr(t.value, "id", None) == name:
+                values.append(n.value)
     return bool(values) and all(_texty(x, str_fns) for x in values)
 
 

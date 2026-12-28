@@ -145,3 +145,29 @@ def read(a):
     write_record(p, out, require=("words", "counts", "also"))
 '''
     assert [k for _, k in F(src)] == ["words", "also"]
+
+
+def test_a_comprehension_is_not_flagged_when_the_source_is_unknown():
+    """PR #496's review: a shadowed name, a later assignment and ``update`` each leave the key possibly numeric."""
+    shadow = '''
+def read(a):
+    w = {}
+    w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for w in ({"n": 1},) for k in w}}, require=("cells",))
+'''
+    later = '''
+def read(a):
+    w = {"n": 1}
+    out = {"cells": {k: w[k] for k in w}}
+    w["label"] = "later"
+    write_record(p, out, require=("cells",))
+'''
+    updated = '''
+def read(a):
+    w = {}
+    w["label"] = "ok"
+    w.update({"n": 1})
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(shadow) == [] and F(updated) == []
+    assert F(later) == []

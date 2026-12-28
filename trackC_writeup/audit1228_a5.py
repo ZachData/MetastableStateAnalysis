@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from core.config import PROMPTS
+from core.record_load import fingerprint, load_record
 
 REPO = Path(__file__).resolve().parent.parent
 HUB = Path("/run/media/system/HDD_1TB/mets_data/hf/hub")          # the PolyPythias seeds' checkpoints
@@ -67,7 +68,10 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for seed in a.seeds:
         path = OUT / f"a5_seed{seed}.json"
-        rec = json.loads(path.read_text()) if path.exists() else {"seed": seed, "e1": {}}
+        code = fingerprint(__file__)
+        old = load_record(path, expect={"code": code, "seed": seed})          # refuses another code's record
+        rec = {"seed": seed, "code": code, "e1": {}} if old is None else old
+        rec.pop("_populated", None)                                           # the writer's own counts
         for step in STEPS:
             if str(step) not in rec["e1"]:
                 rec["e1"][str(step)] = one_state(seed, step, ids)

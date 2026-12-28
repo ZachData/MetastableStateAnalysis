@@ -79,8 +79,8 @@ def test_a_done_run_from_other_code_is_refused(tmp_path):
     run = tmp_path / "H8_s1"
     run.mkdir()
     (run / "record.json").write_text(json.dumps({"done": True, "code": "000000000000", "cfg": t.cfg("H8"),
-                                                 "prep": {}}))
-    with pytest.raises(RecordStale):
+                                                 "steps": 768, "prep": {}}))
+    with pytest.raises(RecordStale, match="code"):
         t.train("H8", 1, tmp_path, 768, 1, root=tmp_path)
 
 
