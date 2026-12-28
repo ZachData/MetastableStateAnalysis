@@ -870,3 +870,5 @@ Over 2× the median: one session running since 12-24 05:00 on the user's "at min
 | 2026-12-27 | 12-27: 160m resume, X19d substitute readouts, X16 §17–19, X13w, #495's reviews, records re-run, pages audited · subagents: general-purpose sonnet-5-6 4.7M, web-fetch haiku-5-5 131k | 437 | 367k | 95.0M | 613k | #495 |
 Over 2× the median: one session on the user's "minimum of 10hrs" (four units, four reviews, re-runs after them) through a compaction, with waits on CPU runs and reviews that each re-read the context (`LESSONS.md` 9).
 | 2026-12-27 | Init/transport: §17 step-0 recursion and plan (cloud) | 18 | 179k | 2.7M | 34k | none |
+| 2026-12-27 | 12-27 afternoon: X19t, X22 step 0, MATH §21, C5 late falls, init-transport merge · subagents: general-purpose sonnet-5-6 4.7M, web-fetch haiku-5-5 131k, web-fetch sonnet-5-6 1.3M | 602 | 367k | 132.3M | 738k | #496 |
+Cumulative: the same session as the row of #495 (95.0M), so this unit's share is 37M. Over 2× the median for the reason given there (one long autonomous session, `LESSONS.md` 9).

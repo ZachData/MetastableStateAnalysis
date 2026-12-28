@@ -37,7 +37,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-**#495 merged 12-27.** This session's work is on `claude/x19t-1227` (from the local branch `claude/x19d-1223`); PR opens with X19t's read. **Pull or switch only after the 160m chain ends** (the run imports from this tree). Nothing is stranded on an unmerged branch (checked 12-27: `s3f-1212`, `s4u2-1210`, `x3g-design-proposed` are superseded on main). Deletable branches (yours): `state_log.md` "Consolidation 2026-12-27". `./scripts/status.sh` prints CI, smoke and PRs.
+**One PR: #496** (`claude/x19t-1227`, pushed from the local branch `claude/x19d-1223`). #495 merged 12-27. **Pull or switch only after the 160m chain ends** (the run imports from this tree). Nothing is stranded on an unmerged branch (checked 12-27: `s3f-1212`, `s4u2-1210`, `x3g-design-proposed` are superseded on main). Deletable branches (yours): `state_log.md` "Consolidation 2026-12-27". `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
