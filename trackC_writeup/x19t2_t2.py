@@ -22,7 +22,27 @@ LEVEL = 2.5
 
 
 def code_sha() -> str:
-    return fingerprint(__file__, x19t2.__file__)
+    """This file and every module `x19t2` hashes into its own records."""
+    return fingerprint(__file__, x19t2.__file__, extra={"x19t2": x19t2.code_sha()})
+
+
+def inputs(arm: str, seed: int) -> dict:
+    """Digests of what a record was computed from."""
+    d = OUT / f"{arm}_s{seed}"
+    return {f.name: fingerprint(f) for f in (d / "record.json", d / "model.pt", d / "ablate.json") if f.exists()}
+
+
+def gated(arm: str, seed: int) -> bool:
+    """Unit 1's gate: the run's last layer reads repulsive."""
+    r = json.loads((OUT / f"{arm}_s{seed}" / "record.json").read_text())
+    return float(np.median(r["e2"][-1])) <= x19t2.REPULSIVE
+
+
+def loaded(path: Path, arm: str, seed: int) -> dict:
+    r = json.loads(path.read_text())
+    if r["code"] != code_sha() or r["inputs"] != inputs(arm, seed):
+        raise RuntimeError(f"{path}: another code or other inputs")
+    return r
 
 
 def held(arm: str, seed: int):
@@ -146,18 +166,20 @@ def run() -> int:
     for arm in x19t2.ABLATED:
         for seed in x19t2.SEEDS:
             path = OUT / f"{arm}_s{seed}" / "ablate.json"
-            if not path.exists():
-                print(f"{arm}_s{seed}: not ablated (the gate)", flush=True)
+            if not path.exists() or not gated(arm, seed):
+                print(f"{arm}_s{seed}: not ablated or not through the gate", flush=True)
                 continue
             rec = one(arm, seed)
-            write_record(OUT / f"{arm}_s{seed}" / "t2_amend.json", {**rec, "code": code_sha()},
+            write_record(OUT / f"{arm}_s{seed}" / "t2_amend.json",
+                         {**rec, "code": code_sha(), "inputs": inputs(arm, seed)},
                          require=("score",))
             print(arm, seed, rec["reads"], round(rec["score"], 4), rec["planted"], flush=True)
     for seed in x19t2.SEEDS:
         ab = OUT / f"H8_s{seed}" / "ablate.json"
         if ab.exists() and (k := len(json.loads(ab.read_text())["R"])):
             rec = beside_mix(seed, k)
-            write_record(OUT / f"MIX25_s{seed}" / "t1_beside.json", {**rec, "code": code_sha()},
+            write_record(OUT / f"MIX25_s{seed}" / "t1_beside.json",
+                         {**rec, "code": code_sha(), "inputs": inputs("MIX25", seed)},
                          require=("last_layer",))
             print("MIX25", seed, rec, flush=True)
     return 0
@@ -176,17 +198,16 @@ def read() -> int:
         recs = []
         for seed in x19t2.SEEDS:
             p = OUT / f"{arm}_s{seed}" / "t2_amend.json"
-            if p.exists():
-                r = json.loads(p.read_text())
-                if r["code"] != code_sha():
-                    raise RuntimeError(f"{p}: another code")
-                recs.append(r)
+            if p.exists() and gated(arm, seed):
+                recs.append(loaded(p, arm, seed))
         ok = (all(r["planted"]["minus"] == "suppresses" and r["planted"]["plus"] == "copies" for r in recs)
-              and sum(r["planted"]["random"] == "neither" for r in recs) >= min(3, len(recs)))
+              and sum(r["planted"]["random"] == "neither" for r in recs) >= 3)     # the design's 3 of 4
         out["arms"][arm] = {"word": word(recs) if recs and ok else "refused: a planted check failed or no run",
                             "runs": [{k: r[k] for k in ("score", "null_lo", "null_hi", "reads", "planted")}
                                      for r in recs]}
-    out["mix25_beside"] = [json.loads(p.read_text()) for p in sorted(Path(OUT).glob("MIX25_s*/t1_beside.json"))]
+    mix = [(OUT / f"MIX25_s{s}" / "t1_beside.json", s) for s in x19t2.SEEDS]
+    out["mix25_beside"] = [{k: v for k, v in loaded(p, "MIX25", s).items() if k != "inputs"}
+                           for p, s in mix if p.exists()]
     write_record(OUT / "reading_t2.json", out, require=("arms",), allow_constant={"arms": "words repeat"})
     print(json.dumps(out, indent=1))
     return 0
