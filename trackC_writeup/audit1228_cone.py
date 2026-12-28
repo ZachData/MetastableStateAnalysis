@@ -2,7 +2,8 @@
 Code and claim audit (2026-12-28): the one part of the cluster row that is a plain geometric fact, "one cone plus
 outliers, no antipodal split", rebuilt from the weights. For every hidden state of the 7 prompts on 410m, the
 unit tokens' cosines with their own mean direction, and (as phase 1b did) whether any direction among the top 64
-right singular vectors has every token on its side: a yes lifts to full d, where with n <= d it would be free.
+right singular vectors has every token on its side: a yes lifts to full d, where with n <= d and tokens in general position
+it would be free.
 The rest of the row (the matched Gaussian, the cluster definitions) is not rebuilt. Tier 1; scores nothing.
 
     python -m trackC_writeup.audit1228_cone

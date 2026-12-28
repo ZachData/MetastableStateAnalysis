@@ -919,7 +919,7 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
     name = v.value.id
     if any(isinstance(n, ast.Name) and n.id == name for g in value.generators for n in ast.walk(g.target)):
         return False
-    values = []
+    values, unknown = [], False
     for n in sorted((n for n in _own_nodes(fn) if isinstance(n, (ast.Assign, ast.Call)) and n.lineno < value.lineno),
                     key=lambda n: (n.lineno, n.col_offset)):
         if isinstance(n, ast.Call):
@@ -929,10 +929,15 @@ def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
             continue
         for t in n.targets:
             if any(isinstance(x, ast.Name) and x.id == name and isinstance(x.ctx, ast.Store) for x in ast.walk(t)):
-                values = []                       # a rebinding: what was filled before is gone
+                # a rebinding: what was filled before is gone; a literal dict brings its own values
+                rhs = n.value
+                if isinstance(t, ast.Tuple) and isinstance(rhs, ast.Tuple) and len(t.elts) == len(rhs.elts):
+                    rhs = next((v for x, v in zip(t.elts, rhs.elts) if getattr(x, "id", None) == name), rhs)
+                literal = isinstance(rhs, ast.Dict) and None not in rhs.keys
+                values, unknown = (list(rhs.values), False) if literal else ([], True)
             elif isinstance(t, ast.Subscript) and getattr(t.value, "id", None) == name:
                 values.append(n.value)
-    return bool(values) and all(_texty(x, str_fns) for x in values)
+    return not unknown and bool(values) and all(_texty(x, str_fns) for x in values)
 
 
 def require_text_keys(text: str) -> list[tuple[int, str]]:

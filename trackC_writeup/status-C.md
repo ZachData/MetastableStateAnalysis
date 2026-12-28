@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `647ec16951`
+- **Reviewed:** 2026-12-28 · body `5cfd319c34`
 <!-- /phase-card -->
 
 ## Units
@@ -673,8 +673,9 @@ then `… read` (GPU, ≈ 1 min); beside: `python -m trackC_writeup.x21e_beside`
 GPT-NeoX, 4 layers, d 128, 8 heads, 768 steps on Pile tokens, seeds 1–4 an arm. Record
 `data/trackC/x19t/arms/reading.json` (b130bc33fdc4, run code 2ac70010169d). Re-run:
 `python -m trackC_writeup.x19t prep`, `arms` (≈ 4 h on 8 CPU threads), `read`. `x19t.py` changed after this run
-(code token now `731010dc4073`), so `arms` refuses the records above as stale: move `data/trackC/x19t/arms` aside
-first, and keep it (it is this page's evidence).
+(code token now `731010dc4073`), so `arms` refuses the records above as stale: give `arms` and `read` a new folder
+with `--out`, and leave `data/trackC/x19t/arms` in place (it is this page's evidence, and `x19t2`'s reads use its
+`bulk.json`).
 
 | arm | changes | last layer's E2 at 768, four seeds | word | layers 0–3, median | held loss |
 |---|---|---|---|---|---|
@@ -804,8 +805,9 @@ function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in th
 
 ## X22 closed 2026-12-28 at its exit (3 units): what it established
 
-- **The init is not specially bad on this count.** The released step-0 falls are compatible with the init law (the z
-  test), and the law's fall rate is a finite-width effect. Compatibility, not a proof that nothing else would give them.
+- **The init is not specially bad on this count.** The released step-0 checkpoints' energy changes are compatible with
+  the init law (the z test, P4), their fall count is near what it predicts (step 0: 1.6 seen, 1.87 expected, beside),
+  and the law's fall rate is a finite-width effect. Compatibility, not a proof that nothing else would give them.
 - **The step-8 removal of the falls sits in the output matrices' rank-one changes** (X5; the last step post hoc).
 - **Ten trained seeds move stable ranks in a common direction more than norms** (X8, "mixed"). No number ends tighter
   across seeds than at init, so the plan's "a set the seeds share" is not seen.
@@ -891,7 +893,7 @@ the only common inputs, unless said). Tier 1; it scores nothing. Records `data/t
 | with a ten times longer warmup, the mean-removed break comes later (C6) | the released 70m weights: own forward, both energies, counts, dates (`audit1228_c6.py`) | **every count equal** to U1b's records at all 18 steps and all four thresholds; centred date 1000 on `pythia-70m`, **2000 on `warmup01`**; energies within 3 × 10⁻⁶ |
 | the mean-removed break on 410m seed 0 is at 1000 (C2 unit 3; the order row) | the released 410m weights, same script | counts equal to the records at all 18 steps; 1000 (the raw break 512) |
 | editing every head's OV map does not undo the break (S2) | the 410m weights and `design-S2.md`'s formulas: own K, own hooks, CPU float32 (`audit1228_s2.py`) | **26 of 26 counts equal** to the GPU records (unedited, symmetric part, rotation removed at seven steps; own step-128 map at five). The 40 random controls, so the "beyond random edits" labels and the copying score G, were **not** rebuilt |
-| token clusters are weak: one cone plus outliers (the cone part only; phase 1b) | 410m's states: own forward, mean direction, and an LP in the top 64 singular directions (`audit1228_cone.py`) | at 143000, 1000 and 4000 **all 175 states are in an open half-space**. At steps 0–512 the raw embedding is not, on 4–5 of 7 prompts. **A defect in 1b's stated result:** its pilot passed those by re-running in full d, where the test cannot fail (54 of 6,075 layer-states; `status-1b.md` "Corrections received"). The row, about the trained model, stands; the matched Gaussian and the cluster definitions were not rebuilt |
+| token clusters are weak: one cone plus outliers (the cone part only; phase 1b) | 410m's states: own forward, mean direction, and an LP in the top 64 singular directions (`audit1228_cone.py`) | at 143000, 1000 and 4000 **all 175 states are in an open half-space**. At steps 0–512 no separating direction is found **in those 64 directions** for the raw embedding, on 4–5 of 7 prompts (in full d one exists). **A defect in 1b's stated result:** its pilot passed those by re-running in full d, where the test cannot fail (54 of 6,075 layer-states; `status-1b.md` "Corrections received"). The row, about the trained model, stands; the matched Gaussian and the cluster definitions were not rebuilt |
 | induction rests on about four substantial heads in layers 5–15, formed between steps 512 and 4000 (7d) | 410m at 16000: all 384 heads knocked out one at a time, own loop, the producer's 8 sequences as input (`audit1228_7d.py`) | **every head within 1.1 × 10⁻⁵ of 7d's record**; the same top ten (L5H2 1.97, L7H8 1.02, L12H5 0.42, L8H6 0.21, …; 4 above 0.2, 10 above 0.05). At 512 no named head matters; L5H2 and L11H14 by 1000; L7H8 0.24 at 4000 (7d's own curves used 16 sequences: same story, values within 0.21 nats) |
 | the registry: 52 entries, one adjudication, schedule predictions 5 held and 7 failed | `claims/registry.json`'s own notes and `claims/adjudications/` | as stated (held: P-SCH3–6, 10) |
 | each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
@@ -916,7 +918,8 @@ movement), the rest of the cluster row, and anything the page's rows rest on bey
 designs and words).
 
 **Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
-(≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min). CPU.
+(≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min). CPU. The saved measurements are reused by code hash only, so delete
+`data/trackC/audit1228/` before re-running any of them after a prompt or checkpoint change.
 
 ## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
 

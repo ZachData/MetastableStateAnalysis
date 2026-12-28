@@ -147,6 +147,17 @@ def read(a):
     assert [k for _, k in F(src)] == ["words", "also"]
 
 
+def test_a_comprehension_keeps_a_literal_dicts_own_values():
+    """CodeRabbit on #496: a number already in the literal keeps the filled dict from reading as all words."""
+    src = '''
+def read(a):
+    w = {"n": 1}
+    w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(src) == []
+
+
 def test_a_comprehension_is_not_flagged_when_the_source_is_unknown():
     """PR #496's review: a shadowed name, a later assignment and ``update`` each leave the key possibly numeric."""
     shadow = '''

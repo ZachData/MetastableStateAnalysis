@@ -74,7 +74,7 @@ def main() -> None:
     kinds = ("shared", "partly", "not shared", "not moved")
     out = {"word_post_hoc": word, "share_shared_of_moved": share, "moved": moved, "known_gap": known,
            "by_invariant": {k: {x: v.count(x) for x in kinds} for k, v in by.items()}, "numbers": w_,
-           "code": fingerprint(__file__, x8.__file__)}
+           "code": fingerprint(__file__, x8.__file__, x8.s0.__file__)}
     write_record(x8.OUT / "beside_gains.json", out, require=("numbers",), allow_constant={"numbers": "words repeat"})
     print(json.dumps({k: v for k, v in out.items() if k != "numbers"}))
 
