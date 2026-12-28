@@ -18,7 +18,8 @@ import numpy as np
 
 from tools import early_steps_theory as th
 
-VOCAB, HEADS = 50304, {"70m": 8, "160m": 12, "410m": 16, "w768L18": 12, "w1024L8": 16}
+VOCAB, HEADS = 50304, {"70m": 8, "160m": 12, "410m": 16, "w768L18": 12, "w1024L8": 16,
+                      "w768L24": 12, "w512L16": 8, "w384L24": 6}
 ARMS = ("full", "writers_frozen", "writers_only", "sgd")
 BATCH, ROW = 24, 129
 LENGTHS = (64, 64, 64, 64, 20, 64, 64)
@@ -114,7 +115,7 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
             "writers_only": is_writer}[arm]
     for n, p in m.named_parameters():
         p.requires_grad_(keep(n))
-    if size == "410m":      # recompute activations on the way back: the same gradient, within 15 GB
+    if size in ("410m", "w768L24"):      # recompute activations on the way back: the same gradient, within 15 GB
         m.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     named = [(n, p) for n, p in m.named_parameters() if p.requires_grad]
     dec = [p for n, p in named if p.ndim > 1]

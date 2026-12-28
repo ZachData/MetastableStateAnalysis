@@ -182,3 +182,66 @@ Its rule, R1–R4, is in the script's docstring, fixed before any released per-b
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. The run records were scratch files and are not committed.
+
+## 9. Version 3 (same day): the direction, the shared slope, saturation; and the initial falls
+
+Derived after §6, each term added because a measurement on §4–§6's runs or on initial networks disagreed. So its
+agreement with those runs is not a test; the predictions below are.
+
+**D5'. Shared slope.** A vector added to every token passes an MLP through the token mean of each neuron's slope, so
+D4's E[gelu′²] becomes E[gelu′(u) gelu′(v)] at the correlation of two tokens.
+
+**D6. A signal carried back and forward does not stay itself.** Let M = Π (I + J_j) over the blocks a shift passes
+through, J_j free with variance χ_j. The part of s_m along δ_{m+1} arrives as M Mᵀ δ_l / |Mᵀ δ_l|. Its component
+along δ_l is the growth g = |δ_{m+1}| / |δ_l| (D4, exact) and its squared length is g² r, with
+
+**r = tr E(MMᵀ)² d / (tr E MMᵀ)² = 1 + Σ_j (1 − (1 + χ_j)⁻²)**
+
+so it keeps cosine r^{−1/2} with δ_l, and two writers' carried parts overlap g_m g_n r of the later one. Versions 1
+and 2 took r = 1.
+
+**D7. Saturation.** LayerNorm divides by the stream's length, which the shift raises by √(1 + a_l²). So block l's
+Jacobian has χ_l / (1 + a_l²), solved with a_l = τ D_l / |x_l| as a fixed point. The writers' own inputs are held at
+their initial size (not derived).
+
+**Direct test of D5' and D6 on initial networks, no training** (`python -m tools.early_steps_jacobian`, automatic
+differentiation, three depths at each of four sizes): growth within 5 % of predicted at most points (largest miss
+2.45 against 2.57), kept cosine within 0.02. Versions 1 and 2 assumed a kept cosine of 1; measured 0.48–0.86.
+
+**On §4–§6's runs** (post hoc): shift norm measured over predicted 0.83–1.17 at states L/2 and L−1, all five shapes,
+checkpoints 2–8 (version 1: 1.5–2.85); cosine at L−1 within 0.08 (version 2: within 0.23). Fall counts are not
+improved: still early at 410m-size.
+
+**Three further statements**
+
+| Statement | Label |
+|---|---|
+| Deep limit, χ_l = κ/l, carried parts only: cos²(carried shift, δ_top) → (2 − κ)/(2 + κ); at κ ≥ 2 the alignment is lost | derived; slow to converge in L |
+| Initial spread of a block's change σ_l ≈ s/√(d l) beside its mean m/l, so the score is (m/s)√(d/l): **the last block's fall odds depend on d and L through d/L** | derived from two power laws read off the recursion |
+| A typical fall, one spread deep, needs a_l ≲ σ_l/(μ_l + θ) ≈ 0.6 to disappear (θ the count's threshold) | derived, an upper estimate (it drops the push) |
+
+**Predictions, written before the runs** (`python -m tools.early_steps_v3 freeze` and `init-freeze`):
+
+Training, to checkpoint 12, two seeds each, on shapes never run:
+
+| Shape (d, L) | (768, 24) | (512, 16) | (384, 24) |
+|---|---|---|---|
+| shift norm at state L−1, checkpoints 4 / 8 / 12 | 4.52 / 14.2 / 26.3 | 1.53 / 6.30 / 11.9 | 1.64 / 6.14 / 11.1 |
+| cos at state L−1, checkpoints 4 / 8 / 12 | .506 / .602 / .662 | .500 / .530 / .586 | .496 / .547 / .614 |
+| expected falls at checkpoint 0; half of them gone by | 3.93; 3 | 2.55; 5 | 10.64; 5 |
+
+| | Passes if, per shape |
+|---|---|
+| R1 | shift norm measured / predicted in 0.8–1.25 at states L/2 and L−1, checkpoints 2, 4, …, 12 |
+| R2 | cos at state L−1 within 0.08 at the same checkpoints |
+| R3 | cos at state L−1 higher at checkpoint 12 than at 2 |
+| R4 | falls ≤ 0.5 at checkpoint 8, and the first checkpoint at half the initial count within 1 of predicted |
+| R5 | per-block RMSE ratio of D5's forecast ≤ 0.5 at checkpoints 6 and 8 |
+
+Initial falls, drawn weights, forward passes only (R6 passes per shape if measured is within 30 % of predicted or
+two standard errors):
+
+| (d, L) | (256,6) | (512,12) | (768,18) | (1024,24) | (128,8) | (256,16) | (384,24) |
+|---|---|---|---|---|---|---|---|
+| d/L | 42.7 | 42.7 | 42.7 | 42.7 | 16 | 16 | 16 |
+| expected falls, seven prompts | 0.31 | 0.98 | 1.64 | 2.19 | 2.90 | 6.91 | 10.64 |

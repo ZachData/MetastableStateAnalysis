@@ -15,7 +15,8 @@ from trackC_writeup import x22_spread as xs
 VAR = ie.VAR_PRE
 PEAK_LR, WARMUP = 1e-3, 1430
 SHAPES = {"70m": (512, 6), "160m": (768, 12), "410m": (1024, 24),
-          "w768L18": (768, 18), "w1024L8": (1024, 8)}      # the last two: unrun when version 2 was written
+          "w768L18": (768, 18), "w1024L8": (1024, 8),      # unrun when version 2 was written
+          "w768L24": (768, 24), "w512L16": (512, 16), "w384L24": (384, 24)}      # unrun when version 3 was written
 TOL = 1e-3
 
 
@@ -54,6 +55,21 @@ def recursion(d: int, L: int, ids, seed=1, n_mc=100):
     return ie.recursion(ids, "tmp", np.random.default_rng(seed))
 
 
+def gprime_pair(rho: float) -> float:
+    """E[gelu'(u) gelu'(v)] for two tokens' pre-activations: variance VAR each, correlation rho.
+
+    A shared perturbation is carried by the token mean of each neuron's slope, so this replaces E[gelu'^2]."""
+    x, w = _gauss()
+    h = 1e-5
+
+    def dg(z):
+        return (ie.gelu(z + h) - ie.gelu(z - h)) / (2 * h)
+
+    a = np.sqrt(VAR) * x
+    b = rho * a[:, None] + np.sqrt(VAR * max(1 - rho * rho, 0.0)) * x[None, :]
+    return float((w * dg(a) * (dg(b) * w[None, :]).sum(1)).sum())
+
+
 def forward_side(d: int, L: int, Gs):
     """Per block l: rho_l (mean cosine, diagonal included), K_l = |shift per unit summed LR|."""
     out = []
@@ -66,15 +82,26 @@ def forward_side(d: int, L: int, Gs):
     return out
 
 
+def normalise_mean(G) -> float:
+    """The mean cosine over pairs of different tokens."""
+    C = ie.normalise(G)
+    n = len(C)
+    return float((C.sum() - n) / (n * (n - 1)))
+
+
 def norm2(G, mean: bool) -> float:
     """|x|^2: version 1 took token 0, which attends only to itself and is the largest; version 2 the mean."""
     return float(np.mean(np.diag(G))) if mean else float(G[0, 0])
 
 
-def backward_overlap(d: int, L: int, Gs, mean=False):
+def backward_overlap(d: int, L: int, Gs, mean=False, common=False):
     """corr(delta_l, delta_top) under gradient independence: prod_{m >= l} (1 + chi_m)^(-1/2)."""
     Egp = mean_gprime_sq()
-    chi = [(8 / 5 + 32 / 5 * Egp) * d / (L * L * norm2(Gs[m], mean)) for m in range(L)]
+    if common:                  # version 3: the slope two tokens share, not one token's own
+        slope = [gprime_pair(float(normalise_mean(Gs[m]))) for m in range(L)]
+    else:
+        slope = [Egp] * L
+    chi = [(8 / 5 + 32 / 5 * slope[m]) * d / (L * L * norm2(Gs[m], mean)) for m in range(L)]
     return np.array([np.prod([1 / np.sqrt(1 + chi[m]) for m in range(l + 1, L)]) for l in range(L)]), np.array(chi)
 
 
@@ -108,6 +135,59 @@ def transported(fwd, ov):
     return np.array(D), np.array(cos)
 
 
+def second_moment(chi, m: int, l: int) -> float:
+    """r = tr E(MM')^2 / d / (tr E MM' / d)^2 for M = (I + J_{l-1}) ... (I + J_{m+1}), J Ginibre of variance chi_j.
+
+    One more block maps phi1 -> (1 + chi) phi1 and phi2 -> (1 + chi)^2 phi2 + (2 chi + chi^2) phi1^2 (the new
+    B = I + J is free from the old MM'), so r gains 1 - (1 + chi)^-2."""
+    return 1.0 + float(sum(1 - (1 + chi[j]) ** -2 for j in range(m + 1, l)))
+
+
+def scrambled(fwd, ov, chi):
+    """D4'' (version 3): as :func:`transported`, but the carried signal does not stay along delta_l.
+
+    s_m's part along delta_{m+1} carried forward is MM' delta_l / |M' delta_l|: its component along delta_l is the
+    growth g_m (the adjoint identity) and its square norm g_m^2 r_m. Two such carry overlap g_m g_n r of the
+    later writer. The rest of each sign vector travels as before."""
+    K = np.array([f["K"] for f in fwd])
+    lo, hi = np.minimum.outer(ov, ov), np.maximum.outer(ov, ov)
+    rho = np.clip(lo / hi, -1, 1)
+    c = (2 / np.pi) * (np.arcsin(rho) - rho)
+    D, cos = [0.0], [0.0]
+    for l in range(1, len(fwd) + 1):
+        g = ov[l - 1] / ov[:l]
+        r = np.array([second_moment(chi, m, l) for m in range(l)])
+        later = np.maximum.outer(np.arange(l), np.arange(l))
+        w = K[:l]
+        along = (2 / np.pi) * np.outer(w * g, w * g) * r[later]
+        rest = np.outer(w, w) * g[later] ** 2 * c[:l, :l]
+        D.append(float(np.sqrt(along.sum() + rest.sum())))
+        par = np.sqrt(2 / np.pi) * float((w * g).sum())
+        cos.append(float(par * np.sqrt(2 / np.pi) * ov[l - 1] / D[-1]))
+    return np.array(D), np.array(cos)
+
+
+def saturated(fwd, chi, x2, t: float, iters: int = 200):
+    """D7 (version 3): the shift lengthens the stream that LayerNorm divides by, so block l's Jacobian has
+    chi_l / (1 + a_l^2), a_l = t D_l / |x_l|. Solved for the fixed point by damped iteration.
+
+    Returns (D, cos) per unit summed rate at summed rate ``t``. The writers' own inputs are held at their initial
+    size (not derived)."""
+    L = len(fwd)
+    a2 = np.zeros(L)
+    for _ in range(iters):
+        ce = chi / (1 + a2)
+        ov = np.array([np.prod((1 + ce[l + 1:L]) ** -0.5) for l in range(L)])
+        D, cos = scrambled(fwd, ov, ce)
+        new = (t * D[:L]) ** 2 / x2[:L]
+        if np.max(np.abs(new - a2) / (1 + a2)) < 1e-6:
+            break
+        a2 = 0.5 * a2 + 0.5 * new
+    else:
+        raise RuntimeError("saturation fixed point did not converge")
+    return D, cos
+
+
 def energy_path(d: int, L: int, Gs, D, t: float, mean=False):
     """E1 per state after a common shift of norm t * D_l: cos -> cos + (1 - cos) a^2 / (1 + a^2)."""
     E = []
@@ -135,28 +215,35 @@ def predicted_cos(fwd, ov, D):
     return np.array([float((K[:l] * c[:l]).sum() / D[l]) if l else 0.0 for l in range(len(fwd) + 1)])
 
 
-def predict(d: int, L: int, checkpoints=(0, 2, 3, 4, 5, 6, 8, 16), n=64, ids=None, propagate=False):
+def predict(d: int, L: int, checkpoints=(0, 2, 3, 4, 5, 6, 8, 16), n=64, ids=None, propagate=False, scramble=False, common=False):
     ids = tokens(n) if ids is None else ids
     Gs = recursion(d, L, ids)
     fwd = forward_side(d, L, Gs)
-    ov, chi = backward_overlap(d, L, Gs, propagate)
+    ov, chi = backward_overlap(d, L, Gs, propagate, common)
     D = shift_norms(fwd, ov)
     cos = predicted_cos(fwd, ov, D)
     if propagate:
         D, cos = transported(fwd, ov)
+    if scramble:                # version 3 (with common=True); needs version 2's norms (propagate=True)
+        D, cos = scrambled(fwd, ov, chi)
     ns = noise(d, L, Gs)
     E0 = energy_path(d, L, Gs, D, 0.0, propagate)
     rows = {}
+    x2 = np.array([norm2(G, propagate) for G in Gs])
+    D0, cos0 = D, cos
     for c in checkpoints:
         t = tau(c)
+        cos_c = cos0
+        if scramble:
+            D, cos_c = saturated(fwd, chi, x2, t)
         E = energy_path(d, L, Gs, D, t, propagate)
         push = np.diff(E) - np.diff(E0)
         # a common shift also multiplies a cosine's fluctuation by 1 - w = 1 / (1 + a^2)
         keep = np.array([1 / (1 + (t * D[l + 1]) ** 2 / norm2(Gs[l + 1], propagate)) for l in range(L)])
         ev = sum(xs.phi((-TOL * E[l] - ns[l][0] - push[l]) / (ns[l][1] * keep[l])) for l in range(L))
-        rows[c] = {"tau": t, "exp_falls": float(ev), "push": push, "keep": keep, "mu": np.array([x[0] for x in ns]),
+        rows[c] = {"tau": t, "exp_falls": float(ev), "D": D, "cos_top": cos_c, "push": push, "keep": keep, "mu": np.array([x[0] for x in ns]),
                    "shift_over_stream": [float(t * D[l] / np.sqrt(norm2(Gs[l], propagate))) for l in range(L + 1)]}
-    return {"fwd": fwd, "overlap": ov, "chi": chi, "noise": ns, "rows": rows, "D": D, "cos_top": cos,
+    return {"fwd": fwd, "overlap": ov, "chi": chi, "noise": ns, "rows": rows, "D": D0, "cos_top": cos0,
             "G_diag": np.array([norm2(G, propagate) for G in Gs])}
 
 
