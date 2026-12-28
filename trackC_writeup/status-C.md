@@ -166,7 +166,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-28 · body `c906cddb1d`
+- **Reviewed:** 2026-12-28 · body `2e0727a160`
 <!-- /phase-card -->
 
 ## Units
@@ -854,11 +854,15 @@ of OV, QK, MLP, by the median head; the two embedding matrices). Known answer (p
 
 **Word: "mixed"** (share of the 167 moved numbers reading "shared": 0.33; "one destination" needs 0.75). The stable
 ranks read "shared" in 48 of 72 cases (QK's in only 10 of 24 layers), the norms in 0 of 72: between seeds, a norm
-differs by a fifth or more of the distance moved. **Not
+differs by a fifth or more of the distance moved.
+**Post hoc** (from #496's review; `x22_x8_beside`, `beside_gains.json`): a LayerNorm gain can be traded against the
+weights that read it, so X8's norms are not function-invariant. With each gain folded into its reader the word stays
+"mixed" (0.34), stable ranks "shared" in 50 of 72 and norms still in 0 of 72; a scale common to every writer is not
+folded. **Not
 said:** that norms' spread is more than what weight decay leaves of the init; that any invariant here bears on the falls.
 
 **Re-run:** `python -m trackC_writeup.x22_swap run`, then `x22_swap_read` (not `x22_swap read`: its write refuses word
-fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`. CPU; checkpoints in `data/hf` and
+fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`, `x22_x8_beside`. CPU; checkpoints in `data/hf` and
 `Mets_hdd_storage/x22_hub`.
 
 ## The 12-28 audit on one page: four stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
