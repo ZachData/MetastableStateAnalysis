@@ -110,7 +110,7 @@ def train_one(job) -> str:
 def train(workers: int) -> int:
     known()
     OUT.mkdir(parents=True, exist_ok=True)
-    jobs = [(n, s) for s in SEEDS for n in ARMS]
+    jobs = [(n, s) for n in ARMS for s in SEEDS]           # ARMS lists part A first: the short runs finish early
     with mp.get_context("spawn").Pool(workers, maxtasksperchild=1) as pool:
         for msg in pool.imap_unordered(train_one, jobs):
             print(msg, flush=True)
