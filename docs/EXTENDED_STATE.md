@@ -24,9 +24,7 @@ status files, since an answer may sit under another ID.
 
 | ID | What is left | Could change | Cost | Who | Where |
 |---|---|---|---|---|---|
-| X22-test | The early-steps test on released weights is not ready: amend R3 (blind to the token-part change) and R5 (random token parts would likely pass its level half); run the script on a saved simulation with a known answer; have it write a record | whether the simulation account says anything about Pythia | CPU, ≈ 1 h | Claude (in STATE) | `docs/EARLY_STEPS.md` §8, `tools/early_steps_real.py` |
-| X22-run | Run that test on `pythia-410m` steps 0, 2, 4, 8 | the same | CPU | the user, after X22-test | the same |
-| X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7 |
+| X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7; draft `docs/stageC_draft.md` |
 | X19e | Freeze X19a–b's predictions and register them before an unseen model (Pythia-1b or another family) is read | whether the account of the turn predicts | a design + forward passes | the user (registry) | `status-C.md` "X19 on one page" |
 | X19t-p | The toy: does the turn form with attention's output detached from the loss; its sign at long horizons with weight decay large enough to act | whether the turn needs any use | ≈ 1 h CPU each | the user (thread at budget) | `status-C.md` "X19t on one page", "X19t′ on one page" |
 | X19-ioi | An OV edit of the turn's size on IOI (not run: the size is an arbitrary choice) | what the turn does on IOI | GPU, ≈ 1 h | the user | `status-C.md` "X19h″ on one page" |

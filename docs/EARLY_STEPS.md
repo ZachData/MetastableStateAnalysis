@@ -205,7 +205,8 @@ the step-0 and step-8 fall counts are both known to be near 0, so R5f is expecte
 
 ### Released seed 0, run 2026-12-29 12:12–12:24: **fail** (R1, R3, R4)
 
-Rules pushed at `0e29a883` before the run. Record `data/trackC/early_steps/released_s0.json`. **Queue:** closes nothing
+Rules pushed at `0e29a883` before the run. Record `data/trackC/early_steps/released_s0.json`.
+**Queue:** closes X22-test, X22-run
 
 | `pythia-410m` seed 0 | step 4 | step 8 |
 |---|---|---|

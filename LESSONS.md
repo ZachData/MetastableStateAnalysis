@@ -1737,6 +1737,10 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-29 (X19t, a Parked row). "Does the turn form with attention's output detached from the loss?" was queued for
+  two days as a test of whether the turn needs use. Detached attention gets no gradient, so no weight can move and the
+  answer is fixed by construction. Caught when the design was written; the run replaced it with attention's mean output
+  and said so. **A queued question gets the same "can it come out either way" check as a design.**
 - 2026-12-29 (early steps, the released test). The theory and simulator ran `pythia-410m` at 70m's peak rate, 10⁻³;
   its published config says 3 × 10⁻⁴. The test was calibrated on that simulator, so every planted case passed or failed
   as designed, and the released run then failed three rules for a reason no calibration could show. The rate was already
