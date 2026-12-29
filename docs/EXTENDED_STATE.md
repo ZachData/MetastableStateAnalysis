@@ -37,8 +37,6 @@ status files, since an answer may sit under another ID.
 |---|---|---|---|---|---|
 | X12 | Registry outcome column: an `outcome` field and a column in `claims/EXPERIMENTS.md` | how the 52 entries are cited | a schema change | the user (schema) | ROADMAP §5 "Registry outcome column" |
 | X6e | (s3r)'s sign flip on BK_3 as the flat control for XMf; a window-only intervention over updates 257–272 | whether the 1.98× is the pairing's sign | ≈ 45 GPU-min | the user | `status-C.md` "C8′" (s3r), its Parked |
-| X22-X4 | Experiment 4 again with a control that projects | whether the shared vector carries the step-8 removal | 15 min CPU | the user | `status-C.md` "X22 stage B" |
-| X22-dirs | Which directions the output matrices' rank-one changes write | what the step-8 update is | 1 h CPU | the user | the same |
 
 ## 3 · Later, unscheduled
 

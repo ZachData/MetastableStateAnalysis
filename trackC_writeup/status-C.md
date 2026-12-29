@@ -104,6 +104,7 @@
   - C8′ (k) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): without the span cutoff, a per-prompt graded count with an exact sign-flip null over the 7 prompts leaves neither early arm at BKL's size separated from BKL (both pairs unresolvable: 2–3 prompts tie); the replicate check and the positive control pass; so "early" at BKL's size is open, not refuted; more prompts on the kept checkpoints is ROADMAP §8 C8′ (m) — `trackC_writeup/status-C.md` "C8′ (k) on one page (closed 2026-11-30)"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
   - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
+  - **X22 stage B's leftovers** (2026-12-29, `design-X22c.md`; tier 1): with a control that projects, X4 reads "mixed" (the shared vector returns 1–2 of 4–8 falls, a random direction none); the step-8 writers' rank-one outputs are "not one direction" (median cosine 0.80 to the common one, bar 0.9) — `trackC_writeup/status-C.md` "X22 stage B's two leftovers"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
   - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's turned last-layer attention costs 0.02–0.04
@@ -174,7 +175,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `509a2c8758`
+- **Reviewed:** 2026-12-29 · body `a7cea48508`
 <!-- /phase-card -->
 
 ## Units
@@ -964,6 +965,42 @@ said:** that norms' spread is more than what weight decay leaves of the init; th
 **Re-run:** `python -m trackC_writeup.x22_swap run`, then `x22_swap_read` (not `x22_swap read`: its write refuses word
 fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`, `x22_x8_beside`. CPU; checkpoints in `data/hf` and
 `Mets_hdd_storage/x22_hub`.
+
+## X22 stage B's two leftovers on one page: the shared vector returns one or two falls, a random direction none; the step-8 writers lean to one direction without being it (read 2026-12-29)
+
+`design-X22c.md` (frozen and pushed before output; the user's 12-29 pick, one unit beyond the thread's budget).
+Tier 1. `x22c.py`; records `data/trackC/x22/c/{proj,dirs}.json`. `pythia-410m`; seeds 3 and 8 counted, 9 beside.
+**Queue:** closes X22-X4, X22-dirs
+
+**X4 again, with a control that projects.** V = falls of E₁ over the 7 v1 prompts.
+
+| seed | V at step 4 / 8 | step 8 with the shared vector projected out | control R: a random direction, 20 draws | control P: the largest other direction (share of a token) | word |
+|---|---|---|---|---|---|
+| 3 | 8 / 0 | 1 | 0 in all 20 | 0 (0.04) | not hidden |
+| 8 | 5 / 0 | 2 | 0 in all 20 | 0 (0.05) | partly |
+| 9 (beside) | 4 / 0 | 2 | 0 in all 20 | 0 (0.05) | hidden by the shared vector |
+| **overall** | | | | | **mixed** |
+
+The words were fixed by the controls alone (the projected counts were seen), and the controls did what was expected.
+So: projecting the shared vector returns 1–2 of step 4's 4–8 falls, projecting out other directions returns none.
+It is a small part of the removal, not the whole. **Limit:** neither control removes as much of a token as the shared
+vector does (up to 0.45 of it in deep layers against 0.05).
+
+**The writers' output directions** (the 48 attention-out and MLP-out matrices' top singular direction of W₈ − W₀).
+
+| seed | A: median \|cos\| to their common direction (bar 0.9) | B: to the writers' bias change | C: how sign-vector-like (Gaussian 0.80, ±1 is 1) | word |
+|---|---|---|---|---|
+| 3 | 0.808 | 0.797 | 0.966 | not one direction and a sign vector |
+| 8 | 0.795 | 0.784 | 0.966 | not one direction and a sign vector |
+| 9 (beside) | 0.802 | 0.789 | 0.966 | not one direction and a sign vector |
+
+**Overall: "not one direction and a sign vector".** The lean ("one direction, the bias one", 0.6) is wrong by the bar. Read beside, no word:
+the first six layers sit near 0.5 and layers 6–23 at 0.76–0.88 (all seeds), so the later layers write much the same
+direction and the early ones less of it; no matrix reaches 0.9. A random set of vectors gives about 0.15.
+
+**Not established:** why a removed vector returns some falls and not others; what the early layers write instead.
+
+**Re-run:** `python -m trackC_writeup.x22c dirs`, then `proj` (both under 30 min on CPU).
 
 ## The 12-28 audit on one page: stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
 
