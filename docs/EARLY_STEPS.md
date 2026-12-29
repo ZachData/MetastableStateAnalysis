@@ -176,19 +176,37 @@ checkpoint 8.** Monotone energy from step 8 is therefore not evidence that the n
 
 ## 8. Hand-off: the test on released checkpoints
 
-`python -m tools.early_steps_real --seed 0`, on the machine that holds them (steps 0, 2, 4, 8; CPU, forward passes).
-Its rule, R1–R4, is in the script's docstring, fixed before any released per-block energy at steps 2–8 was read. Amended the same day, still before any was read: it tests version 3 (§9) with the same thresholds and prints version 2 beside.
-`--dry` runs it on drawn weights without a download. **Do not switch branches there while the 160m chain runs.**
+`python -m tools.early_steps_real --seed 0 --out FILE`, on the machine that holds them (steps 0, 2, 4, 8; CPU,
+forward passes). The rules R1–R5f are in the script's docstring. **Do not switch branches there while the 160m chain
+runs.**
 
-**Not ready to run** (`/challenge-pr` on #496, sixth round, 2026-12-29; no released state has been read, so the rules
-can still be changed). R3 cannot see §10's change: shrinking and turning 64 Gaussian token parts that much moves the
-mean-removed E₁ by 9 × 10⁻⁷ (the reviewer's check), against a bar of 10⁻². A pass is not evidence that the tokens do
-not rearrange. R5's level half would likely pass random token parts of the right norm (not run). Before the run: amend
-R3 and R5, run the script on a saved simulation where the answer is known, and have it write a record.
+**Made ready 2026-12-29 12:06, before any released state at steps 2–8 was read** (`/challenge-pr` on
+#496, sixth round: the old R3 could not see the token parts change, and the old R5's level bar is passed by another
+network's token parts). R3 now measures the token parts against §10's 0.77 and 0.85; R5 asks that the initial token
+parts carry the trained per-block energies better than a drawn network's; the fall count is judged only where it
+moved by 2 or more; the level gap is recorded, not judged.
+
+**Calibration** (`--sim`, 410m size, weights saved by the simulator from committed code; this also reproduces §10's
+token parts, which its scratch script had measured):
+
+| case | R1 | R2 | R3 | R4 | R5 | R5f | R3's scale, cos | R5's ratio at 8 |
+|---|---|---|---|---|---|---|---|---|
+| simulated seed 0 | pass | pass | pass | pass | pass | pass | 0.766, 0.849 | 0.248 |
+| simulated seed 1 | pass | pass | pass | pass | pass | not testable | 0.769, 0.852 | 0.257 |
+| planted: untrained (step 0 at every step) | fail | fail | fail | fail | pass | not testable | 1.000, 1.000 | 0 |
+| planted: step 0 from the other seed | pass | pass | **fail** | pass | **fail** | not testable | 0.765, 0.001 | 1.044 |
+
+Verdicts at step 8. **What the table shows the rules cannot do:** R5 passes an untrained network (its token parts
+are its own); R1, R2 and R4 pass a wrong starting network, so they speak about the mean's shift and the per-block
+forecast, not about these tokens (at step 8 the forecast keeps little of step 0's fluctuations). On released seed 0
+the step-0 and step-8 fall counts are both known to be near 0, so R5f is expected to read "not testable".
 
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
-`python -m tools.math_checks.early_steps`. The run records were scratch files and are not committed.
+`python -m tools.math_checks.early_steps`. §2–§10's run records were scratch files and are not committed. The
+calibration: `early_steps_sim run --size 410m --seed {0,1} --batch 16 --save --out data/trackC/early_steps/sim`,
+then `early_steps_real --sim data/trackC/early_steps/sim` (`--plant untrained|foreign`); records
+`data/trackC/early_steps/cal_*.json`.
 That sim command is one run. §9's runs are `--steps 12` on its three shapes, two seeds, read by
 `python -m tools.early_steps_v3 read DIR`; `early_steps_read` prints neither Q3's relative change nor Q5's exponent
 comparison; §10 has no script.
@@ -282,9 +300,9 @@ by at most 2.1 × 10⁻³ while the raw E₁ changes by 0.02 to 0.54.
 
 ## 10. What carries the energy: the mean for the falls, the mean and one scale for the level
 
-**Not reproducible from the repository** (same review): the simulator saves energies and shift norms, not states, and
-the script that swapped means on simulated runs was scratch. The table, 0.77 / 0.85 / −0.27, S1–S3 and the κ match
-rest on the cloud session's output; `variants()` in `tools/early_steps_real.py` is the only committed swap.
+**Partly reproducible** (same review; since 12-29 `--save` keeps weights and `early_steps_real --sim` does the swap at
+410m size): the runs below were not saved. The table, 0.77 / 0.85 / −0.27, S1–S3 and the κ match
+rest on the cloud session's output; `with_mean()` in `tools/early_steps_real.py` is the committed swap.
 
 Write a state's tokens as x_t = m + z_t, m their mean. Call the trained mean m_k and the initial token parts z₀. For
 the last state the swap is made **before** the final LayerNorm, which is then applied.
