@@ -25,7 +25,8 @@ released per-block energy or state at steps 2-8 had been read at either time (kn
     R4  per-block RMSE of D5's forecast of dE from step 0, over that of "no change", is at most 0.5 at step 8
     R5  the initial token parts carry the trained per-block energies, steps 4 and 8: with m_k the trained token
         mean and s = |z_k|/|z_0| per state and prompt, the per-block RMSE of dE for (m_k + s z_0) against step k
-        is at most 0.5 of the same for (m_k + s w), w the token parts of a drawn network (median of three).
+        is at most 0.5 of the same for (m_k + s' w), w the token parts of a drawn network and s' = |z_k|/|w|
+        (median of three).
     R5f the change of the mean alone gives the fall count: falls of (m_k + z_0) within 1 of step k's, judged only
         where step k's count differs from step 0's by 2 or more (else it cannot fail and reads "not testable").
 
