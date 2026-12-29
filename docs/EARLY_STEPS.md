@@ -284,6 +284,9 @@ wrong as stated. On §4's kind of run (410m-size two seeds, (768, 18) and 160m-s
 | only the change of the token parts (m₀ + z_k) | 1, 0, 0, 1 | |
 | mean m_k and token parts rescaled by one number per state, s = ‖z_k‖ / ‖z₀‖ | 0, 0, 0, 0 | |
 
+Subtracting only the measured mean change from the **trained** states leaves 1, 0, 0, 1 falls (5, 1, 6, 2 at step 0),
+so removing a shared vector is not expected to bring the falls back. This answers §7's tension with X4's reading.
+
 At 410m size by step 8 the last state's s is 0.77, the token parts have turned (cosine 0.85 with their initial
 selves), and cos(m_k − m₀, m₀) is −0.27: the added vector partly cancels the old mean while the token parts shrink.
 The mean-removed E₁ sits at its floor for nearly orthogonal tokens, so its small change (§4, §9) does not show that the
