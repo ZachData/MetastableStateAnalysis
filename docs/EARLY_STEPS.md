@@ -192,7 +192,7 @@ agreement with those runs is not a test; the predictions below are.
 **D5'. Shared slope.** A vector added to every token passes an MLP through the token mean of each neuron's slope, so
 D4's E[gelu′²] becomes E[gelu′(u) gelu′(v)] at the correlation of two tokens.
 
-**D6. A signal carried back and forward does not stay itself.** Let M = Π (I + J_j) over the blocks a shift passes
+**D7. A signal carried back and forward does not stay itself.** Let M = Π (I + J_j) over the blocks a shift passes
 through, J_j free with variance χ_j. The part of s_m along δ_{m+1} arrives as M Mᵀ δ_l / |Mᵀ δ_l|. Its component
 along δ_l is the growth g = |δ_{m+1}| / |δ_l| (D4, exact) and its squared length is g² r, with
 
@@ -201,11 +201,11 @@ along δ_l is the growth g = |δ_{m+1}| / |δ_l| (D4, exact) and its squared len
 so it keeps cosine r^{−1/2} with δ_l, and two writers' carried parts overlap g_m g_n r of the later one. Versions 1
 and 2 took r = 1.
 
-**D7. Saturation.** LayerNorm divides by the stream's length, which the shift raises by √(1 + a_l²). So block l's
+**D8. Saturation.** LayerNorm divides by the stream's length, which the shift raises by √(1 + a_l²). So block l's
 Jacobian has χ_l / (1 + a_l²), solved with a_l = τ D_l / |x_l| as a fixed point. The writers' own inputs are held at
 their initial size (not derived).
 
-**Direct test of D5' and D6 on initial networks, no training** (`python -m tools.early_steps_jacobian`, automatic
+**Direct test of D5' and D7 on initial networks, no training** (`python -m tools.early_steps_jacobian`, automatic
 differentiation, three depths at each of four sizes): growth within 5 % of predicted at most points (largest miss
 2.45 against 2.57), kept cosine within 0.02. Versions 1 and 2 assumed a kept cosine of 1; measured 0.48–0.86.
 
@@ -302,9 +302,18 @@ falls at checkpoint 8.
 **S2 passes** (equal at all nine checks), **S3 passes** (7 falls kept by m_k + z₀ on each shape, against 7 to 9 at
 step 0).
 
+**The level of E₁ is one ratio** (post hoc). Let the token parts be mutually orthogonal, of equal length σ and
+orthogonal to m, and κ = |m| / σ. Then every pair has cosine ρ = κ²/(1 + κ²), and
+
+**E₁ = ½ [ (1 − 1/N) e^ρ + e/N ]**  (proved under those assumptions)
+
+With σ the root-mean-square |z_t| of the measured states this matches the trained E₁, averaged over the seven
+prompts, to 3 × 10⁻³ at every state and checkpoint of the nine runs above (E₁ from 0.53 to 1.30). It gives the level,
+not the falls: a fall is a departure from it of the order of its error. Under it E₁ rises with depth exactly when κ does.
+
 The same check is R5 of `tools/early_steps_real.py`, added before any released state was read.
 
 **Not established:** why the token parts' turning leaves the energy unchanged; a formula for m_k and s from the initial
-weights good enough to date the falls (a forecast from the initial states with the theory's shift size and D7's
+weights good enough to date the falls (a forecast from the initial states with the theory's shift size and D8's
 shrinkage gets the step-0 counts by construction, scores no better per block than version 3, and still removes the
 falls one or two checkpoints early; post hoc, scratch).

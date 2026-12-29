@@ -117,6 +117,21 @@ def c7_deep_limit() -> None:
     print(f"C7: cos^2 -> (2 - k)/(2 + k); at k = {kv}, L = {L}: {got:.4f} against {want:.4f}")
 
 
+def c8_one_ratio() -> None:
+    """Token states m + z_t with |z_t| = sigma, the z_t mutually orthogonal and orthogonal to m: every pair has cosine
+    kappa^2/(1 + kappa^2), so E1 = (1/2)[(1 - 1/N) e^rho + e/N]. Does not show that real states meet the assumption."""
+    N, kappa, sigma = 16, 1.7, 0.4
+    X = np.zeros((N, N + 1))
+    X[:, 0] = kappa * sigma
+    X[np.arange(N), np.arange(1, N + 1)] = sigma
+    U = X / np.linalg.norm(X, axis=1, keepdims=True)
+    rho = kappa ** 2 / (1 + kappa ** 2)
+    got = np.exp(U @ U.T).sum() / (2 * N ** 2)
+    want = 0.5 * ((1 - 1 / N) * np.exp(rho) + np.e / N)
+    assert abs(got - want) < 1e-12, (got, want)
+    print(f"C8: E1 = {got:.6f} (formula {want:.6f}) at kappa = {kappa}")
+
+
 if __name__ == "__main__":
     c1_shared_shift()
     c2_no_fall_condition()
@@ -125,3 +140,4 @@ if __name__ == "__main__":
     c5_second_moment()
     c6_fall_scaling()
     c7_deep_limit()
+    c8_one_ratio()

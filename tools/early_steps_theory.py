@@ -168,7 +168,7 @@ def scrambled(fwd, ov, chi):
 
 
 def saturated(fwd, chi, x2, t: float, iters: int = 200):
-    """D7 (version 3): the shift lengthens the stream that LayerNorm divides by, so block l's Jacobian has
+    """D8 (version 3): the shift lengthens the stream that LayerNorm divides by, so block l's Jacobian has
     chi_l / (1 + a_l^2), a_l = t D_l / |x_l|. Solved for the fixed point by damped iteration.
 
     Returns (D, cos) per unit summed rate at summed rate ``t``. The writers' own inputs are held at their initial
