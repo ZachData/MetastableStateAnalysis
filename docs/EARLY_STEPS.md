@@ -269,3 +269,30 @@ per-block forecast is not reliable at small widths.
 **Observed, post hoc.** Half the initial falls are gone when the shift at the last block reaches 0.22–0.55 of the
 stream's size (six shapes with falls), under the estimate of 0.6. Across all eight shapes the mean-removed E₁ changes
 by at most 2.1 × 10⁻³ while the raw E₁ changes by 0.02 to 0.54.
+
+## 10. What carries the energy: a correction, and a reconstruction
+
+Write a state's tokens as x_t = m + z_t, m their mean. Call the trained mean m_k and the initial token parts z₀.
+
+**Correction to §2–§8.** "The falls vanish because one shared vector is added, without the tokens rearranging" is
+wrong as stated. On §4's kind of run (410m-size two seeds, (768, 18) and 160m-size one seed each; post hoc):
+
+| Variant of the initial states | Falls at step 8 | Against the trained states' falls |
+|---|---|---|
+| only the measured change of the mean added (m_k + z₀) | 7, 7, 7, 7 | 0, 0, 0, 0 |
+| only the change of the token parts (m₀ + z_k) | 1, 0, 0, 1 | |
+| mean m_k and token parts rescaled by one number per state, s = ‖z_k‖ / ‖z₀‖ | 0, 0, 0, 0 | |
+
+At 410m size by step 8 the last state's s is 0.77, the token parts have turned (cosine 0.85 with their initial
+selves), and cos(m_k − m₀, m₀) is −0.27: the added vector partly cancels the old mean while the token parts shrink.
+The mean-removed E₁ sits at its floor for nearly orthogonal tokens, so its small change (§4, §9) does not show that the
+token parts are unchanged.
+
+**The reconstruction (found on the three shapes above).** E₁(m_k + s z₀) matches the trained E₁ to 6 × 10⁻⁴ at every
+state and checkpoint to step 8 (total change up to 0.35), with the same fall counts. The energy's history through these
+steps is carried by two things per state: the mean vector and one scale.
+
+**Prediction for shapes it was not found on** ((768, 24), (512, 16), (384, 24), one seed each, checkpoints 4, 8, 12;
+written before the run): **S1** the largest |E₁(m_k + s z₀) − E₁| over states and prompts is ≤ 2 × 10⁻³; **S2** its
+fall count is within 1 of the trained states' at each checkpoint; **S3** m_k + z₀ keeps more than half the initial
+falls at checkpoint 8.
