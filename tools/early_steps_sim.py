@@ -157,7 +157,7 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH, save=False):
             torch.save(m.state_dict(), weights_path(out, size, seed, k))
         if k == steps:
             break
-        lr = th.PEAK_LR * k / th.WARMUP
+        lr = th.peak(*th.SHAPES[size]) * k / th.WARMUP
         for g in opt.param_groups:
             g["lr"] = lr
         ids = torch.from_numpy(rng.choice(VOCAB, (batch, ROW), p=u))

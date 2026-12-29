@@ -2,6 +2,8 @@
 
 Theory and simulation for `docs/BRIEF_EARLY_STEPS.md`. Tier 1, nothing registered, no released checkpoint read.
 **Read §10 with §2–§8:** the mean change removes the falls, but the tokens' arrangement does change.
+**Corrected 2026-12-29:** every "410m" and "160m" number here was computed at 70m's peak rate; 410m's is 3.3× smaller.
+The released test failed (§8). **Queue:** closes nothing
 **Exit condition:** P1–P6 below read, each claim labelled, the hand-off script written. **Budget: one unit.**
 
 ## 1. Setting
@@ -200,6 +202,45 @@ Verdicts at step 8. **What the table shows the rules cannot do:** R5 passes an u
 are its own); R1, R2 and R4 pass a wrong starting network, so they speak about the mean's shift and the per-block
 forecast, not about these tokens (at step 8 the forecast keeps little of step 0's fluctuations). On released seed 0
 the step-0 and step-8 fall counts are both known to be near 0, so R5f is expected to read "not testable".
+
+### Released seed 0, run 2026-12-29 12:12–12:24: **fail** (R1, R3, R4)
+
+Rules pushed at `0e29a883` before the run. Record `data/trackC/early_steps/released_s0.json`. **Queue:** closes nothing
+
+| `pythia-410m` seed 0 | step 4 | step 8 |
+|---|---|---|
+| R1 shift / τD at states L/2, L−1 (pass: 0.67–1.5) | 0.27, 0.29 **fail** | 0.36, 0.41 **fail** |
+| R2 cos(shift, sign), predicted | 0.515, 0.510 pass | 0.529, 0.623 pass |
+| R3 token parts: scale, cos (pass: within 0.07 of 0.77, 0.85) | 0.995, 0.997 (reported) | 0.932, 0.947 **fail** |
+| R4 forecast over "no change" (pass: ≤ 0.5) | 4.05 | 2.54 **fail** |
+| R5 carried ratio (pass: ≤ 0.5) | 0.05 pass | 0.21 pass |
+| R5f falls | 0 at every swap and at both ends: not testable | the same |
+
+**Cause, found after the result (post hoc): the theory and simulator ran 410m 3.3 × too fast.** They used 10⁻³ for
+every size. `EleutherAI/pythia` `models/410M/pythia-410m.yml` has `lr` 0.0003 (70m: 0.001; 160m: 0.0006), and the
+released weights agree: the writer biases travel 3 units of 2⁻²⁴ on 410m against 10 on 70m from step 1 to 2, and 16
+against 54 from 2 to 4. (`MATH_TRAINING_SYMMETRY.md` already recorded "410m's 3 of 3.52".) The calibration below
+could not see it: it compared the test with a simulator sharing the constant.
+
+**What this touches.** Every "410m" or "160m" number on this page is for a network of that shape at 70m's rate.
+Theory against simulation (§3–§10) stands as arithmetic. No statement about the released 410m follows from it
+except the failure above. §1's η̂ is 70m's.
+
+**Also different from the released runs, and not repaired:** the released weights are stored in fp16 (at step 4,
+17 % of a middle block's MLP-out entries and 87 % of its QKV entries are unchanged from step 0); batch 1024, not 16.
+
+### Second run, rules written 2026-12-29 before the corrected simulations finished
+
+- **What changes:** the rate by size (`early_steps_theory.PEAKS`); R1, R2, R4 follow through τ and the predictions.
+  **R3's two constants** become the means of the two corrected 410m simulations (seeds 0, 1) at step 8, state L−1,
+  to two decimals; its tolerance stays 0.07. Nothing else changes.
+- **A rule that a planted case shows cannot fail** (R3 if the untrained case passes it, at these smaller changes)
+  reads "cannot discriminate" and is not counted.
+- **Seeds:** `pythia-410m-seed1` (primary) and `-seed3`. Read before on them: E₁ and fall counts at every step
+  (A5), and for seed 3 states at steps 4 and 8 (X22). No shift, cosine with the update direction or token part has
+  been computed on either.
+- **What it is:** exploratory, after a known failure and its cause. It does not replace seed 0's verdict. Seed 0
+  re-read with the corrected predictions is post hoc and printed as that.
 
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;

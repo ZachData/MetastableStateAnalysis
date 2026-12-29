@@ -33,6 +33,7 @@ sentence.** Update this table when an instance is added.
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
 | A control or null frozen without being run on a planted case | 6 | ✅ lint `design-preflight`: a "Tried before the freeze:" line, new designs and new amendments against `tools/freeze_baseline.cfg` (12-28) | it asks for the words; a line can say "nothing"; a freeze written as plain prose in an old design passes |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
+| A training constant of the released runs is assumed, not read from their config | 6 | 📋 the early-steps peaks are pinned by a test (12-29) | other simulators and schedules; no comparison with released weights is forced |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
 | A figure is rounded twice, from a printout | 11 | sentence: round once, from the record (12-27) | ⚠️ no check designed |
 
@@ -1736,6 +1737,14 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-29 (early steps, the released test). The theory and simulator ran `pythia-410m` at 70m's peak rate, 10⁻³;
+  its published config says 3 × 10⁻⁴. The test was calibrated on that simulator, so every planted case passed or failed
+  as designed, and the released run then failed three rules for a reason no calibration could show. The rate was already
+  written in `MATH_TRAINING_SYMMETRY.md` ("410m's 3 of 3.52"). **A calibration against our own simulator checks the
+  rule, not the simulator: read each training constant from the released run's config, and compare one raw quantity
+  (how far the weights moved) with the simulator before a released state is scored.** Guard: `tests/
+  test_tools_early_steps_rates.py`. Second of its kind after C6 U0's schedule form (a cosine the runs did not train
+  under).
 - 2026-12-29 (the early-steps released test, `/challenge-pr` on #496): **a rule kept after the finding that emptied
   it.** R3 asks whether the mean-removed E₁ moves; a later section of the same document found the token parts do change
   and that this quantity cannot show it. The rules sit in a docstring, so lint `design-preflight` never saw them, and

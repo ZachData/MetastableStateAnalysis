@@ -139,11 +139,11 @@ def evaluate(load, prompts, draws) -> dict:
     for k in (4, 8):
         shift = np.mean([np.stack([(x - b).mean(0) for x, b in zip(X, B)])
                          for X, B in zip(states[k], states[0])], axis=0)
-        D = np.mean([th.tau(k) * r["rows"][k]["D"] for r in rs], axis=0)
+        D = np.mean([th.tau(k, d, L) * r["rows"][k]["D"] for r in rs], axis=0)
         ratio = [float(np.linalg.norm(shift[l]) / D[l]) for l in (L // 2, L - 1)]
         cos = float(shift[L - 1] @ direction / (np.linalg.norm(shift[L - 1]) * np.linalg.norm(direction) + 1e-30))
         want = float(np.mean([r["rows"][k]["cos_top"][L - 1] for r in rs]))
-        ratio2 = [float(np.linalg.norm(shift[l]) / np.mean([th.tau(k) * r["D"][l] for r in r2])) for l in (L // 2, L - 1)]
+        ratio2 = [float(np.linalg.norm(shift[l]) / np.mean([th.tau(k, d, L) * r["D"][l] for r in r2])) for l in (L // 2, L - 1)]
         want2 = float(np.mean([r["cos_top"][L - 1] for r in r2]))
         centred = float(np.max(np.abs(Ec[k] / Ec[0] - 1)))
         d0, dk = np.diff(E[0], axis=1), np.diff(E[k], axis=1)
