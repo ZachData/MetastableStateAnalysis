@@ -106,7 +106,7 @@
   - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
-  - **Early training steps** (2026-12-28, `docs/EARLY_STEPS.md`; tier 1, drawn weights and synthetic tokens only): through step 8, E₁ is the initial token parts plus each state's new mean and one scale (passed on three unseen shapes); "one shared vector, no rearrangement" was wrong (section 10 there); nothing established about Pythia until the released-weight test runs. `trackC_writeup/status-C.md` "Early training steps on one page"
+  - **Early training steps** (2026-12-28, `docs/EARLY_STEPS.md`; tier 1, drawn weights and synthetic tokens only): through step 8 the change of the token mean alone removes the step-0 falls, and E₁ is the initial token parts plus that mean and one scale per state (passed on three unseen shapes); the token parts do shrink and turn (section 10 there); nothing established about Pythia until the released-weight test runs. `trackC_writeup/status-C.md` "Early training steps on one page"
 - **Superseded / wrong:**
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
 - **Registry:** `P-SCH1`, C4's reading on the flat arm, registered by the user 2026-11-10 before F trained past step 64 (Blocked 156 (a)); read 2026-11-14, R2 "neither", its falsifier met (scoring the entry decided 2026-11-15, STATE Blocked 157 (a): a sentence in its `notes`, the user's commit); C4′ registered nothing (A1's draft entry declined, Blocked 160 (b); (b) tier 1 by design); C4′ (c)'s five leans `P-SCH2`–`P-SCH6` (L7, L8, L9, L9h, L10) registered by the user 2026-11-18 (Blocked 167 (a), `87e996b`) after U1's gates, before either arm's first update; read 2026-11-22: `P-SCH2` does not hold, `P-SCH3`–`6` hold, scoring in `notes` the user's (STATE Blocked 168; `trackC_writeup/status-C.md` "C4′ (c) unit 3"); C4′ (d)+(f)'s d1 and d2 registered by the user 2026-11-24 as `P-SCH7`, `P-SCH8` (Blocked 173 (a), `4ebc723`) after U1's gates and both F¹ replicates, before F½'s or F⅒'s first update; read 2026-11-25, both do not hold (`trackC_writeup/status-C.md` "C4′ (d)+(f) unit 3c"); every P-SCH entry's scoring sentence is in its `notes` since 2026-11-26 (STATE Blocked 157, 168, 177, the user's instruction; `status` stays `active`, the registry having no "falsified"), P-SCH10's and P-SCH11's added 2026-11-30 (`1045321`); C8′ (m)'s R_m registered by the user 2026-12-01 as `P-SCH12` (Blocked 193) after U1's calibration, before any `test` text was built; read 2026-12-02, falsified (`trackC_writeup/status-C.md` "C8′ (m) unit 2"), **its scoring sentence not yet in `notes`** (STATE Blocked 194, the user's); C2 quotes `P-A5`, Track A's (its `real_run_record` set 2026-11-26, Blocked 79)
@@ -167,7 +167,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `84d7b6463f`
+- **Reviewed:** 2026-12-29 · body `f496ae0a72`
 <!-- /phase-card -->
 
 ## Units
@@ -12239,10 +12239,10 @@ down **during** the updates: a new design, GPU). Why a fresh optimiser's first u
 
 `docs/EARLY_STEPS.md` (cloud unit, tier 1; predictions pushed before each run). No released checkpoint, tokenizer or
 Pile batch was used, so **nothing here is established about Pythia**. In simulation the first updates change the token
-mean, more at each depth (size about τ d L^{3/2} times the stream), and shrink the token-specific parts (to 0.77 at the
-last state of the 410m size by step 8). E₁ through step 8 is reproduced to 0.0016 by the initial token parts with the
-new mean and one scale per state (passed on three unseen shapes); neither the mean change nor the shrinkage alone
-gives it. An earlier reading here, "one shared vector, no rearrangement", was wrong (§10). Version 1 of the theory
+mean, more at each depth (size about τ d L^{3/2} times the stream), and shrink and turn the token-specific parts (to
+0.77 and cosine 0.85 at 410m size by step 8). The change of the mean alone removes the falls (same count as trained at
+20 of 21 checks); E₁'s level also needs one scale per state (to 8 × 10⁻⁴; passed on three unseen shapes). The reading
+"the tokens do not rearrange" was wrong (§10). Version 1 of the theory
 failed four of six predictions, version 2 passed three of five, version 3 passed R2–R4 and the initial-fall counts (7
 shapes) on unrun shapes and failed R1 once and R5 twice. **Yours:** the released-weight test
 `python -m tools.early_steps_real --seed 0` (R1–R5 fixed beforehand).

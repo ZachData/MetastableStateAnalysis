@@ -1,7 +1,7 @@
 # Training steps 0–8: what the first updates do to the energy (2026-12-28)
 
 Theory and simulation for `docs/BRIEF_EARLY_STEPS.md`. Tier 1, nothing registered, no released checkpoint read.
-**Read §10 with §2–§8:** it corrects the reading that a shared vector alone removes the falls.
+**Read §10 with §2–§8:** the mean change removes the falls, but the tokens' arrangement does change.
 **Exit condition:** P1–P6 below read, each claim labelled, the hand-off script written. **Budget: one unit.**
 
 ## 1. Setting
@@ -271,39 +271,38 @@ per-block forecast is not reliable at small widths.
 stream's size (six shapes with falls), under the estimate of 0.6. Across all eight shapes the mean-removed E₁ changes
 by at most 2.1 × 10⁻³ while the raw E₁ changes by 0.02 to 0.54.
 
-## 10. What carries the energy: a correction, and a reconstruction
+## 10. What carries the energy: the mean for the falls, the mean and one scale for the level
 
-Write a state's tokens as x_t = m + z_t, m their mean. Call the trained mean m_k and the initial token parts z₀.
+Write a state's tokens as x_t = m + z_t, m their mean. Call the trained mean m_k and the initial token parts z₀. For
+the last state the swap is made **before** the final LayerNorm, which is then applied.
 
-**Correction to §2–§8.** "The falls vanish because one shared vector is added, without the tokens rearranging" is
-wrong as stated. On §4's kind of run (410m-size two seeds, (768, 18) and 160m-size one seed each; post hoc):
-
-| Variant of the initial states | Falls at step 8 | Against the trained states' falls |
+| Variant | Same fall count as the trained states (7 runs × 3 checkpoints) | Largest gap in E₁ from the trained states |
 |---|---|---|
-| only the measured change of the mean added (m_k + z₀) | 7, 7, 7, 7 | 0, 0, 0, 0 |
-| only the change of the token parts (m₀ + z_k) | 1, 0, 0, 1 | |
-| mean m_k and token parts rescaled by one number per state, s = ‖z_k‖ / ‖z₀‖ | 0, 0, 0, 0 | |
+| m_k + z₀: only the mean changed | 20 of 21 (the other: 1 against 0) | 0.086 |
+| m_k + s z₀, s = ‖z_k‖ / ‖z₀‖: mean and one scale per state | 21 of 21 | 8 × 10⁻⁴ (total change up to 0.35) |
+| m₀ + z_k: only the token parts changed | no: keeps falls at early checkpoints, loses most later | 0.32 |
 
-Subtracting only the measured mean change from the **trained** states leaves 1, 0, 0, 1 falls (5, 1, 6, 2 at step 0),
-so removing a shared vector is not expected to bring the falls back. This answers §7's tension with X4's reading.
+**The falls are removed by the change of the mean alone**, with the initial token parts untouched. **The level of E₁
+needs the scale too.** The runs are 410m-size (two seeds), (768, 18) and 160m-size at checkpoints 2, 4, 8, and (768, 24),
+(512, 16), (384, 24) at 4, 8, 12 (one seed each); post hoc except as below.
 
-At 410m size by step 8 the last state's s is 0.77, the token parts have turned (cosine 0.85 with their initial
-selves), and cos(m_k − m₀, m₀) is −0.27: the added vector partly cancels the old mean while the token parts shrink.
-The mean-removed E₁ sits at its floor for nearly orthogonal tokens, so its small change (§4, §9) does not show that the
-token parts are unchanged.
+**What §4 and §7 had wrong.** "The tokens' arrangement about their mean does not change" is false as a statement about
+the states. At 410m size by step 8 the last block's input has token parts shrunk to 0.77 and turned (cosine 0.85 with
+their initial selves), and the added mean partly cancels the old one (cosine −0.27). The mean-removed E₁ sits at its
+floor for nearly orthogonal tokens and could not show this.
 
-**The reconstruction (found on the three shapes above).** E₁(m_k + s z₀) matches the trained E₁ to 6 × 10⁻⁴ at every
-state and checkpoint to step 8 (total change up to 0.35), with the same fall counts. The energy's history through these
-steps is carried by two things per state: the mean vector and one scale.
+**A wrong turn in this section's first version** (commits `f1ef7e53` to `82617462`). The swap was made on the last
+state *after* the final LayerNorm, which is not the same operation. That produced one spurious fall per prompt on the
+last block, and the section said the mean change alone leaves the falls. It does not.
 
-**Prediction for shapes it was not found on** ((768, 24), (512, 16), (384, 24), one seed each, checkpoints 4, 8, 12;
-written before the run): **S1** the largest |E₁(m_k + s z₀) − E₁| over states and prompts is ≤ 2 × 10⁻³; **S2** its
-fall count is within 1 of the trained states' at each checkpoint; **S3** m_k + z₀ keeps more than half the initial
-falls at checkpoint 8.
+**Predictions for shapes the reconstruction was not found on** ((768, 24), (512, 16), (384, 24), checkpoints 4, 8, 12;
+written before the run, commit `f1ef7e53`): **S1** largest |E₁(m_k + s z₀) − E₁| ≤ 2 × 10⁻³; **S2** its fall count
+within 1; **S3** m_k + z₀ keeps more than half the initial falls at checkpoint 8. **S1 passes** (8 × 10⁻⁴), **S2
+passes** (equal at all nine), **S3 fails** (it keeps none; its recorded pass was the error above).
 
-**Read** (commit `f1ef7e53` came first): **S1 passes** (largest gap 1.6 × 10⁻³ against total changes of 0.14–0.32),
-**S2 passes** (equal at all nine checks), **S3 passes** (7 falls kept by m_k + z₀ on each shape, against 7 to 9 at
-step 0).
+Subtracting only the measured mean change from the **trained** states (m₀ + z_k) leaves 1, 0, 0, 1 falls at step 8 on
+the first four runs (5, 1, 6, 2 at step 0), so removing a shared vector is not expected to bring the falls back. This
+answers §7's tension with X4's reading.
 
 **The level of E₁ is one ratio** (post hoc). Let the token parts be mutually orthogonal, of equal length σ and
 orthogonal to m, and κ = |m| / σ. Then every pair has cosine ρ = κ²/(1 + κ²), and
@@ -312,9 +311,9 @@ orthogonal to m, and κ = |m| / σ. Then every pair has cosine ρ = κ²/(1 + κ
 
 With σ the root-mean-square |z_t| of the measured states this matches the trained E₁, averaged over the seven
 prompts, to 3 × 10⁻³ at every state and checkpoint of the seven runs above (E₁ from 0.53 to 1.30). It gives the level,
-not the falls: a fall is a departure from it of the order of its error. Under it E₁ rises with depth exactly when κ does.
+not the falls: a fall is a departure from it of the order of its error.
 
-The same check is R5 of `tools/early_steps_real.py`, added before any released state was read.
+The reconstruction is R5 of `tools/early_steps_real.py`, added before any released state was read.
 
 **Not established:** why the token parts' turning leaves the energy unchanged; a formula for m_k and s from the initial
 weights good enough to date the falls (a forecast from the initial states with the theory's shift size and D8's

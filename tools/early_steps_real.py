@@ -16,7 +16,8 @@ version 3 (§9), thresholds unchanged, version 2's numbers printed beside:
     R4  per-block RMSE of D5's forecast of dE from step 0, over that of "no change", is at most 0.5 at step 8
     R5  (§10, added the same day, before any released state was read) with m_k the token mean at step k, z0 the
         step-0 token parts and s = |z_k| / |z0| per state and prompt: E1(m_k + s z0) is within 0.005 of E1 at step k
-        at every state and prompt, and its fall count is within 1, steps 4 and 8
+        at every state and prompt, and its fall count is within 1, steps 4 and 8. For the last state the swap is made
+        before the final LayerNorm (amended 2026-12-29, still before any released state was read)
 
 Each prints pass or fail. R1-R5 are about one seed; report every seed run.
 """
@@ -51,14 +52,27 @@ def falls(E) -> int:
     return int((((E[:, :-1] - E[:, 1:]) / E[:, :-1]) > th.TOL).sum())
 
 
-def variants(now, start):
-    """E1 per state of (m_k + s z0, m_k + z0) for one prompt: the new token mean on the initial token parts."""
+def before_final_norm(model, ids):
+    """``sim.states_of`` with the last state taken before the final LayerNorm, where the mean can be swapped."""
+    grab = {}
+    hook = model.gpt_neox.final_layer_norm.register_forward_pre_hook(
+        lambda mod, inp: grab.__setitem__("x", inp[0][0].detach().double().numpy()))
+    X = sim.states_of(model, ids)
+    hook.remove()
+    X[-1] = grab["x"]
+    return X
+
+
+def variants(now, start, norm):
+    """E1 per state of (m_k + s z0, m_k + z0) for one prompt: the new token mean on the initial token parts.
+    ``now`` and ``start`` are ``before_final_norm`` states; ``norm`` is the step-k final LayerNorm."""
     scaled, plain = [], []
-    for x, b in zip(now, start):
+    for l, (x, b) in enumerate(zip(now, start)):
         m, z0 = x.mean(0), b - b.mean(0)
         s = np.linalg.norm(x - m) / np.linalg.norm(z0)
-        scaled.append(sim.e1(m + s * z0))
-        plain.append(sim.e1(m + z0))
+        last = norm if l == len(now) - 1 else (lambda Y: Y)
+        scaled.append(sim.e1(last(m + s * z0)))
+        plain.append(sim.e1(last(m + z0)))
     return scaled, plain
 
 
@@ -66,10 +80,12 @@ def evaluate(load, prompts) -> dict:
     d, L = th.SHAPES[SIZE]
     rs = [th.predict(d, L, STEPS, ids=ids, propagate=True, scramble=True, common=True) for ids in prompts]
     r2 = [th.predict(d, L, STEPS, ids=ids, propagate=True) for ids in prompts]
-    E, Ec, states, bias = {}, {}, {}, {}
+    E, Ec, states, bias, pre, norms = {}, {}, {}, {}, {}, {}
     for k in STEPS:
         m = load(k)
         states[k] = [sim.states_of(m, ids) for ids in prompts]
+        pre[k] = [before_final_norm(m, ids) for ids in prompts]
+        norms[k] = m.gpt_neox.final_layer_norm
         E[k] = np.array([[sim.e1(x) for x in X] for X in states[k]])
         Ec[k] = np.array([[sim.e1_centred(x) for x in X] for X in states[k]])
         bias[k] = m.gpt_neox.layers[L - 1].mlp.dense_4h_to_h.bias.detach().numpy().copy()
@@ -90,7 +106,12 @@ def evaluate(load, prompts) -> dict:
         f = np.array([(d0[j] - r["rows"][k]["mu"]) * r["rows"][k]["keep"] + r["rows"][k]["mu"] + r["rows"][k]["push"]
                       for j, r in enumerate(rs)])
         rmse = float(np.sqrt(np.mean((f - dk) ** 2)) / (np.sqrt(np.mean((d0 - dk) ** 2)) + 1e-30))
-        both = [variants(X, B) for X, B in zip(states[k], states[0])]
+        def norm(Y, mod=norms[k]):
+            import torch
+            with torch.no_grad():
+                return mod(torch.from_numpy(Y).float()).double().numpy()
+
+        both = [variants(X, B, norm) for X, B in zip(pre[k], pre[0])]
         scaled, plain = (np.array([v[i] for v in both]) for i in (0, 1))
         gap = float(np.abs(scaled - E[k]).max())
         out[k] = {"shift_ratio": ratio, "cos": cos, "cos_predicted": want, "centred_change": centred,

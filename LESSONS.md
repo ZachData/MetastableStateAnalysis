@@ -3540,11 +3540,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
-- 2026-12-28 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
-  rival.** "The falls vanish because one shared vector is added, without the tokens rearranging" was written from the
-  mean-removed energy barely moving. That energy sits at its floor for nearly orthogonal tokens. Adding the measured
-  shared vector alone to the initial states leaves the falls in place; the token parts also shrink and turn. Rule:
-  **before a sentence says X causes an effect, apply X alone and see the effect.**
+- 2026-12-28/29 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
+  rival, then a "correction" from a counterfactual built wrong.** "Without the tokens rearranging" came from the
+  mean-removed energy, which sits at its floor and could not show it. The first test of "the mean alone" swapped the
+  mean on a state **after** the final LayerNorm, made one false fall per prompt, and was written up as the mean not
+  removing the falls, with a prediction "passing" on it. Seen only when the page drew which block fell. Rule: **apply
+  X alone, at the point where X enters the computation, and read where the counted events are, not only their count.**
 - 2026-12-27 (X19d's substitute reader, #495): its G4 says a bar-blind q gets no label; the reader withheld the
   main label and still printed the edit-alone words for it. `/code-review`, `/challenge-pr`, my check of the
   numbers and CodeRabbit's first pass read past it; CodeRabbit's second pass found it, before any arm was read,
