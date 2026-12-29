@@ -24,7 +24,8 @@ def _run(tmp_path, monkeypatch, rule, queue, status=""):
 
 @pytest.mark.parametrize("row", [
     "| X13 | (d) done 12-23; open: (g) |", "| X1 | ~~the span~~ |", "Still open; X5 is closed.",
-    "- 220. answered", "| X2 | the ablation, Dropped at the close |",
+    "- 220. answered", "| X2 | the ablation, Dropped at the close |", "| X3 | 70m pilot read 12-24; 160m open |",
+    "| X4 | withdrawn 11-01 |",
 ])
 def test_finished_text_in_the_queue_is_an_error(tmp_path, monkeypatch, row):
     out = _run(tmp_path, monkeypatch, lint_repo.rule_queue_open_only, f"## 1 · Next\n{row}\n")
@@ -50,6 +51,14 @@ def test_a_page_closing_a_live_row_is_an_error(tmp_path, monkeypatch):
     out = _run(tmp_path, monkeypatch, lint_repo.rule_page_queue_line, QUEUE,
                "## X30 closed 2026-12-30 at its exit\n**Queue:** closes X9, X19t-p.\n")
     assert len(out) == 1 and "X19t-p" in out[0]
+
+
+@pytest.mark.parametrize("ids", ["X19t", "X13 (d)", "X13 and X14", "W2; W3", "Blocked 9"])
+def test_an_id_it_cannot_clear_is_refused(tmp_path, monkeypatch, ids):
+    """A bare thread ID over its split rows, a queued old decision, and anything that is not an ID."""
+    out = _run(tmp_path, monkeypatch, lint_repo.rule_page_queue_line, QUEUE + "- 9. P-S1.\n",
+               f"### X30 on one page (read 2026-12-30)\n**Queue:** closes {ids}\n")
+    assert len(out) == 1, out
 
 
 def test_old_pages_and_honest_lines_pass(tmp_path, monkeypatch):

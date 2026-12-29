@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
-| Finished work reads as open | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only` and `page-queue-line` (12-29) | a closure with no status page; `STATE.md`'s rows; a row no page names |
+| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only` and `page-queue-line` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -52,9 +52,16 @@ sentence.** Update this table when an instance is added.
   5. A defect is recorded as found and not updated when fixed.
   6. The two lints (rules 15, 17) each join on one narrow key.
 
-  Now code: `queue-open-only` (no finished or struck text in the queue) and `page-queue-line` (a result page dated
-  12-29 or later says which rows it closes, and they must be gone). **Not covered:** a closure decided in chat with no
-  page, `STATE.md`'s own rows, and a row nobody names; before a row is offered, grep the status files for its subject.
+  Now code, **partial**: `queue-open-only` (no struck text or closing words in the queue) and `page-queue-line` (a
+  result page dated 12-29 or later names the rows it closes, and they must be gone). `/challenge-pr` on #496 (seventh
+  round) ran the first pattern on the old rows: **of the six instances above it catches one** (the "Done" notes); the
+  rest are facts, not words. The page line looks only forward, and passed an ID it could not match until it was made
+  to refuse it. **Not covered:** a closure with no page or an undated heading, `STATE.md`'s own rows, a row nobody
+  names. So the rule stays: **before a row is offered, grep the status files for its subject.**
+- 2026-12-29: **the same cut dropped a standing decision** (214 (c), "no paper focus") out of every live file: it sat
+  in STATE's "Direction check", removed as history. Now in ROADMAP item 37. Rule: **a section cut from STATE is read
+  for decisions still in force, and each gets a live home.** And its "Last updated 12:10" was written at 11:31, a
+  guessed time: take it from `date` in the command that writes it (no code: cloud sessions write UTC).
 
 - 2026-12-29: **the hook printed a STATE that was 8 hours behind.** It takes the unmerged branch whose last STATE.md
   commit is newest. A cloud session forked from #496 at 09:05 and added one line to STATE in the evening; #496 rewrote

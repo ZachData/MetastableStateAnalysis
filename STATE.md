@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-29 12:10 (cut to what is live; the queue is `docs/EXTENDED_STATE.md`). **Overwrite this line.**
+**Last updated:** 2026-12-29 11:36 (cut to what is live; the queue is `docs/EXTENDED_STATE.md`). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.

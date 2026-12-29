@@ -4,7 +4,7 @@
 A digest of `STATE.md` is printed at session start (hook in `.claude/settings.json`). It is the only
 file to read before starting; it says what is true now and what starts within about a week. `docs/EXTENDED_STATE.md`
 is the uncapped queue behind it (the user's, 2026-12-12): promote an item into STATE when it will start within a week,
-move what stops being this week's out of STATE into it verbatim, add a closed unit's Parked items to it and delete the rows it closes (open work only; keep STATE mostly empty, the user's, 2026-12-29); open it when choosing what is next. `docs/ROADMAP.md` is the plan. Open anything else only when the task needs it. `LESSONS.md` explains why each rule exists.
+move what stops being this week's out of STATE into it (finished text to `docs/state_log.md`), add a closed unit's Parked items to it and delete the rows it closes (open work only; keep STATE mostly empty, the user's, 2026-12-29); open it when choosing what is next. `docs/ROADMAP.md` is the plan. Open anything else only when the task needs it. `LESSONS.md` explains why each rule exists.
 
 ## Start (every session, before any work)
 

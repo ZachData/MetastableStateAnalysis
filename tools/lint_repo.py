@@ -1342,7 +1342,8 @@ lines and closed-ID lists, so a reader took finished work for open and offered i
 user's report). The queue says only what is left: a finished, dropped or answered item is removed, its text to
 `docs/state_log.md`."""
 
-_CLOSURE = re.compile(r"~~|\b(?:done|closed(?![- ]form)|answered|dropped(?! from)|superseded)\b", re.IGNORECASE)
+_CLOSURE = re.compile(r"~~|\b(?:done|closed(?![- ](?:form|loop))|answered|dropped(?! from)|superseded|finished|resolved|"
+                      r"withdrawn|decided|nothing left|read \d\d-\d\d)\b", re.IGNORECASE)
 
 
 def rule_queue_open_only(lint: Linter) -> None:
@@ -1363,37 +1364,54 @@ def rule_queue_open_only(lint: Linter) -> None:
 
 RULE_19_WHY = """A result is written in a status page and the queue row that offered it lives in another file, often under
 another ID (X10 closed as C10 U2r; X19a‴ answered by X19a⁗), so nothing made closing one touch the other (LESSONS.md 1).
-A status page dated 2026-12-29 or later carries `**Queue:** closes <ids>` or `**Queue:** closes nothing`, and no named
-ID is still a row of `docs/EXTENDED_STATE.md`."""
+A status page dated 2026-12-29 or later carries `**Queue:** closes <ids>` or `**Queue:** closes nothing`. An ID is
+`X…`, `W…` or `Blocked N`, comma-separated; anything else is refused, not skipped. None may still be in
+`docs/EXTENDED_STATE.md`, and `X22` also covers the rows `X22-*`."""
 
 QUEUE_LINE_FROM = "2026-12-29"
-_PAGE_HEAD = re.compile(r"^## .*(?:on one page|closed)", re.IGNORECASE)
+_PAGE_HEAD = re.compile(r"^(#{2,3}) .*(?:on one page|closed)", re.IGNORECASE)
 _QUEUE_LINE = re.compile(r"^\*\*Queue:\*\* closes (.+)$")
+_CLOSE_ID = re.compile(r"X\d+[a-z′″‴⁗]*(?:-[A-Za-z0-9]+)?|W\d+|Blocked \d+")
 _ROW_ID = re.compile(r"^\| ([^|\s]+) \|")
+_OLD_ITEM = re.compile(r"^- (\d+(?:, \d+)*)\.")
+
+
+def _queued_ids(path: Path) -> set:
+    """Every ID the queue still holds: table rows' first cells, and §5's numbered items as `Blocked N`."""
+    ids = set()
+    for line in path.read_text(encoding="utf-8").split("\n") if path.exists() else []:
+        if m := _ROW_ID.match(line):
+            ids.add(m.group(1))
+        elif m := _OLD_ITEM.match(line):
+            ids.update(f"Blocked {n}" for n in m.group(1).split(", "))
+    return ids
 
 
 def rule_page_queue_line(lint: Linter) -> None:
-    q = ROOT / "docs" / "EXTENDED_STATE.md"
-    rows = set()
-    if q.exists():
-        rows = {m.group(1) for m in map(_ROW_ID.match, q.read_text(encoding="utf-8").split("\n")) if m}
+    queued = _queued_ids(ROOT / "docs" / "EXTENDED_STATE.md")
     for p in sorted(ROOT.glob("*/status-*.md")):
         lines = p.read_text(encoding="utf-8").split("\n")
         for n, line in enumerate(lines):
-            dates = re.findall(r"20\d\d-\d\d-\d\d", line) if _PAGE_HEAD.match(line) else []
+            head = _PAGE_HEAD.match(line)
+            dates = re.findall(r"20\d\d-\d\d-\d\d", line) if head else []
             if not dates or max(dates) < QUEUE_LINE_FROM:
                 continue
-            end = next((i for i in range(n + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+            stop = tuple("#" * k + " " for k in range(2, len(head.group(1)) + 1))   # a heading at this level or above
+            end = next((i for i in range(n + 1, len(lines)) if lines[i].startswith(stop)), len(lines))
             named = [m.group(1) for m in map(_QUEUE_LINE.match, lines[n + 1:end]) if m]
             if not named:
                 lint.error("page-queue-line", p, n + 1,
                            "page has no `**Queue:** closes <ids>` (or `closes nothing`) line (LESSONS.md 1)")
-                continue
             for ids in named:
                 for k in (s.strip(" .`") for s in ids.split(",")):
-                    if k in rows:
+                    if k == "nothing":
+                        continue
+                    if not _CLOSE_ID.fullmatch(k):
                         lint.error("page-queue-line", p, n + 1,
-                                   f"page closes {k}, still a row of docs/EXTENDED_STATE.md: remove the row")
+                                   f"{k!r} is not an ID (`X…`, `W…`, `Blocked N`, comma-separated)")
+                    elif k in queued or any(q.startswith(k + "-") for q in queued):
+                        lint.error("page-queue-line", p, n + 1,
+                                   f"page closes {k}, still in docs/EXTENDED_STATE.md: remove it")
 
 
 RULES = [
