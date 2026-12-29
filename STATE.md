@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-29 10:50 (160m chain stopped on your word 12-28; early steps in #496). **Overwrite this line.**
+**Last updated:** 2026-12-29 11:25 (160m chain restarted on your word; early steps in #496). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Running | **Nothing.** You said "stop all computations" (12-28 ≈ 21:40). **X19d at 160m**: `A0` done, `Pi` stopped, resumable at step 868 of 2000. **Restart only on your word:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 64 s an update in the last log: `Pi` ≈ 20 h more, then `PiR` ≈ 36 h) |
+| Running | **X19d at 160m**, restarted 12-29 11:21 (your word; holds the GPU): `Pi` from ≈ step 868 of 2000, then `PiR` (≈ 64 s an update: ≈ 20 h, then ≈ 36 h). **Before a driver change or reboot:** `kill -- -$(cat data/trackC/x19d/m160_run/launcher.pid)`; after, `bash data/trackC/x19d/m160_run/resume.sh` (loses ≤ 25 updates) |
 | Done 12-28 | Your four CPU picks (`state_log.md` "Decided 2026-12-28 05:23"), tier 1. **X22 stages A and B closed** (`status-C.md` "X22 closed"): the released inits' falls are compatible with the init law (whose rate is a finite-width effect); the step-8 removal of falls is in the output matrices' rank-one changes (last step post hoc); trained seeds end no closer to each other than inits on any weight invariant (X8, "mixed"). **X19t′** (`status-C.md` "X19t′ on one page"): on real text the toy's turned last layer costs less to remove than earlier heads; it also turns where attention ends up useless; without word order an informative bag prevents the bulk turn. **X13 (d) Parked:** F and A0 show no later run. **Audit** (`status-C.md` "The 12-28 audit"): seventeen stated results rebuilt or recounted by separate code, X22's three among them; all agree but one count (C10 U4's mirror at 1000, 4 layers against 2: draw noise), and X22 stage A's "as the law" is not re-tested (my comparison was too weak to see 1.1×). **The paper's §6 "(a) lower than its controls at none of five steps" depends on the control draw at 2000** (a tie in the record, "lower" on 40 new draws, 1 of 80 as low; wording yours); two overstatements found (the findings page's "the attractive part does not"; phase 1b's "every layer in one half-space" counted a fallback that cannot fail at layer 0, steps 0–512) |
 | Before | 12-27 (X19t, X22 step 0, substitute readouts, X16, X13w): `status-C.md` pages and `state_log.md` "STATE rows moved 2026-12-28" |
-| Next | **Yours:** whether the 160m chain restarts; the paper's §6 sentence (`status-C.md` audit, the S2 controls row); X7 (training) and stage C of X22; what is next (`docs/EXTENDED_STATE.md`). When the chain's `read` has ended: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read` (CPU, minutes); write the 160m page |
+| Next | **Yours:** the paper's §6 sentence (`status-C.md` audit, the S2 controls row); X7 (training) and stage C of X22; what is next (`docs/EXTENDED_STATE.md`). When the chain's `read` has ended: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read` (CPU, minutes); write the 160m page |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
