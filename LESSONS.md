@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
-| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27) | status rows; queue rows with no Blocked number; a `Qn` outside "Still open" |
+| Finished work reads as open | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only` and `page-queue-line` (12-29) | a closure with no status page; `STATE.md`'s rows; a row no page names |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -39,6 +39,22 @@ sentence.** Update this table when an instance is added.
 ---
 
 ## 1. Handoff documents go stale, and the next session trusts them
+
+- 2026-12-29 (the user's report: "we don't acknowledge that certain things are already completed"). A pass over
+  `STATE.md` and `EXTENDED_STATE.md` against the tree found live instances: a causal key-read ablation listed "still
+  open" (dropped at X21's close, 12-18); Blocked 9 asking about CLAIM-C's scorer (withdrawn 11-01); a paper wording row
+  already met; STATE's "two overstatements found" (both already fixed on the findings page); "220–223, 226: taken"
+  under "waiting on the user"; five "Done" notes among the queue's ideas. **Where it comes from:**
+  1. A result is written in a status page; the row that offered it lives in another file, and closing forced only the page.
+  2. Rows kept their finished parts in place ("(d) done…, (e) done…; open: (g)"), so the open part was buried.
+  3. Work closes under another ID (X10 as C10 U2r, X19a‴ by X19a⁗), so no lint could join them.
+  4. IDs are reused: the transport plan's X1–X8 are not the queue's closed X1–X8 ("X7 (training)" read as closed X7).
+  5. A defect is recorded as found and not updated when fixed.
+  6. The two lints (rules 15, 17) each join on one narrow key.
+
+  Now code: `queue-open-only` (no finished or struck text in the queue) and `page-queue-line` (a result page dated
+  12-29 or later says which rows it closes, and they must be gone). **Not covered:** a closure decided in chat with no
+  page, `STATE.md`'s own rows, and a row nobody names; before a row is offered, grep the status files for its subject.
 
 - 2026-12-29: **the hook printed a STATE that was 8 hours behind.** It takes the unmerged branch whose last STATE.md
   commit is newest. A cloud session forked from #496 at 09:05 and added one line to STATE in the evening; #496 rewrote

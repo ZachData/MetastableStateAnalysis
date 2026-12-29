@@ -1280,7 +1280,7 @@ work already done (LESSONS.md 1). In `docs/EXTENDED_STATE.md`, a table row's `Bl
 `Qn` must not have a dated or closed section heading (a status page for Blocked, the row's MATH file for Qn), unless the
 key is followed by "(after …)" saying what is left."""
 
-_QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]* \|")
+_QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]*(?:-[A-Za-z0-9]+)? \|")
 _DATED_HEADING = re.compile(r"^#{2,3} .*(closed|\(20\d\d-\d\d-\d\d)")
 _ITEM = r"\d+(?:\s*[–-]\s*\d+)?"
 #: "Blocked 158, 163–165": a later number followed by a word ("Blocked 40, 3 seeds") is not part of the list
@@ -1335,6 +1335,67 @@ def rule_queue_row_answered(lint: Linter) -> None:
                            f"or write \"{k} (after §N: …)\" with what is left (LESSONS.md 1)")
 
 
+# ---------------------------------------------------------------- rule 18: the queue holds open work only
+
+RULE_18_WHY = """Rows in `docs/EXTENDED_STATE.md` kept their finished parts in place ("(d) done…, (e) done…; open: …"), struck
+lines and closed-ID lists, so a reader took finished work for open and offered it again (LESSONS.md 1, 2026-12-29, the
+user's report). The queue says only what is left: a finished, dropped or answered item is removed, its text to
+`docs/state_log.md`."""
+
+_CLOSURE = re.compile(r"~~|\b(?:done|closed(?![- ]form)|answered|dropped(?! from)|superseded)\b", re.IGNORECASE)
+
+
+def rule_queue_open_only(lint: Linter) -> None:
+    p = ROOT / "docs" / "EXTENDED_STATE.md"
+    if not p.exists():
+        return
+    in_queue = False                       # the header states the rule, in the words the rule refuses
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        in_queue = in_queue or line.startswith("## 1 ")
+        m = _CLOSURE.search(line) if in_queue else None
+        if m:
+            lint.error("queue-open-only", p, n,
+                       f"{m.group(0)!r} in the queue: say only what is left, and move the finished part to "
+                       "docs/state_log.md (LESSONS.md 1)")
+
+
+# ---------------------------------------------------------------- rule 19: a result page names the queue rows it closes
+
+RULE_19_WHY = """A result is written in a status page and the queue row that offered it lives in another file, often under
+another ID (X10 closed as C10 U2r; X19a‴ answered by X19a⁗), so nothing made closing one touch the other (LESSONS.md 1).
+A status page dated 2026-12-29 or later carries `**Queue:** closes <ids>` or `**Queue:** closes nothing`, and no named
+ID is still a row of `docs/EXTENDED_STATE.md`."""
+
+QUEUE_LINE_FROM = "2026-12-29"
+_PAGE_HEAD = re.compile(r"^## .*(?:on one page|closed)", re.IGNORECASE)
+_QUEUE_LINE = re.compile(r"^\*\*Queue:\*\* closes (.+)$")
+_ROW_ID = re.compile(r"^\| ([^|\s]+) \|")
+
+
+def rule_page_queue_line(lint: Linter) -> None:
+    q = ROOT / "docs" / "EXTENDED_STATE.md"
+    rows = set()
+    if q.exists():
+        rows = {m.group(1) for m in map(_ROW_ID.match, q.read_text(encoding="utf-8").split("\n")) if m}
+    for p in sorted(ROOT.glob("*/status-*.md")):
+        lines = p.read_text(encoding="utf-8").split("\n")
+        for n, line in enumerate(lines):
+            dates = re.findall(r"20\d\d-\d\d-\d\d", line) if _PAGE_HEAD.match(line) else []
+            if not dates or max(dates) < QUEUE_LINE_FROM:
+                continue
+            end = next((i for i in range(n + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+            named = [m.group(1) for m in map(_QUEUE_LINE.match, lines[n + 1:end]) if m]
+            if not named:
+                lint.error("page-queue-line", p, n + 1,
+                           "page has no `**Queue:** closes <ids>` (or `closes nothing`) line (LESSONS.md 1)")
+                continue
+            for ids in named:
+                for k in (s.strip(" .`") for s in ids.split(",")):
+                    if k in rows:
+                        lint.error("page-queue-line", p, n + 1,
+                                   f"page closes {k}, still a row of docs/EXTENDED_STATE.md: remove the row")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1353,6 +1414,8 @@ RULES = [
     ("roadmap-row-status",    rule_roadmap_row_status,       RULE_15_WHY),
     ("planted-null-fault",    rule_planted_null_fault,       RULE_16_WHY),
     ("queue-row-answered",    rule_queue_row_answered,       RULE_17_WHY),
+    ("queue-open-only",       rule_queue_open_only,          RULE_18_WHY),
+    ("page-queue-line",       rule_page_queue_line,          RULE_19_WHY),
 ]
 
 
