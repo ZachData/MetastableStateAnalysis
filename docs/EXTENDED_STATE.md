@@ -44,7 +44,6 @@ status files, since an answer may sit under another ID.
 |---|---|---|
 | X13 | Whether the writers' growth during updates 257–272 drives the later break through training (a held-down arm and its control, under an hour of GPU; needs a design). C8′ (g): (iv)'s other arms (needs training) | `status-C.md` "X13w on one page"; ROADMAP §8 C8′ |
 | X14 | A permutation alignment of A0 and F at 4000; A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h) | ROADMAP §8 C4′ |
-| X15 | Near-duplicates of `val` and `test` against the Pile's train split, before a registry entry names `test` (CPU hours, 335 GB streamed) | ROADMAP §5 "Library L′" |
 | X16 | b_K: does a reading whose deciding entries are in the top layers move with KBn zeroed (the §12 test could not see it, and did not trigger the default) | `MATH_TRAINING_SYMMETRY.md` §12 |
 | X17 | B4 (particles to function; phase-sized, its own design), then C3 | ROADMAP §8 |
 

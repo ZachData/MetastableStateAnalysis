@@ -175,7 +175,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `a7cea48508`
+- **Reviewed:** 2026-12-29 · body `d96e473676`
 <!-- /phase-card -->
 
 ## Units
@@ -12230,6 +12230,7 @@ layers' groups are.
 
 ## Corrections received
 
+- 2026-12-29 (`prompt_library/status-L.md` "L′ (b)"): of the 256 library `test` items **C8′ (m)**'s `P-SCH12` read, 47 have a near-duplicate in the Pile's train split and 10 more are unresolved. Its contrast is between arms on the same items; no reading moves.
 - 2026-12-23 (C8′ (d), `design-C8pd.md`, `data/trackC/c8pd/2026-12-21/reading_4000.json`): **C4′ (d)+(f)**'s F⅒
   readings were cut at 1000. To 4000: its transient's first run ends by (1256, 1288]; induction, "not step" at 1000,
   is dated (1288, 1320] ("neither"); **C10 U1**'s F⅒ "s* 1000, end of window" is s* 1192, still unreadable. P-SCH7,

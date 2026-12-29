@@ -33,6 +33,8 @@
 !p1e_energy_field/long_prompts_1e/provenance.json
 # The prompt library's manifest (prompt_library/build_l1.py): the pins and per-item hashes. Its texts live under data/, never tracked.
 !prompt_library/library_v1.json
+# Item ids with a near-duplicate in the Pile train split (design-L.md "L′ (b)"); ids only, no text.
+!prompt_library/near_train_v1.json
 # N1 U1's gate record (trackN_neurons/n1_capture.py gate, 13 KB): the result STATE and status-N cite.
 !trackN_neurons/n1_gate_u1.json
 # Its post hoc sizing for Blocked 145 (n1_capture.py sizing, 3 KB).
