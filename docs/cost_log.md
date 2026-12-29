@@ -869,3 +869,14 @@ Over 2× the median: one long session on the user's "minimum of 10hrs" (X19c, X1
 Over 2× the median: one session running since 12-24 05:00 on the user's "at minimum 10hrs" and then "until tomorrow eod", through a compaction, with many short waits on GPU runs, each re-reading the context (`LESSONS.md` 9).
 | 2026-12-27 | 12-27: 160m resume, X19d substitute readouts, X16 §17–19, X13w, #495's reviews, records re-run, pages audited · subagents: general-purpose sonnet-5-6 4.7M, web-fetch haiku-5-5 131k | 437 | 367k | 95.0M | 613k | #495 |
 Over 2× the median: one session on the user's "minimum of 10hrs" (four units, four reviews, re-runs after them) through a compaction, with waits on CPU runs and reviews that each re-read the context (`LESSONS.md` 9).
+| 2026-12-27 | Init/transport: §17 step-0 recursion and plan (cloud) | 18 | 179k | 2.7M | 34k | none |
+| 2026-12-27 | 12-27 afternoon: X19t, X22 step 0, MATH §21, C5 late falls, init-transport merge · subagents: general-purpose sonnet-5-6 4.7M, web-fetch haiku-5-5 131k, web-fetch sonnet-5-6 1.3M | 602 | 367k | 132.3M | 738k | #496 |
+Cumulative: the same session as the row of #495 (95.0M), so this unit's share is 37M. Over 2× the median for the reason given there (one long autonomous session, `LESSONS.md` 9).
+| 2026-12-28 | 12-28 (10 h on state): X22 stages A and B, X13 (d) Parked, the audit, X19t′, #496's reviews · subagents: general-purpose sonnet-5-6 8.6M | 533 | 367k | 125.4M | 327k | #496 |
+Over 2× the median: a second long autonomous session (10 hours on the user's word) with four units, five `/challenge-pr` rounds (the subagent share), and waits on CPU runs that each re-read the context.
+| 2026-12-28 | Early-steps theory and simulations (cloud) · subagents: web-fetch haiku-5-5 13k | 92 | 365k | 19.7M | 121k | none |
+Cumulative over this cloud session (includes the 12-27 init/transport row's 2.7M). One long session on the user's "work as long as you need".
+| 2026-12-29 | Early steps: version 3, reconstruction, correction and its retraction, the page (cloud) · subagents: web-fetch haiku-5-5 13k | 160 | 365k | 36.9M | 610k | none |
+Over 2× the median: cumulative over this cloud session (includes the 12-28 early-steps row's 19.7M); long waits on CPU runs, and two re-runs of seven trainings after a counterfactual was built wrong.
+| 2026-12-29 | 12-29: cloud branch merged into #496, smoke fix, forked-STATE warning, the stopped chain recorded, sixth /challenge-pr and CodeRabbit · subagents: general-purpose sonnet-5-6 1.6M | 31 | 181k | 3.5M | 51k | #496 |
+| 2026-12-29 | 160m chain restarted; STATE/queue cut to open work, two lints · subagents: general-purpose sonnet-5-6 2.3M | 36 | 239k | 5.4M | 69k | #496 |

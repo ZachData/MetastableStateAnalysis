@@ -80,6 +80,8 @@
   - **C8′ (f), the previous-token date, closed 2026-12-24** (Claude's design on the user's pick; `design-X13f.md`, 1 unit; tier 1, description): on F and B_P the previous-token head forms for good **after** the transient's window (256 against (32, 48]; 512 against (264, 280]), so F's onset is not that head forming; on B_P a block-5 head crosses the bar at 268, inside the window, and falls back; the control B_K forms one by 384 — `trackC_writeup/status-C.md` "C8′ (f) on one page"
   - **C8′ (e), the log rule re-gated, closed 2026-12-24** (the user's pick; `design-X13e.md`, 1 unit; tier 1, description): with a trend-relative baseline the gate passes and the read is **"silent"**: no loss rise or grad spike in any with-transient window, so the training log alone does not mark these onsets at a detectable size — `trackC_writeup/status-C.md` "C8′ (e) on one page"
   - **C8′ (f), the neurons' token/context split, closed 2026-12-24** (the user's pick; `design-X13fn.md`, 1 unit; tier 1, description): on B_P, 8 updates into the fresh optimiser and at its window's start, blocks 3–5's MLP input is nearly one vector at every position (a shared vector grows before LayerNorm; the unigram collapse again); the token's share of the small remainder reads 0.92 (controls 0.60); F, from the init, shows nothing like it at its window — `trackC_writeup/status-C.md` "C8′ (f) on one page, what fixes blocks 3–5's neurons"
+  - **X19t, a toy for the OV turn** (2026-12-27, `design-X19t.md`; tier 1): a 4-layer toy's **last** layer turns repulsive on 4 of 4 unseen seeds (E2 0.04–0.07), also without momentum, without weight decay, and on bigram-chain data. On independent tokens E2 reads 0.97, carried by one positive eigenvalue per head, with the rest repulsive (post hoc); on shuffled windows the last layer moves and stays near ½. Pythia's E2 is not carried by one eigenvalue (3–6 %). The toy does not reproduce Pythia's all-layer turn.
+  - **X22 at step 0** (2026-12-27, `design-X22.md`; tier 1): the seeds' step-0 fall counts are "as drawn" from the init law (mean rank 0.47 in 200 drawn weight sets), but the planted effect (output σ doubled) reads "as drawn" too, so the count is too coarse to carry much; the forward matches real weights to 3 × 10⁻⁸.
   - **X13w, B_P's shared vector, closed 2026-12-27** (the user's pick; `design-X13w.md`, 1 unit; tier 1, description): it is written by the components that write the control's small one (MLPs 1 and 2, attention 1 and 2), their mean outputs 170–480 × the control's in squared norm at update 264; the energy break comes at 280, after that collapse has mostly cleared, and removing the writers' remaining mean there does not remove it (at 280 it moves earlier) — `trackC_writeup/status-C.md` "X13w on one page"
   - **X19g‴ closed 2026-12-19** (the user's 15:46 pick; lifts C5's stop for this unit; `design-X19g3.md`, 1 unit; tier 1, causal): a first-member copy of `L7H8`'s output leaves the same-id parting where it was (R ≤ 0.006 at 2000–8000; layer 7 0.06–0.09, led by `L7H2`): **"not `L7H8`'s"** — `trackC_writeup/status-C.md` "X19g‴ on one page"
   - **C8′ (c) closed 2026-12-19** (EXTENDED_STATE X9; `design-C8pc.md`, 1 unit; tier 1 at most): λ_P's early peaks survive masking near-zero v (**Q1 "curvature"**), but F2's 156× sits on the embedding row of a token concentrated in one sequence (post hoc beside; any 32-row batch reads high); BP2's 523× is attention/MLP and batch-stable; the settled 2–3× is **"minibatch-inflated"** (1.6–1.9× on 64 rows); beside 2026-12-20 (the user's request, description): the top 12 eigenpairs, F2's and BP2 280's are token rows that two batches never share, BP2 257's are a batch-stable band in MLPs and the heads' V/O weights — `trackC_writeup/status-C.md` "C8′ (c) on one page"
@@ -101,10 +103,21 @@
   - C8′ (j) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): BKX, an overshoot at BKL's step (ratio scale; 0.982 × absolute) right after the branch, reads "none" on the grid matched by offset to BKL's, as BKL did; with BKM (0.999 × absolute) reading "timing", rule T's label flips inside a 1.8 % step band around BKL's size, by one prompt, so whether an early arm at BKL's size has a transient depends on the scale; on the unmatched finer grid, a run at exactly the minimum span, by one prompt. Rule T's span cliff decided both (h) and (j); a read without it is ROADMAP §8 C8′ (k) — `trackC_writeup/status-C.md` "C8′ (j) on one page (closed 2026-11-30)"
   - C8′ (k) closed 2026-11-30 at its exit and budget (1 unit + close-out; tier 1): without the span cutoff, a per-prompt graded count with an exact sign-flip null over the 7 prompts leaves neither early arm at BKL's size separated from BKL (both pairs unresolvable: 2–3 prompts tie); the replicate check and the positive control pass; so "early" at BKL's size is open, not refuted; more prompts on the kept checkpoints is ROADMAP §8 C8′ (m) — `trackC_writeup/status-C.md` "C8′ (k) on one page (closed 2026-11-30)"
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
+  - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
+  - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
+  - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
+  - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's turned last-layer attention costs 0.02–0.04
+    nats on real text, less than as many earlier heads; on a word-pair chain every head can be mean-ablated at step 768
+    at no cost and the layer still turns; in data without word order an informative bag prevents the repulsive bulk (thin
+    between p 0.5 and 0.75); what the heads write about attended tokens: refused on real text (the planted null failed)
+    (`status-C.md` "X19t′ on one page")
+  - **Early training steps** (2026-12-28, `docs/EARLY_STEPS.md`; tier 1, drawn weights and synthetic tokens only): through step 8 the change of the token mean alone gives the trained fall counts (20 of 21 checks, post hoc), and E₁ is the initial token parts plus that mean and one scale per state (passed on three unseen shapes); the token parts do shrink and turn (section 10 there); nothing established about Pythia until the released-weight test runs. `trackC_writeup/status-C.md` "Early training steps on one page"
 - **Superseded / wrong:**
+  - Track S's S2 R1 (12-28 audit): at step 2000 the symmetric part's V sits at the bottom edge of its random controls
+    (1 of 80 as low); C2's "lower than its controls at none of the five labelled steps" holds on its own draws only — `trackC_writeup/status-C.md` "The 12-28 audit on one page"
   - C6 U0's schedule form (`c6_schedule.lr`: a cosine to `min_lr`) is not the one the runs trained under; the summed rate differs by 6.2 % at 143 000 and under 0.11 % to 20 000; U0's H0 statistic becomes 0.197 against 0.223 (still confirmed), no band or label moves — `trackC_writeup/status-C.md` "Corrections received"
 - **Registry:** `P-SCH1`, C4's reading on the flat arm, registered by the user 2026-11-10 before F trained past step 64 (Blocked 156 (a)); read 2026-11-14, R2 "neither", its falsifier met (scoring the entry decided 2026-11-15, STATE Blocked 157 (a): a sentence in its `notes`, the user's commit); C4′ registered nothing (A1's draft entry declined, Blocked 160 (b); (b) tier 1 by design); C4′ (c)'s five leans `P-SCH2`–`P-SCH6` (L7, L8, L9, L9h, L10) registered by the user 2026-11-18 (Blocked 167 (a), `87e996b`) after U1's gates, before either arm's first update; read 2026-11-22: `P-SCH2` does not hold, `P-SCH3`–`6` hold, scoring in `notes` the user's (STATE Blocked 168; `trackC_writeup/status-C.md` "C4′ (c) unit 3"); C4′ (d)+(f)'s d1 and d2 registered by the user 2026-11-24 as `P-SCH7`, `P-SCH8` (Blocked 173 (a), `4ebc723`) after U1's gates and both F¹ replicates, before F½'s or F⅒'s first update; read 2026-11-25, both do not hold (`trackC_writeup/status-C.md` "C4′ (d)+(f) unit 3c"); every P-SCH entry's scoring sentence is in its `notes` since 2026-11-26 (STATE Blocked 157, 168, 177, the user's instruction; `status` stays `active`, the registry having no "falsified"), P-SCH10's and P-SCH11's added 2026-11-30 (`1045321`); C8′ (m)'s R_m registered by the user 2026-12-01 as `P-SCH12` (Blocked 193) after U1's calibration, before any `test` text was built; read 2026-12-02, falsified (`trackC_writeup/status-C.md` "C8′ (m) unit 2"), **its scoring sentence not yet in `notes`** (STATE Blocked 194, the user's); C2 quotes `P-A5`, Track A's (its `real_run_record` set 2026-11-26, Blocked 79)
-- **Depends on:** A@2db9b14ba1, S@d815b2a0ca
+- **Depends on:** A@2db9b14ba1, S@67414ce0e0
 - **Feeds:** none
 - **Open threads:**
   - C8′ (m), (k)'s question on 256 library items against a data-order replicate's spread: U1's calibration on `val` passed, and again under U1b's rule (R the larger of two data-order pairs, 2.1–2.3 violations per item; positive control ≈ 3–4, beyond it); **U2 on `test` (registered, 2026-12-02): P-SCH12 falsified**: early above late at BKL's size on both scales (p ≤ 1e-5) by 0.8–1.3 per item, under the data-order bar R ≈ 1.96, i.e. not shown to exceed one re-shuffle, nor equal; closed 2026-12-02; open: whether "early above late" survives another data order: C8′ (n1) opened 2026-12-02 (Blocked 195 (b), `design-C8pn.md`); U1 read on `val` 2026-12-02: **"early above late on both data orders"** (tier 1), each pair within R (0.86–1.93 per item against 2.32), larger on BKR's order; closed 2026-12-02: in sign on two orders, in size not shown to exceed one re-shuffle, not shown across runs (p ≈ 0.16 / 0.06 on 1 df, post hoc); (o) the read at shared steps (Blocked 197 (b), closed 2026-12-02, tier 1, post hoc): **"early above late at shared steps on both data orders"** (0.10–0.62 per item, `c8po.shared`, sign only), so "timing" by the rule, but its two assumptions (an overshoot's count does not grow after it ends; age adds alike to every arm) are jointly contradicted on B_K↑'s order by the read's own per-state counts (post hoc), so the recommended wording stays "timing or age"; **C8′ closed 2026-12-02** (on the user's "continue on whatever's next"): early above late in every run read, not shown beyond one re-shuffle; the paper's word ("timing or age" against "timing" with provisos) is Blocked 199, the user's; its candidates stay unscheduled in ROADMAP §8 C8′ — `trackC_writeup/status-C.md` "C8′ on one page", "C8′ (o) on one page", "C8′ (n1) on one page (closed 2026-12-02)", "C8′ (n1) unit 1", "C8′ (m) on one page (closed 2026-12-02)", "C8′ (m) unit 2", "C8′ (m) unit 1b", "C8′ (m) unit 1"
@@ -112,7 +125,7 @@
   - After C4 (closed 2026-11-14): on 70m the dates are not fixed in steps, and on the flat arm they are not the summed rate's either, by a margin the run-to-run spread could cover; the flat arm's counts date a transient, so what sets the dates is open, and so are the spread, whether the schedule chooses the induction heads, and whether induction's date follows the summed rate; 410m is still unseparated. Seven candidates, none scheduled: ROADMAP §8 C4′ — `trackC_writeup/status-C.md` "C4 on one page (closed 2026-11-14)"
   - After C4′ (closed 2026-11-17): induction on warmup01 follows the summed rate or a function of it (rate or loss not told apart), and the flat arm takes another path; whether a finer harness grid moves the steps nearest the bar stays open (ROADMAP §8 C4′, unscheduled) — `trackC_writeup/status-C.md` "C4′ on one page (closed 2026-11-17)"
   - After C4′ (c) (closed 2026-11-22): on one reordering the spread is a grid step at most; the centred date is "neither" on both pairs, V "consistent with cumulative" on the second; open are a second replicate or another init, whether a finer grid moves L7's one-step transient or V's one-step margin, F's late distance after 1500 against a reordering's, and the clock inside the summed rate's family; 410m still unseparated — `trackC_writeup/status-C.md` "C4′ (c) on one page (closed 2026-11-22)"
-  - When the tokens' mean, and the falls V counts, become basis-aligned: the level equals a random basis's at 2000 and is below it at 4000 on every seed; the falls at 2000–8000 not read (records on disk, no forward pass; C5's Parked, carried at its close): ROADMAP C5, unscheduled — `trackC_writeup/status-C.md` "C5 on M2, on one page (closed 2026-10-24)"
+  - When the tokens' mean, and the falls V counts, become basis-aligned: the level equals a random basis's at 2000 and is below it at 4000 on every seed; the falls read 2026-12-27: not aligned at 2000, aligned at 4000 (8 of 9) and 8000 (9 of 9), so between 2000 and 4000 ("C5 unit 2's parked falls"); which coordinates is unread — `trackC_writeup/status-C.md` "C5 on M2, on one page (closed 2026-10-24)"
   - **C8′ (s3f) closed 2026-12-13** (232 (a) as recommended, the user to confirm; tier 1, causal): **"graded" (items only; one foreign state; the loss overshoot stays ≈ 0.9 of E's).** A foreign state of A0's own age, built by the same recipe on another order, lets 0.19 of E's counted excess through (S_F 0.97 [0.75, 1.22]; XA's 0.09); the loss overshoot is kept (≈ 0.9 of E's). This one matched state removes ≈ 80 % of the count; "any" foreign state is untested. m and v not separated — `trackC_writeup/status-C.md` "C8′ (s3f)"
   - **C8′ (s3m) closed 2026-12-15** (232 (b), the user's in session; tier 1, causal, description): **"the pairing is in the first moment"**: with 256's own m and 288's v the excess stays (S_V 4.31 = 0.86 of E's), with 288's m and 256's own v it goes (S_M 0.31 = 0.06, below the whole swap's 0.09); the window's loss spike follows the same split; agrees with (s3d)'s "momentum-led". Which part of m, and F256 / G256's split, Parked. — `trackC_writeup/status-C.md` "C8′ (s3m)"
   - **C8′ (s3x) Stage 1 closed 2026-12-20** (Blocked 255 (b), frozen by the user with "orders" = |ρ| ≥ 0.9 over six; tier 1, description): **"none orders"**: at A0's 256 weights the foreign step's curvature, descent and second-order ΔL (out of its range at the bumped step, so ≈ curvature; #492 challenge) do not order S over the six states (largest |ρ| 0.49), nor, beside, the v-only λmax(D_X H) or the actual one-step ΔL (+0.20; −1.00 over the four rebuilt, a post hoc lean, Blocked 257); Stage 2 not proposed; **the C8′ foreign-state line closes at "a spread nothing measured predicts"** — `trackC_writeup/status-C.md` "C8′ (s3x)"
@@ -161,7 +174,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-27 · body `8af4d76af6`
+- **Reviewed:** 2026-12-29 · body `509a2c8758`
 <!-- /phase-card -->
 
 ## Units
@@ -661,6 +674,377 @@ the parting at ≤ 1000) are left out. (b) Displacement: a rate is not a moved p
 
 **Re-run.** `METS_REPO=$PWD METS_DATA=<main>/data HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 python -m trackC_writeup.x21e run`
 then `… read` (GPU, ≈ 1 min); beside: `python -m trackC_writeup.x21e_beside` (≈ 1 min). **Parked:** none.
+
+## X19t on one page: the toy's late repulsive heads need no momentum and form from word-pair statistics alone (read 2026-12-27)
+
+`design-X19t.md` (frozen and pushed before any scored run; the user's pick "Toy for the OV turn"). Tier 1.
+GPT-NeoX, 4 layers, d 128, 8 heads, 768 steps on Pile tokens, seeds 1–4 an arm. Record
+`data/trackC/x19t/arms/reading.json` (b130bc33fdc4, run code 2ac70010169d). Re-run:
+`python -m trackC_writeup.x19t prep`, `arms` (≈ 4 h on 8 CPU threads), `read`. `x19t.py` changed after this run
+(code token now `731010dc4073`), so `arms` refuses the records above as stale: give `arms` and `read` a new folder
+with `--out`, and leave `data/trackC/x19t/arms` in place (it is this page's evidence, and `x19t2`'s reads use its
+`bulk.json`).
+
+| arm | changes | last layer's E2 at 768, four seeds | word | layers 0–3, median | held loss |
+|---|---|---|---|---|---|
+| `H8` | nothing | 0.07 0.04 0.04 0.05 | **kept** (gate passes) | 0.72 0.82 0.41 0.05 | 5.04 |
+| `B0` | no momentum | 0.04 0.03 0.03 0.04 | **kept** | 0.77 0.79 0.28 0.04 | 5.17 |
+| `WD0` | no weight decay | 0.07 0.04 0.04 0.06 | **kept** | 0.72 0.82 0.42 0.05 | 5.04 |
+| `BIG` | a bigram chain | 0.10 0.09 0.15 0.07 | **kept** | 0.67 0.27 0.13 0.10 | 5.60 |
+| `IID` | independent tokens | 0.98 0.95 0.97 0.96 | **gone** (one large positive eigenvalue: see below) | 0.46 0.26 0.90 0.97 | 6.97 |
+| `SHUF` | windows shuffled | 0.47 0.45 0.58 0.50 | **gone** (the rule's "heads idle" withdrawn: see below) | 0.88 0.97 0.82 0.49 | 6.27 |
+
+E2 is the attractive share of a head's V·O (½ at init, 0 fully repulsive). The planted checks pass.
+
+**What it says (this toy only).**
+- The late repulsive layer is reproducible: four unseen seeds read 0.04–0.07 where the pilot read 0.06.
+- Neither Adam's momentum (β₁ = 0) nor weight decay is needed. Weight decay at 0.01 removes under 1 % of a weight
+  in 768 steps, so `WD0` says little: it is `H8` to two decimals.
+- Word-pair statistics suffice (`BIG`): no structure beyond the current token has to predict the next.
+- **Withdrawn after PR #496's review (two readings).** Post hoc, `trackC_writeup/x19t_bulk.py toy`,
+  `data/trackC/x19t/arms/bulk.json` (5db6a1041b62):
+
+| last layer at 768, median over seeds | `H8` | `B0` | `BIG` | `IID` | `SHUF` |
+|---|---|---|---|---|---|
+| E2 | 0.05 | 0.04 | 0.10 | 0.97 | 0.49 |
+| share of \|λ\|² in each head's largest eigenvalue | 0.38 | 0.63 | 0.24 | **0.97** | 0.18 |
+| E2 without that eigenvalue | 0.09 | 0.09 | 0.13 | **0.02** | 0.49 |
+| moved, ‖ΔVO‖ / ‖VO₀‖ | 2.01 | 2.49 | 0.75 | 7.47 | **0.77** |
+
+  - **"Independent tokens give attractive heads" is wrong.** Each head has one large *positive* eigenvalue that
+    carries E2; the rest of its spectrum is as repulsive as `H8`'s or more (layers 2 and 3: 0.07, 0.02; init ½).
+    So a repulsive bulk forms with no context signal at all, under a large attractive direction.
+  - **"`SHUF`'s heads are idle" is wrong.** Its last layer moved as much as `BIG`'s, and `BIG`'s norm growth
+    (0.96–0.99 ×) meets the same idle criterion, which the rule applied to "gone" arms only. Norm growth is not
+    movement. `SHUF` is the one arm whose last layer moves and stays at ½.
+  - The frozen pair "`IID` gone, `SHUF` kept" (McDougall et al.'s copying theory) is **not** met. Without the largest
+    eigenvalue the pattern is the reverse (`IID` repulsive, `SHUF` not): a post-hoc observation, not a test.
+  - **Pythia is not affected** (`x19t_bulk.py pythia`, `data/trackC/x19t/pythia_bulk.json`, a37fe350ec25): on
+    410m and 70m at eight steps from 0 to 143000, the largest eigenvalue holds 3–6 % of |λ|² (median head) and the
+    median E2 without it is within 0.03 of E2.
+
+**Beside, and against the obvious label.** The direct-path copy score of the last-layer heads is small and of
+either sign (per head −0.24 to 0.35 in z units, arm medians 0.02–0.14, never clearly negative): with untied
+embeddings a repulsive V·O is not shown to lower the token the head reads. These are not shown to be copy
+suppression heads.
+
+**A larger model, one seed** (d 256, 6 layers, `H8`'s data; `data/trackC/x19t/beside/DEEP_s1/record.json`, 68a623507826;
+`x19t.train` with `ARMS['DEEP'] = {'heads': 8, 'd': 256, 'layers': 6}` set at run time): medians by layer at 768 are
+0.68 0.66 0.37 0.64 **0.14 0.16**, with 5 of 8 heads at or under 0.25 in each of the last two layers and 3 in layer 2.
+So the turn can reach the layer below the last; it is still not an all-layer turn. One seed, no word.
+
+**Not established.** Anything about Pythia: its turn is in every layer, the middle deepest; the toy's early layers
+turn attractive in most arms. What the late heads do for the loss (no ablation). Why shuffled windows
+do not give it when independent tokens do (under their large eigenvalue).
+
+**Parked.** An ablation of the toy's last layer in `H8` and `BIG` (what the repulsive heads are for). The sign at
+longer horizons with weight decay large enough to act.
+
+## X22 step 0 on one page: the released step-0 checkpoints fall as drawn weights do, by a count too coarse to say much (read 2026-12-27)
+
+`design-X22.md` (frozen and pushed before any draw). Tier 1. `pythia-410m`, the 7 v1 prompts, V = falls of E₁ by more
+than 10⁻³, summed over prompts. Record `data/trackC/x22/step0/reading.json` (the 12-28 re-run's, 4580031221ad, code 32a2698e80e1; the first
+run's was 375ad78e4e28, code 923ab2db5627).
+Re-run: `python -m trackC_writeup.x22_step0 gate`, `draws` (≈ 75 min on 5 threads), `read`.
+The reading below is the first run's (gated on seed 1). After PR #496's review the gates were re-run on all ten seeds
+and passed, and on 2026-12-28 the same seeded draws under the new fingerprint (`32a2698e80e1`) were completed and read:
+**the same** ("as drawn", mean rank 0.471, planted effect "as drawn", the rule's false alarm 7 %).
+
+| | |
+|---|---|
+| Gates | the NumPy forward on each of the ten seeds' real step-0 weights matches every record E₁ to 4 × 10⁻⁸; the weights' scales are the init law's within 0.12 %, biases 0 (`gate.json`, re-run on all ten) |
+| Real seeds 0–9, V | 0, 2, 0, 6, 0, 2, 0, 0, 5, 1 (mean 1.6) |
+| 200 drawn weight sets | mean 1.78, median 1, largest 14, 40 % with none |
+| Reading | **as drawn** (mean rank 0.47; no seed above the draws' largest) |
+| Planted null (10 torch-drawn sets through the HF model) | as drawn |
+| **Planted effect (output σ doubled)** | **also "as drawn"** (mean V 2.9, mean rank 0.62): the rule cannot see a change of this size |
+| The rule's own false alarm | 7 % of sets of 10 draws read otherwise |
+| Falls by layer (unscored) | real and drawn both only from layer 10 on (real from 14), most at 16–24; largest relative drop 0.6 % real, 1.0 % drawn |
+
+**What it says.** The seeds' step-0 fall counts are compatible with what the init law produces on these prompts. **What
+it does not say:** that the law is the only thing that would give these counts. V is a count of rare, small drops,
+correlated across prompts within one weight set (seed 3's six falls are one layer, 22, on six prompts), so it barely
+moves when the output scale doubles. That the checkpoints are draws of the law rests on the gates (scales and forward,
+on all ten seeds), not on the count. Nothing about steps 2–4, the window 8–64 or the plan's H-T.
+
+**For the plan** (`docs/PLAN_INIT_TRANSPORT.md`): this is its X3 (finite-width draws), **not** G1, which is about the
+recursion and its fluctuation; neither was used. A test with power would use the energy curve per layer, not the count.
+
+## X22 stage A on one page: a closed-form spread around the recursion is calibrated, the released inits are "as the law", and the fall rate is a finite-width effect (read 2026-12-28)
+
+`design-X22a.md` (frozen and pushed before any output). Tier 1. `x22_spread.py`; record
+`data/trackC/x22/spread/reading.json` (e171c6aebcf3, code 57563a1f6510). Model: `pythia-410m`'s block at step 0.
+
+**G1: what was derived.** A block's change of E₁ has a mean and a variance in closed form given its inner weights,
+because its two output matrices are fresh Gaussians (the design's table; checked by `tools/math_checks/x22_spread.py`).
+Per layer and prompt, z = (observed ΔE₁ − μ) / σ.
+
+| reading | rule | result | lean |
+|---|---|---|---|
+| P1, calibration on 40 law draws | \|mean z\| ≤ 0.2, sd in [0.85, 1.15], ≥ 22 layers in [0.7, 1.35] | **holds**: −0.001, 0.998, 24 of 24 | 0.55 |
+| P2, falls predicted with no weights (the recursion's G) | within max(25 %, 0.5) of 200 draws' mean | **holds**: 1.87 against 1.78 | 0.4 |
+| P3, falls given each set's states | law draws' means within max(25 %, 0.5) | **holds**: 1.88 against 2.15 | 0.6 |
+| P4, the ten released step-0 checkpoints | mean and sd of z inside 10 000 sets of 10 law draws | **"as the law"**: −0.058, 0.960 | 0.8 |
+
+- **This is X3 with power.** The same statistic reads the output σ × 2 sets (z mean 3.8) and the **× 1.1 sets** (0.52)
+  "not as the law". The fall count of X3 at step 0 could not see × 2.
+- P4 tests the bulk of ΔE₁ over 1,680 cells, not the falls; the falls' own comparison is 1.6 seen against 1.87.
+- The variance is mostly the cross term (84 %), then the quadratic (13 %), attention-head (1.2 %) and MLP (1.1 %) terms.
+- **Not a per-seed forecast.** Across the law draws, a set's conditional expected count does not track its observed one
+  (r = −0.03; real seeds 3 and 8: expected 1.7, seen 6 and 5): the 7 prompts fall together at one layer.
+- **Against G1's plan goal** ("predict the fall counts of the real checkpoints"): the no-weights prediction was tested
+  on drawn sets (P2: 1.87 against 1.78), not on the checkpoints. On the checkpoints, only beside and given their own
+  states, the expected mean count is 1.87 against 1.6 seen, and no seed's own count is forecast.
+
+**X2, falls per draw against width** (64 tokens, L = 24):
+
+| d | draws | distinct: seen / predicted | 16 ids repeated: seen / predicted |
+|---|---|---|---|
+| 256 | 200 | 2.06 / 2.17 | 2.20 / 2.23 |
+| 1024 | 200 | 0.245 / 0.29 | 0.325 / 0.31 |
+| 4096 | 30 | 0 / 0.001 | 0 / 0.001 |
+
+**"The rate shrinks" and "the theory has the rate"** on both sequences (lean 0.85 held). At Pythia-410M's width the
+step-0 falls are a finite-width effect; in the limit the recursion's E₁ rises at every layer.
+
+**G2.** The init law and AdamW with a clip are invariant to permutations of heads, neurons and coordinates
+(`tools/math_checks/x22_perm.py`: permuted training matches to 4.8 × 10⁻¹³; a per-head V/O rotation, which leaves the
+function, is kept by SGD to 10⁻¹⁵ and broken by AdamW by 0.18). Known in the literature (`lit-X22.md`).
+
+## X19t′ on one page: the toy's turned last layer costs little to remove on real text, and can turn where attention ends up useless; without word order an informative bag prevents the repulsive bulk (read 2026-12-28)
+
+The user's pick (12-28 05:23, "X19t follow-ups"), a second and third unit of the X19 thread (budget 2). Design
+`design-X19t2.md` (frozen before any output), with two amendments: before any ablation output (`/challenge-pr` on
+#496) and after the planted fields only (the refusal below). Tier 1. Records `data/trackC/x19t/t2/`
+(`reading_amended.json`, `reading_t2.json`, `provenance.json`: 20 runs of the current code, data as prepared). The
+retrained `H8` and `BIG` runs reproduce X19t's cores to 2 × 10⁻⁶.
+
+**Unit 1, T1: what removing the last layer's repulsive heads (R, 7–8 of 8) costs**, loss in nats, four seeds:
+
+| | `H8` (real text) | `BIG` (word-pair chain) |
+|---|---|---|
+| intact loss | 5.02–5.03 | 5.58–5.59 |
+| R removed (mean ablation) | **+0.021 to +0.038** | −0.0001 |
+| as many heads from layers 0–2, 16 random sets, median / max | 0.12–0.15 / 0.17–0.25 | −0.0001 / −0.0001 |
+| every head of every layer mean-ablated | +1.15 to +1.18 | **−0.0004 to −0.0001** |
+| word | **"no more than other heads"** | **refused** (the positive control failed) |
+
+- On `H8` the R heads are **not nothing** (all four above 0.01 nats) but each set costs less than a typical set of
+  earlier heads; no single R head costs more than 0.009. **This compares the last layer with earlier layers**, not
+  repulsive heads with others (R is 7–8 of the layer's 8).
+- On `BIG` attention's **variation** contributes nothing to the loss: with every head at its mean the loss does not rise. **The last
+  layer still turns repulsive there (E2 0.07–0.15).** Found, outside the words: it can turn where attention is
+  useless **at step 768**. That says nothing about use while it formed (Parked (i)), and on `H8` it turns where
+  attention is worth 1.15 nats.
+
+**Unit 1, T2: what R writes about the tokens it attends to** (direct path only; the amended rule, `x19t2_t2`):
+
+| | `H8` | `BIG` |
+|---|---|---|
+| score, four seeds | +0.017 to +0.030 | +0.00003 to +0.010 |
+| permutation null, 95 % | −0.009 to −0.004 | hugs the score (width ≤ 0.0001) |
+| runs reading | copies, 4 of 4 | suppresses 2, copies 1, neither 1 |
+| planted random-identity write reads "neither" | **0 of 4** | 3 of 4 |
+| word | **refused** (the planted null fails) | **"no specific direct effect"** |
+
+- **`BIG`'s word rests on size alone** (post hoc): its scores are 0.0000–0.010, within 10⁻⁴ of their null, so the
+  per-run "copies" / "suppresses" labels mean nothing, and the flaw below belongs to the statistic, not to one arm.
+- **On `H8` my amended null was not a null** (`LESSONS.md` 6): a write unrelated to the attended token also reads
+  outside it, so attention there goes with token identity in a way the permutation breaks. The observed scores are
+  positive on all four; post hoc, no word. The frozen rule (sign only, superseded before output for having no size
+  floor) would have said "copies it" on both arms.
+
+**Beside** (not counted): on the `MIX25` runs, removing as many last-layer heads costs −0.00001 to +0.00003 nats
+against 0.0007–0.002 for random earlier sets. **It is not a not-turned control** (`/challenge-pr` on #496, third
+round): `MIX25`'s raw E2 is 0.91–0.98 only through one large positive eigenvalue per head; without it the layer reads
+0.04–0.09, as repulsive as `H8` or more (0.08–0.16). And that run barely uses attention anywhere. No contrast is read
+from it.
+
+**Unit 2: does an informative bag prevent the repulsive bulk?** Each token drawn with probability p from its natural
+window's own tokens, else unigram. Last layer's median-head E2 **without each head's largest eigenvalue**, medians
+of four seeds:
+
+| p | 0 (`IID`) | 0.25 | 0.5 | 0.75 | 1 (`SHUF`, X19t) |
+|---|---|---|---|---|---|
+| E2 without the largest | 0.02 | 0.06 | 0.35 | 0.36 | 0.49 |
+| raw E2 | 0.97 | 0.91–0.98 | 0.24–0.46 | 0.36–0.45 | 0.49 |
+| the largest eigenvalue's share of Σ\|λ\|² | 0.97 | 0.90–0.97 | 0.21–0.31 | 0.18–0.28 | 0.18 |
+
+The p = 1 column is X19t's `SHUF`, which permutes each window rather than drawing from it with replacement: a stand-in
+for the endpoint, not a fifth rung of the same ladder.
+
+**Word, as frozen: "the bag prevents the repulsive bulk"** (the five medians rise strictly and p = 0.75 is above
+0.25). **Thin where it is strict:** p = 0.5 and 0.75 differ by 0.007 and their seed ranges overlap (0.34–0.47,
+0.30–0.42). The shape reads better as a step between p = 0.25 and 0.5, which is where the single large attractive
+eigenvalue also stops dominating (share 0.9 → 0.25): post hoc, and the two cannot be separated by this run.
+
+**Not established:** anything about Pythia (its turn is in every layer; this toy's is not); why attention is useless
+in `BIG` yet turns; what the heads' repulsion is *for* in `H8` beyond a small loss share; whether unit 2's step
+follows p or the loss of the dominant eigenvalue.
+**Parked:** (i) unit 1 on `BIG`'s question: does the turn form with attention's output detached from the loss
+altogether (a direct test of "needs no use"; about 1 h of CPU).
+
+**Budget:** 2 units, used; the X19 thread is closed again.
+**Re-run** (move `data/trackC/x19t/t2/` aside first: this page cites its records; `arms/bulk.json` stays where it
+is): `python -m trackC_writeup.x19t2 train`, `ablate` (≈ 3 h on 8 CPU threads), then `x19t2_check`,
+`x19t2_read`, `x19t2_t2 run` (≈ 1 h), `x19t2_t2 read`. Not `x19t2 read`: it raises on `BIG`'s failed control.
+
+## X22 closed 2026-12-28 at its exit (3 units): what it established
+
+- **The init is not specially bad on this count.** The released step-0 checkpoints' energy changes are compatible with
+  the init law (the z test, P4), their fall count is near what it predicts (step 0: 1.6 seen, 1.87 expected, beside),
+  and the law's fall rate is a finite-width effect. Compatibility, not a proof that nothing else would give them.
+- **The step-8 removal of the falls sits in the output matrices' rank-one changes** (X5; the last step post hoc).
+- **Ten trained seeds move stable ranks in a common direction more than norms** (X8, "mixed"). No number ends tighter
+  across seeds than at init, so the plan's "a set the seeds share" is not seen.
+
+**Not established:** the plan's H-T (nothing here shows that leaving the init is what training is *for*); G3's cause
+(which direction those changes write, or why it removes falls); X4 (its control failed); anything past step 8 by
+these edits, any model but `pythia-410m`, any prompt but the 7 v1.
+**Parked (yours):** (i) X4 again with a control that projects out a random direction (why: the frozen control
+manufactured falls; about 15 minutes of CPU; could turn "mixed" into a word). (ii) Which residual directions the
+output matrices' rank-one changes write (why: it is the G3 mechanism; about an hour; could name the term for X7).
+X7 (training) and stage C are still yours.
+
+## X22 stage B on one page: the step-8 removal of the falls is in the output matrices' rank-one changes; trained seeds move stable ranks in a common direction more than norms (read 2026-12-28)
+
+The user's pick (12-28 05:23). `design-X22a.md` (the thread: 3 units, no training), `design-X22b.md` (B1, B2), each
+frozen and pushed before its output. Tier 1. Records `data/trackC/x22/{swap,x8}/`.
+
+**B1, X4 and X5** (`pythia-410m`, seeds 3, 8, 9; V = falls of E₁ counted over the 7 v1 prompts). Known before:
+V at steps 0 / 4 / 8 is 6/8/0, 5/5/0, 1/4/0. K1 and K2 pass on all three.
+
+| seed | X4: V of step 8 with the shared vector projected out / control | X4 word | X5: V with the rank-one and bias part (A) / the rest (B) / random (R) / both | X5 word |
+|---|---|---|---|---|
+| 3 (counted) | 1 / 1 | not hidden | 0 / 6 / 6 / 0 | the rank-one and bias part |
+| 8 (counted) | 2 / 5 | no reading: the control returns them | 0 / 4 / 5 / 0 | the rank-one and bias part |
+| 9 (beside; V₀ = 1) | 2 / 7 | no reading | 0 / 1 / 1 / 0 | the rank-one and bias part |
+| **overall** | | **mixed** | | **the rank-one and bias part** |
+
+- **The control of X4 was badly built (my error, `LESSONS.md` 1).** It adds, per token, a random vector as long as the
+  token's component along the shared direction. That component's share of the state grows with depth (0.02 to 0.41–0.45
+  at step 8, seeds 3 and 8), so the control perturbs deep layers more than shallow ones and **manufactures falls**.
+- The planted effect (the vector added at step 4) passed on all three, on seed 3 narrowly (V 8 → 7).
+- **Post hoc** (`x22_swap_beside`, `beside_split.json`; not counted): the writers' share of A alone gives V = 0, 0, 0
+  and the readers' 8, 5, 4. Within the writers, **the output matrices' rank-one changes alone give 0, 0, 0**; the bias
+  changes alone give 6, 5, 2 (step 0: 6, 5, 1). So the biases' shared vector, X4's object, is not what removes the
+  falls here. Which direction those rank-one changes write is not read.
+- **What "rank-one" means here** (`/challenge-pr` on #496, finding 4): σ₁ / ‖ΔW‖, median over layers, is 0.96 for
+  attention-out and 0.85 for MLP-out (QKV 0.55, MLP in 0.60; in each seed's record). For the writers the rank-one part
+  is most of their change (≈ 92 % and 73 % of its square), so this says **their change** removes the falls, not that a
+  low-rank direction matters against a larger bulk. What it does separate: a random rank-one of the same size does not
+  remove them, and the readers' rank-one changes alone do not.
+
+**B2, X8** (`pythia-410m`, seeds 0–9, step 0 and 143000; 172 numbers: per layer OV's E2, and the norm and stable rank
+of OV, QK, MLP, by the median head; the two embedding matrices). Known answer (permutations and per-head rotations)
+5.5e-15; planted effect 24/24; planted null 0.
+
+| invariant (24 layers) | shared | partly | not shared | not moved |
+|---|---|---|---|---|
+| MLP stable rank | 22 | 2 | 0 | 0 |
+| OV stable rank | 16 | 8 | 0 | 0 |
+| QK stable rank | 10 | 14 | 0 | 0 |
+| OV E2 | 5 | 2 | 12 | 5 |
+| OV, QK, MLP norms (72 numbers) | 0 | 60 | 12 | 0 |
+
+**Word: "mixed"** (share of the 167 moved numbers reading "shared": 0.33; "one destination" needs 0.75). The stable
+ranks read "shared" in 48 of 72 cases (QK's in only 10 of 24 layers), the norms in 0 of 72: between seeds, a norm
+differs by a fifth or more of the distance moved.
+**The plan's "reading against" fired** (`/challenge-pr` on #496, finding 1; promised beside the word by the design):
+**0 of 172 numbers is tighter across the trained seeds than across the inits** (`n_sT_le_s0`; 0 also with the gains
+folded). "Shared" means a common **direction of travel** (the mean moves ≥ 5 × the trained spread), not a common
+endpoint: seeds end further apart than they began. Arguably the literal test could hardly pass (a median over 64 heads
+is very tight at init), but it is what was written.
+**Post hoc** (from #496's review; `x22_x8_beside`, `beside_gains.json`): a LayerNorm gain can be traded against the
+weights that read it, so X8's norms are not function-invariant. With each gain folded into its reader the word stays
+"mixed" (0.34), stable ranks "shared" in 50 of 72 and norms still in 0 of 72; a scale common to every writer is not
+folded. **Not
+said:** that norms' spread is more than what weight decay leaves of the init; that any invariant here bears on the falls.
+
+**Re-run:** `python -m trackC_writeup.x22_swap run`, then `x22_swap_read` (not `x22_swap read`: its write refuses word
+fields), `x22_swap_beside`; `python -m trackC_writeup.x22_x8 run`, `read`, `x22_x8_beside`. CPU; checkpoints in `data/hf` and
+`Mets_hdd_storage/x22_hub`.
+
+## The 12-28 audit on one page: stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
+
+The user's pick (12-28 05:23, "Code and claim audit"). The results are rows of the page "What the project has
+established" (12-27), and the three that X22 added to it today. Each rebuild imports none of the producer's code (the prompt texts and the released weights are
+the only common inputs, unless said). Tier 1; it scores nothing. Records `data/trackC/audit1228/`.
+
+| row | rebuilt from | result |
+|---|---|---|
+| `P-A5`: the break at 256 or 512 on seeds 1–9 | the weights: own forward, E₁, fall count, date (`audit1228_a5.py`) | **all 9 seeds' counts equal at all 18 steps**; dates 512 on seven and 256 on seeds 3 and 9, **K = 9 of 9** as adjudicated; E₁ within 3 × 10⁻⁶ of the records on every state |
+| the OV turn on three sizes, ten seeds each | the weight files at steps 0 and 1000, own head slicing and eigenvalue share (`audit1228_ov.py`, 60 cells) | **every head of every cell equal** to C10 U1's records (max gap 0) |
+| "at β = 1 the falls are falls of the mean" (1,224 falls, seeds 0–9, steps 128–1000) | the records' E₁ and cosine, own split (`audit1228_mean.py`) | **1,224 falls, ‖m‖² falls at 1,224, its term over half at 1,223**; same direction at ≥ 0.956 of transitions at every step; seed 1 step 512 rebuilt from weights to 9 × 10⁻⁸ |
+| with a ten times longer warmup, the mean-removed break comes later (C6) | the released 70m weights: own forward, both energies, counts, dates (`audit1228_c6.py`) | **every count equal** to U1b's records at all 18 steps and all four thresholds; centred date 1000 on `pythia-70m`, **2000 on `warmup01`**; energies within 3 × 10⁻⁶ |
+| the mean-removed break on 410m seed 0 is at 1000 (C2 unit 3; the order row) | the released 410m weights, same script | counts equal to the records at all 18 steps; 1000 (the raw break 512) |
+| editing every head's OV map does not undo the break (S2) | the 410m weights and `design-S2.md`'s formulas: own K, own hooks, CPU float32 (`audit1228_s2.py`) | **26 of 26 counts equal** to the GPU records (unedited, symmetric part, rotation removed at seven steps; own step-128 map at five). The 40 random controls and their V labels are the row below; the copying score G is rebuilt for the rotation's removal only |
+| token clusters are weak: one cone plus outliers (the cone part only; phase 1b) | 410m's states: own forward, mean direction, and an LP in the top 64 singular directions (`audit1228_cone.py`) | at 143000, 1000 and 4000 **all 175 states are in an open half-space**. At steps 0–512 no separating direction is found **in those 64 directions** for the raw embedding, on 4–5 of 7 prompts (in full d one exists). **A defect in 1b's stated result:** its pilot passed those by re-running in full d, where the test cannot fail (54 of 6,075 layer-states; `status-1b.md` "Corrections received"). The row, about the trained model, stands; the matched Gaussian and the cluster definitions were not rebuilt |
+| induction rests on about four substantial heads in layers 5–15, formed between steps 512 and 4000 (7d) | 410m at 16000: all 384 heads knocked out one at a time, own loop, the producer's 8 sequences as input (`audit1228_7d.py`) | **every head within 1.1 × 10⁻⁵ of 7d's record**; the same top ten (L5H2 1.97, L7H8 1.02, L12H5 0.42, L8H6 0.21, …; 4 above 0.2, 10 above 0.05). At 512 no named head matters; L5H2 and L11H14 by 1000; L7H8 0.24 at 4000 (7d's own curves used 16 sequences: same story, values within 0.21 nats) |
+| the mean's falls are spread over coordinates up to 2000 and concentrate between 2000 and 4000 (C5 unit 2's parked falls) | the released weights of seeds 1–9 at 2000, 4000, 8000: own forward, own k½, own 100 rotations (`audit1228_c5late.py`) | **27 cells: the same falls (470, 517, 498), the same median k½, the same label** (aligned: 0, 8, 9 of 9); the share of falls differs by ≤ 0.05 (other rotations) |
+| X22 (today's): the step-8 removal of the falls is in the output matrices' rank-one changes (X5) | the released weights: own split (torch SVD), the HF forward in place of the producer's numpy (`audit1228_x5.py`) | **every count equal** on seeds 3, 8, 9 (A 0 0 0, B 6 4 1, output matrices alone 0 0 0); E₁ within 3 × 10⁻⁸. The random set, redrawn, also does not remove them |
+| X22 (today's): ten trained seeds end no closer than the inits on any of 172 weight numbers (X8) | the released weights of seeds 0–9 at 0 and 143000: own slicing, singular values where the producer took Gram eigenvalues (`audit1228_x8.py`) | **all 172 words equal**, 0 of 172 tighter; the numbers within 2 × 10⁻¹³ |
+| X22 (today's): the released inits look like any random draw in how E₁ changes with depth; 1.6 falls a model; wider models fall less (stage A) | **without the theory:** 100 weight sets drawn in the HF model, the ten step-0 checkpoints compared cell by cell with their spread; widths 256, 1024, 2048 (`audit1228_init.py`) | **the counts and widths agree; "as the law" is not re-tested.** The released cells' z against the draws: mean −0.05, sd 0.98 (ten-draw sets: −0.08 to 0.08, 0.94 to 1.09), but stage A's planted sets read the same way: **1.1× output scale lands inside (0.06, 0.99), 2× barely outside (0.11, 1.10)**, where stage A's own test rejects both (it conditions on each set's own states; this comparison does not). No gross departure is all it says (`/challenge-pr` on #496, fourth round). Falls 1.6 released (every seed's count equal), 1.66 ± 0.23 drawn (1.87 predicted); falls per draw 2.0 / 2.2 → 0.28 / 0.43 → 0.07 / 0.07 |
+| flipping one layer at a time, the repulsive part costs copying beyond matched random edits **and the attractive part does not** (C10 U4; **step 1000 only**; the second clause is too strong on the record's own 2 layers) | own GPT-NeoX forward (logits within 2 × 10⁻⁵ of the library's), own flip and mirror, own 20 size-matched controls a cell (`audit1228_u4.py`) | **the flip: the same 13 layers** (7–18, 20), every arm's G within 4 × 10⁻⁶. **The mirror: 4 layers (1, 4, 15, 23) where the record has 2** (4, 23): the two extra clear their controls by 0.001 and 0.00001 nats. Sizes beyond the controls' median: the flip up to 0.51 nats, the mirror at most 0.023 |
+| the two OV edits show no reversal beyond random edits of their size (paper §6, figure 3; V only) | own forward, own edits, own 40 matched controls for each edit at the five labelled steps (`audit1228_s2ctl.py`) | **all 10 edited counts equal; 9 of 10 labels.** **At step 2000 the symmetric-part edit (V 29) reads "lower" than all 40 new controls (31–42)**, where the record has it tied with its lowest (29) and so "as its controls". One of the 80 reaches 29. So the paper's "lower than its controls at none of the five labelled steps" depends on the draw at 2000 (pooled over the 80, one is as low, so under the tie rule it stays literally true: the edit sits at the bottom edge of its controls); "neither edit undoes the break" (29 falls, not near 0) does not. A single such cell in five has about a 1 in 8 chance under the rule. **The paper's wording is yours** |
+| copying survives the rotation's removal (paper §6; S2 R2, the four scored steps) | own edit and 40 own controls, own probe and copying gain (`audit1228_s2g.py`) | **the edited G equals the record's at all four steps** (8.19, 11.87, 12.41, 12.34, to 2e-5) and reads "as its controls" at all four on the new draws, as recorded. The symmetric part's effect on G was not rebuilt |
+| the registry: 52 entries, one adjudication, schedule predictions 5 held and 7 failed | `claims/registry.json`'s own notes and `claims/adjudications/` | as stated (held: P-SCH3–6, 10) |
+| each head's initial imbalance survives the break (§21) | the weight files, own Ψ (`audit1228_psi.py`; OV, 410m and 70m) | the cosines of §21.1's table, to its two decimals |
+
+**A shared input to name:** the OV rebuild takes each weight directory from C10's own record (checked against the
+step's ref), so a producer that had read the wrong repository would be copied; the reviewer checked all 60 paths
+against their run names.
+
+**The readers the 160m result depends on** (`x19d160.read`, `x19d_subst.reading` / `read`, `x13f.formed`), read
+against `design-X19d.md`: **no defect found that could change a word.** Not fixed, because those files are frozen while
+the chain runs: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking that file's code
+hash (the chain writes it once; no effect on this run).
+
+**The order of events, re-run** (the same code, so not a rebuild): `a3.py run` into a new folder from the stored
+weight, simulator and n-gram records, the attention rows read again from the stored tensors. **Equal to the stored
+record** (`2026-10-20-A3u5b`) in every field but run time and path spelling: E5 8 < E6u 128 < E6b 256 < E1 = E2 512 <
+E8 512 / 1000 < E3 = E4 = E10 1000. It does not test the three stored inputs' own producers. Output
+`data/trackC/audit1228/a3/` (7 min).
+
+**The paper's numbers** (a re-run of its own producer, not a rebuild): all 441 keys of `numbers.json` recompute
+exactly from their records under the `.venv` interpreter (conda's py3.10 differs in the last place of four), the draft
+matches its render, and `paper_check` finds no unaccounted number in `paper/` (by its own measure it catches 42 % of
+single-digit changes). The paper states neither of the first two things this audit found too strong (phase 1b's half-space sentence; the findings
+page's "the attractive part does not").
+
+**The closed-form claims:** all 77 scripts in `tools/math_checks/` pass (two only when run as modules,
+`python -m tools.math_checks.<name>`, as their headers say or their imports need).
+
+**Not audited:** the early weight movement (needs retraining), the flips at steps 4000 and 143000 and the all-heads
+flip, the rest of the cluster row, and anything the page's rows rest on beyond the numbers above (their
+designs and words).
+
+**Re-run:** `python -m trackC_writeup.audit1228_a5` (≈ 1 h; checkpoints on HDD_1TB), `_ov` (≈ 3 min), `_mean`
+(≈ 1 min), `_psi` (≈ 2 min), `_c6` (≈ 2 min), `_s2` (≈ 10 min), `_cone` (≈ 2 min), `_7d` (≈ 45 min), `_c5late` (≈ 10 min), `_x5` (≈ 6 min, 22 GB of RAM at
+its peak), `_x8` (≈ 3 min), `_init` (≈ 25 min), `_u4` (≈ 50 min), `_s2ctl` (≈ 65 min), `_s2g` (≈ 26 min). CPU. The saved measurements are reused by code hash only, so move
+`data/trackC/audit1228/` aside (not deleted: this page cites it) before re-running any of them after a prompt or checkpoint change.
+The same after a change to `audit1228_a5.py` (`e1`, `falls`): `_c5late`, `_init` and `_s2ctl` import it and their
+fingerprints do not include it. Nor do the fingerprints of `_s2ctl` and `_s2g` include the S2 records they compare with.
+
+## C5 unit 2's parked falls at 2000–8000 on one page: the mean's falls move into few coordinates between 2000 and 4000 (read 2026-12-27)
+
+Records of unit 2 (code `0b4cac7817e2`), no forward pass; rule and lean written and pushed first
+(`design-C5.md`, the 2026-12-27 section; `d042fe6e`). `trackC_writeup/c5_mean_late.py`, record
+`data/trackC/c5/2026-12-27-u2b/reading.json` (`e87cd3f2d8b7`, code `652e9e2bd702`; re-run after PR #496's review, every value the same). Tier 1, post hoc.
+
+| step | falls read (seeds 1–9) | share of falls more concentrated than in random bases, per seed (min / median / max) | seed 0 | tally | median k½, seeds 1–9 |
+|---|---|---|---|---|---|
+| 128–1000 (unit 2) | 1093 | 0.00 / 0.00 / 0.02 | — | not basis-aligned, 9 of 9 | 5–8 |
+| 2000 | 470 | 0.04 / 0.11 / 0.20 | 0.05 | **not basis-aligned**, 9 of 9 | 6–12 |
+| 4000 | 517 | 0.32 / 0.62 / 0.71 | 0.67 | **basis-aligned**, 8 of 9 | 4–7 |
+| 8000 | 498 | 0.86 / 0.92 / 0.98 | 0.97 | **basis-aligned**, 9 of 9 | 1–2 |
+
+(k½ = the fewest coordinates holding half of a fall. 2000–8000 pooled: basis-aligned, 8 of 9.)
+
+**The lean held.** The falls of ‖m‖² are no more basis-aligned than in a random basis up to 2000, mostly are by 4000,
+and by 8000 one or two coordinates hold half of a typical fall. This dates it to (2000, 4000], the same interval unit
+2 dated the level's concentration to. **Not established:** which coordinates (unit 1's set or others: not read here),
+whether anything depends on it, or a finer date (needs off-grid checkpoints).
 
 ## C5 M1af on one page (X3s), M1y's patch on the MLP windows against the raw drops: does not remove them (closed 2026-12-20)
 
@@ -3172,6 +3556,10 @@ at 1000 and are not rescored.
 
 **Parked → `docs/EXTENDED_STATE.md` X13.** The later transition-5 runs: compare with F and A0 at the same
 records (CPU). It could change which transition (f)'s attention/MLP split targets.
+**Read 2026-12-28** (`design-X13t5.md`, the user's pick; `python -m trackC_writeup.x13t5`,
+`data/trackC/x13t5/reading.json`): **"F⅒'s own"**. F and A0 violate at transition 5 on **0 of 7** prompts at every
+state 1000–4000 on all three τ; `Ft4` there reads 5, 5, 4, 4 at 2000, 3000, 3500, 4000. So the later run is not an
+ordinary pattern of a trained 70m state on this recipe. One run, one seed; what makes it is still not read.
 
 **Re-run:** `METS_DATA=<main>/data python -m trackC_writeup.c8pd read --upto 4000` (CPU; needs the records and heads
 on disk; `records` rebuilds them from `mets_ckpt/c8pd/Ft4`, GPU).
@@ -11834,6 +12222,9 @@ layers' groups are.
 
 ## X19d's substitute readouts on one page: frozen and gated before `Pi` trained; arm reads wait for the arms (2026-12-27)
 
+**2026-12-29:** the 160m chain was stopped on the user's word (12-28 ≈ 21:40), `Pi` resumable at step 868; the arm
+reads wait for a restart.
+
 Design `design-X19d.md` "The substitute readouts, frozen" and its two amendments (the user's pick 12-27; frozen by
 Claude, delegated). Producer `x19d_subst.py`. Records `data/trackC/x19d/subst/`: `gate.json` `5c2991d6a127`,
 `released.json` `697c84772053`, `pilot/{A0,Pi,Pen}.json` `9952de1cc670`, `d237878bf7e5`, `46b401bdc4c0` (re-run after
@@ -11953,3 +12344,19 @@ whether the writers' growth during updates 257–272 drives the later break thro
 down **during** the updates: a new design, GPU). Why a fresh optimiser's first updates grow these means is not tested.
 
 **Re-run:** `python -m trackC_writeup.x13w check`, `run`, `read` (CPU, ≈ 2 h); tests `tests/test_x13w.py`.
+
+## Early training steps on one page: why the step-0 falls vanish, in theory and in drawn-weight simulations (2026-12-28)
+
+`docs/EARLY_STEPS.md` (cloud unit, tier 1; predictions pushed before each run). No released checkpoint, tokenizer or
+Pile batch was used, so **nothing here is established about Pythia**. In simulation the first updates change the token
+mean, more at each depth (size about τ d L^{3/2} times the stream), and shrink and turn the token-specific parts (to
+0.77 and cosine 0.85 at 410m size by step 8). The change of the mean alone gives the trained fall counts (20 of 21 checks;
+post hoc, no rule fixed for it). E₁'s level also needs one scale per state (to 8 × 10⁻⁴); that
+reconstruction passed on three unseen shapes, read again after the swap was corrected. No committed script reproduces these numbers (§10). The reading
+"the tokens do not rearrange" was wrong (§10). Version 1 of the theory
+failed four of six predictions, version 2 passed three of five, version 3 passed R2–R4 on three never-trained shapes
+(R1 failed on one of them, R5 on two) and the initial-fall counts on seven shapes, one of which, (768, 18), had been
+trained before. **Yours:** the released-weight test
+`python -m tools.early_steps_real --seed 0` (R1–R5 fixed beforehand; **not ready to run**: R3 and R5 cannot fail on
+the change they are about, `EARLY_STEPS.md` §8).
+

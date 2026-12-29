@@ -847,6 +847,8 @@ def _texty(value: ast.AST, str_fns: frozenset = frozenset()) -> bool:
         f = value.func
         name = f.attr if isinstance(f, ast.Attribute) else f.id if isinstance(f, ast.Name) else ""
         return name in str_fns
+    if isinstance(value, ast.IfExp):
+        return _texty(value.body, str_fns) and _texty(value.orelse, str_fns)
     if isinstance(value, ast.Subscript):                  # x["...", ...]["reading"]: a text field read elsewhere
         return _const_str(value.slice) in _TEXTY_KEYS
     return False
@@ -904,6 +906,62 @@ def _filled_with_text(fn: ast.AST, rec: str, key: str, str_fns: frozenset) -> bo
     return bool(values) and all(_texty(v, str_fns) for v in values)
 
 
+_READS_ONLY = frozenset("len print sorted list dict set tuple str repr sum max min any all enumerate zip".split())
+
+
+def _comp_of_words(fn: ast.AST, value: ast.AST, str_fns: frozenset) -> bool:
+    """``{k: v for ...}`` whose ``v`` is text, or ``w[k]`` where every ``w[...] = x`` above the comprehension is
+    text. Unknown, so not flagged: a ``w`` the comprehension binds itself, one ``update``, ``setdefault`` or an
+    augmented assignment can add to, or one handed to a helper. A rebinding inside another statement may not run, so it adds to what was there."""
+    if not isinstance(value, ast.DictComp):
+        return False
+    v = value.value
+    if _texty(v, str_fns):
+        return True
+    if not (isinstance(v, ast.Subscript) and isinstance(v.value, ast.Name)):
+        return False
+    name = v.value.id
+    if any(isinstance(n, ast.Name) and n.id == name for g in value.generators for n in ast.walk(g.target)):
+        return False
+    values, unknown = [], True                    # until a rebinding certain to run, ``w`` may arrive holding numbers
+    kinds = (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.Call, ast.For, ast.AsyncFor)
+    for n in sorted((n for n in _own_nodes(fn) if isinstance(n, kinds) and n.lineno < value.lineno),
+                    key=lambda n: (n.lineno, n.col_offset)):
+        if isinstance(n, ast.Call):
+            f = n.func
+            if (isinstance(f, ast.Attribute) and f.attr in ("update", "setdefault")
+                    and getattr(f.value, "id", None) == name):
+                return False
+            if (getattr(f, "id", None) not in _READS_ONLY                    # a helper handed ``w`` may fill it
+                    and any(getattr(a, "id", None) == name for a in [*n.args, *(k.value for k in n.keywords)])):
+                return False
+            continue
+        if isinstance(n, (ast.For, ast.AsyncFor)):
+            if any(isinstance(x, ast.Name) and x.id == name for x in ast.walk(n.target)):
+                values, unknown = [], True
+            continue
+        if isinstance(n, ast.AugAssign):
+            if getattr(n.target, "id", None) == name:
+                return False
+            continue
+        if n.value is None:                                   # a bare annotation binds nothing
+            continue
+        for t in (n.targets if isinstance(n, ast.Assign) else [n.target]):
+            if any(isinstance(x, ast.Name) and x.id == name and isinstance(x.ctx, ast.Store) for x in ast.walk(t)):
+                # a rebinding: what was filled before is gone; a literal dict brings its own values
+                rhs = n.value
+                if isinstance(t, ast.Tuple) and isinstance(rhs, ast.Tuple) and len(t.elts) == len(rhs.elts):
+                    rhs = next((v for x, v in zip(t.elts, rhs.elts) if getattr(x, "id", None) == name), rhs)
+                literal = isinstance(rhs, ast.Dict) and None not in rhs.keys
+                if n in fn.body:                               # certain to run: what was there is gone
+                    values, unknown = (list(rhs.values), False) if literal else ([], True)
+                else:
+                    values, unknown = values + (list(rhs.values) if literal else []), unknown or not literal
+            elif isinstance(t, ast.Subscript) and getattr(t.value, "id", None) == name:
+                values.append(n.value)
+    return not unknown and bool(values) and all(_texty(x, str_fns) for x in values)
+
+
 def require_text_keys(text: str) -> list[tuple[int, str]]:
     """(line, key) for each write_record(path, rec, require=...) call whose required top-level key the enclosing
     function sets, on that same record (``rec[key] = ...``, ``rec = {key: ...}`` or an inline dict), to text, or
@@ -936,15 +994,19 @@ def require_text_keys(text: str) -> list[tuple[int, str]]:
             for key in keys:
                 # every binding of the key is an empty dict: a later ``rec[key] = {...}`` replaces what was filled
                 empty = bool(sets.get(key)) and all(isinstance(v, ast.Dict) and not v.keys for v in sets[key])
-                if any(_texty(v, str_fns) for v in sets.get(key, [])) or (
+                if any(_texty(v, str_fns) or _comp_of_words(fn, v, str_fns) for v in sets.get(key, [])) or (
                         empty and isinstance(rec, ast.Name) and _filled_with_text(fn, rec.id, key, str_fns)):
                     out.append((call.lineno, key))
     return out
 
 
+#: its own bytes are in its records' code hash, so the call cannot be marked; `x22_swap_read` does its write (12-28)
+_TEXT_KEY_FROZEN = frozenset({"trackC_writeup/x22_swap.py"})
+
+
 def rule_require_text_keys(lint: Linter) -> None:
     for py in _project_py_files():
-        if "tests" in py.parts:
+        if "tests" in py.parts or py.as_posix().endswith(tuple(_TEXT_KEY_FROZEN)):
             continue
         try:
             text = py.read_text(encoding="utf-8")
@@ -962,7 +1024,13 @@ def rule_require_text_keys(lint: Linter) -> None:
 RULE_13_WHY = """A design that freezes cites its `python -m tools.design_preflight` report's sha256 or argues its omission
 (CLAUDE.md "Calibration gate"). Seven designs in a row (2026-12-14 to 12-17) froze with neither, unnoticed until a
 review (LESSONS.md 6, 2026-12-17): each copied its predecessor's sections. A `design-*.md` that says "frozen" must
-mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks."""
+mention `design_preflight`. The designs frozen without it before 2026-12-17 are listed and the list only shrinks.
+
+A design also says, on a "Tried before the freeze:" line, what was run on a planted case and what it read, or
+"nothing" and why: one line for a new design that says "frozen", and one for every heading, bold or italic line saying "frozen",
+"Amendment" or "Amended" beyond those in `tools/freeze_baseline.cfg` (the designs as of 2026-12-28; never add to that file).
+Three controls and nulls of 12-28 (X22 X4's, X19t′'s sign rule, its permutation null) argued the preflight away, were
+never run on a planted case, and each failed on its first output (LESSONS.md 6)."""
 
 #: frozen designs that name no preflight, as of 2026-12-17 (most predate the 2026-12-03 rule); only shrinks
 _PREFLIGHT_GRANDFATHERED = frozenset({
@@ -1008,13 +1076,40 @@ _PREFLIGHT_GRANDFATHERED = frozenset({
 })
 
 
+#: a heading, bold, italic or bold list line that freezes something or amends it ("Amendment", "Amended", "Amendments")
+_FREEZE_MARK = re.compile(r"^[ \t]*(?:#+|(?:[-*]|\d+\.)[ \t]+\*\*|\*\*|[*_](?=\S)).*(?<![a-z0-9])(?:frozen|amend(?:ed|ments?)?)(?![a-z0-9])",
+                          re.I | re.M)
+
+
+def freeze_baseline() -> dict:
+    """{design path: its freeze and amendment marks on 2026-12-28}; a design not listed is new."""
+    path = ROOT / "tools" / "freeze_baseline.cfg"
+    if not path.is_file():
+        return {}
+    rows = (line.split() for line in path.read_text(encoding="utf-8").splitlines() if line and line[0] != "#")
+    return {rel: int(n) for rel, n in rows}
+
+
+def untried_freezes(text: str, old: int | None) -> int:
+    """How many "Tried before the freeze:" lines ``text`` lacks; ``old`` is its baseline, None for a new design."""
+    marks = len(_FREEZE_MARK.findall(text))
+    need = max(marks, int(bool(re.search(r"frozen", text, re.I)))) if old is None else marks - old
+    return max(0, need - text.count("Tried before the freeze:"))
+
+
 def rule_design_preflight(lint: Linter) -> None:
+    base = freeze_baseline()
     for p in sorted(list(ROOT.glob("*/design-*.md")) + list(ROOT.glob("*/*/design-*.md"))):
         rel = p.relative_to(ROOT).as_posix()
-        if rel.split("/", 1)[0] in ("archive", "data") or rel in _PREFLIGHT_GRANDFATHERED:
+        if rel.split("/", 1)[0] in ("archive", "data"):
             continue
         text = p.read_text(encoding="utf-8")
-        if re.search(r"frozen", text, re.I) and "design_preflight" not in text:
+        missing = untried_freezes(text, base.get(rel))
+        if missing:
+            lint.error("design-preflight", p, 1,
+                       f"{missing} freeze or amendment with no \"Tried before the freeze:\" line: say what was run on "
+                       "a planted case and what it read, or \"nothing\" and why (LESSONS.md 6)")
+        if rel not in _PREFLIGHT_GRANDFATHERED and re.search(r"frozen", text, re.I) and "design_preflight" not in text:
             lint.error("design-preflight", p, 1,
                        "a frozen design names no `tools.design_preflight` report and argues no omission "
                        "(CLAUDE.md \"Calibration gate\"; LESSONS.md 6). Cite the report's sha256, or add a "
@@ -1185,7 +1280,7 @@ work already done (LESSONS.md 1). In `docs/EXTENDED_STATE.md`, a table row's `Bl
 `Qn` must not have a dated or closed section heading (a status page for Blocked, the row's MATH file for Qn), unless the
 key is followed by "(after …)" saying what is left."""
 
-_QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]* \|")
+_QUEUE_ROW = re.compile(r"^\| [XW]\d+[a-z′]*(?:-[A-Za-z0-9]+)? \|")
 _DATED_HEADING = re.compile(r"^#{2,3} .*(closed|\(20\d\d-\d\d-\d\d)")
 _ITEM = r"\d+(?:\s*[–-]\s*\d+)?"
 #: "Blocked 158, 163–165": a later number followed by a word ("Blocked 40, 3 seeds") is not part of the list
@@ -1240,6 +1335,85 @@ def rule_queue_row_answered(lint: Linter) -> None:
                            f"or write \"{k} (after §N: …)\" with what is left (LESSONS.md 1)")
 
 
+# ---------------------------------------------------------------- rule 18: the queue holds open work only
+
+RULE_18_WHY = """Rows in `docs/EXTENDED_STATE.md` kept their finished parts in place ("(d) done…, (e) done…; open: …"), struck
+lines and closed-ID lists, so a reader took finished work for open and offered it again (LESSONS.md 1, 2026-12-29, the
+user's report). The queue says only what is left: a finished, dropped or answered item is removed, its text to
+`docs/state_log.md`."""
+
+_CLOSURE = re.compile(r"~~|\b(?:done|closed(?![- ](?:form|loop))|answered|dropped(?! from)|superseded|finished|resolved|"
+                      r"withdrawn|decided|nothing left|read \d\d-\d\d)\b", re.IGNORECASE)
+
+
+def rule_queue_open_only(lint: Linter) -> None:
+    p = ROOT / "docs" / "EXTENDED_STATE.md"
+    if not p.exists():
+        return
+    in_queue = False                       # the header states the rule, in the words the rule refuses
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        in_queue = in_queue or line.startswith("## 1 ")
+        m = _CLOSURE.search(line) if in_queue else None
+        if m:
+            lint.error("queue-open-only", p, n,
+                       f"{m.group(0)!r} in the queue: say only what is left, and move the finished part to "
+                       "docs/state_log.md (LESSONS.md 1)")
+
+
+# ---------------------------------------------------------------- rule 19: a result page names the queue rows it closes
+
+RULE_19_WHY = """A result is written in a status page and the queue row that offered it lives in another file, often under
+another ID (X10 closed as C10 U2r; X19a‴ answered by X19a⁗), so nothing made closing one touch the other (LESSONS.md 1).
+A status page dated 2026-12-29 or later carries `**Queue:** closes <ids>` or `**Queue:** closes nothing`. An ID is
+`X…`, `W…` or `Blocked N`, comma-separated; anything else is refused, not skipped. None may still be in
+`docs/EXTENDED_STATE.md`, and `X22` also covers the rows `X22-*`."""
+
+QUEUE_LINE_FROM = "2026-12-29"
+_PAGE_HEAD = re.compile(r"^(#{2,3}) .*(?:on one page|closed)", re.IGNORECASE)
+_QUEUE_LINE = re.compile(r"^\*\*Queue:\*\* closes (.+)$")
+_CLOSE_ID = re.compile(r"X\d+[a-z′″‴⁗]*(?:-[A-Za-z0-9]+)?|W\d+|Blocked \d+")
+_ROW_ID = re.compile(r"^\| ([^|\s]+) \|")
+_OLD_ITEM = re.compile(r"^- (\d+(?:, \d+)*)\.")
+
+
+def _queued_ids(path: Path) -> set:
+    """Every ID the queue still holds: table rows' first cells, and §5's numbered items as `Blocked N`."""
+    ids = set()
+    for line in path.read_text(encoding="utf-8").split("\n") if path.exists() else []:
+        if m := _ROW_ID.match(line):
+            ids.add(m.group(1))
+        elif m := _OLD_ITEM.match(line):
+            ids.update(f"Blocked {n}" for n in m.group(1).split(", "))
+    return ids
+
+
+def rule_page_queue_line(lint: Linter) -> None:
+    queued = _queued_ids(ROOT / "docs" / "EXTENDED_STATE.md")
+    for p in sorted(ROOT.glob("*/status-*.md")):
+        lines = p.read_text(encoding="utf-8").split("\n")
+        for n, line in enumerate(lines):
+            head = _PAGE_HEAD.match(line)
+            dates = re.findall(r"20\d\d-\d\d-\d\d", line) if head else []
+            if not dates or max(dates) < QUEUE_LINE_FROM:
+                continue
+            stop = tuple("#" * k + " " for k in range(2, len(head.group(1)) + 1))   # a heading at this level or above
+            end = next((i for i in range(n + 1, len(lines)) if lines[i].startswith(stop)), len(lines))
+            named = [m.group(1) for m in map(_QUEUE_LINE.match, lines[n + 1:end]) if m]
+            if not named:
+                lint.error("page-queue-line", p, n + 1,
+                           "page has no `**Queue:** closes <ids>` (or `closes nothing`) line (LESSONS.md 1)")
+            for ids in named:
+                for k in (s.strip(" .`") for s in ids.split(",")):
+                    if k == "nothing":
+                        continue
+                    if not _CLOSE_ID.fullmatch(k):
+                        lint.error("page-queue-line", p, n + 1,
+                                   f"{k!r} is not an ID (`X…`, `W…`, `Blocked N`, comma-separated)")
+                    elif k in queued or any(q.startswith(k + "-") for q in queued):
+                        lint.error("page-queue-line", p, n + 1,
+                                   f"page closes {k}, still in docs/EXTENDED_STATE.md: remove it")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1258,6 +1432,8 @@ RULES = [
     ("roadmap-row-status",    rule_roadmap_row_status,       RULE_15_WHY),
     ("planted-null-fault",    rule_planted_null_fault,       RULE_16_WHY),
     ("queue-row-answered",    rule_queue_row_answered,       RULE_17_WHY),
+    ("queue-open-only",       rule_queue_open_only,          RULE_18_WHY),
+    ("page-queue-line",       rule_page_queue_line,          RULE_19_WHY),
 ]
 
 

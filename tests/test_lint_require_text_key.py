@@ -127,3 +127,111 @@ def read(out):
     write_record(out, res, require=["cells"])
 '''
         assert F(src) == [], after
+
+
+def test_a_comprehension_over_words_is_found():
+    """X22 B1's reader (2026-12-28): the required keys held `{str(s): w[s] for s in w}` with `w[s]` a `-> str` call
+    or a literal; `write_record` refused after three seeds' run."""
+    src = '''
+def word(v) -> str:
+    return "a"
+def read(a):
+    w4, w5 = {}, {}
+    for s in a:
+        w4[s] = word(s) if s else "refused"
+        w5[s] = len(a)
+    out = {"words": {str(s): w4[s] for s in w4}, "counts": {str(s): w5[s] for s in w5},
+           "also": {str(s): "x" for s in w4}}
+    write_record(p, out, require=("words", "counts", "also"))
+'''
+    assert [k for _, k in F(src)] == ["words", "also"]
+
+
+def test_a_comprehension_keeps_a_literal_dicts_own_values():
+    """CodeRabbit on #496: a number already in the literal keeps the filled dict from reading as all words."""
+    src = '''
+def read(a):
+    w = {"n": 1}
+    w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(src) == []
+
+
+def test_a_conditional_rebinding_keeps_both_possibilities():
+    """CodeRabbit on #496: the number bound first is still there when the branch does not run."""
+    src = '''
+def read(a):
+    w = {"n": 1}
+    if a:
+        w = {"label": "ok"}
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(src) == []
+
+
+def test_a_mapping_that_arrives_or_is_a_loop_target_is_unknown():
+    """CodeRabbit on #496: a parameter and a loop's ``w`` may already hold numbers."""
+    for src in ('''
+def read(w):
+    w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+''', '''
+def read(rows):
+    w = {}
+    for w in rows:
+        w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''):
+        assert F(src) == []
+
+
+def test_a_mapping_handed_to_a_helper_is_unknown():
+    """CodeRabbit on #496: the helper may add numbers."""
+    src = '''
+def read(p):
+    w = {"label": "ok"}
+    %s
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(src % "fill(w)") == [] and F(src % "self.fill(into=w)") == []
+    assert [k for _, k in F(src % "print(len(w))")] == ["cells"]
+
+
+def test_other_ways_of_adding_to_the_source_dict():
+    """An augmented assignment, ``setdefault`` and an annotated rebinding (CodeRabbit on #496)."""
+    for line in ('w |= {"n": 1}', 'w.setdefault("n", 1)', 'w: dict = {"n": 1}'):
+        src = f'''
+def read(a):
+    w = {{}}
+    w["label"] = "ok"
+    {line}
+    write_record(p, {{"cells": {{k: w[k] for k in w}}}}, require=("cells",))
+'''
+        assert F(src) == [], line
+
+
+def test_a_comprehension_is_not_flagged_when_the_source_is_unknown():
+    """PR #496's review: a shadowed name, a later assignment and ``update`` each leave the key possibly numeric."""
+    shadow = '''
+def read(a):
+    w = {}
+    w["label"] = "ok"
+    write_record(p, {"cells": {k: w[k] for w in ({"n": 1},) for k in w}}, require=("cells",))
+'''
+    later = '''
+def read(a):
+    w = {"n": 1}
+    out = {"cells": {k: w[k] for k in w}}
+    w["label"] = "later"
+    write_record(p, out, require=("cells",))
+'''
+    updated = '''
+def read(a):
+    w = {}
+    w["label"] = "ok"
+    w.update({"n": 1})
+    write_record(p, {"cells": {k: w[k] for k in w}}, require=("cells",))
+'''
+    assert F(shadow) == [] and F(updated) == []
+    assert F(later) == []

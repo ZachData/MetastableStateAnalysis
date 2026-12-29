@@ -19,8 +19,8 @@ sentence.** Update this table when an instance is added.
 
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
-| A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
-| A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27) | status rows; queue rows with no Blocked number; a `Qn` outside "Still open" |
+| A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
+| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only` and `page-queue-line` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -31,6 +31,7 @@ sentence.** Update this table when an instance is added.
 | A red CI goes unseen | 5 | 📋 `scripts/status.sh` at session start | |
 | An unchecked commit turns CI red | 5 | ✅ `scripts/hooks/pre-push.sh` (12-27), where linked | tiers 1 and 3 are not in it |
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
+| A control or null frozen without being run on a planted case | 6 | ✅ lint `design-preflight`: a "Tried before the freeze:" line, new designs and new amendments against `tools/freeze_baseline.cfg` (12-28) | it asks for the words; a line can say "nothing"; a freeze written as plain prose in an old design passes |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
 | A figure is rounded twice, from a printout | 11 | sentence: round once, from the record (12-27) | ⚠️ no check designed |
@@ -39,6 +40,37 @@ sentence.** Update this table when an instance is added.
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- 2026-12-29 (the user's report: "we don't acknowledge that certain things are already completed"). A pass over
+  `STATE.md` and `EXTENDED_STATE.md` against the tree found live instances: a causal key-read ablation listed "still
+  open" (dropped at X21's close, 12-18); Blocked 9 asking about CLAIM-C's scorer (withdrawn 11-01); a paper wording row
+  already met; STATE's "two overstatements found" (both already fixed on the findings page); "220–223, 226: taken"
+  under "waiting on the user"; five "Done" notes among the queue's ideas. **Where it comes from:**
+  1. A result is written in a status page; the row that offered it lives in another file, and closing forced only the page.
+  2. Rows kept their finished parts in place ("(d) done…, (e) done…; open: (g)"), so the open part was buried.
+  3. Work closes under another ID (X10 as C10 U2r, X19a‴ by X19a⁗), so no lint could join them.
+  4. IDs are reused: the transport plan's X1–X8 are not the queue's closed X1–X8 ("X7 (training)" read as closed X7).
+  5. A defect is recorded as found and not updated when fixed.
+  6. The two lints (rules 15, 17) each join on one narrow key.
+
+  Now code, **partial**: `queue-open-only` (no struck text or closing words in the queue) and `page-queue-line` (a
+  result page dated 12-29 or later names the rows it closes, and they must be gone). `/challenge-pr` on #496 (seventh
+  round) ran the first pattern on the old rows: **of the six instances above it catches one** (the "Done" notes); the
+  rest are facts, not words. The page line looks only forward, and passed an ID it could not match until it was made
+  to refuse it. **Not covered:** a closure with no page or an undated heading, `STATE.md`'s own rows, a row nobody
+  names. So the rule stays: **before a row is offered, grep the status files for its subject.**
+- 2026-12-29: **the same cut dropped a standing decision** (214 (c), "no paper focus") out of every live file: it sat
+  in STATE's "Direction check", removed as history. Now in ROADMAP item 37. Rule: **a section cut from STATE is read
+  for decisions still in force, and each gets a live home.** And its "Last updated 12:10" was written at 11:31, a
+  guessed time: take it from `date` in the command that writes it (no code: cloud sessions write UTC).
+
+- 2026-12-29: **the hook printed a STATE that was 8 hours behind.** It takes the unmerged branch whose last STATE.md
+  commit is newest. A cloud session forked from #496 at 09:05 and added one line to STATE in the evening; #496 rewrote
+  STATE at 14:58 and was passed over. Both forks also held commits the other lacked. Now code: the hook prints
+  `DIVERGED STATE` for an unmerged STATE change newer than main's that the printed one lacks
+  (`tests/test_session_state_hook.py`; one older than main's last STATE commit stays silent).
+- 2026-12-29: **STATE said the 160m chain was running and to keep it running, after you had stopped it.** The stop
+  (12-28 ≈ 21:40) went into a memory note and not into STATE or a commit. A process check at session start caught it
+  before anything was restarted. Rule: **stopping a run is a unit: STATE says so in the same turn.**
 - 2026-12-27: **two options offered to the user were already done, and both were picked.** "Training-symmetry
   leftovers: Q11 and the rank half of Q9" (the rank half is §16.2, 12-24) and "C10 residuals" (closed 12-20 as
   C10 U2r; its EXTENDED_STATE row still read open). The rule of 12-24 ("grep the status file's headings before an
@@ -719,6 +751,27 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-28: **one token stood for all of them.** The early-steps theory took each state's norm from token 0,
+  which attends only to itself and is the largest (the mean was 0.63–0.73 of it). No error, plausible numbers; found
+  only when a shift norm missed by 2.5 × and the initial network was measured term by term. In the same unit a
+  diagnostic run beside a 410m-size training run killed it for memory (`docs/EARLY_STEPS.md` §5).
+- 2026-12-28: **a fallback turned a failed test into a pass.** `cone_collapse` re-runs in full dimension any layer
+  that reads split under 64 PCs; with n ≤ d the full test cannot fail, so 54 layer-states of 410m's embedding at
+  steps 0–512 were counted as "cone collapse" for four months, and `status-1b.md` said the pilot "tested the top 64
+  PCs". The record carried `cone_escalated`; no summary counted it. Found by an independent rebuild (the 12-28 audit).
+  A fallback's count belongs beside the headline it changes.
+- 2026-12-27: **X19t: an energy-weighted share was carried by one eigenvalue, and a guard measured size for
+  movement** (found by `/challenge-pr` on #496, before merge). "Independent tokens give attractive heads": one
+  positive eigenvalue held 0.97 of |λ|² and the rest was repulsive. "Heads idle": norm growth read idle on heads
+  that had moved as much as the arm read "kept". Both frozen rules returned words; neither was looked under.
+  Now `x19t_bulk.py` reports E2 without the largest eigenvalue and the movement; Pythia's series was checked
+  (3–6 %, unaffected). Same review: `x19t.train` skipped any finished record, whatever code or data had
+  made it; it now goes through `core/record_load`.
+- 2026-12-27: **two new runners died at their first record's write** (the refusal working, the testing not). X19t's
+  `train()` handed `write_record` a `None` loss at step 0; X22's `gate()` named a text key in `require=`, run before
+  `check.sh` had linted it. Nothing scored was lost. Both tests had covered the arithmetic and never the write. Now
+  `tests/test_x19t_smoke.py` runs `train()` through the writer and `tests/test_x22_step0.py` runs `draws()` and
+  `read()` on fakes through it. A third such death: a check that a runner's write path has a test.
 - 2026-12-24: **a 4-day chain was launched with a resume path never run, and without the design's lost-arm rule.**
   X19d at 160m: `train` loaded the whole saved state onto the card and kept it, so every resume ran out of memory
   (found by restarting on purpose at step 11); the design said "a diverged or refused arm is reported as such and
@@ -1177,6 +1230,11 @@ the forms the regex already knew, not the claim "a module that writes JSON": tes
   exists to handle. `require-text-key` missed the first because the dict was filled after it was made. **Code: the lint
   now follows `rec[key][...] = text`** (it flags the old `x13w.py`). No lint sees the second: **a reader is run on a
   synthetic record, each lost or dropped case included, before its rule freezes** (both now have that test).
+- 2026-12-28 (X22 B1): **a check that read one shape of the mistake.** `x22_swap read` required two keys that hold
+  words, and `write_record` refused after three seeds' run. Lint `require-text-key` existed and passed it: the values
+  were a dict comprehension over a dict filled with words, a conditional on one side. The rule now follows both
+  (`tools/lint_repo.py`, a test with that shape). The read's write moved to `x22_swap_read.py`, because an edit to
+  `x22_swap.py` would have staled its own records (they hash it).
 
 ## 3. The input changes underneath code that assumed it was fixed
 
@@ -1581,6 +1639,12 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
+- 2026-12-28, -29: **the nightly smoke was red two nights on a version the box never runs.** CI installed
+  `transformers` 4.57.6 (the newest under `<5`); the numbers are produced on 4.44.2, and `x19d_train.cores` reads an
+  attribute 4.57.6 dropped. The test passed on the box; the rule of 10-21 (run it under 4.57 before the PR) was not
+  followed. The file is hashed into the 160m resume state, so that one test is now an expected failure where the
+  attribute is missing. A first fix pinned `<4.45` for everyone; `tools/run/sweep.sh` requires 4.57.6, and CodeRabbit
+  on #496 caught it.
 - 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
 with CI red. Nightly smoke failed 2026-09-19 → 22 unnoticed.
@@ -1672,6 +1736,23 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-29 (the early-steps released test, `/challenge-pr` on #496): **a rule kept after the finding that emptied
+  it.** R3 asks whether the mean-removed E₁ moves; a later section of the same document found the token parts do change
+  and that this quantity cannot show it. The rules sit in a docstring, so lint `design-preflight` never saw them, and
+  the script had not been run on a known answer. Found before any released state was read.
+- 2026-12-28, the audit (`/challenge-pr` on #496, fourth round): **a comparison written to re-test a result, with no
+  planted effect run through it.** My rebuild of X22 stage A compared the released inits with the draws' unconditional
+  spread and wrote "holds"; stage A's stored 1.1× sets read inside it and 2× barely outside. The planted sets were on
+  disk and took a minute. An audit that can only agree is not a check: run the original's planted case through the
+  rebuild first.
+- 2026-12-28: **a planted null that the statistic does not treat as null.** X19t′'s amended T2 used a permutation
+  of attended token identities as its null and a "random identity" write as its planted null. The planted null failed
+  4 of 4 on `H8`: attention mass goes with token identity, so any write with a non-zero mean direction scores outside
+  a permutation that breaks that pairing. The calibration gate did its job (refused); it was written in minutes,
+  before output, and never run on a planted case before the freeze. Same shape as the sign rule it replaced: neither
+  was tried on data before it was frozen. With X22's X4 control (below) that is three in a day, so it got code: lint
+  `design-preflight` asks a new freeze or amendment for a "Tried before the freeze:" line. Its first version read
+  the freeze's date and missed five ordinary phrasings (`/challenge-pr` on #496, fourth round); it now reads none.
 - 2026-12-27, X13 (g): **a knock-out designed at states that had nothing to knock out.** The design read B_P's window
   "(264, 280]" (onset is 280) as holding 264, froze the knock-out at 264 and 272, and pushed it; both cells could only
   read "no break to read". C4pdf's stored records list the breaking states and were not read first. Seen at the first
@@ -3037,6 +3118,12 @@ report before it freezes" is a `CLAUDE.md` rule, so the user's (STATE Blocked 80
   (near the edit's effect) and "restored" (near the control). The windows overlap when the effect is under twice the
   bar, the gate's own numbers were in that range, and the first branch won silently. Found before any arm was read
   (amendment 3). Rule: **a rule with several words is tested on a point inside every pair of its windows.**
+- 2026-12-28 (X22 X4, `design-X22b.md`): **a control whose size was matched to an edit that was not the same kind.**
+  X4 removes each token's component along one shared vector; its control *added* a random vector of that length. The
+  component's share of the state grows with depth (0.02 → 0.45), so the control shook deep layers more than shallow
+  ones and manufactured falls (seed 8: 5 against 2), which the rule then read as "no reading". Rule: **a removal's
+  control removes (project out a random direction of the same states), or its effect on the counted statistic is
+  shown at a state with a known answer before the freeze.**
 
 
 ## 7. Literature found after the construction was built
@@ -3508,6 +3595,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-28/29 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
+  rival, then a "correction" from a counterfactual built wrong.** "Without the tokens rearranging" came from the
+  mean-removed energy, which sits at its floor and could not show it. The first test of "the mean alone" swapped the
+  mean on a state **after** the final LayerNorm, made one false fall per prompt, and was written up as the mean not
+  removing the falls, with a prediction "passing" on it. Seen only when the page drew which block fell. Rule: **apply
+  X alone, at the point where X enters the computation, and read where the counted events are, not only their count.**
 - 2026-12-27 (X19d's substitute reader, #495): its G4 says a bar-blind q gets no label; the reader withheld the
   main label and still printed the edit-alone words for it. `/code-review`, `/challenge-pr`, my check of the
   numbers and CodeRabbit's first pass read past it; CodeRabbit's second pass found it, before any arm was read,

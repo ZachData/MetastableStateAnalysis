@@ -1152,3 +1152,306 @@ window; inside). The queue lines offering them were stale. What is left of those
 ## Moved 2026-12-27 (EXTENDED_STATE's X10 row, closed 12-20 as C10 U2r and left listed as open; verbatim)
 
 | X10 | **C10 residuals**: (b) L3 under another readability rule; (e) F½'s dip at 384 | | small | both post hoc | Blocked 231 (STATE) |
+
+## Decided 2026-12-27 15:25 (the user's answers in session, one batch asked after they merged #495: "Continue on your own for the next 10hrs or so")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| What should the CPU time go to? (multi; done in the order listed) | "Toy for the OV turn (Recommended), Literature refresh, Tidy queue + status page, Cheap parked reads" |
+| May Claude freeze designs while you are away? | "Yes, freeze and run (Recommended)": as 05:12's; ends with this session |
+| X13w's held-down training test? | "Leave it parked (Recommended)" |
+
+The first answer opens a unit in the X19 thread, closed at its budget 12-16: the toy.
+
+## Moved 2026-12-27 15:50 (EXTENDED_STATE rows that listed finished work as open; verbatim)
+
+| ID | What | Where |
+|---|---|---|
+| X14 | **C4′'s seven candidates** (none scheduled; each one design with its rule fixed before its output) | ROADMAP §8 C4′, §10 item 17 |
+| X16 | **Training symmetry**: 11 analytic questions and 5 weights-only tests (`MATH_TRAINING_SYMMETRY.md`); what the step-0 nulls of Tracks A/B/S are. **E1–E4 run 2026-12-24** (§13.1, so all five tests have run): OV's symmetric fraction leaves random (z +11 at 512, +75 at 1000 on 410m) while OV's imbalance has moved 4 % of itself; QK's has moved 16 % by 1000 (post hoc ratio); no rotary pair decayed away; no stable-rank step at induction. Parked: the PolyPythias seeds; δ split along Ψ₀. **Q9's toy run 2026-12-24** (§14.1): the V/O parametrisation alone moves induction's onset 1.9 × under gradient descent, not under Adam; parked: the stable rank's path, Q and K rescaled. **Unit 4 run 2026-12-24** (§15.1): from (256, 512] on no layer matrix of 70m or 410m keeps one sign over a whole doubling interval, and it moves less than a random walk. **Not a date** (a stationary drift reads the same way on that grid). **Q11's reachable form run 2026-12-27** (§17.1, thirty runs): QK leaves random first on 70m and OV first on 160m and 410m, each on 10 of 10 seeds; a head's init predicts its symmetric fraction at 512 (survival) and nothing from 2000, nor the part training adds; §18.1: OV's fraction leaves random before its imbalance moves on every seed of 160m and 410m, imbalance first for QK on all sizes and for both on 70m; parked: whether directions (not invariants) are inherited. **§19.1, run 2026-12-27:** of gradient descent's speed-up, rescaling QK alone gives 1.25 ×, OV alone 1.87 ×, both 2.6 ×. Still open: Q9 (after §16.2: rank growth from a *small* init, never run; not taken 12-27: Pythia's init is not small (§16.2), and with uniform token frequencies the copying map's directions are degenerate, so deep-linear theory predicts no order among them; it needs a skewed-frequency task and its own design) | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
+| X17 | **C3** (after B4), **C6**, **C7**, **C9** U0/U1 | ROADMAP §8 rows |
+
+## Consolidation 2026-12-27 (the user's: "if there's any consolidation we could do")
+
+One folder (`Mets`; `Desktop/Mets` is a link to it), one worktree. Unmerged branches, each checked against main and
+superseded: `s3f-1212` (its two fixes are on main in a stronger form), `s4u2-1210` (a Stop commit of 12-10),
+`x3g-design-proposed` (main has the frozen `design-C5x3g.md`). The one branch with new work,
+`claude/amazing-planck-tnvdhg` (the init-and-transport plan), is merged into this session's branch. Deleting is the
+user's. Local, merged into main (24): `claude/{c10u3-1215,c5-m1-moments,c8-1208,c8-1208b,c8-1209,c8-1209b,c8-1209c,c8pd-1223,c8pp-1206,c8s1-1207,c8s2p-1207,carry-1214,decide-1217,next-1207,s3i-1220,s4u2-1211,spec-1220,stack-1206,x19-1216,x19c-1221,x19g2-1219,x19h2-1220,x19p-1217,x3g-1218}`;
+superseded, unmerged (3): `claude/{s3f-1212,s4u2-1210,x3g-design-proposed}`; local `main` is 322 behind (pull after the
+160m chain). Remote, merged: 21 of the same names, `x19d-1223` and `x19s-1227` among them. One old stash (`mutation-changepoint`, a `pyproject.toml` scope edit) is also yours.
+
+## Decided 2026-12-28 05:23 (the user's answers in session, one batch; their request: "continue on state for a minimum of 10hrs")
+
+| Question (short) | Answer, verbatim |
+|---|---|
+| The 160m chain, resumed 05:16: keep it running (≈ 3 GPU-days)? | "Keep it running (Recommended)" |
+| Which CPU units? (multi; done in the order listed) | "X22 init plan, A+B (Recommended), X19t follow-ups, X13 (d)-(g) leftovers, Code and claim audit" |
+| When they finish before the 10 h? | "Reviews, docs, pages (Recommended)" |
+
+The options as shown: X22 "your `docs/PLAN_INIT_TRANSPORT.md`: theory (the init's finite-width spread, invariants), then
+weight/activation reads (X3 with a test that has power, X4, X5, X8). 3 units, tier 1, no training." So X22 opens as a
+thread on stages A and B with the plan §7's budget; X7 (training), "what trains well" and registration stay the user's.
+No freeze delegation was asked this time: read as covering these units' own rules, written and pushed before output.
+
+## STATE rows moved 2026-12-28 (verbatim)
+
+**Last updated:** 2026-12-27 21:10 (#495 merged; **all runs stopped on the user's word**, 160m A0 at step 1975; X19t and X22 step 0 read; #496's reviews answered). **Overwrite this line.**
+
+| | |
+|---|---|
+| Stopped | **X19d at 160m** (`design-X19d.md` "The 160m run" and amendments): **stopped 12-27 21:06 on your "stop all computations"**, A0 at step 1975 of 2000 (`resume.pt` written 21:06). Nothing runs; the GPU is free. **Resume:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 10 min of gates). From there at 64 s an update: A0 ≈ 30 min, then `Pi` ≈ 1.5 days, then `PiR` ≈ 1.5 days. X22's re-run (all ten seeds' gates) is also half done: `python -m trackC_writeup.x22_step0 draws`, then `read` |
+| Done 12-27 | Your CPU units (`state_log.md` "Decided 2026-12-27 05:12"), all tier 1. **Substitute readouts** frozen and gated (`status-C.md` "X19d's substitute readouts"; arm reads wait). **X16** (`MATH_TRAINING_SYMMETRY.md` §17.1–19.1): QK leaves random first on 70m, OV on 160m / 410m; a head's init shows in its symmetric fraction at 512 and is under the 0.2 bar from 2000; a toy's onset moves 1.87 × with OV's split, 1.25 × with QK's. **X13w** (`status-C.md`): B_P's shared vector is the control's writers, 170–480 × larger; its break comes after that collapse has mostly cleared, so what it does to training is untested. Already done when offered: C10 residuals, Q9's rank half (my error, `LESSONS.md` 1) |
+| Read 12-27 | **X19t, the toy** (`status-C.md`): its late layer of repulsive heads needs no momentum and forms on a bigram chain; on independent tokens one positive eigenvalue hides a repulsive rest (Pythia's E2 has no such eigenvalue, checked). It does **not** reproduce Pythia's all-layer turn. **X22 step 0**: the seeds' falls are "as drawn" from the init law, by a count that cannot see a doubled output scale (weak) |
+| Done 12-27 pm | Your 15:25 list (`state_log.md` "Decided 2026-12-27 15:25"): literature refresh (`lit-X19t.md`), three stale queue rows, `MATH` §21 (OV's initial imbalance survives the break, gone later), C5's parked falls (basis-aligned from 4000). Your init-and-transport plan merged (`docs/PLAN_INIT_TRANSPORT.md`, `MATH` §20; queued as X22, **not a phase until you say**) |
+| Next | Check the arms daily (`m160_run/exit.log`). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read` (CPU, minutes); write the 160m page. Then the next pick is yours (`docs/EXTENDED_STATE.md`) |
+
+## Moved 2026-12-29: STATE and EXTENDED_STATE cut to open work only (both files verbatim, as at `c5036ffd`)
+
+### STATE.md
+
+# STATE — read this first, and only this, to start
+
+**Last updated:** 2026-12-29 11:25 (160m chain restarted on your word; early steps in #496). **Overwrite this line.**
+
+## What this is
+
+Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle
+picture), measured on Pythia checkpoints, with pre-registered predictions (`claims/registry.json`).
+One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
+
+## Direction check (2026-12-03, the user's "not just following blindly")
+
+| | |
+|---|---|
+| Holds up | The energy break (128–512) and OV's repulsive turn (1000–2000) on 410m; per-cluster effects are small (ROADMAP §1) |
+| The product | The paper (`trackC_writeup/paper/`, canonical 215 (a)); no paper focus, research continues (214 (c)); venue, posting yours |
+| Process | Each unit = PR + CodeRabbit; `/challenge-pr` on substantive PRs only (213 (a)); **one PR per session, not a stack; merge only the newest** (`LESSONS.md` 8) |
+
+## Now
+
+| | |
+|---|---|
+| Running | **X19d at 160m**, restarted 12-29 11:21 (your word; holds the GPU): `Pi` from ≈ step 868 of 2000, then `PiR` (≈ 64 s an update: ≈ 20 h, then ≈ 36 h). **Before a driver change or reboot:** `kill -- -$(cat data/trackC/x19d/m160_run/launcher.pid)`; after, `bash data/trackC/x19d/m160_run/resume.sh` (loses ≤ 25 updates) |
+| Done 12-28 | Your four CPU picks (`state_log.md` "Decided 2026-12-28 05:23"), tier 1. **X22 stages A and B closed** (`status-C.md` "X22 closed"): the released inits' falls are compatible with the init law (whose rate is a finite-width effect); the step-8 removal of falls is in the output matrices' rank-one changes (last step post hoc); trained seeds end no closer to each other than inits on any weight invariant (X8, "mixed"). **X19t′** (`status-C.md` "X19t′ on one page"): on real text the toy's turned last layer costs less to remove than earlier heads; it also turns where attention ends up useless; without word order an informative bag prevents the bulk turn. **X13 (d) Parked:** F and A0 show no later run. **Audit** (`status-C.md` "The 12-28 audit"): seventeen stated results rebuilt or recounted by separate code, X22's three among them; all agree but one count (C10 U4's mirror at 1000, 4 layers against 2: draw noise), and X22 stage A's "as the law" is not re-tested (my comparison was too weak to see 1.1×). **The paper's §6 "(a) lower than its controls at none of five steps" depends on the control draw at 2000** (a tie in the record, "lower" on 40 new draws, 1 of 80 as low; wording yours); two overstatements found (the findings page's "the attractive part does not"; phase 1b's "every layer in one half-space" counted a fallback that cannot fail at layer 0, steps 0–512) |
+| Before | 12-27 (X19t, X22 step 0, substitute readouts, X16, X13w): `status-C.md` pages and `state_log.md` "STATE rows moved 2026-12-28" |
+| Next | **Yours:** the paper's §6 sentence (`status-C.md` audit, the S2 controls row); X7 (training) and stage C of X22; what is next (`docs/EXTENDED_STATE.md`). When the chain's `read` has ended: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read` (CPU, minutes); write the 160m page |
+| Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
+
+## Blocked on the user
+
+*Open items only, one line each; full texts in `docs/state_log.md` (decided items, and the pre-rewrite copy). Numbers stay stable.*
+
+- 2, 5, 6, 7, 9, 11, 12, 19, 40, 78, 158, 163–165, 215, 220–223, 226: older, still yours; moved to `docs/EXTENDED_STATE.md` §5 on 12-12.
+- 231, 232, 234–237, 240–257 decided by you (12-17 to 12-20; 256, 257 (a) at 20:35): `state_log.md` "Blocked pointers, moved 2026-12-20 14:15", "Decided 2026-12-20 16:15", "Decided 2026-12-20 20:35".
+- 258–261 decided (`state_log.md` "Decided 2026-12-24 05:03", "… 17:35", "Decided 2026-12-27 05:12": keep `PiR`; the 0.035 bar is the loss size that matters).
+
+## Open PRs and branches
+
+**One PR: #496** (`claude/x19t-1227`, pushed from the local branch `claude/x19d-1223`). #495 merged 12-27. It now holds the cloud session's early-steps commits (merged 12-29). Nothing is stranded on an unmerged branch (checked 12-27: `s3f-1212`, `s4u2-1210`, `x3g-design-proposed` are superseded on main). Deletable branches (yours): `state_log.md` "Consolidation 2026-12-27". `./scripts/status.sh` prints CI, smoke and PRs.
+
+## Where things stand (one line each)
+
+- Early training steps (12-28, cloud, tier 1, simulation only): `docs/EARLY_STEPS.md`. Yours: its released-weight test, after the 160m chain; **not ready** (`EARLY_STEPS.md` §8).
+- Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
+- What the project has established, one page (12-28): https://claude.ai/artifact/LKAUFY9veHpAu3NAL3QPwb
+- 12-28's CPU units (X19t′, X22, the audit), one page: https://claude.ai/artifact/1qkA3ugLFSYzARNPcMZqoH
+- Pages: X19 and X19′, C8′ below; older ones (overview, repulsive phases, C5 chain, prompt library, C10 U3) in `docs/EXTENDED_STATE.md` §4.
+- 12-27's CPU units (X16 §17–19, X13w, X19d's readouts), one page: https://claude.ai/artifact/VvaYhvmFBs2x6Wecyyu3w7
+- X19, the OV turn (12-16): https://claude.ai/artifact/1uAPhjkM7s2yKEETgzNaQn; X19′ (12-17): https://claude.ai/artifact/RB3GMZ5xdM4jro1QantU2M
+- X19g″ and X19h, the IOI floor inside the OV turn (12-19): https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM
+- C8′ (c), early sharpness: plain-words explainer, top-12 spectrum, head map, PCA / t-SNE / UMAP (12-20): https://claude.ai/artifact/LYURYBvERpXmMmRb5NL3oJ
+- Registry: 52 entries; one adjudication (P-A5); P-SCH1–12 scored in their notes (5 held, 7 failed); `claims/EVALUABILITY.md`; CLAIM-C withdrawn 2026-11-01.
+- Mutation testing: scores and reasons in `docs/state_log.md` "Mutation testing, per module" and the slimming entry of 2026-12-09.
+- Cards `docs/PHASES.md`; literature `docs/lit_ledger.md`; cost `docs/cost_log.md`.
+- `results/p2d_pilot` (main tree) is quarantined: do not open.
+
+## Machine
+
+Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/python`); an RTX 3080 the scripts hide (`CUDA_VISIBLE_DEVICES=""`), used for new forward passes and torch sweeps (`docs/compute_profile.md` "The GPU"). Env: `HF_HOME=<main>/data/hf HF_HUB_OFFLINE=1 HF_HUB_DISABLE_XET=1 METS_RESULTS_DIR=<main>/data/phase12`. Storage: `Mets_hdd_storage` (→ `SSUNG_1TB`; ≤ 80 % full by `df`, yours 12-08), `HDD_1TB/mets_data`. pdfLaTeX `~/.local/bin/pdflatex`.
+
+## Hazards (history: `LESSONS.md`)
+
+- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches while it runs. **Until the substitute readouts are read on the arms**, nor `x19d_subst.py` or the files in its `DEPENDS`.
+- `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
+- The hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one newer than main's as `DIVERGED STATE` (12-29). Start long runs with `scripts/launch.sh`.
+- "The repulsive phase" is two measurements (token-level, weight-level): say which.
+- `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
+- PRs target `main`; confirm a merge with `git merge-base --is-ancestor <tip> origin/main`; after merging main into a branch run `python scripts/merge_drops.py`; resolve conflicts locally, never in GitHub's editor.
+- Open the first output and check it is populated before a batch; check the tree before trusting a doc.
+- `./scripts/check.sh && git commit`, never `;`. A headless `/challenge-pr` exiting 0 may have posted nothing.
+- An edit to a module under mutation testing can stale an accepted reason: re-run mutmut, never paste a hash.
+
+## Map (open only what the task needs)
+
+Phases → `INDEX.md`; detail and re-runs → `<phase>/status-N.md`; history → `PROJECT.md` via
+`docs/index/PROJECT.idx.md`; rules' reasons → `LESSONS.md`; STATE's old text → `docs/state_log.md`
+(grep, never read whole); records → `core/records.write_record`, trainers → `core/train_guard.py`.
+
+### docs/EXTENDED_STATE.md
+
+# Extended state: the queue behind `STATE.md`
+
+**Created 2026-12-12 at the user's request.** No length cap (`STATE.md` has one, 8800 bytes; this file has none).
+`STATE.md` says what is true now and what is next *this week*. This file is everything after that: the things
+that matter but are third or fourth in line, the ideas that need planning before they are work, and the old
+decisions that are waiting on the user and no longer need to sit in `STATE.md`'s first screen.
+
+## How the files divide the work
+
+| File | Holds | Rule |
+|---|---|---|
+| `STATE.md` | what is true now; what is being worked on or will be within about a week | capped; overwritten, never appended |
+| **this file** | the queue beyond that week; planning notes; old waiting decisions; parked discoveries worth keeping | uncapped; add and reorder freely |
+| `docs/ROADMAP.md` | the plan: tracks, why each exists, §10 decisions | the *why*; this file is the *when and in what order* |
+| `docs/state_log.md` | `STATE.md`'s old text, verbatim | history; grep, never read whole |
+| `LESSONS.md` | what went wrong and why a rule exists | |
+| `<thread>/status-N.md`, `handoff-N.md` | a thread's numbers and its own Parked items | an item that outlives its thread gets a row here |
+
+**Promotion.** An item moves up to `STATE.md`'s "Next" when it will start within about a week, and its row here
+becomes a pointer ("in STATE"). When a unit closes, its Parked items come back here, one row each, with the
+three things `CLAUDE.md` asks (why, cost, which decision it could change). An item leaves STATE for here when
+it stops being this week's. **A closed row leaves in the commit that closes it** (verbatim to `docs/state_log.md`; its ID joins the section's closed list).
+
+**Row shape.** `ID` · what · the decision it could change · cost · blocked on · where the detail is. A row that
+cannot say which decision it could change is a note, and goes in §6.
+
+**Order inside a tier is the proposed order**, cheapest-and-most-decisive first. The user reorders; Claude
+proposes and does not freeze a design that a Blocked item reserves (`LESSONS.md`, the delegation rule).
+
+## 1 · Next, once something frees up (candidates for STATE's "Next")
+
+**X19 · Why the OV turn happens** (the user's question, 2026-12-15 evening: "why are these negative eigenvalues being implemented, and what is the optimizer trying to do?"). Lead hypothesis H1, "subtracting the context", and its rivals: §6 below. Order: X19a first (CPU, files on disk); X19b when the GPU is free; X19c after U4's read; X19d and X19e are larger and the user's to open. Each row is tier 1 until X19e registers something. **Thread closed at its 5-unit budget 2026-12-16** (`status-C.md` "X19 on one page"); the open rows below need the user to open a unit or a budget.
+
+| ID | What | Decision it could change | Cost | Blocked on | Where |
+|---|---|---|---|---|---|
+| X19d | **70m pilot read 12-24, all bars pass; 160m with a sham arm opened by the user 12-24 (in STATE)** (`trackC_writeup/design-X19d.md`; ROADMAP §8 C11). **The training counterfactual**: 160m (70m's turn is shallow) trained with OV kept non-repulsive (PSD symmetric part, or a penalty on negative real eigenvalues); what the optimizer builds instead (MLP centring? embedding isotropy?), whether induction forms, the loss cost | what the turn is *for* (the goal, read off its substitute) | GPU-days; a phase-sized design | the user (a ROADMAP candidate first) | ROADMAP §8 when promoted |
+| X19t | **The toy's late repulsive heads** (X19t 12-27; X19t′ 12-28: on real text removing the turned last layer costs less than removing earlier heads; on a word-pair chain attention ends up useless and the layer turns anyway; without word order an informative bag prevents the bulk turn; `status-C.md` "X19t′ on one page"). Parked: does the turn form with attention's output detached from the loss; the sign at long horizons with weight decay large enough to act | whether the turn needs any use at all | ≈ 1 h CPU each | | the X19 thread, closed at its budget |
+| X19e | **Predictive power off the exploration rungs**: freeze X19a–b's predictions and register them before looking at an unseen model (Pythia-1b, or another family with public checkpoints) | whether the account predicts, not only describes | a design + forward passes | the user (registry) | `claims/registry.json` when registered |
+
+**X20 · The rotational (antisymmetric) part of OV** (the user's 2026-12-17 question, added on their word: "test them whenever we're free next"). Per head M = O_h V_h = S + A, with S = (M + Mᵀ)/2 and A = (M − Mᵀ)/2. Every Track C statistic reads S. E2 classes eigenvalues by the sign of Re λ (|Im λ| is only a weight); E2_sym is S's; ρ's numerator is tr S, with A only in the norm; X19f's g = dρ is likewise; C10 U3's flip holds |Im λ| fixed. Phase 2b's one rotation test was withdrawn as a Gram-invariance identity (`p2b_imaginary/math-2b.md` §3); its §3.4 tests never ran; Phase 7 writes `rotational_channel: "absent"` (P6-R2 waits on `p7_io.rotational_channel_from_blocks`); the φ question (`p6_subspace/lit-6.md` §4.1, `p8_scale_ladder/design-8.md`) is unanswered. **Order: X20a first (CPU, weights only; it can run beside a GPU unit), then X20b–c, X20d once the GPU is free; X20e needs X20a's sympy check.** It opens as a thread with a design page (design-X20, not yet written: an exit condition, a unit budget, a calibration gate on a planted rotation and a planted null) before any output.
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X1, X1b, X1c\*, X1d\*, X1e\*, X1f, X2, X3, X3b, X3c, X3d, X3e, X3h, X3i\*, X3j\*, X3k\*, X3r, X3q, X3p, X3o, X3n, X3m, X3l, X3s\*, X3t\*, X3g, X3f, X4, X5, X5b, X5c, X5d, X19a, X19a′, X19a″, X19a‴\*, X19a⁗, X19b, X19c\*, X19f, X19g, X19g′, X19g″, X19g‴, X19h, X19h′, X19h order, X19h″\*, X20a, X20b, X20c, X20d, X20e, X20f\*, X20g.
+
+Still open from those (all yours to open; X19c′ read 12-24, refused at its gate):
+- ~~X19a‴: how far the data's span reaches~~ **answered by X19a⁗ (12-19: past PC 50, fading)**; the line was stale (12-24).
+- X19h″: a turn-sized edit on IOI (not run: an arbitrary choice). Its other two variants were X19h‴ (read 12-24: single cells at 2000; seed 1 not read, its gate 3 failed).
+- X20f: a causal key-read ablation.
+
+## 2 · Two to four weeks out, cheapest first
+
+| ID | What | Decision it could change | Cost | Blocked on | Where |
+|---|---|---|---|---|---|
+| X12 | **Registry outcome column**: an `outcome` field (held / does not hold / falsifier met) and a column in `claims/EXPERIMENTS.md` | how the paper and a reader cite the 52 registered entries | small; a schema change | the user's schema decision; before the paper cites the entries | ROADMAP §5 "Registry outcome column" |
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X6e\*, X6d, X6b, X6c, X6\*, X7, X8, X9, X10 (C10 U2r; row moved 12-27), X11, X11b.
+
+Still open from those: X6e, the sign flip on BK_3 as a window-only intervention.
+
+## 3 · Later, unscheduled
+
+| ID | What | Where |
+|---|---|---|
+| X13 | **(f) done 2026-12-24** (on B_P at 264 one shared vector swamps the MLP input, the unigram collapse; F's does not); **X13w done 2026-12-27** (`status-C.md` "X13w on one page": the control's writers, their mean outputs 170–480 × the control's; no state both has the collapse and breaks, and removing the remaining mean at 280 / 288 does not remove the break). B_P's states 257–260 were read by it (attribution only). Parked: whether the writers' growth during updates 257–272 drives the later break through training (why: the static knock-out cannot say; cost: a training intervention with its own design; the updates from 256 to 288 are ≈ 14 GPU-min an arm at C4's 26.5 s an update (`design-C4pdf.md`), a held-down arm and its control under an hour; the GPU is free ≈ 12-30; could change: what the B_P transient is). **(e) done 2026-12-24** (the re-gated log rule reads "silent"; `status-C.md` "C8′ (e) on one page"). **(f)'s previous-token date and per-neuron variance split done 2026-12-24** (`status-C.md` "C8′ (f) on one page", two pages; (f) has nothing left). **(d) done 2026-12-23** (`status-C.md` "C8′ (d) on one page"). **Parked from (d):** the later runs at the last transition (from 1768 or 2000 by τ), against F and A0 at the same records (CPU; could change which transition (f) splits). **(e)** the (i) gate re-run on a trend-relative baseline; **(f)** what the transient does (attention against MLP split; previous-token heads' date); **(g)** (iv)'s other arms **(d)'s Parked transition-5 runs read 2026-12-28: F and A0 show none** (`design-X13t5.md`). (g) needs training. | ROADMAP §8 C8′ |
+| X14 | **C4′'s leftovers** (all seven candidates have run; closed 11-25). Unrun, both unscheduled: a permutation alignment of A0 and F at 4000 (could change "not one basin"); U2's Parked 2, A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h; could move the steps nearest the bar) | ROADMAP §8 C4′ |
+| X15 | **Library L′ (b)**: near-duplicates of `val` and `test` against the Pile's train split (CPU hours, 335 GB streamed), before a registry entry names `test` | ROADMAP §5 "Library L′" |
+| X16 | **Training symmetry** (`MATH_TRAINING_SYMMETRY.md`): the five weights-only tests and the toy have run; Q9 (§14, §16, §19), Q10 (§16), Q11's reachable form (§17) and E1/E3 on the PolyPythias seeds (§18) are done, and so is the drift split along the init's Ψ₀ (§21, 12-27: intact through the break, gone by 143000). Open: the b_K rows of §10–§12 (whether zeroing KBn should be the default) | ROADMAP §5 "Training symmetry"; Blocked 158, 163–165 (§5 below) |
+| X17 | **C3** (after B4). C6, C7 and C9 are closed | ROADMAP §8 rows |
+| X22 | **Init and transport: stages A and B closed 2026-12-28** (`status-C.md` "X22 closed"): the released inits are "as the law"; the step-8 removal of falls is in the output matrices' rank-one changes; trained seeds end no closer to each other than inits (X8, "mixed"). **Yours to open:** X7 (training), stage C. Parked: X4 with a projecting control (15 min CPU); which directions those rank-one changes write (1 h CPU). Early-steps theory done 12-28 (`docs/EARLY_STEPS.md`); **its test on released checkpoints is yours** (`tools/early_steps_real.py`) | `docs/PLAN_INIT_TRANSPORT.md` |
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): X18\*.
+
+Still open from that: **B4** (phase-sized, its own design).
+
+## 4 · Writing and pages (not experiments)
+
+| ID | What | Owner |
+|---|---|---|
+| W1 | `trackC_writeup/paper/` §4.1: "the mean's term carries the drops" should say "at β = 1" until X2 reads other seeds | the user's (the paper is theirs; C5 M1 did not edit it) |
+| W2 | The Overleaf zip into the main tree (Blocked 215) | the user |
+| W3 | Post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`, Blocked 12); outreach and the PhD list (memory notes, ROADMAP C7 (i)) | the user |
+| W5 | **Pages moved here from STATE 2026-12-17 (its cap):** Overview page (warmup thread): https://claude.ai/artifact/TA1LKXPqxiK8aBTPTYazuJ; The two "repulsive phases" defined (12-11): https://claude.ai/artifact/3g4FFjpQAiZCVrYTCWpKSu; The C5 chain (12-13): https://claude.ai/artifact/SksUL1X24Kk5dADJqbaTtA; Prompt library, length or text (12-13): https://claude.ai/artifact/1wo9GNYkUEPq8mRjiku4eV; C10 U3, undoing the OV turn (12-15): https://claude.ai/artifact/NgMDFwy67HaTc3fr7XzpSs ; C8′, Adam state and the overshoot (12-16, moved from STATE 12-19): https://claude.ai/artifact/3Hfnfc4KfhKyzLB6nURbge; X19g″ and X19h (12-19): https://claude.ai/artifact/5Xq7k6zewBK8ndJfdpbwrM; C8′ (c), early sharpness and batch size (12-19): https://claude.ai/artifact/LYURYBvERpXmMmRb5NL3oJ | Claude |
+
+**Closed** (rows verbatim in `docs/state_log.md` "Moved 2026-12-23: EXTENDED_STATE's closed rows"; \* = its text holds Parked items): W4, W6.
+
+## 5 · Waiting on the user (older open decisions, moved out of `STATE.md` 2026-12-12, verbatim)
+
+*Numbers are stable; full texts of decided items are in `docs/state_log.md`. Items 231–236 are this week's
+and stay in `STATE.md`.*
+
+- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide). *(P-I5 on `L0H3`: (c) none, yours 12-10.)*
+- 5. **Still open:** whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
+- 6. **Still open:** which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
+- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card). *(P-ST1: (a) dropped, yours 12-10.)*
+- 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2); CLAIM-C's scorer: pin or recalibrate.
+- 11, 19. 1d: unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
+- 12. **Still open:** you post the HDBSCAN reports (`docs/upstream/hdbscan_ties.md`).
+- 40. 10.3: dropped from Phase 10, or run after it (F14 keeps both).
+- 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
+- 158, 163–165. §7's second C4 paragraph; training symmetry 163 (b′), (c), (d).
+- 215. **Still yours:** the Overleaf zip into the main tree (`state_log.md`, 2026-12-09 21:55).
+- 220–223, 226: taken; `docs/state_log.md` "Blocked, moved 2026-12-11 05:10".
+
+## 6 · Notes and ideas that are not yet rows
+
+- **Done 2026-12-19: a lint for written times**: `tools/lint_repo.py` rule 14 (`written-commit-time`, tier 0;
+  `LESSONS.md` 1): "committed HH:MM" beside a commit hash must be the commit's minute, "pushed HH:MM" 0–5 min after
+  it. Not covered: "opened" / "read" times, and times with no hash on the line (those stay the written rule's).
+- The ROADMAP's §8 rows are single paragraphs of 1–3 KB each. When an item here is promoted, its row in
+  ROADMAP §8 is the place for the design's history; this file keeps only the one-line version.
+- A cheap check on any "carried to ROADMAP X" pointer in a status file: grep this file for the item. If it is not
+  here, it will be forgotten. (Candidate for `tools/lint_repo.py`: a status file's "Parked … carried to X"
+  line must find X in this file or the ROADMAP.) *Surveyed 2026-12-17: 183 "carried to" pointers in status and handoff
+  files, with free-form targets (a unit, a phase, "the user", a section, "the close-out"); a rule would mostly misfire
+  until pointers take a fixed form (e.g. "carried to EXTENDED_STATE X19a‴"). Not built; the form is a convention choice.*
+- **Done 2026-12-19 (X19h: same window; X19h′: flipping the copying heads reads inside the nulls); noted 12-24.** **The IOI floor and the OV turn share a window** (scan 2026-12-19, `lit-X19p.md` X19g″ addendum): Dahiya and Blondin
+  (arXiv 2610.04119) put 410M's below-chance IOI floor at step 2000, with copying heads leading and the suppressor
+  `L12H12` engaging by 3000; the OV turn's floor is 1000–2000. Whether the repulsive turn and their copying-before-
+  suppression imbalance are one event: untested. Cost: their IOI set on our checkpoints plus C10 U1's E2 per head,
+  ≈ 1 GPU-h. Could change X19's hypothesis list (an H4: the turn as the copy/suppress imbalance's weight-space face).
+- **Done 2026-12-17: a mechanical `require=` check**: `tools/lint_repo.py` rule 12 (`require-text-key`, tier 0; `LESSONS.md` 2).
+- **Done 2026-12-17: a preflight-section check**: `tools/lint_repo.py` rule 13 (`design-preflight`, tier 0; `LESSONS.md` 6):
+  a design saying "frozen" must mention `design_preflight`; the 39 frozen before it without one are listed, and the list only shrinks.
+- **Trainer metadata before completion** (CodeRabbit on #486, `c8ps3[mpqr]_train.py`): a resume at the last step returns
+  done before checking `meta.json`; a per-tensor NaN would drop out of `delta_stats`' extremes. Not fixed: the trainers'
+  hashes are in every run's `meta.json`, so an edit would make the readers refuse the recorded runs; the reader still
+  refuses a bad `meta.json`, and no tensor in the sources has ‖f − o‖ = 0 (checked 2026-12-17). Fix with the next trainer.
+- **C8′ records bound to checkpoint contents** (CodeRabbit on #486, `c8ps3p.py:182`): per-item records name the checkpoint
+  path, not its digest. Not retrofittable to the recorded runs (a digest taken now proves nothing about then). For the
+  next producer: record the step-352 checkpoint's sha256 once per arm and check it on resume and read.
+- **The earlier C8′ readers do not record their input set** ((s3v), (s3f), (s3g), (s3m); (s3p) done 2026-12-17, CodeRabbit on #486: library hash, item
+  keys and sha256, environment; CodeRabbit on #485 round 4 found it in (s3q), fixed there and in (s3r) with
+  `c8ps3q.inputs`). Their S arrays are positional over `c8pn2._items()`, and each per-record check binds the item
+  sha256, so nothing is unidentified in practice. A sweep re-reads each in order, re-pinning every later unit's pin of
+  it ((s3q), (s3r), `c8p_spike`). Bookkeeping, about 15 CPU-min; the user's call whether it is worth the pin churn.
+- Reading the series: the three piles C5 M1 splits a drop into (k = 1, k = 2, k ≥ 3) add to the whole series; the
+  k ≥ 3 pile is structure, not a truncation error (k = 24 is the cut and its remainder is below 5·10⁻⁹).
+- **Why the OV turn (X19; in session 2026-12-15, nothing run).** **H1, subtracting the context:** while attention is
+  diffuse (before ≈ 1000), a head reads roughly its context's average, so an OV near −c·I on its subspace writes "my
+  token minus my context", a prediction-error (whitening) filter against attention's rank collapse. Fits, on record:
+  U3's all-heads flip turns subtraction into addition at every layer (NLL +4–6, the stream moved 4–12× the controls');
+  the floor (1000–2000) sits by the effective-rank peak (2000–4000, `PROJECT.md` §3.8.1); the recovery comes as
+  attention sharpens and copying (positive OV) pays; ALBERT, one layer's weights reused at every depth, is 100 %
+  repulsive (archived Phase 3). Co-location, not tested. **H2, the optimizer's:** Adam, the ramp and weight decay make
+  the turn whatever the loss wants (U2 (d): the flat twins turn less; (s3d)/(s3m): the early excess is momentum-led).
+  **H3, differentiation:** interchangeable heads pass through repulsion while they take roles. X19a–b test H1's
+  predictions, X19f bridges H2, X19d separates the goal from the route. **Undo standard (the user's):** a mechanism
+  is understood when it can be removed *and replaced* by a hand-written equivalent at no cost (X19c); a flip alone
+  only removes, and X5b shows that at 143000 even size-matched random edits break the model.
+
+## 7 · Log of promotions and demotions
+
+| Date | Item | Moved |
+|---|---|---|
+| 2026-12-12 | Blocked 2, 5, 6, 7, 9, 11, 19, 12, 40, 78, 158, 163–165, 215, 220–223, 226 | STATE → §5 |
+| 2026-12-12 | X1 | §1 → STATE "Active" |
+| 2026-12-13 | X1, X2, X3, X3b, X3c, X3d, X3e, X3f, X3h, X3i, X3j, X3k, X3l | done; §1 rows kept as pointers (X1b new); X7 and X8 found stale (closed 2026-11-30) and marked done |
+| 2026-12-14 | X1b | done (C8′ (s3g)); X1c new; X6 re-read |
+| 2026-12-15 | X5, X6 | X5 done (C10 U3; X5b, X5c, X5d new); X6 → STATE "Active" as (s3m) | 
+| 2026-12-15 | X5b, X5d, X6; X5c; X19a–g, X6b, X6c | done (X5b, X5d by X5b; X6 as (s3m)); X5c running as U4; new: the OV turn's "why" (the user's question, evening) and (s3m)'s Parked |
+| 2026-12-16 | X19a, X19b, X19g; X19f; X19a′, X19a″, X19g′ | done (`design-X19.md`); X19f gated, not read (Blocked 240); new from their Parked |
+| 2026-12-17 | X19a′, X19a″, X19g′ | done as thread X19′ (`design-X19p.md`, 4 units); X19a‴, X19g″ added |
+| 2026-12-16 | X6b; X6d | X6b done as C8′ (s3p); X6d new from its Parked |
+| 2026-12-16 | X6d; X6e | X6d done as C8′ (s3q); X6e new from its Parked |
+| 2026-12-16 | X6e | done as C8′ (s3r); its two Parked items left to the user |
+| 2026-12-17 | X20a–e | new (the user's question on OV's antisymmetric part; "test them whenever we're free next"); X20 is in STATE's "Next" after S4′ U3 |

@@ -31,6 +31,8 @@
   - S2 unit 1 (Blocked 86 (a) and (i), the user's: arm b in Schur planes, 3 units): the hook is the model at its base core and every arm's read-back is exact; at 8000, off the grid, both arms move the residual stream further than all 40 of their size-matched random edits, so the frozen displacement guard would leave their cells unread; arm a's random edits alone break most in-context copying; removing rotation in the Schur planes changes about a tenth of each head's map; the shared write space meets the shared read and key spaces from 512; the freeze is Blocked 87 — `trackS_subspace/status-S.md` "S2 unit 1"
   - S2 opened 2026-10-21 (Blocked 86 since decided (a) and (i)): every head's OV edited at once, (a) to its symmetric part and (b) with its rotation removed (recommended: in an orthonormal basis of each invariant plane, since λ → Re λ in the eigenbasis edits a head by 1.6× its size at 512), each against 40 random edits matched in size and in the edited head's norm, and read only beyond the gain change alone; reading the energy break, in-context copying and S1's shared rotation; no theorem predicts "monotone" for (a) — `trackS_subspace/design-S2.md`
 - **Superseded / wrong:**
+  - S2's R1 "the symmetric part never lowers V beyond its controls" is at its edge at step 2000 (12-28 audit: V 29 ties
+    the lowest of the record's 40 draws and is below all of 40 new ones; 1 of 80 as low). The word stands — `trackC_writeup/status-C.md` "The 12-28 audit on one page"
   - S2's G0 checked its hook against the model only at 0 and 8000; at 143000 the hook reproduces the model to 5.15e-4, above G0's 1e-4 (C10 U3, 2026-12-15). S2's base counts there are unchanged. **C10 X5b (12-15 evening) measured the gap: float32 rounding, not wiring** (the float64 hook against the float64 model 1.5e-12; the float32 model itself is 5.0e-4 off float64), so S2's 143000 cells are wired right, with a float32 gap of 4.8e-6 on G — `trackS_subspace/status-S.md` "Corrections received"
 - **Registry:** none, because Track S is tier 1 on an exploration rung (`trackS_subspace/design-S1.md` "Fences")
 - **Depends on:** none
@@ -42,7 +44,7 @@
   - The massive coordinates in the end-state shared spaces (carried to S3), 2603.13314's full text (carried to C2's draft) — `trackS_subspace/status-S.md` "S1 on one page (closed 2026-10-21)"
 - **After Phase 10:**
   - The weighted projectors (singular values as weights), where the rotation null keeps each head's spectrum and differs from Haar *(free, weights only)*
-- **Reviewed:** 2026-12-18 · body `a20d9eb8d0`
+- **Reviewed:** 2026-12-28 · body `d7eb09e996`
 <!-- /phase-card -->
 
 ## Units
@@ -75,6 +77,10 @@
 
 ## Corrections received
 
+- 2026-12-28, Track C's audit (`trackC_writeup/status-C.md` "The 12-28 audit", S2 controls row): R1's "the symmetric
+  part never lowers V beyond its controls" stands on the record's 40 draws, but at step 2000 it is the edge: V 29
+  ties the lowest of them, and is below all of 40 freshly drawn controls (31–42). Pooled, 1 of 80 is as low. No word
+  of S2 changes.
 - 2026-10-22, C2 unit 1: `lit-S2.md`'s gradient-flow row said the energy "decreases" along the
   flow; the texts say non-decreasing (2312.10794 §3.2, 2605.04279 Theorem 11). S2 counted a drop
   as a violation, the non-decreasing convention, so no S2 reading moves. Row corrected in place;

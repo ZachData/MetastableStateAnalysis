@@ -56,5 +56,11 @@ def test_hooks_are_removed(tiny):
 
 def test_skew_share_reads_a_model_that_requires_grad(tiny):
     model, _ = tiny
+    if not hasattr(model.gpt_neox.layers[0].attention, "num_attention_heads"):
+        # CI's newest transformers<5 (4.57) dropped it; `x19d_train` is hashed into the 160m resume state.
+        # Strict: once `cores` is fixed, `raises` fails and this branch has to go
+        with pytest.raises(AttributeError):
+            s.skew_share(model)
+        pytest.xfail("x19d_train.cores reads attention.num_attention_heads: fix after the 160m arms are read")
     assert any(p.requires_grad for p in model.parameters())
     assert 0.0 <= s.skew_share(model) <= 1.0

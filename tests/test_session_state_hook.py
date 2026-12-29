@@ -187,3 +187,28 @@ def test_a_merged_branch_used_again_counts(repos, monkeypatch):
     git(up, "commit", "-qam", "reused"); git(up, "push", "-q", "origin", "merged")
     head, _, body = run(repos).partition("\n\n")
     assert body.strip() == "reused state" and "origin/merged" in head
+
+
+def test_flags_a_state_change_the_printed_one_lacks(repos, monkeypatch):
+    up = repos.parent / "up"
+    monkeypatch.setenv("GIT_COMMITTER_DATE", "2090-01-01T00:00:00")   # newer than main's, however fast the box
+    for name in ("fork_a", "fork_b"):
+        git(up, "switch", "-qc", name, "main")
+        (up / "STATE.md").write_text(f"{name} state\n")
+        git(up, "commit", "-qam", name); git(up, "push", "-q", "origin", name)
+    out = run(repos)
+    flagged = [l for l in out.splitlines() if "DIVERGED STATE" in l]
+    assert len(flagged) == 1                    # the one not printed; "pr" is older than main's and is not a candidate
+    lost = "fork_a" if "fork_b state" in out else "fork_b"
+    assert f"origin/{lost} changed STATE.md" in flagged[0]
+
+
+def test_a_branch_built_on_the_other_is_not_flagged(repos, monkeypatch):
+    up = repos.parent / "up"
+    for name, start, year in (("first", "main", 2090), ("second", "first", 2091)):
+        monkeypatch.setenv("GIT_COMMITTER_DATE", f"{year}-01-01T00:00:00")
+        git(up, "switch", "-qc", name, start)
+        (up / "STATE.md").write_text(f"{name} state\n")
+        git(up, "commit", "-qam", name); git(up, "push", "-q", "origin", name)
+    out = run(repos)
+    assert "second state" in out and "DIVERGED" not in out

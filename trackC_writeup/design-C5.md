@@ -148,6 +148,17 @@ trained population, off the grid at 7000, reads aligned at 0.95 with a median k�
 unit 1's coordinates are between their 19–35× at 4000 and 50–88× at 8000, so that says nothing
 about 128–1000.)
 
+## Unit 2's parked falls at 2000–8000 (added 2026-12-27, before they were read; the user's 15:25 "cheap parked reads")
+
+A read of unit 2's records, no forward pass, outside C5's closed budget. **Same rule, new steps:** `family` on steps
+2000, 4000 and 8000; per seed and step the fraction of transitions at f_rot ≤ 0.05 (the same 100 rotations per seed),
+"aligned" at ≥ ½, the tally of seeds 1–9 at ≥ 7 as Q2's, per step and pooled over the three. Seed 0 beside. A seed and
+step with fewer than 5 transitions is **unread**, and a step with fewer than 7 read seeds gets no tally. **Gate:** unit
+2's own (turned null 0.033, plant 0.97 at step 7000); not re-run. **Lean, stated before any output:** aligned at 4000
+and 8000 (the level is below a random basis's there, and the gate's step 7000 read 0.95), and not at 2000. Tier 1,
+post hoc: these steps were seen as a gap in unit 2's result. Script `trackC_writeup/c5_mean_late.py`, record
+`data/trackC/c5/2026-12-27-u2b/reading.json`.
+
 ## Decisions (each yours; recommendation first)
 
 | # | decision | options | recommendation |

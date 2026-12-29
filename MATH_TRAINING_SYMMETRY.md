@@ -1539,3 +1539,102 @@ condition has δ at onset ≤ 0.0004.
 saddle's escape are not rescaled by this manipulation. A toy with no MLP, no LayerNorm and no decay.
 
 **Re-run:** `python -m tools.ts_q9_qk run` (resumes per run) then `… read`; tests `tests/test_ts_q9_qk.py`.
+
+## 20. The init's energy, and whether training "moves to a subspace" (design, 2026-12-27; written and pushed before any output)
+
+The user's question: is the init a bad region of weight space that training must leave, and can the movement be
+derived? Tier 1, nothing registered, no checkpoint read. **Exit condition:** §20's four predictions read, the
+closed forms checked, what is not derivable stated. **Budget: one unit.**
+
+**Recursion (derived before running).** At step 0 every layer's weights are fresh and zero-mean and all biases are 0,
+so as d → ∞ the stream's Gram matrix G (tokens × tokens) obeys, with C = G normalised to unit diagonal, L layers:
+
+- G₀[i,j] = (2/5) · 1[token i = token j]
+- G_{l+1} = G_l + (8d / 5L²) · mean_heads A C_l Aᵀ + (16d / L²) · k(C_l)
+- A = causal softmax of (2/5) R Ξ Rᵀ, R Rᵀ = C_l, Ξ i.i.d. standard normal (rotary ignored here)
+- k(c) = E[gelu(u) gelu(v)], (u, v) normal with variance 2/5 and correlation c
+
+**Inputs.** 64 tokens, `pythia-410m`'s shape (d 1024, 24 layers, 16 heads) and `pythia-70m`'s (512, 6, 8); two
+token sequences: all distinct, and 16 ids repeated. Finite-width arm: a NumPy GPT-NeoX forward (LayerNorm, rotary on
+25 % of each head, parallel residual), 10 draws. Energy E_β on L2-normalised states, β 1 and 5, after each of the L
+blocks (no final LayerNorm), the repo's frame for Phase 1.
+
+| # | Prediction | Fails if |
+|---|---|---|
+| P1 | the recursion gives the finite-width mean off-diagonal cosine at every layer, 410m shape | any layer differs by > 0.03 (mean of 10 draws) |
+| P2 | all distinct tokens: raw E_β is non-decreasing across every layer at step 0, β 1 and 5 | any fall in the recursion, or in more than 1 of 10 draws |
+| P3 | repeated tokens start at cosine 1 and part at block 1 (attention sees position, the MLP does not) | mean same-id cosine after block 1 ≥ 0.999 |
+| P4 | with the token mean removed and the rows renormalised, E_β does fall at some layers at step 0 | no fall in any draw |
+
+### 20.1 What the first run showed (2026-12-27; one run of `python -m tools.init_energy`, CPU ≈ 2 min; unreviewed)
+
+Input: synthetic token ids (§20's two sequences), seeds as in the script, no checkpoint.
+
+**Compared with HF `GPTNeoXForCausalLM`, same weights, the same day** (`tests/test_init_energy_smoke.py`; X1 of the plan).
+The first script had no LayerNorm ε. Pythia's is 1e-5, 2.6 % of the 410m embedding variance 2/(5d), and the cosines
+differed by up to 2.8e-3. With ε added the states agree to 1.3e-7 (the `erf` approximation). The table below is the
+re-run with ε; one cell moved (P2's β 5 count, 6 → 5) and no verdict did.
+
+| # | Verdict | Reading |
+|---|---|---|
+| P1 | holds | largest recursion − finite-width gap in the mean cosine: 0.014 (410m distinct), 0.012 (410m repeated), 0.006 (70m) |
+| P2 | **fails on 410m** | the recursion never falls, but finite width does: 5 (β 1) and 5 (β 5) of 10 draws, at layers 12–22; 70m: 0 of 10 |
+| P3 | holds | same-id cosine 1.000 → 0.986 after block 1 → 0.961 after block 24 |
+| P4 | holds on 410m, **not on 70m distinct** | 410m distinct: 3–4 of 10 draws fall; 70m distinct: none; with repeated ids at β 5 every layer falls, on both |
+
+The mean cosine of distinct tokens goes from 0 to 0.13 after one block and 0.56 after 24 (410m): the init itself
+pulls tokens together. Sizes of the falls were not recorded. How this continues is planned in
+`docs/PLAN_INIT_TRANSPORT.md`.
+
+## 21. Does OV's initial imbalance survive as a direction? (design, 2026-12-27; written and pushed before any output)
+
+§13.1 Parked 2, under the user's pick "cheap parked reads" (15:25; frozen by Claude, delegated, this session). Tier 1,
+unregistered, weights only, CPU. **Exit:** the statistics below at every step of both models. **Budget:** under an hour,
+part of one unit. **Preflight:** argued, not run: no rule here licenses a claim; the planted checks are below.
+
+Ψ₀'s size is mostly a multiple of the identity (V starts `small_init`, O starts `wang_init`, so Ψ₀ ≈ a·I + noise),
+and a split along the whole of Ψ₀ would mostly read the trace. So the two parts are read apart. With
+Π X = X − (tr X / k) I and keep = e^{−2λτ₁} (what exact flow leaves of both), per head, for OV (Ψ = V Vᵀ − Oᵀ O) and
+QK's non-rotary rows:
+
+| statistic | definition | exact flow |
+|---|---|---|
+| identity survival c_I | tr Ψ_t / (keep · tr Ψ₀) | 1 |
+| fingerprint survival c_f | ⟨ΠΨ_t, ΠΨ₀⟩ / (keep · ‖ΠΨ₀‖²) | 1 |
+| fingerprint cosine | cos(ΠΨ_t, ΠΨ₀) | 1 |
+| chance cosine (the null) | cos(ΠΨ_t, ΠΨ₀ of the next head in the same layer) | — |
+
+**Read:** medians over heads by step, both models. **Words, fixed now** (at 143000): the fingerprint is **kept** if its
+median cosine exceeds the 97.5th percentile of the chance cosines, is at least 0.5, and c_f is within [0.5, 2]; **outweighed** if the
+cosine exceeds that percentile but falls under 0.5 while c_f stays within [0.5, 2] (the old part is there, under a
+larger new one); **eroded** if c_f < 0.5; otherwise **other**, with the numbers. c_f means little where keep is
+tiny (70m at 143000: 4 × 10⁻⁷, the square of §9.2's 6 × 10⁻⁴), so where keep < 0.05 only the cosine is read, as **kept** / **gone**.
+**Planted checks (refuse):** on synthetic factors, Ψ_t = keep·Ψ₀ gives c_I = c_f = cos = 1; adding a traceless
+symmetric noise ten times Ψ₀'s fingerprint leaves c_f within 1 ± 0.5 and the cosine under 0.3; replacing Ψ₀'s
+fingerprint by another's gives |c_f| < 0.3.
+
+Producer `tools/ts_psi0.py` (record `data/ts/x16/psi0.json`), tests `tests/test_ts_psi0.py`.
+
+### 21.1 What it found (2026-12-27; one run, planted checks passed; unreviewed)
+
+Record `data/ts/x16/psi0.json` (`0cd112e5c783`, code `d3056d59086f`; re-run after PR #496's review, same values), CPU, under a minute. Fingerprint cosine with the head's own
+initial Ψ₀, median over heads:
+
+| step | 1000 | 2000 | 4000 | 8000 | 16000 | 32000 | 143000 |
+|---|---|---|---|---|---|---|---|
+| 410m OV | 0.99 | 0.94 | 0.76 | 0.36 | 0.12 | 0.03 | 0.01 |
+| 410m QK | 0.99 | 0.87 | 0.56 | 0.23 | 0.06 | 0.00 | -0.01 |
+| 70m OV | 0.96 | 0.64 | 0.21 | 0.04 | 0.01 | 0.00 | -0.00 |
+| 70m QK | 0.91 | 0.48 | 0.17 | 0.03 | 0.00 | 0.00 | -0.00 |
+
+- **The words (at 143000): "gone", OV and QK, both models.** The chance cosines' 97.5th percentile is 0.03–0.07 at
+  every step. Exact flow with decay shrinks Ψ₀ but keeps its direction (cosine 1), so this is not decay: the drift has
+  replaced it.
+- **It is intact through the energy break** (cosine ≥ 0.98 at 512) **and mostly still there at 1000** (≥ 0.91), then
+  lost gradually: at 2000 it is 0.48–0.94, and it passes 0.5 between 4000 and 7000 on 410m; on 70m between 2000 and
+  4000 for OV (0.64 at 2000) and between 1000 and 2000 for QK (0.48 at 2000).
+- **Identity part (OV).** c_I crosses zero between 19000 and 32000 on 410m (between 4000 and 8000 on 70m): Oᵀ O's trace
+  overtakes V Vᵀ's, the reverse of the init. c_I is not read for QK: Q and K start with equal variance, so tr Ψ₀ is
+  sampling noise and the ratio divides by it.
+- **Not established:** why it is replaced (which of Adam's parts, §13.1's same gap), or that losing it matters to any
+  function. One seed a model.

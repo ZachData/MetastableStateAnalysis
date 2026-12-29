@@ -4,7 +4,7 @@
 A digest of `STATE.md` is printed at session start (hook in `.claude/settings.json`). It is the only
 file to read before starting; it says what is true now and what starts within about a week. `docs/EXTENDED_STATE.md`
 is the uncapped queue behind it (the user's, 2026-12-12): promote an item into STATE when it will start within a week,
-move what stops being this week's out of STATE into it verbatim, add a closed unit's Parked items to it; open it when choosing what is next. `docs/ROADMAP.md` is the plan. Open anything else only when the task needs it. `LESSONS.md` explains why each rule exists.
+move what stops being this week's out of STATE into it (finished text to `docs/state_log.md`), add a closed unit's Parked items to it and delete the rows it closes (open work only; keep STATE mostly empty, the user's, 2026-12-29); open it when choosing what is next. `docs/ROADMAP.md` is the plan. Open anything else only when the task needs it. `LESSONS.md` explains why each rule exists.
 
 ## Start (every session, before any work)
 
@@ -52,7 +52,7 @@ move what stops being this week's out of STATE into it verbatim, add a closed un
   or *dropped (why)*, every Blocked item decided or given a home.
 - **Calibration gate.** Before a rule freezes, run the full pipeline on a planted null and a planted
   effect over the real design points; quote effect sizes against a positive control where one exists.
-  Before a design freezes it cites its `python -m tools.design_preflight` report's sha256 (ROADMAP §5); a refusal is fixed or argued.
+  A design cites its `python -m tools.design_preflight` report's sha256 before it freezes (ROADMAP §5; a refusal is fixed or argued), and a "Tried before the freeze:" line.
 - **Name the family.** The cells and the statistic that count are fixed before
   any output; leans are not readings. 410m and 70m are exploration rungs; a
   confirmatory claim names its rung or held-out set when it is registered.
@@ -68,7 +68,7 @@ Do these without being asked, in this order, in the same commit as the work:
    unit corrects an *earlier* phase (a result, a definition, a citation),
    also add one line under that phase's `## Corrections received`: date,
    what changed, pointer. That line stales the earlier phase's card and every
-   card that reads it (`docs/phase_card.md`).
+   card that reads it (`docs/phase_card.md`). A result page says `**Queue:** closes <ids>` or `closes nothing` (lint).
 3. **The active thread's handoff**, if it has one (Track C has none; use `trackC_writeup/status-C.md`):
    stage state, Parked items.
 4. **`LESSONS.md`**: if anything went wrong (a stale doc, a silent failure, a wrong assumption, a wasted run), add the instance

@@ -30,12 +30,15 @@ fi
 if [ "$have_main" = 1 ]; then
   best=$(git log -1 --format=%ct origin/main -- STATE.md 2>/dev/null); best=${best:-0}
   newest=""
+  base=$best
+  cands=""   # branch:commit of every unmerged STATE change newer than main's
   for b in $(git branch -r --no-merged origin/main --format='%(refname:short)' 2>/dev/null); do
     name=${b#origin/}
     [ "$name" = "HEAD" ] && continue
     merged=$(git log origin/main --merges -1 --format=%ct --grep="from [^ ]*/$name\$" 2>/dev/null)
     t=$(git log -1 --format=%ct "origin/main..$b" -- STATE.md 2>/dev/null)
     [ -n "$merged" ] && [ "${t:-0}" -le "$merged" ] && continue
+    [ -n "$t" ] && [ "$t" -gt "$base" ] && cands="$cands $b:$(git log -1 --format=%H "origin/main..$b" -- STATE.md)"
     if [ -n "$t" ] && [ "$t" -gt "$best" ] && git cat-file -e "$b:STATE.md" 2>/dev/null; then best=$t; newest=$b; fi
   done
   if [ -n "$newest" ]; then
@@ -49,6 +52,11 @@ pre() {
 echo "[session_state] STATE.md below is from $src; $fetched. It is the whole file when that fits under 10,000 characters, else a digest (Now, open Blocked items, Open PRs); its last line says which, and what a digest cut or left out."
 echo "[session_state] If this output was cut to a preview, read the saved full output, NOT ./STATE.md (it may lag)."
 if [ "$have_main" = 1 ]; then
+  # newest by commit time is not newest by content once two branches fork (LESSONS 1, 2026-12-29)
+  for c in $cands; do
+    git merge-base --is-ancestor "${c##*:}" "${newest:-origin/main}" 2>/dev/null ||
+      echo "[session_state] DIVERGED STATE: ${c%:*} changed STATE.md and the one below lacks it; read both: git diff ${newest:-origin/main} ${c%:*} -- STATE.md"
+  done
   behind=$(git rev-list --count HEAD..origin/main 2>/dev/null)
   if [ -n "$behind" ] && [ "$behind" != "0" ]; then
     echo "[session_state] this tree ($(git branch --show-current 2>/dev/null) $(git rev-parse --short HEAD)) is $behind commits behind origin/main; its files are not what is printed."
