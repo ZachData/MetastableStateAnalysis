@@ -242,6 +242,19 @@ except the failure above. §1's η̂ is 70m's.
 - **What it is:** exploratory, after a known failure and its cause. It does not replace seed 0's verdict. Seed 0
   re-read with the corrected predictions is post hoc and printed as that.
 
+**Calibration at 410m's rate** (written 12:49, before either seed was read; sims
+`early_steps_sim run --size 410m --seed {0,1} --batch 16 --steps 8 --save`, records `cal2_*.json`; R3's constants
+0.94, 0.96 from seeds 0 and 1: 0.937/0.955 and 0.934/0.958):
+
+| case (verdicts at step 8) | R1 | R2 | R3 | R4 | R5 | R5f | R5's ratio |
+|---|---|---|---|---|---|---|---|
+| simulated seed 0 | pass | pass | cannot discriminate | pass | pass | pass | 0.160 |
+| simulated seed 1 | pass | pass | cannot discriminate | pass | pass | not testable | 0.186 |
+| planted: untrained | fail | fail | cannot discriminate | fail | pass | not testable | 0 |
+| planted: step 0 from the other seed | fail | fail | cannot discriminate | fail | fail | not testable | 1.051 |
+
+At this rate R1, R2 and R4 also fail the wrong starting network (they did not at 10⁻³).
+
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. §2–§10's run records were scratch files and are not committed. The
