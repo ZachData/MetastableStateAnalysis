@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-29 11:36 (cut to what is live; the queue is `docs/EXTENDED_STATE.md`). **Overwrite this line.**
+**Last updated:** 2026-12-29 13:12 (eight-hour run beside the 160m chain; the queue is `docs/EXTENDED_STATE.md`). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -9,18 +9,19 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 | | |
 |---|---|
-| Running | **X19d at 160m** (holds the GPU), from 12-29 11:21: `Pi` from ≈ step 868 of 2000, then `PiR` (≈ 64 s an update: ≈ 20 h, then ≈ 36 h). **Before a driver change or reboot:** `kill -- -$(cat data/trackC/x19d/m160_run/launcher.pid)`; after, `bash data/trackC/x19d/m160_run/resume.sh` (loses ≤ 25 updates) |
-| Next, Claude | Make the early-steps released-weight test ready (`EXTENDED_STATE` X22-test; CPU). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
+| Running | **X19d at 160m** (holds the GPU), from 12-29 11:21: `Pi` from ≈ step 868 of 2000, then `PiR` (≈ 66 s an update: ≈ 21 h, then ≈ 37 h). **Before a driver change or reboot:** `kill -- -$(cat data/trackC/x19d/m160_run/launcher.pid)`; after, `bash data/trackC/x19d/m160_run/resume.sh` (loses ≤ 25 updates) |
+| Running (CPU, detached) | the near-duplicate scan (`data/library/l3_run/`, then `data/library/l3/2026-12-29/reading.json`); the toy's two leftovers (`data/trackC/x19t/t3_run/`, `trackC_writeup/design-X19t3.md`) |
+| Next, Claude | read both; then the status pages and queue rows (`docs/state_log.md`, the eight-hour picks). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user
 
-- Merge #496.
-- The paper's §6: "(a) lower than its controls at none of five steps" rests on the control draw at step 2000 (`status-C.md` "The 12-28 audit").
-- Older decisions and what to open next: `docs/EXTENDED_STATE.md` (§5 and §1–§3).
+- Older decisions, nine of them, and the paper's §6 sentence (three wordings): `docs/decisions_2026-12-29.md`.
+- Stage C of init/transport: `docs/stageC_draft.md` (recommends closing it without training).
+- What to open next: `docs/EXTENDED_STATE.md` §1–§3.
 
 ## Open PRs and branches
 
-**One PR: #496** (`claude/x19t-1227`, pushed from the local branch `claude/x19d-1223`). Nightly smoke is red on `main`; the same smoke passes on #496.
+**One PR: from `claude/x22-test`** (the early-steps released test and the eight-hour run). #496 is merged. Nightly smoke was red on `main` before that merge.
 
 ## Where things stand
 
