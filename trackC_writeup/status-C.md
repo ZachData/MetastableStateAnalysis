@@ -175,7 +175,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `d96e473676`
+- **Reviewed:** 2026-12-29 · body `48d16c50a6`
 <!-- /phase-card -->
 
 ## Units
@@ -1052,7 +1052,11 @@ page's "the attractive part does not").
 **The closed-form claims:** all 77 scripts in `tools/math_checks/` pass (two only when run as modules,
 `python -m tools.math_checks.<name>`, as their headers say or their imports need).
 
-**Not audited:** the early weight movement (needs retraining), the flips at steps 4000 and 143000 and the all-heads
+**Added 2026-12-29 (`audit1229_u4.py`, records `data/trackC/audit1229/`):** C10 U4's edited arms at steps 4000 and
+143000, the same forward and flip: **all 96 arms' copying gain reproduces** (largest gap 4 × 10⁻⁵ nats). Arms only: the
+recorded specific / not-specific labels there rest on mostly damage-matched controls, which were not rebuilt.
+
+**Not audited:** the early weight movement (needs retraining), those steps' controls and the all-heads
 flip, the rest of the cluster row, and anything the page's rows rest on beyond the numbers above (their
 designs and words).
 
