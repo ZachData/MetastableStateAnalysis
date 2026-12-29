@@ -19,7 +19,7 @@ sentence.** Update this table when an instance is added.
 
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
-| A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23) | |
+| A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
 | A closed unit's row reads as open (only its head was read) | 1 | ✅ lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27) | status rows; queue rows with no Blocked number; a `Qn` outside "Still open" |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
@@ -40,6 +40,14 @@ sentence.** Update this table when an instance is added.
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- 2026-12-29: **the hook printed a STATE that was 8 hours behind.** It takes the unmerged branch whose last STATE.md
+  commit is newest. A cloud session forked from #496 at 09:05 and added one line to STATE in the evening; #496 rewrote
+  STATE at 14:58 and was passed over. Both forks also held commits the other lacked. Now code: the hook prints
+  `DIVERGED STATE` for every unmerged STATE change the printed one does not contain
+  (`tests/test_session_state_hook.py`).
+- 2026-12-29: **STATE said the 160m chain was running and to keep it running, after you had stopped it.** The stop
+  (12-28 ≈ 21:40) went into a memory note and not into STATE or a commit. A process check at session start caught it
+  before anything was restarted. Rule: **stopping a run is a unit: STATE says so in the same turn.**
 - 2026-12-27: **two options offered to the user were already done, and both were picked.** "Training-symmetry
   leftovers: Q11 and the rank half of Q9" (the rank half is §16.2, 12-24) and "C10 residuals" (closed 12-20 as
   C10 U2r; its EXTENDED_STATE row still read open). The rule of 12-24 ("grep the status file's headings before an
@@ -720,6 +728,10 @@ done (a warning lint is proposed in `docs/PHASE_REVIEW.md`); 📋 protocol in `C
 well-formed but empty/zero result. It looks exactly like a real result.
 
 **Instances.**
+- 2026-12-28: **one token stood for all of them.** The early-steps theory took each state's norm from token 0,
+  which attends only to itself and is the largest (the mean was 0.63–0.73 of it). No error, plausible numbers; found
+  only when a shift norm missed by 2.5 × and the initial network was measured term by term. In the same unit a
+  diagnostic run beside a 410m-size training run killed it for memory (`docs/EARLY_STEPS.md` §5).
 - 2026-12-28: **a fallback turned a failed test into a pass.** `cone_collapse` re-runs in full dimension any layer
   that reads split under 64 PCs; with n ≤ d the full test cannot fail, so 54 layer-states of 410m's embedding at
   steps 0–512 were counted as "cone collapse" for four months, and `status-1b.md` said the pilot "tested the top 64
@@ -1604,6 +1616,10 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
 ## 5. Nobody watches CI, and nothing stops a red merge
 
+- 2026-12-28, -29: **the nightly smoke was red two nights on a version the box never runs.** CI installed
+  `transformers` 4.57.6 (the newest under `<5`); the numbers are produced on 4.44.2, and `x19d_train.cores` reads an
+  attribute 4.57.6 dropped. The test passed on the box. Pinned `<4.45` in `requirements/heavy.txt` and
+  `pyproject.toml`; the file itself is hashed into the 160m resume state and was left alone.
 - 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
 with CI red. Nightly smoke failed 2026-09-19 → 22 unnoticed.
@@ -3550,6 +3566,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-28/29 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
+  rival, then a "correction" from a counterfactual built wrong.** "Without the tokens rearranging" came from the
+  mean-removed energy, which sits at its floor and could not show it. The first test of "the mean alone" swapped the
+  mean on a state **after** the final LayerNorm, made one false fall per prompt, and was written up as the mean not
+  removing the falls, with a prediction "passing" on it. Seen only when the page drew which block fell. Rule: **apply
+  X alone, at the point where X enters the computation, and read where the counted events are, not only their count.**
 - 2026-12-27 (X19d's substitute reader, #495): its G4 says a bar-blind q gets no label; the reader withheld the
   main label and still printed the edit-alone words for it. `/code-review`, `/challenge-pr`, my check of the
   numbers and CodeRabbit's first pass read past it; CodeRabbit's second pass found it, before any arm was read,

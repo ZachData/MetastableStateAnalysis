@@ -165,3 +165,5 @@ checkpoints and PolyPythias seeds in `HF_HOME`; the Phase 1/2 sweep records; a f
 | G2 (12-28) | permutation invariance checked; per-basis spectra as the description (same page) |
 | X4, X5 (12-28) | X4 "mixed" (its control was badly built); X5 "the rank-one and bias part" removes the step-8 falls; post hoc, the output matrices' rank-one changes alone do (`status-C.md` "X22 stage B") |
 | X8 (12-28) | "mixed": seeds move stable ranks in a common direction more than norms. **The reading against fired:** 0 of 172 numbers is tighter across trained seeds than across inits (same page) |
+
+Next, theory only (steps 0–8): `docs/BRIEF_EARLY_STEPS.md`.

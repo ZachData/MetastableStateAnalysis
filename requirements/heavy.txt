@@ -17,7 +17,9 @@ torch>=2.0
 # tier is the only tier that sees it, because every rope test builds a fake
 # config using the pre-5 attribute names.
 # Lift this bound only together with a core/rope.py that reads rope_parameters.
-transformers>=4.35,<5
+# <4.45 (2026-12-29): 4.57.6, CI's pick under <5, has no GPTNeoXAttention.num_attention_heads, which
+# `trackC_writeup/x19d_train.cores` reads; the numbers are produced on 4.44.2.
+transformers>=4.35,<4.45
 matplotlib>=3.7
 scikit-learn>=1.3
 # Load-bearing, not optional colour. CLAIM-C's registered metric set takes two

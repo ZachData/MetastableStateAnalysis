@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-28 14:58 (12-28's CPU units done, audit 17 rows; one sentence of the paper is draw-dependent, yours; 160m `Pi` running). **Overwrite this line.**
+**Last updated:** 2026-12-29 10:50 (160m chain stopped on your word 12-28; early steps in #496). **Overwrite this line.**
 
 ## What this is
 
@@ -20,10 +20,10 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 | | |
 |---|---|
-| Running | **X19d at 160m** (`design-X19d.md` "The 160m run"): resumed 12-28 05:16 on your "keep it running" (`bash data/trackC/x19d/m160_run/resume.sh` restarts it). `A0` done; `Pi` ≈ 66 s an update, ends about 12-29 evening; then `PiR` ≈ 1.5 days. |
+| Running | **Nothing.** You said "stop all computations" (12-28 ≈ 21:40). **X19d at 160m**: `A0` done, `Pi` stopped, resumable at step 868 of 2000. **Restart only on your word:** `bash data/trackC/x19d/m160_run/resume.sh` (≈ 64 s an update in the last log: `Pi` ≈ 20 h more, then `PiR` ≈ 36 h) |
 | Done 12-28 | Your four CPU picks (`state_log.md` "Decided 2026-12-28 05:23"), tier 1. **X22 stages A and B closed** (`status-C.md` "X22 closed"): the released inits' falls are compatible with the init law (whose rate is a finite-width effect); the step-8 removal of falls is in the output matrices' rank-one changes (last step post hoc); trained seeds end no closer to each other than inits on any weight invariant (X8, "mixed"). **X19t′** (`status-C.md` "X19t′ on one page"): on real text the toy's turned last layer costs less to remove than earlier heads; it also turns where attention ends up useless; without word order an informative bag prevents the bulk turn. **X13 (d) Parked:** F and A0 show no later run. **Audit** (`status-C.md` "The 12-28 audit"): seventeen stated results rebuilt or recounted by separate code, X22's three among them; all agree but one count (C10 U4's mirror at 1000, 4 layers against 2: draw noise), and X22 stage A's "as the law" is not re-tested (my comparison was too weak to see 1.1×). **The paper's §6 "(a) lower than its controls at none of five steps" depends on the control draw at 2000** (a tie in the record, "lower" on 40 new draws, 1 of 80 as low; wording yours); two overstatements found (the findings page's "the attractive part does not"; phase 1b's "every layer in one half-space" counted a fallback that cannot fail at layer 0, steps 0–512) |
 | Before | 12-27 (X19t, X22 step 0, substitute readouts, X16, X13w): `status-C.md` pages and `state_log.md` "STATE rows moved 2026-12-28" |
-| Next | Check the arms daily (`m160_run/exit.log`). When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read` (CPU, minutes); write the 160m page. **Yours:** the paper's §6 sentence (`status-C.md` audit, the S2 controls row); X7 (training) and stage C of X22; what is next (`docs/EXTENDED_STATE.md`) |
+| Next | **Yours:** whether the 160m chain restarts; the paper's §6 sentence (`status-C.md` audit, the S2 controls row); X7 (training) and stage C of X22; what is next (`docs/EXTENDED_STATE.md`). When the chain's `read` has ended: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read` (CPU, minutes); write the 160m page |
 | Paused / closed | 1d paused; 1e, Phase 10, Tracks N, T, S closed (`docs/state_log.md`) |
 
 ## Blocked on the user
@@ -36,10 +36,11 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Open PRs and branches
 
-**One PR: #496** (`claude/x19t-1227`, pushed from the local branch `claude/x19d-1223`). #495 merged 12-27. **Pull or switch only after the 160m chain ends** (the run imports from this tree). Nothing is stranded on an unmerged branch (checked 12-27: `s3f-1212`, `s4u2-1210`, `x3g-design-proposed` are superseded on main). Deletable branches (yours): `state_log.md` "Consolidation 2026-12-27". `./scripts/status.sh` prints CI, smoke and PRs.
+**One PR: #496** (`claude/x19t-1227`, pushed from the local branch `claude/x19d-1223`). #495 merged 12-27. It now holds the cloud session's early-steps commits (merged 12-29). Nothing is stranded on an unmerged branch (checked 12-27: `s3f-1212`, `s4u2-1210`, `x3g-design-proposed` are superseded on main). Deletable branches (yours): `state_log.md` "Consolidation 2026-12-27". `./scripts/status.sh` prints CI, smoke and PRs.
 
 ## Where things stand (one line each)
 
+- Early training steps (12-28, cloud, tier 1, simulation only): `docs/EARLY_STEPS.md`. Yours: its released-weight test (R1–R5), planned after the 160m chain.
 - Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
 - What the project has established, one page (12-28): https://claude.ai/artifact/LKAUFY9veHpAu3NAL3QPwb
 - 12-28's CPU units (X19t′, X22, the audit), one page: https://claude.ai/artifact/1qkA3ugLFSYzARNPcMZqoH
@@ -59,9 +60,9 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 ## Hazards (history: `LESSONS.md`)
 
-- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches. **Until the substitute readouts are read on the arms**, nor `x19d_subst.py` or the files in its `DEPENDS`.
+- **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches while it runs. **Until the substitute readouts are read on the arms**, nor `x19d_subst.py` or the files in its `DEPENDS`.
 - `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
-- The hook prints the newest STATE, unmerged branches included (12-23). Start long runs with `scripts/launch.sh`.
+- The hook prints the newest STATE, unmerged branches included (12-23), and says `DIVERGED STATE` when another branch's STATE change is not in it (12-29). Start long runs with `scripts/launch.sh`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
 - PRs target `main`; confirm a merge with `git merge-base --is-ancestor <tip> origin/main`; after merging main into a branch run `python scripts/merge_drops.py`; resolve conflicts locally, never in GitHub's editor.
