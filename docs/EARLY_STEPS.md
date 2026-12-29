@@ -255,6 +255,21 @@ except the failure above. §1's η̂ is 70m's.
 
 At this rate R1, R2 and R4 also fail the wrong starting network (they did not at 10⁻³).
 
+### Second run at 410m's rate, 2026-12-29 (exploratory; rules above)
+
+Records `released2_s{1,3}.json` and `released2_s0_posthoc.json`. Verdicts at step 8.
+
+| seed | R1 shift / τD (L/2, L−1; steps 4 and 8) | R2 cos, predicted 0.528 | R3 (scale, cos) | R4 (pass ≤ 0.5) | R5 (pass ≤ 0.5) | R5f falls: step 0 → 8, mean only |
+|---|---|---|---|---|---|---|
+| 1 (primary) | 0.88, 0.86; 0.91, 0.94 pass | 0.521 pass | cannot discriminate (0.941, 0.947) | 0.44 pass | 0.17 pass | 2 → 0, 0 pass |
+| 3 | 0.84, 0.83; 0.88, 0.91 pass | 0.535 pass | cannot discriminate (0.952, 0.949) | **0.66 fail** | 0.21 pass | 6 → 0, 1 pass |
+| 0, post hoc (seen) | 0.87, 0.86; 0.90, 0.93 pass | 0.529 pass | cannot discriminate (0.932, 0.947) | 0.41 pass | 0.21 pass | not testable |
+
+**Read:** with the right rate the mean's shift (R1) and its direction (R2) hold on both unscored seeds, and the initial
+token parts carry the trained per-block energies far better than a drawn network's (R5). The per-block forecast (R4)
+holds on one seed and not the other. On the drawn token parts the fall count is also 0 at step 8, so R5f says the
+mean's change removes the falls whatever token parts it sits on. Seed 0's failure stands as the registered run.
+
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. §2–§10's run records were scratch files and are not committed. The
