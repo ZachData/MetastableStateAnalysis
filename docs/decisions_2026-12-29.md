@@ -105,3 +105,22 @@ uniform-location null. Nothing shows that "training adds nothing" implies that n
   that follows it in the paper reports which readings held. Copying into Overleaf is yours.
 - **Training symmetry (b′), (c), (d):** leave them in ROADMAP's "Training symmetry" row, unscheduled; close the
   row here.
+
+## Paper §6: the sentence that rests on one control draw
+
+The sentence now (`trackC_writeup/paper/main.tex`, "Neither edit undoes the break"): *"Under (a) V is lower than its
+controls at none of the five labelled steps and higher at 512 and 143 000; under (b) it is as its controls at every
+step."*
+
+What the records show at step 2000 (`data/trackC/audit1228/s2ctl.json`): unedited V = 61; symmetrised V = 29; the
+40 controls fixed before the reading span 29–42 (the edit ties the lowest, so "as its controls"); 40 drawn later by
+the audit span 31–42 (the edit is below all of them). Of 80, one is as low. The headline stands either way: 29 is
+far from the 0 the model had before the break.
+
+| | replacement | what it costs |
+|---|---|---|
+| **A (recommended)** | *"Under (a) V is higher than its controls at 512 and 143 000, and by the rule fixed in advance lower than them at none of the five labelled steps. Step 2000 is the edge of that: the edit takes V from 61 to 29, equal to the lowest of its 40 controls and below all of a second 40 drawn afterwards (31--42). Under (b) V is as its controls at every step."* | two sentences; a reader sees how close it was |
+| B | *"Under (a) V is higher than its controls at 512 and 143 000. At 2000 the edit (V = 29, unedited 61) is at the bottom of random edits of its size, with 1 of 80 as low; at the other labelled steps it is inside or above them. Under (b) V is as its controls at every step."* | drops the registered wording for a pooled count nobody fixed in advance |
+| C | leave the sentence, add a footnote with A's second sentence | the body still reads more firmly than the data |
+
+Figure 3 plots the first 40 only; its caption needs no change under A or C. I have not edited the paper.
