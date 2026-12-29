@@ -308,7 +308,7 @@ orthogonal to m, and κ = |m| / σ. Then every pair has cosine ρ = κ²/(1 + κ
 **E₁ = ½ [ (1 − 1/N) e^ρ + e/N ]**  (proved under those assumptions)
 
 With σ the root-mean-square |z_t| of the measured states this matches the trained E₁, averaged over the seven
-prompts, to 3 × 10⁻³ at every state and checkpoint of the nine runs above (E₁ from 0.53 to 1.30). It gives the level,
+prompts, to 3 × 10⁻³ at every state and checkpoint of the seven runs above (E₁ from 0.53 to 1.30). It gives the level,
 not the falls: a fall is a departure from it of the order of its error. Under it E₁ rises with depth exactly when κ does.
 
 The same check is R5 of `tools/early_steps_real.py`, added before any released state was read.
