@@ -176,7 +176,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `b5715c9f6c`
+- **Reviewed:** 2026-12-29 · body `021b6dbbe5`
 <!-- /phase-card -->
 
 ## Units
@@ -998,7 +998,7 @@ Tier 1. `x22c.py`; records `data/trackC/x22/c/{proj,dirs}.json`. `pythia-410m`; 
 
 **X4 again, with a control that projects.** V = falls of E₁ over the 7 v1 prompts.
 
-| seed | V at step 4 / 8 | step 8 with the shared vector projected out | control R: a random direction, 20 draws | control P: the largest other direction (share of a token) | word |
+| seed | V at step 4 / 8 | step 8 with the shared vector projected out | control R: a random direction, 20 draws | control P: the top centred-variance direction (share of a token) | word |
 |---|---|---|---|---|---|
 | 3 | 8 / 0 | 1 | 0 in all 20 | 0 (0.04) | not hidden |
 | 8 | 5 / 0 | 2 | 0 in all 20 | 0 (0.05) | partly |
@@ -1009,7 +1009,7 @@ The words were fixed by the controls alone (the projected counts were seen), and
 So: projecting the shared vector returns 1–2 of step 4's 4–8 falls, projecting out other directions returns none.
 It is a small part of the removal, not the whole. **This is description, not a controlled reading** (`/challenge-pr`
 on #497): neither control removes as much of a token as the shared vector does (up to 0.45 of it in deep layers
-against 0.05), so a control could hardly have returned a fall, and no projection control of matched size exists here.
+against 0.05), so a control could hardly have returned a fall, and no projection control of matched size was run.
 
 **The writers' output directions** (the 48 attention-out and MLP-out matrices' top singular direction of W₈ − W₀).
 
@@ -1026,6 +1026,10 @@ direction and the early ones less of it; no matrix reaches 0.9. A random set of 
 **Not established:** why a removed vector returns some falls and not others; what the early layers write instead.
 
 **Re-run:** `python -m trackC_writeup.x22c dirs`, then `proj` (both under 30 min on CPU).
+
+Control P is by centred variance, so it does not show that no larger one-direction removal exists (a mean shared
+across tokens is not counted). The design's by-depth split of A, B and C was not computed; the depth figures above are
+per-matrix cosines in groups chosen after the read (CodeRabbit on #497).
 
 ## The 12-28 audit on one page: stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
 

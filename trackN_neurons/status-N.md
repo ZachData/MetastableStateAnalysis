@@ -14,7 +14,7 @@
   - **Track N closed 2026-11-08 after N1** (Blocked 146 (a), the user's): no neuron read past layer 0 of 143000; N2 and N3 unscheduled in the ROADMAP; neuron-lineage's births and 70m's German group at 512 handed to C2's rewrite as cited context — `trackN_neurons/status-N.md` "Track N on one page (closed 2026-11-08)"
 - **Superseded / wrong:** none
 - **Registry:** none, because N1 is tier 1 description and registers nothing
-- **Depends on:** L@d5e47429f4
+- **Depends on:** L@3b72e88d52
 - **Feeds:** none
 - **Open threads:**
   - A populated statistic that separates planted rows from random rows of matched norm, gated at a site where a random row is not already a token detector (at layer 0 every row is one), and a B statistic that can fail (carried to the ROADMAP's Track N row N2, no repair prescribed) — `docs/ROADMAP.md`

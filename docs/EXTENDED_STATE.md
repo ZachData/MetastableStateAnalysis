@@ -65,10 +65,10 @@ status files, since an answer may sit under another ID.
 *Numbers are stable; full texts are in `docs/state_log.md`.*
 
 - L′ (b): whether the loader or the registry check must make an entry that names `test` say what it does with `prompt_library/near_train_v1.json` (`status-L.md` "L′ (b)"; `/challenge-pr` on #497).
-- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide).
+- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide; the `P-I5` half ended 12-10).
 - 5. Whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
 - 6. Which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
-- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card).
+- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card; `P-ST1` dropped from it 12-10).
 - 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2).
 - 11, 19. 1d (paused): unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
 - 40. 10.3 (F14): dropped from Phase 10, or run after it.

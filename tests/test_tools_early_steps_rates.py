@@ -28,3 +28,18 @@ def test_the_160m_training_chain_uses_the_same_peak():
     from trackC_writeup import x19d160
 
     assert x19d160.PEAK == PUBLISHED["160m"]
+
+
+def test_v3_freeze_passes_each_shape_to_tau(monkeypatch, capsys):
+    import numpy as np
+
+    from tools import early_steps_v3 as v3
+
+    def fake(size, v3_=True):
+        L = v3.th.SHAPES[size][1]
+        row = {"D": np.ones(L), "cos_top": np.ones(L), "exp_falls": 0.0}
+        return [{"rows": {k: row for k in v3.CKS}, "D": np.ones(L)}]
+
+    monkeypatch.setattr(v3, "predictions", fake)
+    v3.freeze()
+    assert "half by" in capsys.readouterr().out

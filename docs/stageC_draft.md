@@ -12,7 +12,7 @@ it was written, three results make "monotone at step 0" a poor thing to vary:
 |---|---|---|
 | Real step-0 checkpoints fall 1.6 times a model over 7 prompts, one layer on several prompts, drops under 1 % | `status-C.md` "X22 step 0", "stage A" | the treatment is a chance property of the draw and very small |
 | Doubling the output scale barely moves the count | the same | scaled inits would not split into the two groups |
-| Seven updates remove the falls in every seed, and no seed has one at steps 8–64 | `status-A.md` A5 | whatever the start, it is "monotone" almost at once |
+| From released 410m's own starts, seven updates remove the falls in every seed, and no seed has one at steps 8–64 (not measured from scaled starts) | `status-A.md` A5 | whatever the start, it is "monotone" almost at once |
 
 A null from X7 would then refute nothing: two groups that hardly differ are expected to train alike.
 

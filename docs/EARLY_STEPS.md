@@ -277,8 +277,8 @@ Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.e
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. §2–§10's run records were scratch files and are not committed. The
 calibration at 410m's rate: `early_steps_sim run --size 410m --seed {0,1} --batch 16 --save --out
-data/trackC/early_steps/sim_410m_r3e-4`, then `early_steps_real --sim` that folder (`--plant untrained|foreign`);
-records `cal3_*.json` (the same numbers as `cal2_*`, whose simulations did not record their rate). The first run's
+data/trackC/early_steps/sim_410m_r3e-4`, then `early_steps_real --sim` that folder `--seed {0,1} --out data/trackC/early_steps/cal3_sN[_plant].json`
+(`--plant untrained|foreign` on seed 0); records `cal3_*.json` (the same numbers as `cal2_*`, whose simulations did not record their rate). The first run's
 calibration, at 10⁻³, is `sim/` with `cal_*.json`. **§3–§10's 410m and 160m numbers are not what today's commands
 print:** they were computed at 10⁻³; to reproduce them, check out `7ac17ec9`.
 That sim command is one run. §9's runs are `--steps 12` on its three shapes, two seeds, read by

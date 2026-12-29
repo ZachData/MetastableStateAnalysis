@@ -55,3 +55,12 @@ Anything about why that direction removes falls, about other seeds' step 0, or a
 counts, with no resampling distribution; the chance levels are stated per number above.
 
 **Tried before the freeze:** nothing on these weights. The projected counts of part 1 are seen (above).
+
+## After the read (2026-12-29, CodeRabbit on #497)
+
+- "V₄ = 5, 5, 4" above is wrong for seed 3: it is **8** (`design-X22b.md`), so its control bar was 4, not 3. The code
+  recomputes V₄, so no reading moves.
+- Control P removes each state's largest **centred-variance** direction orthogonal to û, not the largest removal: a
+  mean shared across tokens is not counted.
+- "By writer type and by depth": A, B and C were computed by writer type only. By depth, only the per-matrix cosines
+  exist, in groups chosen after the read.

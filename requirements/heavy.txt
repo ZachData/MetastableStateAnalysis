@@ -7,6 +7,7 @@
 # needs a GPU.
 -r test.txt
 torch>=2.0
+numba>=0.60          # prompt_library/l3_dup.py's matcher
 # Upper bound is load-bearing, not hygiene. transformers 5 moved GPTNeoX's
 # rotary geometry from config.rotary_pct / config.rotary_emb_base into
 # config.rope_parameters, and core/rope.py reads the old names with a

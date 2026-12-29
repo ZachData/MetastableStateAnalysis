@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
-| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only` and `page-queue-line` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
+| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -69,6 +69,10 @@ sentence.** Update this table when an instance is added.
   STATE at 14:58 and was passed over. Both forks also held commits the other lacked. Now code: the hook prints
   `DIVERGED STATE` for an unmerged STATE change newer than main's that the printed one lacks
   (`tests/test_session_state_hook.py`; one older than main's last STATE commit stays silent).
+- 2026-12-29 (the older-decisions memo, CodeRabbit on #497): **the memo recommended dropping `P-ST1`, which you had
+  dropped on 12-10.** I wrote it from the status files' option text and did not look in `docs/state_log.md`'s decision
+  tables. Now code: lint `memo-cites-decision` (rule 20) makes a memo section or a queue §5 line about an item in
+  such a table cite the decision's date.
 - 2026-12-29: **STATE said the 160m chain was running and to keep it running, after you had stopped it.** The stop
   (12-28 ≈ 21:40) went into a memory note and not into STATE or a commit. A process check at session start caught it
   before anything was restarted. Rule: **stopping a run is a unit: STATE says so in the same turn.**

@@ -212,11 +212,25 @@ def shard_listing() -> list:
 
 
 def one_shard(job) -> str:
+    try:
+        return _one_shard(job)
+    except SystemExit as e:          # in a pool worker SystemExit loses the task and the parent waits for ever
+        return f"{Path(job[0][0]).name}: {e} FAILED"
+
+
+def library_hashes() -> dict:
+    from core import library
+    return {s: library.library_hash(s, 1024) for s in ("val", "test")}
+
+
+def _one_shard(job) -> str:
     (path, size, oid), out = job
     name = Path(path).name.split(".")[0]
     record = Path(out) / f"shard_{name}.json"
-    if record.exists() and json.loads(record.read_text()).get("code") == CODE:
-        return f"{name}: kept"
+    if record.exists():
+        old = json.loads(record.read_text())
+        if (old.get("code"), old.get("sha256"), old.get("library")) == (CODE, oid, library_hashes()):
+            return f"{name}: kept"
     from core.records import write_record
 
     items, can = library_items(), canaries()
@@ -239,7 +253,11 @@ def one_shard(job) -> str:
 
         th = threading.Thread(target=feed)
         th.start()
-        n_lines, n_bytes = m.stream(z.stdout.read)
+        try:
+            n_lines, n_bytes = m.stream(z.stdout.read)
+        except BaseException:
+            z.kill()                                                 # or the feeder blocks on a pipe nobody reads
+            raise
         th.join()
         rc = z.wait()
         if rc == 0 and not failed and got[0] == size and digest.hexdigest() == oid:
@@ -253,7 +271,7 @@ def one_shard(job) -> str:
     if min(found.values()) < 0.99:
         raise SystemExit(f"refusing: a canary was not found on {name}: {found}")
     res = m.result()
-    write_record(record, {"shard": name, "path": path, "sha256": oid, "bytes": size, "raw_bytes": n_bytes,
+    write_record(record, {"shard": name, "path": path, "sha256": oid, "library": library_hashes(), "bytes": size, "raw_bytes": n_bytes,
                           "docs": n_lines, "seconds": round(time.time() - t0), "code": CODE,
                           "n_items": len(items), "no_probe": [k for k in m.no_probe if k in items],
                           "canary": found, "items": {k: v for k, v in res.items() if k in items}},
@@ -300,7 +318,7 @@ def reading(records: list) -> dict:
     """The counts over all shards. Refuses a missing shard, a mixed code hash or differing item sets."""
     if len(records) != N_SHARDS or len({r["shard"] for r in records}) != N_SHARDS:
         raise SystemExit(f"refusing: {len(records)} shard records, {N_SHARDS} needed (no item is cleared by fewer)")
-    if len({(r["code"], r["n_items"], tuple(r["no_probe"])) for r in records}) != 1:
+    if len({(r["code"], r["n_items"], tuple(r["no_probe"]), str(r.get("library"))) for r in records}) != 1:
         raise SystemExit("refusing: shard records from different code or items")
     best, capped = {}, set()
     for r in records:
@@ -317,7 +335,9 @@ def reading(records: list) -> dict:
                                 "n_scored": len(c), "n_ge_0.2": sum(v >= 0.2 for v in c.values()),
                                 "n_ge_0.5": sum(v >= NEAR for v in c.values()),
                                 "n_ge_0.9": sum(v >= 0.9 for v in c.values()),
-                                "n_eq_1": sum(v >= 1.0 for v in c.values())}
+                                "n_eq_1": sum(v >= 1.0 for v in c.values()),
+                                # scoring stops at the cap, so n_ge_0.9 and n_eq_1 are lower bounds by up to this
+                                "capped_below_1": sum(k.startswith(split) and best[k] < 1.0 for k in capped)}
     return out
 
 

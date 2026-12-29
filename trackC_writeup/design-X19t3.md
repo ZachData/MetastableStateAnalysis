@@ -53,3 +53,10 @@ attention head with per-token output but no *use* would do: no such thing exists
 four seeds; no resampling distribution.
 
 **Tried before the freeze:** nothing with any of these three changes. The intact arms' values at 768 are seen.
+
+## After the read (2026-12-29, CodeRabbit on #497): the rule on a planted effect and null, post hoc
+
+The calibration gate asks for this before the freeze and it was not done. On runs that already existed: the intact
+`H8` and `BIG` runs at step 768 (median-head E2 0.04–0.07 and 0.07–0.15) read **turns**; unchanged weights (step 0 of
+the part-A runs, which the detached arm keeps: 0.41–0.52) read **does not turn**. So part A's two words were both
+reachable through the same measure. No such check for part B's "holds / reversed / partly".

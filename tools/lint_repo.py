@@ -1116,6 +1116,65 @@ def rule_design_preflight(lint: Linter) -> None:
                        "\"No `tools.design_preflight` report\" section saying why")
 
 
+# ---------------------------------------------------------------- rule 20: a memo or queue line cites the decision
+
+RULE_20_WHY = """A question put to the user about a numbered item that a "Decisions taken <date>" table of
+docs/state_log.md already answers, in part or whole, must cite that date (MM-DD) where it asks. A memo of 2026-12-29
+recommended dropping P-ST1, which the user had dropped on 12-10 (LESSONS.md 1; CodeRabbit on #497). It checks the
+date is there, not that the text agrees with the decision; only items decided in such a table are seen."""
+
+_DECIDED_HEAD = re.compile(r"^## Decisions taken \d{4}-(\d\d-\d\d)")
+_DECIDED_ROW = re.compile(r"^\| *(\d{1,3})(?: */ *(\d{1,3}))?(?: *\([^)|]*\))? *\|")
+
+
+def decided_items(log: str) -> dict:
+    """Item number -> the MM-DD of each decision table that holds a row for it."""
+    out, day = {}, None
+    for line in log.split("\n"):
+        if line.startswith("## "):
+            m = _DECIDED_HEAD.match(line)
+            day = m.group(1) if m else None
+        elif day and (m := _DECIDED_ROW.match(line)):
+            for n in filter(None, m.groups()):
+                out.setdefault(int(n), set()).add(day)
+    return out
+
+
+def asked_items(rel: str, text: str) -> list:
+    """(line number, item numbers, the asking text): a decisions memo's "## N, M ·" sections, the queue's §5 lines."""
+    lines, out = text.split("\n"), []
+    if rel.startswith("docs/decisions_"):
+        heads = [i for i, x in enumerate(lines) if x.startswith("## ")]
+        for i, j in zip(heads, heads[1:] + [len(lines)]):
+            if m := re.match(r"^## ([\d, ]+) ·", lines[i]):
+                out.append((i + 1, [int(n) for n in re.findall(r"\d+", m.group(1))], "\n".join(lines[i:j])))
+    else:
+        inside = False
+        for i, x in enumerate(lines):
+            if x.startswith("## "):
+                inside = x.startswith("## 5 ")
+            elif inside and (m := re.match(r"^- ([\d, ]+)\. ", x)):
+                out.append((i + 1, [int(n) for n in re.findall(r"\d+", m.group(1))], x))
+    return out
+
+
+def rule_memo_cites_decision(lint: Linter) -> None:
+    log = ROOT / "docs" / "state_log.md"
+    if not log.exists():
+        return
+    decided = decided_items(log.read_text(encoding="utf-8"))
+    for p in sorted(ROOT.glob("docs/decisions_*.md")) + [ROOT / "docs" / "EXTENDED_STATE.md"]:
+        if not p.exists():
+            continue
+        for line, nums, body in asked_items(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8")):
+            for n in nums:
+                for day in sorted(decided.get(n, ())):
+                    if day not in body:
+                        lint.error("memo-cites-decision", p, line,
+                                   f"item {n} has a row in the decisions of {day} (docs/state_log.md) that this "
+                                   "text does not cite: read it, then say what it settled (LESSONS.md 1)")
+
+
 # ---------------------------------------------------------------- rule 14: a written commit time matches git
 
 RULE_14_WHY = """A time written into a tracked doc next to a commit hash ("`0acbb386` ... pushed 09:42:17",
@@ -1434,6 +1493,7 @@ RULES = [
     ("queue-row-answered",    rule_queue_row_answered,       RULE_17_WHY),
     ("queue-open-only",       rule_queue_open_only,          RULE_18_WHY),
     ("page-queue-line",       rule_page_queue_line,          RULE_19_WHY),
+    ("memo-cites-decision",   rule_memo_cites_decision,      RULE_20_WHY),
 ]
 
 

@@ -23,14 +23,14 @@ settled by something that has since happened.
 ## 7 · The held-out rung
 
 `pythia-1b` and `pythia-1.4b` are reserved until a prediction naming them is registered. 70m was explored on
-09-11 before `P-I7`'s rung was called, so it is spent for `P-I7`; 1b has been measured by outside groups
-(`p8_scale_ladder/status-8.md`). That leaves 1.4b, wanted by both `P-I7` and any Phase 8 invariant.
+09-11 before `P-I7`'s rung was called, so it is spent for `P-I7`. 1b has been measured on the induction axis by two
+outside groups, so 1.4b is the cleaner rung (a rule that would call 1b spent was proposed, not adopted;
+`p8_scale_ladder/status-8.md`). Both `P-I7` and any Phase 8 invariant want 1.4b; 1b is the second choice for either.
 
 - **Recommend:** register nothing on a reserved rung until a harness and its null exist. `P-I7` has neither
   ("needs-null, nothing built", `p7_motifs/status-7.md`). A rung is spent once; spending it on the order things
   were written is the thing to avoid.
-- **Also recommend** dropping `P-ST1` from this choice (the queued option (a)): at its α it reads only cells whose
-  raw effective rank is just under 69.3, so geometry fixes its outcome.
+- `P-ST1` is not part of this: you dropped it from the choice on 12-10.
 - **The alternative:** give 1.4b to `P-I7` now and build toward it. Choose that if you want the next phase to be
   confirmatory rather than exploratory.
 
@@ -49,20 +49,20 @@ the two sides have different cluster counts, because the count alone moves the s
 
 ## 5 · `P6-R4`'s unit
 
-The registry says `model` is the unit. The null draws one orthonormal basis of size (dim U_neg + dim U_A) from one
-seed per draw and splits it, with a fresh generator per layer (`p6_subspace/subspace_geometry.py`
-`random_orthogonal_subspace_pair`, read 12-29). So two layers share a draw exactly when their **total** dimension
-matches (split the same or differently), and are effectively independent otherwise.
+The registry says `model` is the unit. `P6-R4`'s null draws one random basis per layer, of that layer's
+`u_s` width, from generators seeded alike (`p6_subspace/r2_r4_null.py`, `_draw_rngs`, `random_subspace`; read
+12-29). So two layers share a draw exactly where that width (and the model width) match, and are effectively
+independent otherwise. (The paired two-subspace draw is `P6-R2`'s, retired.)
 
 - **Recommend:** keep `model` (conservative: the calibration keeps it at nominal at zero correlation) and append to
-  the entry's notes: "the draw is shared between layers only where their total subspace dimension matches". The
+  the entry's notes: "the draw is shared between layers only where their `u_s` widths match". The
   registry edit is yours.
 
 ## 2 · `P-I1`'s prompts
 
 The scorer refuses while 12 held-out prompts have a full sweep on disk.
 
-- **Recommend:** score on the 7 prompts it was calibrated on, as you did for `P-I5`; the 12 stay held out.
+- **Recommend:** score on the 7 prompts it was calibrated on, as for `P-I5`'s pinned battery (its `L0H3` entry you declined on 12-10, which does not bear on this); the 12 stay held out.
 - It still will not produce a p-value until two further choices are made (which heads are scored; the shape of the
   relay-count null). If you do not expect to make those, the honest alternative is to leave `P-I1` as
   "insufficient" and close this row.

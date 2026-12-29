@@ -29,7 +29,7 @@ def one_step(step: int) -> None:
     theirs = json.loads(a.THEIRS.read_text())["steps"][str(step)]
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"u4_arms_{step}.json"
-    code = fingerprint(__file__, a.__file__)
+    code = fingerprint(__file__, a.__file__, a.THEIRS)
     old = load_record(path, expect={"code": code})
     rec = {"code": code, "cells": {}} if old is None else old
     rec.pop("_populated", None)
