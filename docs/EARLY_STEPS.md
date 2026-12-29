@@ -180,6 +180,12 @@ checkpoint 8.** Monotone energy from step 8 is therefore not evidence that the n
 Its rule, R1–R4, is in the script's docstring, fixed before any released per-block energy at steps 2–8 was read. Amended the same day, still before any was read: it tests version 3 (§9) with the same thresholds and prints version 2 beside.
 `--dry` runs it on drawn weights without a download. **Do not switch branches there while the 160m chain runs.**
 
+**Not ready to run** (`/challenge-pr` on #496, sixth round, 2026-12-29; no released state has been read, so the rules
+can still be changed). R3 cannot see §10's change: shrinking and turning 64 Gaussian token parts that much moves the
+mean-removed E₁ by 9 × 10⁻⁷ (the reviewer's check), against a bar of 10⁻². A pass is not evidence that the tokens do
+not rearrange. R5's level half would likely pass random token parts of the right norm (not run). Before the run: amend
+R3 and R5, run the script on a saved simulation where the answer is known, and have it write a record.
+
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. The run records were scratch files and are not committed.
@@ -272,6 +278,10 @@ stream's size (six shapes with falls), under the estimate of 0.6. Across all eig
 by at most 2.1 × 10⁻³ while the raw E₁ changes by 0.02 to 0.54.
 
 ## 10. What carries the energy: the mean for the falls, the mean and one scale for the level
+
+**Not reproducible from the repository** (same review): the simulator saves energies and shift norms, not states, and
+the script that swapped means on simulated runs was scratch. The table, 0.77 / 0.85 / −0.27, S1–S3 and the κ match
+rest on the cloud session's output; `variants()` in `tools/early_steps_real.py` is the only committed swap.
 
 Write a state's tokens as x_t = m + z_t, m their mean. Call the trained mean m_k and the initial token parts z₀. For
 the last state the swap is made **before** the final LayerNorm, which is then applied.

@@ -18,7 +18,8 @@ torch>=2.0
 # config using the pre-5 attribute names.
 # Lift this bound only together with a core/rope.py that reads rope_parameters.
 # <4.45 (2026-12-29): 4.57.6, CI's pick under <5, has no GPTNeoXAttention.num_attention_heads, which
-# `trackC_writeup/x19d_train.cores` reads; the numbers are produced on 4.44.2.
+# `trackC_writeup/x19d_train.cores` reads; the numbers are produced on 4.44.2. Lift it once `cores` reads the config,
+# after the 160m arms are read (until then the nightly smoke does not see newer releases).
 transformers>=4.35,<4.45
 matplotlib>=3.7
 scikit-learn>=1.3

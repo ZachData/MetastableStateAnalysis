@@ -20,6 +20,9 @@ version 3 (§9), thresholds unchanged, version 2's numbers printed beside:
         before the final LayerNorm (amended 2026-12-29, still before any released state was read)
 
 Each prints pass or fail. R1-R5 are about one seed; report every seed run.
+
+NOT READY TO RUN (docs/EARLY_STEPS.md §8, 2026-12-29): R3 cannot see the change in the token parts, R5's level half
+would likely pass random ones, and no case with a known answer has been run. Amend before any released state is read.
 """
 import argparse
 

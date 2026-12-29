@@ -43,8 +43,8 @@ sentence.** Update this table when an instance is added.
 - 2026-12-29: **the hook printed a STATE that was 8 hours behind.** It takes the unmerged branch whose last STATE.md
   commit is newest. A cloud session forked from #496 at 09:05 and added one line to STATE in the evening; #496 rewrote
   STATE at 14:58 and was passed over. Both forks also held commits the other lacked. Now code: the hook prints
-  `DIVERGED STATE` for every unmerged STATE change the printed one does not contain
-  (`tests/test_session_state_hook.py`).
+  `DIVERGED STATE` for an unmerged STATE change newer than main's that the printed one lacks
+  (`tests/test_session_state_hook.py`; one older than main's last STATE commit stays silent).
 - 2026-12-29: **STATE said the 160m chain was running and to keep it running, after you had stopped it.** The stop
   (12-28 ≈ 21:40) went into a memory note and not into STATE or a commit. A process check at session start caught it
   before anything was restarted. Rule: **stopping a run is a unit: STATE says so in the same turn.**
@@ -1711,6 +1711,10 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-29 (the early-steps released test, `/challenge-pr` on #496): **a rule kept after the finding that emptied
+  it.** R3 asks whether the mean-removed E₁ moves; a later section of the same document found the token parts do change
+  and that this quantity cannot show it. The rules sit in a docstring, so lint `design-preflight` never saw them, and
+  the script had not been run on a known answer. Found before any released state was read.
 - 2026-12-28, the audit (`/challenge-pr` on #496, fourth round): **a comparison written to re-test a result, with no
   planted effect run through it.** My rebuild of X22 stage A compared the released inits with the draws' unconditional
   spread and wrote "holds"; stage A's stored 1.1× sets read inside it and 2× barely outside. The planted sets were on

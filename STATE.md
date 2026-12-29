@@ -40,7 +40,7 @@ One solo researcher (the user) + Claude. Tier 1 = exploratory, unregistered.
 
 ## Where things stand (one line each)
 
-- Early training steps (12-28, cloud, tier 1, simulation only): `docs/EARLY_STEPS.md`. Yours: its released-weight test (R1–R5), planned after the 160m chain.
+- Early training steps (12-28, cloud, tier 1, simulation only): `docs/EARLY_STEPS.md`. Yours: its released-weight test, after the 160m chain; **not ready** (`EARLY_STEPS.md` §8).
 - Queue beyond this week, uncapped: `docs/EXTENDED_STATE.md`. Plan and why: `docs/ROADMAP.md` (Tracks A / B / C, §8 candidates, §10 decisions).
 - What the project has established, one page (12-28): https://claude.ai/artifact/LKAUFY9veHpAu3NAL3QPwb
 - 12-28's CPU units (X19t′, X22, the audit), one page: https://claude.ai/artifact/1qkA3ugLFSYzARNPcMZqoH

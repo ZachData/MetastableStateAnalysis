@@ -174,7 +174,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `6d0a05ac7b`
+- **Reviewed:** 2026-12-29 · body `ea9f193a49`
 <!-- /phase-card -->
 
 ## Units
@@ -12351,9 +12351,11 @@ down **during** the updates: a new design, GPU). Why a fresh optimiser's first u
 Pile batch was used, so **nothing here is established about Pythia**. In simulation the first updates change the token
 mean, more at each depth (size about τ d L^{3/2} times the stream), and shrink and turn the token-specific parts (to
 0.77 and cosine 0.85 at 410m size by step 8). The change of the mean alone removes the falls (same count as trained at
-20 of 21 checks); E₁'s level also needs one scale per state (to 8 × 10⁻⁴; passed on three unseen shapes). The reading
+20 of 21 checks; post hoc, no rule fixed for it). E₁'s level also needs one scale per state (to 8 × 10⁻⁴); that
+reconstruction passed on three unseen shapes. No committed script reproduces these numbers (§10). The reading
 "the tokens do not rearrange" was wrong (§10). Version 1 of the theory
 failed four of six predictions, version 2 passed three of five, version 3 passed R2–R4 and the initial-fall counts (7
 shapes) on unrun shapes and failed R1 once and R5 twice. **Yours:** the released-weight test
-`python -m tools.early_steps_real --seed 0` (R1–R5 fixed beforehand).
+`python -m tools.early_steps_real --seed 0` (R1–R5 fixed beforehand; **not ready to run**: R3 and R5 cannot fail on
+the change they are about, `EARLY_STEPS.md` §8).
 
