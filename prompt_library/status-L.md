@@ -22,7 +22,7 @@
   - why the library's prose subsets fall more than the 7 (not prefix length: L′ (a); which subsets: X11b, 2026-12-13); not carried: a description, no decision rides on it — `prompt_library/status-L.md` "X11b, which kinds of text carry the gap (2026-12-13)"
 - **After Phase 10:**
   - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
-- **Reviewed:** 2026-12-29 · body `fcfa2d75c7`
+- **Reviewed:** 2026-12-29 · body `a5a92a4b1e`
 <!-- /phase-card -->
 
 ## Corrections received
@@ -414,7 +414,7 @@ Mathematics) has a wide one. One step per trajectory, picked on the same data. *
 
 `design-L.md` "L′ (b)" (frozen before any shard was scored whole). Tier 1; no model read. `l3_dup.py`; records
 `data/library/l3/2026-12-29/` (177,009,652 train documents, 1.03 TB, all 30 shards, each
-with its canary found). The item ids: `prompt_library/near_train_v1.json`. **Queue:** closes X15
+with size and sha256 checked). The item ids: `prompt_library/near_train_v1.json`. **Queue:** closes X15
 
 | split (1024 items) | share ≥ 0.2 | **≥ 0.5, near-duplicate** | ≥ 0.9 | = 1 (the whole item) | capped, below 0.5 |
 |---|---|---|---|---|---|
@@ -442,6 +442,11 @@ in thousands of documents.
 `P-SCH12` already read `test`'s first 256 items: 47 of them are listed and 10 are capped. Its contrast is between
 two arms on the same items, and a harness model a few thousand steps in has seen about 1 % of the Pile, so this is a
 caveat on "held out", not a changed reading; no re-score is proposed.
+
+**Recomputed without them** (`/challenge-pr` on #497, post hoc, in memory, no record written): `P-SCH12`'s rule on
+the 209 items not listed, or the 199 neither listed nor capped, gives the same label and passes the same checks
+(`R` 2.13–2.23 against 1.97 on all 256). The canaries test the matcher on each shard, not its download or
+decompression; the size and sha256 check does that.
 
 **Limits.** As the design's: `pile-uncopyrighted`'s train lacks some Pile subsets, a rewrite with no intact 48-byte
 window is missed, and a share under 0.5 is not a clean bill. A capped item had more than 5000 candidate documents in

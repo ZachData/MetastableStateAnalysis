@@ -26,7 +26,7 @@ status files, since an answer may sit under another ID.
 |---|---|---|---|---|---|
 | X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7; draft `docs/stageC_draft.md` |
 | X19e | Freeze X19a–b's predictions and register them before an unseen model (Pythia-1b or another family) is read | whether the account of the turn predicts | a design + forward passes | the user (registry) | `status-C.md` "X19 on one page" |
-| X19t-p | The toy: does the turn form with attention's output detached from the loss; its sign at long horizons with weight decay large enough to act | whether the turn needs any use | ≈ 1 h CPU each | the user (thread at budget) | `status-C.md` "X19t on one page", "X19t′ on one page" |
+| X19t-p | The toy's two leftovers: part A read (the layer turns with only attention's mean used); part B (3072 steps, strong decay) running | whether the turn lasts | CPU, running | Claude | `status-C.md` "X19t″ on one page" |
 | X19-ioi | An OV edit of the turn's size on IOI (not run: the size is an arbitrary choice) | what the turn does on IOI | GPU, ≈ 1 h | the user | `status-C.md` "X19h″ on one page" |
 
 ## 2 · Two to four weeks out
@@ -64,6 +64,7 @@ status files, since an answer may sit under another ID.
 
 *Numbers are stable; full texts are in `docs/state_log.md`.*
 
+- L′ (b): whether the loader or the registry check must make an entry that names `test` say what it does with `prompt_library/near_train_v1.json` (`status-L.md` "L′ (b)"; `/challenge-pr` on #497).
 - 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide).
 - 5. Whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
 - 6. Which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.

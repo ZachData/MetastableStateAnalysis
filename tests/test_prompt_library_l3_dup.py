@@ -55,3 +55,17 @@ def test_the_reading_counts_over_all_shards():
 def test_a_missing_shard_or_mixed_code_is_refused(records):
     with pytest.raises(SystemExit):
         d.reading(records)
+
+
+def test_the_committed_id_list_matches_the_page_and_names_library_items():
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "prompt_library"
+    ids = json.loads((root / "near_train_v1.json").read_text())
+    assert [len(ids[s]["near"]) for s in ("val", "test")] == [187, 159]
+    assert [len(ids[s]["capped_unresolved"]) for s in ("val", "test")] == [30, 35]
+    for s in ("val", "test"):
+        for k in ids[s]["near"] + ids[s]["capped_unresolved"]:
+            split, n = k.rsplit("_", 1)
+            assert split == s and 0 <= int(n) < 1024

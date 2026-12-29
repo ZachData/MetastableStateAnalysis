@@ -5,7 +5,7 @@ checkpoint, tokenizer or Pile batch is used.
 
 The model is transformers' GPTNeoXForCausalLM with every weight redrawn from small_init / wang_init;
 the update is c4_train.py's (AdamW betas 0.9/0.95, eps 1e-8, decay 0.1 on matrices, clip 1.0, rate
-1e-3 i / 1430 at iteration i).
+peak i / 1430 at iteration i, the peak by size: `early_steps_theory.PEAKS`).
 
     python -m tools.early_steps_sim run --size 410m --seed 0 --arm full --steps 8 --out DIR [--save]
 
@@ -43,6 +43,15 @@ def eval_prompts(s: float = 1.0, seed: int = 7):
 def is_writer(name: str) -> bool:
     """The attention-out and MLP-out matrices and biases."""
     return ".attention.dense." in name or ".mlp.dense_4h_to_h." in name
+
+
+def at_current_rate(record: Path, size: str) -> dict:
+    """The record, refused if it was made at another peak rate or does not say."""
+    rec = json.loads(record.read_text())
+    want = th.peak(*th.SHAPES[size])
+    if rec.get("peak_lr") != want:
+        raise SystemExit(f"refusing {record}: peak rate {rec.get('peak_lr')}, {size} runs at {want}")
+    return rec
 
 
 def build(size: str, seed: int):
@@ -134,11 +143,14 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH, save=False):
     else:
         opt = torch.optim.AdamW(groups, lr=0.0, betas=(0.9, 0.95), eps=1e-8, foreach=False)
     rng = np.random.default_rng(1000 + seed)
-    rec = {"size": size, "seed": seed, "arm": arm, "zipf": zipf_s, "batch": batch, "row": ROW, "checkpoints": {}}
+    rec = {"size": size, "seed": seed, "arm": arm, "zipf": zipf_s, "batch": batch, "row": ROW,
+           "peak_lr": th.peak(*th.SHAPES[size]), "checkpoints": {}}
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{size}_{arm}_s{seed}_z{zipf_s}.json"
-    if path.exists() and json.loads(path.read_text()).get("batch") != batch:   # the name does not carry the batch
-        raise SystemExit(f"{path} holds a run at another --batch: give another --out")
+    if path.exists():                                        # the name carries neither the batch nor the rate
+        old = json.loads(path.read_text())
+        if old.get("batch") != batch or old.get("peak_lr") != rec["peak_lr"]:
+            raise SystemExit(f"{path} holds a run at another --batch or peak rate: give another --out")
     for k in range(steps + 1):
         t0 = time.time()
         E, shift, Ec = measure(m, prompts, base)

@@ -38,6 +38,7 @@ CAP = 5000                                  # documents scored per item and shar
 BLOCK = 1 << 26
 _TOKEN = re.compile(r"\w+|[^\w\s]")
 CODE = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()[:12]
+ID_LIST = Path(__file__).with_name("near_train_v1.json")
 
 
 def encoded(text: str) -> bytes:
@@ -320,6 +321,15 @@ def reading(records: list) -> dict:
     return out
 
 
+def id_list(res: dict) -> dict:
+    """The committed list (prompt_library/near_train_v1.json): ids only, no text."""
+    return {"what": "library v1 items with a near-duplicate (share of 8-token shingles >= 0.5) in the Pile train "
+                    "split; design-L.md \"L' (b)\"", "scan_code": res["code"], "train_docs": res["docs"],
+            **{s: {"near": res["splits"][s]["near"],
+                   "capped_unresolved": [c for c in res["capped_below_near"] if c.startswith(s)]}
+               for s in ("val", "test")}}
+
+
 def read(out: Path) -> int:
     from core.records import write_record
 
@@ -329,6 +339,7 @@ def read(out: Path) -> int:
         names = [subset[k] for k in s["near"]]
         s["near_by_subset"] = {n: names.count(n) for n in sorted(set(names))}
     write_record(out / "reading.json", res, require=("docs", "raw_bytes"))
+    ID_LIST.write_text(json.dumps(id_list(res), indent=1) + "\n")     # json-writer: a committed id list, not a record; pinned by a test
     print(json.dumps({k: (v if k != "splits" else {n: {a: b for a, b in s.items() if a != "near"}
                                                    for n, s in v.items()}) for k, v in res.items()}, indent=1))
     return 0

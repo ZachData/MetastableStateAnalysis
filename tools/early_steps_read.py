@@ -43,6 +43,8 @@ def main():
         if not full:
             continue
         L = th.SHAPES[size][1]
+        if any(r.get("peak_lr") != th.peak(*th.SHAPES[size]) for r in full):
+            raise SystemExit(f"refusing: a {size} record was made at another peak rate, or does not say")
         rs = theory(size, "--v2" in sys.argv)
         D, cos = rs[0]["D"], rs[0]["cos_top"]
         print(f"\n== {size}: {len(full)} seeds")

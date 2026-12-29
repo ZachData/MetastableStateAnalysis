@@ -16,6 +16,17 @@ def test_r3_says_so_when_unchanged_token_parts_would_pass_it(monkeypatch):
     monkeypatch.setattr(real, "SCALE", 0.94)
     monkeypatch.setattr(real, "COS", 0.96)
     assert real.judge_parts(0.94, 0.96) is None
+    assert real.judge_parts(0.94, 0.001) is False
+
+
+def test_a_simulation_at_another_rate_is_refused(tmp_path):
+    record = tmp_path / "410m_full_s0_z1.0.json"
+    for text in ('{"peak_lr": 0.001}', "{}"):
+        record.write_text(text)
+        with pytest.raises(SystemExit):
+            real.sim.at_current_rate(record, "410m")
+    record.write_text('{"peak_lr": 0.0003}')
+    assert real.sim.at_current_rate(record, "410m")
 
 
 def test_r5f_is_not_testable_where_the_count_barely_moved():

@@ -237,6 +237,8 @@ except the failure above. §1's η̂ is 70m's.
   to two decimals; its tolerance stays 0.07. Nothing else changes.
 - **A rule that a planted case shows cannot fail** (R3 if the untrained case passes it, at these smaller changes)
   reads "cannot discriminate" and is not counted.
+  *(Narrowed after the runs, `/challenge-pr` on #497: only a value inside R3's band reads so; one outside it fails,
+  as the other-seed plant's cos 0.001 does. No reported seed's verdict changes: all three are inside.)*
 - **Seeds:** `pythia-410m-seed1` (primary) and `-seed3`. Read before on them: E₁ and fall counts at every step
   (A5), and for seed 3 states at steps 4 and 8 (X22). No shift, cosine with the update direction or token part has
   been computed on either.
@@ -252,7 +254,7 @@ except the failure above. §1's η̂ is 70m's.
 | simulated seed 0 | pass | pass | cannot discriminate | pass | pass | pass | 0.160 |
 | simulated seed 1 | pass | pass | cannot discriminate | pass | pass | not testable | 0.186 |
 | planted: untrained | fail | fail | cannot discriminate | fail | pass | not testable | 0 |
-| planted: step 0 from the other seed | fail | fail | cannot discriminate | fail | fail | not testable | 1.051 |
+| planted: step 0 from the other seed | fail | fail | fail | fail | fail | not testable | 1.051 |
 
 At this rate R1, R2 and R4 also fail the wrong starting network (they did not at 10⁻³).
 
@@ -274,9 +276,11 @@ mean's change removes the falls whatever token parts it sits on. Seed 0's failur
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. §2–§10's run records were scratch files and are not committed. The
-calibration: `early_steps_sim run --size 410m --seed {0,1} --batch 16 --save --out data/trackC/early_steps/sim`,
-then `early_steps_real --sim data/trackC/early_steps/sim` (`--plant untrained|foreign`); records
-`data/trackC/early_steps/cal_*.json`.
+calibration at 410m's rate: `early_steps_sim run --size 410m --seed {0,1} --batch 16 --save --out
+data/trackC/early_steps/sim_410m_r3e-4`, then `early_steps_real --sim` that folder (`--plant untrained|foreign`);
+records `cal3_*.json` (the same numbers as `cal2_*`, whose simulations did not record their rate). The first run's
+calibration, at 10⁻³, is `sim/` with `cal_*.json`. **§3–§10's 410m and 160m numbers are not what today's commands
+print:** they were computed at 10⁻³; to reproduce them, check out `7ac17ec9`.
 That sim command is one run. §9's runs are `--steps 12` on its three shapes, two seeds, read by
 `python -m tools.early_steps_v3 read DIR`; `early_steps_read` prints neither Q3's relative change nor Q5's exponent
 comparison; §10 has no script.

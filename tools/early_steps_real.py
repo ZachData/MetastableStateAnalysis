@@ -19,8 +19,8 @@ released per-block energy or state at steps 2-8 had been read at either time (kn
         block's MLP-out bias change at step 2 (the measured update direction; it needs no unigram counts)
     R3  the last block's input (state L-1), step 8: with z the token parts (tokens minus their mean), the scale
         |z_k|/|z_0| is within 0.07 of SCALE and cos(z_k, z_0) within 0.07 of COS, the simulated values. Where
-        unchanged token parts (1, 1) would pass, it reads "cannot discriminate" and is not counted: so at 410m's
-        own rate (0.94, 0.96). At the first run's constants (0.77, 0.85, a rate 3.3 x too high) it could fail.
+        unchanged token parts (1, 1) are inside too, a value inside reads "cannot discriminate" and is not counted
+        (at 410m's own rate, 0.94 and 0.96); a value outside still fails. At the first run's constants (0.77, 0.85, a rate 3.3 x too high) it could fail.
         Step 4 is reported, not judged.
     R4  per-block RMSE of D5's forecast of dE from step 0, over that of "no change", is at most 0.5 at step 8
     R5  the initial token parts carry the trained per-block energies, steps 4 and 8: with m_k the trained token
@@ -119,10 +119,13 @@ def judge_falls(trained: int, step0: int, mean_only: int):
 
 
 def judge_parts(scale: float, cos: float):
-    """R3: None ("cannot discriminate") where unchanged token parts, (1, 1), would pass the constants too."""
-    if abs(1 - SCALE) <= TOL_PARTS and abs(1 - COS) <= TOL_PARTS:
-        return None
-    return abs(scale - SCALE) <= TOL_PARTS and abs(cos - COS) <= TOL_PARTS
+    """R3: False outside the band. Inside it, None ("cannot discriminate") where unchanged token parts, (1, 1),
+    are inside too, so a pass would carry nothing."""
+    def inside(a, b):
+        return abs(a - SCALE) <= TOL_PARTS and abs(b - COS) <= TOL_PARTS
+    if not inside(scale, cos):
+        return False
+    return None if inside(1.0, 1.0) else True
 
 
 def evaluate(load, prompts, draws) -> dict:
@@ -197,6 +200,9 @@ def drawn_states(prompts):
 
 def simulated(where: Path, seed: int, plant: str | None):
     import torch
+
+    for s in (0, 1) if plant == "foreign" else (seed,):
+        sim.at_current_rate(where / f"{SIZE}_full_s{s}_z1.0.json", SIZE)
 
     def load(step):
         s, k = seed, step

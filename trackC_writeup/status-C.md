@@ -176,7 +176,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `a6b5fce30f`
+- **Reviewed:** 2026-12-29 · body `b5715c9f6c`
 <!-- /phase-card -->
 
 ## Units
@@ -1007,8 +1007,9 @@ Tier 1. `x22c.py`; records `data/trackC/x22/c/{proj,dirs}.json`. `pythia-410m`; 
 
 The words were fixed by the controls alone (the projected counts were seen), and the controls did what was expected.
 So: projecting the shared vector returns 1–2 of step 4's 4–8 falls, projecting out other directions returns none.
-It is a small part of the removal, not the whole. **Limit:** neither control removes as much of a token as the shared
-vector does (up to 0.45 of it in deep layers against 0.05).
+It is a small part of the removal, not the whole. **This is description, not a controlled reading** (`/challenge-pr`
+on #497): neither control removes as much of a token as the shared vector does (up to 0.45 of it in deep layers
+against 0.05), so a control could hardly have returned a fall, and no projection control of matched size exists here.
 
 **The writers' output directions** (the 48 attention-out and MLP-out matrices' top singular direction of W₈ − W₀).
 
@@ -12258,7 +12259,7 @@ layers' groups are.
 
 ## Corrections received
 
-- 2026-12-29 (`prompt_library/status-L.md` "L′ (b)"): of the 256 library `test` items **C8′ (m)**'s `P-SCH12` read, 47 have a near-duplicate in the Pile's train split and 10 more are unresolved. Its contrast is between arms on the same items; no reading moves.
+- 2026-12-29 (`prompt_library/status-L.md` "L′ (b)"): of the 256 library `test` items **C8′ (m)**'s `P-SCH12` read, 47 have a near-duplicate in the Pile's train split and 10 more are unresolved. Its contrast is between arms on the same items; `/challenge-pr` on #497 recomputed it without them (post hoc): same label.
 - 2026-12-23 (C8′ (d), `design-C8pd.md`, `data/trackC/c8pd/2026-12-21/reading_4000.json`): **C4′ (d)+(f)**'s F⅒
   readings were cut at 1000. To 4000: its transient's first run ends by (1256, 1288]; induction, "not step" at 1000,
   is dated (1288, 1320] ("neither"); **C10 U1**'s F⅒ "s* 1000, end of window" is s* 1192, still unreadable. P-SCH7,
