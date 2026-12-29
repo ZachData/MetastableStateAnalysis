@@ -14,8 +14,11 @@ version 3 (§9), thresholds unchanged, version 2's numbers printed beside:
         block's MLP-out bias change at step 2 (the measured update direction; it needs no unigram counts)
     R3  mean-removed E1 changes by at most 1 % at every state, steps 4 and 8
     R4  per-block RMSE of D5's forecast of dE from step 0, over that of "no change", is at most 0.5 at step 8
+    R5  (§10, added the same day, before any released state was read) with m_k the token mean at step k, z0 the
+        step-0 token parts and s = |z_k| / |z0| per state and prompt: E1(m_k + s z0) is within 0.005 of E1 at step k
+        at every state and prompt, and its fall count is within 1, steps 4 and 8
 
-Each prints pass or fail. R1-R4 are about one seed; report every seed run.
+Each prints pass or fail. R1-R5 are about one seed; report every seed run.
 """
 import argparse
 
@@ -42,6 +45,21 @@ def released(seed: int):
 
     from trackA_force.a5_seeds import repo_for
     return lambda step: AutoModelForCausalLM.from_pretrained(repo_for(seed), revision=f"step{step}").float().eval()
+
+
+def falls(E) -> int:
+    return int((((E[:, :-1] - E[:, 1:]) / E[:, :-1]) > th.TOL).sum())
+
+
+def variants(now, start):
+    """E1 per state of (m_k + s z0, m_k + z0) for one prompt: the new token mean on the initial token parts."""
+    scaled, plain = [], []
+    for x, b in zip(now, start):
+        m, z0 = x.mean(0), b - b.mean(0)
+        s = np.linalg.norm(x - m) / np.linalg.norm(z0)
+        scaled.append(sim.e1(m + s * z0))
+        plain.append(sim.e1(m + z0))
+    return scaled, plain
 
 
 def evaluate(load, prompts) -> dict:
@@ -72,10 +90,14 @@ def evaluate(load, prompts) -> dict:
         f = np.array([(d0[j] - r["rows"][k]["mu"]) * r["rows"][k]["keep"] + r["rows"][k]["mu"] + r["rows"][k]["push"]
                       for j, r in enumerate(rs)])
         rmse = float(np.sqrt(np.mean((f - dk) ** 2)) / (np.sqrt(np.mean((d0 - dk) ** 2)) + 1e-30))
-        falls = int((((E[k][:, :-1] - E[k][:, 1:]) / E[k][:, :-1]) > th.TOL).sum())
+        both = [variants(X, B) for X, B in zip(states[k], states[0])]
+        scaled, plain = (np.array([v[i] for v in both]) for i in (0, 1))
+        gap = float(np.abs(scaled - E[k]).max())
         out[k] = {"shift_ratio": ratio, "cos": cos, "cos_predicted": want, "centred_change": centred,
                   "version2_shift_ratio": ratio2, "version2_cos_predicted": want2,
-                  "rmse_ratio": rmse, "falls": falls,
+                  "rmse_ratio": rmse, "falls": falls(E[k]), "falls_step0": falls(E[0]),
+                  "reconstruction_gap": gap, "reconstruction_falls": falls(scaled), "mean_only_falls": falls(plain),
+                  "R5": gap <= 5e-3 and abs(falls(scaled) - falls(E[k])) <= 1,
                   "R1": all(1 / 1.5 <= x <= 1.5 for x in ratio), "R2": abs(cos - want) <= 0.15,
                   "R3": centred <= 0.01, "R4": None if k == 4 else rmse <= 0.5}
     return out

@@ -1,6 +1,7 @@
 # Training steps 0–8: what the first updates do to the energy (2026-12-28)
 
 Theory and simulation for `docs/BRIEF_EARLY_STEPS.md`. Tier 1, nothing registered, no released checkpoint read.
+**Read §10 with §2–§8:** it corrects the reading that a shared vector alone removes the falls.
 **Exit condition:** P1–P6 below read, each claim labelled, the hand-off script written. **Budget: one unit.**
 
 ## 1. Setting
@@ -296,3 +297,14 @@ steps is carried by two things per state: the mean vector and one scale.
 written before the run): **S1** the largest |E₁(m_k + s z₀) − E₁| over states and prompts is ≤ 2 × 10⁻³; **S2** its
 fall count is within 1 of the trained states' at each checkpoint; **S3** m_k + z₀ keeps more than half the initial
 falls at checkpoint 8.
+
+**Read** (commit `f1ef7e53` came first): **S1 passes** (largest gap 1.6 × 10⁻³ against total changes of 0.14–0.32),
+**S2 passes** (equal at all nine checks), **S3 passes** (7 falls kept by m_k + z₀ on each shape, against 7 to 9 at
+step 0).
+
+The same check is R5 of `tools/early_steps_real.py`, added before any released state was read.
+
+**Not established:** why the token parts' turning leaves the energy unchanged; a formula for m_k and s from the initial
+weights good enough to date the falls (a forecast from the initial states with the theory's shift size and D7's
+shrinkage gets the step-0 counts by construction, scores no better per block than version 3, and still removes the
+falls one or two checkpoints early; post hoc, scratch).

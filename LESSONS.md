@@ -3540,6 +3540,11 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-28 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
+  rival.** "The falls vanish because one shared vector is added, without the tokens rearranging" was written from the
+  mean-removed energy barely moving. That energy sits at its floor for nearly orthogonal tokens. Adding the measured
+  shared vector alone to the initial states leaves the falls in place; the token parts also shrink and turn. Rule:
+  **before a sentence says X causes an effect, apply X alone and see the effect.**
 - 2026-12-27 (X19d's substitute reader, #495): its G4 says a bar-blind q gets no label; the reader withheld the
   main label and still printed the edit-alone words for it. `/code-review`, `/challenge-pr`, my check of the
   numbers and CodeRabbit's first pass read past it; CodeRabbit's second pass found it, before any arm was read,
