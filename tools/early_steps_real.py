@@ -18,8 +18,10 @@ released per-block energy or state at steps 2-8 had been read at either time (kn
     R2  cos(shift at state L-1, m) within 0.15 of predicted, steps 4 and 8, where m is the sign of the last
         block's MLP-out bias change at step 2 (the measured update direction; it needs no unigram counts)
     R3  the last block's input (state L-1), step 8: with z the token parts (tokens minus their mean), the scale
-        |z_k|/|z_0| is within 0.07 of 0.77 and cos(z_k, z_0) within 0.07 of 0.85, §10's simulated values.
-        Unchanged token parts (1, 1) and unrelated ones (cos 0) both fail. Step 4 is reported, not judged.
+        |z_k|/|z_0| is within 0.07 of SCALE and cos(z_k, z_0) within 0.07 of COS, the simulated values. Where
+        unchanged token parts (1, 1) would pass, it reads "cannot discriminate" and is not counted: so at 410m's
+        own rate (0.94, 0.96). At the first run's constants (0.77, 0.85, a rate 3.3 x too high) it could fail.
+        Step 4 is reported, not judged.
     R4  per-block RMSE of D5's forecast of dE from step 0, over that of "no change", is at most 0.5 at step 8
     R5  the initial token parts carry the trained per-block energies, steps 4 and 8: with m_k the trained token
         mean and s = |z_k|/|z_0| per state and prompt, the per-block RMSE of dE for (m_k + s z_0) against step k
@@ -44,7 +46,7 @@ from tools import early_steps_sim as sim
 from tools import early_steps_theory as th
 
 SIZE, STEPS = "410m", (0, 2, 4, 8)
-SCALE, COS, TOL_PARTS = 0.77, 0.85, 0.07        # R3, placed: §10's values; unchanged parts are 0.23 and 0.15 away
+SCALE, COS, TOL_PARTS = 0.94, 0.96, 0.07        # R3: means of the two 410m simulations at 410m's own rate, step 8
 RATIO = 0.5                                     # R5 (and R4), placed
 DRAWS = (101, 102, 103)                         # R5's drawn networks
 
@@ -59,11 +61,12 @@ def real_prompts():
     return [tok(PROMPTS[p], truncation=True, max_length=MAX_TOKENS)["input_ids"] for p in V1]
 
 
-def released(seed: int):
+def released(seed: int, hub: Path | None = None):
     from transformers import AutoModelForCausalLM
 
     from trackA_force.a5_seeds import repo_for
-    return lambda step: AutoModelForCausalLM.from_pretrained(repo_for(seed), revision=f"step{step}").float().eval()
+    return lambda step: AutoModelForCausalLM.from_pretrained(repo_for(seed), revision=f"step{step}",
+                                                             cache_dir=hub).float().eval()
 
 
 def falls(E) -> int:
@@ -115,7 +118,10 @@ def judge_falls(trained: int, step0: int, mean_only: int):
     return None if abs(trained - step0) < 2 else abs(mean_only - trained) <= 1
 
 
-def judge_parts(scale: float, cos: float) -> bool:
+def judge_parts(scale: float, cos: float):
+    """R3: None ("cannot discriminate") where unchanged token parts, (1, 1), would pass the constants too."""
+    if abs(1 - SCALE) <= TOL_PARTS and abs(1 - COS) <= TOL_PARTS:
+        return None
     return abs(scale - SCALE) <= TOL_PARTS and abs(cos - COS) <= TOL_PARTS
 
 
@@ -211,6 +217,7 @@ def main():
     ap.add_argument("--sim", type=Path, help="weights saved by early_steps_sim run --save")
     ap.add_argument("--plant", choices=["untrained", "foreign"])
     ap.add_argument("--out", type=Path)
+    ap.add_argument("--hub", type=Path, help="a model cache other than HF_HOME's, for the released checkpoints")
     ap.add_argument("--dry", action="store_true")
     a = ap.parse_args()
     if a.plant and not a.sim:
@@ -223,7 +230,7 @@ def main():
         if a.out is None:
             ap.error("--out is required: a result without a record is not one")
         prompts = sim.eval_prompts() if a.sim else real_prompts()
-        load = simulated(a.sim, a.seed, a.plant) if a.sim else released(a.seed)
+        load = simulated(a.sim, a.seed, a.plant) if a.sim else released(a.seed, a.hub)
         out = evaluate(load, prompts, drawn_states(prompts))
         import torch
         import transformers

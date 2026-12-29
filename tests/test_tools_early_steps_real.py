@@ -7,10 +7,15 @@ from tools import early_steps_real as real
 pytestmark = pytest.mark.pure
 
 
-def test_r3_fails_on_unchanged_and_on_unrelated_token_parts():
-    assert real.judge_parts(0.766, 0.849)
-    assert not real.judge_parts(1.0, 1.0)
-    assert not real.judge_parts(0.77, 0.0)
+def test_r3_says_so_when_unchanged_token_parts_would_pass_it(monkeypatch):
+    monkeypatch.setattr(real, "SCALE", 0.77)
+    monkeypatch.setattr(real, "COS", 0.85)
+    assert real.judge_parts(0.766, 0.849) is True
+    assert real.judge_parts(1.0, 1.0) is False
+    assert real.judge_parts(0.77, 0.0) is False
+    monkeypatch.setattr(real, "SCALE", 0.94)
+    monkeypatch.setattr(real, "COS", 0.96)
+    assert real.judge_parts(0.94, 0.96) is None
 
 
 def test_r5f_is_not_testable_where_the_count_barely_moved():
