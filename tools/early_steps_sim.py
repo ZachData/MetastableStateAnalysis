@@ -7,7 +7,10 @@ The model is transformers' GPTNeoXForCausalLM with every weight redrawn from sma
 the update is c4_train.py's (AdamW betas 0.9/0.95, eps 1e-8, decay 0.1 on matrices, clip 1.0, rate
 1e-3 i / 1430 at iteration i).
 
-    python -m tools.early_steps_sim run --size 410m --seed 0 --arm full --steps 8 --out DIR
+    python -m tools.early_steps_sim run --size 410m --seed 0 --arm full --steps 8 --out DIR [--save]
+
+``--save`` also writes the weights at the released test's steps (0, 2, 4, 8), which ``tools/early_steps_real.py
+--sim DIR`` reads as a case whose answer is known.
 """
 import argparse
 import json
@@ -23,6 +26,7 @@ VOCAB, HEADS = 50304, {"70m": 8, "160m": 12, "410m": 16, "w768L18": 12, "w1024L8
 ARMS = ("full", "writers_frozen", "writers_only", "sgd")
 BATCH, ROW = 24, 129
 LENGTHS = (64, 64, 64, 64, 20, 64, 64)
+SAVE_STEPS = (0, 2, 4, 8)
 
 
 def zipf(s: float):
@@ -99,7 +103,11 @@ def biases(m):
     return {l: m.gpt_neox.layers[l].mlp.dense_4h_to_h.bias.detach().numpy().copy() for l in (0, L - 1)}
 
 
-def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
+def weights_path(out: Path, size: str, seed: int, step: int) -> Path:
+    return out / f"{size}_full_s{seed}_step{step}.pt"
+
+
+def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH, save=False):
     import torch
     import torch.nn.functional as F
     torch.set_num_threads(4)
@@ -145,6 +153,8 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
                             for l in range(len(base[0]))]
         rec["checkpoints"][str(k)] = c
         path.write_text(json.dumps(rec) + "\n")
+        if save and k in SAVE_STEPS:
+            torch.save(m.state_dict(), weights_path(out, size, seed, k))
         if k == steps:
             break
         lr = th.PEAK_LR * k / th.WARMUP
@@ -171,8 +181,11 @@ def main():
     ap.add_argument("--zipf", type=float, default=1.0)
     ap.add_argument("--batch", type=int, default=BATCH)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--save", action="store_true")
     a = ap.parse_args()
-    run(a.size, a.seed, a.arm, a.steps, a.out, a.zipf, a.batch)
+    if a.save and (a.arm != "full" or a.zipf != 1.0):
+        ap.error("--save names its weight files for the full arm at Zipf 1.0 only")
+    run(a.size, a.seed, a.arm, a.steps, a.out, a.zipf, a.batch, a.save)
 
 
 if __name__ == "__main__":

@@ -101,7 +101,8 @@ def test_the_sealed_split_refuses(tmp_path):
 # Only the builder may pass allow_sealed=True (design-L.md "Fixed now", the sealed split), and
 # C8′ (m)'s U2, only behind its committed registry entry (`c8pm.registration`, STATE Blocked 193).
 SEALED_SCOPE = ("tools", "trackA_force", "trackT_timaeus", "prompt_library", "trackC_writeup")
-SEALED_ALLOWED = {"prompt_library/build_l1.py", "trackC_writeup/c8pm.py"}
+# l3_dup: the user's 2026-12-29 pick (X15); compares test's text with the train split, no model reads it
+SEALED_ALLOWED = {"prompt_library/build_l1.py", "prompt_library/l3_dup.py", "trackC_writeup/c8pm.py"}
 
 
 def test_only_the_builder_unseals():

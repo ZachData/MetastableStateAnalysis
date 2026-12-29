@@ -265,3 +265,30 @@ texts would do. A subset with 36 items (DM Mathematics) has a wide interval. "Ne
   corrected code into `data/library/l2p/2026-12-13-r2/` and compared with the first run (`2026-12-13`, kept): all 180 records are bit-identical, and the six labels are unchanged (`status-L.md`).
 - X11b: `n_above_library_median` counts prompts whose value exceeds the median (not percentile > 50); tied nearest-subset modes are all
   listed in a fixed order; the record names the U2 inputs and the code by hash.
+
+## L′ (b): near-duplicates against the Pile's train split (frozen 2026-12-29 11:51, before any train shard was scored whole)
+
+The user's pick (2026-12-29, `docs/state_log.md`, X15). ROADMAP §5 puts it before any registry entry may name
+`test`. No model is read; `test`'s text is read only to compare it.
+
+| fixed | value |
+|---|---|
+| stream | the 30 `train` shards of `monology/pile-uncopyrighted` at the library's revision; each shard's size and sha256 are checked, nothing is kept on disk |
+| candidate | a document containing any of an item's up to 32 windows of 48 bytes of its JSON-encoded text |
+| score | the share of the item's 8-token shingles (words and punctuation marks) the document holds |
+| near-duplicate | score ≥ **0.5** (placed); ≥ 0.2, ≥ 0.9 and = 1 reported beside |
+| the family | the 1024 `val` and 1024 `test` items; the count of near-duplicates per split, and by Pile subset |
+| refusals | fewer than 30 shards, mixed code, a canary text not found on a shard (`l3_dup.py`) |
+
+**Known answer** (`l3_dup known`, run before this section): 20 exact copies all scored 1; 20 with 3 % of words
+replaced all flagged (median 0.83); 20 with 25 % replaced none flagged (max 0.43); 40 items in no document none
+flagged. Planted null fails if the windows or shingles match text that shares only its vocabulary.
+
+**Tried before the freeze:** the known answer above; and a speed run on the first 1,697 documents of shard 00,
+after the 0.5 bar was in the code, which printed one item at 0.81 (137 items hit). The bar did not move.
+
+**Limits.** `pile-uncopyrighted`'s train is the Pile's with some subsets removed; Pythia trained on the full Pile,
+so an item duplicated only in a removed subset reads as clean. A rewrite that leaves no 48-byte window intact is
+not found. A share below 0.5 is not a clean bill: shorter overlaps (a licence, a quotation) stay. A preflight
+report does not apply: there is no null population for a text match.
+
