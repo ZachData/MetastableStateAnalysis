@@ -1618,8 +1618,10 @@ it. Status: 📋; ✅ CI matrix matches the local interpreters (#63).
 
 - 2026-12-28, -29: **the nightly smoke was red two nights on a version the box never runs.** CI installed
   `transformers` 4.57.6 (the newest under `<5`); the numbers are produced on 4.44.2, and `x19d_train.cores` reads an
-  attribute 4.57.6 dropped. The test passed on the box. Pinned `<4.45` in `requirements/heavy.txt` and
-  `pyproject.toml`; the file itself is hashed into the 160m resume state and was left alone.
+  attribute 4.57.6 dropped. The test passed on the box; the rule of 10-21 (run it under 4.57 before the PR) was not
+  followed. The file is hashed into the 160m resume state, so that one test is now an expected failure where the
+  attribute is missing. A first fix pinned `<4.45` for everyone; `tools/run/sweep.sh` requires 4.57.6, and CodeRabbit
+  on #496 caught it.
 - 2026-12-27 (#495): **CI went red on a push that skipped `./scripts/check.sh`.** Before the last commit I ran no check at all after appending a page to `status-C.md`, which staled the phase card (rule `phase-card`); tier 0 failed, tiers 1 and 3 were skipped, so the new tests never ran in CI. Found by `/challenge-pr`. At least the third unchecked commit (09-24, 11-12), so it gets code: `scripts/hooks/pre-push.sh` runs the lint tier (CI's first, ≈ 20 s) and refuses the send; linked into `.git/hooks` on this machine (remove the link to undo; `--no-verify` skips once).
 **Instances.** `main` has **no branch protection**. #57 and #58 were merged
 with CI red. Nightly smoke failed 2026-09-19 → 22 unnoticed.

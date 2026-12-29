@@ -54,8 +54,8 @@ echo "[session_state] If this output was cut to a preview, read the saved full o
 if [ "$have_main" = 1 ]; then
   # newest by commit time is not newest by content once two branches fork (LESSONS 1, 2026-12-29)
   for c in $cands; do
-    git merge-base --is-ancestor "${c##*:}" "$newest" 2>/dev/null ||
-      echo "[session_state] DIVERGED STATE: ${c%:*} changed STATE.md and the one below lacks it; read both: git diff $newest ${c%:*} -- STATE.md"
+    git merge-base --is-ancestor "${c##*:}" "${newest:-origin/main}" 2>/dev/null ||
+      echo "[session_state] DIVERGED STATE: ${c%:*} changed STATE.md and the one below lacks it; read both: git diff ${newest:-origin/main} ${c%:*} -- STATE.md"
   done
   behind=$(git rev-list --count HEAD..origin/main 2>/dev/null)
   if [ -n "$behind" ] && [ "$behind" != "0" ]; then

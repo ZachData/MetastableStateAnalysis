@@ -1077,7 +1077,7 @@ _PREFLIGHT_GRANDFATHERED = frozenset({
 
 
 #: a heading, bold, italic or bold list line that freezes something or amends it ("Amendment", "Amended", "Amendments")
-_FREEZE_MARK = re.compile(r"^[ \t]*(?:#+|(?:[-*]|\d+\.)[ \t]+\*\*|\*\*|[*_](?=\S)).*\b(?:frozen|amend(?:ed|ments?)?)\b",
+_FREEZE_MARK = re.compile(r"^[ \t]*(?:#+|(?:[-*]|\d+\.)[ \t]+\*\*|\*\*|[*_](?=\S)).*(?<![a-z0-9])(?:frozen|amend(?:ed|ments?)?)(?![a-z0-9])",
                           re.I | re.M)
 
 

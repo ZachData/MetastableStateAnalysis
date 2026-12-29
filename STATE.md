@@ -62,7 +62,7 @@ Local box, `/run/media/system/WDS_500`: conda `mets` (`miniforge3/envs/mets/bin/
 
 - **Until the 160m chain ends, do not edit** `x19d160.py`, `x19d_train.py`, `c4_train.py` or `x13f.py` (their hashes are in its records and resume states; a resume refuses), and do not switch branches while it runs. **Until the substitute readouts are read on the arms**, nor `x19d_subst.py` or the files in its `DEPENDS`.
 - `x19g2.py` hashes its pass into its records (`meas`); `s4p_u3.py`, `x21f.py`, `x21e.py` hash themselves into their records: an edit stales them. Never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py` or `c8ps3t.py` (hashes in `meta.json`, `wrapper.json` and the read; `c8ps3t.py` was last amended before any record, 243 (c)). A runner that hashes its own source per record (`x19*.py`, `c10_*.py`, `s2.py`) freezes that file until it exits (LESSONS 3, 12-16). Check a queue with `pgrep -f '^bash ./queue_u2'` (anchored: LESSONS 2).
-- The hook prints the newest STATE, unmerged branches included (12-23), and says `DIVERGED STATE` when another branch's STATE change is not in it (12-29). Start long runs with `scripts/launch.sh`.
+- The hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one newer than main's as `DIVERGED STATE` (12-29). Start long runs with `scripts/launch.sh`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
 - PRs target `main`; confirm a merge with `git merge-base --is-ancestor <tip> origin/main`; after merging main into a branch run `python scripts/merge_drops.py`; resolve conflicts locally, never in GitHub's editor.

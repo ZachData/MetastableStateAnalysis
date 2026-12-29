@@ -111,7 +111,7 @@
     at no cost and the layer still turns; in data without word order an informative bag prevents the repulsive bulk (thin
     between p 0.5 and 0.75); what the heads write about attended tokens: refused on real text (the planted null failed)
     (`status-C.md` "X19t′ on one page")
-  - **Early training steps** (2026-12-28, `docs/EARLY_STEPS.md`; tier 1, drawn weights and synthetic tokens only): through step 8 the change of the token mean alone removes the step-0 falls, and E₁ is the initial token parts plus that mean and one scale per state (passed on three unseen shapes); the token parts do shrink and turn (section 10 there); nothing established about Pythia until the released-weight test runs. `trackC_writeup/status-C.md` "Early training steps on one page"
+  - **Early training steps** (2026-12-28, `docs/EARLY_STEPS.md`; tier 1, drawn weights and synthetic tokens only): through step 8 the change of the token mean alone gives the trained fall counts (20 of 21 checks, post hoc), and E₁ is the initial token parts plus that mean and one scale per state (passed on three unseen shapes); the token parts do shrink and turn (section 10 there); nothing established about Pythia until the released-weight test runs. `trackC_writeup/status-C.md` "Early training steps on one page"
 - **Superseded / wrong:**
   - Track S's S2 R1 (12-28 audit): at step 2000 the symmetric part's V sits at the bottom edge of its random controls
     (1 of 80 as low); C2's "lower than its controls at none of the five labelled steps" holds on its own draws only — `trackC_writeup/status-C.md` "The 12-28 audit on one page"
@@ -174,7 +174,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `ea9f193a49`
+- **Reviewed:** 2026-12-29 · body `509a2c8758`
 <!-- /phase-card -->
 
 ## Units
@@ -12350,12 +12350,13 @@ down **during** the updates: a new design, GPU). Why a fresh optimiser's first u
 `docs/EARLY_STEPS.md` (cloud unit, tier 1; predictions pushed before each run). No released checkpoint, tokenizer or
 Pile batch was used, so **nothing here is established about Pythia**. In simulation the first updates change the token
 mean, more at each depth (size about τ d L^{3/2} times the stream), and shrink and turn the token-specific parts (to
-0.77 and cosine 0.85 at 410m size by step 8). The change of the mean alone removes the falls (same count as trained at
-20 of 21 checks; post hoc, no rule fixed for it). E₁'s level also needs one scale per state (to 8 × 10⁻⁴); that
-reconstruction passed on three unseen shapes. No committed script reproduces these numbers (§10). The reading
+0.77 and cosine 0.85 at 410m size by step 8). The change of the mean alone gives the trained fall counts (20 of 21 checks;
+post hoc, no rule fixed for it). E₁'s level also needs one scale per state (to 8 × 10⁻⁴); that
+reconstruction passed on three unseen shapes, read again after the swap was corrected. No committed script reproduces these numbers (§10). The reading
 "the tokens do not rearrange" was wrong (§10). Version 1 of the theory
-failed four of six predictions, version 2 passed three of five, version 3 passed R2–R4 and the initial-fall counts (7
-shapes) on unrun shapes and failed R1 once and R5 twice. **Yours:** the released-weight test
+failed four of six predictions, version 2 passed three of five, version 3 passed R2–R4 on three never-trained shapes
+(R1 failed on one of them, R5 on two) and the initial-fall counts on seven shapes, one of which, (768, 18), had been
+trained before. **Yours:** the released-weight test
 `python -m tools.early_steps_real --seed 0` (R1–R5 fixed beforehand; **not ready to run**: R3 and R5 cannot fail on
 the change they are about, `EARLY_STEPS.md` §8).
 

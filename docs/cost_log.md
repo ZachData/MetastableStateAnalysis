@@ -878,3 +878,4 @@ Over 2× the median: a second long autonomous session (10 hours on the user's wo
 Cumulative over this cloud session (includes the 12-27 init/transport row's 2.7M). One long session on the user's "work as long as you need".
 | 2026-12-29 | Early steps: version 3, reconstruction, correction and its retraction, the page (cloud) · subagents: web-fetch haiku-5-5 13k | 160 | 365k | 36.9M | 610k | none |
 Over 2× the median: cumulative over this cloud session (includes the 12-28 early-steps row's 19.7M); long waits on CPU runs, and two re-runs of seven trainings after a counterfactual was built wrong.
+| 2026-12-29 | 12-29: cloud branch merged into #496, smoke fix, forked-STATE warning, the stopped chain recorded, sixth /challenge-pr and CodeRabbit · subagents: general-purpose sonnet-5-6 1.6M | 31 | 181k | 3.5M | 51k | #496 |

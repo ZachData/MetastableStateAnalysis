@@ -71,7 +71,8 @@ def test_every_amendment_needs_its_own_line_also_in_an_old_design(tmp_path, monk
 
 @pytest.mark.parametrize("line", [
     "## Amendment 1", "## Amendments", "## Amended at the freeze (2027-01-05)", "**Amended a second time**",
-    "*Amended 2027-01-05 after the first cell refused*", "- **Amendment 1**: a new null", "2. **Amended**, before code",
+    "*Amended 2027-01-05 after the first cell refused*", "_Amended 2027-01-05_", "__Amended__",
+    "- **Amendment 1**: a new null", "2. **Amended**, before code",
 ])
 def test_the_ways_an_amendment_is_written(tmp_path, monkeypatch, line):
     """`/challenge-pr` on #496, fifth round: "Amended", the other usual form, passed."""

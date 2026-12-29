@@ -129,6 +129,8 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
     rec = {"size": size, "seed": seed, "arm": arm, "zipf": zipf_s, "batch": batch, "row": ROW, "checkpoints": {}}
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{size}_{arm}_s{seed}_z{zipf_s}.json"
+    if path.exists() and json.loads(path.read_text()).get("batch") != batch:   # the name does not carry the batch
+        raise SystemExit(f"{path} holds a run at another --batch: give another --out")
     for k in range(steps + 1):
         t0 = time.time()
         E, shift, Ec = measure(m, prompts, base)

@@ -189,6 +189,9 @@ R3 and R5, run the script on a saved simulation where the answer is known, and h
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
 `python -m tools.math_checks.early_steps`. The run records were scratch files and are not committed.
+That sim command is one run. §9's runs are `--steps 12` on its three shapes, two seeds, read by
+`python -m tools.early_steps_v3 read DIR`; `early_steps_read` prints neither Q3's relative change nor Q5's exponent
+comparison; §10 has no script.
 
 ## 9. Version 3 (same day): the direction, the shared slope, saturation; and the initial falls
 
@@ -292,7 +295,7 @@ the last state the swap is made **before** the final LayerNorm, which is then ap
 | m_k + s z₀, s = ‖z_k‖ / ‖z₀‖: mean and one scale per state | 21 of 21 | 8 × 10⁻⁴ (total change up to 0.35) |
 | m₀ + z_k: only the token parts changed | no: keeps falls at early checkpoints, loses most later | 0.32 |
 
-**The falls are removed by the change of the mean alone**, with the initial token parts untouched. **The level of E₁
+**The change of the mean alone gives the trained fall counts** (20 of 21), with the initial token parts untouched. **The level of E₁
 needs the scale too.** The runs are 410m-size (two seeds), (768, 18) and 160m-size at checkpoints 2, 4, 8, and (768, 24),
 (512, 16), (384, 24) at 4, 8, 12 (one seed each); post hoc except as below.
 
@@ -308,7 +311,8 @@ last block, and the section said the mean change alone leaves the falls. It does
 **Predictions for shapes the reconstruction was not found on** ((768, 24), (512, 16), (384, 24), checkpoints 4, 8, 12;
 written before the run, commit `f1ef7e53`): **S1** largest |E₁(m_k + s z₀) − E₁| ≤ 2 × 10⁻³; **S2** its fall count
 within 1; **S3** m_k + z₀ keeps more than half the initial falls at checkpoint 8. **S1 passes** (8 × 10⁻⁴), **S2
-passes** (equal at all nine), **S3 fails** (it keeps none; its recorded pass was the error above).
+passes** (equal at all nine), **S3 fails** (it keeps none; its recorded pass was the error above). These are a
+reanalysis: the swap was corrected after a first reading, on the same shapes, with the thresholds unchanged.
 
 Subtracting only the measured mean change from the **trained** states (m₀ + z_k) leaves 1, 0, 0, 1 falls at step 8 on
 the first four runs (5, 1, 6, 2 at step 0), so removing a shared vector is not expected to bring the falls back. This
