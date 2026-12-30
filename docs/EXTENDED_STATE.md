@@ -25,7 +25,7 @@ status files, since an answer may sit under another ID.
 | ID | What is left | Could change | Cost | Who | Where |
 |---|---|---|---|---|---|
 | X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7; draft `docs/stageC_draft.md` |
-| X19e | Freeze X19a–b's predictions and register them before an unseen model (Pythia-1b or another family) is read | whether the account of the turn predicts | a design + forward passes | the user (registry) | `status-C.md` "X19 on one page" |
+| X19e | Register predictions of the OV turn on an unread model: drafted 12-30 on CRFM GPT-2 small (weights records that exist, never located; a first-step peek in an old log is noted) | whether the turn is general and the account predicts | CPU minutes (P-OV4 ≈ 1 h) | the user (registry) | `trackC_writeup/design-X19e.md` |
 | X19-ioi | An OV edit of the turn's size on IOI (not run: the size is an arbitrary choice) | what the turn does on IOI | GPU, ≈ 1 h | the user | `status-C.md` "X19h″ on one page" |
 
 ## 2 · Two to four weeks out
@@ -42,7 +42,7 @@ status files, since an answer may sit under another ID.
 | X13 | Whether the writers' growth during updates 257–272 drives the later break through training (a held-down arm and its control, under an hour of GPU; needs a design). C8′ (g): (iv)'s other arms (needs training) | `status-C.md` "X13w on one page"; ROADMAP §8 C8′ |
 | X14 | A permutation alignment of A0 and F at 4000; A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h) | ROADMAP §8 C4′ |
 | X16 | b_K: does a reading whose deciding entries are in the top layers move with KBn zeroed (the §12 test could not see it, and did not trigger the default) | `MATH_TRAINING_SYMMETRY.md` §12 |
-| X17 | B4 (particles to function; phase-sized, its own design), then C3 | ROADMAP §8 |
+| X17 | B4 (particles to function; phase-sized), then C3. **Design proposed 12-30, not frozen:** yours to open, with its budget, readout and bar | `trackB_circuit/design-B4.md`, scan `lit-B4.md`; ROADMAP §8 |
 
 ## 4 · Writing, posting and pages
 

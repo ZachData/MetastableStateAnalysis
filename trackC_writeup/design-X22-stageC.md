@@ -1,7 +1,7 @@
 # X22 stage C (toy): does a start whose attention pushes tokens apart train slower, or travel further?
 
-**Status: not frozen.** Frozen when the gate below has passed, in the commit that adds its result. Tier 1; nothing
-registered. The user's pick (2026-12-30 05:02, "Run the CPU toy", `docs/state_log.md`): option B of
+**Status: frozen 2026-12-30 07:25**, in the commit that adds the gate's result (below), before `sym` or `anti`
+trained. Tier 1; nothing registered. The user's pick (2026-12-30 05:02, "Run the CPU toy", `docs/state_log.md`): option B of
 `docs/stageC_draft.md`, this design written and frozen by Claude before any output. Scan:
 `lit-X22-stageC.md`. Code: `x22_stagec.py`; records `data/trackC/x22/stagec/`. CPU.
 
@@ -47,6 +47,14 @@ trained before it.
 Planted null fails if four fresh init-and-data seeds, run through the same readouts, differ from the intact four by
 more than the intact four's own spread on 3 of 4 pairs, in either direction, on T or on D: then the bar is narrower
 than seed-to-seed variation and no word about the treatment means anything.
+
+**Gate result (2026-12-30 07:22): passed.** `reading_gate.json` sha256 `a25d46ad443d`; `intact`, `null`, `halflr`
+trained at HEAD `807eb288`. Bars: T 32 steps, D 0.101. α = 8 from `dose.json`.
+
+| pair | T, seeds 1–4 (against intact's 480, 512, 512, 512) | D, seeds 1–4 (against 1.06, 0.96, 1.02, 0.97) | words |
+|---|---|---|---|
+| `null` | 512, 512, 512, 480 | 1.02, 1.00, 1.03, 1.06 | same, same |
+| `halflr` | 736, 736, 736, 736 | 0.71, 0.69, 0.69, 0.69 | more, less |
 
 ## The verdict, on `sym` against `anti`
 
