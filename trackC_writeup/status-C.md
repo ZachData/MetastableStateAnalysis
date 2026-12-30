@@ -175,9 +175,10 @@
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c) and (s1′d) 2026-12-08: a same-recipe re-run of each early arm, patched, repeats every difference between the doses' homes ("the dose's" twice; the re-runs differ by GPU nondeterminism only) ("C8′ (s1′c) on one page", "C8′ (s1′d) on one page"); (warm) 2026-12-08: BKO, the normal-warmup continuation, sits above the twin B_K, so an excess over B_K is not specific to a kick ("C8′ (warm) on one page"); (s1′e) 2026-12-08: on a second data order (R, a new 1.58 arm) 10 of the 11 group differences repeat, "the dose's on both orders", dose and excess size not separated ("C8′ (s1′e) on one page"); (warm′) run at (warm)'s close ("C8′ (warm) on one page"); (s1′f) 2026-12-08–09: closed at its gate, "not size-matched" (1.58 over 8 updates gave S 2.41, above the gate; its rule allowed no second arm; no homes read) ("C8′ (s1′f) on one page"); (s1′g) 2026-12-09: closed at its gate, "not size-matched" (1.58 over 4 updates gave S 0.18) ("C8′ (s1′g) on one page"); (s1′h) 2026-12-09: the window curve, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on between 5 and 6, none size-matched ("C8′ (s1′h) on one page"); (s2⁸) 2026-12-09: between the readings (five high-rate updates with the fifth at 262 give S 0.78, w5 0.32, w6 1.63; both pure readings excluded; the frozen rule's "the count" is the midpoint's convention; the loss staying up at 263 does not carry the excess) ("C8′ (s2⁸) on one page"); (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
   - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7` and `8` re-read from the saved checkpoints by separate code; every verdict equal to the registry's (`P-SCH6`, `9`–`12` not rebuilt) — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
+  - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 no later than its size-matched control and travels less (gate passed): **"against H-T"**; the heads stay repulsive to 1024 — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-30 · body `1a999a8dd3`
+- **Reviewed:** 2026-12-30 · body `21cfc8aa01`
 <!-- /phase-card -->
 
 ## Units
@@ -1048,6 +1049,56 @@ direction and the early ones less of it; no matrix reaches 0.9. A random set of 
 Control P is by centred variance, so it does not show that no larger one-direction removal exists (a mean shared
 across tokens is not counted). The design's by-depth split of A, B and C was not computed; the depth figures above are
 per-matrix cosines in groups chosen after the read (CodeRabbit on #497).
+
+## X22 stage C (toy) on one page: a start whose heads push tokens apart trains no slower and moves less; "against H-T" (read 2026-12-30)
+
+The user's pick (12-30 05:02, "Run the CPU toy", option B of `docs/stageC_draft.md`). Design
+`design-X22-stageC.md`, frozen at `af540e52` after its gate passed and before `sym` or `anti` trained. Code
+`x22_stagec.py` (`9b3c3b47b8d3` in the reading); records `data/trackC/x22/stagec/` (`dose.json`, `runs/`,
+`reading_gate.json` sha256 `a25d46ad443d`, `reading_arms.json` `20806dc1db64`). CPU, 4 workers, 2 h 05 min (gate) +
+1 h 22 min (arms). Tier 1; nothing registered.
+
+**Dose:** α = 8 (the antisymmetric control left the step-0 fall share within 0.05 of intact on every seed).
+**Gate:** passed (design, "Gate result").
+
+| seed | T, `sym` / `anti` (steps to held-out loss 5.25) | D, `sym` / `anti` (distance travelled, intact = 1) | step-0 loss gap |
+|---|---|---|---|
+| 1 | 512 / 512 | 0.66 / 0.83 | 0.016 |
+| 2 | 544 / 512 | 0.64 / 0.86 | 0.014 |
+| 3 | 512 / 512 | 0.65 / 0.87 | 0.002 |
+| 4 | 512 / 512 | 0.65 / 0.78 | 0.007 |
+
+Bars: T 32 steps, D 0.101. Words: **T same, D less. Verdict (frozen): "against H-T"**: a start whose heads write
+repulsively does not train slower, and it does not travel further.
+
+**Beside (description, no word):**
+- **D's "less" rests on the attractive share.** `sym` starts every head at E2 = 0, and it stays there, so that
+  invariant travels 0. Without it (post hoc) D is 0.75–0.77 against 0.80–0.82, inside the bar ("same"). The verdict
+  is "against H-T" either way.
+- **The repulsive start is not undone in 1024 steps.** At the end, every head of every layer still has E2 = 0 on all
+  four seeds. `anti` and `intact` end at 0.23–0.95 in layers 1–3, and near 0 only in the last layer (the turn
+  `x19t` found).
+- The ending loss is 4.91–4.93 for `sym` and 4.90–4.91 for `anti`. Both reach 5.65 at step 288.
+- **The control is not neutral in training.** At step 256 `anti`'s fall share is 0.42–0.49 and `sym`'s 0.50–0.54,
+  against intact's 0.00–0.04 (intact reaches 0.33–0.41 only at 512). Both edits bring the falls forward. So "matched
+  size" did not mean matched effect, as the design's "Cannot say" warned.
+
+**What it says.** In this toy, a start with every head repulsive costs at most one evaluation interval (32 steps) to
+a held-out level, and training leaves the heads repulsive rather than turning them back. H-T, "a bad start gets moved
+further", reads against here.
+**Not established:** anything about Pythia (the toy's intact turn is in one layer, Pythia's in most); one dose
+(α = 8); four seeds; a 1024-step horizon (the repulsive heads might turn back later); whether the energy falls, rather
+than the edit's size, are what training responds to.
+
+**Re-run** (CPU, ≈ 3.5 h on a loaded machine): `python -m trackC_writeup.x22_stagec dose`, `train --arms
+intact,null,halflr --workers 4`, `read gate`, `train --arms sym,anti --workers 4`, `read arms` (env
+`CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=3`).
+
+**Parked:** (i) the Pythia-70m version of stage C (why: the toy's word may not carry, since its turn is one layer /
+cost: GPU, two units, a new design / could change whether H-T is closed for Pythia); carried to
+`docs/EXTENDED_STATE.md` §3. The user's.
+
+**Queue:** closes X22-C
 
 ## The 12-30 audit on one page: seven registered schedule predictions re-read from the checkpoints (2026-12-30)
 
