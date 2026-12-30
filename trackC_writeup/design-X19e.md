@@ -37,8 +37,11 @@ for a random head); per seed and tag, the median over the 144 heads; "the minimu
 A refusal (no record, a code mismatch, a minimum at the grid's last tag for P-OV3) scores nothing.
 
 **Null and gate.** P-OV1–3 are thresholds on a share whose random value is 0.5: each seed's step-0 median is the
-null and is part of P-OV1. Planted, before reading: each head's core shifted by −c·I reads ≤ 0.25 and by +c·I ≥ 0.75
-(`c9_u2`'s own known answer on `L5H2`-type maps covers the arithmetic). No `tools.design_preflight` report: fixed
+null and is part of P-OV1. **The reader exists, unrun on real records:** `trackC_writeup/x19e_read.py` (P-OV1–3),
+pushed 2026-12-30 before any GPT-2 record was opened. It refuses unless the registry holds a P-OV entry, and it scores
+only those registered. Its tests (`tests/test_x19e_read.py`) plant records: a turn to 0.05 with a 0.2 recovery reads
+holds on all three; a flat 0.5 reads does not hold; a turn without recovery fails P-OV3; a minimum at the last tag
+refuses P-OV3; two codes refuse. P-OV4 still needs a producer (forward passes). No `tools.design_preflight` report: fixed
 thresholds on five seeds, no resampling distribution; say so again at the freeze, with a "Tried before the freeze:"
 line.
 
@@ -50,9 +53,9 @@ registered prediction about the turn.
 ## Registry text, ready to paste (the user's edit)
 
 Each entry needs: the statement above verbatim; `h0` and `falsifier` as above; `instrument`
-"`c9_u2` weights records on the five CRFM GPT-2 small seeds, `data/trackC/c9/2026-11-26-u2a/weights`, read by a
-reader written and pushed before the records are opened"; `phase` "X19e"; `gate` "the planted shift above, and the
-records' code hash"; `cost` "CPU minutes (P-OV4: about 1 h)"; `relevance` "whether the OV turn is general".
+"`c9_u2` weights records on the five CRFM GPT-2 small seeds, `data/trackC/c9/2026-11-26-u2a/weights`, read by
+`trackC_writeup/x19e_read.py` (pushed before the records were opened; its sha256 at registration)"; `phase` "X19e";
+`gate` "the reader's planted-record tests, and the records' single code hash"; `cost` "CPU minutes (P-OV4: about 1 h)"; `relevance` "whether the OV turn is general".
 
 ## Choices that are yours
 
