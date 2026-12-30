@@ -97,8 +97,15 @@ def per_seed(e: np.ndarray) -> dict:
             "P-OV3": bool(k < len(GRID) - 1 and med[-1] - med[k] >= RECOVERY)}
 
 
+NEEDS = {"P-OV1": ("start", "least", "least_at"), "P-OV2": ("least_at", "layers_turned"),
+         "P-OV3": ("least", "least_at", "end", "still_falling")}
+
+
 def score(shares: dict, ids) -> dict:
-    cells = {s: per_seed(e) for s, e in shares.items()}
+    """Only the registered entries' cells, and only the numbers they need, are kept (CodeRabbit on #498): an
+    unregistered entry's result is not computed into the output."""
+    keep = {k for i in ids for k in (i, *NEEDS[i])}
+    cells = {s: {k: v for k, v in per_seed(e).items() if k in keep} for s, e in shares.items()}
     out = {"seeds": cells}
     for i in ids:
         n = int(sum(c[i] for c in cells.values()))

@@ -66,6 +66,13 @@ def test_still_falling_at_last_tag_does_not_hold(tmp_path):
     assert all(c["still_falling"] for c in res["seeds"].values())
 
 
+def test_only_registered_cells_are_kept(tmp_path):
+    _write(tmp_path, _turn(0.05, 0.2))
+    res = x.score(x.load(tmp_path), ("P-OV1",))
+    assert set(res) == {"seeds", "P-OV1"}
+    assert all(set(c) == {"P-OV1", "start", "least", "least_at"} for c in res["seeds"].values())
+
+
 def test_two_codes_refuse(tmp_path):
     _write(tmp_path, _turn(0.05, 0.2))
     f = tmp_path / "alias" / "step0.json"

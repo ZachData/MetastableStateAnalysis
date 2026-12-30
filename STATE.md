@@ -16,7 +16,8 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 ## Blocked on the user
 
 - B4 (particles to function), a proposed design, not frozen: open it, its budget, readout and bar. `trackB_circuit/design-B4.md`.
-- X19e, OV-turn predictions on CRFM GPT-2, drafted: register or not, and which. `trackC_writeup/design-X19e.md`.
+- X19e, OV-turn predictions on CRFM GPT-2, drafted: register or not, and which; P-OV3's 0.1 bar sits on Pythia-160m's own values at the token-matched end (≈ 7 of 10 seeds), so fix the bar or the matching first. `trackC_writeup/design-X19e.md` "Choices that are yours".
+- Stage C at a natural dose (α = 1, a sign-keeping arm, a planted lr × 0.9 gate arm; ≈ 1.5 CPU-h): run or not (`/challenge-pr` on #498; `docs/EXTENDED_STATE.md` §6).
 - `P6-R4`'s registry note (your edit, `docs/EXTENDED_STATE.md` §5); copy `trackC_writeup/paper/` to Overleaf (§6 wording A is in).
 
 ## Open PRs and branches

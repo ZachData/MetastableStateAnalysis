@@ -69,7 +69,7 @@ status files, since an answer may sit under another ID.
 
 ## 6 · Small things that are not yet rows
 
-- Stage C at a natural dose (`/challenge-pr` on #498): α = 1 with a third, sign-keeping arm (OV × (1 + α)) and a planted lr × 0.9 arm in the gate (≈ 1.5 CPU-h, a new design; could change "against H-T" to "not tested at natural size"; `status-C.md` "X22 stage C (toy)" Parked (ii)).
+- Stage C at a natural dose (`/challenge-pr` on #498): α = 1 with a third, sign-keeping arm (OV × (1 + α)) and a planted lr × 0.9 arm in the gate (≈ 1.5 CPU-h, a new design; could change "against H-T" to "not tested at natural size"; `status-C.md` "X22 stage C (toy)" Parked (ii)). Its producer, unlike `x22_stagec.py` (not edited: its hash is in the 20 records the page cites), must refuse treatment training and `read arms` without a passing gate record, check every reused record's α and the token inputs' digests (`prep.json`), and refuse a stale record instead of overwriting it (CodeRabbit on #498).
 - The toy at decay 1.0 past 3072: at 0.01 the late repulsive layer reverses by 9216 (`status-C.md` "X19t past 3072 steps"); whether the strong-decay arm (0.00 at 3072) does too (≈ 6 CPU-h; changes whether "a phase of early training" holds across decay).
 - With the next trainer: check `meta.json` before a last-step resume returns, and refuse a per-tensor NaN (`c8ps3[mpqr]_train.py`; not edited now because the recorded runs hash them).
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
