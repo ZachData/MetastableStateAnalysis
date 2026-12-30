@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-29 20:22 (all computations stopped on the user's word). **Overwrite this line.**
+**Last updated:** 2026-12-30 06:05 (the 160m chain resumed on your word; CPU work beside it). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -9,18 +9,19 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 | | |
 |---|---|
-| Running | **Nothing.** You said "stop all computations" (12-29 20:22). **X19d at 160m** is stopped in `Pi` at step 1350 of 2000 (`resume.pt` saved 20:18). **Restart only on your word:** `bash data/trackC/x19d/m160_run/resume.sh` (GPU; `Pi` ≈ 12 h more, then `PiR` ≈ 37 h) |
-| Next, Claude | only after a restart: when the chain's `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
+| Running, GPU | **X19d at 160m**, resumed 12-30 04:57 (your "continue the gpu run"): `Pi` at step 1405 of 2000 at 06:03; `Pi` done ≈ 12-30 17:00–18:00, then `PiR` (2000 steps) ≈ 36–40 h more (64.5–73 s a step, slower under CPU load). Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
+| Running, CPU | stage C toy's gate (`data/trackC/x22/stagec/gate_run`, ≈ 07:20; if it passes, commit the freeze, then the arms and X19t4 past 3072, ≈ 5.5 h) and the second audit (`data/trackC/audit1230/sch2_run`, `P-SCH10`, `11`) |
+| Next, Claude | the two toys' pages; when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user
 
-- Older decisions, nine of them, and the paper's §6 sentence (three wordings): `docs/decisions_2026-12-29.md`.
-- Stage C of init/transport: `docs/stageC_draft.md` (recommends closing it without training).
-- What to open next: `docs/EXTENDED_STATE.md` §1–§3.
+- B4 (particles to function), a proposed design, not frozen: open it, its budget, readout and bar. `trackB_circuit/design-B4.md`.
+- X19e, OV-turn predictions on CRFM GPT-2, drafted: register or not, and which. `trackC_writeup/design-X19e.md`.
+- `P6-R4`'s registry note (your edit, `docs/EXTENDED_STATE.md` §5); copy `trackC_writeup/paper/` to Overleaf (§6 wording A is in).
 
 ## Open PRs and branches
 
-**One PR: from `claude/chain-stopped-1229`** (this note only). #497 and #496 are merged.
+**One PR: #498, from `claude/chain-stopped-1229`** (the session's work goes on it). #497 and #496 are merged.
 
 ## Where things stand
 
