@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-29 18:20 (the eight-hour run closed; the chain still trains). **Overwrite this line.**
+**Last updated:** 2026-12-29 20:22 (all computations stopped on the user's word). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -9,8 +9,8 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 | | |
 |---|---|
-| Running | **X19d at 160m** (holds the GPU), from 12-29 11:21: `Pi` from ≈ step 868 of 2000, then `PiR` (≈ 66 s an update: ≈ 21 h, then ≈ 37 h). **Before a driver change or reboot:** `kill -- -$(cat data/trackC/x19d/m160_run/launcher.pid)`; after, `bash data/trackC/x19d/m160_run/resume.sh` (loses ≤ 25 updates) |
-| Next, Claude | when the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
+| Running | **Nothing.** You said "stop all computations" (12-29 20:22). **X19d at 160m** is stopped in `Pi` at step 1350 of 2000 (`resume.pt` saved 20:18). **Restart only on your word:** `bash data/trackC/x19d/m160_run/resume.sh` (GPU; `Pi` ≈ 12 h more, then `PiR` ≈ 37 h) |
+| Next, Claude | only after a restart: when the chain's `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user
 
@@ -20,7 +20,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 ## Open PRs and branches
 
-**One PR: #497** from `claude/x22-test` (the early-steps released test and the eight-hour run; both reviews answered; yours to merge). #496 is merged. Nightly smoke was red on `main` before that merge.
+**One PR: from `claude/chain-stopped-1229`** (this note only). #497 and #496 are merged.
 
 ## Where things stand
 
@@ -36,7 +36,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 ## Hazards (history: `LESSONS.md`)
 
-- **Until the 160m chain ends:** do not edit `x19d160.py`, `x19d_train.py`, `c4_train.py`, `x13f.py` (a resume refuses), and do not switch branches. **Until the substitute readouts are read on the arms:** nor `x19d_subst.py` or its `DEPENDS`.
+- **Until the 160m chain ends, stopped or running:** do not edit `x19d160.py`, `x19d_train.py`, `c4_train.py`, `x13f.py` (a resume refuses), and do not switch branches. **Until the substitute readouts are read on the arms:** nor `x19d_subst.py` or its `DEPENDS`.
 - These hash code into records; an edit stales them: `x19*.py`, `c10_*.py`, `s2.py`, `s4p_u3.py`, `x21e.py`, `x21f.py`, and never edit `c8ps3[pqrtu]_train.py`, `c8pforeign_train.py`, `c8ps3t.py`.
 - "The repulsive phase" is two measurements (token-level, weight-level): say which.
 - `git fetch` and recheck HEAD before every commit. Push with the default SSH key; never set `GIT_SSH_COMMAND`.
