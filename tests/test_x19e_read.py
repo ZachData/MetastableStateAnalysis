@@ -57,9 +57,13 @@ def test_last_layer_only_fails_every_depth(tmp_path):
     assert res["P-OV2"]["label"] == "does not hold"
 
 
-def test_minimum_at_last_tag_refuses_recovery(tmp_path):
+def test_still_falling_at_last_tag_does_not_hold(tmp_path):
+    """A turn that deepens through the window is h0 ("the turn lasts"), not a refusal (/challenge-pr on #498)."""
     _write(tmp_path, lambda seed, i: np.full((x.LAYERS, x.HEADS), 0.5 - 0.4 * i / (len(x.GRID) - 1)))
-    assert x.score(x.load(tmp_path), ("P-OV3",))["P-OV3"]["label"] == "refused"
+    res = x.score(x.load(tmp_path), x.IDS)
+    assert res["P-OV3"]["label"] == "does not hold" and res["P-OV3"]["seeds_holding"] == 0
+    assert res["P-OV1"]["label"] == "holds"
+    assert all(c["still_falling"] for c in res["seeds"].values())
 
 
 def test_two_codes_refuse(tmp_path):
@@ -72,11 +76,36 @@ def test_two_codes_refuse(tmp_path):
         x.load(tmp_path)
 
 
-def test_refuses_before_registration(tmp_path, monkeypatch):
+def _registry(tmp_path, *entries):
     reg = tmp_path / "registry.json"
-    reg.write_text(json.dumps({"predictions": [{"id": "P-A5"}]}))
-    monkeypatch.setattr(x, "REGISTRY", reg)
-    monkeypatch.setattr(x, "registered", lambda registry=reg: [])
+    reg.write_text(json.dumps({"predictions": [{"id": "P-A5", "status": "active", "instrument": "", "superseded_by": None},
+                                               *entries]}))
+    return reg
+
+
+def _entry(i, instrument, status="active", superseded_by=None):
+    return {"id": i, "status": status, "instrument": instrument, "superseded_by": superseded_by}
+
+
+def test_refuses_before_registration(tmp_path):
+    reg = _registry(tmp_path)
+    assert x.registered(reg) == []
     with pytest.raises(x.X19eRefused):
-        x.read(tmp_path)
+        x.read(tmp_path, registry=reg)
+
+
+def test_registered_reads_active_entries_naming_the_fingerprint(tmp_path):
+    sha = x.code_sha()
+    reg = _registry(tmp_path, _entry("P-OV3", f"read by x19e_read.py, fingerprint {sha}"),
+                    _entry("P-OV1", f"x19e_read.py {sha}"),
+                    _entry("P-OV2", f"x19e_read.py {sha}", status="withdrawn"))
+    assert x.registered(reg) == ["P-OV1", "P-OV3"]
+    sup = _registry(tmp_path, _entry("P-OV1", f"x19e_read.py {sha}", superseded_by="P-OV1b"))
+    assert x.registered(sup) == []
+
+
+def test_refuses_an_entry_naming_another_fingerprint(tmp_path):
+    reg = _registry(tmp_path, _entry("P-OV1", "x19e_read.py 000000000000"))
+    with pytest.raises(x.X19eRefused):
+        x.registered(reg)
 

@@ -2,8 +2,10 @@
 X19e's reader (`design-X19e.md`): the OV-turn predictions P-OV1-P-OV3 scored on the five CRFM GPT-2 small seeds'
 weights records from C9 U2a (`data/trackC/c9/2026-11-26-u2a/weights/<seed>/step<s>.json`, each head's attractive
 share by layer). Written and pushed before those records are opened. **It refuses to read unless the registry holds
-at least one P-OV entry**, and it scores only the entries registered. P-OV4 (induction) needs forward passes and a
-producer of its own; it is not read here.
+at least one active P-OV entry whose `instrument` names this file's fingerprint** (`core.record_load.fingerprint`
+over this file; printed by `python -m trackC_writeup.x19e_read sha`), so a reader edited after registration does not
+score; it scores only the active entries (not withdrawn, dormant or superseded). P-OV4 (induction) needs forward
+passes and a producer of its own; it is not read here.
 
     python -m trackC_writeup.x19e_read read [--records <dir>]
 
@@ -11,7 +13,8 @@ Rules, as `design-X19e.md` states them, per seed on the median over the 144 head
 - P-OV1: the step-0 median in [0.4, 0.6] and the least median over tags 10-16000 at most 0.25; holds on >= 4 of 5.
 - P-OV2: at that least tag, at least 9 of the 12 layers' medians at most 0.25; holds on >= 4 of 5.
 - P-OV3: the median at 16000 exceeds the least by >= 0.1; holds on >= 4 of 5. A seed whose least is at 16000
-  refuses the entry.
+  (still falling at the window's end) does not hold: that is h0, "the turn lasts" (`/challenge-pr` on #498; the
+  first draft refused the entry there).
 A refusal (a missing record, records of two codes, a seed or grid other than the design's) scores nothing.
 """
 import argparse
@@ -20,6 +23,7 @@ from pathlib import Path
 
 import numpy as np
 
+from core.record_load import fingerprint
 from core.records import write_record
 
 REPO = Path(__file__).resolve().parent.parent
@@ -38,9 +42,22 @@ class X19eRefused(RuntimeError):
     pass
 
 
-def registered(registry: Path = REGISTRY) -> list:
-    ids = [p["id"] for p in json.loads(registry.read_text())["predictions"]]
-    return [i for i in IDS if i in ids]
+def code_sha() -> str:
+    return fingerprint(Path(__file__))
+
+
+def registered(registry: Path | None = None, sha: str | None = None) -> list:
+    """The active P-OV ids in the registry; refuses one whose `instrument` does not name this reader's fingerprint."""
+    preds = json.loads((registry or REGISTRY).read_text())["predictions"]
+    sha = sha or code_sha()
+    out = []
+    for p in preds:
+        if p["id"] not in IDS or p.get("status") != "active" or p.get("superseded_by"):
+            continue
+        if sha not in str(p.get("instrument", "")):
+            raise X19eRefused(f"{p['id']}: its instrument does not name this reader's fingerprint {sha}")
+        out.append(p["id"])
+    return [i for i in IDS if i in out]
 
 
 def load(records: Path) -> dict:
@@ -76,38 +93,39 @@ def per_seed(e: np.ndarray) -> dict:
             "layers_turned": layers_turned,
             "P-OV1": bool(START[0] <= med[0] <= START[1] and med[k] <= TURNED),
             "P-OV2": layers_turned >= LAYERS_NEEDED,
-            "P-OV3": None if k == len(GRID) - 1 else bool(med[-1] - med[k] >= RECOVERY)}
+            "still_falling": k == len(GRID) - 1,
+            "P-OV3": bool(k < len(GRID) - 1 and med[-1] - med[k] >= RECOVERY)}
 
 
 def score(shares: dict, ids) -> dict:
     cells = {s: per_seed(e) for s, e in shares.items()}
     out = {"seeds": cells}
     for i in ids:
-        vals = [c[i] for c in cells.values()]
-        if any(v is None for v in vals):
-            out[i] = {"label": "refused", "why": "a seed's least share is at the grid's last tag"}
-        else:
-            n = int(sum(vals))
-            out[i] = {"label": "holds" if n >= SEEDS_NEEDED else "does not hold", "seeds_holding": n}
+        n = int(sum(c[i] for c in cells.values()))
+        out[i] = {"label": "holds" if n >= SEEDS_NEEDED else "does not hold", "seeds_holding": n}
     return out
 
 
-def read(records: Path) -> None:
-    ids = registered()
+def read(records: Path, registry: Path | None = None) -> None:
+    ids = registered(registry)
     if not ids:
-        raise X19eRefused("no P-OV entry in claims/registry.json: register before reading (design-X19e.md)")
+        raise X19eRefused("no active P-OV entry in claims/registry.json: register before reading (design-X19e.md)")
     res = score(load(records), ids)
-    write_record(OUT / "reading.json", {**res, "registered": ids, "records": str(records)}, require=("seeds",))
+    write_record(OUT / "reading.json", {**res, "registered": ids, "records": str(records), "code": code_sha()},
+                 require=("seeds",))
     for i in ids:
         print(i, res[i])
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["read"])
+    ap.add_argument("cmd", choices=["read", "sha"])
     ap.add_argument("--records", type=Path, default=RECORDS)
     a = ap.parse_args()
-    read(a.records)
+    if a.cmd == "sha":
+        print(code_sha())
+    else:
+        read(a.records)
 
 
 if __name__ == "__main__":
