@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-30 10:40 (the 160m chain running on your word; CPU work beside it). **Overwrite this line.**
+**Last updated:** 2026-12-30 13:05 (the 160m chain running on your word; the audit done, the toy past 3072 running). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -10,7 +10,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 | | |
 |---|---|
 | Running, GPU | **X19d at 160m**, resumed 12-30 04:57 (your "continue the gpu run"): `Pi` at step 1405 of 2000 at 06:03; `Pi` done ≈ 12-30 17:00–18:00, then `PiR` (2000 steps) ≈ 36–40 h more (64.5–73 s a step, slower under CPU load). Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
-| Running, CPU | X19t past 3072 steps (`data/trackC/x22/stagec/arms_run` stages 3–4; step 2000 of 9216 at 10:38, 18 steps a minute, so ≈ 17:20) and the audit's n-gram rows (`data/trackC/audit1230/ngram_run`, ≈ 13:40). Stage C's toy read "against H-T"; every audited verdict and date agreed (`status-C.md`) |
+| Running, CPU | X19t past 3072 steps (`data/trackC/x22/stagec/arms_run` stages 3–4; step 5376 of 9216 at 13:00, 24 steps a minute since 10:38 with the audit ended, so ≈ 15:45). Done: stage C's toy read "against H-T"; the 12-30 audit, every audited verdict and every dated row of the timeline (n-gram rows too) equal to the record (`status-C.md`) |
 | Next, Claude | the two toys' pages; when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user
