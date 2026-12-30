@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-30 13:05 (the 160m chain running on your word; the audit done, the toy past 3072 running). **Overwrite this line.**
+**Last updated:** 2026-12-30 15:00 (the 160m chain running on your word; the CPU work you picked is done). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -9,9 +9,9 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 | | |
 |---|---|
-| Running, GPU | **X19d at 160m**, resumed 12-30 04:57 (your "continue the gpu run"): `Pi` at step 1405 of 2000 at 06:03; `Pi` done ≈ 12-30 17:00–18:00, then `PiR` (2000 steps) ≈ 36–40 h more (64.5–73 s a step, slower under CPU load). Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
-| Running, CPU | X19t past 3072 steps (`data/trackC/x22/stagec/arms_run` stages 3–4; step 5376 of 9216 at 13:00, 24 steps a minute since 10:38 with the audit ended, so ≈ 15:45). Done: stage C's toy read "against H-T"; the 12-30 audit, every audited verdict and every dated row of the timeline (n-gram rows too) equal to the record (`status-C.md`) |
-| Next, Claude | the two toys' pages; when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
+| Running, GPU | **X19d at 160m**, resumed 12-30 04:57 (your "continue the gpu run"): `Pi` at step 1880 of 2000 at 14:53; `Pi` done ≈ 12-30 17:00, then `PiR` (2000 steps) ≈ 36–40 h more (64.5–73 s a step, slower under CPU load). Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
+| Done 12-30, CPU | stage C's toy, "against H-T"; the toy past 3072, "reversed" (its late repulsive layer is attractive again by 9216); the 12-30 audit, every audited verdict and every dated row of the timeline equal to the record (`status-C.md`) |
+| Next, Claude | when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user
 

@@ -176,9 +176,10 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
   - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7`, `8`, `10`, `11` re-read from the saved checkpoints by separate code, every verdict equal to the registry's (`P-SCH6`, `9`, `12` not rebuilt); every dated row of the timeline on 410m seed 0 (E2–E5, E7, E8 from the weights, E6u, E6b from the corpus too) rebuilt, every date the paper's — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
   - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 no later than its size-matched control and travels less (gate passed): **"against H-T"**; the heads stay repulsive to 1024 — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
+  - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; the toy's late repulsive layer is a phase of early training (decay 1.0 not run) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-30 · body `d21fa51979`
+- **Reviewed:** 2026-12-30 · body `ccb322477f`
 <!-- /phase-card -->
 
 ## Units
@@ -1049,6 +1050,47 @@ direction and the early ones less of it; no matrix reaches 0.9. A random set of 
 Control P is by centred variance, so it does not show that no larger one-direction removal exists (a mean shared
 across tokens is not counted). The design's by-depth split of A, B and C was not computed; the depth figures above are
 per-matrix cosines in groups chosen after the read (CodeRabbit on #497).
+
+## X19t past 3072 steps on one page: the toy's late repulsive layer does not last; by 9216 it is attractive again, "reversed" (read 2026-12-30)
+
+The user's pick (12-30 05:02, "Toy past 3072 steps"). Design `design-X19t4.md`, frozen at `82ca97f3` before any
+output. Code `x19t4.py` over `x19t3.fit`, unchanged (`145bd474f1f1`); records `data/trackC/x19t/t4/`
+(`H8L_s1`–`4.json`, `reading.json`). `H8`, weight decay 0.01, seeds 1–4, 9216 steps; CPU, 3 threads, 6 h 03 min
+beside the 160m GPU run and the 12-30 audit. Tier 1; nothing registered.
+
+**Known answer:** at 3072 each seed's last-layer E2 equals the recorded `H8L` run's (gap 0.0 on all four).
+**Gate:** held-out loss 4.15–4.18 at 9216 on all four (bar ≤ 5.08).
+
+Last layer's median-head E2 (attractive share; 0.5 is no lean, lower is repulsive), seeds 1–4:
+
+| step | E2 | |
+|---|---|---|
+| 0 | 0.51, 0.41, 0.52, 0.51 | the random start |
+| 768 | 0.07, 0.04, 0.04, 0.05 | the turn's deepest |
+| 3072 | 0.23, 0.28, 0.19, 0.14 | X19t″'s last step |
+| 5376 | 0.48, 0.37, 0.34, 0.33 | |
+| 9216 | **0.69, 0.68, 0.49, 0.57** | ≥ 0.5 on 3 of 4: **"reversed"** |
+
+The climb is steady on every seed from 768 to 9216 (every 768 steps in `reading.json`'s `path`), with no plateau.
+**Beside:** without each head's largest eigenvalue the layer's E2 at 9216 is 0.60, 0.66, 0.49, 0.54, so the
+attraction is in the bulk, not one direction. The first three layers' medians at 9216 are 0.51–0.93 (seed by seed in
+`H8L_s*.json`): at the end no layer is repulsive. The last layer's map keeps moving (`moved_last`, its change from step 0 over its
+step-0 norm: 5.2–6.3 at 3072, 15–18 at 9216), and held-out loss falls from 4.43–4.45 to 4.15–4.18 over the same span.
+
+**What it says.** In the toy the late repulsive layer is a phase of early training: it forms by 768 and is gone by
+about 6000–9000 steps under weak decay. X19t″'s "holds at 3072" was a step on the way back. Claude's lean was
+"partly" (0.6); "reversed" had 0.15.
+
+**What it does not say.** Why it reverses (decay 0.01 is weak; whether decay 1.0, which held at 0.00 to 3072, also
+reverses is not run); whether it turns again later; anything about Pythia, where the turn is in every layer and its
+partial recovery after 2000 is too (the design's "Cannot say"). One arm, four seeds, one size.
+
+**Re-run** (CPU, ≈ 6 h with 3 threads on a loaded machine): `python -m trackC_writeup.x19t4 train`, then `read`.
+
+It answers `docs/EXTENDED_STATE.md` §6's unnumbered row on the toy's late layer at weak decay, now replaced there by
+the decay-1.0 question.
+
+**Queue:** closes nothing
 
 ## X22 stage C (toy) on one page: a start whose heads push tokens apart trains no slower and moves less; "against H-T" (read 2026-12-30)
 

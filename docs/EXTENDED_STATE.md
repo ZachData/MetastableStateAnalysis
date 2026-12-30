@@ -69,7 +69,7 @@ status files, since an answer may sit under another ID.
 
 ## 6 · Small things that are not yet rows
 
-- The toy's late layer at weak decay: median-head E2 rises from 0.05 (step 768) to 0.21 (3072). A run past 3072 would say whether the turn reverses (≈ 3 CPU-h; changes only what the toy can say about lasting; `status-C.md` "X19t″ on one page").
+- The toy at decay 1.0 past 3072: at 0.01 the late repulsive layer reverses by 9216 (`status-C.md` "X19t past 3072 steps"); whether the strong-decay arm (0.00 at 3072) does too (≈ 6 CPU-h; changes whether "a phase of early training" holds across decay).
 - With the next trainer: check `meta.json` before a last-step resume returns, and refuse a per-tensor NaN (`c8ps3[mpqr]_train.py`; not edited now because the recorded runs hash them).
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
 - After the 160m chain: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking its code hash (`status-C.md` "The 12-28 audit").
