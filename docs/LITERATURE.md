@@ -107,6 +107,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | A3 | `trackA_force/lit-A3.md` | Scan 2026-10-19, before A3's design froze |
 | C2, A5 | `trackA_force/lit-C2.md` | Scan 2026-10-18, before C2's inputs opened and A5 registered |
 | Track B | `trackB_circuit/lit-B.md` | Scan 2026-10-13, at Track B's opening |
+| B4 | `trackB_circuit/lit-B4.md` | Scan 2026-12-30, for the proposed `design-B4.md`: no causal test of a weights-only K-composition score head by head found |
 | C2 unit 1 | `trackC_writeup/lit-C2-unit1.md` | 2026-10-22: full texts, a delta scan, a suite for Blocked 92 (ii); has [R] rows |
 | C2′ | `trackC_writeup/lit-C2p-fulltext.md` | 2026-10-30: the draft's citations checked against the full texts in `docs/readings/`; has [R] rows |
 | C4 | `trackC_writeup/lit-C4.md` | Scan 2026-11-09, before C4's design froze (the schedule intervention) |
