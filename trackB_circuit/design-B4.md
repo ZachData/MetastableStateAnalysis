@@ -6,7 +6,9 @@
 ## The question in plain words
 
 B2 found, from weights alone, that 11 heads after layer 5 have keys that read the space `L5H2` (the previous-token
-head) writes into. That is an overlap of two subspaces. It does not show that anything travels along it. B4 asks:
+head) writes into: **the listed readers** are the heads of `c6_pairs.json`'s `l5h2_readers_all` at ≥ 10× chance
+(overlap ≥ 10/64 at r = 16, step 143000): `L8H6`, `L7H1`, `L7H7`, `L8H9`, `L9H0`, `L7H8`, `L8H7`, `L11H14`, `L10H9`,
+`L10H0`, `L11H2` (the record lists 16 at ≥ 4×; the next, `L6H3`, is at 9.1×). That is an overlap of two subspaces. It does not show that anything travels along it. B4 asks:
 **when `L5H2`'s message changes, do the heads with a large overlap change where they look, and does the change go
 through the overlapping part of the message?**
 
@@ -36,7 +38,7 @@ looks for the particle whose note matches.
 
 | | statistic | null | word |
 |---|---|---|---|
-| **F1, the main one** | Spearman ρ, over every head after layer 5, between B2's weight overlap with `L5H2` (`c6_pairs.json`) and `M(r)` under the full `Δ` | the overlaps permuted within layer, 10 000 draws | **weights predict the channel** (ρ > 0, p ≤ 0.001) / not shown |
+| **F1, the main one** | Spearman ρ, over every head after layer 5 (288), between B2's weight overlap with `L5H2` (row `L5H2` of the full `O16` matrix at step 143000, `data/b2/2026-10-18-table/step143000.npz`; `c6_pairs.json` keeps only the 16 heads at ≥ 4× chance) and `\|M(r)\|` under the full `Δ` (direction-agnostic, as F2: the counterfactual may lower attention to `j + 1`) | the overlaps permuted within layer, 10 000 draws, against the same `\|M(r)\|` | **weights predict the channel** (ρ > 0, one-sided, p ≤ 0.001) / not shown |
 | F2, per listed reader (11) | `\|M(r)\|`'s rank among the same layer's heads outside the list | those heads | **reads it** (rank 1 of the layer's non-listed heads) / not shown |
 | F3, per reader that reads it | the share `M(P Δ) / M(Δ)`, `P` onto the top-8 directions of `L5H2`'s write space that the reader's `W_K` takes | 200 random 8-dimensional subspaces of the same write space, each part rescaled to `\|P Δ\|` | **carried by the overlap** (share above the 0.95 quantile) / not shown |
 

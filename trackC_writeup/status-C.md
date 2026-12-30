@@ -179,7 +179,7 @@
   - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0 not run) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-30 · body `23ed7b1d00`
+- **Reviewed:** 2026-12-30 · body `528dae35df`
 <!-- /phase-card -->
 
 ## Units
@@ -1071,10 +1071,13 @@ Last layer's median-head E2 (attractive share; 0.5 is no lean, lower is repulsiv
 | 5376 | 0.48, 0.37, 0.34, 0.33 | |
 | 9216 | **0.69, 0.68, 0.49, 0.57** | ≥ 0.5 on 3 of 4: **"reversed"** |
 
-The climb is steady on every seed from 768 to 9216 (every 768 steps in `reading.json`'s `path`), with no plateau.
+The median rises on every seed from 768 to 9216 (`reading.json`'s `path`, at 768, 1500, 2000, 3072, then every 768
+steps; 1536 and 2304 were not recorded), with one dip (seed 2, 0.35 at 3840 to 0.33 at 4608) and one flat interval
+(seed 3, 0.37 at 6144 and 6912).
 **Beside:** without each head's largest eigenvalue the layer's E2 at 9216 is 0.60, 0.66, 0.49, 0.54, so the
 attraction is in the bulk, not one direction. The first three layers' medians at 9216 are 0.51–0.93 (seed by seed in
-`H8L_s*.json`): at the end no layer is repulsive. The last layer's map keeps moving (`moved_last`, its change from step 0 over its
+`H8L_s*.json`). So at the end no layer is repulsive on seeds 1, 2 and 4; on seed 3 the last layer is at 0.49, just
+under 0.5 and far from its 0.04 at 768. The last layer's map keeps moving (`moved_last`, its change from step 0 over its
 step-0 norm: 5.2–6.3 at 3072, 15–18 at 9216), and held-out loss falls from 4.43–4.45 to 4.15–4.18 over the same span.
 
 **What it says.** Under decay 0.01 at a constant learning rate (the toy has no annealing, unlike Pythia), the toy's
@@ -1182,6 +1185,13 @@ over the seven arms' saved states; rule T as above, KU computed here, importing 
 |---|---|---|
 | `P-SCH10` | B_K↑ has a transient at the three τ arms, onset 280 at each: holds | holds, onset 280 |
 | `P-SCH11` | each arm's KU minimum within 5 × 10⁻⁸ of `reading_depth.json`; labels F′, F¹′, F_w transient, A0′, BKO, B_O none, B_K↑ transient with KU 1.0947 at 264, above θ: does not hold | falsified, B_K↑ 1.0947 at 264 |
+
+After CodeRabbit on #498: the audit's state lists equal the producer's (`c8p.depth_states`) on every arm but two
+differences. The branch arms also hold step 256, the branch point (left out of KU_min, as the producer does). `BO8`
+lacks step 1000 (`range(528, 1001, 16)` stops at 992). Step 1000 was measured afterwards with the audit's own
+functions (not committed, the file unedited since its hash is in the 176 records): `BO8` still has no transient at
+the three τ, KU_min stays 1.058735 at 258 (KU 4.50 at 1000), with or without 256. P-SCH11's "refused under five
+labelled arms" is not coded in `read()`, but it does not arise: 7 labelled arms, none mixed.
 
 `P-SCH6`, `9` and `12` were not rebuilt (each needs its own instrument: per-token KL paths, Lanczos sharpness,
 the library's items).

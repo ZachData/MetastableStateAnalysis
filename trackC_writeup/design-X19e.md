@@ -66,8 +66,12 @@ registered prediction about the turn.
 Each entry needs: the statement above verbatim; `h0` and `falsifier` as above; `instrument`
 "`c9_u2` weights records on the five CRFM GPT-2 small seeds, `data/trackC/c9/2026-11-26-u2a/weights`, read by
 `trackC_writeup/x19e_read.py` (pushed before the records were opened), fingerprint <the output of
-`python -m trackC_writeup.x19e_read sha` at registration>" (the reader refuses an entry without it); `phase` "X19e";
-`gate` "the reader's planted-record tests, and the records' single code hash"; `cost` "CPU minutes (P-OV4: about 1 h)"; `relevance` "whether the OV turn is general".
+`python -m trackC_writeup.x19e_read sha` at registration>" (the reader refuses an entry without it); `phase` "C"
+(`tools/check_registry.py` `PHASE_VALUES`); `experiment` "X19e"; `gate` empty (no p-value: thresholds on five
+seeds; a `gate` must resolve to `module:function`), with the planted-record tests and the records' single code hash
+named in `notes`; `cost` "CPU minutes (P-OV4: about 1 h)"; `relevance` a number (as the other entries', e.g. 0.4),
+its reason ("whether the OV turn is general") in `notes`. **`tools/check_registry.py`'s `ID_PATTERN` has no `P-OV`
+family yet**: registering extends it in the same commit (after CodeRabbit on #498).
 
 ## Choices that are yours
 

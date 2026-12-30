@@ -10,7 +10,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 | | |
 |---|---|
 | Running, GPU | **X19d at 160m**, resumed 12-30 04:57 (your "continue the gpu run"): `Pi` at step 1880 of 2000 at 14:53; `Pi` done ≈ 12-30 17:00, then `PiR` (2000 steps) ≈ 36–40 h more (64.5–73 s a step, slower under CPU load). Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
-| Done 12-30, CPU | stage C's toy, "against H-T"; the toy past 3072, "reversed" (its late repulsive layer is attractive again by 9216); the 12-30 audit, every audited verdict and every dated row of the timeline equal to the record (`status-C.md`) |
+| Done 12-30, CPU | stage C's toy, "against H-T"; the toy past 3072 under decay 0.01, "reversed" (last-layer E2 ≥ 0.5 at 9216 on 3 of 4 seeds; decay 1.0 not run past 3072); the 12-30 audit, every audited verdict and every dated row of the timeline equal to the record (`status-C.md`) |
 | Next, Claude | when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user

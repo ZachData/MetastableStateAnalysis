@@ -94,11 +94,23 @@ def _entry(i, instrument, status="active", superseded_by=None):
     return {"id": i, "status": status, "instrument": instrument, "superseded_by": superseded_by}
 
 
-def test_refuses_before_registration(tmp_path):
+def test_refuses_before_registration(tmp_path, monkeypatch):
+    """Refused on the registry alone: no record is opened (load would fail the test)."""
     reg = _registry(tmp_path)
     assert x.registered(reg) == []
-    with pytest.raises(x.X19eRefused):
+    monkeypatch.setattr(x, "load", lambda *a: pytest.fail("records opened before registration"))
+    with pytest.raises(x.X19eRefused, match="register before reading"):
         x.read(tmp_path, registry=reg)
+
+
+@pytest.mark.parametrize("recovery,holds", [(0.1, True), (0.3 - 0.2, True), (0.0999, False)])
+def test_recovery_bar_is_inclusive_up_to_rounding(tmp_path, recovery, holds):
+    """0.3 - 0.2 is 0.09999999999999998 in floating point: on the bar, so it holds; 0.0999 does not."""
+    def f(seed, i):
+        v = 0.5 if i == 0 else 0.2 if i < len(x.GRID) - 1 else 0.2 + recovery
+        return np.full((x.LAYERS, x.HEADS), v)
+    _write(tmp_path, f)
+    assert x.score(x.load(tmp_path), ("P-OV3",))["P-OV3"]["label"] == ("holds" if holds else "does not hold")
 
 
 def test_registered_reads_active_entries_naming_the_fingerprint(tmp_path):

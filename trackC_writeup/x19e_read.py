@@ -35,6 +35,8 @@ GRID = (0, 10, 20, 40, 60, 80, 100, 150, 200, 250, 350, 400, 450, 500, 550, 600,
         1100, 1200, 1400, 1600, 1800, 2000, 2400, 2800, 3200, 3600, 4000, 6000, 8000, 12000, 16000)
 LAYERS, HEADS = 12, 12
 TURNED, START, LAYERS_NEEDED, RECOVERY, SEEDS_NEEDED = 0.25, (0.4, 0.6), 9, 0.1, 4
+#: the inclusive bars (<= 0.25, >= 0.1) are compared with this slack, so a value on the bar up to rounding counts
+EPS = 1e-9
 IDS = ("P-OV1", "P-OV2", "P-OV3")
 
 
@@ -88,13 +90,13 @@ def per_seed(e: np.ndarray) -> dict:
     med = np.median(e.reshape(len(GRID), -1), axis=1)
     later = range(1, len(GRID))
     k = min(later, key=lambda i: med[i])
-    layers_turned = int((np.median(e[k], axis=1) <= TURNED).sum())
+    layers_turned = int((np.median(e[k], axis=1) <= TURNED + EPS).sum())
     return {"start": float(med[0]), "least": float(med[k]), "least_at": GRID[k], "end": float(med[-1]),
             "layers_turned": layers_turned,
-            "P-OV1": bool(START[0] <= med[0] <= START[1] and med[k] <= TURNED),
+            "P-OV1": bool(START[0] - EPS <= med[0] <= START[1] + EPS and med[k] <= TURNED + EPS),
             "P-OV2": layers_turned >= LAYERS_NEEDED,
             "still_falling": k == len(GRID) - 1,
-            "P-OV3": bool(k < len(GRID) - 1 and med[-1] - med[k] >= RECOVERY)}
+            "P-OV3": bool(k < len(GRID) - 1 and med[-1] - med[k] >= RECOVERY - EPS)}
 
 
 NEEDS = {"P-OV1": ("start", "least", "least_at"), "P-OV2": ("least_at", "layers_turned"),
