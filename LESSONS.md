@@ -23,7 +23,7 @@ sentence.** Update this table when an instance is added.
 | Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
-| A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
+| A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23); again 12-30 (a quieter run's wall time) | nothing forces it; logs without `wall_s` |
 | An empty or degenerate record reads as a result | 2 | ✅ `core/records.write_record`, lint `json-writer` | runners written before them |
 | `require=` names a text key | 2 | ✅ lint `require-text-key` | |
 | A record is reused after its code or inputs changed | 2, 3 | 📋 `core/record_load.py` (12-23) | ⚠️ no lint forces it; older runners |
@@ -529,6 +529,11 @@ world moves, nobody updates the line, and the next session acts on it.
   `git show origin/main:STATE.md`. Third instance; the fix (the hook printing
   `origin/main`'s copy after a fetch) is a `.claude/settings.json` change, so
   it is the user's (Blocked 4's reason).
+- **2026-12-30, X19t past 3072 steps, an estimate taken from a run on a quieter machine.** `STATE.md` gave
+  "≈ 13:00" (about 4 h for 9216 steps) from the earlier 3072-step runs' wall time. Beside the 160m GPU chain and
+  three CPU audits it ran 18 steps a minute: about 8 h 30 min, finishing near 17:20. No run wasted; STATE was
+  corrected at 10:38. Rule unchanged: **quote a wall time from the rate measured on the run's first output, under
+  the load it actually shares** (`tools/rate.py` for logs that carry `wall_s`; this toy's log does not).
 - **2026-10-07, a solo timing extrapolated to a pool** (1e U2): one long run
   took 143 s alone, ~700 s each with 14 workers (memory-bound n × n float64
   arrays), so the "~25 min" first estimate was 1 h 50 min. No run wasted.
