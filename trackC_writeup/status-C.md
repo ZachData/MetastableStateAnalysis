@@ -105,7 +105,7 @@
   - Paper: every model read (2026-11-24; writing only, nothing computed): `paper/` §4.2 tabulates every model's two dates (on every warmup run that dates both, E₁'s break comes first) and Dodecahedron's gate refusal; §5 adds the finer 70m grid (E₁ before the centred break, which is one saved step before induction on both harness arms: aligned by §5's convention); the rest of the plan is ROADMAP §8 C9 — `trackC_writeup/status-C.md` "Paper: every model read"
   - **X22 stages A and B** (2026-12-28, `design-X22a.md`, `design-X22b.md`; tier 1): on `pythia-410m` seeds 3 and 8 the falls of step 8 are removed by the rank-one and bias part of the weights' change (post hoc: by the output matrices' rank-one changes alone, not by the biases); projecting the biases' shared vector out reads "mixed"; ten trained seeds against ten inits read "mixed" (stable ranks move in a common direction more than norms; no number ends tighter across seeds than at init). `trackC_writeup/status-C.md` "X22 stage B on one page"
   - **X22 stage B's leftovers** (2026-12-29, `design-X22c.md`; tier 1): with a control that projects, X4 reads "mixed" (the shared vector returns 1–2 of 4–8 falls, a random direction none); the step-8 writers' rank-one outputs are "not one direction" (median cosine 0.80 to the common one, bar 0.9) — `trackC_writeup/status-C.md` "X22 stage B's two leftovers"
-  - **X19t″** (2026-12-29, `design-X19t3.md`; tier 1, toy): with only attention's mean output used by the loss the last layer still turns repulsive (E2 0.03–0.17, four seeds, real text and a bigram chain); long horizon and strong decay running — `trackC_writeup/status-C.md` "X19t″ on one page"
+  - **X19t″** (2026-12-29, `design-X19t3.md`; tier 1, toy): with only attention's mean output used by the loss the last layer still turns repulsive (E2 0.03–0.17, four seeds, real text and a bigram chain); at 3072 steps it holds under decay 0.01 (0.21, rising from 0.05 at 768) and 1.0 (0.00) — `trackC_writeup/status-C.md` "X19t″ on one page"
   - **C8′ (d)'s later transition-5 runs, read 2026-12-28** (`design-X13t5.md`): F and A0 show none ("F⅒'s own"). `trackC_writeup/status-C.md` "C8′ (d) on one page"
   - **X22 stage A** (2026-12-28, `design-X22a.md`; tier 1): a closed-form spread around the init recursion is calibrated on drawn weights; the ten released step-0 checkpoints read "as the law" by a test that sees a 1.1× output scale; the fall rate shrinks with width, at the predicted rate. `trackC_writeup/status-C.md` "X22 stage A on one page"
   - **X19t′** (2026-12-28, `design-X19t2.md`; tier 1): removing the toy's turned last-layer attention costs 0.02–0.04
@@ -176,7 +176,7 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `021b6dbbe5`
+- **Reviewed:** 2026-12-29 · body `c991addfaa`
 <!-- /phase-card -->
 
 ## Units
@@ -742,11 +742,11 @@ do not give it when independent tokens do (under their large eigenvalue).
 **Parked.** An ablation of the toy's last layer in `H8` and `BIG` (what the repulsive heads are for). The sign at
 longer horizons with weight decay large enough to act.
 
-## X19t″ on one page: the toy's late layer turns repulsive with only attention's mean output used by the loss; long horizon and strong decay pending (part A read 2026-12-29)
+## X19t″ on one page: the toy's late layer turns repulsive with only attention's mean output used by the loss, and the turn holds at 3072 steps under both decays (read 2026-12-29)
 
 `design-X19t3.md` (frozen and pushed before output; the user's 12-29 pick, one unit beyond the thread's budget).
 Tier 1. `x19t3.py`; records `data/trackC/x19t/t3/`.
-**Queue:** closes nothing
+**Queue:** closes X19t-p
 
 **Part A.** The parked question ("attention's output detached from the loss") cannot move a weight, by construction
 (the known answer: a detached run leaves every VO exactly at init). Run instead: every layer's attention output is
@@ -764,6 +764,23 @@ rank one, and the accumulated matrix is still repulsive across its spectrum (the
 
 **Not established:** anything about Pythia (its turn is in every layer); which part of the rank-one gradient, the mean
 loss signal or the mean value, sets the sign; earlier layers.
+
+**Part B.** Attention intact, `H8`, 3072 steps, weight decay 0.01 (`H8L`) and 1.0 (`H8D`; about 5 % of the initial
+weights is left). The gate (held loss ≤ 5.08) passes on all eight runs.
+
+| arm, seeds 1–4 at step 3072 | last layer's median-head E2 | without each head's largest eigenvalue | movement ‖ΔVO‖ / ‖VO₀‖ | held loss | word |
+|---|---|---|---|---|---|
+| `H8L`, decay 0.01 | 0.23 0.28 0.19 0.14 | 0.34 0.37 0.31 0.22 | 5.2–6.3 | 4.43–4.45 | **holds** |
+| `H8D`, decay 1.0 | 0.00 0.00 0.00 0.00 | 0.00 in all four | 1.9–2.1 | 4.92–4.95 | **holds** |
+
+| median of seeds | step 0 | 256 | 512 | 768 | 1500 | 2000 | 3072 |
+|---|---|---|---|---|---|---|---|
+| `H8L` | 0.51 | 0.26 | 0.06 | 0.05 | 0.11 | 0.13 | 0.21 |
+| `H8D` | 0.51 | 0.22 | 0.01 | 0.00 | 0.00 | 0.00 | 0.00 |
+
+Both leans (holds 0.8 and 0.6) are right. **For this toy:** the turn is not a leftover of the init; with the init
+almost decayed away, every median head is wholly repulsive. **With weak decay "holds" is near its edge:** E2 rose
+from 0.05 at step 768 to 0.21 at 3072, one seed is past 0.25, and nothing says it stops there.
 
 ## X22 step 0 on one page: the released step-0 checkpoints fall as drawn weights do, by a count too coarse to say much (read 2026-12-27)
 

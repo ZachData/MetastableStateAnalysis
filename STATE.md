@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-29 14:58 (eight-hour run beside the 160m chain; the queue is `docs/EXTENDED_STATE.md`). **Overwrite this line.**
+**Last updated:** 2026-12-29 18:20 (the eight-hour run closed; the chain still trains). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -10,8 +10,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 | | |
 |---|---|
 | Running | **X19d at 160m** (holds the GPU), from 12-29 11:21: `Pi` from ≈ step 868 of 2000, then `PiR` (≈ 66 s an update: ≈ 21 h, then ≈ 37 h). **Before a driver change or reboot:** `kill -- -$(cat data/trackC/x19d/m160_run/launcher.pid)`; after, `bash data/trackC/x19d/m160_run/resume.sh` (loses ≤ 25 updates) |
-| Running (CPU, detached) | the toy's part B (`data/trackC/x19t/t3_run/`: `H8L`, `H8D`, 3072 steps; `trackC_writeup/design-X19t3.md`), then its `read` |
-| Next, Claude | add part B to `status-C.md` "X19t″ on one page", close X19t-p. When the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
+| Next, Claude | when the chain's `read` ends: `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
 
 ## Blocked on the user
 
@@ -21,7 +20,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 ## Open PRs and branches
 
-**One PR: from `claude/x22-test`** (the early-steps released test and the eight-hour run). #496 is merged. Nightly smoke was red on `main` before that merge.
+**One PR: #497** from `claude/x22-test` (the early-steps released test and the eight-hour run; both reviews answered; yours to merge). #496 is merged. Nightly smoke was red on `main` before that merge.
 
 ## Where things stand
 

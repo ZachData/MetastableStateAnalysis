@@ -26,7 +26,6 @@ status files, since an answer may sit under another ID.
 |---|---|---|---|---|---|
 | X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7; draft `docs/stageC_draft.md` |
 | X19e | Freeze X19a–b's predictions and register them before an unseen model (Pythia-1b or another family) is read | whether the account of the turn predicts | a design + forward passes | the user (registry) | `status-C.md` "X19 on one page" |
-| X19t-p | The toy's two leftovers: part A read (the layer turns with only attention's mean used); part B (3072 steps, strong decay) running | whether the turn lasts | CPU, running | Claude | `status-C.md` "X19t″ on one page" |
 | X19-ioi | An OV edit of the turn's size on IOI (not run: the size is an arbitrary choice) | what the turn does on IOI | GPU, ≈ 1 h | the user | `status-C.md` "X19h″ on one page" |
 
 ## 2 · Two to four weeks out
@@ -77,6 +76,7 @@ status files, since an answer may sit under another ID.
 
 ## 6 · Small things that are not yet rows
 
+- The toy's late layer at weak decay: median-head E2 rises from 0.05 (step 768) to 0.21 (3072). A run past 3072 would say whether the turn reverses (≈ 3 CPU-h; changes only what the toy can say about lasting; `status-C.md` "X19t″ on one page").
 - With the next trainer: check `meta.json` before a last-step resume returns, and refuse a per-tensor NaN (`c8ps3[mpqr]_train.py`; not edited now because the recorded runs hash them).
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
 - After the 160m chain: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking its code hash (`status-C.md` "The 12-28 audit").
