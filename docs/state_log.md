@@ -1485,3 +1485,15 @@ near-duplicate check; a memo on older decisions, wordings for the paper's §6, a
 | audit | C10 U4's 96 arms at 4000 and 143000 reproduce | `status-C.md` "The 12-28 audit" |
 | reviews | `/challenge-pr` (5 findings) and CodeRabbit (22) answered on #497; lint rule 20 | #497 |
 
+
+## Decided 2026-12-30 05:02, yours: ten hours or more beside the resumed 160m chain
+
+The user: "continue the gpu run and work from state on whatever we can for at minimum 10hrs". The chain resumed at
+2026-12-30 04:57 (HEAD f19bc01c, `Pi` from step 1350). One batch of questions; the answers, verbatim:
+
+| question | answer |
+|---|---|
+| Which CPU work should fill the next 10+ hours beside it? (in the order listed) | "More audit (Recommended), Toy past 3072 steps, B4 design draft, X19e predictions draft" |
+| Init/transport stage C | "Run the CPU toy" (option B of `docs/stageC_draft.md`: design written and frozen by Claude before any output) |
+| The nine older decisions (`docs/decisions_2026-12-29.md`) | "All as recommended" |
+| Paper §6 sentence | "A: show both (Recommended)" |

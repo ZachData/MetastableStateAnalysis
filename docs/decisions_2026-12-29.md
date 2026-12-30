@@ -1,6 +1,6 @@
 # The older open decisions, with a recommendation each (2026-12-29)
 
-For the user (picked 12-29, "Old decisions memo"). Nothing here is decided. Full texts: `docs/state_log.md`;
+For the user (picked 12-29, "Old decisions memo"). **Decided 2026-12-30: all as recommended; paper §6 wording A** (`docs/state_log.md`). Full texts: `docs/state_log.md`;
 the live rows: `docs/EXTENDED_STATE.md` §5. A reply like "as recommended" or "as recommended, except 7" is enough.
 
 ## Short version

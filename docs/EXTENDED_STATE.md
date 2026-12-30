@@ -64,15 +64,8 @@ status files, since an answer may sit under another ID.
 *Numbers are stable; full texts are in `docs/state_log.md`.*
 
 - L′ (b): whether the loader or the registry check must make an entry that names `test` say what it does with `prompt_library/near_train_v1.json` (`status-L.md` "L′ (b)"; `/challenge-pr` on #497).
-- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide; the `P-I5` half ended 12-10).
-- 5. Whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
-- 6. Which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
-- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card; `P-ST1` dropped from it 12-10).
-- 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2).
-- 11, 19. 1d (paused): unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
-- 40. 10.3 (F14): dropped from Phase 10, or run after it.
-- 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
-- 158, 163. The paper's §7 second C4 paragraph; training symmetry 163 (b′), (c), (d).
+- P-I1: scored on the 7 prompts it was calibrated on (12-30); it still needs which heads are scored and the relay-count null's shape before it gives a p-value (`p7_motifs/status-7.md`).
+- P6-R4: `model` stays the unit (12-30); the sentence for the entry's notes is the user's edit: "the draw is shared between layers only where their `u_s` widths match".
 
 ## 6 · Small things that are not yet rows
 
