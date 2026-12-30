@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
-| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only` and `page-queue-line` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
+| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
@@ -33,6 +33,7 @@ sentence.** Update this table when an instance is added.
 | A gate or rule that cannot pass or fail | 6 | ✅ lint `design-preflight` (`tools.design_preflight`) | ⚠️ the largest group; new shapes on 12-18 and 12-19 |
 | A control or null frozen without being run on a planted case | 6 | ✅ lint `design-preflight`: a "Tried before the freeze:" line, new designs and new amendments against `tools/freeze_baseline.cfg` (12-28) | it asks for the words; a line can say "nothing"; a freeze written as plain prose in an old design passes |
 | A planted null that shares the bar's generator | 6 | ✅ lint `planted-null-fault` (12-24) | it asks for the fault in words; nothing tests the sentence |
+| A training constant of the released runs is assumed, not read from their config | 6 | 📋 the early-steps peaks are pinned by a test (12-29) | other simulators and schedules; no comparison with released weights is forced |
 | A headline says more than its table | 11 | 📋 `/challenge-pr` | review only |
 | A figure is rounded twice, from a printout | 11 | sentence: round once, from the record (12-27) | ⚠️ no check designed |
 
@@ -68,6 +69,10 @@ sentence.** Update this table when an instance is added.
   STATE at 14:58 and was passed over. Both forks also held commits the other lacked. Now code: the hook prints
   `DIVERGED STATE` for an unmerged STATE change newer than main's that the printed one lacks
   (`tests/test_session_state_hook.py`; one older than main's last STATE commit stays silent).
+- 2026-12-29 (the older-decisions memo, CodeRabbit on #497): **the memo recommended dropping `P-ST1`, which you had
+  dropped on 12-10.** I wrote it from the status files' option text and did not look in `docs/state_log.md`'s decision
+  tables. Now code: lint `memo-cites-decision` (rule 20) makes a memo section or a queue §5 line about an item in
+  such a table cite the decision's date.
 - 2026-12-29: **STATE said the 160m chain was running and to keep it running, after you had stopped it.** The stop
   (12-28 ≈ 21:40) went into a memory note and not into STATE or a commit. A process check at session start caught it
   before anything was restarted. Rule: **stopping a run is a unit: STATE says so in the same turn.**
@@ -1736,6 +1741,18 @@ needs the user to enable it on GitHub.
 
 ## 6. Statistical designs that could not have rejected
 
+- 2026-12-29 (X19t, a Parked row). "Does the turn form with attention's output detached from the loss?" was queued for
+  two days as a test of whether the turn needs use. Detached attention gets no gradient, so no weight can move and the
+  answer is fixed by construction. Caught when the design was written; the run replaced it with attention's mean output
+  and said so. **A queued question gets the same "can it come out either way" check as a design.**
+- 2026-12-29 (early steps, the released test). The theory and simulator ran `pythia-410m` at 70m's peak rate, 10⁻³;
+  its published config says 3 × 10⁻⁴. The test was calibrated on that simulator, so every planted case passed or failed
+  as designed, and the released run then failed three rules for a reason no calibration could show. The rate was already
+  written in `MATH_TRAINING_SYMMETRY.md` ("410m's 3 of 3.52"). **A calibration against our own simulator checks the
+  rule, not the simulator: read each training constant from the released run's config, and compare one raw quantity
+  (how far the weights moved) with the simulator before a released state is scored.** Guard: `tests/
+  test_tools_early_steps_rates.py`. Second of its kind after C6 U0's schedule form (a cosine the runs did not train
+  under).
 - 2026-12-29 (the early-steps released test, `/challenge-pr` on #496): **a rule kept after the finding that emptied
   it.** R3 asks whether the mean-removed E₁ moves; a later section of the same document found the token parts do change
   and that this quantity cannot show it. The rules sit in a docstring, so lint `design-preflight` never saw them, and

@@ -13,16 +13,25 @@ from tools import init_energy as ie
 from trackC_writeup import x22_spread as xs
 
 VAR = ie.VAR_PRE
-PEAK_LR, WARMUP = 1e-3, 1430
+PEAK_LR, WARMUP = 1e-3, 1430      # 70m's peak, and that of every shape not named in PEAKS
 SHAPES = {"70m": (512, 6), "160m": (768, 12), "410m": (1024, 24),
           "w768L18": (768, 18), "w1024L8": (1024, 8),      # unrun when version 2 was written
           "w768L24": (768, 24), "w512L16": (512, 16), "w384L24": (384, 24)}      # unrun when version 3 was written
 TOL = 1e-3
 
 
-def tau(checkpoint: int) -> float:
-    """Summed LR of the updates in checkpoint ``checkpoint``: update k has rate PEAK (k-1)/WARMUP."""
-    return PEAK_LR * sum(range(checkpoint)) / WARMUP
+# Pythia's own peaks by (d, L), from EleutherAI/pythia models/<size>/*.yml. Until 2026-12-29 every size used 1e-3, so
+# 410m ran 3.3 x too fast (docs/EARLY_STEPS.md §8).
+PEAKS = {(768, 12): 6e-4, (1024, 24): 3e-4}
+
+
+def peak(d: int, L: int) -> float:
+    return PEAKS.get((d, L), PEAK_LR)
+
+
+def tau(checkpoint: int, d: int, L: int) -> float:
+    """Summed LR of the updates in checkpoint ``checkpoint``: update k has rate peak (k-1)/WARMUP."""
+    return peak(d, L) * sum(range(checkpoint)) / WARMUP
 
 
 def _gauss(n=200):
@@ -232,7 +241,7 @@ def predict(d: int, L: int, checkpoints=(0, 2, 3, 4, 5, 6, 8, 16), n=64, ids=Non
     x2 = np.array([norm2(G, propagate) for G in Gs])
     D0, cos0 = D, cos
     for c in checkpoints:
-        t = tau(c)
+        t = tau(c, d, L)
         cos_c = cos0
         if scramble:
             D, cos_c = saturated(fwd, chi, x2, t)
@@ -258,7 +267,7 @@ def freeze(path):
         rs = [predict(d, L, cks, ids=ids) for ids in sim.eval_prompts()]
         out[name] = {
             "falls": {c: float(sum(r["rows"][c]["exp_falls"] for r in rs)) for c in cks},
-            "shift_norm": {c: (tau(c) * rs[0]["D"]).tolist() for c in cks},
+            "shift_norm": {c: (tau(c, d, L) * rs[0]["D"]).tolist() for c in cks},
             "cos_top": rs[0]["cos_top"].tolist(),
             "sign_agree_block0_last": [float(1 - np.arccos(rs[0]["overlap"][i]) / np.pi) for i in (0, -1)],
             "push": {c: [r["rows"][c]["push"].tolist() for r in rs] for c in cks},

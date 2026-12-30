@@ -43,6 +43,8 @@ def main():
         if not full:
             continue
         L = th.SHAPES[size][1]
+        if any(r.get("peak_lr") != th.peak(*th.SHAPES[size]) for r in full):
+            raise SystemExit(f"refusing: a {size} record was made at another peak rate, or does not say")
         rs = theory(size, "--v2" in sys.argv)
         D, cos = rs[0]["D"], rs[0]["cos_top"]
         print(f"\n== {size}: {len(full)} seeds")
@@ -53,7 +55,7 @@ def main():
         print("P1 shift norm, measured / tau D at states L/2, L-1")
         for k in (2, 4, 6, 8):
             m = np.mean([r["checkpoints"][str(k)]["shift_norm"] for r in full], axis=0)
-            print(f"  ck {k}: {m[L // 2] / (th.tau(k) * D[L // 2]):.2f} {m[L - 1] / (th.tau(k) * D[L - 1]):.2f}")
+            print(f"  ck {k}: {m[L // 2] / (th.tau(k, *th.SHAPES[size]) * D[L // 2]):.2f} {m[L - 1] / (th.tau(k, *th.SHAPES[size]) * D[L - 1]):.2f}")
         print(f"P2 cos(shift, s_top) at L/2, L-1; predicted {cos[L // 2]:.3f} {cos[L - 1]:.3f}")
         for k in (2, 4, 6, 8):
             m = np.mean([r["checkpoints"][str(k)]["shift_cos_top"] for r in full], axis=0)

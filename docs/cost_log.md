@@ -880,3 +880,5 @@ Cumulative over this cloud session (includes the 12-27 init/transport row's 2.7M
 Over 2× the median: cumulative over this cloud session (includes the 12-28 early-steps row's 19.7M); long waits on CPU runs, and two re-runs of seven trainings after a counterfactual was built wrong.
 | 2026-12-29 | 12-29: cloud branch merged into #496, smoke fix, forked-STATE warning, the stopped chain recorded, sixth /challenge-pr and CodeRabbit · subagents: general-purpose sonnet-5-6 1.6M | 31 | 181k | 3.5M | 51k | #496 |
 | 2026-12-29 | 160m chain restarted; STATE/queue cut to open work, two lints · subagents: general-purpose sonnet-5-6 2.3M | 36 | 239k | 5.4M | 69k | #496 |
+| 2026-12-29 | 12-29 eight-hour run beside the 160m chain: released early-steps test, near-duplicate scan, X22 and toy leftovers, audit, memos, two reviews · subagents: general-purpose sonnet-5-6 5.8M | 245 | 365k | 55.5M | 196k | #497 |
+Cumulative: the same session as the row above (5.4M), so this unit is about 50M. Over 2× the median: eight hours on the user's word, six units and two reviews through a compaction, with waits on CPU runs that each re-read the context (`LESSONS.md` 9).

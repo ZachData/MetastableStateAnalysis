@@ -2,6 +2,8 @@
 
 Theory and simulation for `docs/BRIEF_EARLY_STEPS.md`. Tier 1, nothing registered, no released checkpoint read.
 **Read §10 with §2–§8:** the mean change removes the falls, but the tokens' arrangement does change.
+**Corrected 2026-12-29:** every "410m" and "160m" number here was computed at 70m's peak rate; 410m's is 3.3× smaller.
+The released test failed (§8). **Queue:** closes nothing
 **Exit condition:** P1–P6 below read, each claim labelled, the hand-off script written. **Budget: one unit.**
 
 ## 1. Setting
@@ -176,19 +178,109 @@ checkpoint 8.** Monotone energy from step 8 is therefore not evidence that the n
 
 ## 8. Hand-off: the test on released checkpoints
 
-`python -m tools.early_steps_real --seed 0`, on the machine that holds them (steps 0, 2, 4, 8; CPU, forward passes).
-Its rule, R1–R4, is in the script's docstring, fixed before any released per-block energy at steps 2–8 was read. Amended the same day, still before any was read: it tests version 3 (§9) with the same thresholds and prints version 2 beside.
-`--dry` runs it on drawn weights without a download. **Do not switch branches there while the 160m chain runs.**
+`python -m tools.early_steps_real --seed 0 --out FILE`, on the machine that holds them (steps 0, 2, 4, 8; CPU,
+forward passes). The rules R1–R5f are in the script's docstring. **Do not switch branches there while the 160m chain
+runs.**
 
-**Not ready to run** (`/challenge-pr` on #496, sixth round, 2026-12-29; no released state has been read, so the rules
-can still be changed). R3 cannot see §10's change: shrinking and turning 64 Gaussian token parts that much moves the
-mean-removed E₁ by 9 × 10⁻⁷ (the reviewer's check), against a bar of 10⁻². A pass is not evidence that the tokens do
-not rearrange. R5's level half would likely pass random token parts of the right norm (not run). Before the run: amend
-R3 and R5, run the script on a saved simulation where the answer is known, and have it write a record.
+**Made ready 2026-12-29 12:06, before any released state at steps 2–8 was read** (`/challenge-pr` on
+#496, sixth round: the old R3 could not see the token parts change, and the old R5's level bar is passed by another
+network's token parts). R3 now measures the token parts against §10's 0.77 and 0.85; R5 asks that the initial token
+parts carry the trained per-block energies better than a drawn network's; the fall count is judged only where it
+moved by 2 or more; the level gap is recorded, not judged.
+
+**Calibration** (`--sim`, 410m size, weights saved by the simulator from committed code; this also reproduces §10's
+token parts, which its scratch script had measured):
+
+| case | R1 | R2 | R3 | R4 | R5 | R5f | R3's scale, cos | R5's ratio at 8 |
+|---|---|---|---|---|---|---|---|---|
+| simulated seed 0 | pass | pass | pass | pass | pass | pass | 0.766, 0.849 | 0.248 |
+| simulated seed 1 | pass | pass | pass | pass | pass | not testable | 0.769, 0.852 | 0.257 |
+| planted: untrained (step 0 at every step) | fail | fail | fail | fail | pass | not testable | 1.000, 1.000 | 0 |
+| planted: step 0 from the other seed | pass | pass | **fail** | pass | **fail** | not testable | 0.765, 0.001 | 1.044 |
+
+Verdicts at step 8. **What the table shows the rules cannot do:** R5 passes an untrained network (its token parts
+are its own); R1, R2 and R4 pass a wrong starting network, so they speak about the mean's shift and the per-block
+forecast, not about these tokens (at step 8 the forecast keeps little of step 0's fluctuations). On released seed 0
+the step-0 and step-8 fall counts are both known to be near 0, so R5f is expected to read "not testable".
+
+### Released seed 0, run 2026-12-29 12:12–12:24: **fail** (R1, R3, R4)
+
+Rules pushed at `0e29a883` before the run. Record `data/trackC/early_steps/released_s0.json`.
+**Queue:** closes X22-test, X22-run
+
+| `pythia-410m` seed 0 | step 4 | step 8 |
+|---|---|---|
+| R1 shift / τD at states L/2, L−1 (pass: 0.67–1.5) | 0.27, 0.29 **fail** | 0.36, 0.41 **fail** |
+| R2 cos(shift, sign), predicted | 0.515, 0.510 pass | 0.529, 0.623 pass |
+| R3 token parts: scale, cos (pass: within 0.07 of 0.77, 0.85) | 0.995, 0.997 (reported) | 0.932, 0.947 **fail** |
+| R4 forecast over "no change" (pass: ≤ 0.5) | 4.05 | 2.54 **fail** |
+| R5 carried ratio (pass: ≤ 0.5) | 0.05 pass | 0.21 pass |
+| R5f falls | 0 at every swap and at both ends: not testable | the same |
+
+**Cause, found after the result (post hoc): the theory and simulator ran 410m 3.3 × too fast.** They used 10⁻³ for
+every size. `EleutherAI/pythia` `models/410M/pythia-410m.yml` has `lr` 0.0003 (70m: 0.001; 160m: 0.0006), and the
+released weights agree: the writer biases travel 3 units of 2⁻²⁴ on 410m against 10 on 70m from step 1 to 2, and 16
+against 54 from 2 to 4. (`MATH_TRAINING_SYMMETRY.md` already recorded "410m's 3 of 3.52".) The calibration below
+could not see it: it compared the test with a simulator sharing the constant.
+
+**What this touches.** Every "410m" or "160m" number on this page is for a network of that shape at 70m's rate.
+Theory against simulation (§3–§10) stands as arithmetic. No statement about the released 410m follows from it
+except the failure above. §1's η̂ is 70m's.
+
+**Also different from the released runs, and not repaired:** the released weights are stored in fp16 (at step 4,
+17 % of a middle block's MLP-out entries and 87 % of its QKV entries are unchanged from step 0); batch 1024, not 16.
+
+### Second run, rules written 2026-12-29 before the corrected simulations finished
+
+- **What changes:** the rate by size (`early_steps_theory.PEAKS`); R1, R2, R4 follow through τ and the predictions.
+  **R3's two constants** become the means of the two corrected 410m simulations (seeds 0, 1) at step 8, state L−1,
+  to two decimals; its tolerance stays 0.07. Nothing else changes.
+- **A rule that a planted case shows cannot fail** (R3 if the untrained case passes it, at these smaller changes)
+  reads "cannot discriminate" and is not counted.
+  *(Narrowed after the runs, `/challenge-pr` on #497: only a value inside R3's band reads so; one outside it fails,
+  as the other-seed plant's cos 0.001 does. No reported seed's verdict changes: all three are inside.)*
+- **Seeds:** `pythia-410m-seed1` (primary) and `-seed3`. Read before on them: E₁ and fall counts at every step
+  (A5), and for seed 3 states at steps 4 and 8 (X22). No shift, cosine with the update direction or token part has
+  been computed on either.
+- **What it is:** exploratory, after a known failure and its cause. It does not replace seed 0's verdict. Seed 0
+  re-read with the corrected predictions is post hoc and printed as that.
+
+**Calibration at 410m's rate** (written 12:49, before either seed was read; sims
+`early_steps_sim run --size 410m --seed {0,1} --batch 16 --steps 8 --save`, records `cal2_*.json`; R3's constants
+0.94, 0.96 from seeds 0 and 1: 0.937/0.955 and 0.934/0.958):
+
+| case (verdicts at step 8) | R1 | R2 | R3 | R4 | R5 | R5f | R5's ratio |
+|---|---|---|---|---|---|---|---|
+| simulated seed 0 | pass | pass | cannot discriminate | pass | pass | pass | 0.160 |
+| simulated seed 1 | pass | pass | cannot discriminate | pass | pass | not testable | 0.186 |
+| planted: untrained | fail | fail | cannot discriminate | fail | pass | not testable | 0 |
+| planted: step 0 from the other seed | fail | fail | fail | fail | fail | not testable | 1.051 |
+
+At this rate R1, R2 and R4 also fail the wrong starting network (they did not at 10⁻³).
+
+### Second run at 410m's rate, 2026-12-29 (exploratory; rules above)
+
+Records `released2_s{1,3}.json` and `released2_s0_posthoc.json`. Verdicts at step 8.
+
+| seed | R1 shift / τD (L/2, L−1; steps 4 and 8) | R2 cos, predicted 0.528 | R3 (scale, cos) | R4 (pass ≤ 0.5) | R5 (pass ≤ 0.5) | R5f falls: step 0 → 8, mean only |
+|---|---|---|---|---|---|---|
+| 1 (primary) | 0.88, 0.86; 0.91, 0.94 pass | 0.521 pass | cannot discriminate (0.941, 0.947) | 0.44 pass | 0.17 pass | 2 → 0, 0 pass |
+| 3 | 0.84, 0.83; 0.88, 0.91 pass | 0.535 pass | cannot discriminate (0.952, 0.949) | **0.66 fail** | 0.21 pass | 6 → 0, 1 pass |
+| 0, post hoc (seen) | 0.87, 0.86; 0.90, 0.93 pass | 0.529 pass | cannot discriminate (0.932, 0.947) | 0.41 pass | 0.21 pass | not testable |
+
+**Read:** with the right rate the mean's shift (R1) and its direction (R2) hold on both unscored seeds, and the initial
+token parts carry the trained per-block energies far better than a drawn network's (R5). The per-block forecast (R4)
+holds on one seed and not the other. On the drawn token parts the fall count is also 0 at step 8, so R5f says the
+mean's change removes the falls whatever token parts it sits on. Seed 0's failure stands as the registered run.
 
 Re-run everything here: `python -m tools.early_steps_theory`; `python -m tools.early_steps_sim run --size 410m
 --seed 0 --batch 16 --out DIR` (20 s an update on 4 cores, 15 GB); `python -m tools.early_steps_read DIR [--v2]`;
-`python -m tools.math_checks.early_steps`. The run records were scratch files and are not committed.
+`python -m tools.math_checks.early_steps`. §2–§10's run records were scratch files and are not committed. The
+calibration at 410m's rate: `early_steps_sim run --size 410m --seed {0,1} --batch 16 --save --out
+data/trackC/early_steps/sim_410m_r3e-4`, then `early_steps_real --sim` that folder `--seed {0,1} --out data/trackC/early_steps/cal3_sN[_plant].json`
+(`--plant untrained|foreign` on seed 0); records `cal3_*.json` (the same numbers as `cal2_*`, whose simulations did not record their rate; the one verdict that differs is R3 on the other-seed plant, now fail). The first run's
+calibration, at 10⁻³, is `sim/` with `cal_*.json`. **§3–§10's 410m and 160m numbers are not what today's commands
+print:** they were computed at 10⁻³; to reproduce them, check out `7ac17ec9`.
 That sim command is one run. §9's runs are `--steps 12` on its three shapes, two seeds, read by
 `python -m tools.early_steps_v3 read DIR`; `early_steps_read` prints neither Q3's relative change nor Q5's exponent
 comparison; §10 has no script.
@@ -282,9 +374,9 @@ by at most 2.1 × 10⁻³ while the raw E₁ changes by 0.02 to 0.54.
 
 ## 10. What carries the energy: the mean for the falls, the mean and one scale for the level
 
-**Not reproducible from the repository** (same review): the simulator saves energies and shift norms, not states, and
-the script that swapped means on simulated runs was scratch. The table, 0.77 / 0.85 / −0.27, S1–S3 and the κ match
-rest on the cloud session's output; `variants()` in `tools/early_steps_real.py` is the only committed swap.
+**Partly reproducible** (same review; since 12-29 `--save` keeps weights and `early_steps_real --sim` does the swap at
+410m size): the runs below were not saved. The table, 0.77 / 0.85 / −0.27, S1–S3 and the κ match
+rest on the cloud session's output; `with_mean()` in `tools/early_steps_real.py` is the committed swap.
 
 Write a state's tokens as x_t = m + z_t, m their mean. Call the trained mean m_k and the initial token parts z₀. For
 the last state the swap is made **before** the final LayerNorm, which is then applied.

@@ -24,11 +24,8 @@ status files, since an answer may sit under another ID.
 
 | ID | What is left | Could change | Cost | Who | Where |
 |---|---|---|---|---|---|
-| X22-test | The early-steps test on released weights is not ready: amend R3 (blind to the token-part change) and R5 (random token parts would likely pass its level half); run the script on a saved simulation with a known answer; have it write a record | whether the simulation account says anything about Pythia | CPU, ≈ 1 h | Claude (in STATE) | `docs/EARLY_STEPS.md` §8, `tools/early_steps_real.py` |
-| X22-run | Run that test on `pythia-410m` steps 0, 2, 4, 8 | the same | CPU | the user, after X22-test | the same |
-| X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7 |
+| X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7; draft `docs/stageC_draft.md` |
 | X19e | Freeze X19a–b's predictions and register them before an unseen model (Pythia-1b or another family) is read | whether the account of the turn predicts | a design + forward passes | the user (registry) | `status-C.md` "X19 on one page" |
-| X19t-p | The toy: does the turn form with attention's output detached from the loss; its sign at long horizons with weight decay large enough to act | whether the turn needs any use | ≈ 1 h CPU each | the user (thread at budget) | `status-C.md` "X19t on one page", "X19t′ on one page" |
 | X19-ioi | An OV edit of the turn's size on IOI (not run: the size is an arbitrary choice) | what the turn does on IOI | GPU, ≈ 1 h | the user | `status-C.md` "X19h″ on one page" |
 
 ## 2 · Two to four weeks out
@@ -37,8 +34,6 @@ status files, since an answer may sit under another ID.
 |---|---|---|---|---|---|
 | X12 | Registry outcome column: an `outcome` field and a column in `claims/EXPERIMENTS.md` | how the 52 entries are cited | a schema change | the user (schema) | ROADMAP §5 "Registry outcome column" |
 | X6e | (s3r)'s sign flip on BK_3 as the flat control for XMf; a window-only intervention over updates 257–272 | whether the 1.98× is the pairing's sign | ≈ 45 GPU-min | the user | `status-C.md` "C8′" (s3r), its Parked |
-| X22-X4 | Experiment 4 again with a control that projects | whether the shared vector carries the step-8 removal | 15 min CPU | the user | `status-C.md` "X22 stage B" |
-| X22-dirs | Which directions the output matrices' rank-one changes write | what the step-8 update is | 1 h CPU | the user | the same |
 
 ## 3 · Later, unscheduled
 
@@ -46,7 +41,6 @@ status files, since an answer may sit under another ID.
 |---|---|---|
 | X13 | Whether the writers' growth during updates 257–272 drives the later break through training (a held-down arm and its control, under an hour of GPU; needs a design). C8′ (g): (iv)'s other arms (needs training) | `status-C.md` "X13w on one page"; ROADMAP §8 C8′ |
 | X14 | A permutation alignment of A0 and F at 4000; A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h) | ROADMAP §8 C4′ |
-| X15 | Near-duplicates of `val` and `test` against the Pile's train split, before a registry entry names `test` (CPU hours, 335 GB streamed) | ROADMAP §5 "Library L′" |
 | X16 | b_K: does a reading whose deciding entries are in the top layers move with KBn zeroed (the §12 test could not see it, and did not trigger the default) | `MATH_TRAINING_SYMMETRY.md` §12 |
 | X17 | B4 (particles to function; phase-sized, its own design), then C3 | ROADMAP §8 |
 
@@ -69,10 +63,11 @@ status files, since an answer may sit under another ID.
 
 *Numbers are stable; full texts are in `docs/state_log.md`.*
 
-- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide).
+- L′ (b): whether the loader or the registry check must make an entry that names `test` say what it does with `prompt_library/near_train_v1.json` (`status-L.md` "L′ (b)"; `/challenge-pr` on #497).
+- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide; the `P-I5` half ended 12-10).
 - 5. Whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
 - 6. Which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
-- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card).
+- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card; `P-ST1` dropped from it 12-10).
 - 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2).
 - 11, 19. 1d (paused): unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
 - 40. 10.3 (F14): dropped from Phase 10, or run after it.
@@ -81,6 +76,7 @@ status files, since an answer may sit under another ID.
 
 ## 6 · Small things that are not yet rows
 
+- The toy's late layer at weak decay: median-head E2 rises from 0.05 (step 768) to 0.21 (3072). A run past 3072 would say whether the turn reverses (≈ 3 CPU-h; changes only what the toy can say about lasting; `status-C.md` "X19t″ on one page").
 - With the next trainer: check `meta.json` before a last-step resume returns, and refuse a per-tensor NaN (`c8ps3[mpqr]_train.py`; not edited now because the recorded runs hash them).
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
 - After the 160m chain: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking its code hash (`status-C.md` "The 12-28 audit").

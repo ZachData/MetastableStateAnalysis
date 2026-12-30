@@ -1455,3 +1455,33 @@ and stay in `STATE.md`.*
 | 2026-12-16 | X6d; X6e | X6d done as C8′ (s3q); X6e new from its Parked |
 | 2026-12-16 | X6e | done as C8′ (s3r); its two Parked items left to the user |
 | 2026-12-17 | X20a–e | new (the user's question on OV's antisymmetric part; "test them whenever we're free next"); X20 is in STATE's "Next" after S4′ U3 |
+
+## Decided 2026-12-29 11:48, yours: eight hours of work beside the 160m chain
+
+Asked in one batch after "keep going for the next 8 hrs on whatever work can be done alongside gpu training".
+
+| Pick | Budget and exit (Claude's) |
+|---|---|
+| Run the early-steps test on released `pythia-410m` 0, 2, 4, 8 once fixed and passing on the simulations (X22-test, X22-run) | 1 unit; rules pushed before any released number is read; exit: the record and its page, pass or fail |
+| X22-X4 and X22-dirs | 1 unit; exit: each question read once under a rule written first |
+| X19t-p, both toy questions | 1 unit; exit: the same |
+| More audit: the OV flips at 4000 and 143000, the all-heads flip, the rest of the cluster row | 1 unit; exit: each rebuilt or said not to be |
+| X15, near-duplicates of `val` and `test` against the Pile train split | 1 unit; exit: the counts, or how far the stream got |
+| Writing: a memo on the older open decisions, wording for the paper's §6, a proposed (unfrozen) stage C design | one pass each |
+
+("None" was also ticked under writing; read as the three named items.)
+
+## The eight-hour run of 2026-12-29 (beside the 160m chain; PR #497)
+
+The user's picks: run the released early-steps test; init/transport leftovers; toy OV-turn leftovers; more audit; the
+near-duplicate check; a memo on older decisions, wordings for the paper's §6, a stage C draft.
+
+| unit | result | page |
+|---|---|---|
+| early steps on released `pythia-410m` | seed 0 fails (the simulator ran 410m at 70m's rate); at the right rate, seed 1 passes, seed 3 fails R4 (exploratory) | `docs/EARLY_STEPS.md` §8 |
+| L′ (b) near-duplicates | 187 `val`, 159 `test` of 1024 | `status-L.md` "L′ (b)" |
+| X22-X4, X22-dirs | X4 "mixed" (description); not one direction | `status-C.md` "X22 stage B's two leftovers" |
+| X19t-p (X19t″) | the toy's late layer turns with attention's mean only; holds at 3072 steps | `status-C.md` "X19t″ on one page" |
+| audit | C10 U4's 96 arms at 4000 and 143000 reproduce | `status-C.md` "The 12-28 audit" |
+| reviews | `/challenge-pr` (5 findings) and CodeRabbit (22) answered on #497; lint rule 20 | #497 |
+

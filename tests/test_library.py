@@ -101,16 +101,17 @@ def test_the_sealed_split_refuses(tmp_path):
 # Only the builder may pass allow_sealed=True (design-L.md "Fixed now", the sealed split), and
 # C8′ (m)'s U2, only behind its committed registry entry (`c8pm.registration`, STATE Blocked 193).
 SEALED_SCOPE = ("tools", "trackA_force", "trackT_timaeus", "prompt_library", "trackC_writeup")
-SEALED_ALLOWED = {"prompt_library/build_l1.py", "trackC_writeup/c8pm.py"}
+# l3_dup: the user's 2026-12-29 pick (X15); compares test's text with the train split, no model reads it
+# file -> how many matches it holds (one of c8pm's three is its docstring): one more in an allowed file fails too
+SEALED_ALLOWED = {"prompt_library/build_l1.py": 2, "prompt_library/l3_dup.py": 1, "trackC_writeup/c8pm.py": 3}
 
 
 def test_only_the_builder_unseals():
     # Any value but a literal False counts: `allow_sealed=a.allow_sealed` unseals too.
     pat = re.compile(r"allow_sealed\s*=\s*(?!False\b)[\w.]")
-    hits = {str(p.relative_to(REPO)) for d in SEALED_SCOPE
-            for p in (REPO / d).rglob("*.py") if pat.search(p.read_text(errors="ignore"))}
-    assert hits <= SEALED_ALLOWED, f"unseal the confirmation split: {sorted(hits - SEALED_ALLOWED)}"
-    assert SEALED_ALLOWED <= hits, "the builder no longer reads its sealed split back"
+    hits = {str(p.relative_to(REPO)): n for d in SEALED_SCOPE for p in (REPO / d).rglob("*.py")
+            if (n := len(pat.findall(p.read_text(errors="ignore"))))}
+    assert hits == SEALED_ALLOWED, f"the unseals of the confirmation split changed: {hits}"
 
 
 def test_the_committed_manifest():

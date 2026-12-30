@@ -37,7 +37,7 @@ def freeze() -> None:
         falls = [float(sum(x["rows"][k]["exp_falls"] for x in rs)) for k in CKS]
         print(f"\n== {size} (d, L) = {th.SHAPES[size]}")
         for name, l in (("L/2", L // 2), ("L-1", L - 1)):
-            norm = [float(th.tau(k) * np.mean([x["rows"][k]["D"][l] for x in rs])) for k in CKS]
+            norm = [float(th.tau(k, *th.SHAPES[size]) * np.mean([x["rows"][k]["D"][l] for x in rs])) for k in CKS]
             cos = [float(np.mean([x["rows"][k]["cos_top"][l] for x in rs])) for k in CKS]
             print(f"  state {name}: shift norm at 2/4/6/8/10/12 " + " ".join(f"{norm[k]:.3f}" for k in (2, 4, 6, 8, 10, 12)))
             print(f"  state {name}: cos           at 2/4/6/8/10/12 " + " ".join(f"{cos[k]:.3f}" for k in (2, 4, 6, 8, 10, 12)))
@@ -106,8 +106,8 @@ def read(folder: Path) -> None:
             ratio, ratio2, cm, cp = [], [], [], []
             for k in (2, 4, 6, 8, 10, 12):
                 m = np.mean([r["checkpoints"][str(k)]["shift_norm"][l] for r in recs])
-                ratio.append(m / (th.tau(k) * np.mean([x["rows"][k]["D"][l] for x in rs])))
-                ratio2.append(m / (th.tau(k) * np.mean([x["D"][l] for x in r2])))
+                ratio.append(m / (th.tau(k, *th.SHAPES[size]) * np.mean([x["rows"][k]["D"][l] for x in rs])))
+                ratio2.append(m / (th.tau(k, *th.SHAPES[size]) * np.mean([x["D"][l] for x in r2])))
                 cm.append(np.mean([r["checkpoints"][str(k)]["shift_cos_top"][l] for r in recs]))
                 cp.append(np.mean([x["rows"][k]["cos_top"][l] for x in rs]))
             f = lambda v: " ".join(f"{x:.3f}" for x in v)                          # noqa: E731

@@ -14,7 +14,7 @@
   - **Track N closed 2026-11-08 after N1** (Blocked 146 (a), the user's): no neuron read past layer 0 of 143000; N2 and N3 unscheduled in the ROADMAP; neuron-lineage's births and 70m's German group at 512 handed to C2's rewrite as cited context — `trackN_neurons/status-N.md` "Track N on one page (closed 2026-11-08)"
 - **Superseded / wrong:** none
 - **Registry:** none, because N1 is tier 1 description and registers nothing
-- **Depends on:** L@903ea500e7
+- **Depends on:** L@3b72e88d52
 - **Feeds:** none
 - **Open threads:**
   - A populated statistic that separates planted rows from random rows of matched norm, gated at a site where a random row is not already a token detector (at layer 0 every row is one), and a B statistic that can fail (carried to the ROADMAP's Track N row N2, no repair prescribed) — `docs/ROADMAP.md`
@@ -23,7 +23,7 @@
 - **After Phase 10:**
   - 23.417 (at 143000) and L3N669 (from step 3000) as natural controls for any neuron statistic (forward pass, 410m and 70m, GPU minutes)
   - neuron-lineage's instrument re-run on `pythia-410m` (not deduped) at C2's 512 and 1000, against a planted gate (forward pass, cached checkpoints, unmeasured)
-- **Reviewed:** 2026-11-08 · body `f4eeb3a7b6`
+- **Reviewed:** 2026-12-29 · body `f4eeb3a7b6`
 <!-- /phase-card -->
 
 What the MLP's neurons do across training (`docs/ROADMAP.md` §7c, the user's, 2026-11-02).

@@ -7,6 +7,7 @@
 - **Question:** How many real, held-out prompts does a token-cloud reading (ρ_mid on Tracks A and T, read today on 7 hand-picked v1 prompts) need, drawn from which source by which rule fixed before any model reads them, and pinned how, so that later readings name their exact input?
 - **Inputs:** U2 read T5 U2's six trajectories (`dodecahedron-32m`, `-67m` at 53 steps, `pythia-70m`, `-160m`, `-410m` at 18, `timaeus/gpt-2-small` at 20; 180 checkpoints) on `val` k = 1024 (`library_hash` `47feaa321fa0`), code `4d7962561795`, records `data/library/u2/2026-11-07/`. U1 drew the library from `monology/pile-uncopyrighted` at `3be90335b66f` (`val`, `test` by their LFS sha256) with `EleutherAI/pythia-410m`'s tokenizer at `9879c9b5f8be`; no model read it. U0 read T5 U2's records (`data/trackT/t5u2/2026-10-30/`, the 7 v1 prompts, code `3d425b32db90`) through `prompt_library/sizing_u0.py`, and the Hugging Face API listing of `monology/pile-uncopyrighted` at `3be90335b66f`
 - **Results:**
+  - L′ (b) read 2026-12-29 (queue X15): 187 `val` and 159 `test` items of 1024 have a near-duplicate in the Pile's train split (50 of each with every 8-token shingle in one train document) — `prompt_library/status-L.md` "L′ (b)"
   - X11b read 2026-12-13 (CPU, no rule): the library's lower fall against the 7 is its **prose subsets** (0.02–0.21 below the 7 at the largest-gap step); Github and DM Mathematics lie within ≈ 0.1 of the 7, and the 7 sit above the library's median in 6–7 of 7 on every trajectory — `prompt_library/status-L.md` "X11b"
   - L′ (a) read 2026-12-13 (queue X11; the roadmap's "Library L′" (a)): the library's lower fall against the 7 v1 prompts is **text, not prefix length** (reading each item at the 7's lengths removes −1 to 8 % of the largest gap, all six trajectories), and the span Dodecahedron's 512 tokens cover moves the Pythia-tokenised models' Δ by at most 0.0044 ("length does not matter", all four); no T5 U2 label moves at any prefix of 32 or more tokens — `prompt_library/status-L.md` "L′ (a), length against text (2026-12-13)"
   - Closed 2026-11-07 at its exit, in budget (3 units + close-out; writing only at close): a pinned library of 1024 real held-out Pile documents with a sealed 1024-item test split exists and refuses on drift, and T5 U2's six labels stand on it; why it sits below the 7 v1 prompts in the fall (text or length) and a near-duplicate check against the Pile's train split are carried to the roadmap's §5 row "Library L′" — `prompt_library/status-L.md` "The library on one page (closed 2026-11-07)"
@@ -21,13 +22,13 @@
   - why the library's prose subsets fall more than the 7 (not prefix length: L′ (a); which subsets: X11b, 2026-12-13); not carried: a description, no decision rides on it — `prompt_library/status-L.md` "X11b, which kinds of text carry the gap (2026-12-13)"
 - **After Phase 10:**
   - L′ (a): **done 2026-12-13** (text, not length; `status-L.md` "L′ (a)") *(forward pass: 57 min on the 3080, 180 checkpoints)*
-  - L′ (b): near-duplicate check of `val` and `test` against the Pile's train split, before a registry entry names `test`; clearing an item needs all 30 train shards (335 GB compressed, streamed one at a time), one shard only estimates a rate *(free: CPU hours, no forward pass)*
-- **Reviewed:** 2026-12-14 · body `5a52ce30ba`
+- **Reviewed:** 2026-12-29 · body `be6b8e2884`
 <!-- /phase-card -->
 
 ## Corrections received
 
-None.
+- 2026-12-29 (L′ (b), below): the library's items are "held out" from the `train` files, but 187 `val` and 159 `test` items of 1024 have a near-duplicate there; 50 of each have every
+  8-token shingle in one train document.
 
 ## The library on one page (closed 2026-11-07)
 
@@ -409,3 +410,52 @@ not have a stand-in subset: no Pile subset is the nearest on 5 of 6 trajectories
 **Not established.** Why the prose falls more (and why the French narrative is highest): the 7's value is a mean of seven texts, one of them at the top of the
 library on every trajectory; a prompt's percentile is where one text sits. The subsets' bootstrap intervals are in the record, not read here; a subset with 36 items (DM
 Mathematics) has a wide one. One step per trajectory, picked on the same data. **How to re-run:** `METS_DATA=<main>/data python -m prompt_library.l2k read --recs <l2p dir> --out <dir>`.
+
+## L′ (b), near-duplicates against the Pile's train split (read 2026-12-29)
+
+`design-L.md` "L′ (b)" (frozen before any shard was scored whole). Tier 1; no model read. `l3_dup.py`; records
+`data/library/l3/2026-12-29/` (177,009,652 train documents, 1.03 TB, all 30 shards, each
+with size and sha256 checked). The item ids: `prompt_library/near_train_v1.json`. **Queue:** closes X15
+
+| split (1024 items) | share ≥ 0.2 | **≥ 0.5, near-duplicate** | ≥ 0.9 | = 1 (every shingle) | capped, below 0.5 |
+|---|---|---|---|---|---|
+| val | 302 | **187** (18 %) | 100 | 50 | 30 |
+| test | 290 | **159** (16 %) | 85 | 50 | 35 |
+
+| near-duplicates by Pile subset | val | test |
+|---|---|---|
+| Github | 87 | 82 |
+| Pile-CC | 42 | 29 |
+| USPTO Backgrounds | 35 | 28 |
+| FreeLaw | 7 | 6 |
+| StackExchange | 4 | 4 |
+| Enron Emails | 5 | 2 |
+| Wikipedia (en) | 4 | 3 |
+| PubMed Central | 1 | 3 |
+| NIH ExPorter | 2 | 2 |
+
+**About one item in six has a near-duplicate in train, and one in twenty has every 8-token shingle in one train document.** Spot-checked
+on `val` (not `test`): vendored source files and licence headers, config files, patent text, news comments; some sit
+in thousands of documents.
+
+**What the score does not say.** 1 is every 8-token shingle of the item somewhere in one document, not that the item
+stands there as one passage (not checked). And scoring of an item stops at the cap, so the ≥ 0.9 and = 1 columns are
+**lower bounds**: 47 `val` and 53 `test` items were capped below 1. The ≥ 0.5 column is unaffected for the items
+it counts.
+
+**What follows.** `val` readings were exploratory and are unchanged. For `test`: an entry that names it should say,
+**before any model reads it**, whether it drops the listed items (and the capped ones, which are not cleared).
+`P-SCH12` already read `test`'s first 256 items: 47 of them are listed and 10 are capped. Its contrast is between
+two arms on the same items, and a harness model a few thousand steps in has seen about 1 % of the Pile, so this is a
+caveat on "held out", not a changed reading; no re-score is proposed.
+
+**Recomputed without them** (`/challenge-pr` on #497, post hoc, in memory, no record written): `P-SCH12`'s rule on
+the 209 items not listed, or the 199 neither listed nor capped, gives the same label and passes the same checks
+(`R` 2.13–2.23 against 1.97 on all 256). The canaries test the matcher on each shard, not its download or
+decompression; the size and sha256 check does that.
+
+**Limits.** As the design's: `pile-uncopyrighted`'s train lacks some Pile subsets, a rewrite with no intact 48-byte
+window is missed, and a share under 0.5 is not a clean bill. A capped item had more than 5000 candidate documents in
+a shard and was not scored against all of them.
+
+**Re-run:** `python -m prompt_library.l3_dup run --out DIR --workers 4`, then `read --out DIR` (2 h 17 min here).

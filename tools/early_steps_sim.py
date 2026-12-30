@@ -5,9 +5,12 @@ checkpoint, tokenizer or Pile batch is used.
 
 The model is transformers' GPTNeoXForCausalLM with every weight redrawn from small_init / wang_init;
 the update is c4_train.py's (AdamW betas 0.9/0.95, eps 1e-8, decay 0.1 on matrices, clip 1.0, rate
-1e-3 i / 1430 at iteration i).
+peak i / 1430 at iteration i, the peak by size: `early_steps_theory.PEAKS`).
 
-    python -m tools.early_steps_sim run --size 410m --seed 0 --arm full --steps 8 --out DIR
+    python -m tools.early_steps_sim run --size 410m --seed 0 --arm full --steps 8 --out DIR [--save]
+
+``--save`` also writes the weights at the released test's steps (0, 2, 4, 8), which ``tools/early_steps_real.py
+--sim DIR`` reads as a case whose answer is known.
 """
 import argparse
 import json
@@ -23,6 +26,7 @@ VOCAB, HEADS = 50304, {"70m": 8, "160m": 12, "410m": 16, "w768L18": 12, "w1024L8
 ARMS = ("full", "writers_frozen", "writers_only", "sgd")
 BATCH, ROW = 24, 129
 LENGTHS = (64, 64, 64, 64, 20, 64, 64)
+SAVE_STEPS = (0, 2, 4, 8)
 
 
 def zipf(s: float):
@@ -39,6 +43,15 @@ def eval_prompts(s: float = 1.0, seed: int = 7):
 def is_writer(name: str) -> bool:
     """The attention-out and MLP-out matrices and biases."""
     return ".attention.dense." in name or ".mlp.dense_4h_to_h." in name
+
+
+def at_current_rate(record: Path, size: str) -> dict:
+    """The record, refused if it was made at another peak rate or does not say."""
+    rec = json.loads(record.read_text())
+    want = th.peak(*th.SHAPES[size])
+    if rec.get("peak_lr") != want:
+        raise SystemExit(f"refusing {record}: peak rate {rec.get('peak_lr')}, {size} runs at {want}")
+    return rec
 
 
 def build(size: str, seed: int):
@@ -99,7 +112,11 @@ def biases(m):
     return {l: m.gpt_neox.layers[l].mlp.dense_4h_to_h.bias.detach().numpy().copy() for l in (0, L - 1)}
 
 
-def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
+def weights_path(out: Path, size: str, seed: int, step: int) -> Path:
+    return out / f"{size}_full_s{seed}_step{step}.pt"
+
+
+def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH, save=False):
     import torch
     import torch.nn.functional as F
     torch.set_num_threads(4)
@@ -126,11 +143,14 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
     else:
         opt = torch.optim.AdamW(groups, lr=0.0, betas=(0.9, 0.95), eps=1e-8, foreach=False)
     rng = np.random.default_rng(1000 + seed)
-    rec = {"size": size, "seed": seed, "arm": arm, "zipf": zipf_s, "batch": batch, "row": ROW, "checkpoints": {}}
+    rec = {"size": size, "seed": seed, "arm": arm, "zipf": zipf_s, "batch": batch, "row": ROW,
+           "peak_lr": th.peak(*th.SHAPES[size]), "checkpoints": {}}
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{size}_{arm}_s{seed}_z{zipf_s}.json"
-    if path.exists() and json.loads(path.read_text()).get("batch") != batch:   # the name does not carry the batch
-        raise SystemExit(f"{path} holds a run at another --batch: give another --out")
+    if path.exists():                                        # the name carries neither the batch nor the rate
+        old = json.loads(path.read_text())
+        if old.get("batch") != batch or old.get("peak_lr") != rec["peak_lr"]:
+            raise SystemExit(f"{path} holds a run at another --batch or peak rate: give another --out")
     for k in range(steps + 1):
         t0 = time.time()
         E, shift, Ec = measure(m, prompts, base)
@@ -145,9 +165,11 @@ def run(size, seed, arm, steps, out: Path, zipf_s=1.0, batch=BATCH):
                             for l in range(len(base[0]))]
         rec["checkpoints"][str(k)] = c
         path.write_text(json.dumps(rec) + "\n")
+        if save and k in SAVE_STEPS:
+            torch.save(m.state_dict(), weights_path(out, size, seed, k))
         if k == steps:
             break
-        lr = th.PEAK_LR * k / th.WARMUP
+        lr = th.peak(*th.SHAPES[size]) * k / th.WARMUP
         for g in opt.param_groups:
             g["lr"] = lr
         ids = torch.from_numpy(rng.choice(VOCAB, (batch, ROW), p=u))
@@ -171,8 +193,11 @@ def main():
     ap.add_argument("--zipf", type=float, default=1.0)
     ap.add_argument("--batch", type=int, default=BATCH)
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--save", action="store_true")
     a = ap.parse_args()
-    run(a.size, a.seed, a.arm, a.steps, a.out, a.zipf, a.batch)
+    if a.save and (a.arm != "full" or a.zipf != 1.0):
+        ap.error("--save names its weight files for the full arm at Zipf 1.0 only")
+    run(a.size, a.seed, a.arm, a.steps, a.out, a.zipf, a.batch, a.save)
 
 
 if __name__ == "__main__":
