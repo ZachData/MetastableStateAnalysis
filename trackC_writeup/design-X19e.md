@@ -95,6 +95,36 @@ family yet**: registering extends it in the same commit (after CodeRabbit on #49
    (16,000 is past both models' turn) would make it easy. A lower bar, or reading GPT-2 at the tag matched by tokens
    or by steps, is yours to fix before registering.
 
+   **Proposed bar (Claude's, 2026-12-31, on the user's "Propose a fixed bar"; nothing registered, no GPT-2 record
+   opened).** The same rule on all three Pythia sizes, ten seeds each, C10 U1's records (already read; median over
+   every head; the least is at 1000 on all 30 runs). Recovery = median at the tag minus the least:
+
+   | size | at 4000 (GPT-2's 16,000 in tokens) | as a share of the drop (start − least) | at 16,000 (matched in steps) |
+   |---|---|---|---|
+   | 70m | 0.061–0.163 | 0.73–1.16 | 0.075–0.223 |
+   | 160m | **0.081–0.134** | **0.17–0.28** | 0.248–0.391 |
+   | 410m | **0.000–0.003** | **0.00–0.01** | 0.051–0.098 |
+
+   What this shows first: **at the token-matched end, recovery depends on size inside Pythia's recipe** (410m has
+   not begun it). So a P-OV3 miss on GPT-2 would say "slower than 160m", not "the turn lasts". Matching by steps does
+   not help: 0.1 there sits just above 410m's 0.05–0.10.
+
+   | option | 160m | 410m | 70m | margin on 160m |
+   |---|---|---|---|---|
+   | as drafted: ≥ 0.1 at 16,000 | 7 of 10 | 0 | 9 of 10 | none |
+   | **A (recommended): ≥ 0.1 × (step-0 median − least)** | 10 of 10 | 0 of 10 | 10 of 10 | least 0.17 against 0.1 (1.7×) |
+   | B: ≥ 0.05 absolute | 10 of 10 | 0 of 10 | 10 of 10 | least 0.081 against 0.05 (1.6×) |
+
+   (70m fails P-OV1, least 0.32–0.42, so its column shows only where the bar falls.) A and B give the same word on
+   all 30 Pythia runs. A is recommended because it scales with the turn's depth: if
+   GPT-2's turn is shallower than 160m's (as 70m's is), a fixed 0.05 is a larger share of a smaller drop. Its cost:
+   P-OV3 then reads "partly undone, relative to its own depth" (given P-OV1, the drop is ≥ ≈ 0.15, so the bar is
+   ≥ ≈ 0.015 absolute; tag-to-tag wobble on 410m's late tags is ≤ 0.003). Either needs one line in
+   `x19e_read.py` (`RECOVERY`, line 37 and the comparison at line 99) and its tests, made before registering, so the
+   registered fingerprint is the changed reader's. The statement would read: "on at least 4 of 5 seeds the median at
+   16,000 exceeds the minimum by at least a tenth of the fall from step 0 to the minimum". The h0 stays "the turn
+   lasts"; the page should add that on Pythia-410m it lasts at this token count too.
+
 ## What it cannot show
 
 Why the turn happens, or what it is for. GPT-2 small is one other family, not "other models".
