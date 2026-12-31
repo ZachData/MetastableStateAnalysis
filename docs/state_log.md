@@ -1515,3 +1515,19 @@ Promoted to STATE 2026-12-31 05:45 (running), from `docs/EXTENDED_STATE.md` §6,
 
 - Stage C at a natural dose (`/challenge-pr` on #498): α = 1 with a third, sign-keeping arm (OV × (1 + α)) and a planted lr × 0.9 arm in the gate (≈ 1.5 CPU-h, a new design; could change "against H-T" to "not tested at natural size"; `status-C.md` "X22 stage C (toy)" Parked (ii)). Its producer, unlike `x22_stagec.py` (not edited: its hash is in the 20 records the page cites), must refuse treatment training and `read arms` without a passing gate record, check every reused record's α and the token inputs' digests (`prep.json`), and refuse a stale record instead of overwriting it (CodeRabbit on #498).
 - The toy at decay 1.0 past 3072: at 0.01 the late repulsive layer reverses by 9216 (`status-C.md` "X19t past 3072 steps"); whether the strong-decay arm (0.00 at 3072) does too (≈ 6 CPU-h; changes whether "a phase of early training" holds across decay).
+
+## The ten-hour run of 2026-12-31 (beside the 160m chain; PR #498)
+
+The user's picks above. The 160m `PiR` arm trained throughout (step 186 at 04:57, 610 at 13:01).
+
+| unit | result | page |
+|---|---|---|
+| X22 stage C at α = 1 (CPU, 5 h 25 min) | "against H-T, T blind to lr × 0.9"; `sym`'s heads stay repulsive to 1024 while their maps grow, at the same final loss | `status-C.md` "X22 stage C at α = 1" |
+| X19t5 (CPU, 7 h 44 min) | "holds": decay 1.0's last layer at 0.00 to 9216; at matched loss already more repulsive than decay 0.01's | `status-C.md` "X19t5 on one page" |
+| C8′ readers' input sets | four re-reads, every value equal; pins kept; readers now refuse to overwrite a `read.json` | `status-C.md` "C8′ readers' input sets" |
+| lint rule 21 `carried-pointer` | a Parked item carried to the queue names its row, matched exactly | `LESSONS.md` 1 |
+| X19e's P-OV3 bar | proposed: a tenth of the fall (or 0.05), with a noise caveat; nothing registered | `design-X19e.md` |
+| X22-P | proposed, not frozen; brought up to the α = 1 read | `design-X22-P.md` |
+| reviews | `/challenge-pr` twice (7 and 4 findings) and a local `/code-review` (4) answered on #498; CodeRabbit skips the PR | #498 |
+
+Parked for the user: `X22-tilt`, `X19t-loss` (`docs/EXTENDED_STATE.md` §3).
