@@ -1,6 +1,6 @@
 # STATE — read this first, and only this, to start
 
-**Last updated:** 2026-12-30 15:00 (the 160m chain running on your word; the CPU work you picked is done). **Overwrite this line.**
+**Last updated:** 2026-12-31 05:45 (the 160m chain resumed; two CPU toy runs you picked are training). **Overwrite this line.**
 
 Metastable clustering of tokens in transformer residual streams (Geshkovski et al.'s particle picture), on Pythia
 checkpoints, with pre-registered predictions (`claims/registry.json`). One researcher + Claude. Tier 1 = exploratory.
@@ -9,15 +9,16 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 
 | | |
 |---|---|
-| Running, GPU | **X19d at 160m**, resumed 12-30 04:57 (your "continue the gpu run"): `Pi` at step 1880 of 2000 at 14:53; `Pi` done ≈ 12-30 17:00, then `PiR` (2000 steps) ≈ 36–40 h more (64.5–73 s a step, slower under CPU load). Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
-| Done 12-30, CPU | stage C's toy, "against H-T"; the toy past 3072 under decay 0.01, "reversed" (last-layer E2 ≥ 0.5 at 9216 on 3 of 4 seeds; decay 1.0 not run past 3072); the 12-30 audit, every audited verdict and every dated row of the timeline equal to the record (`status-C.md`) |
-| Next, Claude | when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; write the 160m page |
+| Running, GPU | **X19d at 160m**: `A0`, `Pi` done; `PiR` stopped at the 12-30 20:19 suspend (step 190), resumed 12-31 04:57 from 186 (loss at 188 equal to the first pass's), ≈ 65 s a step, ≈ 33 h left. Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
+| Running, CPU | **X19t5**, the toy at decay 1.0 to 9216 (`design-X19t5.md`, frozen; `data/trackC/x19t/t5_run`); **X22 stage C1**, α = 1 with `keep` and `lr09` (`design-X22-stageC1.md`, frozen; `data/trackC/x22/stagec1/run`). Both launched 12-31 ≈ 05:25, several hours each on a loaded CPU; each ends with its `read` |
+| Done 12-31 | the C8′ readers' input sets (four re-reads, every value equal; pins kept); lint rule 21 `carried-pointer`; X19e's proposed P-OV3 bar; X22-P proposed (`status-C.md`, `design-X19e.md`, `design-X22-P.md`) |
+| Next, Claude | write each toy's page when its `read` lands; when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; the 160m page |
 
 ## Blocked on the user
 
 - B4 (particles to function), a proposed design, not frozen: open it, its budget, readout and bar. `trackB_circuit/design-B4.md`.
-- X19e, OV-turn predictions on CRFM GPT-2, drafted: register or not, and which; P-OV3's 0.1 bar sits on Pythia-160m's own values at the token-matched end (≈ 7 of 10 seeds), so fix the bar or the matching first. `trackC_writeup/design-X19e.md` "Choices that are yours".
-- Stage C at a natural dose (α = 1, a sign-keeping arm, a planted lr × 0.9 gate arm; ≈ 1.5 CPU-h): run or not (`/challenge-pr` on #498; `docs/EXTENDED_STATE.md` §6).
+- X19e, OV-turn predictions on CRFM GPT-2, drafted: register or not, and which. P-OV3's bar, proposed 12-31: a tenth of the fall (recommended) or 0.05; 10 of 10 on 160m, 0 of 10 on 410m (which has not begun to recover at the token-matched end). `trackC_writeup/design-X19e.md` "Choices that are yours".
+- X22-P, stage C on Pythia-70m, proposed 12-31: open or not, option A (≈ 18 GPU-h), B or C, and whether "undone" is the primary reading. `trackC_writeup/design-X22-P.md`.
 - `P6-R4`'s registry note (your edit, `docs/EXTENDED_STATE.md` §5); copy `trackC_writeup/paper/` to Overleaf (§6 wording A is in).
 
 ## Open PRs and branches

@@ -1511,3 +1511,7 @@ the first pass's (6.50616). One batch of questions; the answers, verbatim:
 | X19e, P-OV3's bar on Pythia-160m's own values | "Propose a fixed bar" (a proposal in the design; nothing registered, no CRFM data read) |
 | If time is left (multi-select) | "'carried to X' lint, X22-P design (writing), Re-pin C8′ readers, Reviews and docs only" |
 
+Promoted to STATE 2026-12-31 05:45 (running), from `docs/EXTENDED_STATE.md` §6, verbatim:
+
+- Stage C at a natural dose (`/challenge-pr` on #498): α = 1 with a third, sign-keeping arm (OV × (1 + α)) and a planted lr × 0.9 arm in the gate (≈ 1.5 CPU-h, a new design; could change "against H-T" to "not tested at natural size"; `status-C.md` "X22 stage C (toy)" Parked (ii)). Its producer, unlike `x22_stagec.py` (not edited: its hash is in the 20 records the page cites), must refuse treatment training and `read arms` without a passing gate record, check every reused record's α and the token inputs' digests (`prep.json`), and refuse a stale record instead of overwriting it (CodeRabbit on #498).
+- The toy at decay 1.0 past 3072: at 0.01 the late repulsive layer reverses by 9216 (`status-C.md` "X19t past 3072 steps"); whether the strong-decay arm (0.00 at 3072) does too (≈ 6 CPU-h; changes whether "a phase of early training" holds across decay).

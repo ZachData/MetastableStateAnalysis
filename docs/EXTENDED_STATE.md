@@ -41,7 +41,7 @@ status files, since an answer may sit under another ID.
 | X13 | Whether the writers' growth during updates 257–272 drives the later break through training (a held-down arm and its control, under an hour of GPU; needs a design). C8′ (g): (iv)'s other arms (needs training) | `status-C.md` "X13w on one page"; ROADMAP §8 C8′ |
 | X14 | A permutation alignment of A0 and F at 4000; A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h) | ROADMAP §8 C4′ |
 | X16 | b_K: does a reading whose deciding entries are in the top layers move with KBn zeroed (the §12 test could not see it, and did not trigger the default) | `MATH_TRAINING_SYMMETRY.md` §12 |
-| X22-P | Stage C on Pythia-70m (GPU, two units, a new design): the toy read "against H-T" (12-30), but its turn is one layer, Pythia's most | `status-C.md` "X22 stage C (toy) on one page" |
+| X22-P | Stage C on Pythia-70m (GPU): proposed 12-31, not frozen; open or not, option A (≈ 18 GPU-h), B or C, and whether "undone" is the primary reading are yours | `trackC_writeup/design-X22-P.md` |
 | X17 | B4 (particles to function; phase-sized), then C3. **Design proposed 12-30, not frozen:** yours to open, with its budget, readout and bar | `trackB_circuit/design-B4.md`, scan `lit-B4.md`; ROADMAP §8 |
 
 ## 4 · Writing, posting and pages
@@ -69,8 +69,6 @@ status files, since an answer may sit under another ID.
 
 ## 6 · Small things that are not yet rows
 
-- Stage C at a natural dose (`/challenge-pr` on #498): α = 1 with a third, sign-keeping arm (OV × (1 + α)) and a planted lr × 0.9 arm in the gate (≈ 1.5 CPU-h, a new design; could change "against H-T" to "not tested at natural size"; `status-C.md` "X22 stage C (toy)" Parked (ii)). Its producer, unlike `x22_stagec.py` (not edited: its hash is in the 20 records the page cites), must refuse treatment training and `read arms` without a passing gate record, check every reused record's α and the token inputs' digests (`prep.json`), and refuse a stale record instead of overwriting it (CodeRabbit on #498).
-- The toy at decay 1.0 past 3072: at 0.01 the late repulsive layer reverses by 9216 (`status-C.md` "X19t past 3072 steps"); whether the strong-decay arm (0.00 at 3072) does too (≈ 6 CPU-h; changes whether "a phase of early training" holds across decay).
 - With the next trainer: check `meta.json` before a last-step resume returns, and refuse a per-tensor NaN (`c8ps3[mpqr]_train.py`; not edited now because the recorded runs hash them).
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
 - After the 160m chain: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking its code hash (`status-C.md` "The 12-28 audit").
