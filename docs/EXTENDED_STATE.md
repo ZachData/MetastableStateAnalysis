@@ -75,5 +75,4 @@ status files, since an answer may sit under another ID.
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
 - After the 160m chain: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking its code hash (`status-C.md` "The 12-28 audit").
 - After the 160m arms are read: `x19d_train.cores` reads `attention.num_attention_heads`, which transformers 4.57 lacks (read it from the config), then remove the expected failure in `tests/test_x19d_subst_smoke.py`.
-- The earlier C8′ readers (s3v, s3f, s3g, s3m) do not record their input set; re-pinning every later unit costs about 15 CPU-min plus the churn (the user's call).
 - **Undo standard (the user's):** a mechanism is understood when it can be removed *and replaced* by a hand-written equivalent at no cost.

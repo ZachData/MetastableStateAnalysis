@@ -1158,6 +1158,33 @@ H-T" to "not tested at natural size"); carried to `docs/EXTENDED_STATE.md` §6. 
 
 **Queue:** closes X22-C
 
+## C8′ readers' input sets on one page: (s3v), (s3f), (s3g), (s3m) re-read with their inputs recorded, every value equal (read 2026-12-31)
+
+The user's pick (12-31 05:14, "Re-pin C8′ readers"; `docs/state_log.md`). The four readers now record `inputs`
+(`c8ps3p.inputs`: the library's `val` prefix hash, the 256 ordered item keys and sha256, the environment), as (s3p),
+(s3q) and (s3r) already did. Each was re-read on the CPU into a fresh directory, 05:33–05:35, HEAD `ddc3a6ae`:
+
+| unit | pinned record (sha256, code) | re-read `data/trackC/c8p/2026-12-31-…` (sha256, code) | differences, every key but `code`, `inputs` |
+|---|---|---|---|
+| (s3v) | `2026-12-09-s3v` `c306b89b8935`, `6c3fad14e455` | `s3v` `36ae3c6428b2`, `b53e4be05342` | none |
+| (s3f) | `2026-12-12-s3f` `4ec7d2029921`, `362046ed4c9b` | `s3f` `64c5c2e167a3`, `61a6e8ca216b` | none |
+| (s3g) | `2026-12-14-s3g` `5abe228112d9`, `44a1d827e87f` | `s3g` `5bebd555ad21`, `5f45f911e782` | none |
+| (s3m) | `2026-12-15-s3m` `f1e7573e2fbe`, `5fd0393cad41` | `s3m` `82c119cae0c5`, `25ba8ccf179b` | none |
+
+All four name library hash `318722c373cb` and the same 256 items. Every run check, rebuild/replay check and
+calibration passed again.
+
+**Why the pins did not move.** The plan was to re-read in place and re-pin every later unit. `c8ps3t.py` pins the
+full sha256 of (s3f)'s and (s3g)'s `read.json` and is never edited (STATE's hazards), so an in-place re-read would
+leave (s3t) refusing for good. The pinned records stay where they are, and every later unit's pin of them ((s3g),
+(s3h), (s3m), (s3p), (s3t), (s3w), `c8p_spike`) still holds. The re-reads sit beside them as the records that name
+their inputs. Because they are value-identical, the pinned records were made from the same 256 items.
+
+**Re-run** (CPU, under a minute each): `python -m trackC_writeup.c8ps3<v|f|g|m> read --out
+"$METS_DATA/trackC/c8p/2026-12-31-s3<v|f|g|m>"`; the comparison is a key-by-key equality over `read.json`.
+
+**Queue:** closes nothing
+
 ## The 12-30 audit on one page: nine registered schedule predictions and the timeline's dated rows re-read by separate code (2026-12-30)
 
 The user's pick (12-30, "More audit"). `trackC_writeup/audit1230_sch.py` imports none of the producers: own forward
