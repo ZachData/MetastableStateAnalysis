@@ -20,7 +20,7 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
-| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
+| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29), `carried-pointer` (12-31) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
 | A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23), `--recent N` for the current load (12-30, after a quieter run's wall time was quoted) | nothing forces it; logs without `wall_s` |
@@ -67,6 +67,8 @@ sentence.** Update this table when an instance is added.
   rest are facts, not words. The page line looks only forward, and passed an ID it could not match until it was made
   to refuse it. **Not covered:** a closure with no page or an undated heading, `STATE.md`'s own rows, a row nobody
   names. So the rule stays: **before a row is offered, grep the status files for its subject.**
+  2026-12-31, `carried-pointer` (rule 21, the queue's §6 row): a page dated 12-31 or later that carries a Parked item
+  to the queue names its row's ID, which must be open, in `STATE.md`, or closed by a page. Forward only, like rule 19.
 - 2026-12-29: **the same cut dropped a standing decision** (214 (c), "no paper focus") out of every live file: it sat
   in STATE's "Direction check", removed as history. Now in ROADMAP item 37. Rule: **a section cut from STATE is read
   for decisions still in force, and each gets a live home.** And its "Last updated 12:10" was written at 11:31, a

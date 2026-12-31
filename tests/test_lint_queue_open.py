@@ -68,8 +68,36 @@ def test_old_pages_and_honest_lines_pass(tmp_path, monkeypatch):
     assert _run(tmp_path, monkeypatch, lint_repo.rule_page_queue_line, QUEUE, status) == []
 
 
+CARRY_QUEUE = QUEUE + "## 6 · Small\n- **X40** the toy at decay 1.0\n- **Undo standard:** a rule\n"
+
+
+@pytest.mark.parametrize("pointer, n", [
+    ("carried to `docs/EXTENDED_STATE.md` §6", 1),                  # no ID
+    ("carried to `docs/EXTENDED_STATE.md` §6 as `X41`", 1),         # an ID nobody holds
+    ("carried to the queue (`X41`)", 1),
+    ("carried to `docs/EXTENDED_STATE.md` §6 as `X40`", 0),         # a bold §6 item
+    ("carried to `docs/EXTENDED_STATE.md` `X19t-p`", 0),            # a table row
+    ("carried to the queue as `X35`", 0),                           # closed by a page
+    ("carried to the queue as `X50`", 0),                           # named in STATE.md
+    ("carried to `docs/ROADMAP.md` §8", 0),                         # not the queue: not this rule's
+])
+def test_a_new_page_carrying_to_the_queue_names_a_live_row(tmp_path, monkeypatch, pointer, n):
+    (tmp_path / "STATE.md").write_text("| Next | X50, then the page |\n")
+    status = (f"## X36 on one page (read 2026-12-31)\n**Parked:** (i) the rest; {pointer}.\n"
+              "**Queue:** closes nothing\n## X35 on one page (read 2026-12-30)\n**Queue:** closes X35\n")
+    out = _run(tmp_path, monkeypatch, lint_repo.rule_carried_pointer, CARRY_QUEUE, status)
+    assert len(out) == n, out
+
+
+def test_older_pages_are_not_held_to_the_form(tmp_path, monkeypatch):
+    status = ("## X34 on one page (read 2026-12-30)\n(ii) carried to `docs/EXTENDED_STATE.md` §6.\n"
+              "## X36 on one page (read 2026-12-31)\ntext\n## next, undated\ncarried to the queue.\n")
+    assert _run(tmp_path, monkeypatch, lint_repo.rule_carried_pointer, CARRY_QUEUE, status) == []
+
+
 def test_the_tree_passes():
     lint = lint_repo.Linter()
     lint_repo.rule_queue_open_only(lint)
     lint_repo.rule_page_queue_line(lint)
+    lint_repo.rule_carried_pointer(lint)
     assert [f.render() for f in lint.findings] == []

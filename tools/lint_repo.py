@@ -1433,16 +1433,20 @@ _QUEUE_LINE = re.compile(r"^\*\*Queue:\*\* closes (.+)$")
 _CLOSE_ID = re.compile(r"X\d+[a-z′″‴⁗]*(?:-[A-Za-z0-9]+)?|W\d+|Blocked \d+")
 _ROW_ID = re.compile(r"^\| ([^|\s]+) \|")
 _OLD_ITEM = re.compile(r"^- (\d+(?:, \d+)*)\.")
+_BOLD_ITEM = re.compile(r"^- \*\*(" + _CLOSE_ID.pattern + r")\*\*")
 
 
 def _queued_ids(path: Path) -> set:
-    """Every ID the queue still holds: table rows' first cells, and §5's numbered items as `Blocked N`."""
+    """Every ID the queue still holds: table rows' first cells, §5's numbered items as `Blocked N`, and bullets that
+    open with a bold ID (`- **X19t6** …`, §6)."""
     ids = set()
     for line in path.read_text(encoding="utf-8").split("\n") if path.exists() else []:
         if m := _ROW_ID.match(line):
             ids.add(m.group(1))
         elif m := _OLD_ITEM.match(line):
             ids.update(f"Blocked {n}" for n in m.group(1).split(", "))
+        elif m := _BOLD_ITEM.match(line):
+            ids.add(m.group(1))
     return ids
 
 
@@ -1473,6 +1477,58 @@ def rule_page_queue_line(lint: Linter) -> None:
                                    f"page closes {k}, still in docs/EXTENDED_STATE.md: remove it")
 
 
+# ---------------------------------------------------------------- rule 21: a Parked item carried to the queue names its row
+
+RULE_21_WHY = """A close-out carries each Parked item "to X". When X was the queue, the pointer said only "carried to
+`docs/EXTENDED_STATE.md` §6", so nothing checked that the item arrived there, or noticed when its row left without a
+page closing it (the queue's §6 asked for this lint, 2026-12-29). On a page dated 2026-12-31 or later, "carried to
+`docs/EXTENDED_STATE.md`" (or "to the queue") names the row in backticks, an ID as rule 19's (a §6 item takes one as a
+leading bold `- **X…**`). The ID must be a queue row, be named in `STATE.md`, or be closed by some page's
+`**Queue:** closes` line."""
+
+CARRIED_FROM = "2026-12-31"
+_CARRIED = re.compile(r"carried to (?:`docs/EXTENDED_STATE\.md`|the queue)([^;\n]*)")
+
+
+def _closed_ids(paths) -> set:
+    """Every ID some page's `**Queue:** closes` line names."""
+    out = set()
+    for p in paths:
+        for line in p.read_text(encoding="utf-8").split("\n"):
+            if m := _QUEUE_LINE.match(line):
+                out.update(k.strip(" .`") for k in m.group(1).split(","))
+    return out
+
+
+def rule_carried_pointer(lint: Linter) -> None:
+    pages = sorted(ROOT.glob("*/status-*.md"))
+    state = ROOT / "STATE.md"
+    known = (_queued_ids(ROOT / "docs" / "EXTENDED_STATE.md") | _closed_ids(pages)
+             | set(_CLOSE_ID.findall(state.read_text(encoding="utf-8")) if state.exists() else []))
+    for p in pages:
+        lines = p.read_text(encoding="utf-8").split("\n")
+        since = None                                     # the level of the dated page being read, if new enough
+        for n, line in enumerate(lines, 1):
+            if head := _PAGE_HEAD.match(line):
+                dates = re.findall(r"20\d\d-\d\d-\d\d", line)
+                since = len(head.group(1)) if dates and max(dates) >= CARRIED_FROM else None
+                continue
+            if since and re.match(r"#{2,%d} " % since, line):
+                since = None
+            if not since:
+                continue
+            for m in _CARRIED.finditer(line):
+                ids = [t for t in re.findall(r"`([^`]+)`", m.group(1)) if _CLOSE_ID.fullmatch(t)]
+                if not ids:
+                    lint.error("carried-pointer", p, n,
+                               "carried to the queue without its row's ID in backticks (`X…`; a §6 item takes "
+                               "a leading bold `- **X…**`) (LESSONS.md 1)")
+                elif ids[0] not in known and not any(ids[0].startswith(k + "-") for k in known):
+                    lint.error("carried-pointer", p, n,
+                               f"carried to {ids[0]}, which is not in docs/EXTENDED_STATE.md, STATE.md, or any "
+                               "page's `**Queue:** closes` line: add the row (LESSONS.md 1)")
+
+
 RULES = [
     ("orphan-module",         rule_no_orphan_modules,        RULE_1_WHY),
     ("test-tier-marker",      rule_test_tier_markers,        RULE_2_WHY),
@@ -1494,6 +1550,7 @@ RULES = [
     ("queue-open-only",       rule_queue_open_only,          RULE_18_WHY),
     ("page-queue-line",       rule_page_queue_line,          RULE_19_WHY),
     ("memo-cites-decision",   rule_memo_cites_decision,      RULE_20_WHY),
+    ("carried-pointer",       rule_carried_pointer,          RULE_21_WHY),
 ]
 
 
