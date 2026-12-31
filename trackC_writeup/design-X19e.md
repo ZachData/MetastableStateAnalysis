@@ -125,6 +125,13 @@ family yet**: registering extends it in the same commit (after CodeRabbit on #49
    16,000 exceeds the minimum by at least a tenth of the fall from step 0 to the minimum". The h0 stays "the turn
    lasts"; the page should add that on Pythia-410m it lasts at this token count too.
 
+   **Caveat on both options** (`/challenge-pr` on #498, second pass). The least is a minimum over tags, so on a noisy
+   curve it sits low and the recovery reads high by about the noise. On Pythia the late-tag wobble (≤ 0.003) is a
+   fifth of A's smallest possible bar (≈ 0.015). GPT-2's wobble is unread and must stay so before registering. Under
+   A, a shallow drop gives a small bar that noise alone could cross. Two guards, either one line in the reader: take
+   the least as the median of the three lowest tags, or add a floor (A's bar, but never under 0.03). Claude would add
+   the floor to A; the choice is yours with the bar.
+
 ## What it cannot show
 
 Why the turn happens, or what it is for. GPT-2 small is one other family, not "other models".

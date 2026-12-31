@@ -1523,7 +1523,7 @@ def rule_carried_pointer(lint: Linter) -> None:
                     lint.error("carried-pointer", p, n,
                                "carried to the queue without its row's ID in backticks (`X…`; a §6 item takes "
                                "a leading bold `- **X…**`) (LESSONS.md 1)")
-                elif ids[0] not in known and not any(ids[0].startswith(k + "-") for k in known):
+                elif ids[0] not in known:                # exact: `X22` in STATE does not hold `X22-tilt`
                     lint.error("carried-pointer", p, n,
                                f"carried to {ids[0]}, which is not in docs/EXTENDED_STATE.md, STATE.md, or any "
                                "page's `**Queue:** closes` line: add the row (LESSONS.md 1)")

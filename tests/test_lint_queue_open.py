@@ -79,6 +79,8 @@ CARRY_QUEUE = QUEUE + "## 6 · Small\n- **X40** the toy at decay 1.0\n- **Undo s
     ("carried to `docs/EXTENDED_STATE.md` `X19t-p`", 0),            # a table row
     ("carried to the queue as `X35`", 0),                           # closed by a page
     ("carried to the queue as `X50`", 0),                           # named in STATE.md
+    ("carried to the queue as `X50-tilt`", 1),                      # STATE's bare X50 does not hold it
+    ("carried to the queue as `X35-b`", 1),                         # nor a closed X35
     ("carried to `docs/ROADMAP.md` §8", 0),                         # not the queue: not this rule's
 ])
 def test_a_new_page_carrying_to_the_queue_names_a_live_row(tmp_path, monkeypatch, pointer, n):
