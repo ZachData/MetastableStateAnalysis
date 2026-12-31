@@ -177,9 +177,10 @@
   - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7`, `8`, `10`, `11` re-read from the saved checkpoints by separate code, every verdict equal to the registry's (`P-SCH6`, `9`, `12` not rebuilt); every dated row of the timeline on 410m seed 0 (E2–E5, E7, E8 from the weights, E6u, E6b from the corpus too) rebuilt, every date the paper's — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
   - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 within one 32-step interval of its size-matched control and its edited maps travel less (gate passed, planted effect ≈ 44–53 %): **"against H-T"** at this dose; the heads stay repulsive to 1024, whether because the loss ignores the part or the part is 8× too large to remove is not told apart — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
   - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0 not run) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
+  - C8′ readers' input sets (2026-12-31, the user's pick; bookkeeping): (s3v), (s3f), (s3g), (s3m) re-read with `inputs` recorded into `2026-12-31-*` directories, every value equal to the pinned records; the pins stay, since `c8ps3t.py` pins the full sha256 and is never edited — `trackC_writeup/status-C.md` "C8′ readers' input sets on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-30 · body `528dae35df`
+- **Reviewed:** 2026-12-31 · body `2d58cfa25c`
 <!-- /phase-card -->
 
 ## Units
