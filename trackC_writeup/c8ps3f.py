@@ -34,6 +34,7 @@ STATES = {r: v.EARLY4 for r in RUNS}                    # 288, 304, 320, 352: of
 ROOTS = {**{r: tf.ROOT / r for r in RUNS + (REBUILD,)}, E: v.ROOTS[E], TWIN: v.ROOTS[TWIN],
          "XA_3": v.ROOTS["XA_3"], "XA0_3": v.ROOTS["XA0_3"]}
 OUT = "trackC/c8p/2026-12-12-s3f"
+FRESH = "trackC/c8p/2026-12-31-s3f"   # a re-read with its input set recorded (12-31); OUT stays the pinned record
 RECS = {**{r: OUT + "/arm" for r in RUNS}, E: v.RECS[E], TWIN: v.RECS[TWIN]}
 S3V_READ = ("trackC/c8p/2026-12-09-s3v/read.json", "S_A pinned: XA's S (design: 0.46)")
 KEEPS_F, DAMPS_F = 0.5, 0.1
@@ -268,8 +269,9 @@ def read(a) -> int:
     from core.records import write_record
     from trackC_writeup import c8pn2 as n2
     out = Path(a.out).resolve()
-    if out != (s1.DATA / OUT).resolve():
-        raise C8ps3fRefused(f"--out {out} is not {s1.DATA / OUT}")
+    if out not in ((s1.DATA / OUT).resolve(), (s1.DATA / FRESH).resolve()):
+        raise C8ps3fRefused(f"--out {out} is neither {s1.DATA / OUT} nor {s1.DATA / FRESH}")
+    from trackC_writeup.c8ps3p import inputs
     rb = check_rebuild()
     chk = {r: check(r) for r in RUNS}
     items = n2._items()
@@ -295,7 +297,7 @@ def read(a) -> int:
         "frac_items_pos": float((np.asarray(sF[t]) > 0).mean()),
         "logs": _logs_beside(),
     }
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "split": "val", "k": len(items),
+    body = {"design": DESIGN, "code": code_sha(), "inputs": inputs(items), "tau": t, "split": "val", "k": len(items),
             "rebuild": rb, "checks": {r: chk[r] for r in RUNS}, "calibration": cal["checks"],
             "R_f": rf, "S": {"F": sF}, "beside": beside}
     write_record(out / "read.json", body, require=(("R_f", "ci_S_F"),),
