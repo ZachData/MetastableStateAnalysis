@@ -177,11 +177,12 @@
   - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7`, `8`, `10`, `11` re-read from the saved checkpoints by separate code, every verdict equal to the registry's (`P-SCH6`, `9`, `12` not rebuilt); every dated row of the timeline on 410m seed 0 (E2–E5, E7, E8 from the weights, E6u, E6b from the corpus too) rebuilt, every date the paper's — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
   - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 within one 32-step interval of its size-matched control and its edited maps travel less (gate passed, planted effect ≈ 44–53 %): **"against H-T"** at this dose; the heads stay repulsive to 1024, whether because the loss ignores the part or the part is 8× too large to remove is not told apart — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
   - X22 stage C at α = 1 (2026-12-31, the user's pick; tier 1, toy): a start with every head repulsive at the head's own size reaches held-out 5.25 within one interval of a sign-free and a sign-keeping control, and its heads stay repulsive to 1024 (E2 0.00–0.03) while their OV maps grow 2–3.6×: **"against H-T, T blind to lr × 0.9"** — `trackC_writeup/status-C.md` "X22 stage C at α = 1 on one page"
+  - X19t5 (2026-12-31, the user's pick; tier 1, toy): under decay 1.0 the last layer's median-head E2 is 0.00 at 9216 on all four seeds: **"holds"**. The run ends at held-out 4.72–4.77, a loss decay 0.01 passed at step 1500 while still low, so decay and slower learning are not separated — `trackC_writeup/status-C.md` "X19t5 on one page"
   - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0 not run) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
   - C8′ readers' input sets (2026-12-31, the user's pick; bookkeeping): (s3v), (s3f), (s3g), (s3m) re-read with `inputs` recorded into `2026-12-31-*` directories, every value equal to the pinned records; the pins stay, since `c8ps3t.py` pins the full sha256 and is never edited — `trackC_writeup/status-C.md` "C8′ readers' input sets on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-31 · body `b5ac539fb8`
+- **Reviewed:** 2026-12-31 · body `bbb77a90d3`
 <!-- /phase-card -->
 
 ## Units
@@ -1234,6 +1235,58 @@ whether H-T and "not undone" hold for Pythia); carried to `docs/EXTENDED_STATE.m
 (ii) a dose that tilts the heads, with T read every 8 steps (why: "not undone" is shown only for a fully repulsive
 start, and T cannot see 10 %; cost ≈ 6 CPU-h; could change "not undone" to "undone when partial", or find a small
 slowdown); carried to `docs/EXTENDED_STATE.md` `X22-tilt`. The user's.
+
+**Queue:** closes nothing
+
+## X19t5 on one page: under strong decay the toy's late repulsive layer holds to 9216 steps, but the run never reaches the loss at which weak decay's layer turned back; "holds" (read 2026-12-31)
+
+The user's pick (12-31 05:14, "Run it"; `docs/state_log.md`). Design `design-X19t5.md`, frozen at `355386e3` before
+any output. Code `x19t5.py` over `x19t3.fit` and `x19t4.word`, unchanged (`a815848b6477`); records
+`data/trackC/x19t/t5/` (`H8D_s1`–`4.json`, `reading.json` sha256 `fbd0f9b08940`). `H8`, weight decay 1.0, seeds
+1–4, 9216 steps; CPU, 4 workers × 3 threads, 7 h 44 min (05:16–13:00) beside stage C1 and the 160m GPU arm. Tier 1;
+nothing registered.
+
+**Known answer:** at 3072 each seed's last-layer E2 equals the recorded `H8D` run's (gap 0.0 on all four).
+**Gate:** held-out loss 4.72–4.77 at 9216 on all four (bar ≤ 5.08).
+
+Last layer's median-head E2, seeds 1–4 (decay 0.01's, `X19t past 3072`, beside):
+
+| step | E2, decay 1.0 | held-out loss, decay 1.0 | E2, decay 0.01 |
+|---|---|---|---|
+| 0 | 0.51, 0.41, 0.52, 0.51 | 9.03–9.05 | the same draw |
+| 768 | 0.007, 0.001, 0.001, 0.002 | 5.23–5.24 | 0.04–0.07 |
+| 3072 | 0.00 on all four | 4.92–4.95 | 0.14–0.28 |
+| 9216 | **0.00 on all four** | 4.72–4.77 | 0.49–0.69 |
+
+≤ 0.25 on 4 of 4: **"holds"** (frozen rule). It reads 0.00 at every recorded step from 1500 to 9216; without each
+head's largest eigenvalue, 0.00 as well (`bulk_last_layer`). Claude's lean was "holds" (0.7).
+
+**Beside (description, no word):**
+- **Matched by loss, the two decays do not differ yet** (post hoc, from `t4/H8L_s*.json`). Decay 1.0 ends at
+  held-out 4.72–4.77. Decay 0.01 passed that loss at step 1500 (4.75–4.77), where its last layer was at 0.08–0.13,
+  also "holds" by this rule. It crossed 0.5 only near 4.2. So this run cannot separate the decay's pull on the
+  cores from the slower learning it causes. The design's "Cannot say" named both.
+- **Layer 2 turns repulsive too, slowly.** Its median goes from 0.71–0.88 at 768 to 0.22–0.65 at 3072 and
+  0.02–0.21 at 9216. Layer 1 ends at 0.81–0.91; layer 3 at 0.07–0.69 (seed by seed in `reading.json`). Under decay
+  0.01 the first three layers ended at 0.51–0.93.
+- The last layer's map moves little: `moved_last` (change from step 0 over its step-0 norm) 1.45–1.57 at 768,
+  1.91–2.05 at 3072 and 2.27–2.57 at 9216, against decay 0.01's 15–18 at 9216.
+
+**What it says.** At decay 1.0 the toy's late repulsive layer lasts three times X19t″'s horizon. It does not reverse
+within 9216 steps, where decay 0.01's layer did by 6144–8448. But at decay 1.0 the toy is still at a loss decay 0.01
+passed by step 1500, while its layer was still low. "Holds" here says the reversal does not come at a fixed step
+count. It does not say that strong decay prevents it.
+**Not established:** whether decay 1.0 reverses at a matched loss, which would need ≈ 4.2, far past 9216 at this
+rate; why layer 2 follows; anything about Pythia (decay 0.01, annealed, the turn in every layer). One arm, four seeds,
+one size.
+
+**Re-run** (CPU, ≈ 6–8 h with 3 threads on a loaded machine): `python -m trackC_writeup.x19t5 train --workers 4`,
+then `read` (env `CUDA_VISIBLE_DEVICES='' X19T3_THREADS=3`).
+
+**Parked:** (i) a loss-matched comparison: decay 1.0 run until held-out ≈ 4.2, or decay 0.01 with the learning rate
+lowered to match decay 1.0's loss path (why: "holds" is confounded with slower learning; cost: unknown for the first,
+perhaps 30 k+ steps, ≈ 6 CPU-h for the second; could change: "strong decay keeps the turn" against "the turn waits
+for a loss level"); carried to `docs/EXTENDED_STATE.md` `X19t-loss`. The user's.
 
 **Queue:** closes nothing
 
