@@ -3627,6 +3627,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-31 (X19t5 and stage C1, #498): **two post-hoc explanations written from the number that was at hand.**
+  "Matched by loss, the two decays do not differ" compared only the last layer's rule word (both "holds") and parked
+  a 6 CPU-h run to test it, though layer 2 in the same records differed without overlap (0.67–0.86 against
+  0.02–0.21). "−c VᵀV is repulsive for every V" took the step-0 form for the trained one (the edit is −c V₀ᵀ in O).
+  `/challenge-pr` (third pass) recomputed both from the records. Rule: **a post-hoc "no difference" reads every layer
+  the records hold before it parks a run, and a mechanism stated for a trained network writes the trained term.**
 - 2026-12-28/29 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
   rival, then a "correction" from a counterfactual built wrong.** "Without the tokens rearranging" came from the
   mean-removed energy, which sits at its floor and could not show it. The first test of "the mean alone" swapped the

@@ -10,7 +10,7 @@ checkpoints, with pre-registered predictions (`claims/registry.json`). One resea
 | | |
 |---|---|
 | Running, GPU | **X19d at 160m**: `A0`, `Pi` done; `PiR` stopped at the 12-30 20:19 suspend (step 190), resumed 12-31 04:57 from 186 (loss at 188 equal to the first pass's); step 610 of 2000 at 13:01, ≈ 66 s a step, its read ≈ 01-01 15:00. Restart after a stop: `bash data/trackC/x19d/m160_run/resume.sh` |
-| Done 12-31 | **X19t5: "holds"** (decay 1.0, last layer 0.00 at 9216; but it never reaches the loss where decay 0.01 turned back); **X22 stage C at α = 1: "against H-T, T blind to lr × 0.9"**; the repulsive heads stay repulsive to 1024 at the same final loss (`status-C.md`); the C8′ readers' input sets (four re-reads, every value equal; pins kept); lint rule 21 `carried-pointer`; X19e's proposed P-OV3 bar; X22-P proposed (`status-C.md`, `design-X19e.md`, `design-X22-P.md`) |
+| Done 12-31 | **X19t5: "holds"** (decay 1.0, last layer 0.00 at 9216; at matched loss already more repulsive than decay 0.01; the loss where decay 0.01 turned back is not reached); **X22 stage C at α = 1: "against H-T, T blind to lr × 0.9"**; the repulsive heads stay repulsive to 1024 at the same final loss (`status-C.md`); the C8′ readers' input sets (four re-reads, every value equal; pins kept); lint rule 21 `carried-pointer`; X19e's proposed P-OV3 bar; X22-P proposed (`status-C.md`, `design-X19e.md`, `design-X22-P.md`) |
 | Next, Claude | when the 160m `read` ends, `python -m trackC_writeup.x19d_subst arm --arm A0` (`Pi`, `PiR`), then `… read`; the 160m page |
 
 ## Blocked on the user

@@ -11,8 +11,8 @@ The toy read "against H-T" at α = 8 (12-30) and again at α = 1 with a sign-kee
 blind to lr × 0.9"; `status-C.md` "X22 stage C at α = 1"). Its own "Cannot say": the toy's intact turn is in one
 layer, Pythia's in most, so a repulsive start may sit near the toy's destination and not Pythia's. And training did
 not undo a repulsive start in the toy at either dose: every head stayed at E2 = 0.00–0.03 for 1024 steps while its
-OV map grew 2–3.6×. Whether that is the loss's indifference or the edit's form (−c Vᵀ in O keeps −c VᵀV repulsive
-for any V) the toy cannot say. The scan adds a prior: mimetic initialization
+OV map grew 2–3.6×. Whether that is the loss's indifference or the edit's form (fixed in O as −c V₀ᵀ, its part
+−c V₀ᵀ V_t stays repulsive while V_t stays aligned with V₀; a hypothesis, unchecked) the toy cannot say. The scan adds a prior: mimetic initialization
 (2305.09828) starts each head's value-projection product near −I and trains well, and trained models show a negative
 diagonal there.
 
@@ -97,3 +97,7 @@ One seed: a difference is not separated from the run's own noise beyond `null`'s
 2. Whether U (undone) is the primary reading rather than T and D: it is the question the toy left, and the one
    mimetic initialization's negative diagonal bears on.
 3. Whether to read 2305.09828's ablations first (does −I persist through training).
+4. Whether to read the edit's own part beside U (`/challenge-pr` on #498, third pass): save V and O at step 0 and at
+   the end, and report the share of the end map's symmetric part carried by −c V₀ᵀ V_t. Without it a "kept" cannot
+   tell the loss's indifference from the edit's form. Cheap (two saved tensors per arm). The toy's own check (one
+   `sym` seed re-trained with V saved, ≈ 40 CPU-min) could come first. Claude would add both.

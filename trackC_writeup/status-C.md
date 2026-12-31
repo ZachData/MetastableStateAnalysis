@@ -177,12 +177,12 @@
   - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7`, `8`, `10`, `11` re-read from the saved checkpoints by separate code, every verdict equal to the registry's (`P-SCH6`, `9`, `12` not rebuilt); every dated row of the timeline on 410m seed 0 (E2–E5, E7, E8 from the weights, E6u, E6b from the corpus too) rebuilt, every date the paper's — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
   - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 within one 32-step interval of its size-matched control and its edited maps travel less (gate passed, planted effect ≈ 44–53 %): **"against H-T"** at this dose; the heads stay repulsive to 1024, whether because the loss ignores the part or the part is 8× too large to remove is not told apart — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
   - X22 stage C at α = 1 (2026-12-31, the user's pick; tier 1, toy): a start with every head repulsive at the head's own size reaches held-out 5.25 within one interval of a sign-free and a sign-keeping control, and its heads stay repulsive to 1024 (E2 0.00–0.03) while their OV maps grow 2–3.6×: **"against H-T, T blind to lr × 0.9"** — `trackC_writeup/status-C.md` "X22 stage C at α = 1 on one page"
-  - X19t5 (2026-12-31, the user's pick; tier 1, toy): under decay 1.0 the last layer's median-head E2 is 0.00 at 9216 on all four seeds: **"holds"**. The run ends at held-out 4.72–4.77, a loss decay 0.01 passed at step 1500 while still low, so decay and slower learning are not separated — `trackC_writeup/status-C.md` "X19t5 on one page"
-  - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0 not run) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
+  - X19t5 (2026-12-31, the user's pick; tier 1, toy): under decay 1.0 the last layer's median-head E2 is 0.00 at 9216 on all four seeds: **"holds"**. The run ends at held-out 4.72–4.77, a loss decay 0.01 passed at step 1500; at that matched loss decay 1.0's layers are more repulsive (last 0.00 against 0.08–0.13, layer 2 0.02–0.21 against 0.67–0.86), so it is not decay 0.01 slowed; whether its last layer turns back at a lower loss is not run — `trackC_writeup/status-C.md` "X19t5 on one page"
+  - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0: X19t5, "holds" to 9216) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
   - C8′ readers' input sets (2026-12-31, the user's pick; bookkeeping): (s3v), (s3f), (s3g), (s3m) re-read with `inputs` recorded into `2026-12-31-*` directories, every value equal to the pinned records; the pins stay, since `c8ps3t.py` pins the full sha256 and is never edited — `trackC_writeup/status-C.md` "C8′ readers' input sets on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-31 · body `bbb77a90d3`
+- **Reviewed:** 2026-12-31 · body `1688fb3db3`
 <!-- /phase-card -->
 
 ## Units
@@ -1194,8 +1194,9 @@ T same, D less; `sym` against `keep` T same, D less; `lr09` against `intact` T s
   layer-median log ‖O V‖ rises by 0.72–1.27 (×2.0–3.6; intact's by 0.93–1.46, ×2.5–4.3), and every arm ends at about
   the same size. So training enlarged maps that stayed fully repulsive. α = 1 rules out only that the edit was too
   large to remove at this learning rate. Two readings remain, and this run cannot separate them: the loss does not
-  need attractive heads here, or the edit persists mechanically, since it sits in O as −c Vᵀ and −c VᵀV is
-  repulsive for every V, so it grows as V grows.
+  need attractive heads here, or the edit persists by its form: it is fixed in O at step 0 as −c V₀ᵀ, so its part
+  of the map is −c V₀ᵀ V_t, which stays repulsive only while V_t stays aligned with V₀ (a hypothesis, corrected by
+  `/challenge-pr` on #498, third pass; the records do not save V, so it is not checked).
 - **D's "less" rests on the attractive share again.** Without it, D is `sym` 0.91–0.93, `anti` 0.93–0.96, `keep`
   0.88–0.90 ("same" by the bar). `sym`'s E2 starts at 0 and stays there, so that invariant travels 0.00–0.03 of
   intact's. On the edited maps' other invariants all three edits travel less than intact (OV norm: `sym` 0.80–0.81,
@@ -1262,10 +1263,13 @@ Last layer's median-head E2, seeds 1–4 (decay 0.01's, `X19t past 3072`, beside
 head's largest eigenvalue, 0.00 as well (`bulk_last_layer`). Claude's lean was "holds" (0.7).
 
 **Beside (description, no word):**
-- **Matched by loss, the two decays do not differ yet** (post hoc, from `t4/H8L_s*.json`). Decay 1.0 ends at
-  held-out 4.72–4.77. Decay 0.01 passed that loss at step 1500 (4.75–4.77), where its last layer was at 0.08–0.13,
-  also "holds" by this rule. It crossed 0.5 only near 4.2. So this run cannot separate the decay's pull on the
-  cores from the slower learning it causes. The design's "Cannot say" named both.
+- **Matched by loss, the two decays differ** (post hoc, from `t4/H8L_s*.json` and `t5/H8D_s*.json`; corrected by
+  `/challenge-pr` on #498, third pass, from a first version that said they did not). Decay 1.0 ends at held-out
+  4.72–4.77; decay 0.01 passed that loss at step 1500 (4.75–4.77). There, by layer, decay 0.01 / decay 1.0:
+  last 0.08–0.13 / 0.00; layer 2 0.67–0.86 / 0.02–0.21; layer 1 0.62–0.76 / 0.81–0.91; layer 3 0.33–0.61 /
+  0.07–0.69. Both last layers read "holds" by the rule, but decay 1.0's is lower, and its layer 2 is repulsive where
+  decay 0.01's is not. So decay 1.0 is not decay 0.01 slowed down. Decay 0.01's last layer crossed 0.5 only near
+  4.2, a loss decay 1.0 has not reached.
 - **Layer 2 turns repulsive too, slowly.** Its median goes from 0.71–0.88 at 768 to 0.22–0.65 at 3072 and
   0.02–0.21 at 9216. Layer 1 ends at 0.81–0.91; layer 3 at 0.07–0.69 (seed by seed in `reading.json`). Under decay
   0.01 the first three layers ended at 0.51–0.93.
@@ -1274,8 +1278,9 @@ head's largest eigenvalue, 0.00 as well (`bulk_last_layer`). Claude's lean was "
 
 **What it says.** At decay 1.0 the toy's late repulsive layer lasts three times X19t″'s horizon. It does not reverse
 within 9216 steps, where decay 0.01's layer did by 6144–8448. But at decay 1.0 the toy is still at a loss decay 0.01
-passed by step 1500, while its layer was still low. "Holds" here says the reversal does not come at a fixed step
-count. It does not say that strong decay prevents it.
+passed by step 1500. At that matched loss its layers are already more repulsive than decay 0.01's, so the
+difference is not only slower learning. Whether its last layer turns back at a lower loss, as decay 0.01's did
+near 4.2, is not run.
 **Not established:** whether decay 1.0 reverses at a matched loss, which would need ≈ 4.2, far past 9216 at this
 rate; why layer 2 follows; anything about Pythia (decay 0.01, annealed, the turn in every layer). One arm, four seeds,
 one size.
@@ -1283,10 +1288,10 @@ one size.
 **Re-run** (CPU, ≈ 6–8 h with 3 threads on a loaded machine): `python -m trackC_writeup.x19t5 train --workers 4`,
 then `read` (env `CUDA_VISIBLE_DEVICES='' X19T3_THREADS=3`).
 
-**Parked:** (i) a loss-matched comparison: decay 1.0 run until held-out ≈ 4.2, or decay 0.01 with the learning rate
-lowered to match decay 1.0's loss path (why: "holds" is confounded with slower learning; cost: unknown for the first,
-perhaps 30 k+ steps, ≈ 6 CPU-h for the second; could change: "strong decay keeps the turn" against "the turn waits
-for a loss level"); carried to `docs/EXTENDED_STATE.md` `X19t-loss`. The user's.
+**Parked:** (i) decay 1.0 run on toward held-out ≈ 4.2, the loss where decay 0.01's last layer crossed 0.5 (why:
+"holds" is read at a loss decay 0.01 passed early; cost: unknown, the loss falls 0.02–0.04 per 768 steps at 9216, so
+perhaps tens of thousands of steps; could change: "strong decay keeps the turn" against "it turns back later").
+The matched-loss check needed no run (above). Carried to `docs/EXTENDED_STATE.md` `X19t-loss`. The user's.
 
 **Queue:** closes nothing
 
