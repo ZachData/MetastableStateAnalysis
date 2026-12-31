@@ -3333,6 +3333,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   its first version let `check.sh > log; tail log && git commit` through (/challenge-pr on #478,
   finding 2: a guard tested only on the shapes its author had in mind). It is live only in a tree whose `.claude/settings.json` has it: the
   main tree's, which sets `CLAUDE_PROJECT_DIR`, once it is pulled past this merge.
+- 2026-12-31 (X22 stage C1): the same shape outside the guard's reach: `lint_repo.py … | tail -3 && scripts/launch.sh …`
+  launched the run with two lint errors in the commit it ran from (a test file with two tier markers, a design
+  without its planted-null sentence). The pre-push hook refused the push; the fixes touched only a test and a doc,
+  so the running code was unchanged. The guard watches `check.sh`, not the lint or a launch. Not yet a third
+  instance of this variant; if it recurs, extend `guard_check_pipe.py` to `lint_repo.py` and `launch.sh`.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /

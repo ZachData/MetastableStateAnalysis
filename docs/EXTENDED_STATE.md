@@ -41,7 +41,8 @@ status files, since an answer may sit under another ID.
 | X13 | Whether the writers' growth during updates 257–272 drives the later break through training (a held-down arm and its control, under an hour of GPU; needs a design). C8′ (g): (iv)'s other arms (needs training) | `status-C.md` "X13w on one page"; ROADMAP §8 C8′ |
 | X14 | A permutation alignment of A0 and F at 4000; A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h) | ROADMAP §8 C4′ |
 | X16 | b_K: does a reading whose deciding entries are in the top layers move with KBn zeroed (the §12 test could not see it, and did not trigger the default) | `MATH_TRAINING_SYMMETRY.md` §12 |
-| X22-P | Stage C on Pythia-70m (GPU): proposed 12-31, not frozen; open or not, option A (≈ 18 GPU-h), B or C, and whether "undone" is the primary reading are yours | `trackC_writeup/design-X22-P.md` |
+| X22-P | Stage C on Pythia-70m (GPU): proposed 12-31, not frozen; open or not, option A (≈ 18 GPU-h), B or C, and whether "undone" is the primary reading are yours. The toy at α = 1 (12-31) kept every head repulsive for 1024 steps | `trackC_writeup/design-X22-P.md` |
+| X22-tilt | The toy at a dose that only tilts the heads (E2 between 0 and intact's), T read every 8 steps (≈ 6 CPU-h, a new design): is a partial repulsive start undone, and is there a slowdown under 10 %? Yours | `status-C.md` "X22 stage C at α = 1" Parked (ii) |
 | X17 | B4 (particles to function; phase-sized), then C3. **Design proposed 12-30, not frozen:** yours to open, with its budget, readout and bar | `trackB_circuit/design-B4.md`, scan `lit-B4.md`; ROADMAP §8 |
 
 ## 4 · Writing, posting and pages

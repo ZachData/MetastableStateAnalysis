@@ -176,11 +176,12 @@
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
   - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7`, `8`, `10`, `11` re-read from the saved checkpoints by separate code, every verdict equal to the registry's (`P-SCH6`, `9`, `12` not rebuilt); every dated row of the timeline on 410m seed 0 (E2–E5, E7, E8 from the weights, E6u, E6b from the corpus too) rebuilt, every date the paper's — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
   - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 within one 32-step interval of its size-matched control and its edited maps travel less (gate passed, planted effect ≈ 44–53 %): **"against H-T"** at this dose; the heads stay repulsive to 1024, whether because the loss ignores the part or the part is 8× too large to remove is not told apart — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
+  - X22 stage C at α = 1 (2026-12-31, the user's pick; tier 1, toy): a start with every head repulsive at the head's own size reaches held-out 5.25 within one interval of a sign-free and a sign-keeping control, and its heads stay repulsive to 1024 (E2 0.00–0.03): **"against H-T, T blind to lr × 0.9"** — `trackC_writeup/status-C.md` "X22 stage C at α = 1 on one page"
   - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0 not run) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
   - C8′ readers' input sets (2026-12-31, the user's pick; bookkeeping): (s3v), (s3f), (s3g), (s3m) re-read with `inputs` recorded into `2026-12-31-*` directories, every value equal to the pinned records; the pins stay, since `c8ps3t.py` pins the full sha256 and is never edited — `trackC_writeup/status-C.md` "C8′ readers' input sets on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-31 · body `2d58cfa25c`
+- **Reviewed:** 2026-12-31 · body `d5b60aa5c9`
 <!-- /phase-card -->
 
 ## Units
@@ -1158,6 +1159,67 @@ from its sign, and says whether "same" is below resolution / cost: ≈ 1.5 CPU-h
 H-T" to "not tested at natural size"); carried to `docs/EXTENDED_STATE.md` §6. The user's.
 
 **Queue:** closes X22-C
+
+## X22 stage C at α = 1 on one page: a repulsive start of the head's own size trains as fast as both controls and is never undone; "against H-T, T blind to lr × 0.9" (read 2026-12-31)
+
+The user's pick (12-31 05:14, "Design and run"; `docs/state_log.md`), from `/challenge-pr` on #498 (Parked (ii) above).
+Design `design-X22-stageC1.md`, frozen before any arm trained. Code `x22_stagec1.py` (`b88912103ace`) over
+`x22_stagec.py`, unchanged; records `data/trackC/x22/stagec1/` (`check.json` sha256 `af5418842a2b`, `reading.json`
+`4ea4b1b30f19`, `runs/`); inputs `stream.npy` `f4f2f0c73ad1`. CPU, 4 workers, 5 h 25 min (05:25–10:51) beside X19t5
+and the 160m arm. Tier 1; nothing registered.
+
+**Reuse and known answer:** stage C's `intact`, `null`, `halflr` passed every check (code, gate sha256, arm, dose,
+recomputed step-0 losses); the re-trained `intact` seed 1 equals its record at every held-out mark (gap 0.0).
+**Treatment present:** `sym`'s step-0 fall share exceeds intact's by 0.17–0.21 on every seed.
+
+| seed | T (steps to held-out 5.25): `intact` / `lr09` / `sym` / `anti` / `keep` | D (intact = 1): `lr09` / `sym` / `anti` / `keep` |
+|---|---|---|
+| 1 | 480 / 512 / 512 / 512 / 480 | 1.00 / 0.80 / 0.92 / 0.92 |
+| 2 | 512 / 544 / 512 / 512 / 480 | 0.96 / 0.79 / 0.89 / 0.92 |
+| 3 | 512 / 544 / 512 / 512 / 480 | 0.97 / 0.78 / 0.91 / 0.90 |
+| 4 | 512 / 512 / 512 / 512 / 512 | 0.95 / 0.80 / 0.92 / 0.89 |
+
+Bars: T 32 steps, D 0.101 (stage C's). No pair is confounded (step-0 loss gaps ≤ 0.02). Words: `sym` against `anti`
+T same, D less; `sym` against `keep` T same, D less; `lr09` against `intact` T same, D same. **Verdict (frozen):
+"against H-T, T blind to lr × 0.9"**: no slowdown beyond one evaluation interval, and the instrument does not see a
+10 % lower learning rate. Beside, `anti` against `keep`: same, same.
+
+**Beside (description, no word):**
+- **The repulsive start is not undone at the head's own size either.** At step 1024 every layer's median-head E2 in
+  `sym` is 0.00–0.03 on all four seeds. `intact` ends at 0.25–0.88 in layers 1–3 and 0.05–0.07 in the last; `anti`
+  0.24–0.81 and 0.10–0.14; `keep` 0.30–0.80 and 0.06–0.14. The ending held-out loss is the same in every arm:
+  `sym` 4.91–4.92, `anti` 4.90–4.92, `keep` 4.90–4.91, `intact` 4.90–4.92 (`lr09` 4.92–4.94). At α = 8 the "cannot
+  say why" was size or indifference; at α = 1 size is ruled out, so in this toy the loss does not need its heads
+  attractive within 1024 steps.
+- **D's "less" rests on the attractive share again.** Without it, D is `sym` 0.91–0.93, `anti` 0.93–0.96, `keep`
+  0.88–0.90 ("same" by the bar). `sym`'s E2 starts at 0 and stays there, so that invariant travels 0.00–0.03 of
+  intact's. On the edited maps' other invariants all three edits travel less than intact (OV norm: `sym` 0.80–0.81,
+  `anti` 0.79–0.81, `keep` 0.60–0.66); on QK and MLP they travel as intact does (0.91–1.04).
+- **`lr09` is seen by D's parts, not by T.** Every invariant but E2 travels 0.88–1.01 of intact's, as a 10 % smaller
+  step would. On T it is one interval slower on 2 of 4 seeds at 5.25 (the frozen word) and on 3 of 4 at 5.65 (288
+  against 256), so a slowdown of that size sits at T's resolution, below its bar.
+- **At α = 1 the controls are neutral in the falls; at α = 8 they were not.** At step 256 the fall share is `anti`
+  0.01–0.04, `keep` 0.01–0.03, `intact` 0.00–0.04, `sym` 0.01–0.02 (its step-0 falls are gone by 256). At 512:
+  0.27–0.47 in every arm.
+
+**What it says.** In this toy, a start with every head repulsive at the head's own size reaches held-out 5.25 as
+fast as a sign-free and a sign-keeping start of the same size, and to the same final loss, while its heads stay
+repulsive throughout. H-T ("a bad start gets moved further") reads against at both doses; its premise, that training
+moves such a start back, fails too.
+**Not established:** a slowdown of ≈ 10 % or less (`lr09` is not seen); anything about Pythia (the toy's intact turn
+is in one layer); a start that only tilts the heads (E2 between 0 and intact's, below this α); horizons past 1024 or
+other learning rates; four seeds.
+
+**Re-run** (CPU, ≈ 5.5 h on a loaded machine; needs stage C's records): `python -m trackC_writeup.x22_stagec1
+check`, `… train --workers 4`, `… read` (env `CUDA_VISIBLE_DEVICES= X22C_THREADS=3 OMP_NUM_THREADS=3`).
+
+**Parked:** (i) the Pythia-70m version (why: the toy's turn is one layer; cost ≈ 18 GPU-h for option A; could change
+whether H-T and "not undone" hold for Pythia); carried to `docs/EXTENDED_STATE.md` `X22-P` (proposed; the user's).
+(ii) a dose that tilts the heads, with T read every 8 steps (why: "not undone" is shown only for a fully repulsive
+start, and T cannot see 10 %; cost ≈ 6 CPU-h; could change "not undone" to "undone when partial", or find a small
+slowdown); carried to `docs/EXTENDED_STATE.md` `X22-tilt`. The user's.
+
+**Queue:** closes nothing
 
 ## C8′ readers' input sets on one page: (s3v), (s3f), (s3g), (s3m) re-read with their inputs recorded, every value equal (read 2026-12-31)
 
