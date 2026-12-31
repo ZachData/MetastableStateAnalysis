@@ -126,6 +126,7 @@ the page before a draft cites it. Re-check reachability from a cloud session bef
 | X19d | `trackC_writeup/lit-X19d.md` | Scan 2026-12-23, before the 70m pilot froze, every row [S]: no training run holding OV non-repulsive found; nearest is training-time clamping (2404.07129) |
 | X22 | `trackC_writeup/lit-X22.md` | Scan 2026-12-28, before stages A and B froze, every row [S]: the finite-width method (2304.02034) and permutation invariance are known; no per-layer spread of the init's energy and no weight-swap test found |
 | X22 stage C | `trackC_writeup/lit-X22-stageC.md` | Scan 2026-12-30, before the stage C toy froze: nothing found that trains from a negative symmetric OV part with a size-matched antisymmetric control |
+| X22-P | `trackC_writeup/lit-X22-P.md` | Scan 2026-12-31, for the proposed 70m design: mimetic initialization (2305.09828) starts the value-projection product near −I and trains; nothing found that measures whether training undoes such a start |
 | S1 | `trackS_subspace/lit-S1.md` | Scan 2026-10-20, before S1's design froze (the shared-subspace atlas) |
 | S2 | `trackS_subspace/lit-S2.md` | Scan 2026-10-21, before S2's design froze (what rotation does) |
 | S4 | `trackS_subspace/lit-S4.md` | Scan 2026-11-08, literature and inventory before S4's design |
