@@ -1497,3 +1497,17 @@ The user: "continue the gpu run and work from state on whatever we can for at mi
 | Init/transport stage C | "Run the CPU toy" (option B of `docs/stageC_draft.md`: design written and frozen by Claude before any output) |
 | The nine older decisions (`docs/decisions_2026-12-29.md`) | "All as recommended" |
 | Paper §6 sentence | "A: show both (Recommended)" |
+
+## Decided 2026-12-31 05:14, yours: ten hours or more beside the resumed 160m chain
+
+The user: "continue the gpu run and work from state on whatever we can for at minimum 10hrs". The chain had stopped at
+the 12-30 20:19 suspend (`PiR` step 190); resumed 2026-12-31 04:57 (HEAD 32714f60) from step 186, loss at 188 equal to
+the first pass's (6.50616). One batch of questions; the answers, verbatim:
+
+| question | answer |
+|---|---|
+| Stage C at a natural dose (α = 1, sign-keeping arm, planted lr × 0.9 gate arm, hardened producer; ≈ 1.5 CPU-h) | "Design and run (Recommended)" |
+| The toy at decay 1.0 past 3072 (≈ 6 CPU-h) | "Run it (Recommended)" |
+| X19e, P-OV3's bar on Pythia-160m's own values | "Propose a fixed bar" (a proposal in the design; nothing registered, no CRFM data read) |
+| If time is left (multi-select) | "'carried to X' lint, X22-P design (writing), Re-pin C8′ readers, Reviews and docs only" |
+
