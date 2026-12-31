@@ -80,6 +80,11 @@ loss grid above. On 70m the same check is option A's gate (`null`, `lr09`), read
 Tried before the freeze: nothing on 70m (no arm has run; this is a proposal). The toy's records at α = 8 and α = 1
 are its only evidence, and A0's checkpoint grid was listed, not read.
 
+**Producer requirements** (from the local review of `x22_stagec1.py`, 12-31):
+- a reused record is checked by its seed as well as its code, dose and arm;
+- a known answer compares point counts and steps before gaps;
+- `read` re-checks each reused record's sha256 against the one `check` recorded.
+
 ## Cannot say
 
 One seed: a difference is not separated from the run's own noise beyond `null`'s one draw. Anything about 160m and

@@ -181,7 +181,7 @@
   - C8′ readers' input sets (2026-12-31, the user's pick; bookkeeping): (s3v), (s3f), (s3g), (s3m) re-read with `inputs` recorded into `2026-12-31-*` directories, every value equal to the pinned records; the pins stay, since `c8ps3t.py` pins the full sha256 and is never edited — `trackC_writeup/status-C.md` "C8′ readers' input sets on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-31 · body `efab0b2282`
+- **Reviewed:** 2026-12-31 · body `b5ac539fb8`
 <!-- /phase-card -->
 
 ## Units
@@ -1219,6 +1219,16 @@ other learning rates; four seeds.
 **Re-run** (CPU, ≈ 5.5 h on a loaded machine; needs stage C's records): `python -m trackC_writeup.x22_stagec1
 check`, `… train --workers 4`, `… read` (env `CUDA_VISIBLE_DEVICES= X22C_THREADS=3 OMP_NUM_THREADS=3`).
 
+**The producer's gaps** (local `/code-review` on #498, 12-31). Not fixed in `x22_stagec1.py`, whose fingerprint is
+in every record above:
+- `old_records` does not check a reused record's seed against its file name.
+- The known answer zips points without checking their count or steps.
+- `read` trusts `check.json` and does not re-verify the reused records it checked.
+
+Checked on these records by hand: every seed equals its file's, every record has the same 33 points (0 to 1024 by
+32), and no reused record changed after `check.json` (12-30 against 12-31 05:25). The refusals that do exist are
+tested (`tests/test_x22_stagec1_refusals.py`). A successor producer (`X22-tilt`, X22-P) closes all three.
+
 **Parked:** (i) the Pythia-70m version (why: the toy's turn is one layer; cost ≈ 18 GPU-h for option A; could change
 whether H-T and "not undone" hold for Pythia); carried to `docs/EXTENDED_STATE.md` `X22-P` (proposed; the user's).
 (ii) a dose that tilts the heads, with T read every 8 steps (why: "not undone" is shown only for a fully repulsive
@@ -1251,6 +1261,8 @@ their inputs. Because they are value-identical, the pinned records were made fro
 
 **Re-run** (CPU, under a minute each): `python -m trackC_writeup.c8ps3<v|f|g|m> read --out
 "$METS_DATA/trackC/c8p/2026-12-31-s3<v|f|g|m>"`; the comparison is a key-by-key equality over `read.json`.
+A reader now refuses an `--out` whose `read.json` exists, pinned or re-read (local `/code-review` on #498, 12-31;
+`tests/test_c8ps3_no_overwrite.py`): a re-read records its inputs and new code, so it would break the pins.
 
 **Queue:** closes nothing
 

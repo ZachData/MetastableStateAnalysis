@@ -271,6 +271,8 @@ def read(a) -> int:
     out = Path(a.out).resolve()
     if out not in ((s1.DATA / OUT).resolve(), (s1.DATA / FRESH).resolve()):
         raise C8ps3fRefused(f"--out {out} is neither {s1.DATA / OUT} nor {s1.DATA / FRESH}")
+    if (out / "read.json").exists():   # the pinned record, or an earlier re-read: never written over
+        raise C8ps3fRefused(f"{out / 'read.json'} exists; later units pin it by sha256. Move it aside by hand")
     from trackC_writeup.c8ps3p import inputs
     rb = check_rebuild()
     chk = {r: check(r) for r in RUNS}
