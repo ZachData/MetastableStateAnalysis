@@ -36,6 +36,10 @@ carries it. A record of other code, dose or inputs is refused, never overwritten
 `read` does not run, without all of that. The gate (`null` same/same, `halflr` more/less) is stage C's, passed; the
 readouts, bars (T 32 steps, D 0.101, from the reused `intact`) and words are stage C's, unchanged.
 
+Planted null fails if the reused `null` seeds 5–8 differ from `intact` by more than `intact`'s own spread on 3 of 4
+pairs, on T or on D (stage C's rule; it read same/same on 12-30, so the bars are no narrower than seed-to-seed
+variation). Added after the freeze, before any output, at the lint's request: it restates the reused gate.
+
 **Known answer (refuses `read`):** the re-trained `intact` seed 1 has every held-out loss within 1e-4 of the reused
 record's.
 
@@ -74,7 +78,8 @@ four seeds, no resampling distribution; the planted null and effect are stage C'
 second, smaller planted effect. Known answers: `tests/test_x22_stagec1.py` (the verdict's rule; `keep` adds α · O V)
 and `tests/test_x22_stagec_smoke.py`.
 
-Tried before the freeze: `check` only, step 0, no training (`check.json` sha256 `405db9f3c840`). Reused step-0 losses
+Tried before the freeze: `check` only, step 0, no training (`check.json` sha256 `af5418842a2b`, re-made under the final code with the same numbers; the first, `405db9f3c840`,
+was refused as stale by `train`, as it should be, after a beside readout was added to `read`). Reused step-0 losses
 reproduced exactly (gap 0.0). Fall share at step 0: `intact` 0.002, 0.000, 0.000, 0.010; `sym` 0.205, 0.172, 0.180,
 0.217 (present: +0.17 to +0.21); `anti` 0.000–0.002; `keep` 0.000 on all four. Every layer's median E2 at step 0: `sym` 0.00 everywhere; `anti` 0.41–0.67; `keep` equal to `intact` (0.38–0.60), as scaling does not change a
 sign. Step-0 held-out loss 9.02–9.05 in every arm (no pair is confounded at step 0).
