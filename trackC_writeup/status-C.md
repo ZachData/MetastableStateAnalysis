@@ -174,9 +174,15 @@
   - After C9 (closed 2026-11-26): the timeline's order off 410m (unread on GPT-2 at Pythia's resolution; A0′'s pair and A0's E4 wait on an unbiased max-over-heads null, ROADMAP §8 C9's standing note); why 160m breaks a step before most 410m seeds (unregistered); a per-transition split of R at GPT-2's breaks (ROADMAP §8 C5); the `c2_seeds` refusals (ROADMAP §8 C8′) — `trackC_writeup/status-C.md` "C9 on one page (closed 2026-11-26)"
   - After C8 (closed 2026-11-30): whether the trained state's drift must come early (a lean says so; the late-overshoot control tests it), and how large is enough; what F⅒'s late transient is; whether U2's early sharpness peaks are the instrument's; the collapse's depth (post hoc); (i) re-gated; what the transient does: ROADMAP §8 C8′; its (a) and (b) opened 2026-11-30 (`design-C8p.md`) and read: (a) "early" (tier 1; the overshoot 32 updates later gives none), (b) P-SCH11 does not hold (B_K↑'s transient without a deep unigram collapse); closed 2026-11-30; open: (h) the size-matched early arm (late vs a little smaller), opened 2026-11-30 (`design-C8ph.md`, with B_K↑ at every update), read "timing" (tier 1, by one prompt), closed 2026-11-30; open: (j) "timing"'s one-prompt margin, opened 2026-11-30 (`design-C8pj.md`; Blocked 189 (a)), read "timing on the finer grid only" (tier 1; BKX at BKL's size reads "none" as BKL did on the offset-matched grid, so (h)'s "timing" rests on BKM's one prompt; on the finer grid, which has no matched BKL window, a run at exactly the minimum span, by one prompt), closed 2026-11-30; open: (k) a read without rule T's span cutoff (post hoc, no GPU), opened 2026-11-30 (`design-C8pk.md`; Blocked 190 (a); U0 done, the per-prompt statistic, its sign-flip null and its two checks fixed before any computation; U1 read: both checks pass, "not separated at BKL's size, on 7 prompts", (l) eligible for ties; closed 2026-11-30; open: (m) more prompts on the kept checkpoints (forward passes only), opened 2026-11-30 (`design-C8pm.md`; Blocked 192 (ii) (a), Claude's on the user's "just keep working"; U0 done, a bar against the replicate's spread fixed before any record (revised by U1b after U1's `val` records, before any `test` record); U1 done 2026-11-30, the calibration on `val` passes all three checks with R from B_K↑ − BKR, re-made under U1b's larger-pair R 2026-12-01; U2 on `test` registered as P-SCH12 and read 2026-12-02: **falsified**, early above late at BKL's size on both scales by 0.8–1.3 per item, under the data-order bar R ≈ 1.96 (not shown to exceed one re-shuffle; not "equal"); closed 2026-12-02; open: (n) the contrast on another data order: (n1) opened and closed 2026-12-02, "early above late on both data orders" (tier 1); (o) the age read done and closed 2026-12-02 (line above; "C8′ (o) on one page"); (o′)+(q) opened and closed 2026-12-06 on B_K, the arms' twin (not A0, corrected): no late-overshoot excess detected over it, early's excess above late's at matched offsets, B_K↑'s order ("C8′ (o′) and (q) on one page"); (o″) opened and closed 2026-12-06, the twin on BKR's order (BK_R): early's excess over its twin above late's at matched offsets on both data orders (early relative to the restart, not to training; #468), the age term +0.11 on BK_R as +0.13 on B_K ("C8′ (o″) on one page"); (n2) opened and closed 2026-12-06, a third data order with its own twin: early's excess over its twin above late's again (D3 0.40 per item), so three orders in sign, the size differing between runs (0.40–1.10; order and run noise confounded), not a test across runs ("C8′ (n2) on one page"); (n3), a registered cross-run test on fresh orders (≈ 10.8 GPU-h), unscheduled; (p) the dose curve at early timing, opened and closed 2026-12-06: present at every dose, rising steeply without a jump through 1.4227–1.58; a switch-on, if any, lies below 1.4227 ("C8′ (p) on one page"); (p″) the dose curve at late timing, opened and closed 2026-12-07: late flat through 1.70 against one run's noise, where early at 1.58 reads 5.00; post hoc the same factor moves the loss ≈ 7× less late, the larger loss response early holds at matched weight step too, so it is a candidate mechanism of "early", not a confound ("C8′ (p″) on one page"); (p‴) a late-step null, opened and closed 2026-12-07: a same-code re-run of the twin moves the late statistic by 0.016 per item (bar 0.066, a third of 0.19), so against it late at 1.5054 and 1.70 carries a small excess (0.13, 0.18) and 1.58 does not (0.09), against the twin's re-run noise (the arms' own unmeasured); the 0.19 pair is an overshoot pair with a save-and-resume ("C8′ (p‴) on one page"); (p⁗) a re-run of BKLd170_3, opened and closed 2026-12-07: 1.70's late excess replicates (0.176, 0.184 per item), the arm pair parting comparably to the twin pair (late overshoots only) ("C8′ (p⁗) on one page"); (p⁵) a re-run of BKM_3, opened and closed 2026-12-07: the early pair parts more than the twin's at the same steps (spread ≈ 2.2×, a mean shift of 0.078 at its last offset only, one pair); BKM_3's excess replicates (0.53, 0.61) ("C8′ (p⁵) on one page"); (r) the onset states' curvature, opened and closed 2026-12-07: the state at 256 is ≈ 8× sharper (raw λ 100) than at 288 (12.7), and the same factor moves the weights ≈ 1.5× farther early, a candidate mechanism of "early" ("C8′ (r) on one page"); (r′) a causal test: its static half (r″) done 2026-12-07, the same displacement costs more loss and meets more curvature at 256 than at 288 (by the rule; post hoc, random directions of the same lengths too, 4–9×): the state term; the step term not separated ("C8′ (r″) on one page"); its dynamic half unscheduled), (l) dropped 2026-11-30, the user's (Blocked 192 (i)); for (m) the user chose a B_K↑ re-run on another data order for R and registration on `test` after U1); (i) where "early" ends (273–288), after them, and (c)–(g), unscheduled; the mechanism (`docs/ROADMAP.md` §10 45): (s1) and (s2) read 2026-12-07, the early excess carried by the MLPs, not attention, and by no single block; the twin alternates at the peak; the early overshoot calms the run during its window, the late one after ("C8′ (s1) on one page", "C8′ (s2) on one page"); (s1′a), (s2″) the same day: the arm's MLPs of blocks 0–1 each needed ("jointly needed", block 1 marginal), the early state's negative curvature smaller, its shape unread at one probe ("C8′ (s1′a) and (s2″) on one page"); (s2′) read on the CPU the same day: on every stored arm (three orders, 1.3962–1.70) an early overshoot's ‖g‖ is below its twin's (still in the restart bounce) inside its window and a late one's above its (quiet) twin's, every arm's below its twin's after its window ("C8′ (s2′) on one page"); (s2′b) the same day: on order 1 too the lower ‖g‖ comes with c_g and B_simple up ("C8′ (s2′b) on one page"); (s1′b) the same day: on BKM_3 too the excess is the MLPs' as a set, the blocks and MLPs needed differ from BKd158_3's ("C8′ (s1′b) on one page"); (s2⁗) the same day: four probes at 256, 288, 304, the arm/twin sign of ν₋ turns on the cut at every paired state (272, 288, 304), λ_bottom stable ("C8′ (s2⁗) on one page"); (s2⁵) the same day: a cut-free share η₋ is set by the bulk's lumping at 40 steps, so the shape needs the bulk resolved ("C8′ (s2⁵) on one page"); (s2⁶) the same day: 150 Lanczos steps do not resolve the bulk either (≤ 0.3–2.1 % of the probe's mass beyond |λ| 0.1; its check failed) ("C8′ (s2⁶) on one page"); (s1′c) and (s1′d) 2026-12-08: a same-recipe re-run of each early arm, patched, repeats every difference between the doses' homes ("the dose's" twice; the re-runs differ by GPU nondeterminism only) ("C8′ (s1′c) on one page", "C8′ (s1′d) on one page"); (warm) 2026-12-08: BKO, the normal-warmup continuation, sits above the twin B_K, so an excess over B_K is not specific to a kick ("C8′ (warm) on one page"); (s1′e) 2026-12-08: on a second data order (R, a new 1.58 arm) 10 of the 11 group differences repeat, "the dose's on both orders", dose and excess size not separated ("C8′ (s1′e) on one page"); (warm′) run at (warm)'s close ("C8′ (warm) on one page"); (s1′f) 2026-12-08–09: closed at its gate, "not size-matched" (1.58 over 8 updates gave S 2.41, above the gate; its rule allowed no second arm; no homes read) ("C8′ (s1′f) on one page"); (s1′g) 2026-12-09: closed at its gate, "not size-matched" (1.58 over 4 updates gave S 0.18) ("C8′ (s1′g) on one page"); (s1′h) 2026-12-09: the window curve, S 0.18 / 0.32 / 1.63 / 2.41 at 4 / 5 / 6 / 8 updates, a switch-on between 5 and 6, none size-matched ("C8′ (s1′h) on one page"); (s2⁸) 2026-12-09: between the readings (five high-rate updates with the fifth at 262 give S 0.78, w5 0.32, w6 1.63; both pure readings excluded; the frozen rule's "the count" is the midpoint's convention; the loss staying up at 263 does not carry the excess) ("C8′ (s2⁸) on one page"); (s2⁷), (s3′), (s3), (s4) unscheduled — `trackC_writeup/status-C.md` "C8 on one page (closed 2026-11-30)", "C8′ (a)+(b) on one page (closed 2026-11-30)", "C8′ (h) on one page (closed 2026-11-30)", "C8′ (m) on one page (closed 2026-12-02)"
   - X19d (ROADMAP §8 C11, open): 70m's pilot passed; at 160m the arms `A0`, `Pi`, `PiR` are training; what a network builds instead of repulsive heads is read by five numbers frozen and gated before `Pi` trained, unread on 160m — `trackC_writeup/status-C.md` "X19d's substitute readouts on one page"
+  - Audit (2026-12-30, the user's "More audit"): `P-SCH1`–`5`, `7`, `8`, `10`, `11` re-read from the saved checkpoints by separate code, every verdict equal to the registry's (`P-SCH6`, `9`, `12` not rebuilt); every dated row of the timeline on 410m seed 0 (E2–E5, E7, E8 from the weights, E6u, E6b from the corpus too) rebuilt, every date the paper's — `trackC_writeup/status-C.md` "The 12-30 audit on one page"
+  - X22 stage C, the CPU toy (2026-12-30, the user's pick; tier 1): a start with every head repulsive (α = 8) reaches held-out loss 5.25 within one 32-step interval of its size-matched control and its edited maps travel less (gate passed, planted effect ≈ 44–53 %): **"against H-T"** at this dose; the heads stay repulsive to 1024, whether because the loss ignores the part or the part is 8× too large to remove is not told apart — `trackC_writeup/status-C.md` "X22 stage C (toy) on one page"
+  - X22 stage C at α = 1 (2026-12-31, the user's pick; tier 1, toy): a start with every head repulsive at the head's own size reaches held-out 5.25 within one interval of a sign-free and a sign-keeping control, and its heads stay repulsive to 1024 (E2 0.00–0.03) while their OV maps grow 2–3.6×: **"against H-T, T blind to lr × 0.9"** — `trackC_writeup/status-C.md` "X22 stage C at α = 1 on one page"
+  - X19t5 (2026-12-31, the user's pick; tier 1, toy): under decay 1.0 the last layer's median-head E2 is 0.00 at 9216 on all four seeds: **"holds"**. The run ends at held-out 4.72–4.77, a loss decay 0.01 passed at step 1500; at that matched loss decay 1.0's layers are more repulsive (last 0.00 against 0.08–0.13, layer 2 0.02–0.21 against 0.67–0.86), so it is not decay 0.01 slowed; whether its last layer turns back at a lower loss is not run — `trackC_writeup/status-C.md` "X19t5 on one page"
+  - X19t past 3072 (2026-12-30, the user's pick; tier 1, toy): under decay 0.01 the last layer's median-head E2 climbs from 0.04–0.07 (768) to 0.49–0.69 at 9216, ≥ 0.5 on 3 of 4: **"reversed"**; at that decay and a constant learning rate the toy's late repulsive layer is a phase of early training (decay 1.0: X19t5, "holds" to 9216) — `trackC_writeup/status-C.md` "X19t past 3072 steps on one page"
+  - C8′ readers' input sets (2026-12-31, the user's pick; bookkeeping): (s3v), (s3f), (s3g), (s3m) re-read with `inputs` recorded into `2026-12-31-*` directories, every value equal to the pinned records; the pins stay, since `c8ps3t.py` pins the full sha256 and is never edited — `trackC_writeup/status-C.md` "C8′ readers' input sets on one page"
 - **After Phase 10:**
   - none
-- **Reviewed:** 2026-12-29 · body `c991addfaa`
+- **Reviewed:** 2026-12-31 · body `1688fb3db3`
 <!-- /phase-card -->
 
 ## Units
@@ -1047,6 +1053,358 @@ direction and the early ones less of it; no matrix reaches 0.9. A random set of 
 Control P is by centred variance, so it does not show that no larger one-direction removal exists (a mean shared
 across tokens is not counted). The design's by-depth split of A, B and C was not computed; the depth figures above are
 per-matrix cosines in groups chosen after the read (CodeRabbit on #497).
+
+## X19t past 3072 steps on one page: under weak decay the toy's late repulsive layer does not last; by 9216 it is attractive again, "reversed" (read 2026-12-30)
+
+The user's pick (12-30 05:02, "Toy past 3072 steps"). Design `design-X19t4.md`, frozen at `82ca97f3` before any
+output. Code `x19t4.py` over `x19t3.fit`, unchanged (`145bd474f1f1`); records `data/trackC/x19t/t4/`
+(`H8L_s1`–`4.json`, `reading.json`). `H8`, weight decay 0.01, seeds 1–4, 9216 steps; CPU, 3 threads, 6 h 03 min
+beside the 160m GPU run and the 12-30 audit. Tier 1; nothing registered.
+
+**Known answer:** at 3072 each seed's last-layer E2 equals the recorded `H8L` run's (gap 0.0 on all four).
+**Gate:** held-out loss 4.15–4.18 at 9216 on all four (bar ≤ 5.08).
+
+Last layer's median-head E2 (attractive share; 0.5 is no lean, lower is repulsive), seeds 1–4:
+
+| step | E2 | |
+|---|---|---|
+| 0 | 0.51, 0.41, 0.52, 0.51 | the random start |
+| 768 | 0.07, 0.04, 0.04, 0.05 | the turn's deepest |
+| 3072 | 0.23, 0.28, 0.19, 0.14 | X19t″'s last step |
+| 5376 | 0.48, 0.37, 0.34, 0.33 | |
+| 9216 | **0.69, 0.68, 0.49, 0.57** | ≥ 0.5 on 3 of 4: **"reversed"** |
+
+The median rises on every seed from 768 to 9216 (`reading.json`'s `path`, at 768, 1500, 2000, 3072, then every 768
+steps; 1536 and 2304 were not recorded), with one dip (seed 2, 0.35 at 3840 to 0.33 at 4608) and one flat interval
+(seed 3, 0.37 at 6144 and 6912).
+**Beside:** without each head's largest eigenvalue the layer's E2 at 9216 is 0.60, 0.66, 0.49, 0.54, so the
+attraction is in the bulk, not one direction. The first three layers' medians at 9216 are 0.51–0.93 (seed by seed in
+`H8L_s*.json`). So at the end no layer is repulsive on seeds 1, 2 and 4; on seed 3 the last layer is at 0.49, just
+under 0.5 and far from its 0.04 at 768. The last layer's map keeps moving (`moved_last`, its change from step 0 over its
+step-0 norm: 5.2–6.3 at 3072, 15–18 at 9216), and held-out loss falls from 4.43–4.45 to 4.15–4.18 over the same span.
+
+**What it says.** Under decay 0.01 at a constant learning rate (the toy has no annealing, unlike Pythia), the toy's
+late repulsive layer is a phase of early training: it forms by 768 and is back above 0.5 by 6144–8448 steps on three
+seeds (the fourth ends at 0.49). X19t″'s "holds at 3072" was a step on the way back. Claude's lean was
+"partly" (0.6); "reversed" had 0.15.
+
+**What it does not say.** Why it reverses (decay 0.01 is weak; whether decay 1.0, which held at 0.00 to 3072, also
+reverses is not run); whether it turns again later; anything about Pythia, where the turn is in every layer and its
+partial recovery after 2000 is too (the design's "Cannot say"). One arm, four seeds, one size.
+
+**Re-run** (CPU, ≈ 6 h with 3 threads on a loaded machine): `python -m trackC_writeup.x19t4 train`, then `read`.
+
+It answers `docs/EXTENDED_STATE.md` §6's unnumbered row on the toy's late layer at weak decay, now replaced there by
+the decay-1.0 question.
+
+**Queue:** closes nothing
+
+## X22 stage C (toy) on one page: a start whose heads push tokens apart shows no slowdown beyond one evaluation interval, and its edited maps move less; "against H-T" (read 2026-12-30)
+
+The user's pick (12-30 05:02, "Run the CPU toy", option B of `docs/stageC_draft.md`). Design
+`design-X22-stageC.md`, frozen at `af540e52` after its gate passed and before `sym` or `anti` trained. Code
+`x22_stagec.py` (`9b3c3b47b8d3` in the reading); records `data/trackC/x22/stagec/` (`dose.json`, `runs/`,
+`reading_gate.json` sha256 `a25d46ad443d`, `reading_arms.json` `20806dc1db64`). CPU, 4 workers, 2 h 05 min (gate) +
+1 h 22 min (arms). Tier 1; nothing registered.
+
+**Dose:** α = 8 (the antisymmetric control left the step-0 fall share within 0.05 of intact on every seed).
+**Gate:** passed (design, "Gate result"). Its planted effect was large: `halflr` took 224–256 more steps (736 against 480–512, ≈ 44–53 %); T,
+read every 32 steps with a 32-step bar, says "more" only at a gap of two intervals (≈ 12 % here).
+
+| seed | T, `sym` / `anti` (steps to held-out loss 5.25) | D, `sym` / `anti` (distance travelled, intact = 1) | step-0 loss gap |
+|---|---|---|---|
+| 1 | 512 / 512 | 0.66 / 0.83 | 0.016 |
+| 2 | 544 / 512 | 0.64 / 0.86 | 0.014 |
+| 3 | 512 / 512 | 0.65 / 0.87 | 0.002 |
+| 4 | 512 / 512 | 0.65 / 0.78 | 0.007 |
+
+Bars: T 32 steps, D 0.101. Words: **T same, D less. Verdict (frozen): "against H-T"**: a start whose heads write
+repulsively does not train slower, and it does not travel further.
+
+**Beside (description, no word):**
+- **D's "less" rests on the attractive share.** `sym` starts every head at E2 = 0, and it stays there, so that
+  invariant travels 0. Without it (post hoc) D is 0.75–0.77 against 0.80–0.82, inside the bar ("same"). The verdict
+  is "against H-T" either way.
+- **D's gap is all in the edited maps** (post hoc, `/challenge-pr` on #498). On the unedited invariants (QK, MLP)
+  both arms travel as intact does (`sym` 1.02–1.04, `anti` 1.02–1.05; intact 0.98–1.02); on OV's three, `sym`
+  0.13–0.15 and `anti` 0.44–0.64. Part of that is set at step 0 by the edits' shapes (VᵀV's spectrum is spread,
+  VᵀJV's comes in equal pairs, so the stable ranks start apart).
+- **The repulsive start is not undone in 1024 steps, and this run cannot say why.** At the end, every head of every
+  layer still has E2 = 0 on all four seeds. `anti` and `intact` end at 0.23–0.95 in layers 1–3, and near 0 only in the
+  last layer (the turn `x19t` found). At α = 8 the added part is 8× the head's own OV; in absolute size the edited
+  maps grow as much as intact's or more (layer medians +0.4 to +1.2 from 1.6, against intact's +0.3 to +0.8 from
+  0.2), but in log terms they barely move. Either the loss does not care about the repulsive part, or 1024 steps at
+  lr 10⁻³ cannot remove a part that large; whether training undoes a repulsive start of natural size is not tested.
+- The ending loss is 4.91–4.93 for `sym` and 4.90–4.91 for `anti`. Both reach 5.65 at step 288.
+- **The control is not neutral in training.** At step 256 `anti`'s fall share is 0.42–0.49 and `sym`'s 0.50–0.54,
+  against intact's 0.00–0.04 (intact reaches 0.33–0.41 only at 512). Both edits bring the falls forward. So "matched
+  size" did not mean matched effect, as the design's "Cannot say" warned.
+
+**What it says.** In this toy, a start with every head repulsive (at 8× the head's own size) costs at most one
+evaluation interval (32 steps, ≈ 6 %) to a held-out level, and its edited maps do not travel further. H-T, "a bad
+start gets moved further", reads against here, at this dose.
+**Not established:** anything about Pythia (the toy's intact turn is in one layer, Pythia's in most); a slowdown
+under ≈ 12 % (T's resolution; the gate planted ≈ 44–53 %); a start of natural size (one dose, α = 8, chosen by the
+lowered bar for ≈ +0.04 of fall share over α = 1); four seeds; a 1024-step horizon; whether the energy falls, rather
+than the edit's size, are what training responds to.
+
+**Re-run** (CPU, ≈ 3.5 h on a loaded machine): `python -m trackC_writeup.x22_stagec dose`, `train --arms
+intact,null,halflr --workers 4`, `read gate`, `train --arms sym,anti --workers 4`, `read arms` (env
+`CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=3`).
+
+**Parked:** (i) the Pythia-70m version of stage C (why: the toy's word may not carry, since its turn is one layer /
+cost: GPU, two units, a new design / could change whether H-T is closed for Pythia); carried to
+`docs/EXTENDED_STATE.md` §3. The user's. (ii) `/challenge-pr` on #498: an α = 1 rerun with a third, sign-keeping
+arm (OV scaled by 1 + α), and a planted lr × 0.9 arm in the gate to calibrate "same" (why: separates the edit's size
+from its sign, and says whether "same" is below resolution / cost: ≈ 1.5 CPU-h, a new design / could change "against
+H-T" to "not tested at natural size"); carried to `docs/EXTENDED_STATE.md` §6. The user's.
+
+**Queue:** closes X22-C
+
+## X22 stage C at α = 1 on one page: a repulsive start of the head's own size reaches the loss level within one interval of both controls, and its heads stay repulsive while their maps grow; "against H-T, T blind to lr × 0.9" (read 2026-12-31)
+
+The user's pick (12-31 05:14, "Design and run"; `docs/state_log.md`), from `/challenge-pr` on #498 (Parked (ii) above).
+Design `design-X22-stageC1.md`, frozen before any arm trained. Code `x22_stagec1.py` (`b88912103ace`) over
+`x22_stagec.py`, unchanged; records `data/trackC/x22/stagec1/` (`check.json` sha256 `af5418842a2b`, `reading.json`
+`4ea4b1b30f19`, `runs/`); inputs `stream.npy` `f4f2f0c73ad1`. CPU, 4 workers, 5 h 25 min (05:25–10:51) beside X19t5
+and the 160m arm. Tier 1; nothing registered.
+
+**Reuse and known answer:** stage C's `intact`, `null`, `halflr` passed every check (code, gate sha256, arm, dose,
+recomputed step-0 losses); the re-trained `intact` seed 1 equals its record at every held-out mark (gap 0.0).
+**Treatment present:** `sym`'s step-0 fall share exceeds intact's by 0.17–0.21 on every seed.
+
+| seed | T (steps to held-out 5.25): `intact` / `lr09` / `sym` / `anti` / `keep` | D (intact = 1): `lr09` / `sym` / `anti` / `keep` |
+|---|---|---|
+| 1 | 480 / 512 / 512 / 512 / 480 | 1.00 / 0.80 / 0.92 / 0.92 |
+| 2 | 512 / 544 / 512 / 512 / 480 | 0.96 / 0.79 / 0.89 / 0.92 |
+| 3 | 512 / 544 / 512 / 512 / 480 | 0.97 / 0.78 / 0.91 / 0.90 |
+| 4 | 512 / 512 / 512 / 512 / 512 | 0.95 / 0.80 / 0.92 / 0.89 |
+
+Bars: T 32 steps, D 0.101 (stage C's). No pair is confounded (step-0 loss gaps ≤ 0.02). Words: `sym` against `anti`
+T same, D less; `sym` against `keep` T same, D less; `lr09` against `intact` T same, D same. **Verdict (frozen):
+"against H-T, T blind to lr × 0.9"**: no slowdown beyond one evaluation interval, and the instrument does not see a
+10 % lower learning rate. Beside, `anti` against `keep`: same, same.
+
+**Beside (description, no word):**
+- **The repulsive start is not undone at the head's own size either.** At step 1024 every layer's median-head E2 in
+  `sym` is 0.00–0.03 on all four seeds. `intact` ends at 0.25–0.88 in layers 1–3 and 0.05–0.07 in the last; `anti`
+  0.24–0.81 and 0.10–0.14; `keep` 0.30–0.80 and 0.06–0.14. The ending held-out loss is the same in every arm:
+  `sym` 4.91–4.92, `anti` 4.90–4.92, `keep` 4.90–4.91, `intact` 4.90–4.92 (`lr09` 4.92–4.94).
+- **Kept, not left alone: the repulsive maps grow** (post hoc, `/challenge-pr` on #498, second pass). `sym`'s
+  layer-median log ‖O V‖ rises by 0.72–1.27 (×2.0–3.6; intact's by 0.93–1.46, ×2.5–4.3), and every arm ends at about
+  the same size. So training enlarged maps that stayed fully repulsive. α = 1 rules out only that the edit was too
+  large to remove at this learning rate. Two readings remain, and this run cannot separate them: the loss does not
+  need attractive heads here, or the edit persists by its form: it is fixed in O at step 0 as −c V₀ᵀ, so its part
+  of the map is −c V₀ᵀ V_t, which stays repulsive only while V_t stays aligned with V₀ (a hypothesis, corrected by
+  `/challenge-pr` on #498, third pass; the records do not save V, so it is not checked).
+- **D's "less" rests on the attractive share again.** Without it, D is `sym` 0.91–0.93, `anti` 0.93–0.96, `keep`
+  0.88–0.90 ("same" by the bar). `sym`'s E2 starts at 0 and stays there, so that invariant travels 0.00–0.03 of
+  intact's. On the edited maps' other invariants all three edits travel less than intact (OV norm: `sym` 0.80–0.81,
+  `anti` 0.79–0.81, `keep` 0.60–0.66); on QK and MLP they travel as intact does (0.91–1.04).
+- **`lr09` is seen by D's parts, not by T.** Every invariant but E2 travels 0.88–1.01 of intact's, as a 10 % smaller
+  step would. On T it is one interval slower on 2 of 4 seeds at 5.25 (the frozen word) and on 3 of 4 at 5.65 (288
+  against 256), so a slowdown of that size sits at T's resolution, below its bar.
+- **At α = 1 the controls are neutral in the falls; at α = 8 they were not.** At step 256 the fall share is `anti`
+  0.01–0.04, `keep` 0.01–0.03, `intact` 0.00–0.04, `sym` 0.01–0.02 (its step-0 falls are gone by 256). At 512:
+  0.27–0.47 in every arm.
+
+**What it says.** In this toy, a start with every head repulsive at the head's own size reaches held-out 5.25 as
+fast as a sign-free start of the same size (equal on every seed) and within one interval of a sign-keeping one
+(`keep` is one interval earlier on 3 of 4 seeds: the same gap, and more often, than `lr09` shows against intact). It
+reaches the same final loss, and its heads stay repulsive throughout while their maps grow. H-T ("a bad start gets
+moved further") reads against at both doses, and training does not move this start back. A slowdown the size of
+lr × 0.9 is neither excluded nor seen.
+**Not established:** a slowdown of ≈ 10 % or less (`lr09` is not seen); anything about Pythia (the toy's intact turn
+is in one layer); a start that only tilts the heads (E2 between 0 and intact's, below this α); horizons past 1024 or
+other learning rates; four seeds.
+
+**Re-run** (CPU, ≈ 5.5 h on a loaded machine; needs stage C's records): `python -m trackC_writeup.x22_stagec1
+check`, `… train --workers 4`, `… read` (env `CUDA_VISIBLE_DEVICES= X22C_THREADS=3 OMP_NUM_THREADS=3`).
+
+**The producer's gaps** (local `/code-review` on #498, 12-31). Not fixed in `x22_stagec1.py`, whose fingerprint is
+in every record above:
+- `old_records` does not check a reused record's seed against its file name.
+- The known answer zips points without checking their count or steps.
+- `read` trusts `check.json` and does not re-verify the reused records it checked.
+
+Checked on these records by hand: every seed equals its file's, every record has the same 33 points (0 to 1024 by
+32), and no reused record changed after `check.json` (12-30 against 12-31 05:25). The refusals that do exist are
+tested (`tests/test_x22_stagec1_refusals.py`). A successor producer (`X22-tilt`, X22-P) closes all three.
+
+**Parked:** (i) the Pythia-70m version (why: the toy's turn is one layer; cost ≈ 18 GPU-h for option A; could change
+whether H-T and "not undone" hold for Pythia); carried to `docs/EXTENDED_STATE.md` `X22-P` (proposed; the user's).
+(ii) a dose that tilts the heads, with T read every 8 steps (why: "not undone" is shown only for a fully repulsive
+start, and T cannot see 10 %; cost ≈ 6 CPU-h; could change "not undone" to "undone when partial", or find a small
+slowdown); carried to `docs/EXTENDED_STATE.md` `X22-tilt`. The user's.
+
+**Queue:** closes nothing
+
+## X19t5 on one page: under strong decay the toy's late repulsive layer holds to 9216 steps, but the run never reaches the loss at which weak decay's layer turned back; "holds" (read 2026-12-31)
+
+The user's pick (12-31 05:14, "Run it"; `docs/state_log.md`). Design `design-X19t5.md`, frozen at `355386e3` before
+any output. Code `x19t5.py` over `x19t3.fit` and `x19t4.word`, unchanged (`a815848b6477`); records
+`data/trackC/x19t/t5/` (`H8D_s1`–`4.json`, `reading.json` sha256 `fbd0f9b08940`). `H8`, weight decay 1.0, seeds
+1–4, 9216 steps; CPU, 4 workers × 3 threads, 7 h 44 min (05:16–13:00) beside stage C1 and the 160m GPU arm. Tier 1;
+nothing registered.
+
+**Known answer:** at 3072 each seed's last-layer E2 equals the recorded `H8D` run's (gap 0.0 on all four).
+**Gate:** held-out loss 4.72–4.77 at 9216 on all four (bar ≤ 5.08).
+
+Last layer's median-head E2, seeds 1–4 (decay 0.01's, `X19t past 3072`, beside):
+
+| step | E2, decay 1.0 | held-out loss, decay 1.0 | E2, decay 0.01 |
+|---|---|---|---|
+| 0 | 0.51, 0.41, 0.52, 0.51 | 9.03–9.05 | the same draw |
+| 768 | 0.007, 0.001, 0.001, 0.002 | 5.23–5.24 | 0.04–0.07 |
+| 3072 | 0.00 on all four | 4.92–4.95 | 0.14–0.28 |
+| 9216 | **0.00 on all four** | 4.72–4.77 | 0.49–0.69 |
+
+≤ 0.25 on 4 of 4: **"holds"** (frozen rule). It reads 0.00 at every recorded step from 1500 to 9216; without each
+head's largest eigenvalue, 0.00 as well (`bulk_last_layer`). Claude's lean was "holds" (0.7).
+
+**Beside (description, no word):**
+- **Matched by loss, the two decays differ** (post hoc, from `t4/H8L_s*.json` and `t5/H8D_s*.json`; corrected by
+  `/challenge-pr` on #498, third pass, from a first version that said they did not). Decay 1.0 ends at held-out
+  4.72–4.77; decay 0.01 passed that loss at step 1500 (4.75–4.77). There, by layer, decay 0.01 / decay 1.0:
+  last 0.08–0.13 / 0.00; layer 2 0.67–0.86 / 0.02–0.21; layer 1 0.62–0.76 / 0.81–0.91; layer 3 0.33–0.61 /
+  0.07–0.69. Both last layers read "holds" by the rule, but decay 1.0's is lower, and its layer 2 is repulsive where
+  decay 0.01's is not. So decay 1.0 is not decay 0.01 slowed down. Decay 0.01's last layer crossed 0.5 only near
+  4.2, a loss decay 1.0 has not reached.
+- **Layer 2 turns repulsive too, slowly.** Its median goes from 0.71–0.88 at 768 to 0.22–0.65 at 3072 and
+  0.02–0.21 at 9216. Layer 1 ends at 0.81–0.91; layer 3 at 0.07–0.69 (seed by seed in `reading.json`). Under decay
+  0.01 the first three layers ended at 0.51–0.93.
+- The last layer's map moves little: `moved_last` (change from step 0 over its step-0 norm) 1.45–1.57 at 768,
+  1.91–2.05 at 3072 and 2.27–2.57 at 9216, against decay 0.01's 15–18 at 9216.
+
+**What it says.** At decay 1.0 the toy's late repulsive layer lasts three times X19t″'s horizon. It does not reverse
+within 9216 steps, where decay 0.01's layer did by 6144–8448. But at decay 1.0 the toy is still at a loss decay 0.01
+passed by step 1500. At that matched loss its layers are already more repulsive than decay 0.01's, so the
+difference is not only slower learning. Whether its last layer turns back at a lower loss, as decay 0.01's did
+near 4.2, is not run.
+**Not established:** whether decay 1.0 reverses at a matched loss, which would need ≈ 4.2, far past 9216 at this
+rate; why layer 2 follows; anything about Pythia (decay 0.01, annealed, the turn in every layer). One arm, four seeds,
+one size.
+
+**Re-run** (CPU, ≈ 6–8 h with 3 threads on a loaded machine): `python -m trackC_writeup.x19t5 train --workers 4`,
+then `read` (env `CUDA_VISIBLE_DEVICES='' X19T3_THREADS=3`).
+
+**Parked:** (i) decay 1.0 run on toward held-out ≈ 4.2, the loss where decay 0.01's last layer crossed 0.5 (why:
+"holds" is read at a loss decay 0.01 passed early; cost: unknown, the loss falls 0.02–0.04 per 768 steps at 9216, so
+perhaps tens of thousands of steps; could change: "strong decay keeps the turn" against "it turns back later").
+The matched-loss check needed no run (above). Carried to `docs/EXTENDED_STATE.md` `X19t-loss`. The user's.
+
+**Queue:** closes nothing
+
+## C8′ readers' input sets on one page: (s3v), (s3f), (s3g), (s3m) re-read with their inputs recorded, every value equal (read 2026-12-31)
+
+The user's pick (12-31 05:14, "Re-pin C8′ readers"; `docs/state_log.md`). The four readers now record `inputs`
+(`c8ps3p.inputs`: the library's `val` prefix hash, the 256 ordered item keys and sha256, the environment), as (s3p),
+(s3q) and (s3r) already did. Each was re-read on the CPU into a fresh directory, 05:33–05:35, HEAD `ddc3a6ae`:
+
+| unit | pinned record (sha256, code) | re-read `data/trackC/c8p/2026-12-31-…` (sha256, code) | differences, every key but `code`, `inputs` |
+|---|---|---|---|
+| (s3v) | `2026-12-09-s3v` `c306b89b8935`, `6c3fad14e455` | `s3v` `36ae3c6428b2`, `b53e4be05342` | none |
+| (s3f) | `2026-12-12-s3f` `4ec7d2029921`, `362046ed4c9b` | `s3f` `64c5c2e167a3`, `61a6e8ca216b` | none |
+| (s3g) | `2026-12-14-s3g` `5abe228112d9`, `44a1d827e87f` | `s3g` `5bebd555ad21`, `5f45f911e782` | none |
+| (s3m) | `2026-12-15-s3m` `f1e7573e2fbe`, `5fd0393cad41` | `s3m` `82c119cae0c5`, `25ba8ccf179b` | none |
+
+All four name library hash `318722c373cb` and the same 256 items. Every run check, rebuild/replay check and
+calibration passed again.
+
+**Why the pins did not move.** The plan was to re-read in place and re-pin every later unit. `c8ps3t.py` pins the
+full sha256 of (s3f)'s and (s3g)'s `read.json` and is never edited (STATE's hazards), so an in-place re-read would
+leave (s3t) refusing for good. The pinned records stay where they are, and every later unit's pin of them ((s3g),
+(s3h), (s3m), (s3p), (s3t), (s3w), `c8p_spike`) still holds. The re-reads sit beside them as the records that name
+their inputs. Because they are value-identical, the pinned records were made from the same 256 items.
+
+**Re-run** (CPU, under a minute each): `python -m trackC_writeup.c8ps3<v|f|g|m> read --out
+"$METS_DATA/trackC/c8p/2026-12-31-s3<v|f|g|m>"`; the comparison is a key-by-key equality over `read.json`.
+A reader now refuses an `--out` whose `read.json` exists, pinned or re-read (local `/code-review` on #498, 12-31;
+`tests/test_c8ps3_no_overwrite.py`): a re-read records its inputs and new code, so it would break the pins.
+
+**Queue:** closes nothing
+
+## The 12-30 audit on one page: nine registered schedule predictions and the timeline's dated rows re-read by separate code (2026-12-30)
+
+The user's pick (12-30, "More audit"). `trackC_writeup/audit1230_sch.py` imports none of the producers: own forward
+passes (float32, eager, CPU) on the saved checkpoints of the six arms (A0, F, A0′, F′, F½, F⅒), own counts (energies
+from the 12-28 audit's code), own induction score on its own random sequences, own dating rules written from the
+registry statements and the designs' rule text. 266 records (arm, step); `data/trackC/audit1230/sch.json`, code `1e832a680fb0`. Tier 1; it scores nothing.
+
+| entry | re-read | registry |
+|---|---|---|
+| `P-SCH1` | F 48 against A0 640 at the three τ arms, "neither": does not hold | falsified ("neither", 48, 640) |
+| `P-SCH2` | F′ transient {T3, T4, T5}, both end sets {T1, T2}; A0′ has a transient {T3} at 9.61e-5 and 1e-4: does not hold | the same sets |
+| `P-SCH3` | F′'s lowest V transition T1, A0′'s T2, at 1000, 2000, 4000: holds | the same |
+| `P-SCH4` | induction 320 against 768; 320 < 398; 0.44 < 1.09: holds | the same numbers |
+| `P-SCH5` | top heads at 4000: F′ `L2H2`, A0′ `L3H6`: holds | the same heads |
+| `P-SCH7` | F½ transient from steps 60, 60, 64; F⅒ too, 784–1000: does not hold | the same onsets |
+| `P-SCH8` | F½'s induction date (304, 320], outside [409.6, 800]: does not hold | (304, 320] |
+
+**All seven verdicts and the details above are equal to the record.**
+
+**Second part, `P-SCH10` and `11`** (`audit1230_sch2.py`, code in `data/trackC/audit1230/sch2.json`; 176 records
+over the seven arms' saved states; rule T as above, KU computed here, importing none of `c8p`, `c8_causal`,
+`c8_stats`; shared inputs: the checkpoints, the held-out rows, C8 U4's unigram table):
+
+| entry | re-read | registry |
+|---|---|---|
+| `P-SCH10` | B_K↑ has a transient at the three τ arms, onset 280 at each: holds | holds, onset 280 |
+| `P-SCH11` | each arm's KU minimum within 5 × 10⁻⁸ of `reading_depth.json`; labels F′, F¹′, F_w transient, A0′, BKO, B_O none, B_K↑ transient with KU 1.0947 at 264, above θ: does not hold | falsified, B_K↑ 1.0947 at 264 |
+
+After CodeRabbit on #498: the audit's state lists equal the producer's (`c8p.depth_states`) on every arm but two
+differences. The branch arms also hold step 256, the branch point (left out of KU_min, as the producer does). `BO8`
+lacks step 1000 (`range(528, 1001, 16)` stops at 992). Step 1000 was measured afterwards with the audit's own
+functions (not committed, the file unedited since its hash is in the 176 records): `BO8` still has no transient at
+the three τ, KU_min stays 1.058735 at 258 (KU 4.50 at 1000), with or without 256. P-SCH11's "refused under five
+labelled arms" is not coded in `read()`, but it does not arise: 7 labelled arms, none mixed.
+
+`P-SCH6`, `9` and `12` were not rebuilt (each needs its own instrument: per-token KL paths, Lanczos sharpness,
+the library's items).
+
+**Third part, the timeline's order on 410m seed 0** (paper §5's table; `audit1230_order.py`, code `31ba28b97130`,
+`data/trackC/audit1230/order.json`): E2–E5 from the released weights at the 18 steps, own forward passes, own
+induction pairs, previous-token score and effective rank, and the half-point locator written from its text. Compared
+with A3 unit 5's stored series:
+
+| row | date (A3, paper) | share done at 512 (A3) | largest gap to A3's series |
+|---|---|---|---|
+| E5, effective rank | 8 (8, 8) | 0.20 (0.20) | 1.8 × 10⁻³ (A3 stored it to 2 decimals) |
+| E2, OV attractive share | 512 (512, 512) | 0.81 (0.81) | 2 × 10⁻⁸ |
+| E3, induction (`L8H6`, `L11H14`) | 1000 (1000, 1000) | 0.03 (0.03) | 1 × 10⁻¹⁷ |
+| E4, previous-token (`L5H2`) | 1000 (1000, 1000) | 0.35 (0.35) | 3 × 10⁻⁸ |
+| E7, relative weight change | 2000, censored (2000) | | 2 × 10⁻¹³ |
+| E8, spectral tail exponent α | 1000; 512 from its peak at 256, reference 12.88 (1000; 512, 12.88) | | 5 × 10⁻¹³ |
+
+E7 and E8 come from the weight files (`audit1230_weights.py`, code `4aed814d3b15`, `data/trackC/audit1230/weights.json`),
+the fit written from `a3_weights.py`'s docstring (Clauset et al.'s cut by the least KS distance, tails of ≥ 10).
+**Fourth part, the n-gram rows** (`audit1230_ngram.py`, code `f17ccc74f2d2`, `data/trackC/audit1230/ngram.json`):
+own corpus pass over the Pile's validation file, own blocks and drop of documents sharing a 13-token run with a
+prompt (149 scored documents, the blocks' documents equal to A3's), own unigram and Witten–Bell bigram tables from
+the next 1267 documents (2 000 000 tokens), own KL at every position, own forward passes at the 13 steps ≤ 4000:
+
+| row | minimum over steps ≤ 4000 at (A3, paper) | fall into it (paper) | largest gap to A3's series (per block) |
+|---|---|---|---|
+| E6u, KL to unigram | 128 (128, 128) | 3.300 → 1.456, 1.84 (1.84) | 8 × 10⁻⁸ (5 × 10⁻⁷) |
+| E6b, KL to bigram | 256 (256, 256) | 5.520 → 1.924, 3.60 (3.60) | 4 × 10⁻⁸ (4 × 10⁻⁷) |
+
+The paper's reference is also taken up to 4000; both rows rise from their minimum to 4000 (E6u to 6.58, E6b to
+5.56), and a later, lower minimum is not measured here or in A3.
+
+With E1 and E1c (12-28) and E10 (analytic), **every dated row of the order is now rebuilt, and each date is the
+paper's.** Not rebuilt: the locator's noise floor and the bootstrap σ (only dates and references are compared); E6b's
+variant with the bigram counted on the rest of the split.
+
+**What this does not check.** The training (the same checkpoints are read), the prompts, the thresholds, and the
+designs' own choices: a rule that is wrong as written is re-applied as written. The code was written by Claude, who
+knew the recorded verdicts; it is separate code, not a blind second reader. Each arm is one run.
+
+**Re-run** (CPU, 21 min on a loaded machine; needs `HDD_1TB/mets_data/c4*`):
+`python -m trackC_writeup.audit1230_sch measure`, then `read` (`data/trackC/audit1230/sch.json`); the same for
+`audit1230_sch2` (2 h 48 min; also needs `Mets_hdd_storage/c8/u3`) , `audit1230_order` (35 min), `audit1230_weights` (15 min)
+and `audit1230_ngram` (`corpus`, then `measure`, 2 h 25 min, then `read`).
+
+**Queue:** closes nothing
 
 ## The 12-28 audit on one page: stated results rebuilt by separate code, and the 160m readers reviewed (2026-12-28)
 

@@ -33,6 +33,7 @@ HDD = s1.HDD                                     # Mets_hdd_storage/c8p
 ROOTS = {**{r: tv.ROOT / r for r in RUNS + (REPLAY,)}, E: HDD / "p" / E, L: HDD / "pp" / L,
          TWIN: HDD / "n2" / TWIN}
 OUT = "trackC/c8p/2026-12-09-s3v"
+FRESH = "trackC/c8p/2026-12-31-s3v"   # a re-read with its input set recorded (12-31); OUT stays the pinned record
 RECS = {**{r: OUT + "/arm" for r in RUNS}, E: "trackC/c8p/2026-12-06-p", L: "trackC/c8p/2026-12-07-pp",
         TWIN: "trackC/c8p/2026-12-06-n2"}
 EARLY4 = s1.STATES                               # 288, 304, 320, 352: offsets 32, 48, 64, 96 from 256
@@ -323,8 +324,11 @@ def read(a) -> int:
     from core.records import write_record
     from trackC_writeup import c8pn2 as n2
     out = Path(a.out).resolve()
-    if out != (s1.DATA / OUT).resolve():
-        raise C8ps3vRefused(f"--out {out} is not {s1.DATA / OUT}")
+    if out not in ((s1.DATA / OUT).resolve(), (s1.DATA / FRESH).resolve()):
+        raise C8ps3vRefused(f"--out {out} is neither {s1.DATA / OUT} nor {s1.DATA / FRESH}")
+    if (out / "read.json").exists():   # the pinned record, or an earlier re-read: never written over
+        raise C8ps3vRefused(f"{out / 'read.json'} exists; later units pin it by sha256. Move it aside by hand")
+    from trackC_writeup.c8ps3p import inputs
     chk = {r: check(r) for r in RUNS}
     rep = check_replay()
     items = n2._items()
@@ -354,7 +358,7 @@ def read(a) -> int:
         "frac_items_pos": {"A": float((np.asarray(sA[t]) > 0).mean()), "B": float((np.asarray(sB[t]) > 0).mean())},
         "logs": _logs_beside(),
     }
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "split": "val", "k": len(items),
+    body = {"design": DESIGN, "code": code_sha(), "inputs": inputs(items), "tau": t, "split": "val", "k": len(items),
             "checks": {r: chk[r] for r in RUNS}, "replay": rep, "calibration": cal["checks"],
             "R_v": rv, "S": {"A": sA, "B": sB}, "beside": beside}
     write_record(out / "read.json", body, require=(("R_v", "ci_S_A"),),

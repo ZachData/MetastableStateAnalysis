@@ -24,8 +24,7 @@ status files, since an answer may sit under another ID.
 
 | ID | What is left | Could change | Cost | Who | Where |
 |---|---|---|---|---|---|
-| X22-C | Stage C: training from scaled inits (the transport plan's experiment 7) | whether a bad start gets moved further | GPU, 2 units | the user | `docs/PLAN_INIT_TRANSPORT.md` §5, §7; draft `docs/stageC_draft.md` |
-| X19e | Freeze X19a–b's predictions and register them before an unseen model (Pythia-1b or another family) is read | whether the account of the turn predicts | a design + forward passes | the user (registry) | `status-C.md` "X19 on one page" |
+| X19e | Register predictions of the OV turn on an unread model: drafted 12-30 on CRFM GPT-2 small (weights records that exist, never located; a first-step peek in an old log is noted) | whether the turn is general and the account predicts | CPU minutes (P-OV4 ≈ 1 h) | the user (registry) | `trackC_writeup/design-X19e.md` |
 | X19-ioi | An OV edit of the turn's size on IOI (not run: the size is an arbitrary choice) | what the turn does on IOI | GPU, ≈ 1 h | the user | `status-C.md` "X19h″ on one page" |
 
 ## 2 · Two to four weeks out
@@ -42,7 +41,10 @@ status files, since an answer may sit under another ID.
 | X13 | Whether the writers' growth during updates 257–272 drives the later break through training (a held-down arm and its control, under an hour of GPU; needs a design). C8′ (g): (iv)'s other arms (needs training) | `status-C.md` "X13w on one page"; ROADMAP §8 C8′ |
 | X14 | A permutation alignment of A0 and F at 4000; A0 to 512 on a finer grid near F's induction (≈ 1 GPU-h) | ROADMAP §8 C4′ |
 | X16 | b_K: does a reading whose deciding entries are in the top layers move with KBn zeroed (the §12 test could not see it, and did not trigger the default) | `MATH_TRAINING_SYMMETRY.md` §12 |
-| X17 | B4 (particles to function; phase-sized, its own design), then C3 | ROADMAP §8 |
+| X22-P | Stage C on Pythia-70m (GPU): proposed 12-31, not frozen; open or not, option A (≈ 18 GPU-h), B or C, and whether "undone" is the primary reading are yours. The toy at α = 1 (12-31) kept every head repulsive for 1024 steps | `trackC_writeup/design-X22-P.md` |
+| X19t-loss | The toy at decay 1.0 run on toward held-out ≈ 4.2, where decay 0.01's last layer crossed 0.5 (X19t5 ends at 4.72–4.77; at matched loss decay 1.0 is already more repulsive, so not a slowed decay 0.01): does its last layer turn back later? Cost unknown, perhaps tens of thousands of steps; a new design. Yours | `status-C.md` "X19t5 on one page" Parked (i) |
+| X22-tilt | The toy at a dose that only tilts the heads (E2 between 0 and intact's), T read every 8 steps (≈ 6 CPU-h, a new design): is a partial repulsive start undone, and is there a slowdown under 10 %? Yours | `status-C.md` "X22 stage C at α = 1" Parked (ii) |
+| X17 | B4 (particles to function; phase-sized), then C3. **Design proposed 12-30, not frozen:** yours to open, with its budget, readout and bar | `trackB_circuit/design-B4.md`, scan `lit-B4.md`; ROADMAP §8 |
 
 ## 4 · Writing, posting and pages
 
@@ -64,23 +66,13 @@ status files, since an answer may sit under another ID.
 *Numbers are stable; full texts are in `docs/state_log.md`.*
 
 - L′ (b): whether the loader or the registry check must make an entry that names `test` say what it does with `prompt_library/near_train_v1.json` (`status-L.md` "L′ (b)"; `/challenge-pr` on #497).
-- 2. P-I1's 12 prompts (`tools/run/behavioural.py` refuses them until you decide; the `P-I5` half ended 12-10).
-- 5. Whether `model` fits Pythia before P6-R4 runs (`docs/PHASE_REVIEW.md` Parked 6).
-- 6. Which runs P-T1 / P-M1 are scored on; the 10 `data/analysis/` scripts' default tree.
-- 7. Which rung for P-I7 and the first Phase 8 registration (`status-8.md` card; `P-ST1` dropped from it 12-10).
-- 9. P-S1's matched-k rule (`docs/PHASE_SYNTHESIS.md` §3.2).
-- 11, 19. 1d (paused): unit 2's trained readings, whether the next unit reads L0, (b)'s specificity (`status-1d.md`).
-- 40. 10.3 (F14): dropped from Phase 10, or run after it.
-- 78. Whether H0-RESIST implies P-A5's h0 (`claims/CLAIMS.md` H-RESIST (i)).
-- 158, 163. The paper's §7 second C4 paragraph; training symmetry 163 (b′), (c), (d).
+- P-I1: scored on the 7 prompts it was calibrated on (12-30); it still needs which heads are scored and the relay-count null's shape before it gives a p-value (`p7_motifs/status-7.md`).
+- P6-R4: `model` stays the unit (12-30); the sentence for the entry's notes is the user's edit: "the draw is shared between layers only where their `u_s` widths match".
 
 ## 6 · Small things that are not yet rows
 
-- The toy's late layer at weak decay: median-head E2 rises from 0.05 (step 768) to 0.21 (3072). A run past 3072 would say whether the turn reverses (≈ 3 CPU-h; changes only what the toy can say about lasting; `status-C.md` "X19t″ on one page").
 - With the next trainer: check `meta.json` before a last-step resume returns, and refuse a per-tensor NaN (`c8ps3[mpqr]_train.py`; not edited now because the recorded runs hash them).
 - With the next C8′ producer: record the step-352 checkpoint's sha256 per arm and check it on resume and read.
 - After the 160m chain: `x19d_subst.read` takes H4 and R0 from `x19d160`'s `reading.json` without checking its code hash (`status-C.md` "The 12-28 audit").
 - After the 160m arms are read: `x19d_train.cores` reads `attention.num_attention_heads`, which transformers 4.57 lacks (read it from the config), then remove the expected failure in `tests/test_x19d_subst_smoke.py`.
-- The earlier C8′ readers (s3v, s3f, s3g, s3m) do not record their input set; re-pinning every later unit costs about 15 CPU-min plus the churn (the user's call).
-- A lint that a status file's "carried to X" finds X here (pointers would need one fixed form).
 - **Undo standard (the user's):** a mechanism is understood when it can be removed *and replaced* by a hand-written equivalent at no cost.

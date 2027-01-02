@@ -115,3 +115,13 @@ def test_rate_is_per_segment():
     assert [len(s) for s in segs] == [3, 2]
     assert rate.rate(segs) == pytest.approx((20.0 + 30.0) / 3)
     assert rate.rate([segs[0][:1]]) is None
+
+
+def test_recent_rate_is_the_current_load():
+    """A run that sped up when a co-running job ended: the whole-log rate averages both loads, `recent` does not."""
+    rows = [{"step": s, "wall_s": 10.0 * s} for s in range(0, 5)]
+    rows += [{"step": s, "wall_s": 40.0 + 2.0 * (s - 4)} for s in range(5, 9)]
+    segs = rate.segments([json.dumps(r) for r in rows])
+    assert rate.rate(segs) == pytest.approx(48.0 / 8)
+    assert rate.recent(segs, 3) == pytest.approx(2.0)
+    assert rate.recent(segs, 1) is None and rate.recent([], 3) is None

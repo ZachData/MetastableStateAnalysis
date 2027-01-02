@@ -108,6 +108,11 @@ What this changes:
 | `P-I5` battery and target (D18) | `p7_motifs/p_i5_ablation.py` iterates the live battery | yes | Pin to v1's keys (the calibration record's battery) *and* re-register the target: `L3H6` fails the statement "an induction head" (`p7_motifs/status-7.md` "Corrections received"). Pinning alone would score a row whose target is known wrong |
 | `P6-R4`'s unit `model` on Pythia (Parked 6) | `p6_subspace/r2_r4_null.py` `_draw_rngs`: one seed per draw, a fresh generator per layer; each layer draws `random_orthogonal_subspace_pair(d_model, dim U_neg, dim U_A, rng)` | yes, narrowed | Where two layers' subspace dimensions match, they get the same subspace (the tied reading). Where they differ, the same seed draws a different-shaped matrix, so the subspaces are effectively independent (argued from the draw's shape, not tested). A third case: equal `dim U_neg + dim U_A` split differently may draw the same union and split it differently. Unread in `random_orthogonal_subspace_pair`, and it should be read before the memo is final. On Pythia "model" is therefore at most "same subspace where the shapes agree". That is still conservative, since the recorded table keeps `model` at nominal at ρ = 0. Recommend: keep `model`, amend the notes to say this |
 
+**Decided 2026-12-30 (the user's, "all as recommended", `docs/decisions_2026-12-29.md`):** `P-S1` takes k per layer
+from the step-0 side's HDBSCAN count, re-clusters both sides at it and uses 1600 null draws; write it as an amendment
+before any run, and count first the layers where step 0 has no k. `P6-R4` keeps `model`. Nothing registered on a
+reserved rung until a harness and its null exist.
+
 ### 3.3 Phase 10's route into the registry
 
 1. **Order.** `CLAIM-C` does not bear on "Open" 3: its arms are `pythia-1.4b` and

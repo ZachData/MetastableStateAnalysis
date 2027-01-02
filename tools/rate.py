@@ -42,18 +42,27 @@ def rate(segs: Sequence[Sequence[dict]]) -> Optional[float]:
     return secs / updates if updates else None
 
 
+def recent(segs: Sequence[Sequence[dict]], n: int) -> Optional[float]:
+    """Seconds per update over the last ``n`` records of the latest segment: the rate under the load the run shares
+    now, which ``rate`` averages with earlier loads (LESSONS 1, 12-30). None under two records."""
+    tail = list(segs[-1])[-n:] if segs else []
+    return rate([tail]) if len(tail) > 1 else None
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     p = argparse.ArgumentParser(prog="rate", description=__doc__.split("\n\n")[0])
     p.add_argument("log", type=Path)
     p.add_argument("--until", type=int, help="the last update, for the time left")
+    p.add_argument("--recent", type=int, help="rate over the latest segment's last N records (the current load)")
     a = p.parse_args(argv)
     segs = segments(a.log.read_text().splitlines())
-    r = rate(segs)
+    r = recent(segs, a.recent) if a.recent else rate(segs)
     if r is None:
         print("no segment with two updates yet")
         return 1
     last = segs[-1][-1]["step"]
-    msg = f"{r:.2f} s/update over {len(segs)} segment(s); at update {last}"
+    over = f"the last {a.recent} records" if a.recent else f"{len(segs)} segment(s)"
+    msg = f"{r:.2f} s/update over {over}; at update {last}"
     if a.until:
         msg += f"; {max(a.until - last, 0) * r / 3600:.2f} h to {a.until}"
     print(msg)

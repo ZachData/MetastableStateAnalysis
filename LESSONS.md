@@ -20,10 +20,10 @@ sentence.** Update this table when an instance is added.
 | mistake | lesson | what stops it now | still open |
 |---|---|---|---|
 | A session starts from an old `STATE.md` | 1 | ✅ hook prints the newest STATE, unmerged branches included (12-23), and flags a forked one (`DIVERGED STATE`, 12-29) | a run stopped or a decision made in chat and not written down |
-| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
+| Finished work reads as open | 1 | ⚠️ partial: lint `roadmap-row-status` (12-24), `queue-row-answered` (12-27), `queue-open-only`, `page-queue-line` and `memo-cites-decision` (12-29), `carried-pointer` (12-31) | a finished row in other words; a closure with no page; `STATE.md`'s rows |
 | A series is described from rows picked to print | 1 | sentence: compute a window claim over all its rows (12-24) | nothing checks it |
 | A written time is guessed | 1 | ✅ lint `written-commit-time` | times with no commit hash beside them |
-| A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23) | nothing forces it |
+| A run-time estimate is wrong | 1 | 📋 `tools/rate.py` (12-23), `--recent N` for the current load (12-30, after a quieter run's wall time was quoted) | nothing forces it; logs without `wall_s` |
 | An empty or degenerate record reads as a result | 2 | ✅ `core/records.write_record`, lint `json-writer` | runners written before them |
 | `require=` names a text key | 2 | ✅ lint `require-text-key` | |
 | A record is reused after its code or inputs changed | 2, 3 | 📋 `core/record_load.py` (12-23) | ⚠️ no lint forces it; older runners |
@@ -41,6 +41,14 @@ sentence.** Update this table when an instance is added.
 
 ## 1. Handoff documents go stale, and the next session trusts them
 
+- **2026-12-30, X19t past 3072 steps, an estimate taken from a run on a quieter machine.** `STATE.md` gave
+  "≈ 13:00" (about 4 h for 9216 steps) from the earlier 3072-step runs' wall time. At 10:38, beside the 160m GPU
+  chain and three CPU audits, it ran 18 steps a minute, and STATE was corrected to a projection of ≈ 17:20 (8 h 30
+  min). When the n-gram audit ended the rate rose to 24 a minute, and the recorded run took 6 h 03 min (ended
+  14:50). No run wasted. Rule: **quote a wall time from two timed observations with completed training updates
+  between them, under the load the run shares now** (not the step-0 print, which includes setup; and a rate over the
+  whole log averages earlier loads: `tools/rate.py` combines all segments; `--recent N` reads the latest segment's last N
+  records). Re-quote when the load changes (a co-running job ends or starts).
 - 2026-12-29 (the user's report: "we don't acknowledge that certain things are already completed"). A pass over
   `STATE.md` and `EXTENDED_STATE.md` against the tree found live instances: a causal key-read ablation listed "still
   open" (dropped at X21's close, 12-18); Blocked 9 asking about CLAIM-C's scorer (withdrawn 11-01); a paper wording row
@@ -59,6 +67,8 @@ sentence.** Update this table when an instance is added.
   rest are facts, not words. The page line looks only forward, and passed an ID it could not match until it was made
   to refuse it. **Not covered:** a closure with no page or an undated heading, `STATE.md`'s own rows, a row nobody
   names. So the rule stays: **before a row is offered, grep the status files for its subject.**
+  2026-12-31, `carried-pointer` (rule 21, the queue's §6 row): a page dated 12-31 or later that carries a Parked item
+  to the queue names its row's ID, which must be open, in `STATE.md`, or closed by a page. Forward only, like rule 19.
 - 2026-12-29: **the same cut dropped a standing decision** (214 (c), "no paper focus") out of every live file: it sat
   in STATE's "Direction check", removed as history. Now in ROADMAP item 37. Rule: **a section cut from STATE is read
   for decisions still in force, and each gets a live home.** And its "Last updated 12:10" was written at 11:31, a
@@ -3323,6 +3333,11 @@ before registering. Status: 📋 `CLAUDE.md` (already there; the misses predate 
   its first version let `check.sh > log; tail log && git commit` through (/challenge-pr on #478,
   finding 2: a guard tested only on the shapes its author had in mind). It is live only in a tree whose `.claude/settings.json` has it: the
   main tree's, which sets `CLAUDE_PROJECT_DIR`, once it is pulled past this merge.
+- 2026-12-31 (X22 stage C1): the same shape outside the guard's reach: `lint_repo.py … | tail -3 && scripts/launch.sh …`
+  launched the run with two lint errors in the commit it ran from (a test file with two tier markers, a design
+  without its planted-null sentence). The pre-push hook refused the push; the fixes touched only a test and a doc,
+  so the running code was unchanged. The guard watches `check.sh`, not the lint or a launch. Not yet a third
+  instance of this variant; if it recurs, extend `guard_check_pipe.py` to `lint_repo.py` and `launch.sh`.
 - #59 targeted another PR's branch; after that base merged, #59 merged into a
   dead branch and its work never reached `main` (cost twice).
 - PR sizes: #24 +618k lines, #17 +146k, 2026-09-12's merge 51 commits /
@@ -3612,6 +3627,12 @@ re-reads it through the reasoning that produced it. Where that reasoning holds
 a wrong premise, the check inherits it.
 
 **Instances.**
+- 2026-12-31 (X19t5 and stage C1, #498): **two post-hoc explanations written from the number that was at hand.**
+  "Matched by loss, the two decays do not differ" compared only the last layer's rule word (both "holds") and parked
+  a 6 CPU-h run to test it, though layer 2 in the same records differed without overlap (0.67–0.86 against
+  0.02–0.21). "−c VᵀV is repulsive for every V" took the step-0 form for the trained one (the edit is −c V₀ᵀ in O).
+  `/challenge-pr` (third pass) recomputed both from the records. Rule: **a post-hoc "no difference" reads every layer
+  the records hold before it parks a run, and a mechanism stated for a trained network writes the trained term.**
 - 2026-12-28/29 (early steps, `docs/EARLY_STEPS.md` §10): **a mechanism stated from a measure that could not see its
   rival, then a "correction" from a counterfactual built wrong.** "Without the tokens rearranging" came from the
   mean-removed energy, which sits at its floor and could not show it. The first test of "the mean alone" swapped the

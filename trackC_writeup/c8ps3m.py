@@ -29,6 +29,7 @@ DESIGN = "trackC_writeup/design-C8ps3m.md"
 RUNS = tuple(tm.RUNS)
 ROOTS = {r: tm.ROOT / r for r in RUNS}
 OUT = "trackC/c8p/2026-12-15-s3m"
+FRESH = "trackC/c8p/2026-12-31-s3m"   # a re-read with its input set recorded (12-31); OUT stays the pinned record
 STATES = s1.STATES                                # 288, 304, 320, 352
 S3V_READ = ("trackC/c8p/2026-12-09-s3v/read.json", "c306b89b8935")   # XA's per-item S (S["A"])
 CARRY, NONE = 2.50, 0.50                          # placed ((s3v)'s bars, 0.5 and 0.1 of S_E 5.00), as words only
@@ -279,8 +280,11 @@ def read(a) -> int:
     from core.records import write_record
     from trackC_writeup import c8pn2 as n2
     out = Path(a.out).resolve()
-    if out != (s1.DATA / OUT).resolve():
-        raise C8ps3mRefused(f"--out {out} is not {s1.DATA / OUT}")
+    if out not in ((s1.DATA / OUT).resolve(), (s1.DATA / FRESH).resolve()):
+        raise C8ps3mRefused(f"--out {out} is neither {s1.DATA / OUT} nor {s1.DATA / FRESH}")
+    if (out / "read.json").exists():   # the pinned record, or an earlier re-read: never written over
+        raise C8ps3mRefused(f"{out / 'read.json'} exists; later units pin it by sha256. Move it aside by hand")
+    from trackC_writeup.c8ps3p import inputs
     chk = {r: check(r) for r in RUNS}
     items = n2._items()
     cal = rv.calibration(items)
@@ -300,7 +304,7 @@ def read(a) -> int:
         "frac_items_pos": {"M": float((np.asarray(sM[t]) > 0).mean()), "V": float((np.asarray(sV[t]) > 0).mean())},
         "logs": _logs_beside(),
     }
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "split": "val", "k": len(items),
+    body = {"design": DESIGN, "code": code_sha(), "inputs": inputs(items), "tau": t, "split": "val", "k": len(items),
             "checks": {r: {k: v for k, v in chk[r].items() if k != "sources"} for r in RUNS},
             "sources": chk["XM_3"]["sources"], "calibration": cal["checks"], "S_E_cal": cal["S_E"],
             "summary": summ, "S": {"M": sM, "V": sV}, "beside": beside}

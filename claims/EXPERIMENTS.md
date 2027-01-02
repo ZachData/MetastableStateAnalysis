@@ -14,7 +14,7 @@ gate → what that gate is worth. It is the file to read when the question is
 
 ## Where the evidence stands
 
-- **52** registered predictions across **8** phases and **5** claims.
+- **56** registered predictions across **8** phases and **5** claims.
 - **11** can carry an e-value right now (`e-value`, active, relevance ≥ r0).
 - **19** are dormant — pre-registered, falsifier intact, instrument archived.
 - **1** withdrawn by the user, kept and uncounted: `CLAIM-C`.
@@ -28,7 +28,7 @@ gate → what that gate is worth. It is the file to read when the question is
 | `6` | 12 | 4 | 2 | 0 | `H-OPERATOR` |
 | `7` | 9 | 4 | 4 | 0 | `H-BRIDGE` |
 | `A` | 1 | 1 | 1 | 1 | `H-RESIST` |
-| `C` | 12 | 0 | 0 | 0 | `H-RESIST` |
+| `C` | 16 | 0 | 0 | 0 | `H-RESIST`, `H-TRANSFER` |
 | `1c` | 4 | 1 | 1 | 0 | `H-RESIST` |
 | `2d` | 2 | 2 | 2 | 0 | `H-OPERATOR` |
 | `5b` | 9 | 2 | 0 | 0 | `H-BRIDGE` |
@@ -108,6 +108,10 @@ null that was tried and found invalid, kept visible rather than dropped.
 | C8 | `P-SCH9` | `H-RESIST` | measurement | active | — | — | — | Calibration, not a p-value: G-quad (three planted quadratics of known spectrum through the same Lanczos and preconditioning code, ≤ 2 % relative) and… |
 | C8′ | `P-SCH11` | `H-RESIST` | measurement | active | — | — | — | Calibration, not a p-value: the threshold is fixed from C8 U4's seven arms (data/trackC/c8/2026-11-29-u4/stats_<arm>.json, hashes in c8p_rules.U4_STA… |
 | C8′ | `P-SCH12` | `H-RESIST` | measurement | active | — | — | — | Not one p-value: R_m is a label over three pairs and three τ, each cell needing its own test against the bar R, so no single null exists for the labe… |
+| X19e | `P-OV1` | `H-TRANSFER` | measurement | active | — | — | — | No p-value: fixed thresholds on five seeds. |
+| X19e | `P-OV2` | `H-TRANSFER` | measurement | active | — | — | — | No p-value: fixed thresholds on five seeds. |
+| X19e | `P-OV3` | `H-TRANSFER` | measurement | active | — | — | — | No p-value: fixed thresholds on five seeds. |
+| X19e | `P-OV4` | `H-TRANSFER` | measurement | active | — | — | — | No p-value: fixed thresholds on five seeds. |
 
 ### Phase 1c — `p1c_frames/`
 
@@ -168,7 +172,7 @@ behaviour of the construction (`claims/calibration/`).
 | `H-EMERGE` | `1` | 1 | 1 | 1 | not adjudicated |
 | `H-OPERATOR` | `6`, `2d` | 14 | 4 | 1 | not adjudicated |
 | `H-RESIST` | `1`, `A`, `C`, `1c` | 18 | 2 | 1587 | reject_null (notes: `claims/FALSIFICATION.md`) |
-| `H-TRANSFER` | `1` | 1 | 0 | 1 | not adjudicated |
+| `H-TRANSFER` | `1`, `C` | 5 | 0 | 1 | not adjudicated |
 
 ## Gaps
 

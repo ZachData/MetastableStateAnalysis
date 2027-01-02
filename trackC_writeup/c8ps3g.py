@@ -37,6 +37,7 @@ ROOTS = {**{r: tf.ROOT / r for r in RUNS + (REBUILD,)}, E: v.ROOTS[E], TWIN: v.R
          "XA_3": v.ROOTS["XA_3"], "XA0_3": v.ROOTS["XA0_3"],
          "XF_3": S3F_ROOT / "XF_3", "XF0_3": S3F_ROOT / "XF0_3"}
 OUT = "trackC/c8p/2026-12-14-s3g"
+FRESH = "trackC/c8p/2026-12-31-s3g"   # a re-read with its input set recorded (12-31); OUT stays the pinned record
 RECS = {**{r: OUT + "/arm" for r in RUNS}, E: v.RECS[E], TWIN: v.RECS[TWIN]}
 S3V_READ = ("trackC/c8p/2026-12-09-s3v/read.json", "S_A pinned: XA's S (design: 0.46)")
 S3F_READ = ("trackC/c8p/2026-12-12-s3f/read.json", "S_F pinned: XF's S (0.97, the first foreign state)")
@@ -313,8 +314,11 @@ def read(a) -> int:
     from core.records import write_record
     from trackC_writeup import c8pn2 as n2
     out = Path(a.out).resolve()
-    if out != (s1.DATA / OUT).resolve():
-        raise C8ps3gRefused(f"--out {out} is not {s1.DATA / OUT}")
+    if out not in ((s1.DATA / OUT).resolve(), (s1.DATA / FRESH).resolve()):
+        raise C8ps3gRefused(f"--out {out} is neither {s1.DATA / OUT} nor {s1.DATA / FRESH}")
+    if (out / "read.json").exists():   # the pinned record, or an earlier re-read: never written over
+        raise C8ps3gRefused(f"{out / 'read.json'} exists; later units pin it by sha256. Move it aside by hand")
+    from trackC_writeup.c8ps3p import inputs
     rb = check_rebuild()
     chk = {r: check(r) for r in RUNS}
     items = n2._items()
@@ -341,7 +345,7 @@ def read(a) -> int:
         "frac_items_pos": float((np.asarray(sG[t]) > 0).mean()),
         "logs": _logs_beside(),
     }
-    body = {"design": DESIGN, "code": code_sha(), "tau": t, "split": "val", "k": len(items),
+    body = {"design": DESIGN, "code": code_sha(), "inputs": inputs(items), "tau": t, "split": "val", "k": len(items),
             "rebuild": rb, "checks": {r: chk[r] for r in RUNS}, "calibration": cal["checks"],
             "R_g": rf, "S": {"G": sG}, "beside": beside}
     write_record(out / "read.json", body, require=(("R_g", "ci_S_G"),),

@@ -1485,3 +1485,67 @@ near-duplicate check; a memo on older decisions, wordings for the paper's §6, a
 | audit | C10 U4's 96 arms at 4000 and 143000 reproduce | `status-C.md` "The 12-28 audit" |
 | reviews | `/challenge-pr` (5 findings) and CodeRabbit (22) answered on #497; lint rule 20 | #497 |
 
+
+## Decided 2026-12-30 05:02, yours: ten hours or more beside the resumed 160m chain
+
+The user: "continue the gpu run and work from state on whatever we can for at minimum 10hrs". The chain resumed at
+2026-12-30 04:57 (HEAD f19bc01c, `Pi` from step 1350). One batch of questions; the answers, verbatim:
+
+| question | answer |
+|---|---|
+| Which CPU work should fill the next 10+ hours beside it? (in the order listed) | "More audit (Recommended), Toy past 3072 steps, B4 design draft, X19e predictions draft" |
+| Init/transport stage C | "Run the CPU toy" (option B of `docs/stageC_draft.md`: design written and frozen by Claude before any output) |
+| The nine older decisions (`docs/decisions_2026-12-29.md`) | "All as recommended" |
+| Paper §6 sentence | "A: show both (Recommended)" |
+
+## Decided 2026-12-31 05:14, yours: ten hours or more beside the resumed 160m chain
+
+The user: "continue the gpu run and work from state on whatever we can for at minimum 10hrs". The chain had stopped at
+the 12-30 20:19 suspend (`PiR` step 190); resumed 2026-12-31 04:57 (HEAD 32714f60) from step 186, loss at 188 equal to
+the first pass's (6.50616). One batch of questions; the answers, verbatim:
+
+| question | answer |
+|---|---|
+| Stage C at a natural dose (α = 1, sign-keeping arm, planted lr × 0.9 gate arm, hardened producer; ≈ 1.5 CPU-h) | "Design and run (Recommended)" |
+| The toy at decay 1.0 past 3072 (≈ 6 CPU-h) | "Run it (Recommended)" |
+| X19e, P-OV3's bar on Pythia-160m's own values | "Propose a fixed bar" (a proposal in the design; nothing registered, no CRFM data read) |
+| If time is left (multi-select) | "'carried to X' lint, X22-P design (writing), Re-pin C8′ readers, Reviews and docs only" |
+
+Promoted to STATE 2026-12-31 05:45 (running), from `docs/EXTENDED_STATE.md` §6, verbatim:
+
+- Stage C at a natural dose (`/challenge-pr` on #498): α = 1 with a third, sign-keeping arm (OV × (1 + α)) and a planted lr × 0.9 arm in the gate (≈ 1.5 CPU-h, a new design; could change "against H-T" to "not tested at natural size"; `status-C.md` "X22 stage C (toy)" Parked (ii)). Its producer, unlike `x22_stagec.py` (not edited: its hash is in the 20 records the page cites), must refuse treatment training and `read arms` without a passing gate record, check every reused record's α and the token inputs' digests (`prep.json`), and refuse a stale record instead of overwriting it (CodeRabbit on #498).
+- The toy at decay 1.0 past 3072: at 0.01 the late repulsive layer reverses by 9216 (`status-C.md` "X19t past 3072 steps"); whether the strong-decay arm (0.00 at 3072) does too (≈ 6 CPU-h; changes whether "a phase of early training" holds across decay).
+
+## The ten-hour run of 2026-12-31 (beside the 160m chain; PR #498)
+
+The user's picks above. The 160m `PiR` arm trained throughout (step 186 at 04:57, 610 at 13:01).
+
+| unit | result | page |
+|---|---|---|
+| X22 stage C at α = 1 (CPU, 5 h 25 min) | "against H-T, T blind to lr × 0.9"; `sym`'s heads stay repulsive to 1024 while their maps grow, at the same final loss | `status-C.md` "X22 stage C at α = 1" |
+| X19t5 (CPU, 7 h 44 min) | "holds": decay 1.0's last layer at 0.00 to 9216; at matched loss already more repulsive than decay 0.01's | `status-C.md` "X19t5 on one page" |
+| C8′ readers' input sets | four re-reads, every value equal; pins kept; readers now refuse to overwrite a `read.json` | `status-C.md` "C8′ readers' input sets" |
+| lint rule 21 `carried-pointer` | a Parked item carried to the queue names its row, matched exactly | `LESSONS.md` 1 |
+| X19e's P-OV3 bar | proposed: a tenth of the fall (or 0.05), with a noise caveat; nothing registered | `design-X19e.md` |
+| X22-P | proposed, not frozen; brought up to the α = 1 read | `design-X22-P.md` |
+| reviews | `/challenge-pr` twice (7 and 4 findings) and a local `/code-review` (4) answered on #498; CodeRabbit skips the PR | #498 |
+
+Parked for the user: `X22-tilt`, `X19t-loss` (`docs/EXTENDED_STATE.md` §3).
+
+## Decided 2027-01-01 05:21, yours: ten hours or more beside the resumed 160m chain
+
+The user: "continue the gpu run and work from state on whatever we can for at minimum 10hrs". The chain had been stopped
+on the user's word 12-31 19:37 (`PiR` step 985 logged, `resume.pt` 19:17); resumed 2027-01-01 05:18 (HEAD e0bb0abd).
+One batch of questions; the answers, verbatim:
+
+| question | answer |
+|---|---|
+| B4 (3 units, attention readout on CPU, F1 bar p ≤ 0.001, nothing registered) | "Open as proposed (Recommended)" |
+| X19e: register which, P-OV3's bar | "P-OV1–4, tenth bar" (the partial first-step peek accepted, as the option said) |
+| CPU extras if time is left (multi-select; each a new design Claude writes, preflights and freezes) | "X22-tilt (≈6 CPU-h), X19t-loss, capped (≈ 6 CPU-h), X16 (b_K)" |
+| GPU after the 160m chain is read | "Nothing yet (Rec.)" |
+| (asked 05:40, answered 19:09) P-OV3's guard against a shallow turn's small bar | "Floor 0.03 (Rec.)": bar = max(a tenth of the fall, 0.03) |
+
+The answer to the last question arrived at 19:09; the session's ten hours are counted from then. The 160m `PiR` arm
+trained meanwhile (step 1734 of 2000 at 19:09).
+

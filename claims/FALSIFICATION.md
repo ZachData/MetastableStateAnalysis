@@ -119,15 +119,19 @@ The threshold is crossed (E ≥ 20). Falling back below it would take 7 further 
 
 ### H-TRANSFER
 
-1 registered · 0 adjudicable now · 0 dormant
+5 registered · 0 adjudicable now · 0 dormant
 
 *No adjudications.*
 
-<details><summary>Registered but not adjudicable (1)</summary>
+<details><summary>Registered but not adjudicable (5)</summary>
 
 | prediction | why |
 |---|---|
 | `CLAIM-C` | withdrawn 2026-11-01 — retired by the user |
+| `P-OV1` | measurement — no valid null exists |
+| `P-OV2` | measurement — no valid null exists |
+| `P-OV3` | measurement — no valid null exists |
+| `P-OV4` | measurement — no valid null exists |
 
 </details>
 

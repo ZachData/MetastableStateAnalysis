@@ -447,7 +447,7 @@ that yardstick less than the cluster rows did, and B-pre may give an adjudicatio
 6. **`P-I5`'s target** (`STATE.md` Blocked 2) before Track B registers anything.
 7. **Which rung carries the first registration** (`STATE.md` Blocked 7): A5, `P-I7` and F14
    compete for it. *For the first adjudication, answered 2026-10-20 by A5 on a held-out set (the
-   PolyPythias seeds, item 9); `P-I7`'s rung and the first Phase 8 registration stay open.*
+   PolyPythias seeds, item 9); `P-I7`'s rung and the first Phase 8 registration stay open.* *2026-12-30 (the user's): register nothing on a reserved rung until a harness and its null exist.*
 Items 8 and 9 were decided 2026-10-19 (Blocked 68, the user's, as recommended); item 10 is
 proposed, not decided.
 
