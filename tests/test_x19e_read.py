@@ -28,10 +28,30 @@ def _turn(depth, recover):
     return f
 
 
+THREE = ("P-OV1", "P-OV2", "P-OV3")
+
+
+def _write_ind(root, top_of, code="i0"):
+    """Induction records: one head (layer 5, head 1) carries `top_of(i)`, the rest 0.01."""
+    for seed in x.SEEDS:
+        for i, s in enumerate(x.GRID):
+            d = root / seed
+            d.mkdir(parents=True, exist_ok=True)
+            e = np.full((x.LAYERS, x.HEADS), 0.01)
+            e[5, 1] = top_of(i)
+            (d / f"step{s}.json").write_text(json.dumps({"run": seed, "step": s, "code": code, "ind": e.tolist()}))
+
+
+def _rise_at(k):
+    """A top induction score 0.02 until tag index k, then 0.9 (its half-rise is GRID[k])."""
+    return lambda i: 0.02 if i < k else 0.9
+
+
 def test_planted_turn_holds(tmp_path):
-    _write(tmp_path, _turn(0.05, 0.2))
-    res = x.score(x.load(tmp_path), x.IDS)
-    assert [res[i]["label"] for i in x.IDS] == ["holds", "holds", "holds"]
+    _write(tmp_path / "ov", _turn(0.05, 0.2))
+    _write_ind(tmp_path / "ind", _rise_at(25))          # OV half-fall at index 1 (10), induction at 2000
+    res = x.score(x.load(tmp_path / "ov"), x.IDS, x.load_ind(tmp_path / "ind"))
+    assert [res[i]["label"] for i in x.IDS] == ["holds"] * 4
 
 
 def test_flat_start_does_not_hold(tmp_path):
@@ -41,7 +61,7 @@ def test_flat_start_does_not_hold(tmp_path):
 
 
 def test_turn_without_recovery_does_not_hold(tmp_path):
-    _write(tmp_path, _turn(0.05, 0.05))
+    _write(tmp_path, _turn(0.05, 0.04))                  # the fall 0.45: the bar is 0.045
     assert x.score(x.load(tmp_path), ("P-OV3",))["P-OV3"]["label"] == "does not hold"
 
 
@@ -53,14 +73,14 @@ def test_last_layer_only_fails_every_depth(tmp_path):
             e[:, :6] = 0.1 if i > 10 else 0.5      # half the heads turn: the median over 144 heads
         return e
     _write(tmp_path, f)
-    res = x.score(x.load(tmp_path), x.IDS)
+    res = x.score(x.load(tmp_path), THREE)
     assert res["P-OV2"]["label"] == "does not hold"
 
 
 def test_still_falling_at_last_tag_does_not_hold(tmp_path):
     """A turn that deepens through the window is h0 ("the turn lasts"), not a refusal (/challenge-pr on #498)."""
     _write(tmp_path, lambda seed, i: np.full((x.LAYERS, x.HEADS), 0.5 - 0.4 * i / (len(x.GRID) - 1)))
-    res = x.score(x.load(tmp_path), x.IDS)
+    res = x.score(x.load(tmp_path), THREE)
     assert res["P-OV3"]["label"] == "does not hold" and res["P-OV3"]["seeds_holding"] == 0
     assert res["P-OV1"]["label"] == "holds"
     assert all(c["still_falling"] for c in res["seeds"].values())
@@ -103,14 +123,70 @@ def test_refuses_before_registration(tmp_path, monkeypatch):
         x.read(tmp_path, registry=reg)
 
 
-@pytest.mark.parametrize("recovery,holds", [(0.1, True), (0.3 - 0.2, True), (0.0999, False)])
-def test_recovery_bar_is_inclusive_up_to_rounding(tmp_path, recovery, holds):
-    """0.3 - 0.2 is 0.09999999999999998 in floating point: on the bar, so it holds; 0.0999 does not."""
+@pytest.mark.parametrize("least,recovery,holds", [
+    (0.0, 0.05, True), (0.0, 0.3 - 0.25, True), (0.0, 0.0499, False),      # a tenth of the fall 0.5: bar 0.05
+    (0.3, 0.03, True), (0.3, 0.025, False),                                # a tenth is 0.02: the floor 0.03 rules
+])
+def test_recovery_bar_is_a_tenth_of_the_fall_with_a_floor(tmp_path, least, recovery, holds):
+    """On the bar holds up to rounding (0.3 - 0.25 is 0.04999999999999999); under it does not; a shallow fall's
+    tenth is lifted to the floor (the user's 2027-01-01)."""
     def f(seed, i):
-        v = 0.5 if i == 0 else 0.2 if i < len(x.GRID) - 1 else 0.2 + recovery
+        v = 0.5 if i == 0 else least if i < len(x.GRID) - 1 else least + recovery
         return np.full((x.LAYERS, x.HEADS), v)
     _write(tmp_path, f)
     assert x.score(x.load(tmp_path), ("P-OV3",))["P-OV3"]["label"] == ("holds" if holds else "does not hold")
+
+
+def test_induction_before_the_turn_does_not_hold_p_ov4(tmp_path):
+    """The OV median halves at 1100 (index 20); induction's half-rise at 450 (index 12) is earlier."""
+    def f(seed, i):
+        v = 0.5 if i < 20 else 0.05 if i < len(x.GRID) - 1 else 0.3
+        return np.full((x.LAYERS, x.HEADS), v)
+    _write(tmp_path / "ov", f)
+    _write_ind(tmp_path / "ind", _rise_at(12))
+    res = x.score(x.load(tmp_path / "ov"), ("P-OV4",), x.load_ind(tmp_path / "ind"))
+    assert res["P-OV4"]["label"] == "does not hold"
+    c = res["seeds"]["alias"]
+    assert (c["ov_half_at"], c["ind_half_at"]) == (1100, 450)
+
+
+def test_same_tag_holds_p_ov4_and_no_turn_does_not(tmp_path):
+    def f(seed, i):
+        v = 0.5 if i < 20 else 0.05
+        return np.full((x.LAYERS, x.HEADS), v)
+    _write(tmp_path / "ov", f)
+    _write_ind(tmp_path / "ind", _rise_at(20))
+    assert x.score(x.load(tmp_path / "ov"), ("P-OV4",), x.load_ind(tmp_path / "ind"))["P-OV4"]["label"] == "holds"
+    _write(tmp_path / "flat", lambda seed, i: np.full((x.LAYERS, x.HEADS), 0.5 if i == 0 else 0.35))
+    res = x.score(x.load(tmp_path / "flat"), ("P-OV4",), x.load_ind(tmp_path / "ind"))
+    assert res["P-OV4"]["label"] == "does not hold"      # P-OV1 fails: no turn to date
+
+
+def test_p_ov4_refuses_without_induction_records(tmp_path):
+    _write(tmp_path / "ov", _turn(0.05, 0.2))
+    with pytest.raises(x.X19eRefused, match="induction"):
+        x.score(x.load(tmp_path / "ov"), ("P-OV4",))
+    _write_ind(tmp_path / "ind", _rise_at(25))
+    f = tmp_path / "ind" / "caprica" / "step100.json"
+    r = json.loads(f.read_text())
+    r["code"] = "other"
+    f.write_text(json.dumps(r))
+    with pytest.raises(x.X19eRefused, match="codes"):
+        x.load_ind(tmp_path / "ind")
+    f.unlink()
+    with pytest.raises(x.X19eRefused, match="no induction record"):
+        x.load_ind(tmp_path / "ind")
+
+
+def test_read_does_not_write_over_a_reading(tmp_path, monkeypatch):
+    sha = x.code_sha()
+    reg = _registry(tmp_path, _entry("P-OV1", f"x19e_read.py {sha}"))
+    _write(tmp_path / "ov", _turn(0.05, 0.2))
+    monkeypatch.setattr(x, "OUT", tmp_path / "out")
+    x.read(tmp_path / "ov", registry=reg)
+    assert json.loads((tmp_path / "out" / "reading.json").read_text())["P-OV1"]["label"] == "holds"
+    with pytest.raises(x.X19eRefused, match="not written over"):
+        x.read(tmp_path / "ov", registry=reg)
 
 
 def test_registered_reads_active_entries_naming_the_fingerprint(tmp_path):

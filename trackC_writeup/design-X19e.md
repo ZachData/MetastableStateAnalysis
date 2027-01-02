@@ -1,7 +1,20 @@
 # X19e: does the OV turn happen outside Pythia? Predictions for a model not yet read (proposed)
 
-**Status: proposed 2026-12-30, not frozen. Nothing is registered and nothing has been read.** The user's pick
-(12-30, "X19e predictions draft"). Registering is the user's (`claims/registry.json`).
+**Status: frozen and registered 2027-01-01 (P-OV1–P-OV4), before any GPT-2 record was opened.** The user's picks:
+"P-OV1–4, tenth bar" (05:21, the partial peek accepted) and "Floor 0.03 (Rec.)" (19:09), `docs/state_log.md`.
+Reader `x19e_read.py` fingerprint `06906e1d3743`; P-OV4's producer `x19e_ind.py` `68c044f6392d`. What changed at the
+freeze: P-OV3's bar is max(a tenth of the fall, 0.03) (option A with the floor, below); P-OV4 has a producer and a
+rule (below). No `tools.design_preflight` report: fixed thresholds on five seeds, no resampling distribution to
+preflight. **Tried before the freeze:** nothing on GPT-2; the bars were placed on Pythia's C10 U1 records
+(already read), as tabulated under "Choices that are yours".
+
+**P-OV4's rule, fixed at the freeze.** Induction score: C4's (`c4_read.induction_scores`, 8 random sequences of 64
+tokens repeated once, seed 20261109), per head per tag, float32 eager on CPU. Per seed: the OV half-fall tag is the
+first tag from 10 whose median share is at most halfway from the step-0 median to the least; induction's half-rise
+is the first tag whose top score (the max over the 144 heads, C4's profile) is at least halfway from its step-0
+value to its maximum over the 35 tags. The seed holds if it holds P-OV1's cell and the OV tag is no later; equal
+tags hold, and on this grid mean "the same tag", not "before". Not calibrated on Pythia with this exact rule (the
+410m order it tests was read with C6's plateau rule); say so beside the result.
 
 > **Before deciding, do not open** `data/trackC/c9/2026-11-26-u2a/` (`weights/`, `logs/`) or GPT-2 entries in
 > C9's `u2b` / `u3` records. They hold the answer. This draft was written from code, designs and status pages; no

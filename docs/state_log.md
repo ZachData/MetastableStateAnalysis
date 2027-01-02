@@ -1531,3 +1531,21 @@ The user's picks above. The 160m `PiR` arm trained throughout (step 186 at 04:57
 | reviews | `/challenge-pr` twice (7 and 4 findings) and a local `/code-review` (4) answered on #498; CodeRabbit skips the PR | #498 |
 
 Parked for the user: `X22-tilt`, `X19t-loss` (`docs/EXTENDED_STATE.md` §3).
+
+## Decided 2027-01-01 05:21, yours: ten hours or more beside the resumed 160m chain
+
+The user: "continue the gpu run and work from state on whatever we can for at minimum 10hrs". The chain had been stopped
+on the user's word 12-31 19:37 (`PiR` step 985 logged, `resume.pt` 19:17); resumed 2027-01-01 05:18 (HEAD e0bb0abd).
+One batch of questions; the answers, verbatim:
+
+| question | answer |
+|---|---|
+| B4 (3 units, attention readout on CPU, F1 bar p ≤ 0.001, nothing registered) | "Open as proposed (Recommended)" |
+| X19e: register which, P-OV3's bar | "P-OV1–4, tenth bar" (the partial first-step peek accepted, as the option said) |
+| CPU extras if time is left (multi-select; each a new design Claude writes, preflights and freezes) | "X22-tilt (≈6 CPU-h), X19t-loss, capped (≈ 6 CPU-h), X16 (b_K)" |
+| GPU after the 160m chain is read | "Nothing yet (Rec.)" |
+| (asked 05:40, answered 19:09) P-OV3's guard against a shallow turn's small bar | "Floor 0.03 (Rec.)": bar = max(a tenth of the fall, 0.03) |
+
+The answer to the last question arrived at 19:09; the session's ten hours are counted from then. The 160m `PiR` arm
+trained meanwhile (step 1734 of 2000 at 19:09).
+
